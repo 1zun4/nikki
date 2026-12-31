@@ -639,6 +639,168 @@
           ]
         }
       ]
+    },
+    {
+      "id": "hormones_bone_change",
+      "compounds": [
+        "estradiol",
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Pooled over 13 studies, the lower spine of trans women had gained bone density after 12 months of hormones, by 0.04 g/cm², and after 24 months, by 0.06 g/cm². In trans men, it did not change significantly. What this means for broken bones is uncertain.",
+        "de": "Über 13 Studien zusammengefasst hatte die Knochendichte an der Lendenwirbelsäule von trans Frauen nach 12 Monaten Hormonen um 0,04 g/cm² zugenommen und nach 24 Monaten um 0,06 g/cm². Bei trans Männern änderte sie sich nicht signifikant. Was das für Knochenbrüche bedeutet, ist unsicher."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "28945851",
+          "doi": "10.1210/jc.2017-01642",
+          "quote": "Thirteen studies evaluating 639 transgender individuals were identified [392 male-to-female (MTF), 247 female-to-male (FTM)]. […] there was no statistically significant difference in the lumbar spine, femoral neck, or total hip bone mineral density (BMD) when assessed at 12 and 24 months. […] there was a statistically significant increase in lumbar spine BMD at 12 months (0.04 g/cm2; 95% CI, 0.03 to 0.06 g/cm2) and 24 months (0.06 g/cm2; 95% CI, 0.04 to 0.08 g/cm2). […] The impact of these BMD changes on patient-important outcomes such as fracture risk is uncertain.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A review of studies that followed trans people for more than 3 years found a lower bone density in trans women on long-term hormones. The studies differed too much to be pooled.",
+            "de": "Eine Übersicht über Studien, die trans Menschen länger als 3 Jahre begleiteten, fand bei trans Frauen mit langjährigen Hormonen eine niedrigere Knochendichte. Zusammenrechnen ließen sich die Studien nicht, dafür waren sie zu verschieden."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "31159456",
+              "doi": "10.3390/jcm8060784",
+              "quote": "with more than a 3 year follow-up reporting the long-term effects of the cross-sex pharmacotherapy on the bones of adult transgender patients. […] The considerable variability between studies did not allow a meta-analysis. […] reduced BMD was observed in transwomen patients receiving long-term cross-sex pharmacotherapy.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estradiol_breast_year",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After one year of hormones, the chest of 229 trans women measured 7.9 cm more over the breasts than below them, on average. In 48.7%, that was less than an AAA cup. Most of the growth came in the first 6 months, and estradiol levels did not predict it.",
+        "de": "Nach einem Jahr Hormonen maß der Brustkorb von 229 trans Frauen über den Brüsten im Mittel 7,9 cm mehr als darunter. Bei 48,7 % war das weniger als ein AAA-Körbchen. Das meiste Wachstum kam in den ersten 6 Monaten, und die Estradiolwerte sagten es nicht voraus."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "229 trans women",
+            "de": "229 trans Frauen"
+          },
+          "pmid": "29165635",
+          "doi": "10.1210/jc.2017-01927",
+          "quote": "Transwomen who completed the first year of CHT (n = 229). […] Mean breast-chest difference increased to 7.9 ± 3.1 cm after 1 year of CHT, mainly resulting in less than an AAA cup size (48.7%). Main breast development occurred in the first 6 months of therapy. Serum estradiol levels did not predict breast development after 1 year of CHT",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_cypionate_half_life",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of estradiol cypionate",
+        "de": "Halbwertszeit von Estradiolcypionat"
+      },
+      "text": {
+        "en": "In 14 women who got estradiol cypionate as a monthly injection into a muscle, together with medroxyprogesterone acetate, estradiol peaked after about 2 days at 247 pg/mL. It then fell with a half-life of about 8 days.",
+        "de": "Bei 14 Frauen, die Estradiolcypionat einmal im Monat in einen Muskel gespritzt bekamen, zusammen mit Medroxyprogesteronacetat, war Estradiol nach etwa 2 Tagen am höchsten, bei 247 pg/mL. Danach fiel es mit einer Halbwertszeit von etwa 8 Tagen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "14 women",
+            "de": "14 Frauen"
+          },
+          "pmid": "10640167",
+          "doi": "10.1016/s0010-7824(99)00086-4",
+          "quote": "These 14 women (13 white, one black) ranged in age from 28 to 43.4 years […] Mean concentrations of E2 peaked at approximately 2 days after the third injection, and the average Cmax was 247 pg/mL. Serum E2 levels declined with a terminal half-life of approximately 8 days",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "16 women",
+            "de": "16 Frauen"
+          },
+          "pmid": "10640165",
+          "doi": "10.1016/s0010-7824(99)00081-5",
+          "quote": "The data described here were obtained simultaneously with pharmacokinetic data presented in another article in this issue. Sixteen surgically sterile women with regular menstrual cycles were studied […] after the third and final monthly intramuscular injection of MPA/E2C",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_levels_us_injection",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In a study of 562 trans people in the US who injected estradiol, most had levels above 200 pg/mL. The level depended on the dose and on the time since the last injection. Muscle or skin, valerate or cypionate made no significant difference to the dose.",
+        "de": "In einer Studie mit 562 trans Menschen in den USA, die Estradiol spritzten, hatten die meisten Werte über 200 pg/mL. Der Wert hing von der Dosis ab und davon, wie lange die letzte Spritze her war. Muskel oder Haut, Valerat oder Cypionat machten bei der Dosis keinen signifikanten Unterschied."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "562 trans people",
+            "de": "562 trans Menschen"
+          },
+          "pmid": "39797602",
+          "doi": "10.1210/clinem/dgaf015",
+          "quote": "TGD adults on same-dose injectable estradiol for more than 75 days […] Data from 562 patients were included. […] Among all patients, the majority reached supraphysiologic estradiol concentrations (>200 pg/mL [>734 pmol/L]) while dose and timing in the injection cycle were significant covariates for the estradiol concentration. There were no significant dosing differences between IM/SC EV/EC.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_injection_testosterone",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Of trans people who injected typically 4 mg of estradiol a week, 82.6% had testosterone below 50 ng/dL. Between those on estradiol alone and those who also took a testosterone blocker or a progestogen, there was no significant difference.",
+        "de": "Von trans Menschen, die typischerweise 4 mg Estradiol pro Woche spritzten, hatten 82,6 % Testosteron unter 50 ng/dL. Zwischen denen mit Estradiol allein und denen, die dazu einen Testosteronblocker oder ein Gestagen nahmen, gab es keinen signifikanten Unterschied."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "357 trans people",
+            "de": "357 trans Menschen"
+          },
+          "pmid": "40639470",
+          "doi": "10.1016/j.eprac.2025.07.002",
+          "quote": "Cross-sectional retrospective multisite study including adult transgender and gender-diverse patients without a history of gonadectomy or concurrent gonadotropin-releasing hormone agonist use prescribed weekly injectable estradiol […] Those who reached guideline-recommended TT suppression (<50 ng/dL) were compared with those who did not. […] Of the 357 patients included, the median estradiol dose, estradiol concentration, and TT concentration were 4 mg (interquartile range [IQR], 3-6 mg) […] There was no significant difference in TT concentration or proportion reaching TT suppression between patients using estradiol monotherapy and estradiol with an antiandrogen(s) and/or a progestogen. […] Injectable estradiol, even as monotherapy, was effective at TT suppression in 82.6% of patients",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

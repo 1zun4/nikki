@@ -203,6 +203,34 @@
       ]
     },
     {
+      "id": "cyproterone_meningioma_trans",
+      "compounds": [
+        "cyproterone acetate"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "Among 10,876 trans women in France on cyproterone acetate, 3 were treated for a meningioma, a tumor of the membranes around the brain. That is 20.7 per 100,000 a year.",
+        "de": "Von 10.876 trans Frauen mit Cyproteronacetat in Frankreich wurden 3 wegen eines Meningeoms behandelt, eines Tumors der Hirnhäute. Das sind 20,7 pro 100.000 im Jahr."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10,876 trans women",
+            "de": "10.876 trans Frauen"
+          },
+          "pmid": "33536184",
+          "doi": "10.1136/bmj.n37",
+          "quote": "10 876 transgender participants (male to female) were included in an additional analysis. […] An additional analysis of transgender participants showed a high risk of meningioma (three per 14 460 person years; 20.7 per 100 000 person years).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
       "id": "cyproterone_tumors_trans_women",
       "compounds": [
         "cyproterone acetate"
@@ -332,6 +360,114 @@
               "checkedOn": "2026-12-31"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "cyproterone_sperm_spironolactone",
+      "compounds": [
+        "cyproterone acetate",
+        "spironolactone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In testicles removed from 287 trans people on estrogen, sperm was still being made in 8.7% of those who had taken cyproterone acetate and in 53.3% of those who had taken spironolactone. Progesterone also lowered it.",
+        "de": "In den entfernten Hoden von 287 trans Menschen mit Östrogen wurden bei 8,7 % derer, die Cyproteronacetat genommen hatten, noch Spermien gebildet und bei 53,3 % derer mit Spironolacton. Auch Progesteron verringerte die Bildung."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "287 trans people",
+            "de": "287 trans Menschen"
+          },
+          "pmid": "41206903",
+          "doi": "10.1093/humrep/deaf216",
+          "quote": "including 287 TGD patients who underwent gender-affirming orchiectomy […] The primary exposure variables were estrogen use (N = 287, 100%) […] Spermatogenesis was most significantly impaired with the use of CPA, with only 8.7% of patients having active spermatogenesis versus 53.3% of patients taking spironolactone (P < 0.001). Progesterone use had an independent negative effect on spermatogenesis (P = 0.005).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "prolactin_antiandrogens",
+      "compounds": [
+        "cyproterone acetate",
+        "spironolactone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "A review of 17 studies in trans women on estrogen: with cyproterone acetate, prolactin rose by over 100%, with spironolactone by up to 45%. The studies could not tell how much of that came from the estrogen.",
+        "de": "Eine Übersicht über 17 Studien mit trans Frauen, die Östrogen nahmen: Mit Cyproteronacetat stieg Prolaktin um über 100 %, mit Spironolacton um bis zu 45 %. Wie viel davon am Östrogen lag, ließ sich nicht trennen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "34993517",
+          "doi": "10.1080/15532739.2020.1819505",
+          "quote": "We included 17 studies (16 publications): 8 prospective cohorts, 8 retrospective cohorts, and 1 cross-sectional study, each with a moderate to serious risk of bias. Among transgender women on estrogen, prolactin levels increased by over 100% with cyproterone acetate and by up to 45% with spironolactone. However, we were unable to isolate the effects of antiandrogens from estrogen therapy.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cyproterone_prolactin_five_years",
+      "compounds": [
+        "cyproterone acetate",
+        "leuprorelin acetate"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 5 years, trans women took estradiol with either 50 mg of cyproterone acetate a day or 3.75 mg of leuprorelin a month. Testosterone fell similarly in both groups, prolactin rose only with cyproterone acetate, and bone density in the lower spine rose in both.",
+        "de": "Über 5 Jahre nahmen trans Frauen Estradiol, dazu entweder 50 mg Cyproteronacetat am Tag oder 3,75 mg Leuprorelin im Monat. Testosteron sank in beiden Gruppen ähnlich, Prolaktin stieg nur mit Cyproteronacetat, und die Knochendichte der Lendenwirbelsäule stieg in beiden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "50 trans women",
+            "de": "50 trans Frauen"
+          },
+          "pmid": "33055297",
+          "doi": "10.1530/EJE-20-0370",
+          "quote": "Fifty TW received 50 mg CPA daily orally (n = 25; CPA+E group) or 3.75 mg Leu i.m. monthly (n = 25; Leu+E group) with 1 or 2 mg E daily for 5 years. […] LH, FSH and total testosterone levels were similarly and significantly suppressed in both groups. Prolactin increased only in the CPA+E group (P = 0.002). […] Lumbar and total body BMD increased in both groups after 3 years.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cyproterone_dose_levels",
+      "compounds": [
+        "cyproterone acetate"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In 882 trans women, testosterone was at 5.5 nmol/L with estrogen alone, at 0.9 with 10 mg of cyproterone acetate a day in addition and at 1.1 with 50 mg. The more cyproterone acetate, the higher was prolactin and the lower HDL cholesterol.",
+        "de": "Bei 882 trans Frauen lag Testosteron mit Östrogen allein bei 5,5 nmol/L, bei 0,9 mit zusätzlich 10 mg Cyproteronacetat am Tag und bei 1,1 mit 50 mg. Je mehr Cyproteronacetat, desto höher war Prolaktin und desto niedriger HDL-Cholesterin."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "882 trans women",
+            "de": "882 trans Frauen"
+          },
+          "pmid": "34125226",
+          "doi": "10.1210/clinem/dgab427",
+          "quote": "Participants were trans women (n = 882) using estrogens only or in combination with 10, 25, 50, or 100 mg CPA daily. […] Using estrogens only (without CPA) led to testosterone concentrations of 5.5 nmol/L (standard error of the mean [SEM] 0.3). All doses of CPA resulted in testosterone concentrations below the predefined threshold of suppression of 2 nmol/L (10 mg, 0.9 nmol/L, SEM 0.7; 25 mg, 0.9 nmol/L, SEM 0.1; 50mg, 1.1 nmol/L, SEM 0.1; 100 mg, 0.9 nmol/L, SEM 0.7). Higher prolactin and lower high-density lipoprotein concentrations were observed with increasing doses of CPA.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
         }
       ]
     }

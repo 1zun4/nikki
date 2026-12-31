@@ -297,6 +297,90 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "finasteride_hair_sexual",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "Of men with hair loss, 3.8% on 1 mg of finasteride a day had a sexual side effect and 2.1% on placebo. The problems went away in those who stopped because of them. Since approval, there have also been reports of sexual problems that went on after stopping, the US label says.",
+        "de": "Von Männern mit Haarausfall hatten 3,8 % mit 1 mg Finasterid am Tag eine sexuelle Nebenwirkung und 2,1 % mit Placebo. Bei denen, die deswegen aufhörten, verschwand sie. Seit der Zulassung gibt es laut US-Fachinformation auch Berichte über sexuelle Probleme, die nach dem Absetzen anhielten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Propecia (USA)",
+          "setId": "6f904709-65aa-44ce-b144-b4c8a0416e36",
+          "quote": "Clinical Studies for PROPECIA (finasteride 1 mg) in the Treatment of Male Pattern Hair Loss […] 36 (3.8%) of 945 men had reported one or more of these adverse experiences as compared to 20 (2.1%) of 934 men treated with placebo (p=0.04). Resolution occurred in men who discontinued therapy with PROPECIA due to these side effects […] it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure […] sexual dysfunction that continued after discontinuation of treatment",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "finasteride_hair_count",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After 12 months, men with hair loss who took 1 mg of finasteride a day had 107 more hairs than men on placebo, counted on a circle of 5.1 cm² on the crown. After stopping, the effect is lost within 12 months, the US label says.",
+        "de": "Nach 12 Monaten hatten Männer mit Haarausfall, die 1 mg Finasterid am Tag nahmen, 107 Haare mehr als Männer mit Placebo, gezählt auf einem Kreis von 5,1 cm² am Oberkopf. Nach dem Absetzen geht die Wirkung laut US-Fachinformation innerhalb von 12 Monaten verloren."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Propecia (USA)",
+          "setId": "6f904709-65aa-44ce-b144-b4c8a0416e36",
+          "quote": "At 12 months there was a 107-hair difference from placebo (p<0.001, PROPECIA [n=679] vs placebo [n=672]) within a 1-inch diameter circle (5.1 cm 2 ).",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Propecia (USA)",
+          "setId": "6f904709-65aa-44ce-b144-b4c8a0416e36",
+          "quote": "The recommended dose of PROPECIA is one tablet (1 mg) taken once daily. […] Withdrawal of treatment leads to reversal of effect within 12 months.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "finasteride_lasting_comparison",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After men had stopped 1 mg of finasteride, 37.9 per 1,000 a year sought help for sexual problems, against 15.0 per 1,000 on the stomach medicine omeprazole. Adjusted for differences between the groups, it was 1.62 times as often. The figures come from US insurance data.",
+        "de": "Nachdem Männer 1 mg Finasterid abgesetzt hatten, suchten im Jahr 37,9 von 1.000 Hilfe wegen sexueller Probleme, gegenüber 15,0 von 1.000 mit dem Magenmittel Omeprazol. Um Unterschiede zwischen den Gruppen bereinigt, war es 1,62-mal so oft. Die Zahlen stammen aus US-Versicherungsdaten."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,390 men after finasteride, 20,000 on omeprazole",
+            "de": "1.390 Männer nach Finasterid, 20.000 mit Omeprazol"
+          },
+          "pmid": "27644029",
+          "doi": "10.1002/phar.1837",
+          "quote": "Persistent Sexual Dysfunction with Finasteride 1 mg Taken for Hair Loss. […] using the IMS U.S. health claims database. […] we identified 1390 men who had stopped using finasteride 1 mg and 20,000 randomly selected age- and calendar time-matched users of omeprazole […] The rate of PSD for finasteride 1 mg users and omeprazole users was 37.9 and 15.0 per 1000 person-years, respectively. For the primary analysis of sexual dysfunction, the adjusted hazard ratio (HR) comparing finasteride 1 mg users to omeprazole users was 1.62 (1.14-2.29).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

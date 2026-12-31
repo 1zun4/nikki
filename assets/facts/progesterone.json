@@ -166,6 +166,34 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "progesterone_trans_women_trial",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "Among trans people on estradiol, 23 added 100 mg of progesterone a day. After 3 months, breast stage, sleep and distress did not differ from those of 19 others, though results varied a lot between people.",
+        "de": "Von trans Menschen mit Estradiol nahmen 23 dazu 100 mg Progesteron am Tag. Nach 3 Monaten unterschieden sich Bruststadium, Schlaf und seelische Belastung nicht von denen von 19 anderen, allerdings schwankten die Ergebnisse stark von Person zu Person."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "23 trans people with and 19 without progesterone",
+            "de": "23 trans Menschen mit und 19 ohne Progesteron"
+          },
+          "pmid": "35521814",
+          "doi": "10.1530/EC-22-0170",
+          "quote": "newly commencing 100 mg oral progesterone (n = 23) and controls continuing standard care (n = 19) were assessed over 3 months. […] Compared with controls over 3 months, there was no difference in PSQI (P = 0.35), K10 (P = 0.64), or Tanner stage (P = 0.42). […] Low-dose progesterone was not associated with changes in sleep quality, psychological distress, or breast development over 3 months follow-up, though there was significant inter-individual variability.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }
