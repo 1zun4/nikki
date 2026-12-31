@@ -134,8 +134,14 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     db = await VialDiary.fastDatabase();
     preferences = await PreferencesService.init();
-    (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
-        await db.providers(preferences);
+    (
+      :schedules,
+      :intakes,
+      :supplies,
+      bloodTests: _,
+      measurements: _,
+      meals: _
+    ) = await db.providers(preferences);
     states = ScheduleStateProvider(db: db);
     await states.fetchStates();
     await schedules.add(schedule);

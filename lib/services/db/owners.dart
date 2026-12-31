@@ -8,6 +8,7 @@ const _tables = [
   'medication_intakes',
   'blood_tests',
   'nikki_measurements',
+  'nikki_site_groups',
   'nikki_vials',
   'nikki_mixing_liquids',
   'nikki_batches',

@@ -1,0 +1,138 @@
+{
+  "title": {
+    "en": "Energy",
+    "de": "Energie"
+  },
+  "facts": [
+    {
+      "id": "energy_of_weight_change",
+      "text": {
+        "en": "This calculation counts 39.5 MJ for a kg of lost body fat and 7.6 MJ for a kg of lost lean mass. By it, the rule of 3500 kcal per pound roughly fits people who start with more than 30 kg of body fat, and is too high for people with less.",
+        "de": "Diese Rechnung zählt 39,5 MJ für ein kg verlorenes Körperfett und 7,6 MJ für ein kg verlorene Magermasse. Nach ihr passt die Regel von 3500 kcal pro Pfund ungefähr für Menschen, die mit mehr als 30 kg Körperfett beginnen, und ist bei weniger zu hoch."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Calculation with data of 166 women",
+            "de": "Rechnung mit Daten von 166 Frauen"
+          },
+          "pmid": "17848938",
+          "doi": "10.1038/sj.ijo.0803720",
+          "quote": "The energy density of the body fat mass change, ρF = 39.5 MJ/kg is the same as the energy density of fat. […] This results in a calculated energy density for lean body mass changes of ρL = 7.6 MJ/kg. […] used by Forbes to relate lean body mass to body fat mass in a cross-sectional dataset of 166 women of similar stature",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "review",
+          "pmid": "17848938",
+          "doi": "10.1038/sj.ijo.0803720",
+          "quote": "One of the most pervasive weight loss rules is that a cumulative energy deficit of 3500 kcal is required per pound of body weight loss […] The rule of thumb approximately matches the predicted energy density of lost weight in obese subjects with an initial body fat above 30 kg but overestimates the cumulative energy deficit required per unit weight loss for people with lower initial body fat.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "weight_change_fat_and_lean",
+      "text": {
+        "en": "How much of a small weight change is lean mass follows from the kg of body fat (FM): 10.4 / (10.4 + FM). Hall extended the formula to larger changes. It was made from women of similar height.",
+        "de": "Wie viel einer kleinen Gewichtsänderung Magermasse ist, ergibt sich aus den kg Körperfett (FM): 10,4 / (10,4 + FM). Hall hat die Formel auf größere Änderungen erweitert. Sie entstand mit Frauen von ähnlicher Größe."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "17367567",
+          "doi": "10.1017/S0007114507691946",
+          "quote": "In women of similar stature, Forbes found that FFM and FM were related according to the following empirical function […] For infinitesimal BW changes, dBW, the following equation was derived (Forbes, 1987; Forbes, 2000): dFFM/dBW = 10.4 / (10.4 + FM)",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "review",
+          "pmid": "17367567",
+          "doi": "10.1017/S0007114507691946",
+          "quote": "Here, I extended Forbes's equation to account for the magnitude and direction of macroscopic body weight changes. […] The predictions of the resulting equations compared favourably with data from human underfeeding and overfeeding experiments",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "resting_energy_nelson",
+      "text": {
+        "en": "Resting energy a day in kJ = 1114 + 90.4 × kg of fat-free mass + 13.2 × kg of fat mass. The formula was fitted to 213 adults and explains 0.743 of the differences between them.",
+        "de": "Ruheenergie pro Tag in kJ = 1114 + 90,4 × kg fettfreie Masse + 13,2 × kg Fettmasse. Die Formel wurde an 213 Erwachsene angepasst und erklärt 0,743 der Unterschiede zwischen ihnen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "213 adults",
+            "de": "213 Erwachsene"
+          },
+          "pmid": "1415003",
+          "doi": "10.1093/ajcn/56.5.848",
+          "quote": "the relationship between fat-free mass (FFM), fat mass (FM), and resting energy expenditure [REE (kJ/24 h)] was determined for 213 adults (86 males, 127 females). […] 2) REE = 1114 + (90.4 x FFM) + (13.2 x FM) (R2 = 0.743, P < 0.001)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Among 62 adults aged 18 to 30, the formula was off by more than 10%, in women and in men. For the women it gave less than was measured.",
+            "de": "Bei 62 Erwachsenen von 18 bis 30 Jahren lag die Formel um mehr als 10 % daneben, bei Frauen und bei Männern. Bei den Frauen ergab sie weniger als gemessen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "62 adults aged 18 to 30",
+                "de": "62 Erwachsene von 18 bis 30 Jahren"
+              },
+              "pmid": "33471612",
+              "doi": "10.1139/apnm-2020-0887",
+              "quote": "Sixty-two college-aged (18-30 yrs) males (n = 31) and females (n = 31) had their RMR measured (RMRm), using indirect calorimetry […] The Mifflin and Nelson equations predicted an RMR that was significantly lower than RMRm for females […] Only the Nelson equation predicted an RMR that was outside of the clinically acceptable range (±10% of RMRm) regardless of sex.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In a review of 29 studies on athletes, the Nelson formula was also significantly off from what was measured.",
+            "de": "In einer Übersicht von 29 Studien mit Sporttreibenden lag die Nelson-Formel ebenfalls signifikant neben dem Gemessenen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "37632665",
+              "doi": "10.1007/s40279-023-01896-z",
+              "quote": "Twenty-nine studies (mixed sports/disciplines n = 8, endurance n = 5, recreational exercisers n = 5, rugby n = 3, other n = 8), with a total of 1430 participants (822 F, 608 M) and 100 different RMR prediction equations were included. […] whereas all others significantly underestimated or overestimated RMR (p < 0.05) (Mifflin-St. Jeor, Owen, FAO/WHO/UNU, Nelson, Koehler)",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy_of_macros",
+      "text": {
+        "en": "For the shares, a gram of carbohydrates or protein counts as 4.0 kcal and a gram of fat as 9.0 kcal, whichever food it comes from.",
+        "de": "Für die Anteile zählt ein Gramm Kohlenhydrate oder Eiweiß 4,0 kcal und ein Gramm Fett 9,0 kcal, egal aus welchem Lebensmittel."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FAO Food and Nutrition Paper 77 (2003)",
+          "url": "https://www.fao.org/4/y5022e/y5022e04.htm",
+          "quote": "It uses a single factor for each of the energy-yielding substrates (protein, fat, carbohydrate), regardless of the food in which it is found. The energy values are 17 kJ/g (4.0 kcal/g) for protein, 37 kJ/g (9.0 kcal/g) for fat and 17 kJ/g (4.0 kcal/g) for carbohydrates.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

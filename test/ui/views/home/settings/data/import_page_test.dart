@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -32,6 +33,7 @@ void main() {
     SupplyItemProvider supplies,
     BloodTestProvider bloodTests,
     MeasurementProvider measurements,
+    MealProvider meals,
   }) providers;
 
   Future<void> settle(WidgetTester tester) async {
@@ -79,6 +81,7 @@ void main() {
             value: lists.bloodTests),
         ChangeNotifierProvider<MeasurementProvider>.value(
             value: lists.measurements),
+        ChangeNotifierProvider<MealProvider>.value(value: lists.meals),
       ],
       child: MaterialApp(
         home: Builder(
@@ -296,6 +299,7 @@ void main() {
             value: providers.bloodTests),
         ChangeNotifierProvider<MeasurementProvider>.value(
             value: providers.measurements),
+        ChangeNotifierProvider<MealProvider>.value(value: providers.meals),
       ],
       child: MaterialApp(home: ImportPage(file)),
     ));

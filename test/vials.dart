@@ -64,8 +64,14 @@ class VialDiary {
     SharedPreferences.setMockInitialValues({});
     final db = database ?? await AppDatabase.getInstance().database;
     final preferences = await PreferencesService.init();
-    final (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
-        await db.providers(preferences);
+    final (
+      :schedules,
+      :intakes,
+      :supplies,
+      bloodTests: _,
+      measurements: _,
+      meals: _
+    ) = await db.providers(preferences);
     await schedules.add(_schedule);
     return VialDiary._(db, intakes, supplies,
         MedicationIntakeManager(intakes, supplies, preferences));

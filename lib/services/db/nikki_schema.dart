@@ -17,6 +17,11 @@ const Map<String, List<String>> nikkiSteps = {
     _createScheduleChanges,
   ],
   'skipped doses': [_createSkippedDoses, _createIntakeDetails],
+  'site groups': [
+    _createSiteGroups,
+    'ALTER TABLE nikki_schedule_states ADD COLUMN siteGroup INTEGER '
+        'REFERENCES nikki_site_groups(id) ON DELETE SET NULL',
+  ],
   'vials': [
     _createVials,
     _createMixingLiquids,
@@ -210,6 +215,14 @@ const _createIntakeDetails = '''
       extraDoseCounts INTEGER,
       syringe TEXT,
       FOREIGN KEY (id) REFERENCES medication_intakes(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createSiteGroups = '''
+    CREATE TABLE nikki_site_groups(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      sites TEXT NOT NULL
     )
     ''';
 

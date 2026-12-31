@@ -25,6 +25,7 @@ class ScheduleState {
   final Date? endDate;
   final bool reminderOnly;
   final String? draw;
+  final int? siteGroup;
 
   const ScheduleState({
     required this.scheduleId,
@@ -32,16 +33,22 @@ class ScheduleState {
     this.endDate,
     this.reminderOnly = false,
     this.draw,
+    this.siteGroup,
   });
 
   bool get isEmpty =>
-      mealTiming == null && endDate == null && !reminderOnly && draw == null;
+      mealTiming == null &&
+      endDate == null &&
+      !reminderOnly &&
+      draw == null &&
+      siteGroup == null;
 
   ScheduleState copyWith({
     ValueGetter<MealTiming?>? mealTiming,
     ValueGetter<Date?>? endDate,
     bool? reminderOnly,
     ValueGetter<String?>? draw,
+    ValueGetter<int?>? siteGroup,
   }) =>
       ScheduleState(
         scheduleId: scheduleId,
@@ -49,6 +56,7 @@ class ScheduleState {
         endDate: endDate == null ? this.endDate : endDate(),
         reminderOnly: reminderOnly ?? this.reminderOnly,
         draw: draw == null ? this.draw : draw(),
+        siteGroup: siteGroup == null ? this.siteGroup : siteGroup(),
       );
 
   Map<String, Object?> toMap() => {
@@ -57,6 +65,7 @@ class ScheduleState {
         'endDate': endDate?.toString(),
         'reminderOnly': reminderOnly ? 1 : 0,
         'draw': draw,
+        'siteGroup': siteGroup,
       };
 
   factory ScheduleState.fromMap(Map<String, Object?> map) => ScheduleState(
@@ -65,6 +74,7 @@ class ScheduleState {
         endDate: (map['endDate'] as String?)?.toDate,
         reminderOnly: map['reminderOnly'] == 1,
         draw: map['draw'] as String?,
+        siteGroup: map['siteGroup'] as int?,
       );
 
   @override
@@ -75,9 +85,10 @@ class ScheduleState {
           other.mealTiming == mealTiming &&
           other.endDate == endDate &&
           other.reminderOnly == reminderOnly &&
-          other.draw == draw;
+          other.draw == draw &&
+          other.siteGroup == siteGroup;
 
   @override
-  int get hashCode =>
-      Object.hash(scheduleId, mealTiming, endDate, reminderOnly, draw);
+  int get hashCode => Object.hash(
+      scheduleId, mealTiming, endDate, reminderOnly, draw, siteGroup);
 }

@@ -4,9 +4,11 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/site_group.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/db/owners.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 /// @agent gemini-4-neon
@@ -17,6 +19,7 @@ class ScheduleStateProvider extends ChangeNotifier {
   Map<int, List<ScheduleChange>> _changes = {};
   Map<int, List<SkippedDose>> _skippedDoses = {};
   Map<int, bool> _extraDoses = {};
+  List<SiteGroup> _siteGroups = [];
   Map<int, SyringeSize> _syringes = {};
   bool _isLoading = true;
 
@@ -36,12 +39,18 @@ class ScheduleStateProvider extends ChangeNotifier {
 
   MealTiming? mealTimingOf(int scheduleId) => _states[scheduleId]?.mealTiming;
 
+  List<SiteGroup> get siteGroups => _siteGroups;
+
+  SiteGroup? siteGroupById(int? id) =>
+      _siteGroups.firstWhereOrNull((group) => group.id == id);
+
   Regimen regimenOf(MedicationSchedule schedule) => Regimen(
         schedule,
         state: _states[schedule.id],
         changes: _changes[schedule.id] ?? const [],
         skippedDoses: _skippedDoses[schedule.id] ?? const [],
         extraDoses: _extraDoses,
+        siteGroup: siteGroupById(_states[schedule.id]?.siteGroup),
       );
 
   Future<void> _init() async {
@@ -56,6 +65,11 @@ class ScheduleStateProvider extends ChangeNotifier {
     final changes = await _changesIn(db);
     final skippedDoses = await _skippedDosesIn(db);
     final extraDoses = await _extraDosesIn(db);
+    final siteGroups = await db.query(
+      'nikki_site_groups',
+      where: visibleRows('nikki_site_groups'),
+      orderBy: 'name COLLATE NOCASE, id',
+    );
     final syringes = await _syringesIn(db);
     _states
       ..clear()
@@ -65,6 +79,7 @@ class ScheduleStateProvider extends ChangeNotifier {
     _changes = changes.groupListsBy((change) => change.scheduleId);
     _skippedDoses = skippedDoses.groupListsBy((dose) => dose.scheduleId);
     _extraDoses = extraDoses;
+    _siteGroups = siteGroups.map(SiteGroup.fromMap).toList();
     _syringes = syringes;
     notifyListeners();
   }
@@ -134,6 +149,33 @@ class ScheduleStateProvider extends ChangeNotifier {
         await txn.insert('nikki_intake_details', {'id': intakeId, ...details});
       }
     });
+    await fetchStates();
+  }
+
+  Future<void> saveSiteGroup(SiteGroup group) async {
+    final db = await _dbFuture;
+    await db.transaction((txn) async {
+      final updated = await txn.update(
+        'nikki_site_groups',
+        group.toMap(),
+        where: 'id = ?',
+        whereArgs: [group.id],
+      );
+      if (updated == 0) {
+        await txn.insert('nikki_site_groups', group.toMap());
+        await setOwner(txn, 'nikki_site_groups', group.id);
+      }
+    });
+    await fetchStates();
+  }
+
+  Future<void> deleteSiteGroup(SiteGroup group) async {
+    final db = await _dbFuture;
+    await db.delete(
+      'nikki_site_groups',
+      where: 'id = ?',
+      whereArgs: [group.id],
+    );
     await fetchStates();
   }
 

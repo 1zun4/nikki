@@ -194,6 +194,13 @@ class MockPreferencesService extends _i1.Mock
       ) as List<_i11.Placement>);
 
   @override
+  bool get hasOwnPlacements => (super.noSuchMethod(
+        Invocation.getter(#hasOwnPlacements),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   List<int> get scheduleOrder => (super.noSuchMethod(
         Invocation.getter(#scheduleOrder),
         returnValue: <int>[],
@@ -516,6 +523,22 @@ class MockPreferencesService extends _i1.Mock
         returnValue: _i13.Future<void>.value(),
         returnValueForMissingStub: _i13.Future<void>.value(),
       ) as _i13.Future<void>);
+
+  @override
+  void batchSetPlacementsList(
+    _i14.Batch? batch,
+    List<_i11.Placement>? placements,
+  ) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #batchSetPlacementsList,
+          [
+            batch,
+            placements,
+          ],
+        ),
+        returnValueForMissingStub: null,
+      );
 
   @override
   _i13.Future<void> addPlacements(Iterable<_i11.Placement>? placements) =>

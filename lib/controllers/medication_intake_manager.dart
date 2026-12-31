@@ -22,6 +22,7 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/site_group.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -378,7 +379,10 @@ class MedicationIntakeManager {
     final takenDose = dose ?? schedule.dose;
     final isMeasured = takenDose > Decimal.zero;
     final placement = isMeasured && schedule.administrationRoute.usesPlacements
-        ? suggestNextPlacement(scheduleId: schedule.id)
+        ? suggestNextPlacement(
+            scheduleId: schedule.id,
+            group: _regimenOf(schedule).siteGroup,
+          )
         : null;
     return QuickTakeLogged(await takeMedication(
       takenDose: takenDose,
@@ -552,22 +556,27 @@ class MedicationIntakeManager {
     };
   }
 
-  List<Placement> getOrderedPlacements({required int scheduleId}) {
-    final placementsList = _preferencesService.placementsList;
-    final perSchedule = _preferencesService.placementSuggestionPerSchedule;
+  /// @agent claude-opus-5-6
+  List<Placement> getOrderedPlacements({
+    required int scheduleId,
+    SiteGroup? group,
+  }) {
+    final allPlacements = _preferencesService.placementsList;
+    final placementsList = switch (group?.sitesIn(allPlacements)) {
+      final sites? when sites.isNotEmpty => sites,
+      _ => allPlacements,
+    };
+    final perSchedule =
+        group == null && _preferencesService.placementSuggestionPerSchedule;
 
     final history = perSchedule
         ? _medicationIntakeProvider.getTakenIntakesDescForSchedule(scheduleId)
         : _medicationIntakeProvider.takenIntakesSortedDesc;
 
-    DateTime lastUsed(Placement placement) {
-      return history
-              .firstWhereOrNull(
-                (intake) => intake.placements.contains(placement),
-              )
-              ?.takenDateTime ??
-          DateTime.fromMillisecondsSinceEpoch(0);
-    }
+    final lastIntakes = history.lastByPlacement;
+    DateTime lastUsed(Placement placement) =>
+        lastIntakes[placement]?.takenDateTime ??
+        DateTime.fromMillisecondsSinceEpoch(0);
 
     final ordered = [...placementsList];
     ordered.sort((a, b) {
@@ -578,8 +587,12 @@ class MedicationIntakeManager {
     return ordered;
   }
 
-  Placement? suggestNextPlacement({required int scheduleId}) =>
-      getOrderedPlacements(scheduleId: scheduleId).firstOrNull;
+  /// @agent claude-opus-5-6
+  Placement? suggestNextPlacement({
+    required int scheduleId,
+    SiteGroup? group,
+  }) =>
+      getOrderedPlacements(scheduleId: scheduleId, group: group).firstOrNull;
 
   InjectionType? suggestInjectionType({required int scheduleId}) {
     final lastIntake =

@@ -7,6 +7,7 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/site_group.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 
 const _day = Duration(days: 1);
@@ -20,6 +21,7 @@ class Regimen {
   final List<ScheduleChange> changes;
   final List<SkippedDose> skippedDoses;
   final Map<int, bool> extraDoses;
+  final SiteGroup? siteGroup;
 
   Regimen(
     this.schedule, {
@@ -27,6 +29,7 @@ class Regimen {
     this.changes = const [],
     this.skippedDoses = const [],
     this.extraDoses = const {},
+    this.siteGroup,
   }) : state = state ?? ScheduleState(scheduleId: schedule.id);
 
   RegimenStatus get status =>

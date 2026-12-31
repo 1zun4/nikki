@@ -37,6 +37,7 @@ import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/schedule_facts_card.dart';
+import 'package:mona/ui/widgets/site_rotation_card.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
@@ -68,6 +69,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late Date _startDate;
   late Date? _endDate;
   late bool _reminderOnly;
+  late int? _siteGroup;
   late final TextEditingController _drawController;
   late PreferencesService _preferencesService;
   late MedicationScheduleProvider _medicationScheduleProvider;
@@ -256,6 +258,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         endDate: () => _endDate,
         reminderOnly: _reminderOnly,
         draw: () => _usesDraw && draw.isNotEmpty ? draw : null,
+        siteGroup: () =>
+            _administrationRoute.usesPlacements ? _siteGroup : null,
       ),
     );
 
@@ -290,6 +294,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     final state = context.regimenOf(widget.schedule).state;
     _endDate = state.endDate;
     _reminderOnly = state.reminderOnly;
+    _siteGroup = state.siteGroup;
     _drawController = TextEditingController(text: state.draw ?? '');
     _nameController = TextEditingController(text: widget.schedule.name);
     _doseController = TextEditingController(
@@ -354,6 +359,13 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             items: esterDropdownMenuItems(),
             onChanged: _onEsterChanged,
             label: t.ester,
+          ),
+        if (_administrationRoute.usesPlacements &&
+            context.readOrNull<ScheduleStateProvider>() != null)
+          SiteRotationCard(
+            route: _administrationRoute,
+            siteGroup: _siteGroup,
+            onChanged: (group) => setState(() => _siteGroup = group),
           ),
         M3ESegmentedColumn(
           padding: EdgeInsets.zero,
