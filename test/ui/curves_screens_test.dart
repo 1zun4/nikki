@@ -342,6 +342,9 @@ void main() {
       await flush(tester);
 
       final [taken, planned] = chartOf(tester).lineBarsData;
+      expect(find.textContaining('The band lies between'), findsNothing);
+      expect(find.textContaining('without a time count from noon'),
+          findsOneWidget);
       final nowX = chartOf(tester).extraLinesData.verticalLines.single.x;
       expect(taken.dashArray, isNull);
       expect(planned.dashArray, isNotNull);
@@ -460,6 +463,7 @@ void main() {
 
       final chart = chartOf(tester);
       final [low, high, _, _] = chart.lineBarsData;
+      expect(find.textContaining('The band lies between'), findsOneWidget);
       expect(low.spots.last.y, closeTo(5 * pow(0.5, 6 / 5), 1e-9));
       expect(high.spots.last.y, closeTo(2.5, 1e-9));
       expect([
