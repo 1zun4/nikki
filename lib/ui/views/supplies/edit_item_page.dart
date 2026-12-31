@@ -42,6 +42,7 @@ class EditItemPage extends StatefulWidget {
   State<EditItemPage> createState() => _EditItemPageState();
 }
 
+/// @agent claude-opus-5-6
 class _EditItemPageState extends State<EditItemPage> {
   late TextEditingController _totalAmountController;
   late TextEditingController _usedAmountController;
@@ -224,8 +225,14 @@ class _EditItemPageState extends State<EditItemPage> {
             unit: _displayUnit,
           )
         : _storedDosePerUnit;
-    final totalDose = dosePerUnit * _totalAmountController.text.toDecimal;
-    final usedDose = dosePerUnit * _usedAmountController.text.toDecimal;
+    final item = widget.item;
+    Decimal doseIn(TextEditingController controller, Decimal before) =>
+        dosePerUnit == item.dosePerUnit &&
+                controller.text == item.getAmount(before).toString()
+            ? before
+            : dosePerUnit * controller.text.toDecimal;
+    final totalDose = doseIn(_totalAmountController, item.totalDose);
+    final usedDose = doseIn(_usedAmountController, item.usedDose);
 
     final updatedItem = widget.item.copyWith(
       name: _nameController.text,

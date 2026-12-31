@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
@@ -255,6 +256,33 @@ void main() {
     await tester.pump();
     expect(find.text('500'), findsOneWidget);
     expect(find.text('µg'), findsWidgets);
+  });
+
+  testWidgets('saving a supply without a change changes nothing in its row',
+      (tester) async {
+    final item = supply.copyWith(
+      totalDose: Decimal.parse('10'),
+      usedDose: Decimal.parse('2'),
+      dosePerUnit: Decimal.parse('3.809523809523809523'),
+    );
+    Future<List<Map<String, Object?>>> rows() async =>
+        (await tester.runAsync(() => db.query('supply_items')))!;
+    await tester.runAsync(() => supplyProvider.updateItem(item));
+    final before = await rows();
+    await tester.pumpWidget(wrap(const SizedBox()));
+    Navigator.of(tester.element(find.byType(SizedBox).first)).push(
+      MaterialPageRoute<void>(builder: (_) => EditItemPage(item: item)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.runAsync(() async {
+      await tester.tap(find.byIcon(Symbols.save_rounded));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.byType(EditItemPage), findsNothing);
+    expect(await rows(), before);
   });
 
   testWidgets('MealTimingPicker never preselects an option', (tester) async {
