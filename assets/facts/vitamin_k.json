@@ -10,6 +10,7 @@
         "vitamin k1",
         "vitamin k2"
       ],
+      "aspect": "taking",
       "label": {
         "en": "Vitamin K and fat",
         "de": "Vitamin K und Fett"
@@ -51,6 +52,7 @@
         "vitamin k1",
         "vitamin k2"
       ],
+      "aspect": "warnings",
       "label": {
         "en": "Vitamin K and warfarin",
         "de": "Vitamin K und Warfarin"
@@ -75,6 +77,35 @@
           "doi": "10.2903/j.efsa.2017.4780",
           "quote": "It naturally occurs in food as phylloquinone (vitamin K1) and menaquinones (vitamin K2). […] Another cross‐over study in the same paper (n = 12), which used the vitamin K γ‐carboxylation antagonist acenocoumarol with weekly‐increasing oral doses of either phylloquinone or MK‐7 as supplements (0–500 and 0–285 μg/day, respectively, with a wash‐out period of 2 weeks), showed that MK‐7 was about 2.5 times more potent than phylloquinone to counter‐act the effect of acenocoumarol (i.e. 130 vs 315 μg/day, respectively, to obtain a comparable effect).",
           "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_k1_half_life",
+      "compounds": [
+        "vitamin k1"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of vitamin K1",
+        "de": "Halbwertszeit von Vitamin K1"
+      },
+      "text": {
+        "en": "Measured after 10 mg into a vein: The terminal half-life of vitamin K1 was 1.7 hours in people taking warfarin, similar to healthy people.",
+        "de": "Gemessen nach 10 mg in eine Vene: Die terminale Halbwertszeit von Vitamin K1 betrug bei Menschen, die Warfarin nahmen, 1,7 Stunden, ähnlich wie bei Gesunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "People on warfarin, 10 mg into a vein",
+            "de": "Menschen mit Warfarin, 10 mg in eine Vene"
+          },
+          "pmid": "4091996",
+          "doi": "10.1111/j.1365-2125.1985.tb05123.x",
+          "quote": "a single intravenous dose of vitamin K1 (10 mg) was studied in eleven patients on daily warfarin therapy. The pharmacokinetics of vitamin K1 in patients were similar to those reported previously in healthy volunteers, terminal half-life 1.7 h.",
+          "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
       ]

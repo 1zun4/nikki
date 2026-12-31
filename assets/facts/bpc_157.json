@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "BPC-157",
+    "de": "BPC-157"
+  },
+  "facts": [
+    {
+      "id": "bpc_157_half_life",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of BPC-157",
+        "de": "Halbwertszeit von BPC-157"
+      },
+      "text": {
+        "en": "A review of 36 studies, 35 of them not in humans, gives a half-life of less than 30 minutes for BPC-157. Its summary does not say in whom this was measured.",
+        "de": "Eine Übersicht von 36 Studien, davon 35 nicht am Menschen, nennt eine Halbwertszeit von weniger als 30 Minuten für BPC-157. Ihre Zusammenfassung sagt nicht, bei wem das gemessen wurde."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "40756949",
+          "doi": "10.1177/15563316251355551",
+          "quote": "36 studies were included (35 preclinical studies, 1 clinical study). […] BPC-157 is metabolized in the liver, with a half-life of less than 30 minutes, and is cleared by the kidneys.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

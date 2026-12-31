@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "HCG",
+    "de": "HCG"
+  },
+  "facts": [
+    {
+      "id": "hcg_half_life",
+      "compounds": [
+        "hcg"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of HCG",
+        "de": "Halbwertszeit von HCG"
+      },
+      "text": {
+        "en": "Measured into a vein: In 9 healthy women, the HCG in two hormone preparations had a half-life of 14.8 and 12.11 hours.",
+        "de": "Gemessen in eine Vene: Das HCG in zwei Hormonpräparaten hatte bei 9 gesunden Frauen eine Halbwertszeit von 14,8 und 12,11 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "9 healthy women",
+            "de": "9 gesunde Frauen"
+          },
+          "pmid": "7593498",
+          "doi": "10.1093/humrep/10.6.1367",
+          "quote": "A randomized study was performed in nine healthy women, to investigate pharmacokinetic parameters and bioequivalence of two human menopausal gonadotrophin preparations after i.v. administration. […] The AUC and half-life of HCG were 153.7 IU h/l and 14.80 h for Humegon, and 134.1 IU h/l and 12.11 h for Pergonal.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

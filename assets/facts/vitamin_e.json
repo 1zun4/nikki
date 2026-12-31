@@ -34,6 +34,7 @@
       "compounds": [
         "vitamin e"
       ],
+      "aspect": "taking",
       "label": {
         "en": "Vitamin E and fat",
         "de": "Vitamin E und Fett"
@@ -88,6 +89,31 @@
               "checkedOn": "2026-12-31"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "vitamin_e_half_life",
+      "compounds": [
+        "vitamin e"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of vitamin E",
+        "de": "Halbwertszeit von Vitamin E"
+      },
+      "text": {
+        "en": "According to a review, the half-life of natural vitamin E (RRR-alpha-tocopherol) is 81 hours, that of the synthetic form (all-rac) 73 hours.",
+        "de": "Laut einer Übersicht beträgt die Halbwertszeit von natürlichem Vitamin E (RRR-Alpha-Tocopherol) 81 Stunden, die der synthetischen Form (all-rac) 73 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "12739983",
+          "doi": "10.2165/00003088-200342050-00003",
+          "quote": "Elimination of alpha-tocopherol takes several days with a t((1/2)) of 81 and 73 hours for R,R,R-alpha-tocopherol and all-rac-alpha-tocopherol, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
         }
       ]
     }

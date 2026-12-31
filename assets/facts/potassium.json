@@ -12,6 +12,7 @@
       "alongside": [
         "potassium"
       ],
+      "aspect": "warnings",
       "label": {
         "en": "Potassium and spironolactone",
         "de": "Kalium und Spironolacton"
@@ -36,6 +37,7 @@
       "compounds": [
         "potassium"
       ],
+      "aspect": "taking",
       "label": {
         "en": "Potassium and meals",
         "de": "Kalium und Mahlzeiten"

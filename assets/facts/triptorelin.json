@@ -1,0 +1,38 @@
+{
+  "title": {
+    "en": "Triptorelin (Decapeptyl)",
+    "de": "Triptorelin (Decapeptyl)"
+  },
+  "facts": [
+    {
+      "id": "triptorelin_half_life",
+      "compounds": [
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of triptorelin",
+        "de": "Halbwertszeit von Triptorelin"
+      },
+      "text": {
+        "en": "Measured after 0.5 mg into a vein, not after a depot: In 6 healthy men, the half-life of triptorelin was 2.8 hours. In men with impaired kidneys or liver, it was 6.6 to 7.7 hours.",
+        "de": "Gemessen nach 0,5 mg in eine Vene, nicht nach einem Depot: Bei 6 gesunden Männern betrug die Halbwertszeit von Triptorelin 2,8 Stunden. Bei Männern mit geschwächten Nieren oder geschwächter Leber waren es 6,6 bis 7,7 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "4 groups of 6 men",
+            "de": "4 Gruppen mit je 6 Männern"
+          },
+          "pmid": "9354307",
+          "doi": "10.1046/j.1365-2125.1997.t01-1-00592.x",
+          "quote": "a single i.v. bolus dose of 0.5 mg triptorelin acetate in four groups of six male subjects; namely in healthy subjects (Group I), in patients with varying degrees of renal insufficiency (Groups II and III), and in patients with hepatic insufficiency (Group IV). […] (geometric mean t(1/2, z): 6.6 h, 7.7 h and 7.6 h for Groups II, III and IV, respectively), but significantly longer than in healthy volunteers (2.8 h for Group I).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

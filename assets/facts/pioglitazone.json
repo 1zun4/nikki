@@ -1,0 +1,51 @@
+{
+  "title": {
+    "en": "Pioglitazone",
+    "de": "Pioglitazon"
+  },
+  "facts": [
+    {
+      "id": "pioglitazone_half_life",
+      "compounds": [
+        "pioglitazone"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of pioglitazone",
+        "de": "Halbwertszeit von Pioglitazon"
+      },
+      "text": {
+        "en": "The average half-life of pioglitazone is 3 to 7 hours, that of its breakdown products M-III and M-IV 16 to 24 hours.",
+        "de": "Die mittlere Halbwertszeit von Pioglitazon beträgt 3 bis 7 Stunden, die seiner Abbauprodukte M-III und M-IV 16 bis 24 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Pioglitazone (USA)",
+          "setId": "060e3169-46a7-419d-9acc-05586cb2406b",
+          "quote": "The mean serum half-life (t1/2) of pioglitazone and its metabolites (M-III and M-IV) range from three to seven hours and 16 to 24 hours, respectively.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a study of interactions in the same label, it was 8.3 hours, and 22.7 hours together with gemfibrozil.",
+            "de": "In einer Untersuchung zu Wechselwirkungen in derselben Packungsbeilage waren es 8,3 Stunden und zusammen mit Gemfibrozil 22,7 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Pioglitazone (USA)",
+              "setId": "060e3169-46a7-419d-9acc-05586cb2406b",
+              "quote": "The half-life of pioglitazone increased from 8.3 hours to 22.7 hours in the presence of gemfibrozil",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

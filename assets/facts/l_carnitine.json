@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "L-carnitine",
+    "de": "L-Carnitin"
+  },
+  "facts": [
+    {
+      "id": "l_carnitine_half_life",
+      "compounds": [
+        "l-carnitine"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of L-carnitine",
+        "de": "Halbwertszeit von L-Carnitin"
+      },
+      "text": {
+        "en": "After a single dose into a vein, the terminal half-life of L-carnitine was 17.4 hours on average. The carnitine the body already had was not subtracted.",
+        "de": "Nach einer einzelnen Dosis in eine Vene betrug die terminale Halbwertszeit von L-Carnitin im Mittel 17,4 Stunden. Das körpereigene Carnitin wurde dabei nicht abgezogen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Levocarnitine (USA)",
+          "setId": "05ab18c1-fb01-48fa-8f05-0200bb8a5edf",
+          "quote": "Following a single i.v. administration, approximately 76% of the levocarnitine dose was excreted in the urine during the 0-24h interval. Using plasma concentrations uncorrected for endogenous levocarnitine, the mean distribution half-life was 0.585 hours and the mean apparent terminal elimination half-life was 17.4 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

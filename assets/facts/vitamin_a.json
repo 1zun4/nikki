@@ -35,6 +35,7 @@
       "compounds": [
         "beta-carotene"
       ],
+      "aspect": "taking",
       "label": {
         "en": "Beta-carotene and fat",
         "de": "Beta-Carotin und Fett"
@@ -88,6 +89,7 @@
       "alongside": [
         "vitamin a"
       ],
+      "aspect": "warnings",
       "label": {
         "en": "Vitamin A and isotretinoin",
         "de": "Vitamin A und Isotretinoin"
@@ -103,6 +105,31 @@
           "setId": "0114567b-3bac-490d-b9eb-03a6c5d90935",
           "quote": "Because of the relationship of isotretinoin capsules to vitamin A, patients should be advised against taking vitamin supplements containing vitamin A to avoid additive toxic effects.",
           "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "beta_carotene_half_life",
+      "compounds": [
+        "beta-carotene"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of beta-carotene",
+        "de": "Halbwertszeit von Beta-Carotin"
+      },
+      "text": {
+        "en": "According to a review, the half-life of beta-carotene is 5 to 7 days.",
+        "de": "Laut einer Übersicht beträgt die Halbwertszeit von Beta-Carotin 5 bis 7 Tage."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "12739983",
+          "doi": "10.2165/00003088-200342050-00003",
+          "quote": "Elimination of carotenoids takes several days with a t((1/2)) of 5-7 and 2-3 days for beta-carotene and lycopene, respectively.",
+          "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
       ]

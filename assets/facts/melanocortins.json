@@ -1,0 +1,91 @@
+{
+  "title": {
+    "en": "Bremelanotide, setmelanotide and melanotan I",
+    "de": "Bremelanotid, Setmelanotid und Melanotan I"
+  },
+  "facts": [
+    {
+      "id": "bremelanotide_half_life",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 2.7,
+        "unit": "hours"
+      },
+      "label": {
+        "en": "Half-life of bremelanotide",
+        "de": "Halbwertszeit von Bremelanotid"
+      },
+      "text": {
+        "en": "After a single injection under the skin, the average terminal half-life of bremelanotide is about 2.7 hours, with a range from 1.9 to 4 hours.",
+        "de": "Nach einer einzelnen Spritze unter die Haut beträgt die mittlere terminale Halbwertszeit von Bremelanotid etwa 2,7 Stunden, mit einer Spanne von 1,9 bis 4 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Following a single subcutaneous administration of VYLEESI, mean terminal half-life of bremelanotide is approximately 2.7 hours (range: 1.9– 4.0 hours)",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "setmelanotide_half_life",
+      "compounds": [
+        "setmelanotide"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 11,
+        "unit": "hours"
+      },
+      "label": {
+        "en": "Half-life of setmelanotide",
+        "de": "Halbwertszeit von Setmelanotid"
+      },
+      "text": {
+        "en": "Injected under the skin once a day, setmelanotide has an effective half-life of about 11 hours.",
+        "de": "Einmal täglich unter die Haut gespritzt hat Setmelanotid eine effektive Halbwertszeit von etwa 11 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Imcivree (USA)",
+          "setId": "70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+          "quote": "subcutaneous administration of IMCIVREE 3 mg once daily was estimated to be 75.2 L. […] The effective elimination half-life (t½) of setmelanotide was approximately 11 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_half_life",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of melanotan I",
+        "de": "Halbwertszeit von Melanotan I"
+      },
+      "text": {
+        "en": "From an implant under the skin that releases it slowly, melanotan I (afamelanotide) has a half-life of about 15 hours.",
+        "de": "Aus einem Implantat unter der Haut, das es langsam abgibt, hat Melanotan I (Afamelanotid) eine Halbwertszeit von etwa 15 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "The apparent half-life of afamelanotide is approximately 15 hr when administered subcutaneously in a controlled release implant.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

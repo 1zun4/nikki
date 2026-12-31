@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Spironolactone",
+    "de": "Spironolacton"
+  },
+  "facts": [
+    {
+      "id": "spironolactone_half_life",
+      "compounds": [
+        "spironolactone"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 1.4,
+        "unit": "hours"
+      },
+      "label": {
+        "en": "Half-life of spironolactone",
+        "de": "Halbwertszeit von Spironolacton"
+      },
+      "text": {
+        "en": "The half-life of spironolactone itself is 1.4 hours on average. Its breakdown products stay longer: 13.8 to 16.5 hours.",
+        "de": "Die Halbwertszeit von Spironolacton selbst beträgt im Mittel 1,4 Stunden. Seine Abbauprodukte bleiben länger: 13,8 bis 16,5 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Spironolactone (USA)",
+          "setId": "0347c155-4164-46bb-a554-2d5b96489b6f",
+          "quote": "The mean half-life of spironolactone is 1.4 hour. The mean half-life values of its metabolites including canrenone, 7-α-(thiomethyl) spirolactone (TMS), and 6-ß-hydroxy-7-α-(thiomethyl) spirolactone (HTMS) are 16.5, 13.8, and 15 hours, respectively.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

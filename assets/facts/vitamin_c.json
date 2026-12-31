@@ -9,6 +9,7 @@
       "compounds": [
         "vitamin c"
       ],
+      "aspect": "taking",
       "label": {
         "en": "Vitamin C single dose",
         "de": "Vitamin C Einzeldosis"
@@ -27,6 +28,42 @@
           "pmid": "8623000",
           "doi": "10.1073/pnas.93.8.3704",
           "quote": "Seven healthy volunteers were hospitalized for 4-6 months […] Bioavailability was complete for 200 mg of vitamin C as a single dose. […] At single doses of 500 mg and higher, bioavailability declined and the absorbed amount was excreted.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_c_half_life",
+      "compounds": [
+        "vitamin c"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of vitamin C",
+        "de": "Halbwertszeit von Vitamin C"
+      },
+      "text": {
+        "en": "A review gives a half-life of 10 hours for vitamin C. It is not the same for everyone: In a study with 14 younger and 14 older women, it was longer after 3 weeks with 500 mg a day than after weeks with little vitamin C.",
+        "de": "Eine Übersicht nennt für Vitamin C eine Halbwertszeit von 10 Stunden. Sie ist nicht immer gleich: In einer Studie mit 14 jüngeren und 14 älteren Frauen war sie nach 3 Wochen mit 500 mg am Tag länger als nach Wochen mit wenig Vitamin C."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "12739983",
+          "doi": "10.2165/00003088-200342050-00003",
+          "quote": "Vitamin C is not protein-bound and is eliminated with an elimination half-life (t((1/2))) of 10 hours.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "14 younger and 14 older women",
+            "de": "14 jüngere und 14 ältere Frauen"
+          },
+          "pmid": "2387280",
+          "quote": "in a group of fourteen healthy young women whose age was 26.0 +/- 2.8 years (mean +/- s.d.), and in a group of fourteen healthy elderly women aged 68.1 +/- 2.6 years. […] a 'depleted' state which was achieved by 4-5 weeks on a vitamin C-restricted diet of less than 10 mg/d and a 'supplemented' state in which the subjects were given daily doses of 500 mg of vitamin C for 3 weeks. […] The elimination half-life (t 1/2, Ke) was significantly longer in supplemented subjects.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
