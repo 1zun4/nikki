@@ -267,8 +267,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "Because these medicines slow stomach emptying, the US labels warn of rare cases of stomach contents entering the lungs under anesthesia or deep sedation, even after fasting. Tell doctors before planned procedures.",
-        "de": "Weil diese Mittel die Magenentleerung verzögern, warnen US-Fachinformationen vor seltenen Fällen von Mageninhalt in der Lunge in Narkose oder tiefer Sedierung, auch nach Fasten. Eingriffe vorher angeben."
+        "en": "Because these medicines slow stomach emptying, the US labels warn of rare cases in which stomach contents got into the lungs under anesthesia or deep sedation, even after fasting. They say to tell doctors before a planned procedure.",
+        "de": "Weil diese Mittel die Magenentleerung verzögern, warnen die US-Fachinformationen vor seltenen Fällen, in denen in Narkose oder tiefer Sedierung Mageninhalt in die Lunge kam, auch nach Fasten. Sie sagen, geplante Eingriffe vorher anzusprechen."
       },
       "sources": [
         {
@@ -662,8 +662,8 @@
       ],
       "aspect": "taking",
       "text": {
-        "en": "A multi-dose pen (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) is for one person only. Never share it, even with a new needle, because blood-borne infections can pass between people.",
-        "de": "Ein Mehrdosis-Pen (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) ist nur für eine Person. Auch mit neuer Nadel darf er nie geteilt werden, da Infektionen über das Blut übertragen werden können."
+        "en": "The US labels say that a pen with several doses (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) is for one person only, also with a new needle, because infections can pass through blood.",
+        "de": "Laut US-Fachinformationen ist ein Pen mit mehreren Dosen (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) nur für eine Person, auch mit neuer Nadel, weil Infektionen über Blut übertragen werden können."
       },
       "sources": [
         {
