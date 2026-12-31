@@ -155,6 +155,54 @@ void main() {
     );
   });
 
+  test('a past day is judged by the rule it had', () {
+    final before =
+        _schedule(const DailySchedule(intakeTimes: [_eight, _evening]));
+    final change = ScheduleChange(
+      before: before,
+      dateTime: DateTime(2026, 6, 4, 6),
+      status: RegimenStatus.active,
+    );
+    final evenings = [
+      for (final day in [1, 3]) _taken(_june(day), time: _evening),
+    ];
+    expect(
+      _shining([
+        (
+          Regimen(_schedule(_daily), changes: [change]),
+          [
+            ..._takenOn([1, 2, 3, 4, 5]),
+            ...evenings
+          ],
+        ),
+      ]),
+      {1: 1, 3: 1, 4: 2, 5: 3},
+    );
+  });
+
+  test('a run crosses the 29th of February and the turn of the year', () {
+    for (final start in [
+      Date(year: 2028, month: 2, day: 27),
+      Date(year: 2027, month: 12, day: 30),
+    ]) {
+      final days = [
+        for (var i = 0; i < 4; i++) start.add(Duration(days: i)),
+      ];
+      final stars = withClock(
+        Clock.fixed(DateTime(2028, 6, 1, 12)),
+        () => NightSky.of([
+          DoseHistory(
+            Regimen(_schedule(_daily, start: start)),
+            [for (final day in days) _taken(day)],
+          ),
+        ]).stars,
+      );
+      expect(stars, [for (final (i, day) in days.indexed) Star(day, i + 1)]);
+      expect([for (final star in stars) '${star.date}'.substring(5, 10)],
+          anyOf(contains('02-29'), contains('01-01')));
+    }
+  });
+
   test('an ended schedule keeps its stars and darkens no later day', () {
     final ended = _schedule(_daily);
     expect(

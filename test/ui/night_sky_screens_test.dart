@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
@@ -394,6 +395,76 @@ void main() {
             .onPressed,
         isNull,
       );
+    });
+  });
+
+  testWidgets('a small diary at the edges of two seasons, counted by hand',
+      (tester) async {
+    sized(tester, const Size(412, 1400));
+    await at(DateTime(2026, 8, 20, 12), () async {
+      MedicationIntake loose(int id, DateTime taken) => MedicationIntake(
+            id: id,
+            scheduleId: null,
+            takenDateTime: taken.toUtc(),
+            takenTimeZone: 'Europe/Paris',
+            takenDose: mg('100'),
+            molecule: _vitamin,
+            administrationRoute: AdministrationRoute.oral,
+            dosingBasis: DosingBasis.mass,
+          );
+      Measurement weight(DateTime time, double value, String unit) =>
+          Measurement(
+            time: time,
+            kind: MeasurementKind.weight,
+            value: value,
+            unit: unit,
+          );
+      await tester.runAsync(() async {
+        await intakes.addAll([
+          loose(1, DateTime(2026, 6, 1, 3, 59)),
+          loose(2, DateTime(2026, 6, 1, 4)),
+          loose(3, DateTime(2026, 7, 9, 8)),
+        ]);
+        await measurements.addAll([
+          weight(DateTime(2026, 5, 31, 23, 59), 74, 'kg'),
+          weight(DateTime(2026, 6, 1, 0, 30), 160, 'lb'),
+          weight(DateTime(2026, 7, 9, 7), 72, 'kg'),
+          weight(DateTime(2026, 7, 9, 21), 73, 'kg'),
+        ]);
+        await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+        preferences.selectPerson(7);
+        await intakes.add(loose(4, DateTime(2026, 6, 2, 8)));
+        await measurements.add(weight(DateTime(2026, 6, 2, 7), 90, 'kg'));
+      });
+      addTearDown(() => preferences.selectPerson(yourself));
+
+      Finder line(String tile, String text) => find.descendant(
+          of: find.byKey(ValueKey(tile)), matching: find.text(text));
+
+      await tester.pumpWidget(wrap(const RecapPage()));
+      await tester.pumpAndSettle();
+      expect(line('recapDoses', '1'), findsOneWidget);
+      expect(line('recapWeight', 'Jun 2: 90.0 kg'), findsOneWidget);
+
+      preferences.selectPerson(yourself);
+      await tester.runAsync(() async {
+        await intakes.fetchIntakes();
+        await measurements.fetchMeasurements();
+      });
+      await tester.pumpAndSettle();
+      expect(line('recapDoses', '2'), findsOneWidget);
+      expect(line('recapWeight', 'Jun 1: 72.6 kg\nJul 9: 72.5 kg'),
+          findsOneWidget);
+
+      await tester.runAsync(() => preferences.setWeightUnit(WeightUnit.lb));
+      await tester.pumpAndSettle();
+      expect(line('recapWeight', 'Jun 1: 160.0 lb\nJul 9: 159.8 lb'),
+          findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('previousSeason')));
+      await tester.pumpAndSettle();
+      expect(line('recapDoses', '1'), findsOneWidget);
+      expect(line('recapWeight', 'May 31: 163.1 lb'), findsOneWidget);
     });
   });
 
