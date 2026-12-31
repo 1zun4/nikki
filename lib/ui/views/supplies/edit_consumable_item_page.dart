@@ -72,7 +72,8 @@ class _EditItemPageState extends State<EditItemPage> {
 
     if (confirmed == true) {
       if (!mounted) return;
-      _supplyItemProvider.deleteItem(widget.item);
+      await _supplyItemProvider.deleteItem(widget.item);
+      if (!mounted) return;
       Navigator.of(context).pop();
     }
   }

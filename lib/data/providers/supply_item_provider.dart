@@ -292,8 +292,8 @@ class SupplyItemProvider extends ChangeNotifier {
     try {
       return await change(VialStore(await repository.database));
     } finally {
-      await _fileStore?.sweep();
       await fetchItems();
+      await _fileStore?.sweep();
     }
   }
 
@@ -345,8 +345,8 @@ class SupplyItemProvider extends ChangeNotifier {
 
   Future<void> deleteItem(SupplyItem item) async {
     await repository.delete(item.id);
-    await _fileStore?.sweep();
     await fetchItems();
+    await _fileStore?.sweep();
   }
 
   Future<SupplyItem> add(SupplyItem supplyItem) async {
