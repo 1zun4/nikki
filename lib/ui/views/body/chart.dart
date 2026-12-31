@@ -183,6 +183,7 @@ class BodyChartSeries {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class BodyLineChart extends StatelessWidget {
   final List<BodyChartSeries> series;
   final List<({double y, Color color, ChartLineStyle style})> referenceLines;
@@ -231,7 +232,10 @@ class BodyLineChart extends StatelessWidget {
       clampMinZero: clampMinZero,
     );
     final yDecimals = interval < 1.0 ? 1 : 0;
-    final xInterval = math.max(1.0, (maxX / 4).ceilToDouble());
+    final textScale =
+        math.min(MediaQuery.textScalerOf(context).scale(10) / 10, 1.3);
+    final xInterval =
+        math.max(1.0, (maxX / (textScale > 1.1 ? 2 : 4)).ceilToDouble());
     final longSpan = origin != null && maxX > 300;
     final xDateFormat =
         longSpan ? DateFormat.yMMM(locale) : DateFormat.MMMd(locale);
@@ -271,7 +275,7 @@ class BodyLineChart extends StatelessWidget {
               leftTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 44,
+                  reservedSize: 44 * textScale,
                   interval: interval,
                   getTitlesWidget: (v, meta) {
                     if (!_isAligned(v, minY, interval)) {
@@ -282,6 +286,7 @@ class BodyLineChart extends StatelessWidget {
                       child: Text(
                         formatDecimal(v, locale, decimals: yDecimals),
                         style: theme.textTheme.labelSmall,
+                        textScaler: TextScaler.linear(textScale),
                       ),
                     );
                   },
@@ -290,14 +295,14 @@ class BodyLineChart extends StatelessWidget {
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 28,
+                  reservedSize: 28 * textScale,
                   interval: xInterval,
                   getTitlesWidget: (v, meta) {
                     final isEdge = (v - meta.max).abs() < 1e-6;
                     if (isEdge &&
                         meta.max > 0 &&
                         (meta.max % xInterval) > 0 &&
-                        (meta.max % xInterval) < xInterval * 0.45) {
+                        (meta.max % xInterval) < xInterval * 0.9) {
                       return const SizedBox.shrink();
                     }
                     final text = origin != null
@@ -307,7 +312,11 @@ class BodyLineChart extends StatelessWidget {
                         : t.bodyWeekTick(week: v.round());
                     return SideTitleWidget(
                       meta: meta,
-                      child: Text(text, style: theme.textTheme.labelSmall),
+                      child: Text(
+                        text,
+                        style: theme.textTheme.labelSmall,
+                        textScaler: TextScaler.linear(textScale),
+                      ),
                     );
                   },
                 ),
