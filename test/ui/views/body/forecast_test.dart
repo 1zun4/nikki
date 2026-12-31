@@ -235,8 +235,7 @@ void main() {
     expect(find.textContaining('Ziel 145,5 lb'), findsNWidgets(2));
     expect(find.textContaining('kg'), findsNothing);
     expect(find.textContaining(RegExp(r'\d\.\d (lb|kcal)')), findsNothing);
-    expect(valuesIn(tester, 'Dein Plan: Gewicht').first,
-        '148,6 – 150,6 lb');
+    expect(valuesIn(tester, 'Dein Plan: Gewicht').first, '148,6 – 150,6 lb');
     for (final series
         in tester.widget<BodyLineChart>(find.byType(BodyLineChart)).series) {
       expect(series.unit, 'lb');
