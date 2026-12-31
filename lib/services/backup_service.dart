@@ -89,14 +89,20 @@ class BackupService {
     return result.status == ShareResultStatus.success;
   }
 
-  static Future<Uint8List?> pickFile() async {
+  static Future<Uint8List?> pickFile({bool includeCsv = false}) async {
     const jsonGroup = XTypeGroup(
       label: 'JSON',
       extensions: ['json'],
       uniformTypeIdentifiers: ['public.json'],
     );
+    const csvGroup = XTypeGroup(
+      label: 'CSV',
+      extensions: ['csv'],
+      uniformTypeIdentifiers: ['public.comma-separated-values-text'],
+    );
     final file = await openFile(
-      acceptedTypeGroups: isAndroid ? const [] : const [jsonGroup],
+      acceptedTypeGroups:
+          isAndroid ? const [] : [jsonGroup, if (includeCsv) csvGroup],
     );
     return file?.readAsBytes();
   }

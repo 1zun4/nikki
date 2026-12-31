@@ -3,12 +3,14 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/import/measurements_csv.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
 import 'package:mona/ui/widgets/backup_folder_dialog.dart';
@@ -40,11 +42,35 @@ class _DataManagementState extends State<DataManagement> {
   }
 
   Future<void> _import() async {
-    final file = await BackupService.pickFile();
+    final file = await BackupService.pickFile(includeCsv: true);
     if (file == null || !mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (context) => ImportPage(file)),
     );
+  }
+
+  Future<void> _exportMeasurementsCsv() async {
+    MeasurementProvider? provider;
+    try {
+      provider = context.read<MeasurementProvider>();
+    } on ProviderNotFoundException {
+      provider = null;
+    }
+    final items = provider?.measurements ?? const [];
+    if (items.isEmpty) {
+      _say(t.exportMeasurementsCsvEmpty);
+      return;
+    }
+    try {
+      final box = context.findRenderObject() as RenderBox?;
+      final origin =
+          box != null ? box.localToGlobal(Offset.zero) & box.size : null;
+      if (await shareMeasurementsCsv(items, sharePositionOrigin: origin)) {
+        _say(t.exportMeasurementsCsvDone);
+      }
+    } catch (e) {
+      _say(t.exportFailed(error: e));
+    }
   }
 
   Future<void> _backUp() async {
@@ -141,6 +167,13 @@ class _DataManagementState extends State<DataManagement> {
           subtitle: t.backUpDescription,
           trailing: const Icon(Symbols.upload_rounded),
           onTap: _backUp,
+        ),
+        TappableListTile(
+          key: const ValueKey('exportMeasurementsCsvTile'),
+          title: t.exportMeasurementsCsv,
+          subtitle: t.exportMeasurementsCsvDescription,
+          trailing: const Icon(Symbols.table_view_rounded),
+          onTap: _exportMeasurementsCsv,
         ),
         TappableListTile(
           key: const ValueKey('restoreTile'),

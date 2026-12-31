@@ -1,0 +1,178 @@
+import 'package:mona/data/model/body_units.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/util/ids.dart';
+
+/// @agent gemini-4-neon
+enum MeasurementKind {
+  weight('weight'),
+  fatPct('fat_pct'),
+  muscle('muscle'),
+  waterPct('water_pct'),
+  visceralFat('visceral_fat'),
+  bone('bone'),
+  bust('bust'),
+  underBust('under_bust'),
+  waistNavel('waist_navel'),
+  waistNarrowest('waist_narrowest'),
+  waistWho('waist_who'),
+  hip('hip'),
+  thigh('thigh'),
+  arm('arm'),
+  neck('neck');
+
+  final String dbName;
+
+  const MeasurementKind(this.dbName);
+
+  bool get isTape => switch (this) {
+        MeasurementKind.bust ||
+        MeasurementKind.underBust ||
+        MeasurementKind.waistNavel ||
+        MeasurementKind.waistNarrowest ||
+        MeasurementKind.waistWho ||
+        MeasurementKind.hip ||
+        MeasurementKind.thigh ||
+        MeasurementKind.arm ||
+        MeasurementKind.neck =>
+          true,
+        _ => false,
+      };
+
+  bool get isScaleValue => switch (this) {
+        MeasurementKind.fatPct ||
+        MeasurementKind.muscle ||
+        MeasurementKind.waterPct ||
+        MeasurementKind.visceralFat ||
+        MeasurementKind.bone =>
+          true,
+        _ => false,
+      };
+
+  bool get isMass =>
+      this == MeasurementKind.weight || this == MeasurementKind.bone;
+
+  bool get isPercentage =>
+      this == MeasurementKind.fatPct || this == MeasurementKind.waterPct;
+
+  static MeasurementKind? fromDbName(String raw) {
+    for (final kind in values) {
+      if (kind.dbName == raw) return kind;
+    }
+    return null;
+  }
+
+  static const tapeKinds = [
+    MeasurementKind.bust,
+    MeasurementKind.underBust,
+    MeasurementKind.waistNavel,
+    MeasurementKind.waistNarrowest,
+    MeasurementKind.waistWho,
+    MeasurementKind.hip,
+    MeasurementKind.thigh,
+    MeasurementKind.arm,
+    MeasurementKind.neck,
+  ];
+}
+
+/// @agent gemini-4-neon
+class Measurement {
+  final int id;
+  final DateTime time;
+  final MeasurementKind kind;
+  final double value;
+  final String unit;
+  final String source;
+  final String? key;
+
+  Measurement({
+    int? id,
+    required DateTime time,
+    required this.kind,
+    required this.value,
+    required this.unit,
+    this.source = 'manual',
+    this.key,
+  })  : id = id ?? randomId(),
+        time = time.isUtc ? time.toLocal() : time;
+
+  Date get calendarDay =>
+      Date(year: time.year, month: time.month, day: time.day);
+
+  double get valueInKg {
+    final parsed = WeightUnit.parse(unit);
+    if (parsed != null) return parsed.toKg(value);
+    return value;
+  }
+
+  double get valueInCm {
+    final parsed = LengthUnit.parse(unit);
+    if (parsed != null) return parsed.toCm(value);
+    return value;
+  }
+
+  double weightIn(WeightUnit target) => target.fromKg(valueInKg);
+
+  double lengthIn(LengthUnit target) => target.fromCm(valueInCm);
+
+  Measurement copyWith({
+    int? id,
+    DateTime? time,
+    MeasurementKind? kind,
+    double? value,
+    String? unit,
+    String? source,
+    String? key,
+  }) =>
+      Measurement(
+        id: id ?? this.id,
+        time: time ?? this.time,
+        kind: kind ?? this.kind,
+        value: value ?? this.value,
+        unit: unit ?? this.unit,
+        source: source ?? this.source,
+        key: key ?? this.key,
+      );
+
+  Map<String, Object?> toMap() => {
+        'id': id,
+        'time': time.toIso8601String(),
+        'kind': kind.dbName,
+        'value': value,
+        'unit': unit,
+        'source': source,
+        'key': key,
+      };
+
+  factory Measurement.fromMap(Map<String, Object?> map) {
+    final kindRaw = map['kind'] as String;
+    final kind = MeasurementKind.fromDbName(kindRaw);
+    if (kind == null) {
+      throw FormatException('unknown measurement kind: $kindRaw');
+    }
+    final parsedTime = DateTime.parse(map['time'] as String);
+    return Measurement(
+      id: map['id'] as int,
+      time: parsedTime.isUtc ? parsedTime.toLocal() : parsedTime,
+      kind: kind,
+      value: (map['value'] as num).toDouble(),
+      unit: map['unit'] as String,
+      source: map['source'] as String,
+      key: map['key'] as String?,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Measurement &&
+          id == other.id &&
+          time == other.time &&
+          kind == other.kind &&
+          value == other.value &&
+          unit == other.unit &&
+          source == other.source &&
+          key == other.key;
+
+  @override
+  int get hashCode => Object.hash(id, time, kind, value, unit, source, key);
+}

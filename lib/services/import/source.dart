@@ -1,9 +1,11 @@
 import 'dart:typed_data';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 abstract interface class Source {
   String get id;
   String get name;
+  bool get usesDayStart;
 
   Future<Incoming?> read(Uint8List file, {required int dayStart});
 }

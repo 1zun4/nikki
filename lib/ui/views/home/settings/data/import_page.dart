@@ -20,9 +20,7 @@ import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
-import 'package:mona/util/timezone_location.dart';
 import 'package:provider/provider.dart';
-import 'package:timezone/timezone.dart' as tz;
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -191,8 +189,10 @@ class _ImportPageState extends State<ImportPage> {
     final added = preview.added;
     final changed = preview.changed;
     final unknownParts = content.incoming.unknownParts;
-    final hasAnswers = _hrtStart != _preferences.hrtStartDate ||
-        _dayStart != _preferences.logicalDayStart;
+    final asksForSettings = content.source.usesDayStart;
+    final hasAnswers = asksForSettings &&
+        (_hrtStart != _preferences.hrtStartDate ||
+            _dayStart != _preferences.logicalDayStart);
     final isFormValid = added.isNotEmpty || _ticked.isNotEmpty || hasAnswers;
     final hasAllRow = changed.length > 1;
 
@@ -294,43 +294,44 @@ class _ImportPageState extends State<ImportPage> {
                   ),
                 ),
               ],
-              SliverPadding(
-                padding: pagePadding,
-                sliver: SliverToBoxAdapter(
-                  child: _Section(
-                    title: t.importMissing,
-                    children: [
-                      TappableListTile(
-                        key: const ValueKey('importHrtStart'),
-                        title: t.hrtStartDate,
-                        subtitle: switch (_hrtStart) {
-                          final date? => date.format(preview.format),
-                          null => t.hrtStartDateDefault,
-                        },
-                        trailing: _hrtStart == null
-                            ? const Icon(Symbols.calendar_today_rounded)
-                            : IconButton(
-                                key: const ValueKey('importHrtStartClear'),
-                                icon: const Icon(Symbols.close_rounded),
-                                tooltip: t.clear,
-                                onPressed: () =>
-                                    setState(() => _hrtStart = null),
-                              ),
-                        onTap: _pickHrtStart,
-                      ),
-                      TappableListTile(
-                        key: const ValueKey('importDayStart'),
-                        title: t.startOfDay,
-                        subtitle: t.startOfDayDescription(
-                          time: _dayStart.format(context),
+              if (asksForSettings)
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _Section(
+                      title: t.importMissing,
+                      children: [
+                        TappableListTile(
+                          key: const ValueKey('importHrtStart'),
+                          title: t.hrtStartDate,
+                          subtitle: switch (_hrtStart) {
+                            final date? => date.format(preview.format),
+                            null => t.hrtStartDateDefault,
+                          },
+                          trailing: _hrtStart == null
+                              ? const Icon(Symbols.calendar_today_rounded)
+                              : IconButton(
+                                  key: const ValueKey('importHrtStartClear'),
+                                  icon: const Icon(Symbols.close_rounded),
+                                  tooltip: t.clear,
+                                  onPressed: () =>
+                                      setState(() => _hrtStart = null),
+                                ),
+                          onTap: _pickHrtStart,
                         ),
-                        trailing: const Icon(Symbols.access_time_rounded),
-                        onTap: _pickDayStart,
-                      ),
-                    ],
+                        TappableListTile(
+                          key: const ValueKey('importDayStart'),
+                          title: t.startOfDay,
+                          subtitle: t.startOfDayDescription(
+                            time: _dayStart.format(context),
+                          ),
+                          trailing: const Icon(Symbols.access_time_rounded),
+                          onTap: _pickDayStart,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
               if (unknownParts.isNotEmpty)
                 SliverPadding(
                   padding: pagePadding,
@@ -439,12 +440,12 @@ class _Preview {
     }
 
     final addedGroups = [
-      for (final (:table, :icon, :label) in _tables)
-        if (byTable[table] case final rows? when rows.isNotEmpty)
+      for (final spec in mergeTables)
+        if (byTable[spec.table] case final rows? when rows.isNotEmpty)
           (
-            icon: icon,
-            label: label(),
-            summary: _summary(rows, format),
+            icon: spec.icon,
+            label: spec.label(),
+            summary: spec.groupSummary(rows, format),
             count: rows.length,
           ),
     ];
@@ -471,67 +472,7 @@ class _Preview {
         row,
         () => (title: row.title(format), change: row.localizedChange(format)),
       );
-
-  static String _summary(List<MergeRow> rows, DateFormat format) {
-    final columns = switch (rows.first.table) {
-      'medication_intakes' => (date: 'takenDateTime', zone: 'takenTimeZone'),
-      'blood_tests' => (date: 'dateTime', zone: 'timeZone'),
-      _ => null,
-    };
-    if (columns == null) {
-      return rows.map((row) => row.title(format)).join(', ');
-    }
-    var firstRow = rows.first;
-    var lastRow = rows.first;
-    var firstUtc = DateTime.parse(firstRow.values[columns.date] as String);
-    var lastUtc = firstUtc;
-    for (var i = 1; i < rows.length; i++) {
-      final row = rows[i];
-      final utc = DateTime.parse(row.values[columns.date] as String);
-      if (utc.isBefore(firstUtc)) {
-        firstUtc = utc;
-        firstRow = row;
-      }
-      if (utc.isAfter(lastUtc)) {
-        lastUtc = utc;
-        lastRow = row;
-      }
-    }
-    return {
-      format.format(_entryLocal(firstRow, firstUtc, columns.zone)),
-      format.format(_entryLocal(lastRow, lastUtc, columns.zone)),
-    }.join(' – ');
-  }
-
-  static DateTime _entryLocal(MergeRow row, DateTime utc, String zoneColumn) {
-    final zone = row.values[zoneColumn] as String?;
-    if (zone == null) return utc.toLocal();
-    return tz.TZDateTime.from(utc, timeZoneLocation(zone));
-  }
 }
-
-final _tables = [
-  (
-    table: 'medication_schedules',
-    icon: Symbols.event_repeat_rounded,
-    label: () => t.schedules,
-  ),
-  (
-    table: 'medication_intakes',
-    icon: Symbols.event_rounded,
-    label: () => t.nav_intakes,
-  ),
-  (
-    table: 'supply_items',
-    icon: Symbols.medication_rounded,
-    label: () => t.nav_supplies,
-  ),
-  (
-    table: 'blood_tests',
-    icon: Symbols.lab_profile_rounded,
-    label: () => t.bloodTestsTitle,
-  ),
-];
 
 /// @agent gemini-4-neon
 class _SectionHeader extends StatelessWidget {
