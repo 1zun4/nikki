@@ -99,9 +99,12 @@ void main() {
     await $(find.textContaining('Left thigh: ')).scrollTo();
     await $.goBack();
 
+    await $(const ValueKey('navTabHome')).tap();
     await $(Symbols.settings_rounded).tap();
     await $(const ValueKey('settingsNightSkySwitch')).scrollTo().tap();
     await $.goBack();
+    await $.openIntakes();
+    await $(const ValueKey('intakesList')).waitUntilVisible();
     await $.waitUntilGone($(_openNightSky));
     expect($(_openRecap), findsNothing);
 

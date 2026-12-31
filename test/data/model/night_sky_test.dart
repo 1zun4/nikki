@@ -374,6 +374,15 @@ void main() {
     );
   });
 
+  test('a dose for tomorrow has no star yet, also without its schedule', () {
+    final early = _taken(_june(2), at: DateTime(2026, 6, 1, 22))
+        .copyWith(scheduleId: null);
+    expect(
+      _shining([], withoutSchedule: [early], now: DateTime(2026, 6, 1, 23)),
+      isEmpty,
+    );
+  });
+
   test('a dose that never belonged to a schedule gives no star', () {
     expect(
       _shining([], withoutSchedule: [
