@@ -25,6 +25,7 @@ const _failed = 'The daily backup failed';
 const _storage = '/storage/emulated/0';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   patrolTest('imports a backup of Mona, and the second time nothing',
       ($) async {
@@ -103,7 +104,7 @@ void main() {
 
   patrolTest('says on Home when the daily backup failed', ($) async {
     await $.launchApp();
-    await _openSettings($);
+    await _import($, asFile(monaBackup(27)));
     await _switchOnDailyBackup($, _newFolder());
     await _closeSettings($);
     expect($(_failed), findsNothing);

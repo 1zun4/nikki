@@ -15,6 +15,7 @@
   "importNothingNew": "Everything in this file is already in Nikki.",
   "importDone_one": "{{count}} entry imported",
   "importDone_other": "{{count}} entries imported",
+  "importSettingsSaved": "Settings saved",
   "importUnreadable": "Nikki can't read this file. It reads backups of Mona.",
   "importIsNikkiBackup": "This is a backup of Nikki. Use “Restore” for it.",
   "importNewerMona": "This backup comes from a newer version of Mona. Update Nikki first.",
@@ -28,16 +29,16 @@
   "restoreWarning": "The backup of {{date}} replaces everything in Nikki. You can't undo this.",
   "restoreDone": "Backup restored",
   "restoreFailed": "Nothing was restored. {{error}}",
-  "restoreNoBackup": "This file is no backup of Nikki.",
+  "restoreNoBackup": "This file isn't a backup of Nikki.",
   "restoreIsMonaBackup": "This is a backup of Mona. Use “Import from another app” for it.",
   "restoreNewerNikki": "This backup comes from a newer version of Nikki. Update Nikki first.",
   "dailyBackup": "Daily backup",
   "dailyBackupOff": "Into a folder you choose, when you open Nikki",
   "dailyBackupOn": "In “{{folder}}”, last on {{date}}",
+  "dailyBackupSaving": "Saving into “{{folder}}”…",
+  "dailyBackupWaiting": "In “{{folder}}”, not backed up yet",
   "dailyBackupHint": "Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.",
   "dailyBackupChooseFolder": "Choose a folder",
   "dailyBackupFailed": "The daily backup failed",
-  "dailyBackupFailedHint": "Nikki can't save into “{{folder}}”. Tap to choose a folder again.",
-  "hrtStartDate": "HRT start date",
-  "hrtStartDateDefault": "Date of your first intake"
+  "dailyBackupFailedHint": "Nikki can't save into “{{folder}}”. Tap to choose a folder again."
 }

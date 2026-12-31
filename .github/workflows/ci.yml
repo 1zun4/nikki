@@ -131,4 +131,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot-save -noaudio -no-boot-anim
-          script: bash scripts/run_patrol_e2e.sh
+          script: |
+            adb shell input keyevent 224 || true
+            adb shell wm dismiss-keyguard || true
+            bash scripts/run_patrol_e2e.sh

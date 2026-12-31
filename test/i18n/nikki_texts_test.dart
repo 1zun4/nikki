@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../tool/i18n/nikki_texts.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   late Directory folder;
 
@@ -46,12 +47,16 @@ void main() {
   });
 
   test('every own text exists in English and German', () {
-    Set<String> keys(String locale) => (jsonDecode(
-                File('lib/i18n/nikki/$locale.i18next.json').readAsStringSync())
-            as Map<String, dynamic>)
-        .keys
-        .toSet();
+    Map<String, dynamic> load(String path) =>
+        jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+    final en = load('lib/i18n/nikki/en.i18next.json');
+    final de = load('lib/i18n/nikki/de.i18next.json');
+    final monaEn = load('lib/i18n/en.i18next.json');
 
-    expect(keys('de'), keys('en'));
+    expect(de.keys, containsAll(en.keys));
+    expect(en.keys.toSet()..addAll(monaEn.keys), containsAll(de.keys));
+    for (final MapEntry(:key, :value) in en.entries) {
+      expect(monaEn[key], isNot(value), reason: key);
+    }
   });
 }

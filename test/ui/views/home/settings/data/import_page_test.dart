@@ -20,22 +20,42 @@ import '../../../../../diary.dart';
 import '../../../../../services/import/mona_backups.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   tzdata.initializeTimeZones();
   late Database db;
   late PreferencesService preferences;
+  late ({
+    MedicationScheduleProvider schedules,
+    MedicationIntakeProvider intakes,
+    SupplyItemProvider supplies,
+    BloodTestProvider bloodTests,
+  }) providers;
 
   Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 40; i++) {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    for (var i = 0; i < 300; i++) {
       await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)));
-      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 16));
+      if (i > 5 && find.byType(CircularProgressIndicator).evaluate().isEmpty) {
+        break;
+      }
     }
     await tester.pumpAndSettle();
   }
 
-  Future<void> open(WidgetTester tester, Uint8List file) async {
-    tester.view.physicalSize = const Size(1080, 6000);
+  Future<void> open(
+    WidgetTester tester,
+    Uint8List file, {
+    Size size = const Size(1080, 6000),
+    double? devicePixelRatio,
+  }) async {
+    tester.view.physicalSize = size;
+    if (devicePixelRatio != null) {
+      tester.view.devicePixelRatio = devicePixelRatio;
+    }
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const SizedBox());
     final lists = await tester.runAsync(() async {
@@ -44,11 +64,12 @@ void main() {
       preferences = await PreferencesService.init();
       return db.providers(preferences);
     });
+    providers = lists!;
     await tester.pumpWidget(MultiProvider(
       providers: [
         ChangeNotifierProvider<PreferencesService>.value(value: preferences),
         ChangeNotifierProvider<MedicationScheduleProvider>.value(
-            value: lists!.schedules),
+            value: lists.schedules),
         ChangeNotifierProvider<MedicationIntakeProvider>.value(
             value: lists.intakes),
         ChangeNotifierProvider<SupplyItemProvider>.value(value: lists.supplies),
@@ -92,6 +113,8 @@ void main() {
     expect(find.byType(ImportPage), findsNothing);
     expect(find.text(t.importDone(count: 8)), findsOneWidget);
     expect(await tester.runAsync(db.intakes), hasLength(3));
+    expect(providers.intakes.intakes, hasLength(3));
+    expect(providers.schedules.schedules, hasLength(2));
   });
 
   testWidgets('says that there is nothing to do', (tester) async {
@@ -119,7 +142,8 @@ void main() {
     expect(find.text('Amount: 4 mg → 5 mg'), findsOneWidget);
     expect(find.text('Notes: First one → None\nApplication sites'),
         findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey(injections)));
+    await tester
+        .tap(find.byKey(const ValueKey(('medication_schedules', injections))));
     await tester.pumpAndSettle();
     await import(tester);
 
@@ -144,18 +168,130 @@ void main() {
     expect(await tester.runAsync(db.intakes), hasLength(3));
   });
 
-  testWidgets('asks for what the file lacks', (tester) async {
+  testWidgets('asks for what the file lacks and saves settings cleanly',
+      (tester) async {
+    await open(tester, asFile(monaBackup(27)));
+    await import(tester);
     await open(tester, asFile(monaBackup(27)));
 
     await tester.tap(find.byKey(const ValueKey('importHrtStart')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('importHrtStartClear')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('importHrtStartClear')));
+    await tester.pumpAndSettle();
+    expect(find.text(t.hrtStartDateDefault), findsOneWidget);
+
+    final expectedDate = Date.today();
+    await tester.tap(find.byKey(const ValueKey('importHrtStart')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
     expect(preferences.hrtStartDate, isNull);
+
+    await tester.tap(find.byKey(const ValueKey('importDayStart')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Switch to text input mode'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), '6');
+    await tester.enterText(fields.at(1), '00');
+    await tester.tap(find.text('OK'));
+    await settle(tester);
+
     await import(tester);
 
-    expect(preferences.hrtStartDate, Date.today());
-    expect(preferences.logicalDayStartMinutesRaw, 240);
+    expect(find.text(t.importSettingsSaved), findsOneWidget);
+    expect(preferences.hrtStartDate, expectedDate);
+    expect(preferences.logicalDayStart, const TimeOfDay(hour: 6, minute: 0));
+  });
+
+  testWidgets('formats savedAt in local time and entry dates in their timezone',
+      (tester) async {
+    final backup = monaBackup(27);
+    (backup['metadata'] as Map)['export_date'] = '2026-01-05T23:30:00.000Z';
+    rowOf(backup, 'medication_intakes', firstDose)
+      ..['takenDateTime'] = '2026-01-01T02:00:00.000Z'
+      ..['takenTimeZone'] = 'America/New_York';
+    rowOf(backup, 'medication_intakes', lateDose)
+      ..['takenDateTime'] = '2026-01-01T02:00:00.000Z'
+      ..['takenTimeZone'] = 'America/New_York';
+    rowOf(backup, 'medication_intakes', pill)
+      ..['takenDateTime'] = '2026-01-01T02:00:00.000Z'
+      ..['takenTimeZone'] = 'America/New_York';
+
+    await open(tester, asFile(backup));
+
+    expect(find.text('Saved on Jan 6, 2026'), findsOneWidget);
+    expect(find.text('Dec 31, 2025'), findsOneWidget);
+  });
+
+  testWidgets(
+      'keeps cross-table duplicate ids apart and uses binary checkboxes',
+      (tester) async {
+    const sharedId = 1767225600099;
+    final b1 = monaBackup(27);
+    rowOf(b1, 'medication_schedules', pills)['id'] = sharedId;
+    rowOf(b1, 'medication_intakes', pill)['scheduleId'] = sharedId;
+    rowOf(b1, 'blood_tests', bloodTest)['id'] = sharedId;
+    await open(tester, asFile(b1));
+    await import(tester);
+
+    final b2 = monaBackup(27);
+    rowOf(b2, 'medication_schedules', pills)
+      ..['id'] = sharedId
+      ..['name'] = 'Renamed';
+    rowOf(b2, 'medication_intakes', pill)['scheduleId'] = sharedId;
+    rowOf(b2, 'blood_tests', bloodTest)
+      ..['id'] = sharedId
+      ..['notes'] = 'Updated';
+    await open(tester, asFile(b2));
+
+    expect(find.byKey(const ValueKey(('medication_schedules', sharedId))),
+        findsOneWidget);
+    expect(
+        find.byKey(const ValueKey(('blood_tests', sharedId))), findsOneWidget);
+    final tiles = tester
+        .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
+        .toList();
+    expect(tiles.first.tristate, isTrue);
+    expect(tiles.skip(1).every((tile) => !tile.tristate), isTrue);
+  });
+
+  testWidgets('opens and ticks 500 changed rows lazily and quickly',
+      (tester) async {
+    final b1 = monaBackup(27);
+    final base = rowOf(b1, 'medication_intakes', firstDose);
+    (b1['data'] as Map)['medication_intakes'] = [
+      for (var i = 0; i < 500; i++)
+        {...base, 'id': 1767225600100 + i, 'notes': 'Old $i'},
+    ];
+    await open(tester, asFile(b1));
+    await import(tester);
+
+    final b2 = monaBackup(27);
+    (b2['data'] as Map)['medication_intakes'] = [
+      for (var i = 0; i < 500; i++)
+        {...base, 'id': 1767225600100 + i, 'notes': 'New $i'},
+    ];
+    final loadWatch = Stopwatch()..start();
+    await open(
+      tester,
+      asFile(b2),
+      size: const Size(412, 915),
+      devicePixelRatio: 1.0,
+    );
+    loadWatch.stop();
+
+    expect(find.byType(CheckboxListTile).evaluate().length, lessThan(40));
+    expect(loadWatch.elapsedMilliseconds, lessThan(1000));
+
+    final tapWatch = Stopwatch()..start();
+    await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pump();
+    tapWatch.stop();
+    expect(tapWatch.elapsedMilliseconds, lessThan(200));
   });
 
   testWidgets('lists what Nikki does not know', (tester) async {

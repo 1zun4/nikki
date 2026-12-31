@@ -684,8 +684,10 @@ class TranslationsDe extends Translations
   @override
   String get importNothingNew => 'Alles aus dieser Datei ist schon in Nikki.';
   @override
+  String get importSettingsSaved => 'Einstellungen gespeichert';
+  @override
   String get importUnreadable =>
-      'Diese Datei kann Nikki nicht lesen. Es liest Backups von Mona.';
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.';
   @override
   String get importIsNikkiBackup =>
       'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
@@ -694,7 +696,7 @@ class TranslationsDe extends Translations
       'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.';
   @override
   String get importOlderMona =>
-      'Dieses Backup ist zu alt. Aktualisiere Mona, öffne es einmal und exportiere noch mal.';
+      'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.';
   @override
   String get backUp => 'Backup erstellen';
   @override
@@ -734,8 +736,14 @@ class TranslationsDe extends Translations
   String dailyBackupOn({required Object folder, required Object date}) =>
       'In „${folder}“, zuletzt am ${date}';
   @override
+  String dailyBackupSaving({required Object folder}) =>
+      'Speichert in „${folder}“…';
+  @override
+  String dailyBackupWaiting({required Object folder}) =>
+      'In „${folder}“, noch kein Backup';
+  @override
   String get dailyBackupHint =>
-      'Einmal am Tag, wenn du Nikki öffnest, speichert es dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
+      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
   @override
   String get dailyBackupChooseFolder => 'Ordner auswählen';
   @override
@@ -1279,14 +1287,15 @@ extension on TranslationsDe {
       'importUnknown' => 'Wird nicht importiert',
       'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
       'importNothingNew' => 'Alles aus dieser Datei ist schon in Nikki.',
+      'importSettingsSaved' => 'Einstellungen gespeichert',
       'importUnreadable' =>
-        'Diese Datei kann Nikki nicht lesen. Es liest Backups von Mona.',
+        'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.',
       'importIsNikkiBackup' =>
         'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
       'importNewerMona' =>
         'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.',
       'importOlderMona' =>
-        'Dieses Backup ist zu alt. Aktualisiere Mona, öffne es einmal und exportiere noch mal.',
+        'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.',
       'backUp' => 'Backup erstellen',
       'backUpDescription' => 'Dein ganzes Tagebuch in einer Datei speichern',
       'backupDamaged' => ({required Object error}) =>
@@ -1308,8 +1317,12 @@ extension on TranslationsDe {
       'dailyBackupOff' => 'In einen Ordner deiner Wahl, wenn du Nikki öffnest',
       'dailyBackupOn' => ({required Object folder, required Object date}) =>
           'In „${folder}“, zuletzt am ${date}',
+      'dailyBackupSaving' => ({required Object folder}) =>
+          'Speichert in „${folder}“…',
+      'dailyBackupWaiting' => ({required Object folder}) =>
+          'In „${folder}“, noch kein Backup',
       'dailyBackupHint' =>
-        'Einmal am Tag, wenn du Nikki öffnest, speichert es dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
+        'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
       'dailyBackupChooseFolder' => 'Ordner auswählen',
       'dailyBackupFailed' => 'Das tägliche Backup ist fehlgeschlagen',
       'dailyBackupFailedHint' => ({required Object folder}) =>

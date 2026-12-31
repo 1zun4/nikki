@@ -17,12 +17,15 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
-import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/util/timezone_location.dart';
 import 'package:provider/provider.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class ImportPage extends StatefulWidget {
   final Uint8List file;
 
@@ -33,6 +36,7 @@ class ImportPage extends StatefulWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _ImportPageState extends State<ImportPage> {
   late final PreferencesService _preferences =
       context.read<PreferencesService>();
@@ -40,6 +44,7 @@ class _ImportPageState extends State<ImportPage> {
   late TimeOfDay _dayStart = _preferences.logicalDayStart;
 
   ({Source source, Incoming incoming, Merge merge})? _content;
+  _Preview? _preview;
   final Set<MergeRow> _ticked = {};
   String? _error;
   bool _isWriting = false;
@@ -53,7 +58,12 @@ class _ImportPageState extends State<ImportPage> {
   Future<void> _read() async {
     try {
       final content = await _compare();
-      if (mounted) setState(() => _content = content);
+      if (mounted) {
+        setState(() {
+          _content = content;
+          _preview = null;
+        });
+      }
     } on FormatException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
@@ -76,29 +86,50 @@ class _ImportPageState extends State<ImportPage> {
     throw FormatException(t.importUnreadable);
   }
 
-  Iterable<MergeRow> _rows(MergeState state) =>
-      _content!.merge.rows.where((row) => row.state == state);
+  _Preview _previewFor(
+    ({Source source, Incoming incoming, Merge merge}) content,
+    String localeTag,
+  ) {
+    final existing = _preview;
+    if (existing != null &&
+        identical(existing.merge, content.merge) &&
+        existing.localeTag == localeTag) {
+      return existing;
+    }
+    final built = _Preview.build(content.merge, content.incoming, localeTag);
+    _preview = built;
+    return built;
+  }
 
   Future<void> _import() async {
     final messenger = ScaffoldMessenger.of(context);
-    final merge = _content!.merge;
-    final count = _rows(MergeState.added).length + _ticked.length;
+    final content = _content!;
+    final preview = _previewFor(content, context.intlLanguageTag);
+    final count = preview.added.length + _ticked.length;
+    final hrtChanged = _hrtStart != _preferences.hrtStartDate;
+    final dayStartChanged = _dayStart != _preferences.logicalDayStart;
     setState(() {
       _content = null;
+      _preview = null;
       _isWriting = true;
     });
     try {
-      await merge.apply(_ticked, _preferences);
-      if (_hrtStart != _preferences.hrtStartDate) {
-        await _preferences.setHrtStartDate(_hrtStart);
-      }
-      if (_dayStart != _preferences.logicalDayStart) {
-        await _preferences.setLogicalDayStart(_dayStart);
-      }
+      await content.merge.apply(
+        _ticked,
+        _preferences,
+        hrtStart: _hrtStart,
+        updateHrtStart: hrtChanged,
+        dayStart: dayStartChanged ? _dayStart : null,
+      );
       if (!mounted) return;
       await context.reloadDiary();
-      messenger
-          .showSnackBar(SnackBar(content: Text(t.importDone(count: count))));
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            count == 0 ? t.importSettingsSaved : t.importDone(count: count),
+          ),
+        ),
+      );
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
@@ -129,6 +160,7 @@ class _ImportPageState extends State<ImportPage> {
     setState(() {
       _dayStart = picked;
       _content = null;
+      _preview = null;
       _ticked.clear();
     });
     await _read();
@@ -141,7 +173,10 @@ class _ImportPageState extends State<ImportPage> {
       return PopScope(
         canPop: !_isWriting,
         child: Scaffold(
-          appBar: AppBar(title: Text(t.importFromApp)),
+          appBar: AppBar(
+            title: Text(t.importFromApp),
+            automaticallyImplyLeading: !_isWriting,
+          ),
           body: MainPageWrapper(
             isLoading: _error == null,
             isEmpty: true,
@@ -152,147 +187,326 @@ class _ImportPageState extends State<ImportPage> {
       );
     }
 
-    final format = DateFormat.yMMMd(context.intlLanguageTag);
-    final added = _rows(MergeState.added).toList();
-    final changed = [
-      ..._rows(MergeState.changed),
-      ..._rows(MergeState.deletedHere),
-    ];
-    final present = _rows(MergeState.present).length;
+    final preview = _previewFor(content, context.intlLanguageTag);
+    final added = preview.added;
+    final changed = preview.changed;
     final unknownParts = content.incoming.unknownParts;
-    final savedAt = content.incoming.savedAt;
     final hasAnswers = _hrtStart != _preferences.hrtStartDate ||
         _dayStart != _preferences.logicalDayStart;
+    final isFormValid = added.isNotEmpty || _ticked.isNotEmpty || hasAnswers;
+    final hasAllRow = changed.length > 1;
 
-    return ModelForm(
-      title: t.importFromApp,
-      submitButtonLabel: t.importConfirm,
-      submitButtonIcon: Symbols.download_rounded,
-      submitButtonKey: const ValueKey('importConfirm'),
-      isFormValid: added.isNotEmpty || _ticked.isNotEmpty || hasAnswers,
-      saveChanges: _import,
-      fields: [
-        _Section(
-          children: [
-            TappableListTile(
-              leading: const CircleAvatar(child: Icon(Symbols.draft_rounded)),
-              title: [content.source.name, content.incoming.appVersion]
-                  .nonNulls
-                  .join(' '),
-              subtitle: savedAt == null
-                  ? null
-                  : t.importSavedAt(date: format.format(savedAt)),
-            ),
-            if (added.isEmpty && changed.isEmpty)
-              TappableListTile(
-                leading: const Icon(Symbols.check_rounded),
-                title: t.importNothingNew,
-              ),
-          ],
-        ),
-        if (added.isNotEmpty)
-          _Section(
-            title: t.importNew,
-            children: [
-              for (final (:table, :icon, :label) in _tables)
-                if (added.where((row) => row.table == table).toList()
-                    case final rows when rows.isNotEmpty)
-                  TappableListTile(
-                    leading: Icon(icon),
-                    title: label(),
-                    subtitle: _summary(rows, format),
-                    trailing: Text('${rows.length}',
-                        style: Theme.of(context).textTheme.titleMedium),
+    return LiquidGlassBottomClamp(
+      child: Scaffold(
+        appBar: AppBar(title: Text(t.importFromApp)),
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: pagePadding,
+                sliver: SliverToBoxAdapter(
+                  child: _Section(
+                    children: [
+                      TappableListTile(
+                        leading: const CircleAvatar(
+                            child: Icon(Symbols.draft_rounded)),
+                        title: [
+                          content.source.name,
+                          content.incoming.appVersion
+                        ].nonNulls.join(' '),
+                        subtitle: preview.savedAt == null
+                            ? null
+                            : t.importSavedAt(date: preview.savedAt!),
+                      ),
+                      if (added.isEmpty && changed.isEmpty)
+                        TappableListTile(
+                          leading: const Icon(Symbols.check_rounded),
+                          title: t.importNothingNew,
+                        ),
+                    ],
                   ),
+                ),
+              ),
+              if (preview.addedGroups.isNotEmpty)
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _Section(
+                      title: t.importNew,
+                      children: [
+                        for (final group in preview.addedGroups)
+                          TappableListTile(
+                            leading: Icon(group.icon),
+                            title: group.label,
+                            subtitle: group.summary,
+                            trailing: Text(
+                              '${group.count}',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (changed.isNotEmpty) ...[
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _SectionHeader(
+                      title: t.importChanged,
+                      hint: t.importChangedHint,
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverM3ESegmentedList(
+                    padding: EdgeInsets.zero,
+                    itemCount: hasAllRow ? changed.length + 1 : changed.length,
+                    itemBuilder: (context, index) {
+                      if (hasAllRow && index == 0) {
+                        return _Tick(
+                          title: t.allItemsFilter,
+                          tristate: true,
+                          value: _ticked.isEmpty
+                              ? false
+                              : _ticked.length == changed.length
+                                  ? true
+                                  : null,
+                          onChanged: (_) => setState(() =>
+                              _ticked.length == changed.length
+                                  ? _ticked.clear()
+                                  : _ticked.addAll(changed)),
+                        );
+                      }
+                      final row = changed[hasAllRow ? index - 1 : index];
+                      final text = preview.textFor(row);
+                      return _Tick(
+                        key: ValueKey((row.table, row.id)),
+                        title: text.title,
+                        subtitle: text.change,
+                        value: _ticked.contains(row),
+                        onChanged: (_) => setState(() {
+                          if (!_ticked.remove(row)) _ticked.add(row);
+                        }),
+                      );
+                    },
+                  ),
+                ),
+              ],
+              SliverPadding(
+                padding: pagePadding,
+                sliver: SliverToBoxAdapter(
+                  child: _Section(
+                    title: t.importMissing,
+                    children: [
+                      TappableListTile(
+                        key: const ValueKey('importHrtStart'),
+                        title: t.hrtStartDate,
+                        subtitle: switch (_hrtStart) {
+                          final date? => date.format(preview.format),
+                          null => t.hrtStartDateDefault,
+                        },
+                        trailing: _hrtStart == null
+                            ? const Icon(Symbols.calendar_today_rounded)
+                            : IconButton(
+                                key: const ValueKey('importHrtStartClear'),
+                                icon: const Icon(Symbols.close_rounded),
+                                tooltip: t.clear,
+                                onPressed: () =>
+                                    setState(() => _hrtStart = null),
+                              ),
+                        onTap: _pickHrtStart,
+                      ),
+                      TappableListTile(
+                        key: const ValueKey('importDayStart'),
+                        title: t.startOfDay,
+                        subtitle: t.startOfDayDescription(
+                          time: _dayStart.format(context),
+                        ),
+                        trailing: const Icon(Symbols.access_time_rounded),
+                        onTap: _pickDayStart,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (unknownParts.isNotEmpty)
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _Section(
+                      title: t.importUnknown,
+                      hint: t.importUnknownHint,
+                      children: [
+                        for (final MapEntry(key: name, value: count)
+                            in unknownParts.entries)
+                          TappableListTile(
+                            title: name,
+                            trailing: Text('$count'),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (preview.present > 0 &&
+                  (added.isNotEmpty || changed.isNotEmpty))
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const FormSpacer(),
+                        FormInfoText(
+                          infoText:
+                              ' ${t.importPresent(count: preview.present)}',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              const SliverToBoxAdapter(child: SizedBox(height: 32)),
             ],
           ),
-        if (changed.isNotEmpty)
-          _Section(
-            title: t.importChanged,
-            hint: t.importChangedHint,
-            children: [
-              if (changed.length > 1)
-                _Tick(
-                  title: t.allItemsFilter,
-                  value: _ticked.isEmpty
-                      ? false
-                      : _ticked.length == changed.length
-                          ? true
-                          : null,
-                  onChanged: (_) => setState(() =>
-                      _ticked.length == changed.length
-                          ? _ticked.clear()
-                          : _ticked.addAll(changed)),
-                ),
-              for (final row in changed)
-                _Tick(
-                  key: ValueKey(row.id),
-                  title: row.title(format),
-                  subtitle: row.localizedChange(format),
-                  value: _ticked.contains(row),
-                  onChanged: (_) => setState(() {
-                    if (!_ticked.remove(row)) _ticked.add(row);
-                  }),
-                ),
-            ],
-          ),
-        _Section(
-          title: t.importMissing,
-          children: [
-            TappableListTile(
-              key: const ValueKey('importHrtStart'),
-              title: t.hrtStartDate,
-              subtitle: switch (_hrtStart) {
-                final date? => date.format(format),
-                null => t.hrtStartDateDefault,
-              },
-              trailing: const Icon(Symbols.calendar_today_rounded),
-              onTap: _pickHrtStart,
-            ),
-            TappableListTile(
-              key: const ValueKey('importDayStart'),
-              title: t.startOfDay,
-              subtitle:
-                  t.startOfDayDescription(time: _dayStart.format(context)),
-              trailing: const Icon(Symbols.access_time_rounded),
-              onTap: _pickDayStart,
-            ),
-          ],
         ),
-        if (unknownParts.isNotEmpty)
-          _Section(
-            title: t.importUnknown,
-            hint: t.importUnknownHint,
-            children: [
-              for (final MapEntry(key: name, value: count)
-                  in unknownParts.entries)
-                TappableListTile(title: name, trailing: Text('$count')),
-            ],
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.only(
+              top: 24,
+              left: 24,
+              right: 24,
+              bottom: 24 + MediaQuery.of(context).viewInsets.bottom,
+            ),
+            child: M3EButton.icon(
+              key: const ValueKey('importConfirm'),
+              onPressed: isFormValid ? _import : null,
+              icon: const Icon(Symbols.download_rounded),
+              label: Text(t.importConfirm),
+              style: M3EButtonStyle.filled,
+              size: M3EButtonSize.md,
+            ),
           ),
-        if (present > 0 && (added.isNotEmpty || changed.isNotEmpty)) ...[
-          const FormSpacer(),
-          FormInfoText(infoText: ' ${t.importPresent(count: present)}'),
-        ],
-      ],
+        ),
+      ),
+    );
+  }
+}
+
+/// @agent gemini-4-neon
+class _Preview {
+  final Merge merge;
+  final String localeTag;
+  final DateFormat format;
+  final List<MergeRow> added;
+  final List<({IconData icon, String label, String summary, int count})>
+      addedGroups;
+  final List<MergeRow> changed;
+  final int present;
+  final String? savedAt;
+  final Map<MergeRow, ({String title, String change})> _changedText = {};
+
+  _Preview._({
+    required this.merge,
+    required this.localeTag,
+    required this.format,
+    required this.added,
+    required this.addedGroups,
+    required this.changed,
+    required this.present,
+    required this.savedAt,
+  });
+
+  factory _Preview.build(Merge merge, Incoming incoming, String localeTag) {
+    final format = DateFormat.yMMMd(localeTag);
+    final added = <MergeRow>[];
+    final byTable = <String, List<MergeRow>>{};
+    final changed = <MergeRow>[];
+    var present = 0;
+
+    for (final row in merge.rows) {
+      if (row.state == MergeState.present) {
+        present++;
+        continue;
+      }
+      if (row.followsParent) continue;
+      if (row.state == MergeState.added) {
+        added.add(row);
+        (byTable[row.table] ??= []).add(row);
+      } else {
+        changed.add(row);
+      }
+    }
+
+    final addedGroups = [
+      for (final (:table, :icon, :label) in _tables)
+        if (byTable[table] case final rows? when rows.isNotEmpty)
+          (
+            icon: icon,
+            label: label(),
+            summary: _summary(rows, format),
+            count: rows.length,
+          ),
+    ];
+
+    final savedAt = switch (incoming.savedAt) {
+      final date? => format.format(date.toLocal()),
+      null => null,
+    };
+
+    return _Preview._(
+      merge: merge,
+      localeTag: localeTag,
+      format: format,
+      added: added,
+      addedGroups: addedGroups,
+      changed: changed,
+      present: present,
+      savedAt: savedAt,
     );
   }
 
-  String _summary(List<MergeRow> rows, DateFormat format) {
-    final date = switch (rows.first.table) {
-      'medication_intakes' => 'takenDateTime',
-      'blood_tests' => 'dateTime',
+  ({String title, String change}) textFor(MergeRow row) =>
+      _changedText.putIfAbsent(
+        row,
+        () => (title: row.title(format), change: row.localizedChange(format)),
+      );
+
+  static String _summary(List<MergeRow> rows, DateFormat format) {
+    final columns = switch (rows.first.table) {
+      'medication_intakes' => (date: 'takenDateTime', zone: 'takenTimeZone'),
+      'blood_tests' => (date: 'dateTime', zone: 'timeZone'),
       _ => null,
     };
-    if (date == null) {
+    if (columns == null) {
       return rows.map((row) => row.title(format)).join(', ');
     }
-    final dates = [
-      for (final row in rows) DateTime.parse(row.values[date] as String),
-    ]..sort();
+    var firstRow = rows.first;
+    var lastRow = rows.first;
+    var firstUtc = DateTime.parse(firstRow.values[columns.date] as String);
+    var lastUtc = firstUtc;
+    for (var i = 1; i < rows.length; i++) {
+      final row = rows[i];
+      final utc = DateTime.parse(row.values[columns.date] as String);
+      if (utc.isBefore(firstUtc)) {
+        firstUtc = utc;
+        firstRow = row;
+      }
+      if (utc.isAfter(lastUtc)) {
+        lastUtc = utc;
+        lastRow = row;
+      }
+    }
     return {
-      format.format(dates.first.toLocal()),
-      format.format(dates.last.toLocal()),
+      format.format(_entryLocal(firstRow, firstUtc, columns.zone)),
+      format.format(_entryLocal(lastRow, lastUtc, columns.zone)),
     }.join(' – ');
+  }
+
+  static DateTime _entryLocal(MergeRow row, DateTime utc, String zoneColumn) {
+    final zone = row.values[zoneColumn] as String?;
+    if (zone == null) return utc.toLocal();
+    return tz.TZDateTime.from(utc, timeZoneLocation(zone));
   }
 }
 
@@ -319,13 +533,12 @@ final _tables = [
   ),
 ];
 
-/// @agent claude-opus-5-6
-class _Section extends StatelessWidget {
+/// @agent gemini-4-neon
+class _SectionHeader extends StatelessWidget {
   final String? title;
   final String? hint;
-  final List<Widget> children;
 
-  const _Section({this.title, this.hint, required this.children});
+  const _SectionHeader({this.title, this.hint});
 
   @override
   Widget build(BuildContext context) {
@@ -341,6 +554,26 @@ class _Section extends StatelessWidget {
           ),
         ],
         if (hint != null) FormInfoText(infoText: ' $hint'),
+      ],
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+class _Section extends StatelessWidget {
+  final String? title;
+  final String? hint;
+  final List<Widget> children;
+
+  const _Section({this.title, this.hint, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionHeader(title: title, hint: hint),
         M3ESegmentedColumn(padding: EdgeInsets.zero, children: children),
       ],
     );
@@ -348,10 +581,12 @@ class _Section extends StatelessWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _Tick extends StatelessWidget {
   final String title;
   final String? subtitle;
   final bool? value;
+  final bool tristate;
   final ValueChanged<bool?> onChanged;
 
   const _Tick({
@@ -359,6 +594,7 @@ class _Tick extends StatelessWidget {
     required this.title,
     this.subtitle,
     required this.value,
+    this.tristate = false,
     required this.onChanged,
   });
 
@@ -369,7 +605,7 @@ class _Tick extends StatelessWidget {
       child: CheckboxListTile(
         title: Text(title),
         subtitle: subtitle == null ? null : Text(subtitle!),
-        tristate: true,
+        tristate: tristate,
         value: value,
         onChanged: onChanged,
       ),

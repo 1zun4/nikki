@@ -67,8 +67,9 @@ class _DataManagementState extends State<DataManagement> {
       final backup = BackupService.restorable(file);
       if (!mounted) return;
       final savedAt = switch (backup.savedAt) {
-        final date? =>
-          DateFormat.yMMMd(context.intlLanguageTag).add_jm().format(date),
+        final date? => DateFormat.yMMMd(context.intlLanguageTag)
+            .add_jm()
+            .format(date.toLocal()),
         null => '?',
       };
       final confirmed = await Dialogs.confirmDeleteDialog(
@@ -93,7 +94,7 @@ class _DataManagementState extends State<DataManagement> {
         context.read<LocaleProvider>().reload();
         await context.reloadDiary();
       } finally {
-        if (mounted) Navigator.of(context).pop();
+        if (mounted) Navigator.of(context, rootNavigator: true).pop();
       }
       _say(t.restoreDone);
     } on FormatException catch (e) {
@@ -106,8 +107,13 @@ class _DataManagementState extends State<DataManagement> {
   String _dailyBackupState(DailyBackup daily) {
     final folder = daily.folderName;
     if (folder == null) return t.dailyBackupOff;
+    if (daily.hasFailed) return t.dailyBackupFailed;
     final last = daily.last;
-    if (daily.hasFailed || last == null) return t.dailyBackupFailed;
+    if (last == null) {
+      return daily.isWriting
+          ? t.dailyBackupSaving(folder: folder)
+          : t.dailyBackupWaiting(folder: folder);
+    }
     return t.dailyBackupOn(
       folder: folder,
       date: DateFormat.yMMMd(context.intlLanguageTag).add_jm().format(last),
@@ -152,9 +158,7 @@ class _DataManagementState extends State<DataManagement> {
             onChanged: (isOn) =>
                 isOn ? showBackupFolderDialog(context) : daily.stop(),
           ),
-        if (showDailyBackup &&
-            daily.isOn &&
-            (daily.hasFailed || daily.last == null))
+        if (showDailyBackup && daily.isOn && daily.hasFailed)
           TappableListTile(
             key: const ValueKey('dailyBackupRetryTile'),
             leading: Icon(

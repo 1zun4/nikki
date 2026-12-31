@@ -15,12 +15,15 @@ import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/daily_backup.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/home/daily_backup_notice.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/split_by_day.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:provider/provider.dart';
 
+/// @agent gemini-4-neon
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -30,6 +33,11 @@ class HomePage extends StatelessWidget {
     context.watch<IntakeTimeProvider>(); // needed for the daily intake cards
     final scheduleProvider = context.watch<MedicationScheduleProvider>();
     final intakeProvider = context.watch<MedicationIntakeProvider>();
+    final daily = context.watch<DailyBackup>();
+
+    final cards = <Widget>[
+      if (daily.hasFailed) const DailyBackupNotice(),
+    ];
 
     final occurrences = splitByDay(
       SlotsBuilder(intakeProvider, scheduleProvider).intakeSlots(),
@@ -38,7 +46,7 @@ class HomePage extends StatelessWidget {
 
     return MainPageWrapper(
       isLoading: (scheduleProvider.isLoading || intakeProvider.isLoading),
-      isEmpty: scheduleProvider.schedules.isEmpty,
+      isEmpty: scheduleProvider.schedules.isEmpty && cards.isEmpty,
       emptyMessage: t.empty_home,
       child: SingleChildScrollView(
         child: Padding(
@@ -46,18 +54,28 @@ class HomePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _SectionTitle(_todayTitle(context)),
-              if (occurrences.today.isEmpty)
-                _NoIntakesDueCard()
-              else
-                _IntakeCardList(occurrences.today),
-              if (occurrences.asNeeded.isNotEmpty) ...[
-                _SectionTitle(t.asNeeded),
-                _IntakeCardList(occurrences.asNeeded),
-              ],
-              if (occurrences.upcoming.isNotEmpty) ...[
-                _SectionTitle(t.upcoming),
-                _IntakeCardList(occurrences.upcoming),
+              ...cards,
+              if (scheduleProvider.schedules.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 32),
+                  child: Center(
+                    child: Text(t.empty_home, textAlign: TextAlign.center),
+                  ),
+                )
+              else ...[
+                _SectionTitle(_todayTitle(context)),
+                if (occurrences.today.isEmpty)
+                  _NoIntakesDueCard()
+                else
+                  _IntakeCardList(occurrences.today),
+                if (occurrences.asNeeded.isNotEmpty) ...[
+                  _SectionTitle(t.asNeeded),
+                  _IntakeCardList(occurrences.asNeeded),
+                ],
+                if (occurrences.upcoming.isNotEmpty) ...[
+                  _SectionTitle(t.upcoming),
+                  _IntakeCardList(occurrences.upcoming),
+                ],
               ],
               const SizedBox(height: borderPadding),
             ],

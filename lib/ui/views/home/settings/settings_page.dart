@@ -41,10 +41,9 @@ class SettingsPage extends StatefulWidget {
   State<SettingsPage> createState() => _SettingsPageState();
 }
 
+/// @agent gemini-4-neon
 class _SettingsPageState extends State<SettingsPage>
     with WidgetsBindingObserver {
-  late bool _notificationsEnabled;
-  late bool _autoCheckUpdatesEnabled;
   bool _permissionGranted = true;
   bool _exactAlarmsGranted = true;
   late PreferencesService _preferencesService;
@@ -55,8 +54,6 @@ class _SettingsPageState extends State<SettingsPage>
     WidgetsBinding.instance.addObserver(this);
     _preferencesService =
         Provider.of<PreferencesService>(context, listen: false);
-    _notificationsEnabled = _preferencesService.notificationsEnabled;
-    _autoCheckUpdatesEnabled = _preferencesService.autoCheckUpdatesEnabled;
     _checkPermission();
   }
 
@@ -90,18 +87,10 @@ class _SettingsPageState extends State<SettingsPage>
 
     await _preferencesService.setNotificationsEnabled(value);
     await _checkPermission();
-
-    setState(() {
-      _notificationsEnabled = value;
-    });
   }
 
   Future<void> _toggleAutoCheckUpdates(bool value) async {
     await _preferencesService.setAutoCheckUpdatesEnabled(value);
-
-    setState(() {
-      _autoCheckUpdatesEnabled = value;
-    });
   }
 
   Future<void> _openUrl(String url) async {
@@ -156,10 +145,11 @@ class _SettingsPageState extends State<SettingsPage>
               SwitchTile(
                 title: t.enableNotifications,
                 subtitle: t.enableNotificationsDescription,
-                value: _notificationsEnabled,
+                value: preferencesService.notificationsEnabled,
                 onChanged: _toggleNotifications,
               ),
-              if (_notificationsEnabled && !_permissionGranted)
+              if (preferencesService.notificationsEnabled &&
+                  !_permissionGranted)
                 TappableListTile(
                   leading: const Icon(Symbols.info_rounded),
                   title: t.notificationsDisabledTitle,
@@ -169,7 +159,7 @@ class _SettingsPageState extends State<SettingsPage>
                     await openAppSettings();
                   },
                 ),
-              if (_notificationsEnabled &&
+              if (preferencesService.notificationsEnabled &&
                   _permissionGranted &&
                   !_exactAlarmsGranted)
                 TappableListTile(
@@ -287,7 +277,7 @@ class _SettingsPageState extends State<SettingsPage>
                 SwitchTile(
                   title: t.autoUpdate,
                   subtitle: t.autoUpdateDescription,
-                  value: _autoCheckUpdatesEnabled,
+                  value: preferencesService.autoCheckUpdatesEnabled,
                   onChanged: _toggleAutoCheckUpdates,
                 ),
                 TappableListTile(

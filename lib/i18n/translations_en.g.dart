@@ -1030,6 +1030,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Everything in this file is already in Nikki.'
   String get importNothingNew => 'Everything in this file is already in Nikki.';
 
+  /// en: 'Settings saved'
+  String get importSettingsSaved => 'Settings saved';
+
   /// en: 'Nikki can't read this file. It reads backups of Mona.'
   String get importUnreadable =>
       'Nikki can\'t read this file. It reads backups of Mona.';
@@ -1076,8 +1079,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String restoreFailed({required Object error}) =>
       'Nothing was restored. ${error}';
 
-  /// en: 'This file is no backup of Nikki.'
-  String get restoreNoBackup => 'This file is no backup of Nikki.';
+  /// en: 'This file isn't a backup of Nikki.'
+  String get restoreNoBackup => 'This file isn\'t a backup of Nikki.';
 
   /// en: 'This is a backup of Mona. Use “Import from another app” for it.'
   String get restoreIsMonaBackup =>
@@ -1096,6 +1099,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'In “{folder}”, last on {date}'
   String dailyBackupOn({required Object folder, required Object date}) =>
       'In “${folder}”, last on ${date}';
+
+  /// en: 'Saving into “{folder}”…'
+  String dailyBackupSaving({required Object folder}) =>
+      'Saving into “${folder}”…';
+
+  /// en: 'In “{folder}”, not backed up yet'
+  String dailyBackupWaiting({required Object folder}) =>
+      'In “${folder}”, not backed up yet';
 
   /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Anybody who gets one of these files can read your whole diary.'
   String get dailyBackupHint =>
@@ -1682,6 +1693,7 @@ extension on Translations {
       'importUnknown' => 'Not imported',
       'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
       'importNothingNew' => 'Everything in this file is already in Nikki.',
+      'importSettingsSaved' => 'Settings saved',
       'importUnreadable' =>
         'Nikki can\'t read this file. It reads backups of Mona.',
       'importIsNikkiBackup' =>
@@ -1702,7 +1714,7 @@ extension on Translations {
       'restoreDone' => 'Backup restored',
       'restoreFailed' => ({required Object error}) =>
           'Nothing was restored. ${error}',
-      'restoreNoBackup' => 'This file is no backup of Nikki.',
+      'restoreNoBackup' => 'This file isn\'t a backup of Nikki.',
       'restoreIsMonaBackup' =>
         'This is a backup of Mona. Use “Import from another app” for it.',
       'restoreNewerNikki' =>
@@ -1711,6 +1723,10 @@ extension on Translations {
       'dailyBackupOff' => 'Into a folder you choose, when you open Nikki',
       'dailyBackupOn' => ({required Object folder, required Object date}) =>
           'In “${folder}”, last on ${date}',
+      'dailyBackupSaving' => ({required Object folder}) =>
+          'Saving into “${folder}”…',
+      'dailyBackupWaiting' => ({required Object folder}) =>
+          'In “${folder}”, not backed up yet',
       'dailyBackupHint' =>
         'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.',
       'dailyBackupChooseFolder' => 'Choose a folder',

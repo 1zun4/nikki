@@ -22,7 +22,7 @@ Use Mona's own parts: `M3ESegmentedColumn` cards on `surfaceContainer`, `ModelFo
 - Settings that belong to a person are in `nikki_settings`, behind `PreferencesService`. The preferences keep only what belongs to the device.
 - `Repository` hands out the rows of `selectedPerson`. A row written past it needs `setOwner`. A row without an owner is yours, a supply without one is everybody's.
 - Triggers on Mona's tables are `TEMP` and made in `_onOpen`: they end with the connection, so Mona's upgrades never run under them.
-- What is left of a supply is what it started with plus its `nikki_supply_adjustments` minus its doses (`controllers/draws.dart`).
+- What is left of a supply is what it started with plus its `nikki_supply_adjustments` minus its doses (`controllers/draws.dart`: `drawnFrom`, `recordUnexplainedStock`, `settleStock`).
 - An app to import from is a `Source` in `services/import/sources.dart`. It returns null for a file of another app, lists a row after the rows it links to, and its id never changes. `Merge` compares and writes; it knows no source.
 - `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
 - Real health data never enters the repository, screenshots or logs. Fixtures are invented.

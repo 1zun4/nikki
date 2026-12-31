@@ -5,12 +5,14 @@ import 'package:mona/services/daily_backup.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 Future<void> showBackupFolderDialog(BuildContext context) async {
   final messenger = ScaffoldMessenger.of(context);
   final daily = context.read<DailyBackup>();
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
+      scrollable: true,
       title: Text(t.dailyBackup),
       content: Text(t.dailyBackupHint),
       actions: [
