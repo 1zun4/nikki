@@ -75,7 +75,10 @@ class NotificationScheduler {
       while (_queuedLocale != null) {
         final locale = _queuedLocale!;
         _queuedLocale = null;
-        await _regenerateOnce(locale);
+        await withClock(
+          Clock.fixed(clock.now()),
+          () => _regenerateOnce(locale),
+        );
       }
     } finally {
       _inFlight = null;
