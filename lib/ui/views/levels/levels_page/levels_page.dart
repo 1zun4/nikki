@@ -4,14 +4,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:clock/clock.dart';
-import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/level_entry.dart';
-import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -155,9 +153,7 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
         tMax: now.add(const Duration(days: 5)));
     final nowLevel = GraphCalculator()
         .totalConcentrationAtTime(now, intakes, unit, factor: factor);
-    // value meaningless under 10 pg/mL
-    final showPreview = lastWeekSpots.peakY >=
-        EstradiolUnit.pg_mL.convert(Decimal.fromInt(10), unit).toDouble();
+    final showPreview = lastWeekSpots.isMeaningfulIn(unit);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
