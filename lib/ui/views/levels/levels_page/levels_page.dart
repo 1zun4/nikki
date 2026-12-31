@@ -82,7 +82,7 @@ class LevelsPage extends StatelessWidget {
               !medicationIntakeProvider.intakes.any(hasCompoundCurve),
           emptyMessage: t.empty_levels,
           child: SingleChildScrollView(
-            padding: pagePadding,
+            padding: pagePadding.copyWith(bottom: 88),
             child: Column(
               children: [
                 if (medicationIntakeProvider.plottableIntakes.isNotEmpty) ...[

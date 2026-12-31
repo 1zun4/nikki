@@ -314,6 +314,24 @@ void main() {
     });
   });
 
+  testWidgets('the add button never covers the last tile', (tester) async {
+    sized(tester, const Size(400, 500));
+    await run(() async {
+      await addTest(tester, 1, DateTime(2026, 11, 28, 8), [
+        _result(1, 'prolactin', '12', 'µg/L'),
+        _result(2, 'ferritin', '71', 'µg/L'),
+        _result(3, 'vitaminB12', '498', 'ng/L'),
+        _result(4, 'crp', '1.2', 'mg/L'),
+      ]);
+      await show(tester, const LevelsPage());
+      final scroll = find.byType(SingleChildScrollView).first;
+      await tester.drag(scroll, const Offset(0, -3000));
+      await flush(tester);
+      expect(tester.getBottomLeft(key('labMarker_crp')).dy,
+          lessThanOrEqualTo(tester.getBottomLeft(scroll).dy - 88));
+    });
+  });
+
   testWidgets('the list of tests shows three values and counts the rest',
       (tester) async {
     sized(tester);
