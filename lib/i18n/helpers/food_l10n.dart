@@ -19,10 +19,16 @@ extension DaytimeL10n on Daytime {
 
 /// @agent claude-opus-5-6
 extension DayTotalL10n on MeasurementKind {
-  String formatTotal(double value, String localeTag) => [
-        formatDecimal(value, localeTag, decimals: 0),
-        if (dayTotalUnit.isNotEmpty) dayTotalUnit,
-      ].join(' ');
+  String formatTotal(double value, String localeTag) {
+    if (this == MeasurementKind.sleep) {
+      final minutes = value.round();
+      return t.hoursAndMinutes(hours: minutes ~/ 60, minutes: minutes % 60);
+    }
+    return [
+      formatDecimal(value, localeTag, decimals: 0),
+      if (dayTotalUnit.isNotEmpty) dayTotalUnit,
+    ].join(' ');
+  }
 }
 
 /// @agent claude-opus-5-6

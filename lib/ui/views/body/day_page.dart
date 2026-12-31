@@ -16,7 +16,9 @@ import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/body/day_values.dart';
 import 'package:mona/ui/views/body/food_day_card.dart';
+import 'package:mona/ui/views/body/new_day_values_page.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/scale_values.dart';
 import 'package:mona/ui/views/body/titled_card.dart';
@@ -68,6 +70,19 @@ class _DayPageState extends State<DayPage> {
         appBar: AppBar(
           title: Text(t.dayTitle),
           backgroundColor: colorScheme.surfaceContainer,
+          actions: [
+            IconButton(
+              key: const ValueKey('editDayValues'),
+              tooltip: t.dayValuesOfDay,
+              icon: const Icon(Symbols.edit_rounded),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  fullscreenDialog: true,
+                  builder: (_) => NewDayValuesPage(date: _date),
+                ),
+              ),
+            ),
+          ],
         ),
         body: SafeArea(
           child: ListView(
@@ -95,7 +110,8 @@ class _DayPageState extends State<DayPage> {
                   child: Text(t.dayEmpty, textAlign: TextAlign.center),
                 ),
               if (food != null) ...[
-                FoodDayCard(title: t.bodyFood, day: food),
+                if (food.totals.keys.any((kind) => !kind.isVital))
+                  FoodDayCard(title: t.bodyFood, day: food),
                 for (final daytime in Daytime.values)
                   if ([
                     for (final meal in food.meals)
@@ -112,6 +128,7 @@ class _DayPageState extends State<DayPage> {
                     null)
                   const FactsCard(factIds: ['energy_of_macros']),
               ],
+              if (food != null) _Vitals(food),
               if (body != null) _BodyValues(body),
               if (day != null && day.doses.isNotEmpty) ...[
                 _Heading(t.doses),
@@ -224,6 +241,36 @@ class _FurtherNutrients extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       color: theme.colorScheme.surface,
       children: rows,
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+class _Vitals extends StatelessWidget {
+  final FoodDay day;
+
+  const _Vitals(this.day);
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.intlLanguageTag;
+    final kinds = [
+      for (final kind in MeasurementKind.values)
+        if (kind.isVital && day[kind] != null) kind,
+    ];
+    if (kinds.isEmpty) return const SizedBox.shrink();
+    return M3ESegmentedColumn(
+      padding: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      color: Theme.of(context).colorScheme.surface,
+      children: [
+        for (final kind in kinds)
+          ValueTile(
+            icon: iconOf(kind),
+            title: kind.localizedName,
+            value: kind.formatTotal(day[kind]!, locale),
+          ),
+      ],
     );
   }
 }

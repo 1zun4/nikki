@@ -48,7 +48,7 @@ import 'package:sqflite/sqflite.dart';
 import '../../../diary.dart';
 
 /// @agent claude-opus-5-6
-class _App implements LinkedApp {
+class _App implements AccountApp {
   AppProblem? problem;
   int syncs = 0;
 

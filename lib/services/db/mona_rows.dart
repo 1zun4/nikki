@@ -12,6 +12,6 @@ Map<String, Object?> asMonaWrites(String table, Map<String, Object?> row) =>
       'supply_items' => SupplyItemMapper.fromMap(row).toMap(),
       'medication_intakes' => MedicationIntakeMapper.fromMap(row).toMap(),
       'blood_tests' => BloodTestMapper.fromMap(row).toMap(),
-      'nikki_measurements' => Measurement.fromMap(row).toMap(),
+      'nikki_measurements' => Measurement.known(row)?.toMap() ?? row,
       _ => row,
     };

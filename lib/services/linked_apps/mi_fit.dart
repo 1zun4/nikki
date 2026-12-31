@@ -31,7 +31,7 @@ typedef WeighIn = ({
 });
 
 /// @agent claude-opus-5-6
-class MiFit implements LinkedApp {
+class MiFit implements AccountApp {
   static final _random = Random.secure();
   static final _dataHost = RegExp(r'^[a-z0-9.-]+\.(zepp|huami)\.com$');
   static final _printable = RegExp(r'^[\x21-\x3A\x3C-\x7E]{1,4096}$');

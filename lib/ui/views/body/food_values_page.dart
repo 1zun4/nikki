@@ -42,7 +42,7 @@ class _FoodValuesPageState extends State<FoodValuesPage> {
     final locale = context.intlLanguageTag;
     final report = context.watchFoodReport();
     final kinds = [
-      ...MeasurementKind.values.where((kind) => !kind.isBody),
+      ...MeasurementKind.values.where((kind) => !kind.isBody && !kind.isVital),
     ];
     final names = {
       for (final kind in kinds) kind.dbName: kind.localizedName,

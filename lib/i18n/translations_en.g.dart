@@ -1865,15 +1865,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Nutrients'
   String get nutrients => 'Nutrients';
 
-  /// en: 'Mi Fit and YAZIO'
-  String get linkedApps => 'Mi Fit and YAZIO';
+  /// en: 'Linked apps'
+  String get linkedApps => 'Linked apps';
 
-  /// en: 'Weigh-ins, meals, water and steps'
-  String get linkedAppsDescription => 'Weigh-ins, meals, water and steps';
+  /// en: 'Mi Fit, YAZIO and Health Connect'
+  String get linkedAppsDescription => 'Mi Fit, YAZIO and Health Connect';
 
-  /// en: 'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.'
+  /// en: 'Mi Fit and YAZIO do not offer this access officially. It can stop working at any time, and your diary stays as it is.'
   String get linkedAppsUnofficial =>
-      'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.';
+      'Mi Fit and YAZIO do not offer this access officially. It can stop working at any time, and your diary stays as it is.';
 
   /// en: 'Weight and body values from your Xiaomi scale'
   String get miFitDescription =>
@@ -2233,6 +2233,155 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Each point covers the 28 days before it'
   String get energyChartHint => 'Each point covers the 28 days before it';
+
+  /// en: 'Sleep'
+  String get sleep => 'Sleep';
+
+  /// en: 'Heart rate'
+  String get heartRate => 'Heart rate';
+
+  /// en: 'Resting heart rate'
+  String get restingHeartRate => 'Resting heart rate';
+
+  /// en: 'Heart rate variability'
+  String get hrv => 'Heart rate variability';
+
+  /// en: 'Blood pressure'
+  String get bloodPressure => 'Blood pressure';
+
+  /// en: 'Systolic'
+  String get systolic => 'Systolic';
+
+  /// en: 'Diastolic'
+  String get diastolic => 'Diastolic';
+
+  /// en: '{hours} h {minutes} min'
+  String hoursAndMinutes({required Object hours, required Object minutes}) =>
+      '${hours} h ${minutes} min';
+
+  /// en: 'Sleep, heart rate, blood pressure, steps and more from other apps on this phone'
+  String get healthConnectDescription =>
+      'Sleep, heart rate, blood pressure, steps and more from other apps on this phone';
+
+  /// en: 'Choose values'
+  String get healthConnectChoose => 'Choose values';
+
+  /// en: 'Nikki only reads, only what you tick, and nothing leaves this phone. A value from Health Connect counts only on days on which no other source has it.'
+  String get healthConnectChooseHint =>
+      'Nikki only reads, only what you tick, and nothing leaves this phone. A value from Health Connect counts only on days on which no other source has it.';
+
+  /// en: 'Allow and read'
+  String get healthConnectAllow => 'Allow and read';
+
+  /// en: 'Open Health Connect'
+  String get healthConnectOpen => 'Open Health Connect';
+
+  /// en: 'See and change there what each app may read'
+  String get healthConnectOpenHint =>
+      'See and change there what each app may read';
+
+  /// en: 'Health Connect does not run on this phone.'
+  String get healthConnectMissing =>
+      'Health Connect does not run on this phone.';
+
+  /// en: 'Health Connect is missing or too old. Install or update it, then come back.'
+  String get healthConnectOutdated =>
+      'Health Connect is missing or too old. Install or update it, then come back.';
+
+  /// en: 'Get Health Connect'
+  String get healthConnectInstall => 'Get Health Connect';
+
+  /// en: 'Nothing was allowed. If Health Connect no longer asks, allow it there yourself.'
+  String get healthConnectNothingAllowed =>
+      'Nothing was allowed. If Health Connect no longer asks, allow it there yourself.';
+
+  /// en: 'Reading stopped because Nikki was closed. It goes on when Nikki is open.'
+  String get healthConnectInterrupted =>
+      'Reading stopped because Nikki was closed. It goes on when Nikki is open.';
+
+  /// en: 'Everything from before'
+  String get healthConnectHistory => 'Everything from before';
+
+  /// en: 'Without it, Health Connect only gives the last 30 days'
+  String get healthConnectHistoryHint =>
+      'Without it, Health Connect only gives the last 30 days';
+
+  /// en: 'Not allowed at the moment'
+  String get healthNotAllowed => 'Not allowed at the moment';
+
+  /// en: 'How long you slept, on the day you woke up'
+  String get healthSleepDescription =>
+      'How long you slept, on the day you woke up';
+
+  /// en: 'The average of each day'
+  String get healthAverageDescription => 'The average of each day';
+
+  /// en: 'RMSSD, the average of each day'
+  String get healthHrvDescription => 'RMSSD, the average of each day';
+
+  /// en: 'Both values, the average of each day'
+  String get healthBloodPressureDescription =>
+      'Both values, the average of each day';
+
+  /// en: 'The sum of each day'
+  String get healthStepsDescription => 'The sum of each day';
+
+  /// en: 'What Health Connect counts as burned by moving'
+  String get healthActiveEnergyDescription =>
+      'What Health Connect counts as burned by moving';
+
+  /// en: 'The average of each day'
+  String get healthWeightDescription => 'The average of each day';
+
+  /// en: 'Energy, carbs, protein and fat of each day, not the single meals'
+  String get healthFoodDescription =>
+      'Energy, carbs, protein and fat of each day, not the single meals';
+
+  /// en: 'What you drank each day'
+  String get healthWaterDescription => 'What you drank each day';
+
+  /// en: '{app} no longer lets Nikki read. Allow it again. Your diary stays as it is.'
+  String appNotAllowed({required Object app}) =>
+      '${app} no longer lets Nikki read. Allow it again. Your diary stays as it is.';
+
+  /// en: 'Disconnect'
+  String get disconnect => 'Disconnect';
+
+  /// en: 'Disconnect {app}?'
+  String disconnectApp({required Object app}) => 'Disconnect ${app}?';
+
+  /// en: 'Disconnecting did not work. Try again.'
+  String get disconnectFailed => 'Disconnecting did not work. Try again.';
+
+  /// en: 'Values'
+  String get dayValues => 'Values';
+
+  /// en: 'Values of a day'
+  String get dayValuesOfDay => 'Values of a day';
+
+  /// en: 'Sleep, heart rate, blood pressure, steps, food and more'
+  String get dayValuesSubtitle =>
+      'Sleep, heart rate, blood pressure, steps, food and more';
+
+  /// en: 'What you type here counts instead of what an app sent, and no sync changes it. Clear a field to delete its value.'
+  String get dayValuesHint =>
+      'What you type here counts instead of what an app sent, and no sync changes it. Clear a field to delete its value.';
+
+  /// en: 'No values yet. Tap + to type some, or connect Health Connect in the settings.'
+  String get dayValuesEmpty =>
+      'No values yet. Tap + to type some, or connect Health Connect in the settings.';
+
+  /// en: 'Sleep, hours'
+  String get sleepHours => 'Sleep, hours';
+
+  /// en: 'Sleep, minutes'
+  String get sleepMinutes => 'Sleep, minutes';
+
+  /// en: 'At most {highest}'
+  String valueTooHigh({required Object highest}) => 'At most ${highest}';
+
+  /// en: 'Last on {date}'
+  String lastOn({required Object date}) => 'Last on ${date}';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -3240,10 +3389,10 @@ extension on Translations {
           'meals' => 'Meals',
           'meal' => 'Meal',
           'nutrients' => 'Nutrients',
-          'linkedApps' => 'Mi Fit and YAZIO',
-          'linkedAppsDescription' => 'Weigh-ins, meals, water and steps',
+          'linkedApps' => 'Linked apps',
+          'linkedAppsDescription' => 'Mi Fit, YAZIO and Health Connect',
           'linkedAppsUnofficial' =>
-            'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.',
+            'Mi Fit and YAZIO do not offer this access officially. It can stop working at any time, and your diary stays as it is.',
           'miFitDescription' => 'Weight and body values from your Xiaomi scale',
           'yazioDescription' =>
             'Meals, water, steps, weight and your calorie goal',
@@ -3396,6 +3545,68 @@ extension on Translations {
               'Trend ${value}, ${change} in 30 days',
           'summaryLastWeeks' => 'Last weeks',
           'energyChartHint' => 'Each point covers the 28 days before it',
+          'sleep' => 'Sleep',
+          'heartRate' => 'Heart rate',
+          'restingHeartRate' => 'Resting heart rate',
+          'hrv' => 'Heart rate variability',
+          'bloodPressure' => 'Blood pressure',
+          'systolic' => 'Systolic',
+          'diastolic' => 'Diastolic',
+          'hoursAndMinutes' => (
+                  {required Object hours, required Object minutes}) =>
+              '${hours} h ${minutes} min',
+          'healthConnectDescription' =>
+            'Sleep, heart rate, blood pressure, steps and more from other apps on this phone',
+          'healthConnectChoose' => 'Choose values',
+          'healthConnectChooseHint' =>
+            'Nikki only reads, only what you tick, and nothing leaves this phone. A value from Health Connect counts only on days on which no other source has it.',
+          'healthConnectAllow' => 'Allow and read',
+          'healthConnectOpen' => 'Open Health Connect',
+          'healthConnectOpenHint' =>
+            'See and change there what each app may read',
+          'healthConnectMissing' =>
+            'Health Connect does not run on this phone.',
+          'healthConnectOutdated' =>
+            'Health Connect is missing or too old. Install or update it, then come back.',
+          'healthConnectInstall' => 'Get Health Connect',
+          'healthConnectNothingAllowed' =>
+            'Nothing was allowed. If Health Connect no longer asks, allow it there yourself.',
+          'healthConnectInterrupted' =>
+            'Reading stopped because Nikki was closed. It goes on when Nikki is open.',
+          'healthConnectHistory' => 'Everything from before',
+          'healthConnectHistoryHint' =>
+            'Without it, Health Connect only gives the last 30 days',
+          'healthNotAllowed' => 'Not allowed at the moment',
+          'healthSleepDescription' =>
+            'How long you slept, on the day you woke up',
+          'healthAverageDescription' => 'The average of each day',
+          'healthHrvDescription' => 'RMSSD, the average of each day',
+          'healthBloodPressureDescription' =>
+            'Both values, the average of each day',
+          'healthStepsDescription' => 'The sum of each day',
+          'healthActiveEnergyDescription' =>
+            'What Health Connect counts as burned by moving',
+          'healthWeightDescription' => 'The average of each day',
+          'healthFoodDescription' =>
+            'Energy, carbs, protein and fat of each day, not the single meals',
+          'healthWaterDescription' => 'What you drank each day',
+          'appNotAllowed' => ({required Object app}) =>
+              '${app} no longer lets Nikki read. Allow it again. Your diary stays as it is.',
+          'disconnect' => 'Disconnect',
+          'disconnectApp' => ({required Object app}) => 'Disconnect ${app}?',
+          'disconnectFailed' => 'Disconnecting did not work. Try again.',
+          'dayValues' => 'Values',
+          'dayValuesOfDay' => 'Values of a day',
+          'dayValuesSubtitle' =>
+            'Sleep, heart rate, blood pressure, steps, food and more',
+          'dayValuesHint' =>
+            'What you type here counts instead of what an app sent, and no sync changes it. Clear a field to delete its value.',
+          'dayValuesEmpty' =>
+            'No values yet. Tap + to type some, or connect Health Connect in the settings.',
+          'sleepHours' => 'Sleep, hours',
+          'sleepMinutes' => 'Sleep, minutes',
+          'valueTooHigh' => ({required Object highest}) => 'At most ${highest}',
+          'lastOn' => ({required Object date}) => 'Last on ${date}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
