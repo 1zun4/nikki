@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +34,7 @@ import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -88,6 +90,9 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   late Decimal _wastedAmount;
   List<Placement> _selectedPlacements = [];
   List<Placement> _orderedPlacements = [];
+  List<Placement> _otherPlacements = [];
+  Map<Placement, MedicationIntake> _lastIntakes = const {};
+  bool _showsOtherPlacements = false;
   bool _hasInitializedSide = false;
   SupplyItem? _selectedSupplyItem;
   List<ConsumableSupplyItem> _selectedConsumables = [];
@@ -374,11 +379,18 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             medicationIntakeProvider.isLoading || supplyItemProvider.isLoading;
 
         if (!isLoading && !_hasInitializedSide && usesPlacements) {
-          _orderedPlacements = MedicationIntakeManager(
-            medicationIntakeProvider,
-            supplyItemProvider,
-            preferencesService,
-          ).getOrderedPlacements(scheduleId: widget.schedule.id);
+          final manager = MedicationIntakeManager(
+              medicationIntakeProvider, supplyItemProvider, preferencesService);
+          _orderedPlacements = manager.getOrderedPlacements(
+            scheduleId: widget.schedule.id,
+            group: _regimen.siteGroup,
+          );
+          _otherPlacements = manager
+              .getOrderedPlacements(scheduleId: widget.schedule.id)
+              .whereNot(_orderedPlacements.contains)
+              .toList();
+          _lastIntakes =
+              medicationIntakeProvider.takenIntakesSortedDesc.lastByPlacement;
           if (_orderedPlacements.isNotEmpty) {
             _selectedPlacements = [_orderedPlacements.first];
           }
@@ -496,12 +508,36 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             else if (_due.draw case final draw? when _takenDose == _due.dose)
               FormInfoText(infoText: t.drawAmount(draw: draw)),
             FormSpacer(),
-            if (usesPlacements && _orderedPlacements.isNotEmpty)
+            if (usesPlacements && _orderedPlacements.isNotEmpty) ...[
+              if (_regimen.siteGroup case final group?)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    group.name,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
               PlacementPicker(
-                options: _orderedPlacements,
+                options: [
+                  ..._orderedPlacements,
+                  if (_showsOtherPlacements) ..._otherPlacements,
+                ],
                 selected: _selectedPlacements,
                 onChanged: _onPlacementChanged,
+                suggested: _orderedPlacements.first,
+                lastUse: (placement) =>
+                    _lastIntakes[placement].localizedLastUse,
               ),
+              if (_otherPlacements.isNotEmpty && !_showsOtherPlacements)
+                Align(
+                  child: TextButton(
+                    key: const ValueKey('otherSites'),
+                    onPressed: () =>
+                        setState(() => _showsOtherPlacements = true),
+                    child: Text(t.siteRotationOther),
+                  ),
+                ),
+            ],
             if (isInjection)
               InjectionTypePicker(
                 value: _injectionType ?? InjectionType.intramuscular,

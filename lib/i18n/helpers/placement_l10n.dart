@@ -3,7 +3,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:collection/collection.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/i18n/helpers/date_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 
 extension PlacementPresetL10n on PlacementPreset {
@@ -34,6 +37,15 @@ extension PlacementsL10n on Iterable<Placement> {
 
   Placement? called(String name) => firstWhereOrNull((it) =>
       it.localizedName.trim().toLowerCase() == name.trim().toLowerCase());
+}
+
+/// @agent claude-opus-5-6
+extension LastUseL10n on MedicationIntake? {
+  String get localizedLastUse => switch (this?.takenLocalDate) {
+        null => t.siteNeverUsed,
+        final date when date.isAfterToday => t.today,
+        final date => localizedDaysAgo(date.differenceInDays(Date.today())),
+      };
 }
 
 /// @agent claude-opus-5-6

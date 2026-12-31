@@ -41,6 +41,10 @@ class PlacementManager {
           if (it != placement) it,
       ]);
 
+  Future<void> add(Placement placement) =>
+      _preferencesService.setPlacementsList(
+          {..._preferencesService.placementsList, placement}.toList());
+
   Future<void> rename(Placement before, Placement after) async {
     final db = await _stateProvider.database;
     await db.transaction((txn) async {
