@@ -86,6 +86,23 @@ final List<MergeTableDisplay> mergeTables = [
     formatValue: _monaPlain,
   ),
   MergeTableDisplay(
+    table: 'nikki_batches',
+    icon: Symbols.package_2_rounded,
+    label: () => t.batches,
+    rowTitle: _nameTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: {
+      'name': () => t.name,
+      'boughtOn': () => t.boughtOn,
+      'note': () => t.notes,
+    },
+    formatValue: (column, row, format) => switch ((column, row[column])) {
+      (_, null) => t.none,
+      ('boughtOn', final value) => format.format(DateTime.parse('$value')),
+      (_, final value) => '$value',
+    },
+  ),
+  MergeTableDisplay(
     table: 'blood_tests',
     icon: Symbols.lab_profile_rounded,
     label: () => t.bloodTestsTitle,

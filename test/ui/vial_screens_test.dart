@@ -1,12 +1,16 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
+import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/app.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
@@ -19,25 +23,39 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/stock_limits.dart';
+import 'package:mona/data/model/stocked.dart';
+import 'package:mona/data/model/stored_file.dart';
+import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
+import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/services/vial_store.dart';
+import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/home_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
+import 'package:mona/ui/views/home/settings/stock_limits_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
+import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/views/supplies/mix_page.dart';
@@ -58,7 +76,30 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../diary.dart';
 import '../schedule_table.dart';
+import '../services/notification_service_test.dart'
+    show FakeFlutterLocalNotificationsPlugin;
 import '../vials.dart';
+
+final _png = base64Decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+
+/// @agent claude-opus-5-6
+class _Picker extends FileSelectorPlatform {
+  _Picker(this.path);
+
+  String path;
+  int asked = 0;
+
+  @override
+  Future<XFile?> openFile({
+    List<XTypeGroup>? acceptedTypeGroups,
+    String? initialDirectory,
+    String? confirmButtonText,
+  }) async {
+    asked++;
+    return XFile(path);
+  }
+}
 
 const _tirzepatide = Molecule(name: 'tirzepatide', massUnit: 'mg');
 const _eight = TimeOfDay(hour: 8, minute: 0);
@@ -127,6 +168,7 @@ void main() {
     Widget child, {
     double textScale = 1,
     Brightness brightness = Brightness.light,
+    Widget? app,
   }) =>
       MultiProvider(
         providers: [
@@ -141,19 +183,20 @@ void main() {
           ChangeNotifierProvider(
               create: (_) => DailyBackup(BackupService(preferences))),
         ],
-        child: MaterialApp(
-          key: UniqueKey(),
-          theme: ThemeData(brightness: brightness),
-          builder: (context, inner) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
-            child: withMaterialUiTheme(
-              scheme: Theme.of(context).colorScheme,
-              child: inner!,
+        child: app ??
+            MaterialApp(
+              key: UniqueKey(),
+              theme: ThemeData(brightness: brightness),
+              builder: (context, inner) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(textScale)),
+                child: withMaterialUiTheme(
+                  scheme: Theme.of(context).colorScheme,
+                  child: inner!,
+                ),
+              ),
+              home: child,
             ),
-          ),
-          home: child,
-        ),
       );
 
   Future<void> flush(WidgetTester tester) async {
@@ -400,6 +443,7 @@ void main() {
     }, () async {
       await show(tester, MixPage(powder: supplies.powders.single));
       await type(tester, 'mixingVolume_0', '1,5');
+      await tester.ensureVisible(find.byType(DropdownButtonFormField<int?>));
       await tester.tap(find.byType(DropdownButtonFormField<int?>));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Hospira • 30\u00A0mL left').last);
@@ -1099,7 +1143,306 @@ void main() {
     });
   });
 
+  File pdf() => File('${Directory.systemTemp.createTempSync().path}/lab.pdf')
+    ..writeAsBytesSync('%PDF-1.7 invented'.codeUnits);
+
+  File photo() => File('${Directory.systemTemp.createTempSync().path}/box.png')
+    ..writeAsBytesSync(_png);
+
+  Future<void> attach(FileHolder holder, int id, File file) => supplies
+      .addFile(holder, id, path: file.path, name: file.uri.pathSegments.last);
+
+  const pack = SupplyBatch(id: 70, name: 'Juni-Packung vom Großhändler');
+
+  testWidgets('three vials become a pack, tapped twice', (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const NewVialPage(name: 'Tirzepatide 10'));
+      await pickCompound(tester, 'Tirzepatide');
+      await type(tester, 'vialAmount', '10');
+      await type(tester, 'vialVolume', '2');
+      expect(find.byKey(const ValueKey('groupAsBatch')), findsNothing);
+      await type(tester, 'vialCount', '3');
+      expect(find.byKey(const ValueKey('groupAsBatch')), findsOneWidget);
+      await tester.tap(key('newVialAdd'));
+      await tester.tap(key('newVialAdd'));
+      await flush(tester);
+
+      final batch = supplies.batches.single;
+      expect(batch.name, 'Tirzepatide 10');
+      expect(supplies.membersOf(batch.id).map((it) => it.isUnopened),
+          [true, true, true]);
+
+      await show(tester, BatchPage(id: batch.id));
+      expect(find.text('3 of 3'), findsOneWidget);
+      await tapKey(tester, 'batchPart_0');
+      await tapKey(tester, 'putInUse');
+      expect(supplies.stock.first.stage, VialStage.inUse);
+      await tapKey(tester, 'markEmpty');
+      expect(supplies.stock.first.stage, VialStage.empty);
+      expect(find.byKey(const ValueKey('putInUse')), findsNothing);
+      await tapKey(tester, 'discardVial');
+      await tapKey(tester, 'bringBack');
+      expect(supplies.stock.first.stage, VialStage.empty);
+      await tester.tap(find.byType(CloseButton));
+      await flush(tester);
+      expect(find.text('2 of 3'), findsOneWidget);
+
+      await tapKey(tester, 'editBatch');
+      await tapKey(tester, 'batchDelete');
+      await tapKey(tester, 'confirmDeleteConfirmButton');
+      expect(supplies.batches, isEmpty);
+      expect(supplies.stock, hasLength(3));
+      expect(find.text('open'), findsOneWidget);
+    });
+  });
+
+  testWidgets('saved untouched, a pack, a bottle and a vial stay as they are',
+      (tester) async {
+    await run(tester, () async {
+      await supplies.changeVials((store) => store.addVials(
+            aVial(stage: VialStage.reserve),
+            batch: pack,
+            count: 2,
+          ));
+      await supplies.changeVials((store) async {
+        await store.addBottles(
+          MixingLiquid(
+            id: 5,
+            volume: mg('30'),
+            brand: 'Hospira',
+            stage: VialStage.reserve,
+            expiresOn: Date(year: 2027),
+          ),
+          batch: const SupplyBatch(id: 71, name: 'Water'),
+        );
+        return null;
+      });
+    }, () async {
+      final bottle = supplies.stock.whereType<StockedBottle>().single;
+      final before = await tester.runAsync(db.dump);
+      for (final (page, button) in [
+        (EditBatchPage(batch: supplies.batches.first), 'batchSave'),
+        (BottlePage(bottle: bottle.bottle, left: bottle.left), 'bottleSave'),
+        (
+          VialDetailsPage(
+            vial: (supplies.stock.first as StockedItem).vial!,
+            name: 'Vial',
+          ),
+          'vialDetailsSave'
+        ),
+      ]) {
+        await show(tester, page);
+        await tapKey(tester, button);
+        expect(find.text('open'), findsOneWidget, reason: button);
+        expect(await tester.runAsync(db.dump), before, reason: button);
+      }
+    });
+  });
+
+  testWidgets('a bottle is emptied and comes back, two become a pack',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const BottlePage(brand: 'Hospira'));
+      await type(tester, 'bottleVolume', '30');
+      await type(tester, 'bottleCount', '2');
+      await tapKey(tester, 'bottleSave');
+      expect(supplies.bottles, hasLength(2));
+      expect(supplies.batches.single.name, 'Hospira');
+
+      final (bottle, left) = supplies.bottles.first;
+      await show(tester, BottlePage(bottle: bottle, left: left));
+      await tapKey(tester, 'putInUse');
+      expect(supplies.bottles.first.$1.openedOn, Date.today());
+      await tapKey(tester, 'markEmpty');
+      expect(supplies.bottlesToMixWith, hasLength(1));
+      await tapKey(tester, 'bringBack');
+      expect(supplies.bottlesToMixWith, hasLength(2));
+      await tapKey(tester, 'bottleSave');
+      expect(supplies.bottles.first.$1.openedOn, Date.today());
+    });
+  });
+
+  testWidgets('a file is attached once, opened and deleted', (tester) async {
+    await run(tester, () => addVial(aVial()), () async {
+      final id = supplies.medicationItems.single.id;
+      final picker = _Picker(photo().path);
+      FileSelectorPlatform.instance = picker;
+      await show(tester, VialPage(id: id));
+
+      await tester.ensureVisible(key('chooseFile'));
+      await tester.pumpAndSettle();
+      await tester.tap(key('chooseFile'));
+      await tester.tap(key('chooseFile'));
+      await flush(tester);
+      final file = supplies.filesOf(FileHolder.supplyItem, id).single;
+      expect(file.name, 'box.png');
+      expect(picker.asked, 1);
+
+      await tapKey(tester, 'file_${file.id}');
+      final shown = tester.widget<Image>(find.descendant(
+          of: find.byType(InteractiveViewer), matching: find.byType(Image)));
+      expect(shown.image, isA<ResizeImage>());
+      expect((shown.image as ResizeImage).width, 4096);
+      await tester.tap(find.byType(CloseButton));
+      await flush(tester);
+
+      await tapKey(tester, 'deleteFile_${file.id}');
+      await tapKey(tester, 'confirmDeleteConfirmButton');
+      expect(supplies.filesOf(FileHolder.supplyItem, id), isEmpty);
+      expect(supplies.contentOf(file)!.existsSync(), isFalse);
+
+      picker.path = (File('${picker.path}.txt')..writeAsStringSync('a')).path;
+      await tapKey(tester, 'chooseFile');
+      expect(find.text('Nikki takes photos and PDF files.'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a vial that runs low stands on Home until it is discarded',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      await addVial(aVial(name: 'Spare', stage: VialStage.reserve));
+      await addVial(aVial(
+              name: 'Old spare', amount: '1', stage: VialStage.reserve)
+          .withColumns({'expiresOn': '${Date(year: 2026, month: 6, day: 1)}'}));
+    }, () async {
+      await tester.pumpWidget(wrap(const HomePage()));
+      await flush(tester);
+      expect(find.text('Running low'), findsNothing);
+      expect(find.textContaining('Old spare'), findsNothing);
+
+      final id = vialNamed('Tirzepatide 10').id;
+      await tester.runAsync(() => supplies.changeVials((store) =>
+          store.adjust(id, left: mg('2'), reason: AdjustmentReason.counted)));
+      await flush(tester);
+      expect(key('stock_$id'), findsOneWidget);
+      expect(find.textContaining('Running low'), findsOneWidget);
+      expect(find.textContaining('Not enough for the dose on Jun 16, 2026'),
+          findsOneWidget);
+
+      await tapKey(tester, 'stock_$id');
+      await tapKey(tester, 'discardVial');
+      await tester.tap(find.byType(CloseButton));
+      await flush(tester);
+      expect(find.byKey(ValueKey('stock_$id')), findsNothing);
+    });
+  });
+
+  testWidgets('a paused schedule takes its warning off the supplies',
+      (tester) async {
+    await run(tester, () => addVial(aVial(amount: '3')), () async {
+      await tester.pumpWidget(wrap(const Scaffold(body: PharmacyPage())));
+      await flush(tester);
+      expect(find.textContaining('Not enough for the dose on'), findsOneWidget);
+
+      await tester.runAsync(() => schedules.deleteSchedule(schedule));
+      await flush(tester);
+      expect(find.textContaining('Not enough for the dose on'), findsNothing);
+    });
+  });
+
+  for (final isLaunch in [false, true]) {
+    testWidgets(
+        'a stock reminder opens its vial, ${isLaunch ? 'closed' : 'open'} app',
+        (tester) async {
+      final plugin = FakeFlutterLocalNotificationsPlugin();
+      final create = NotificationService.createPlugin;
+      final isSupported = NotificationService.isPlatformSupported;
+      NotificationService.createPlugin = () => plugin;
+      NotificationService.isPlatformSupported = () => true;
+      addTearDown(() {
+        NotificationService.createPlugin = create;
+        NotificationService.isPlatformSupported = isSupported;
+      });
+      await run(tester, () async {
+        await preferences.setNotificationsEnabled(true);
+        await addVial(aVial(name: 'Spare', stage: VialStage.reserve));
+      }, () async {
+        final tap = NotificationResponse(
+          notificationResponseType:
+              NotificationResponseType.selectedNotification,
+          id: 99,
+          payload: NotificationService().encodePayload(
+            scheduleId: null,
+            stockId: vialNamed('Spare').id,
+            scheduledTime: now,
+            isAnnouncement: true,
+          ),
+        );
+        if (isLaunch) {
+          plugin.launchDetails =
+              NotificationAppLaunchDetails(true, notificationResponse: tap);
+        }
+        await tester.pumpWidget(MultiProvider(
+          providers: [
+            ChangeNotifierProvider(
+                create: (_) => ReminderNotesState()..markReady()),
+            ChangeNotifierProvider(create: (_) => BloodTestProvider()),
+            ChangeNotifierProvider(create: (_) => MeasurementProvider()),
+            ChangeNotifierProvider(create: (_) => MealProvider()),
+            ChangeNotifierProvider(
+                create: (_) =>
+                    LinkedAppProvider(onStored: () async {}, apps: const [])),
+            ChangeNotifierProvider(
+                create: (_) => AppThemeProvider(preferences)),
+            ChangeNotifierProvider(create: (_) => LocaleProvider(preferences)),
+          ],
+          child: wrap(const SizedBox(), app: const MonaApp()),
+        ));
+        await flush(tester);
+        if (!isLaunch) {
+          DateTime expiryReminder() => plugin.scheduled
+              .where((it) => '${it['body']}'.startsWith('Expires on'))
+              .single['date'] as DateTime;
+          expect(expiryReminder().toLocal().toDate,
+              Date(year: 2027, month: 1, day: 24));
+          await tester.runAsync(() =>
+              preferences.setStockLimits(const StockLimits(daysBefore: 3)));
+          await flush(tester);
+          expect(expiryReminder().toLocal().toDate,
+              Date(year: 2027, month: 1, day: 28));
+
+          expect(find.byType(VialPage), findsNothing);
+          plugin.capturedOnTap!(tap);
+          await flush(tester);
+        }
+        expect(tester.widget<VialPage>(find.byType(VialPage)).id,
+            vialNamed('Spare').id);
+        await tester.pumpWidget(const SizedBox());
+      });
+    });
+  }
+
+  testWidgets('limits: typed, switched off, too high', (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const StockLimitsPage());
+      expect(find.text('From 20 % left'), findsOneWidget);
+      await tapKey(tester, 'limitVials');
+      await tester.enterText(find.byType(TextField), '101');
+      await tester.pumpAndSettle();
+      expect(find.text('Only whole numbers up to 100'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), '35');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await flush(tester);
+      expect(preferences.stockLimits, const StockLimits(vialPercent: 35));
+
+      await tapKey(tester, 'limitDays');
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await flush(tester);
+      expect(preferences.stockLimits,
+          const StockLimits(vialPercent: 35, daysBefore: null));
+      expect(find.text('Off'), findsOneWidget);
+    });
+  });
+
   final pages = <String, Widget Function()>{
+    'pack': () => BatchPage(id: pack.id),
+    'edit pack': () => EditBatchPage(batch: supplies.batches.single),
+    'new bottle': () => const BottlePage(brand: 'Bakteriostatisches Wasser'),
+    'limits': () => const StockLimitsPage(),
     'supplies': () => const Scaffold(body: PharmacyPage()),
     'new item': NewItemPage.new,
     'new vial': () => const NewVialPage(name: 'Tirzepatid von der Apotheke'),
@@ -1155,7 +1498,14 @@ void main() {
         });
         await supplies.changeVials((store) => store.adjust(vial.id,
             left: mg('1.5'), reason: AdjustmentReason.spilled));
-        await addVial(aVial(name: 'Zweites Vial', stage: VialStage.reserve));
+        await supplies.changeVials((store) => store.addVials(
+              aVial(name: 'Zweites Vial', stage: VialStage.reserve),
+              count: 3,
+              batch: pack,
+            ));
+        await attach(FileHolder.supplyItem, vial.id, photo());
+        await attach(FileHolder.supplyItem, vial.id, pdf());
+        await attach(FileHolder.batch, pack.id, pdf());
         await addVial(
             aVial(name: 'Pulver', stage: VialStage.powder, strength: null));
       }, () async {

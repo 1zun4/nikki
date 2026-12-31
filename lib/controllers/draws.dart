@@ -5,6 +5,7 @@ import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/supply_item.dart';
@@ -228,6 +229,29 @@ Future<Map<int, VialHistory>> readVialHistories(
     records ?? await VialRecords.load(db, supplyIds),
   );
 }
+
+/// @agent claude-opus-5-6
+Future<void> openVials(
+  DatabaseExecutor db,
+  Set<int> supplyIds, {
+  required Date on,
+}) =>
+    db.rawUpdate(
+      '''
+      UPDATE nikki_vials SET
+        stage = ?,
+        openedOn = CASE WHEN openedOn IS NULL AND NOT EXISTS (
+          SELECT 1 FROM medication_intakes AS intake
+          WHERE intake.medicationSupplyItemId = nikki_vials.supplyItemId
+          OR intake.id IN (
+            SELECT part.intakeId FROM nikki_intake_supplies AS part
+            WHERE part.supplyItemId = nikki_vials.supplyItemId
+          )
+        ) THEN ? ELSE openedOn END
+      WHERE stage = ? AND supplyItemId IN (${supplyIds.join(',')})
+      ''',
+      [VialStage.inUse.name, '$on', VialStage.reserve.name],
+    );
 
 /// @agent claude-opus-5-6
 Future<List<SupplyItem>> readSupplies(

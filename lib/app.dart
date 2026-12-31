@@ -9,6 +9,7 @@ import 'dart:isolate';
 import 'dart:ui' show IsolateNameServer;
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:dynamic_system_colors/dynamic_system_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -17,6 +18,8 @@ import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/stock_limits.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -32,6 +35,7 @@ import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:provider/provider.dart';
 import 'ui/views/main_page.dart';
 
@@ -67,6 +71,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   bool _drainAgain = false;
   bool _lastNotificationsEnabled = false;
   int _lastDayStart = logicalDayStartMinutes;
+  StockLimits _lastStockLimits = const StockLimits();
 
   @override
   void initState() {
@@ -98,9 +103,11 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
           _preferencesService,
           _scheduleStateProvider.regimenOf,
         ).drawOf(schedule, dose),
+        stockNotices: () => context.supplyNotices(),
       );
       _lastNotificationsEnabled = _preferencesService.notificationsEnabled;
       _lastDayStart = _preferencesService.logicalDayStartMinutesRaw;
+      _lastStockLimits = _preferencesService.stockLimits;
       _initialized = true;
 
       _medicationScheduleProvider.addListener(_onSchedulesChanged);
@@ -170,11 +177,15 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     if (!_initialized || !mounted) return;
     final enabled = _preferencesService.notificationsEnabled;
     final dayStart = _preferencesService.logicalDayStartMinutesRaw;
-    if (enabled == _lastNotificationsEnabled && dayStart == _lastDayStart) {
+    final stockLimits = _preferencesService.stockLimits;
+    if (enabled == _lastNotificationsEnabled &&
+        dayStart == _lastDayStart &&
+        stockLimits == _lastStockLimits) {
       return;
     }
     _lastNotificationsEnabled = enabled;
     _lastDayStart = dayStart;
+    _lastStockLimits = stockLimits;
     _regenerateNotifications();
   }
 
@@ -293,8 +304,18 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     final notificationId = payload.notificationId;
     if (notificationId != null) NotificationService().cancel(notificationId);
 
+    if (payload.stockId case final id?) {
+      final page =
+          _supplyItemProvider.stock.firstWhereOrNull((it) => it.id == id)?.page;
+      if (page == null) return;
+      _navigatorKey.currentState?.push(
+        MaterialPageRoute<void>(fullscreenDialog: true, builder: page),
+      );
+      return;
+    }
+
     final schedule =
-        _medicationScheduleProvider.getScheduleById(payload.scheduleId);
+        _medicationScheduleProvider.getScheduleById(payload.scheduleId!);
     if (schedule == null) return;
 
     final date = payload.scheduledDate ?? payload.scheduledTime.toDate;

@@ -1,0 +1,134 @@
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/stored_file.dart';
+import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:rational/rational.dart';
+
+/// @agent claude-opus-5-6
+sealed class Stocked {
+  final VialStage stage;
+  final bool isUntouched;
+
+  const Stocked({required this.stage, required this.isUntouched});
+
+  bool get isUnopened =>
+      isUntouched && (stage == VialStage.reserve || stage == VialStage.powder);
+
+  int get id;
+
+  String? get name;
+
+  FileHolder get holder;
+
+  int? get batchId;
+
+  Date? get expiresOn;
+
+  Date? get discardOn;
+
+  bool get isToDiscard =>
+      discardOn != null && !(expiresOn?.isBefore(discardOn!) ?? false);
+
+  Date? get dueOn => isToDiscard ? discardOn : expiresOn;
+
+  bool get canComeBack => stage == VialStage.discarded;
+
+  bool get isUsable => stage != VialStage.empty && stage != VialStage.discarded;
+}
+
+/// @agent claude-opus-5-6
+class StockedItem extends Stocked {
+  final SupplyItem item;
+  final Vial? vial;
+
+  const StockedItem(
+    this.item, {
+    this.vial,
+    super.stage = VialStage.inUse,
+    super.isUntouched = false,
+  });
+
+  @override
+  int get id => item.id;
+
+  @override
+  String get name => item.name;
+
+  @override
+  FileHolder get holder => FileHolder.supplyItem;
+
+  @override
+  int? get batchId => vial?.batchId;
+
+  @override
+  Date? get expiresOn => vial?.expiresOn;
+
+  @override
+  Date? get discardOn => vial?.discardOn;
+}
+
+/// @agent claude-opus-5-6
+class StockedPowder extends Stocked {
+  final Vial vial;
+
+  StockedPowder(this.vial)
+      : super(
+          stage: vial.stage,
+          isUntouched: true,
+        );
+
+  @override
+  int get id => vial.id;
+
+  @override
+  String? get name => vial.name;
+
+  @override
+  FileHolder get holder => FileHolder.vial;
+
+  @override
+  int? get batchId => vial.batchId;
+
+  @override
+  Date? get expiresOn => vial.expiresOn;
+
+  @override
+  Date? get discardOn => vial.discardOn;
+}
+
+/// @agent claude-opus-5-6
+class StockedBottle extends Stocked {
+  final MixingLiquid bottle;
+  final Rational left;
+
+  StockedBottle(this.bottle, this.left)
+      : super(
+          stage: bottle.stage != VialStage.discarded && left <= Rational.zero
+              ? VialStage.empty
+              : bottle.stage,
+          isUntouched:
+              bottle.openedOn == null && left == bottle.volume.toRational(),
+        );
+
+  @override
+  bool get canComeBack =>
+      super.canComeBack || stage == VialStage.empty && left > Rational.zero;
+
+  @override
+  int get id => bottle.id;
+
+  @override
+  String? get name => bottle.brand;
+
+  @override
+  FileHolder get holder => FileHolder.bottle;
+
+  @override
+  int? get batchId => bottle.batchId;
+
+  @override
+  Date? get expiresOn => bottle.expiresOn;
+
+  @override
+  Date? get discardOn => bottle.discardOn;
+}

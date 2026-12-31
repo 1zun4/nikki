@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'dart:convert';
+
 import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
@@ -10,6 +12,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/controllers/notification_planner.dart';
+import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/planned_notification.dart';
@@ -20,11 +23,13 @@ import 'package:mona/distribution.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
+import 'package:mona/i18n/helpers/stock_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/util/ids.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// @agent claude-opus-5-6
 int _notificationIdFor(PlannedNotification plan) {
@@ -39,11 +44,13 @@ int _notificationIdFor(PlannedNotification plan) {
 class NotificationScheduler {
   static int get maxScheduled => isIOS ? 64 : 200;
   static const _plannedAnewAtStart = 60;
+  static const _stockRemindersKey = 'stock_reminders';
 
   final NotificationPlanner planner;
   final PreferencesService preferencesService;
   final ScheduleStateProvider? scheduleStateProvider;
   final Draw? Function(MedicationSchedule schedule, Decimal dose)? drawOf;
+  final List<StockNotice> Function()? stockNotices;
 
   Future<void>? _inFlight;
   String? _queuedLocale;
@@ -54,6 +61,7 @@ class NotificationScheduler {
     this.preferencesService, {
     this.scheduleStateProvider,
     this.drawOf,
+    this.stockNotices,
   });
 
   Future<void> regenerateAll(String localeName) {
@@ -86,12 +94,19 @@ class NotificationScheduler {
       if (pending.isNotEmpty) {
         await service.cancelAllPendingNotifications();
       }
+      if (stockNotices != null) {
+        await _rememberStockReminders(await _shownStockReminders());
+      }
       return;
     }
 
     final mode = await service.scheduleMode();
-    final plans = planner.planNotifications(maxScheduled: maxScheduled);
-    final desired = <int, _DesiredNotification>{};
+    final desired = {
+      for (final it in await _stockReminders(service, mode, localeName))
+        it.id: it,
+    };
+    final plans =
+        planner.planNotifications(maxScheduled: maxScheduled - desired.length);
     for (final plan in plans) {
       final id = _notificationIdFor(plan);
       final canQuickTake = plan.startsPhase == null &&
@@ -123,7 +138,9 @@ class NotificationScheduler {
       );
       desired[id] = _DesiredNotification(
         id: id,
-        plan: plan,
+        dateTime: plan.dateTime,
+        scheduleId: plan.schedule.id,
+        isAnnouncement: plan.startsPhase != null,
         title: title,
         body: body,
         scheduledDate: scheduledDate,
@@ -144,7 +161,7 @@ class NotificationScheduler {
     }
 
     final soonest = desired.values
-        .sortedBy((it) => it.plan.dateTime)
+        .sortedBy((it) => it.dateTime)
         .take(_hasPlanned ? 0 : _plannedAnewAtStart)
         .toSet();
     final toSchedule = [
@@ -156,20 +173,119 @@ class NotificationScheduler {
     for (final item in toSchedule) {
       await service.scheduleNotification(
         id: item.id,
-        scheduleId: item.plan.schedule.id,
+        scheduleId: item.scheduleId,
+        stockId: item.stockId,
         title: item.title,
         body: item.body,
-        scheduledTime: item.plan.dateTime,
+        scheduledTime: item.dateTime,
         scheduledDate: item.scheduledDate,
         slotTime: item.slotTime,
         showJustTakenAction: item.showJustTakenAction,
         justTakenLabel: item.justTakenLabel,
         skipLabel: item.skipLabel,
-        isAnnouncement: item.plan.startsPhase != null,
+        isAnnouncement: item.isAnnouncement,
         androidScheduleMode: mode,
       );
     }
     _hasPlanned = true;
+  }
+
+  Future<List<_DesiredNotification>> _stockReminders(
+    NotificationService service,
+    AndroidScheduleMode mode,
+    String localeName,
+  ) async {
+    final notices = stockNotices?.call();
+    if (notices == null) return const [];
+    final shown = await _shownStockReminders();
+    final daysBefore = preferencesService.stockLimits.daysBefore;
+    if (daysBefore == null) {
+      await _rememberStockReminders(shown);
+      return const [];
+    }
+    final now = clock.now();
+    final past = <String, DateTime>{};
+    final coming = <String, _DesiredNotification>{};
+    for (final notice in notices) {
+      for (final MapEntry(:key, value: date) in notice.reminders.entries) {
+        final time = _reminderTime(date, daysBefore, shown[key], now);
+        if (time == null) continue;
+        if (!time.isAfter(now)) {
+          past[key] = time;
+          continue;
+        }
+        coming[key] = _DesiredNotification(
+          id: idFor('notification', key) & 0x7fffffff,
+          dateTime: time,
+          stockId: notice.part.id,
+          isAnnouncement: true,
+          title: notice.part.localizedName,
+          body: key == notice.runOutKey
+              ? notice.localizedRunOut(localeName)!
+              : notice.part.localizedDue(localeName)!,
+          scheduledDate: time.toDate,
+          payload: service.encodePayload(
+            scheduleId: null,
+            stockId: notice.part.id,
+            scheduledTime: time,
+            scheduledDate: time.toDate,
+            isAnnouncement: true,
+            androidScheduleMode: mode,
+          ),
+        );
+      }
+    }
+    final soonest = coming.entries
+        .sortedBy((it) => it.value.dateTime)
+        .take(maxScheduled ~/ 4);
+    await _rememberStockReminders({
+      ...past,
+      for (final MapEntry(:key, value: it) in soonest) key: it.dateTime,
+    });
+    return [for (final it in soonest) it.value];
+  }
+
+  DateTime? _reminderTime(
+    Date date,
+    int daysBefore,
+    DateTime? shown,
+    DateTime now,
+  ) {
+    DateTime at(Date day) => DateTime(day.year, day.month, day.day, 10);
+    final firstDay = date.subtract(Duration(days: daysBefore));
+    if (shown != null &&
+        firstDay.isBefore(shown.toDate.add(Duration(days: daysBefore)))) {
+      return shown;
+    }
+    final planned = at(firstDay);
+    if (planned.isAfter(now)) return planned;
+    final next = DateTime(
+        now.year, now.month, now.hour < 10 ? now.day : now.day + 1, 10);
+    return next.isAfter(at(date)) ? null : next;
+  }
+
+  Future<Map<String, DateTime>> _shownStockReminders() async {
+    final prefs = await SharedPreferences.getInstance();
+    final planned = jsonDecode(prefs.getString(_stockRemindersKey) ?? '{}')
+        as Map<String, Object?>;
+    final now = clock.now();
+    return {
+      for (final MapEntry(:key, value: raw) in planned.entries)
+        if (DateTime.tryParse('$raw')?.toLocal() case final time?
+            when !time.isAfter(now))
+          key: time,
+    };
+  }
+
+  Future<void> _rememberStockReminders(Map<String, DateTime> times) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _stockRemindersKey,
+      jsonEncode({
+        for (final MapEntry(:key, value: time) in times.entries)
+          key: time.toUtc().toIso8601String(),
+      }),
+    );
   }
 
   bool _isPending(
@@ -220,9 +336,13 @@ class NotificationScheduler {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _DesiredNotification {
   final int id;
-  final PlannedNotification plan;
+  final DateTime dateTime;
+  final int? scheduleId;
+  final int? stockId;
+  final bool isAnnouncement;
   final String title;
   final String body;
   final Date scheduledDate;
@@ -234,14 +354,17 @@ class _DesiredNotification {
 
   const _DesiredNotification({
     required this.id,
-    required this.plan,
+    required this.dateTime,
+    this.scheduleId,
+    this.stockId,
+    required this.isAnnouncement,
     required this.title,
     required this.body,
     required this.scheduledDate,
-    required this.slotTime,
-    required this.showJustTakenAction,
-    required this.justTakenLabel,
-    required this.skipLabel,
+    this.slotTime,
+    this.showJustTakenAction = false,
+    this.justTakenLabel,
+    this.skipLabel,
     required this.payload,
   });
 }

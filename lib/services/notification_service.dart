@@ -17,7 +17,8 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 typedef NotificationPayload = ({
-  int scheduleId,
+  int? scheduleId,
+  int? stockId,
   DateTime scheduledTime,
   Date? scheduledDate,
   TimeOfDay? slotTime,
@@ -100,7 +101,9 @@ class NotificationService {
   }
 
   static const _scheduleIdKey = 'scheduleId';
+  static const _stockIdKey = 'stockId';
   static const _scheduledTimeKey = 'scheduledTime';
+  static const _utcOffsetKey = 'utcOffset';
   static const _scheduledDateKey = 'scheduledDate';
   static const _slotTimeKey = 'slotTime';
   static const _showJustTakenKey = 'showJustTaken';
@@ -111,7 +114,8 @@ class NotificationService {
   static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
   String encodePayload({
-    required int scheduleId,
+    required int? scheduleId,
+    int? stockId,
     required DateTime scheduledTime,
     Date? scheduledDate,
     TimeOfDay? slotTime,
@@ -122,8 +126,10 @@ class NotificationService {
     AndroidScheduleMode? androidScheduleMode,
   }) =>
       jsonEncode({
-        _scheduleIdKey: scheduleId,
+        if (scheduleId != null) _scheduleIdKey: scheduleId,
+        if (stockId != null) _stockIdKey: stockId,
         _scheduledTimeKey: scheduledTime.toIso8601String(),
+        _utcOffsetKey: scheduledTime.timeZoneOffset.inMinutes,
         if (scheduledDate != null)
           _scheduledDateKey: formatSlotDate(scheduledDate),
         if (slotTime != null) _slotTimeKey: formatSlotTime(slotTime),
@@ -145,14 +151,20 @@ class NotificationService {
     } catch (_) {
       return null;
     }
-    if (decoded is! Map || decoded[_isAnnouncementKey] == true) return null;
+    if (decoded is! Map) return null;
+    final stockId = decoded[_stockIdKey];
     final scheduleId = decoded[_scheduleIdKey];
     final scheduledTime =
         (decoded[_scheduledTimeKey] as String?)?.toDateTimeOrNull;
-    if (scheduleId is! int || scheduledTime == null) return null;
+    if (scheduledTime == null) return null;
+    if (stockId is! int &&
+        (scheduleId is! int || decoded[_isAnnouncementKey] == true)) {
+      return null;
+    }
 
     return (
-      scheduleId: scheduleId,
+      scheduleId: scheduleId is int ? scheduleId : null,
+      stockId: stockId is int ? stockId : null,
       scheduledTime: scheduledTime,
       scheduledDate: parseSlotDate(decoded[_scheduledDateKey] as String?),
       slotTime: parseSlotTime(decoded[_slotTimeKey] as String?),
@@ -279,7 +291,8 @@ class NotificationService {
 
   Future<void> scheduleNotification({
     required int id,
-    required int scheduleId,
+    required int? scheduleId,
+    int? stockId,
     required String title,
     required String body,
     required DateTime scheduledTime,
@@ -293,6 +306,7 @@ class NotificationService {
   }) async {
     final payload = encodePayload(
       scheduleId: scheduleId,
+      stockId: stockId,
       scheduledTime: scheduledTime,
       scheduledDate: scheduledDate,
       slotTime: slotTime,

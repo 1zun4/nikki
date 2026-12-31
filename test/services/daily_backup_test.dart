@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -10,6 +12,7 @@ import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fixtures.dart';
@@ -45,7 +48,7 @@ void main() {
     preferences = await PreferencesService.init();
     final db = await AppDatabase.getInstance().database;
     await db.insert('medication_schedules', aMedicationSchedule(id: 1).toMap());
-    folder = {'nikki_daily_of_another_phone.json': '{}'};
+    folder = {'nikki_daily_of_another_phone.zip': '{}'};
     byUri = {};
     calls = [];
     accessible = {};
@@ -75,7 +78,10 @@ void main() {
           }
           final name = file['name'] as String;
           final uri = 'content://cloud/nikki/${++written}/$name';
-          folder[name] = file['content'] as String;
+          folder[name] = utf8.decode(ZipDecoder()
+              .decodeBytes(File(file['path'] as String).readAsBytesSync())
+              .find('nikki.json')!
+              .content);
           byUri[uri] = name;
           return uri;
         case 'delete':
@@ -114,8 +120,20 @@ void main() {
     expect(daily.isOn, isTrue);
     expect(daily.folderName, 'Nikki');
     expect(daily.last, DateTime(2026, 1, 1, 9));
-    final backup = jsonDecode(folder['nikki_daily_2026-01-01T09-00-00.json']!);
+    final backup = jsonDecode(folder['nikki_daily_2026-01-01T09-00-00.zip']!);
     expect(backup['metadata']['app'], 'nikki');
+  });
+
+  test('leaves no copy in the cache, also when it failed', () async {
+    Future<Iterable<File>> copies() async => (await getTemporaryDirectory())
+        .listSync(recursive: true)
+        .whereType<File>();
+
+    await chooseFolder(1);
+    expect(await copies(), isEmpty);
+    isReachable = false;
+    expect((await open(2)).hasFailed, isTrue);
+    expect(await copies(), isEmpty);
   });
 
   test('changes nothing when the choice is cancelled', () async {
@@ -180,7 +198,7 @@ void main() {
 
     expect(daily.isOn, isTrue);
     expect(daily.last, DateTime(2026, 1, 1, 9));
-    expect(folder, contains('nikki_daily_2026-01-01T09-00-00.json'));
+    expect(folder, contains('nikki_daily_2026-01-01T09-00-00.zip'));
   });
 
   test('does not fail or stall when an old backup cannot be deleted', () async {
@@ -254,9 +272,9 @@ void main() {
     }
 
     expect(folder.keys, [
-      'nikki_daily_of_another_phone.json',
+      'nikki_daily_of_another_phone.zip',
       for (var day = 3; day <= 9; day++)
-        'nikki_daily_2026-01-0${day}T08-00-00.json',
+        'nikki_daily_2026-01-0${day}T08-00-00.zip',
     ]);
   });
 
@@ -288,7 +306,7 @@ void main() {
 
     expect(daily.hasFailed, isFalse);
     expect(notified, isTrue);
-    expect(folder, contains('nikki_daily_2026-01-02T09-00-00.json'));
+    expect(folder, contains('nikki_daily_2026-01-02T09-00-00.zip'));
   });
 
   test('works again when the same folder is chosen again', () async {

@@ -30,6 +30,18 @@ const Map<String, List<String>> nikkiSteps = {
     _createIntakeSuppliesIndex,
     _fillIntakeSupplies,
   ],
+  'batches': [
+    _createBatches,
+    'ALTER TABLE nikki_vials ADD COLUMN batchId INTEGER '
+        'REFERENCES nikki_batches(id) ON DELETE SET NULL',
+    'ALTER TABLE nikki_vials ADD COLUMN discardOn TEXT',
+    'ALTER TABLE nikki_mixing_liquids ADD COLUMN batchId INTEGER '
+        'REFERENCES nikki_batches(id) ON DELETE SET NULL',
+    'ALTER TABLE nikki_mixing_liquids ADD COLUMN expiresOn TEXT',
+    'ALTER TABLE nikki_mixing_liquids '
+        "ADD COLUMN stage TEXT NOT NULL DEFAULT 'inUse'",
+  ],
+  'files': [_createFiles],
   'symptoms': [_createSymptomChecks, _createSymptoms],
 };
 
@@ -285,6 +297,32 @@ const _fillIntakeSupplies = '''
     SELECT intake.id, intake.id, supply.id, intake.takenDose, supply.dosePerUnit
     FROM medication_intakes AS intake
     JOIN supply_items AS supply ON supply.id = intake.medicationSupplyItemId
+    ''';
+
+const _createBatches = '''
+    CREATE TABLE nikki_batches(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      boughtOn TEXT,
+      note TEXT
+    )
+    ''';
+
+const _createFiles = '''
+    CREATE TABLE nikki_files(
+      id INTEGER PRIMARY KEY,
+      supplyItemId INTEGER,
+      vialId INTEGER,
+      bottleId INTEGER,
+      batchId INTEGER,
+      name TEXT NOT NULL,
+      type TEXT NOT NULL,
+      addedOn TEXT NOT NULL,
+      FOREIGN KEY (supplyItemId) REFERENCES supply_items(id) ON DELETE CASCADE,
+      FOREIGN KEY (vialId) REFERENCES nikki_vials(id) ON DELETE CASCADE,
+      FOREIGN KEY (bottleId) REFERENCES nikki_mixing_liquids(id) ON DELETE CASCADE,
+      FOREIGN KEY (batchId) REFERENCES nikki_batches(id) ON DELETE CASCADE
+    )
     ''';
 
 const _createSymptomChecks = '''

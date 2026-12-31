@@ -27,6 +27,7 @@ import 'package:mona/ui/views/home/settings/language_page.dart';
 import 'package:mona/ui/views/home/settings/linked_apps/linked_apps_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
+import 'package:mona/ui/views/home/settings/stock_limits_page.dart';
 import 'package:mona/ui/views/home/settings/theme_page.dart';
 import 'package:mona/ui/views/home/settings/time_on_hrt_page.dart';
 import 'package:mona/ui/views/home/settings/units_page.dart';
@@ -50,6 +51,7 @@ class SettingsPage extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _SettingsPageState extends State<SettingsPage>
     with WidgetsBindingObserver {
   bool _permissionGranted = true;
@@ -241,6 +243,16 @@ class _SettingsPageState extends State<SettingsPage>
                 onTap: () {
                   Navigator.of(context).push(MaterialPageRoute<void>(
                       builder: (context) => UnitsPage()));
+                },
+              ),
+              TappableListTile(
+                key: const ValueKey('settingsStockLimitsTile'),
+                title: t.stockLimits,
+                subtitle: t.stockLimitsDescription,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (context) => const StockLimitsPage()));
                 },
               ),
               TappableListTile(

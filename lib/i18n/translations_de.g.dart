@@ -1891,6 +1891,93 @@ class TranslationsDe extends Translations
   String get signOutFailed =>
       'Das Abmelden hat nicht geklappt. Versuch es noch einmal.';
   @override
+  String get takeIntoUse => 'In Gebrauch nehmen';
+  @override
+  String get openPart => 'Anbrechen';
+  @override
+  String get openPartHint => 'Trägt heute als Anbruch ein';
+  @override
+  String get markEmpty => 'Als leer markieren';
+  @override
+  String get markEmptyHint => 'Setzt den Rest auf null';
+  @override
+  String get bringBack => 'Zurückholen';
+  @override
+  String get batch => 'Packung';
+  @override
+  String get batches => 'Packungen';
+  @override
+  String get batchSwitch => 'Als Packung zusammenfassen';
+  @override
+  String get batchSwitchHint => 'Nikki zeigt, wie viele noch ungeöffnet sind.';
+  @override
+  String get boughtOn => 'Gekauft am';
+  @override
+  String get unopened => 'Ungeöffnet';
+  @override
+  String unopenedOf({required Object count, required Object total}) =>
+      '${count} von ${total}';
+  @override
+  String unopenedOfSummary({required Object count, required Object total}) =>
+      '${count} von ${total} ungeöffnet';
+  @override
+  String get batchContents => 'In dieser Packung';
+  @override
+  String get batchIsEmpty => 'In dieser Packung ist nichts mehr.';
+  @override
+  String get deleteBatchHint =>
+      'Der Inhalt bleibt erhalten. Ihre Fotos und Zertifikate werden gelöscht.';
+  @override
+  String get photosAndCertificates => 'Fotos und Zertifikate';
+  @override
+  String get photosAndCertificatesHint =>
+      'Sie bleiben auf diesem Handy und in deinen Backups.';
+  @override
+  String get takePhoto => 'Foto aufnehmen';
+  @override
+  String get chooseFile => 'Foto oder PDF wählen';
+  @override
+  String get fileMissing => 'Nicht auf diesem Handy';
+  @override
+  String get fileUnsupported => 'Nikki nimmt Fotos und PDF-Dateien.';
+  @override
+  String fileFailed({required Object error}) =>
+      'Das hat nicht geklappt: ${error}';
+  @override
+  String get noAppForFile => 'Keine App auf diesem Handy öffnet diese Datei.';
+  @override
+  String get photoUnreadable => 'Nikki kann dieses Foto nicht zeigen.';
+  @override
+  String get lowStock => 'Geht zur Neige';
+  @override
+  String runsOutOn({required Object date}) =>
+      'Reicht nicht für die Dosis am ${date}';
+  @override
+  String get expiredOn => 'Verfallen am';
+  @override
+  String get stockLimits => 'Niedriger Vorrat';
+  @override
+  String get stockLimitsDescription => 'Ab wann Nikki darauf hinweist';
+  @override
+  String get stockLimitsHint => 'Ein leeres Feld schaltet es ab.';
+  @override
+  String get limitVials => 'Vials';
+  @override
+  String get limitBottles => 'Mischflüssigkeiten';
+  @override
+  String get limitPieces => 'Tabletten, Pflaster, Nadeln und Ähnliches';
+  @override
+  String get limitDays =>
+      'Bevor etwas ausgeht, verfällt oder entsorgt werden soll';
+  @override
+  String limitVialsValue({required Object value}) => 'Ab ${value} % Rest';
+  @override
+  String limitBottlesValue({required Object value}) => 'Ab ${value} mL Rest';
+  @override
+  String get limitOff => 'Aus';
+  @override
+  String limitWhole({required Object max}) => 'Nur ganze Zahlen bis ${max}';
+  @override
   String get siteGroups => 'Gruppen';
   @override
   String get newSiteGroup => 'Neue Gruppe';
@@ -2953,6 +3040,20 @@ class TranslationsDe extends Translations
         count,
         one: '${count} Tag war nicht lesbar und bleibt, wie er war',
         other: '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
+      );
+  @override
+  String limitPiecesValue({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Ab ${count} Stück',
+        other: 'Ab ${count} Stück',
+      );
+  @override
+  String limitDaysValue({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag vorher, auf Home und als Erinnerung',
+        other: '${count} Tage vorher, auf Home und als Erinnerung',
       );
   @override
   String siteUses({required num count}) =>
@@ -4090,6 +4191,57 @@ extension on TranslationsDe {
           'deleteAppData' => 'Daten löschen',
           'signOutFailed' =>
             'Das Abmelden hat nicht geklappt. Versuch es noch einmal.',
+          'takeIntoUse' => 'In Gebrauch nehmen',
+          'openPart' => 'Anbrechen',
+          'openPartHint' => 'Trägt heute als Anbruch ein',
+          'markEmpty' => 'Als leer markieren',
+          'markEmptyHint' => 'Setzt den Rest auf null',
+          'bringBack' => 'Zurückholen',
+          'batch' => 'Packung',
+          'batches' => 'Packungen',
+          'batchSwitch' => 'Als Packung zusammenfassen',
+          'batchSwitchHint' => 'Nikki zeigt, wie viele noch ungeöffnet sind.',
+          'boughtOn' => 'Gekauft am',
+          'unopened' => 'Ungeöffnet',
+          'unopenedOf' => ({required Object count, required Object total}) =>
+              '${count} von ${total}',
+          'unopenedOfSummary' => (
+                  {required Object count, required Object total}) =>
+              '${count} von ${total} ungeöffnet',
+          'batchContents' => 'In dieser Packung',
+          'batchIsEmpty' => 'In dieser Packung ist nichts mehr.',
+          'deleteBatchHint' =>
+            'Der Inhalt bleibt erhalten. Ihre Fotos und Zertifikate werden gelöscht.',
+          'photosAndCertificates' => 'Fotos und Zertifikate',
+          'photosAndCertificatesHint' =>
+            'Sie bleiben auf diesem Handy und in deinen Backups.',
+          'takePhoto' => 'Foto aufnehmen',
+          'chooseFile' => 'Foto oder PDF wählen',
+          'fileMissing' => 'Nicht auf diesem Handy',
+          'fileUnsupported' => 'Nikki nimmt Fotos und PDF-Dateien.',
+          'fileFailed' => ({required Object error}) =>
+              'Das hat nicht geklappt: ${error}',
+          'noAppForFile' => 'Keine App auf diesem Handy öffnet diese Datei.',
+          'photoUnreadable' => 'Nikki kann dieses Foto nicht zeigen.',
+          'lowStock' => 'Geht zur Neige',
+          'runsOutOn' => ({required Object date}) =>
+              'Reicht nicht für die Dosis am ${date}',
+          'expiredOn' => 'Verfallen am',
+          'stockLimits' => 'Niedriger Vorrat',
+          'stockLimitsDescription' => 'Ab wann Nikki darauf hinweist',
+          'stockLimitsHint' => 'Ein leeres Feld schaltet es ab.',
+          'limitVials' => 'Vials',
+          'limitBottles' => 'Mischflüssigkeiten',
+          'limitPieces' => 'Tabletten, Pflaster, Nadeln und Ähnliches',
+          'limitDays' =>
+            'Bevor etwas ausgeht, verfällt oder entsorgt werden soll',
+          'limitVialsValue' => ({required Object value}) =>
+              'Ab ${value} % Rest',
+          'limitBottlesValue' => ({required Object value}) =>
+              'Ab ${value} mL Rest',
+          'limitOff' => 'Aus',
+          'limitWhole' => ({required Object max}) =>
+              'Nur ganze Zahlen bis ${max}',
           'siteGroups' => 'Gruppen',
           'newSiteGroup' => 'Neue Gruppe',
           'editSiteGroup' => 'Gruppe bearbeiten',
@@ -4302,6 +4454,9 @@ extension on TranslationsDe {
           'valueFromMeals' =>
             'Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.',
           'deleteDayValues' => 'Diese Werte löschen?',
+          _ => null,
+        } ??
+        switch (path) {
           'deleteDayValuesHint' =>
             'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.',
           'typedByHand' => 'von dir eingetragen',
@@ -4355,9 +4510,6 @@ extension on TranslationsDe {
           'symptomColumnImpact' => 'Wie sehr',
           'symptomColumnCompound' => 'Deine Vermutung',
           'symptomNausea' => 'Übelkeit',
-          _ => null,
-        } ??
-        switch (path) {
           'symptomVomiting' => 'Erbrechen',
           'symptomDiarrhea' => 'Durchfall',
           'symptomConstipation' => 'Verstopfung',
@@ -4807,6 +4959,18 @@ extension on TranslationsDe {
                 one: '${count} Tag war nicht lesbar und bleibt, wie er war',
                 other:
                     '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
+              ),
+          'limitPiecesValue' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Ab ${count} Stück',
+                other: 'Ab ${count} Stück',
+              ),
+          'limitDaysValue' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag vorher, auf Home und als Erinnerung',
+                other: '${count} Tage vorher, auf Home und als Erinnerung',
               ),
           'siteUses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
