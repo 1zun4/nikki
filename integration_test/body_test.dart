@@ -43,13 +43,11 @@ void main() {
     await $(_saveWeightButton).tap();
 
     await $('Trend weight').waitUntilVisible();
-    await $('25.2').scrollTo();
-    await $('Body fat').scrollTo();
-
-    await $('Trend weight').scrollTo().tap();
+    await $('Trend weight').tap();
     await $(RegExp('0\\.5 kg or more')).scrollTo();
     await $.goBack();
 
+    await $('25.2').scrollTo();
     await $('Body fat').scrollTo().tap();
     await $(RegExp('trans women')).scrollTo();
   });
