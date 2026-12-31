@@ -11,10 +11,13 @@ A text by Nikki that says something about a body, a medicine, a nutrient or a la
 - Nikki never suggests a dose. It shows what was entered and does arithmetic with it.
 - Facts are entries in `assets/facts/`, and only `FactTile` shows them. The quote carries the statement: every number of the text and of the people studied stands in it, `[…]` marks words left out. `[…]` leaves words out, it never joins two places into something the source doesn't say; only a person can check that.
 - `checkedBy` is `pubMed` for abstracts and `openFda` for FDA labels, which the checker compares. Quotes from full texts, EMA, guidelines, reports and WHSAH are `hand`, with the day somebody read them.
+- `compounds` and `alongside` decide at which schedule a fact stands (`fact_provider.dart`); `"alongside": ["swallowed"]` means every oral medicine. A fact that can stand at a schedule or a blood test needs a `label` of at most 40 characters. The aspects `units` and `labs` stand only beside the unit toggle and at a blood test.
 
 ## Look
 
 Use Mona's own parts: `M3ESegmentedColumn` cards on `surfaceContainer`, `ModelForm` and the `form_*` fields, `M3EToggleButtonGroup`, `fl_chart` in the style of the Levels page, Material Symbols rounded, `ui/constants/dimensions.dart`. For something Mona lacks, look at how a good app solves it and build it from these parts. Never draw icons, logos or artwork. Shapes tell states apart, not only colors.
+
+Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focus and the keyboard loses the field.
 
 ## Data
 
@@ -26,6 +29,9 @@ Use Mona's own parts: `M3ESegmentedColumn` cards on `surfaceContainer`, `ModelFo
 - Triggers on Mona's tables are `TEMP` and made in `_onOpen`: they end with the connection, so Mona's upgrades never run under them.
 - What is left of a supply is what it started with plus its `nikki_supply_adjustments` minus its doses (`controllers/draws.dart`: `drawnFrom`, `recordUnexplainedStock`, `settleStock`).
 - An app to import from is a `Source` in `services/import/sources.dart`. It returns null for a file of another app, lists a row after the rows it links to, and its id never changes. `Merge` compares and writes; it knows no source.
+- A row's `massUnit` is the unit of its amount, and no migration or import converts it. Only `mg` is shown and typed in other units, through `compound_l10n.dart`; IU only for vitamin D. A compound's key never changes, renaming changes `name`.
+- The button in a reminder runs in a second Flutter engine that must never open the database: sqflite would roll back what the app is writing. It leaves a note (`services/reminder_notes.dart`), and the app takes it in.
+- Whatever replaces rows under the providers runs inside `reloadDiary(after: …)`, so no note is taken in while the lists are old.
 - `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
 - Real health data never enters the repository, screenshots or logs. Fixtures are invented.
 

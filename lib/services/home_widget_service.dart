@@ -33,6 +33,7 @@ class HomeWidgetService {
             (({qualifiedAndroidName}) => HomeWidget.updateWidget(
                 qualifiedAndroidName: qualifiedAndroidName));
 
+  /// @agent gemini-4-neon
   Future<void> sync(
     MedicationIntakeProvider medicationIntakeProvider,
     LocaleProvider localeProvider, {
@@ -40,9 +41,10 @@ class HomeWidgetService {
   }) async {
     if (medicationIntakeProvider.isLoading) return;
     await syncHrtTimeWidget(
-      firstDate: hrtStartDate ?? medicationIntakeProvider.firstTakenLocalDate,
+      firstDate:
+          hrtStartDate ?? medicationIntakeProvider.firstHrtTakenLocalDate,
       locale: localeProvider.locale,
-      intakeCount: medicationIntakeProvider.takenIntakes.length,
+      intakeCount: medicationIntakeProvider.hrtTakenIntakes.length,
     );
   }
 

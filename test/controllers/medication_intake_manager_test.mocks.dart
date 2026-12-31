@@ -9,13 +9,14 @@ import 'dart:ui' as _i10;
 import 'package:flutter/material.dart' as _i5;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mona/data/model/administration_route.dart' as _i15;
+import 'package:mona/data/model/compound.dart' as _i19;
 import 'package:mona/data/model/consumable_supply_item.dart' as _i13;
 import 'package:mona/data/model/date.dart' as _i9;
 import 'package:mona/data/model/ester.dart' as _i16;
 import 'package:mona/data/model/medication_intake.dart' as _i7;
 import 'package:mona/data/model/medication_supply_item.dart' as _i12;
 import 'package:mona/data/model/molecule.dart' as _i14;
-import 'package:mona/data/model/placement.dart' as _i19;
+import 'package:mona/data/model/placement.dart' as _i20;
 import 'package:mona/data/model/supply_item.dart' as _i3;
 import 'package:mona/data/model/units.dart' as _i18;
 import 'package:mona/data/providers/medication_intake_provider.dart' as _i6;
@@ -23,6 +24,7 @@ import 'package:mona/data/providers/supply_item_provider.dart' as _i11;
 import 'package:mona/services/preferences_service.dart' as _i17;
 import 'package:mona/services/repository.dart' as _i2;
 import 'package:mona/theme/custom_theme_settings.dart' as _i4;
+import 'package:sqflite/sqlite_api.dart' as _i21;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -70,8 +72,18 @@ class _FakeCustomThemeSettings_2 extends _i1.SmartFake
         );
 }
 
-class _FakeTimeOfDay_3 extends _i1.SmartFake implements _i5.TimeOfDay {
-  _FakeTimeOfDay_3(
+class _FakeUri_3 extends _i1.SmartFake implements Uri {
+  _FakeUri_3(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(
+          parent,
+          parentInvocation,
+        );
+}
+
+class _FakeTimeOfDay_4 extends _i1.SmartFake implements _i5.TimeOfDay {
+  _FakeTimeOfDay_4(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -115,6 +127,13 @@ class MockMedicationIntakeProvider extends _i1.Mock
   @override
   List<_i7.MedicationIntake> get takenIntakesSortedDesc => (super.noSuchMethod(
         Invocation.getter(#takenIntakesSortedDesc),
+        returnValue: <_i7.MedicationIntake>[],
+        returnValueForMissingStub: <_i7.MedicationIntake>[],
+      ) as List<_i7.MedicationIntake>);
+
+  @override
+  List<_i7.MedicationIntake> get hrtTakenIntakes => (super.noSuchMethod(
+        Invocation.getter(#hrtTakenIntakes),
         returnValue: <_i7.MedicationIntake>[],
         returnValueForMissingStub: <_i7.MedicationIntake>[],
       ) as List<_i7.MedicationIntake>);
@@ -538,6 +557,13 @@ class MockSupplyItemProvider extends _i1.Mock
 class MockPreferencesService extends _i1.Mock
     implements _i17.PreferencesService {
   @override
+  Map<String, Object> get deviceSettings => (super.noSuchMethod(
+        Invocation.getter(#deviceSettings),
+        returnValue: <String, Object>{},
+        returnValueForMissingStub: <String, Object>{},
+      ) as Map<String, Object>);
+
+  @override
   bool get customThemeEnabled => (super.noSuchMethod(
         Invocation.getter(#customThemeEnabled),
         returnValue: false,
@@ -600,11 +626,25 @@ class MockPreferencesService extends _i1.Mock
       ) as List<_i14.Molecule>);
 
   @override
-  List<_i19.Placement> get placementsList => (super.noSuchMethod(
+  List<_i19.Compound> get allCompounds => (super.noSuchMethod(
+        Invocation.getter(#allCompounds),
+        returnValue: <_i19.Compound>[],
+        returnValueForMissingStub: <_i19.Compound>[],
+      ) as List<_i19.Compound>);
+
+  @override
+  List<_i19.Compound> get ownCompounds => (super.noSuchMethod(
+        Invocation.getter(#ownCompounds),
+        returnValue: <_i19.Compound>[],
+        returnValueForMissingStub: <_i19.Compound>[],
+      ) as List<_i19.Compound>);
+
+  @override
+  List<_i20.Placement> get placementsList => (super.noSuchMethod(
         Invocation.getter(#placementsList),
-        returnValue: <_i19.Placement>[],
-        returnValueForMissingStub: <_i19.Placement>[],
-      ) as List<_i19.Placement>);
+        returnValue: <_i20.Placement>[],
+        returnValueForMissingStub: <_i20.Placement>[],
+      ) as List<_i20.Placement>);
 
   @override
   List<int> get scheduleOrder => (super.noSuchMethod(
@@ -626,6 +666,19 @@ class MockPreferencesService extends _i1.Mock
         returnValue: false,
         returnValueForMissingStub: false,
       ) as bool);
+
+  @override
+  Uri get serverAddress => (super.noSuchMethod(
+        Invocation.getter(#serverAddress),
+        returnValue: _FakeUri_3(
+          this,
+          Invocation.getter(#serverAddress),
+        ),
+        returnValueForMissingStub: _FakeUri_3(
+          this,
+          Invocation.getter(#serverAddress),
+        ),
+      ) as Uri);
 
   @override
   bool get calibrationEnabled => (super.noSuchMethod(
@@ -651,11 +704,11 @@ class MockPreferencesService extends _i1.Mock
   @override
   _i5.TimeOfDay get logicalDayStart => (super.noSuchMethod(
         Invocation.getter(#logicalDayStart),
-        returnValue: _FakeTimeOfDay_3(
+        returnValue: _FakeTimeOfDay_4(
           this,
           Invocation.getter(#logicalDayStart),
         ),
-        returnValueForMissingStub: _FakeTimeOfDay_3(
+        returnValueForMissingStub: _FakeTimeOfDay_4(
           this,
           Invocation.getter(#logicalDayStart),
         ),
@@ -667,6 +720,61 @@ class MockPreferencesService extends _i1.Mock
         returnValue: false,
         returnValueForMissingStub: false,
       ) as bool);
+
+  @override
+  void selectPerson(int? person) => super.noSuchMethod(
+        Invocation.method(
+          #selectPerson,
+          [person],
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
+  _i8.Future<void> reload({int? person = 0}) => (super.noSuchMethod(
+        Invocation.method(
+          #reload,
+          [],
+          {#person: person},
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setDeviceSettings(Map<String, Object?>? settings) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setDeviceSettings,
+          [settings],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  void batchSaveImported(
+    _i21.Batch? batch, {
+    required Iterable<_i20.Placement>? placements,
+    required Iterable<_i14.Molecule>? molecules,
+    _i9.Date? hrtStart,
+    bool? updateHrtStart = false,
+    _i5.TimeOfDay? dayStart,
+  }) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #batchSaveImported,
+          [batch],
+          {
+            #placements: placements,
+            #molecules: molecules,
+            #hrtStart: hrtStart,
+            #updateHrtStart: updateHrtStart,
+            #dayStart: dayStart,
+          },
+        ),
+        returnValueForMissingStub: null,
+      );
 
   @override
   _i8.Future<void> setCustomThemeEnabled(bool? isEnabled) =>
@@ -745,6 +853,70 @@ class MockPreferencesService extends _i1.Mock
       ) as _i8.Future<void>);
 
   @override
+  _i19.Compound? compoundFor(_i14.Molecule? molecule) => (super.noSuchMethod(
+        Invocation.method(
+          #compoundFor,
+          [molecule],
+        ),
+        returnValueForMissingStub: null,
+      ) as _i19.Compound?);
+
+  @override
+  _i19.Compound? compoundByKey(String? key) => (super.noSuchMethod(
+        Invocation.method(
+          #compoundByKey,
+          [key],
+        ),
+        returnValueForMissingStub: null,
+      ) as _i19.Compound?);
+
+  @override
+  _i19.Compound? compoundByName(String? name) => (super.noSuchMethod(
+        Invocation.method(
+          #compoundByName,
+          [name],
+        ),
+        returnValueForMissingStub: null,
+      ) as _i19.Compound?);
+
+  @override
+  _i8.Future<bool> isCompoundInUse(String? key) => (super.noSuchMethod(
+        Invocation.method(
+          #isCompoundInUse,
+          [key],
+        ),
+        returnValue: _i8.Future<bool>.value(false),
+        returnValueForMissingStub: _i8.Future<bool>.value(false),
+      ) as _i8.Future<bool>);
+
+  @override
+  _i8.Future<void> saveCompound(_i19.Compound? compound) => (super.noSuchMethod(
+        Invocation.method(
+          #saveCompound,
+          [compound],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setCompoundDisplayUnit(
+    _i14.Molecule? molecule,
+    _i19.DoseUnit? unit,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setCompoundDisplayUnit,
+          [
+            molecule,
+            unit,
+          ],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
   _i8.Future<void> addCustomMolecule(_i14.Molecule? molecule) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -766,10 +938,21 @@ class MockPreferencesService extends _i1.Mock
       ) as _i8.Future<void>);
 
   @override
-  _i8.Future<void> setPlacementsList(List<_i19.Placement>? placements) =>
+  _i8.Future<void> setPlacementsList(List<_i20.Placement>? placements) =>
       (super.noSuchMethod(
         Invocation.method(
           #setPlacementsList,
+          [placements],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> addPlacements(Iterable<_i20.Placement>? placements) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #addPlacements,
           [placements],
         ),
         returnValue: _i8.Future<void>.value(),
@@ -812,6 +995,16 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setHrtStartDate,
           [date],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setServerAddress(Uri? address) => (super.noSuchMethod(
+        Invocation.method(
+          #setServerAddress,
+          [address],
         ),
         returnValue: _i8.Future<void>.value(),
         returnValueForMissingStub: _i8.Future<void>.value(),

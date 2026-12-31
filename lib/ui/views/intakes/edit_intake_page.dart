@@ -11,6 +11,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/injection_type.dart';
@@ -52,6 +53,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late DateTime _takenDate;
   bool _takenDateChanged = false;
   late TextEditingController _takenDoseController;
+  late final DoseUnit? _displayUnit;
   late Decimal _takenDose;
   late Decimal _wastedAmount; // in mL
   DeadSpace? _deadSpace;
@@ -96,7 +98,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
         .editIntake(
       intake,
       takenDose: _takenDose,
-      wastedAmount: _wastedAmount,
+      wastedAmount: intake.wastedAmount == null && _wastedAmount == Decimal.zero
+          ? null
+          : _wastedAmount,
       deadSpace: _deadSpace,
       takenDateTime: _takenDate.toUtc(),
       takenTimeZone: timezoneIdentifier,
@@ -141,11 +145,15 @@ class _EditIntakePageState extends State<EditIntakePage> {
   }
 
   void _onTakenDoseChanged() {
-    final takenDose = _takenDoseController.text.toDecimalOrNull;
+    final entered = _takenDoseController.text.toDecimalOrNull;
 
-    if (takenDose != null) {
+    if (entered != null) {
       setState(() {
-        _takenDose = takenDose;
+        _takenDose = widget.intake.molecule.toStoredAmount(
+          entered,
+          widget.intake.dosingBasis,
+          unit: _displayUnit,
+        );
       });
     } else {
       setState(() {});
@@ -187,12 +195,19 @@ class _EditIntakePageState extends State<EditIntakePage> {
   @override
   void initState() {
     super.initState();
+    _displayUnit = widget.intake.molecule.displayDoseUnit();
     _takenDate = widget.intake.takenDateTime?.toLocal() ?? clock.now();
     _takenDose = widget.intake.takenDose;
     _wastedAmount = widget.intake.wastedAmount ?? Decimal.zero;
     _deadSpace = widget.intake.deadSpace;
     _injectionType = widget.intake.injectionType;
-    _takenDoseController = TextEditingController(text: _takenDose.toString());
+    _takenDoseController = TextEditingController(
+      text: widget.intake.molecule.localizedAmountNumber(
+        _takenDose,
+        widget.intake.dosingBasis,
+        unit: _displayUnit,
+      ),
+    );
     _notesController = TextEditingController(text: widget.intake.notes ?? '');
   }
 
@@ -269,8 +284,10 @@ class _EditIntakePageState extends State<EditIntakePage> {
               label: t.takenAmount,
               onChanged: _onTakenDoseChanged,
               inputType: TextInputType.numberWithOptions(decimal: true),
-              suffixText: widget.intake.molecule
-                  .localizedUnit(widget.intake.dosingBasis),
+              suffixText: widget.intake.molecule.localizedDisplayUnit(
+                widget.intake.dosingBasis,
+                unit: _displayUnit,
+              ),
               errorText: _takenDoseError,
               regexFormatter: RegexPatterns.floatNumber,
             ),

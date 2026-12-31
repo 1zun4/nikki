@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -232,13 +233,15 @@ String? _monaPlain(String column, Map<String, Object?> row, DateFormat format) {
       final String name => DeliveryForm.values.byName(name),
       _ => null,
     };
-    return '$value ${doseUnitLabel(molecule, basis, route, deliveryForm)}';
+    final number =
+        molecule.localizedAmountNumber(Decimal.parse('$value'), basis);
+    return '$number ${doseUnitLabel(molecule, basis, route, deliveryForm)}';
   }
   if (_doses.contains(column)) {
     final molecule =
         MoleculeMapper.fromMap(jsonDecode(row['molecule'] as String));
     final basis = DosingBasis.values.byName(row['dosingBasis'] as String);
-    return '$value ${molecule.localizedUnit(basis)}';
+    return molecule.localizedAmount(Decimal.parse('$value'), basis);
   }
   return switch (column) {
     'name' || 'notes' || 'amount' => value == '' ? '""' : '$value',

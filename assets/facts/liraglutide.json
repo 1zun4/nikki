@@ -323,6 +323,10 @@
         "liraglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "How to take liraglutide",
+        "de": "Liraglutid anwenden"
+      },
       "text": {
         "en": "The US labels of Victoza and Saxenda say: once a day at any time, regardless of meals, under the skin of belly, thigh or upper arm, rotating spots within the same region.",
         "de": "Die US-Fachinformationen von Victoza und Saxenda sagen: einmal am Tag zu jeder Uhrzeit, unabhängig von Mahlzeiten, unter die Haut von Bauch, Oberschenkel oder Oberarm, die Spritzstelle im selben Bereich wechseln."
@@ -352,6 +356,10 @@
         "liraglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Missed dose of liraglutide",
+        "de": "Liraglutid vergessen"
+      },
       "text": {
         "en": "After a missed dose, the US labels of Victoza and Saxenda say to continue with the next regular dose and not take extra. After more than 3 days without a dose, they name restarting at 0.6 mg a day.",
         "de": "Nach einer vergessenen Dosis sagen die US-Fachinformationen von Victoza und Saxenda: mit der nächsten regulären Dosis weitermachen und nichts extra spritzen. Nach mehr als 3 Tagen Pause sehen sie wieder 0,6 mg am Tag vor."
@@ -515,6 +523,10 @@
         "swallowed"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Liraglutide and swallowed medicines",
+        "de": "Liraglutid und geschluckte Medikamente"
+      },
       "text": {
         "en": "Liraglutide slows the emptying of the stomach and can affect how swallowed medicines are absorbed, the US labels of Victoza and Saxenda say.",
         "de": "Liraglutid verzögert die Magenentleerung und kann beeinflussen, wie geschluckte Medikamente aufgenommen werden, sagen die US-Fachinformationen von Victoza und Saxenda."
@@ -548,6 +560,10 @@
         "levonorgestrel"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Liraglutide and the pill",
+        "de": "Liraglutid und die Pille"
+      },
       "text": {
         "en": "With 1.8 mg of liraglutide a day, total ethinyl estradiol from a single contraceptive pill did not drop meaningfully (levonorgestrel was 18% higher). Peaks were 12% and 13% lower, 1.5 hours later.",
         "de": "Mit 1,8 mg Liraglutid am Tag fiel die Gesamtmenge von Ethinylestradiol aus einer einzelnen Verhütungspille nicht relevant ab (Levonorgestrel war 18 % höher). Die Höchstwerte waren 12 % und 13 % niedriger, 1,5 Stunden später."

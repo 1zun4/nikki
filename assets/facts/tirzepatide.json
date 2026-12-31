@@ -268,6 +268,10 @@
         "tirzepatide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "How to take tirzepatide",
+        "de": "Tirzepatid anwenden"
+      },
       "text": {
         "en": "The US labels of Mounjaro and Zepbound say: once a week at any time, with or without a meal, under the skin of belly, thigh, or back of the upper arm by another person, changing the spot each time.",
         "de": "Die US-Fachinformationen von Mounjaro und Zepbound sagen: einmal pro Woche zu jeder Uhrzeit, mit oder ohne Mahlzeit, unter die Haut von Bauch, Oberschenkel oder durch eine andere Person hinten am Oberarm, jedes Mal woanders."
@@ -297,6 +301,10 @@
         "tirzepatide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Missed dose of tirzepatide",
+        "de": "Tirzepatid vergessen"
+      },
       "text": {
         "en": "After a missed dose, the US labels of Mounjaro and Zepbound say to inject within 4 days (96 hours), otherwise skip it. When changing the weekly day, leave at least 3 days (72 hours) between doses.",
         "de": "Nach einer vergessenen Dosis sagen die US-Fachinformationen von Mounjaro und Zepbound: innerhalb von 4 Tagen (96 Stunden) spritzen, sonst auslassen. Bei Wechsel des Wochentags mindestens 3 Tage (72 Stunden) lassen."
@@ -326,6 +334,10 @@
         "tirzepatide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Two missed doses of Zepbound",
+        "de": "Zepbound zweimal vergessen"
+      },
       "text": {
         "en": "If 2 or more weekly doses of Zepbound are missed in a row, the US label says to consider restarting at a lower dose to reduce stomach side effects.",
         "de": "Werden 2 oder mehr Wochendosen Zepbound in Folge verpasst, nennt die US-Fachinformation einen Neustart mit einer niedrigeren Dosis gegen Magen-Darm-Beschwerden."
@@ -473,6 +485,10 @@
         "swallowed"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Tirzepatide and swallowed medicines",
+        "de": "Tirzepatid und geschluckte Medikamente"
+      },
       "text": {
         "en": "Tirzepatide slows the emptying of the stomach and can change how swallowed medicines are absorbed. The delay is largest after the first dose and fades over time.",
         "de": "Tirzepatid verzögert die Magenentleerung und kann verändern, wie geschluckte Medikamente aufgenommen werden. Nach der ersten Dosis ist das am stärksten, mit der Zeit lässt es nach."
@@ -498,6 +514,10 @@
         "norgestimate"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Tirzepatide and the pill",
+        "de": "Tirzepatid und die Pille"
+      },
       "text": {
         "en": "After one 5 mg dose of tirzepatide, the peak in the blood from a contraceptive pill fell by 59% for ethinyl estradiol and 66% for norgestimate, and the total amount by 20% and 21%.",
         "de": "Nach einer 5-mg-Dosis Tirzepatid sank der Höchstwert im Blut aus einer Verhütungspille um 59 % bei Ethinylestradiol und 66 % bei Norgestimat, die Gesamtmenge um 20 % und 21 %."
@@ -519,6 +539,10 @@
         "tirzepatide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Tirzepatide and contraception",
+        "de": "Tirzepatid und Verhütung"
+      },
       "text": {
         "en": "The US labels say to people with contraceptive pills: switch to a method that is not swallowed, or use a condom or another barrier in addition, for 4 weeks after the start and for 4 weeks after each increase.",
         "de": "Die US-Fachinformationen sagen bei Verhütungspillen: auf eine Methode wechseln, die nicht geschluckt wird, oder zusätzlich ein Kondom oder eine andere Barriere nutzen, 4 Wochen nach dem Start und 4 Wochen nach jeder Erhöhung."

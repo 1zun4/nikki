@@ -1422,6 +1422,263 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get yourWordsIntroduction =>
       'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.';
 
+  /// en: 'All facts on {name}'
+  String allFactsOn({required Object name}) => 'All facts on ${name}';
+
+  /// en: 'All facts on its ingredients'
+  String get allFactsOnIngredients => 'All facts on its ingredients';
+
+  /// en: 'µg'
+  String get unitMicrogram => 'µg';
+
+  /// en: 'IU'
+  String get unitIu => 'IU';
+
+  /// en: 'Meal timing'
+  String get mealTiming => 'Meal timing';
+
+  /// en: 'Before a meal'
+  String get mealBefore => 'Before a meal';
+
+  /// en: 'With a meal'
+  String get mealWith => 'With a meal';
+
+  /// en: 'After a meal'
+  String get mealAfter => 'After a meal';
+
+  /// en: 'Independent of meals'
+  String get mealIndependent => 'Independent of meals';
+
+  /// en: 'Just taken'
+  String get justTaken => 'Just taken';
+
+  /// en: 'Enter {name} as taken'
+  String enterAsTaken({required Object name}) => 'Enter ${name} as taken';
+
+  /// en: 'You entered one at {time}'
+  String existingIntakeNotice({required Object time}) =>
+      'You entered one at ${time}';
+
+  /// en: '{name} taken at {time}'
+  String takenAt({required Object name, required Object time}) =>
+      '${name} taken at ${time}';
+
+  /// en: 'Undo'
+  String get undo => 'Undo';
+
+  /// en: 'All'
+  String get filterAll => 'All';
+
+  /// en: 'Compounds'
+  String get compounds => 'Compounds';
+
+  /// en: 'Own compounds and multi-nutrient tablets'
+  String get compoundsDescription => 'Own compounds and multi-nutrient tablets';
+
+  /// en: 'Choose compound'
+  String get chooseCompound => 'Choose compound';
+
+  /// en: 'Search compounds'
+  String get searchCompounds => 'Search compounds';
+
+  /// en: 'Add compound'
+  String get addCompound => 'Add compound';
+
+  /// en: 'New compound'
+  String get newCompound => 'New compound';
+
+  /// en: 'Edit compound'
+  String get editCompound => 'Edit compound';
+
+  /// en: 'New multi-nutrient tablet'
+  String get newMultiNutrientTablet => 'New multi-nutrient tablet';
+
+  /// en: 'Edit multi-nutrient tablet'
+  String get editMultiNutrientTablet => 'Edit multi-nutrient tablet';
+
+  /// en: 'Add another ingredient'
+  String get addAnotherIngredient => 'Add another ingredient';
+
+  /// en: 'Other ingredients'
+  String get extraIngredients => 'Other ingredients';
+
+  /// en: 'Delete {name}?'
+  String deleteCompound({required Object name}) => 'Delete ${name}?';
+
+  /// en: 'Used by a schedule, intake, supply or tablet'
+  String get compoundInUse => 'Used by a schedule, intake, supply or tablet';
+
+  /// en: 'A compound with this name already exists'
+  String get compoundDuplicate => 'A compound with this name already exists';
+
+  /// en: 'Hormones'
+  String get compoundCategoryHormones => 'Hormones';
+
+  /// en: 'Vitamins'
+  String get compoundCategoryVitamins => 'Vitamins';
+
+  /// en: 'Medicines'
+  String get compoundCategoryMedicines => 'Medicines';
+
+  /// en: 'Peptides and more'
+  String get compoundCategoryLibrary => 'Peptides and more';
+
+  /// en: 'Own'
+  String get compoundCategoryCustom => 'Own';
+
+  /// en: 'Synonyms'
+  String get compoundSynonyms => 'Synonyms';
+
+  /// en: 'separated by commas'
+  String get compoundSynonymsHint => 'separated by commas';
+
+  /// en: 'Unit'
+  String get compoundUnit => 'Unit';
+
+  /// en: 'Half-life'
+  String get halfLife => 'Half-life';
+
+  /// en: 'h'
+  String get unitHours => 'h';
+
+  /// en: 'No own compounds yet.'
+  String get noOwnCompounds => 'No own compounds yet.';
+
+  /// en: 'Add “{name}”'
+  String addByName({required Object name}) => 'Add “${name}”';
+
+  /// en: 'Vitamin D3'
+  String get compoundVitaminD3 => 'Vitamin D3';
+
+  /// en: 'Vitamin A'
+  String get compoundVitaminA => 'Vitamin A';
+
+  /// en: 'Beta-carotene'
+  String get compoundBetaCarotene => 'Beta-carotene';
+
+  /// en: 'Vitamin B1'
+  String get compoundVitaminB1 => 'Vitamin B1';
+
+  /// en: 'Vitamin B2'
+  String get compoundVitaminB2 => 'Vitamin B2';
+
+  /// en: 'Vitamin B3'
+  String get compoundVitaminB3 => 'Vitamin B3';
+
+  /// en: 'Vitamin B6'
+  String get compoundVitaminB6 => 'Vitamin B6';
+
+  /// en: 'Biotin'
+  String get compoundBiotin => 'Biotin';
+
+  /// en: 'Folate'
+  String get compoundFolate => 'Folate';
+
+  /// en: 'Vitamin B12'
+  String get compoundVitaminB12 => 'Vitamin B12';
+
+  /// en: 'Pantothenic acid'
+  String get compoundPantothenicAcid => 'Pantothenic acid';
+
+  /// en: 'Vitamin C'
+  String get compoundVitaminC => 'Vitamin C';
+
+  /// en: 'Vitamin E'
+  String get compoundVitaminE => 'Vitamin E';
+
+  /// en: 'Vitamin K1'
+  String get compoundVitaminK1 => 'Vitamin K1';
+
+  /// en: 'Vitamin K2'
+  String get compoundVitaminK2 => 'Vitamin K2';
+
+  /// en: 'Iron'
+  String get compoundIron => 'Iron';
+
+  /// en: 'Calcium'
+  String get compoundCalcium => 'Calcium';
+
+  /// en: 'Magnesium'
+  String get compoundMagnesium => 'Magnesium';
+
+  /// en: 'Zinc'
+  String get compoundZinc => 'Zinc';
+
+  /// en: 'Copper'
+  String get compoundCopper => 'Copper';
+
+  /// en: 'Selenium'
+  String get compoundSelenium => 'Selenium';
+
+  /// en: 'Potassium'
+  String get compoundPotassium => 'Potassium';
+
+  /// en: 'Chloride'
+  String get compoundChloride => 'Chloride';
+
+  /// en: 'Phosphorus'
+  String get compoundPhosphorus => 'Phosphorus';
+
+  /// en: 'Manganese'
+  String get compoundManganese => 'Manganese';
+
+  /// en: 'Fluoride'
+  String get compoundFluoride => 'Fluoride';
+
+  /// en: 'Chromium'
+  String get compoundChromium => 'Chromium';
+
+  /// en: 'Molybdenum'
+  String get compoundMolybdenum => 'Molybdenum';
+
+  /// en: 'Iodine'
+  String get compoundIodine => 'Iodine';
+
+  /// en: 'Omega-3'
+  String get compoundOmega3 => 'Omega-3';
+
+  /// en: 'Multivitamin (A–Z)'
+  String get compoundMultivitamin => 'Multivitamin (A–Z)';
+
+  /// en: 'Isotretinoin'
+  String get compoundIsotretinoin => 'Isotretinoin';
+
+  /// en: 'Warfarin'
+  String get compoundWarfarin => 'Warfarin';
+
+  /// en: 'Metformin'
+  String get compoundMetformin => 'Metformin';
+
+  /// en: 'Levothyroxine'
+  String get compoundLevothyroxine => 'Levothyroxine';
+
+  /// en: 'Ciprofloxacin'
+  String get compoundCiprofloxacin => 'Ciprofloxacin';
+
+  /// en: 'Doxycycline'
+  String get compoundDoxycycline => 'Doxycycline';
+
+  /// en: 'Ethinyl estradiol'
+  String get compoundEthinylEstradiol => 'Ethinyl estradiol';
+
+  /// en: 'Levonorgestrel'
+  String get compoundLevonorgestrel => 'Levonorgestrel';
+
+  /// en: 'Norgestimate'
+  String get compoundNorgestimate => 'Norgestimate';
+
+  /// en: 'Glimepiride'
+  String get compoundGlimepiride => 'Glimepiride';
+
+  /// en: 'Glipizide'
+  String get compoundGlipizide => 'Glipizide';
+
+  /// en: 'Gliclazide'
+  String get compoundGliclazide => 'Gliclazide';
+
+  /// en: 'Glibenclamide'
+  String get compoundGlibenclamide => 'Glibenclamide';
+
   /// en: 'Body'
   String get nav_body => 'Body';
 
@@ -2028,6 +2285,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: '1 line could not be read: ${lines}',
         other: '${count} lines could not be read: ${lines}',
       );
+
+  /// en: '(one) {{count} more fact} (other) {{count} more facts}'
+  String moreFacts({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} more fact',
+        other: '${count} more facts',
+      );
+
+  /// en: '(one) {piece} (other) {pieces}'
+  String unitPieces({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'piece',
+        other: 'pieces',
+      );
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -2552,6 +2825,97 @@ extension on Translations {
           'yourWords' => 'Your 24 words',
           'yourWordsIntroduction' =>
             'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.',
+          'allFactsOn' => ({required Object name}) => 'All facts on ${name}',
+          'allFactsOnIngredients' => 'All facts on its ingredients',
+          'unitMicrogram' => 'µg',
+          'unitIu' => 'IU',
+          'mealTiming' => 'Meal timing',
+          'mealBefore' => 'Before a meal',
+          'mealWith' => 'With a meal',
+          'mealAfter' => 'After a meal',
+          'mealIndependent' => 'Independent of meals',
+          'justTaken' => 'Just taken',
+          'enterAsTaken' => ({required Object name}) =>
+              'Enter ${name} as taken',
+          'existingIntakeNotice' => ({required Object time}) =>
+              'You entered one at ${time}',
+          'takenAt' => ({required Object name, required Object time}) =>
+              '${name} taken at ${time}',
+          'undo' => 'Undo',
+          'filterAll' => 'All',
+          'compounds' => 'Compounds',
+          'compoundsDescription' => 'Own compounds and multi-nutrient tablets',
+          'chooseCompound' => 'Choose compound',
+          'searchCompounds' => 'Search compounds',
+          'addCompound' => 'Add compound',
+          'newCompound' => 'New compound',
+          'editCompound' => 'Edit compound',
+          'newMultiNutrientTablet' => 'New multi-nutrient tablet',
+          'editMultiNutrientTablet' => 'Edit multi-nutrient tablet',
+          'addAnotherIngredient' => 'Add another ingredient',
+          'extraIngredients' => 'Other ingredients',
+          'deleteCompound' => ({required Object name}) => 'Delete ${name}?',
+          'compoundInUse' => 'Used by a schedule, intake, supply or tablet',
+          'compoundDuplicate' => 'A compound with this name already exists',
+          'compoundCategoryHormones' => 'Hormones',
+          'compoundCategoryVitamins' => 'Vitamins',
+          'compoundCategoryMedicines' => 'Medicines',
+          'compoundCategoryLibrary' => 'Peptides and more',
+          'compoundCategoryCustom' => 'Own',
+          'compoundSynonyms' => 'Synonyms',
+          'compoundSynonymsHint' => 'separated by commas',
+          'compoundUnit' => 'Unit',
+          'halfLife' => 'Half-life',
+          'unitHours' => 'h',
+          'noOwnCompounds' => 'No own compounds yet.',
+          'addByName' => ({required Object name}) => 'Add “${name}”',
+          'compoundVitaminD3' => 'Vitamin D3',
+          'compoundVitaminA' => 'Vitamin A',
+          'compoundBetaCarotene' => 'Beta-carotene',
+          'compoundVitaminB1' => 'Vitamin B1',
+          'compoundVitaminB2' => 'Vitamin B2',
+          'compoundVitaminB3' => 'Vitamin B3',
+          'compoundVitaminB6' => 'Vitamin B6',
+          'compoundBiotin' => 'Biotin',
+          'compoundFolate' => 'Folate',
+          'compoundVitaminB12' => 'Vitamin B12',
+          'compoundPantothenicAcid' => 'Pantothenic acid',
+          'compoundVitaminC' => 'Vitamin C',
+          'compoundVitaminE' => 'Vitamin E',
+          'compoundVitaminK1' => 'Vitamin K1',
+          'compoundVitaminK2' => 'Vitamin K2',
+          'compoundIron' => 'Iron',
+          'compoundCalcium' => 'Calcium',
+          'compoundMagnesium' => 'Magnesium',
+          'compoundZinc' => 'Zinc',
+          'compoundCopper' => 'Copper',
+          'compoundSelenium' => 'Selenium',
+          'compoundPotassium' => 'Potassium',
+          'compoundChloride' => 'Chloride',
+          'compoundPhosphorus' => 'Phosphorus',
+          'compoundManganese' => 'Manganese',
+          'compoundFluoride' => 'Fluoride',
+          'compoundChromium' => 'Chromium',
+          'compoundMolybdenum' => 'Molybdenum',
+          'compoundIodine' => 'Iodine',
+          'compoundOmega3' => 'Omega-3',
+          'compoundMultivitamin' => 'Multivitamin (A–Z)',
+          'compoundIsotretinoin' => 'Isotretinoin',
+          'compoundWarfarin' => 'Warfarin',
+          'compoundMetformin' => 'Metformin',
+          'compoundLevothyroxine' => 'Levothyroxine',
+          'compoundCiprofloxacin' => 'Ciprofloxacin',
+          'compoundDoxycycline' => 'Doxycycline',
+          'compoundEthinylEstradiol' => 'Ethinyl estradiol',
+          'compoundLevonorgestrel' => 'Levonorgestrel',
+          'compoundNorgestimate' => 'Norgestimate',
+          'compoundGlimepiride' => 'Glimepiride',
+          _ => null,
+        } ??
+        switch (path) {
+          'compoundGlipizide' => 'Glipizide',
+          'compoundGliclazide' => 'Gliclazide',
+          'compoundGlibenclamide' => 'Glibenclamide',
           'nav_body' => 'Body',
           'bodyOverview' => 'Overview',
           'bodyTape' => 'Tape',
@@ -2648,9 +3012,6 @@ extension on Translations {
           'bodyPhasesHint' => 'Loss since each phase\'s peak weight',
           'bodyPhaseCurrent' => 'Current phase',
           'bodyPhasePrevious' => 'Previous phase',
-          _ => null,
-        } ??
-        switch (path) {
           'bodyPhaseSummary' => (
                   {required Object weeks, required Object start}) =>
               '${weeks} wk · from ${start}',
@@ -2877,6 +3238,18 @@ extension on Translations {
                 count,
                 one: '1 line could not be read: ${lines}',
                 other: '${count} lines could not be read: ${lines}',
+              ),
+          'moreFacts' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} more fact',
+                other: '${count} more facts',
+              ),
+          'unitPieces' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'piece',
+                other: 'pieces',
               ),
           _ => null,
         };

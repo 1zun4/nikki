@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
+import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/services/repository.dart';
@@ -31,6 +32,16 @@ class MedicationIntakeProvider extends ChangeNotifier {
   Date? get firstTakenLocalDate => _takenIntakesSortedDesc.isEmpty
       ? null
       : _takenIntakesSortedDesc.last.takenLocalDate;
+
+  /// @agent gemini-4-neon
+  List<MedicationIntake> get hrtTakenIntakes => _takenIntakesSortedDesc
+      .where((intake) => CompoundCatalogue.monaMoleculeNames
+          .contains(intake.molecule.normalizedName))
+      .toList();
+
+  /// @agent gemini-4-neon
+  Date? get firstHrtTakenLocalDate =>
+      hrtTakenIntakes.isEmpty ? null : hrtTakenIntakes.last.takenLocalDate;
 
   List<MedicationIntake> get takenIntakes =>
       _intakes.where((intake) => intake.isTaken).toList();

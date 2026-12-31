@@ -6,8 +6,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/date.dart';
-import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -156,7 +156,7 @@ void main() {
         expect(
             all,
             unorderedEquals([
-              ...KnownMolecules.all,
+              ...CompoundCatalogue.all.map((c) => c.toMolecule()),
               custom,
             ]));
       });

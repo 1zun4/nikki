@@ -35,6 +35,13 @@ extension MonaHelper on PatrolIntegrationTester {
     await this(_settingsSchedulesTile).scrollTo().tap();
   }
 
+  /// @agent claude-opus-5-6
+  Future<void> pickCompound(String name) async {
+    await this(const ValueKey('moleculeField')).tap();
+    await this(const ValueKey('compoundSearch')).enterText(name);
+    await this(ListTile).containing(name).first.tap();
+  }
+
   /// Switches to the Intakes tab via the bottom navigation bar.
   Future<void> openIntakes() async {
     await this(_navTabIntakes).tap(); // keyed NavigationDestination

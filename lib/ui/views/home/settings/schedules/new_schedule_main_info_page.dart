@@ -6,6 +6,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -15,10 +16,11 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_scheduling_page.dart';
+import 'package:mona/ui/widgets/compound_picker_field.dart';
+import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/dosing_basis_field.dart';
 import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
-import 'package:mona/ui/widgets/dropdowns/molecule_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -40,6 +42,9 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
   Molecule? _molecule;
+  DoseUnit _displayUnit = DoseUnit.mg;
+  Decimal? _storedDose;
+  String? _autoFilledName;
   AdministrationRoute? _administrationRoute;
   Ester? _ester;
   DosingBasis _dosingBasis = DosingBasis.mass;
@@ -83,17 +88,81 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   }
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final unitBefore =
+          _molecule?.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
       setState(() {
+        _displayUnit = molecule.unitFor(
+          typed: _doseController.text.isEmpty || _molecule == null
+              ? null
+              : _displayUnit,
+        );
         _molecule = molecule;
+        final compound = _preferencesService.compoundFor(molecule);
+        final currentName = _nameController.text.trim();
+        if (currentName.isEmpty || currentName == _autoFilledName) {
+          final filled = molecule.localizedName;
+          _nameController.text = filled;
+          _autoFilledName = filled;
+        }
+        if (_administrationRoute == null &&
+            (compound?.category == CompoundCategory.vitamin ||
+                (compound?.isTablet ?? false))) {
+          _administrationRoute = AdministrationRoute.oral;
+        }
         if (!_useEsterField) {
           _ester = null;
         }
         if (!_supportsReleaseRate) {
           _dosingBasis = DosingBasis.mass;
         }
+        if (unitBefore != null &&
+            unitBefore !=
+                molecule.localizedDisplayUnit(
+                  _dosingBasis,
+                  unit: _displayUnit,
+                )) {
+          _doseController.clear();
+        }
+        final entered = _doseController.text.toDecimalOrNull;
+        _storedDose = entered == null
+            ? null
+            : molecule.toStoredAmount(
+                entered,
+                _dosingBasis,
+                unit: _displayUnit,
+              );
       });
     }
+  }
+
+  void _onUnitChanged(DoseUnit next) {
+    final molecule = _molecule;
+    if (molecule == null || next == _displayUnit) return;
+    setState(() {
+      _displayUnit = next;
+      if (_storedDose != null) {
+        _doseController.text = molecule.localizedAmountNumber(
+          _storedDose!,
+          _dosingBasis,
+          unit: next,
+        );
+      }
+    });
+  }
+
+  void _onDoseChanged() {
+    final molecule = _molecule;
+    final entered = _doseController.text.toDecimalOrNull;
+    setState(() {
+      _storedDose = molecule == null || entered == null
+          ? null
+          : molecule.toStoredAmount(
+              entered,
+              _dosingBasis,
+              unit: _displayUnit,
+            );
+    });
   }
 
   void _onAdministrationRouteChanged(AdministrationRoute? administrationRoute) {
@@ -107,6 +176,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           _dosingBasis = DosingBasis.mass;
         }
       });
+      _onDoseChanged();
     }
   }
 
@@ -120,9 +190,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
     if (dosingBasis != null) {
-      setState(() {
-        _dosingBasis = dosingBasis;
-      });
+      _dosingBasis = dosingBasis;
+      _onDoseChanged();
     }
   }
 
@@ -132,18 +201,28 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
 
   void _next() {
     final name = _nameController.text;
-    final Decimal dose = _doseController.text.toDecimal;
+    final molecule = _molecule!;
+    final Decimal dose = _storedDose ??
+        molecule.toStoredAmount(
+          _doseController.text.toDecimal,
+          _dosingBasis,
+          unit: _displayUnit,
+        );
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => NewScheduleSchedulingPage(
           name: name,
           dose: dose,
-          molecule: _molecule!,
+          molecule: molecule,
           administrationRoute: _administrationRoute!,
           ester: _ester,
           startDate: _startDate,
           dosingBasis: _dosingBasis,
+          displayUnit:
+              _dosingBasis == DosingBasis.mass && molecule.isConvertibleMass
+                  ? _displayUnit
+                  : null,
         ),
       ),
     );
@@ -185,9 +264,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           inputType: TextInputType.text,
         ),
         FormSpacer(),
-        FormDropdownField<Molecule>(
+        CompoundPickerField(
           value: _molecule,
-          items: moleculeDropdownMenuItems(_preferencesService.allMolecules),
           onChanged: _onMoleculeChanged,
           label: t.molecule,
         ),
@@ -204,12 +282,22 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
+        if (_molecule != null)
+          DoseUnitPicker(
+            molecule: _molecule!,
+            dosingBasis: _dosingBasis,
+            selectedUnit: _displayUnit,
+            onUnitChanged: _onUnitChanged,
+          ),
         FormTextField(
           controller: _doseController,
           label: t.amount,
           fieldKey: const ValueKey('newScheduleAmount'),
-          suffixText: _molecule?.localizedUnit(_dosingBasis),
-          onChanged: _refresh,
+          suffixText: _molecule?.localizedDisplayUnit(
+            _dosingBasis,
+            unit: _displayUnit,
+          ),
+          onChanged: _onDoseChanged,
           inputType: TextInputType.numberWithOptions(decimal: true),
           regexFormatter: RegexPatterns.floatNumber,
         ),

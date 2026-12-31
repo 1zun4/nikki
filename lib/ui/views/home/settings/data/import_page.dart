@@ -112,15 +112,15 @@ class _ImportPageState extends State<ImportPage> {
       _isWriting = true;
     });
     try {
-      await content.merge.apply(
-        _ticked,
-        _preferences,
-        hrtStart: _hrtStart,
-        updateHrtStart: hrtChanged,
-        dayStart: dayStartChanged ? _dayStart : null,
+      await context.reloadDiary(
+        after: () => content.merge.apply(
+          _ticked,
+          _preferences,
+          hrtStart: _hrtStart,
+          updateHrtStart: hrtChanged,
+          dayStart: dayStartChanged ? _dayStart : null,
+        ),
       );
-      if (!mounted) return;
-      await context.reloadDiary();
       messenger.showSnackBar(
         SnackBar(
           content: Text(

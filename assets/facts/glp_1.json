@@ -322,6 +322,10 @@
         "glibenclamide"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "GLP-1, insulin and low blood sugar",
+        "de": "GLP-1, Insulin und Unterzucker"
+      },
       "text": {
         "en": "Together with insulin or sulfonylureas, these medicines raise the risk of low blood sugar, including severe drops. The US labels say a lower dose of insulin or the sulfonylurea may be needed.",
         "de": "Zusammen mit Insulin oder Sulfonylharnstoffen erhöhen diese Medikamente das Risiko für Unterzuckerung, auch schwere. Laut US-Fachinformationen kann eine niedrigere Dosis von Insulin oder Sulfonylharnstoff nötig sein."
@@ -604,6 +608,10 @@
         "warfarin"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "GLP-1 and warfarin",
+        "de": "GLP-1 und Warfarin"
+      },
       "text": {
         "en": "Because these medicines slow stomach emptying, the labels advise closer monitoring for swallowed medicines where exact blood levels matter, such as warfarin.",
         "de": "Weil diese Medikamente die Magenentleerung verzögern, raten die Fachinformationen bei geschluckten Medikamenten mit engem Spielraum im Blut, wie Warfarin, zu engeren Kontrollen."
@@ -661,6 +669,10 @@
         "liraglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Pens are for one person only",
+        "de": "Pens nur für eine Person"
+      },
       "text": {
         "en": "The US labels say that a pen with several doses (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) is for one person only, also with a new needle, because infections can pass through blood.",
         "de": "Laut US-Fachinformationen ist ein Pen mit mehreren Dosen (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) nur für eine Person, auch mit neuer Nadel, weil Infektionen über Blut übertragen werden können."

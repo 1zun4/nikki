@@ -13,6 +13,7 @@ import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/widgets/blood_test_biotin_facts_card.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_level_field.dart';
@@ -170,6 +171,7 @@ class _EditBloodTestPageState extends State<EditBloodTestPage> {
             _dateTimeChanged = true;
           }),
         ),
+        BloodTestBiotinFactsCard(testLocalDateTime: _testDateTime),
         FormTextField(
           controller: _notesController,
           label: t.notes,

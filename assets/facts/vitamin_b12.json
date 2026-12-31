@@ -9,6 +9,10 @@
       "compounds": [
         "vitamin b12"
       ],
+      "label": {
+        "en": "Vitamin B12 single dose",
+        "de": "Vitamin B12 Einzeldosis"
+      },
       "text": {
         "en": "The usual way the body absorbs vitamin B12 is full at about 1.5 to 2 µg per meal. Of larger amounts, a smaller share is absorbed.",
         "de": "Der übliche Weg, auf dem der Körper Vitamin B12 aufnimmt, ist bei etwa 1,5 bis 2 µg pro Mahlzeit gesättigt. Von größeren Mengen wird ein kleinerer Anteil aufgenommen."
@@ -32,6 +36,10 @@
       "alongside": [
         "vitamin b12"
       ],
+      "label": {
+        "en": "Vitamin B12 and metformin",
+        "de": "Vitamin B12 und Metformin"
+      },
       "text": {
         "en": "After 4.3 years with 850 mg of metformin three times a day, vitamin B12 in the blood was 19% lower than with placebo.",
         "de": "Nach 4,3 Jahren mit dreimal täglich 850 mg Metformin war Vitamin B12 im Blut 19 % niedriger als mit Placebo."

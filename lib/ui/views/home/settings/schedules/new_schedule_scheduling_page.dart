@@ -7,17 +7,24 @@ import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/meal_timing_picker.dart';
+import 'package:mona/ui/widgets/schedule_facts_card.dart';
 import 'package:mona/ui/widgets/scheduling_type_picker.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/time_list_card.dart';
@@ -34,6 +41,7 @@ class NewScheduleSchedulingPage extends StatefulWidget {
   final Ester? ester;
   final Date startDate;
   final DosingBasis dosingBasis;
+  final DoseUnit? displayUnit;
 
   const NewScheduleSchedulingPage({
     super.key,
@@ -44,6 +52,7 @@ class NewScheduleSchedulingPage extends StatefulWidget {
     required this.startDate,
     required this.dosingBasis,
     this.ester,
+    this.displayUnit,
   });
 
   @override
@@ -61,6 +70,7 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
   final List<int> _weeklyDays = [];
   late TextEditingController _monthlyDayController;
   late TextEditingController _monthlyIntervalController;
+  MealTiming? _mealTiming;
 
   String? get _intervalDaysError =>
       IntervalDaysSchedule.validateIntervalDays(_intervalDaysController.text);
@@ -133,7 +143,7 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
     });
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_isFormValid) return;
 
     final SchedulingStrategy scheduling = switch (_type) {
@@ -173,9 +183,22 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
       dosingBasis: widget.dosingBasis,
     );
 
-    Provider.of<MedicationScheduleProvider>(context, listen: false)
-        .add(schedule);
+    final scheduleProvider =
+        Provider.of<MedicationScheduleProvider>(context, listen: false);
+    final scheduleStateProvider = context.readOrNull<ScheduleStateProvider>();
+    final preferences = context.readOrNull<PreferencesService>();
+    if (widget.displayUnit != null && preferences != null) {
+      await preferences.setCompoundDisplayUnit(
+        widget.molecule,
+        widget.displayUnit!,
+      );
+    }
+    await scheduleProvider.add(schedule);
+    if (_mealTiming != null && scheduleStateProvider != null) {
+      await scheduleStateProvider.setMealTiming(schedule.id, _mealTiming);
+    }
 
+    if (!mounted) return;
     Navigator.of(context, rootNavigator: true).pop();
   }
 
@@ -217,6 +240,15 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
           SchedulingType.monthly => _monthlySpecifics(),
           SchedulingType.asNeeded => [],
         },
+        FormSpacer(),
+        MealTimingPicker(
+          value: _mealTiming,
+          onChanged: (timing) => setState(() => _mealTiming = timing),
+        ),
+        ScheduleFactsCard(
+          molecule: widget.molecule,
+          route: widget.administrationRoute,
+        ),
       ],
     );
   }

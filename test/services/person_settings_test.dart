@@ -60,7 +60,8 @@ void main() {
       'custom_theme_enabled',
     });
     final db = await AppDatabase.getInstance().database;
-    expect(await db.query('nikki_settings'), hasLength(9));
+    expect(await db.query('nikki_settings'), hasLength(8));
+    expect(await db.query('nikki_compounds'), hasLength(1));
     expectValues(await PreferencesService.init());
   });
 

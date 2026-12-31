@@ -8,11 +8,13 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/body_units.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/units.dart';
+import 'package:mona/services/compound_store.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/person_settings.dart';
 import 'package:mona/services/server.dart';
@@ -22,7 +24,6 @@ import 'package:sqflite/sqlite_api.dart';
 
 class PreferencesService extends ChangeNotifier {
   static const _notificationsEnabledKey = 'notifications_enabled';
-  static const _customMoleculesKey = 'custom_molecules';
   static const _languageTagKey = 'language_tag';
   static const _unitsTagKey = "units"; // TODO: deprecated, remove in future
   static const _estradiolUnitKey = "estradiol_unit";
@@ -67,7 +68,6 @@ class PreferencesService extends ChangeNotifier {
   static const defaultServerAddress = 'https://nikki.ccbluex.net';
 
   static const _diaryKeys = {
-    _customMoleculesKey,
     _estradiolUnitKey,
     _testosteroneUnitKey,
     _placementsListKey,
@@ -97,8 +97,11 @@ class PreferencesService extends ChangeNotifier {
 
   late final SharedPreferences _prefs;
   final PersonSettings _settings;
+  final CompoundStore _compounds;
 
-  PreferencesService._(this._prefs, this._settings);
+  PreferencesService._(this._prefs, this._settings, this._compounds) {
+    setActiveCompounds(_compounds.allCompounds);
+  }
 
   /// @agent claude-opus-5-6
   void selectPerson(int person) {
@@ -111,6 +114,9 @@ class PreferencesService extends ChangeNotifier {
   /// @agent gemini-4-neon
   Future<void> reload({int person = yourself}) async {
     await _settings.load();
+    await _compounds.load();
+    await _compounds.migrateLegacy(_prefs);
+    setActiveCompounds(_compounds.allCompounds);
     selectPerson(person);
   }
 
@@ -155,19 +161,7 @@ class PreferencesService extends ChangeNotifier {
       );
     }
 
-    final known = {for (final m in allMolecules) m.normalizedName};
-    final addedMolecules = <Molecule>[];
-    for (final molecule in molecules) {
-      if (known.add(molecule.normalizedName)) addedMolecules.add(molecule);
-    }
-    if (addedMolecules.isNotEmpty) {
-      final updated = [...customMolecules, ...addedMolecules];
-      _settings.batchSet(
-        batch,
-        _customMoleculesKey,
-        jsonEncode(updated.map((m) => m.toMap()).toList()),
-      );
-    }
+    _compounds.batchSaveImported(batch, molecules);
 
     if (updateHrtStart) {
       if (hrtStart == null) {
@@ -264,50 +258,68 @@ class PreferencesService extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<Molecule> get customMolecules {
-    final jsonString = _settings.getString(_customMoleculesKey);
-    if (jsonString == null) return [];
+  List<Molecule> get customMolecules =>
+      [for (final compound in _compounds.ownCompounds) compound.toMolecule()];
 
-    final List<dynamic> decoded = jsonDecode(jsonString);
-    return decoded
-        .map((e) => MoleculeMapper.fromMap(Map<String, dynamic>.from(e)))
-        .toList();
+  /// @agent gemini-4-neon
+  List<Molecule> get allMolecules =>
+      [for (final compound in _compounds.allCompounds) compound.toMolecule()];
+
+  /// @agent gemini-4-neon
+  List<Compound> get allCompounds => _compounds.allCompounds;
+
+  /// @agent gemini-4-neon
+  List<Compound> get ownCompounds => _compounds.ownCompounds;
+
+  /// @agent gemini-4-neon
+  Compound? compoundFor(Molecule molecule) =>
+      _compounds.byKey(molecule.normalizedName);
+
+  /// @agent gemini-4-neon
+  Compound? compoundByKey(String key) => _compounds.byKey(key);
+
+  /// @agent gemini-4-neon
+  Compound? compoundByName(String name) => _compounds.byDisplayName(name);
+
+  /// @agent gemini-4-neon
+  Future<bool> isCompoundInUse(String key) => _compounds.isInUse(key);
+
+  /// @agent gemini-4-neon
+  Future<void> saveCompound(Compound compound) async {
+    await _compounds.save(compound);
+    setActiveCompounds(_compounds.allCompounds);
+    notifyListeners();
   }
 
-  List<Molecule> get allMolecules {
-    const builtIn = KnownMolecules.all;
-    final custom = customMolecules;
-    final Map<String, Molecule> map = {};
-
-    for (final m in [...builtIn, ...custom]) {
-      map[m.normalizedName] = m; // remove duplicates
-    }
-
-    return map.values.toList();
+  /// @agent gemini-4-neon
+  Future<void> setCompoundDisplayUnit(
+    Molecule molecule,
+    DoseUnit unit,
+  ) async {
+    if (molecule.massUnit != 'mg') return;
+    final existing = _compounds.byKey(molecule.normalizedName) ??
+        Compound.fromMolecule(molecule);
+    if (existing.rawUnit != 'mg') return;
+    if (unit == DoseUnit.iu && !supportsVitaminDIu(existing.key)) return;
+    if (unit == DoseUnit.pieces) return;
+    await _compounds.save(existing.copyWith(displayUnit: unit));
+    setActiveCompounds(_compounds.allCompounds);
+    notifyListeners();
   }
 
   Future<void> addCustomMolecule(Molecule molecule) async {
-    final existing = customMolecules;
-
-    if (allMolecules.any((m) => m.normalizedName == molecule.normalizedName)) {
+    if (_compounds.byKey(molecule.normalizedName) != null) {
       return;
     }
 
-    final updated = [...existing, molecule];
-    final jsonString = jsonEncode(updated.map((m) => m.toMap()).toList());
-
-    await _settings.setString(_customMoleculesKey, jsonString);
+    await _compounds.save(Compound.fromMolecule(molecule));
+    setActiveCompounds(_compounds.allCompounds);
     notifyListeners();
   }
 
   Future<void> removeCustomMolecule(String name) async {
-    final updated = customMolecules
-        .where((m) => m.normalizedName != name.trim().toLowerCase())
-        .toList();
-
-    final jsonString = jsonEncode(updated.map((m) => m.toMap()).toList());
-
-    await _settings.setString(_customMoleculesKey, jsonString);
+    await _compounds.delete(name);
+    setActiveCompounds(_compounds.allCompounds);
     notifyListeners();
   }
 
@@ -529,10 +541,14 @@ class PreferencesService extends ChangeNotifier {
     if (prefs.getInt(_logicalDayStartMinutesKey) case final minutes?) {
       logicalDayStartMinutes = minutes;
     }
-    final settings = PersonSettings(await AppDatabase.getInstance().database);
+    final db = await AppDatabase.getInstance().database;
+    final settings = PersonSettings(db);
     await settings.load();
     await settings.takeOver(prefs, _diaryKeys);
-    final service = PreferencesService._(prefs, settings);
+    final compounds = CompoundStore(db);
+    await compounds.load();
+    await compounds.migrateLegacy(prefs);
+    final service = PreferencesService._(prefs, settings, compounds);
     logicalDayStartMinutes = service.logicalDayStartMinutesRaw;
     return service;
   }
