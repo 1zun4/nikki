@@ -150,7 +150,8 @@ class SupplyItemProvider extends ChangeNotifier {
     final contents = step.time?.isAtSameMomentAs(time) ?? false
         ? step.hasOtherStrength
             ? VialContents.ofStrength(
-                step.after.amount, step.dose!.strength!.toRational())
+                step.after.amount, step.dose!.strength!.toRational(),
+                count: step.after.count)
             : step.after
         : rest.at(time);
     return contents.withAmount(rest.now.amount);

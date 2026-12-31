@@ -18,6 +18,7 @@ import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:rational/rational.dart';
 
@@ -360,6 +361,48 @@ void main() {
     expect(diary.manager.drawOf(schedule, mg('5'))!.volume.value,
         Rational.fromInt(2));
     expect(diary.supplies.stageOf(reserve), VialStage.reserve);
+  });
+
+  test('one tap takes no broken number of sprays', () async {
+    final sprayed = scheduleOf(AdministrationRoute.intranasal);
+    await add('100', '1', route: AdministrationRoute.intranasal);
+    expect(diary.manager.canQuickTake(sprayed, dose: mg('2')), isTrue);
+    expect(diary.manager.canQuickTake(sprayed), isFalse);
+    final swallowed = scheduleOf(AdministrationRoute.oral);
+    await add('100', '5', route: AdministrationRoute.oral);
+    expect(diary.manager.canQuickTake(swallowed), isTrue);
+  });
+
+  test('a spray keeps its measure when a dose has another strength', () async {
+    final spray = await add('12', '0.1',
+        sprayVolume: '0.1', route: AdministrationRoute.intranasal);
+    final intake = await diary.manager.takeMedication(
+      takenDose: mg('1'),
+      takenDateTime: VialDiary.day(3),
+      medicationItem: spray,
+      schedule: scheduleOf(AdministrationRoute.intranasal),
+    );
+    await diary.addLiquid(VialLiquid(
+      id: 77,
+      vialId: spray.id,
+      volume: Rational.fromInt(3),
+      time: VialDiary.day(2),
+    ));
+    expect(diary.supplies.dosesToAnswer, {intake.id: spray.id});
+    final contents = diary.supplies.contentsAt(
+        diary.item(spray.id), VialDiary.day(3),
+        withoutIntake: intake.id);
+    expect(contents.measure, Measure.sprays);
+    expect(contents.draw(mg('1')).volume.value, Rational.fromInt(10));
+  });
+
+  test('a count close to a whole one is not shown as whole', () {
+    String shown(String count) => count.toFraction.localizedIn(Measure.clicks);
+    expect(shown('48'), '48\u00A0clicks');
+    expect(shown('48.2'), '48.2\u00A0clicks');
+    expect(shown('48.001'), '48.001\u00A0clicks');
+    expect(shown('48.0000000001'), '48\u00A0clicks');
+    expect(shown('1/3'), '0.33\u00A0clicks');
   });
 
   test('a dose edited to another pen keeps what each one counts', () async {

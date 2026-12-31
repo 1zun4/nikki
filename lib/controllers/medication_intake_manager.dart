@@ -273,6 +273,12 @@ class MedicationIntakeManager {
     if (suggested != null && !suggested.canUseDose(dose ?? schedule.dose)) {
       return false;
     }
+    if (drawOf(schedule, dose ?? schedule.dose)
+            ?.doesNotFit
+            .contains(VialProblem.notWhole) ??
+        false) {
+      return false;
+    }
     final consumables = suggestConsumableItems(schedule: schedule);
     for (final group in consumables.groupListsBy((g) => g.id).values) {
       if (group.first.amount < group.length) return false;

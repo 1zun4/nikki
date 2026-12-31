@@ -55,7 +55,14 @@ extension FractionL10n on Rational {
 
   String localizedIn(Measure measure) {
     if (measure == Measure.milliliters) return localizedVolume;
-    final count = localized();
+    var digits = 2;
+    while (digits < 9 &&
+        !stored.isInteger &&
+        stored.round(scale: 9) != stored.round() &&
+        stored.round(scale: digits).isInteger) {
+      digits++;
+    }
+    final count = localized(digits: digits);
     return '$count$_noBreak${measure.localizedUnit(count == '1' ? 1 : 2)}';
   }
 }
@@ -175,9 +182,11 @@ extension DrawL10n on Draw {
         _ => volume.problem?.localizedText ?? '–',
       };
 
-  String get localizedHint => measure == Measure.milliliters
-      ? t.drawAmount(draw: localized())
-      : t.thatIs(count: localized());
+  String get localizedHint => volume.value == null
+      ? localized()
+      : measure == Measure.milliliters
+          ? t.drawAmount(draw: localized())
+          : t.thatIs(count: localized());
 }
 
 /// @agent claude-opus-5-6

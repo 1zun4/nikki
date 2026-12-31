@@ -793,8 +793,13 @@ void main() {
       expect(intakeProvider.takenIntakes.single.medicationSupplyItemId, isNull);
     });
 
-    for (final stage in [VialStage.reserve, VialStage.inUse]) {
-      test('a reminder of another person and a pack in ${stage.name}',
+    for (final (stage, dose, isLogged, used) in [
+      (VialStage.reserve, '0.05', false, '0'),
+      (VialStage.inUse, '0.05', true, '0.05'),
+      (VialStage.discarded, '0.05', true, '0'),
+      (VialStage.inUse, '0.075', false, '0'),
+    ]) {
+      test('a reminder of another person: $dose from a spray ${stage.name}',
           () async {
         await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
         addTearDown(() => selectedPerson = yourself);
@@ -803,9 +808,9 @@ void main() {
         await scheduleProvider.repository.insert(MedicationSchedule(
           id: 36,
           name: 'Sam D3',
-          dose: Decimal.parse('0.05'),
+          dose: Decimal.parse(dose),
           molecule: molecule,
-          administrationRoute: AdministrationRoute.oral,
+          administrationRoute: AdministrationRoute.intranasal,
           dosingBasis: DosingBasis.mass,
           scheduling:
               DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
@@ -816,9 +821,9 @@ void main() {
           await supplyProvider.changeVials((store) => store.addVials(Vial(
                 id: 0,
                 stage: stage,
-                name: 'Tablets',
+                name: 'Spray',
                 molecule: molecule,
-                administrationRoute: AdministrationRoute.oral,
+                administrationRoute: AdministrationRoute.intranasal,
                 amount: Decimal.parse('0.5'),
                 startStrength: Rational.parse('0.05'),
               ))),
@@ -843,12 +848,9 @@ void main() {
         );
         await supplyProvider.fetchItems();
 
-        final isInUse = stage == VialStage.inUse;
-        expect(store.entries, hasLength(isInUse ? 0 : 1));
-        expect(
-          supplyProvider.medicationItems.single.usedDose,
-          isInUse ? Decimal.parse('0.05') : Decimal.zero,
-        );
+        expect(store.entries, hasLength(isLogged ? 0 : 1));
+        expect(supplyProvider.medicationItems.single.usedDose,
+            Decimal.parse(used));
       });
     }
 
