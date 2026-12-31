@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:mona/i18n/translations.g.dart';
 
+/// @agent gemini-4-neon
 class Dialogs {
   static Future<bool?> confirmDeleteDialog({
     required BuildContext context,
@@ -19,6 +20,7 @@ class Dialogs {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
+          scrollable: true,
           title: Text(title ?? t.deleteElement),
           content: Text(content ?? t.irreversibleAction),
           actions: <Widget>[

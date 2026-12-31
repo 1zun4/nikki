@@ -1,0 +1,26 @@
+{
+  "title": {
+    "en": "Vitamin B1 (thiamine)",
+    "de": "Vitamin B1 (Thiamin)"
+  },
+  "facts": [
+    {
+      "id": "vitamin_b1_dose_limit",
+      "text": {
+        "en": "Above 5 mg a day, a smaller share of vitamin B1 is absorbed, and absorbed vitamin B1 is excreted in the urine.",
+        "de": "Über 5 mg am Tag wird ein kleinerer Anteil von Vitamin B1 aufgenommen, und aufgenommenes Vitamin B1 wird über den Urin ausgeschieden."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "EFSA NDA Panel (2016)",
+          "pmid": "42006014",
+          "doi": "10.2903/j.efsa.2016.4653",
+          "quote": "derived dietary reference values (DRVs) for thiamin (vitamin B1). […] The SCF also noted that thiamin absorption declines for an intake higher than 5 mg/day and absorbed thiamin is actively excreted in the urine.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

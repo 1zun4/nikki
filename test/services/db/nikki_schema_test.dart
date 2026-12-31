@@ -1,0 +1,301 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/db/historical_schemas.dart';
+import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/db/owners.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+import '../../diary.dart';
+import '../import/mona_backups.dart';
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+void main() {
+  tzdata.initializeTimeZones();
+
+  Future<Database> emptyDatabase([int version = currentDatabaseVersion]) async {
+    final db = await openDatabase(inMemoryDatabasePath, singleInstance: false);
+    addTearDown(db.close);
+    for (final statement in historicalSchemaFor(version)) {
+      await db.execute(statement);
+    }
+    return db;
+  }
+
+  Future<List<Object?>> steps(Database db) async =>
+      [for (final row in await db.query('nikki_schema')) row['name']];
+
+  test('every step is applied once', () async {
+    final db = await emptyDatabase();
+
+    await applyNikkiSteps(db);
+    await applyNikkiSteps(db);
+
+    expect(await steps(db), unorderedEquals(nikkiSteps.keys));
+    expect(await db.query('nikki_people'), [
+      {'id': 0, 'name': ''},
+    ]);
+  });
+
+  test('a step that comes later finds the tables of the others', () async {
+    final db = await emptyDatabase();
+    await applyNikkiSteps(db, only: ['people', 'settings']);
+    await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+
+    await applyNikkiSteps(db);
+
+    expect(await steps(db), unorderedEquals(nikkiSteps.keys));
+    expect(await db.query('nikki_people'), hasLength(2));
+  });
+
+  test('a step that fails leaves nothing behind', () async {
+    final db = await emptyDatabase();
+    await db.execute('CREATE TABLE nikki_imported_rows(id INTEGER)');
+
+    await expectLater(applyNikkiSteps(db), throwsA(isA<DatabaseException>()));
+
+    expect(await diaryTables(db), isNot(contains('nikki_people')));
+  });
+
+  test('the diary opens with all tables and foreign keys on', () async {
+    final db = await AppDatabase.getInstance().database;
+
+    expect(
+      await diaryTables(db),
+      containsAll([
+        'nikki_people',
+        'nikki_owners',
+        'nikki_settings',
+        'nikki_imported_rows',
+        'nikki_supply_adjustments',
+      ]),
+    );
+    expect(await db.rawQuery('PRAGMA foreign_keys'), [
+      {'foreign_keys': 1},
+    ]);
+  });
+
+  test("Mona's upgrades keep what is in Nikki's tables", () async {
+    for (var version = 21; version < currentDatabaseVersion; version++) {
+      final db = await emptyDatabase(version);
+      final backup = monaBackup(version);
+      for (final table in [
+        'supply_items',
+        'medication_schedules',
+        'medication_intakes'
+      ]) {
+        for (final row in rowsOf(backup, table)) {
+          await db.insert(table, row);
+        }
+      }
+      await applyNikkiSteps(db);
+      await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+      await db.insert('nikki_owners', {
+        'id': 1,
+        'tableName': 'medication_intakes',
+        'rowId': pill,
+        'person': 7
+      });
+      await db.insert('nikki_settings',
+          {'id': 2, 'person': 7, 'key': 'height', 'value': '170'});
+      await db.insert('nikki_imported_rows', {
+        'id': 3,
+        'source': 'mona',
+        'person': 0,
+        'tableName': 'supply_items',
+        'key': '$vial',
+        'rowId': vial,
+        'contentHash': '',
+      });
+      await db.insert('nikki_supply_adjustments', {
+        'id': 4,
+        'supplyItemId': vial,
+        'change': '-36',
+        'reason': 'import',
+        'dateTime': '2026-01-20T18:30:00.000Z',
+      });
+      Future<Map<String, Object?>> own() async => (await db.dump())
+        ..removeWhere((table, _) => !table.startsWith('nikki_'));
+      final before = await own();
+
+      await AppDatabase.getInstance()
+          .applyAppUpgrades(db, version, currentDatabaseVersion);
+      await applyNikkiSteps(db);
+      await db.execute('PRAGMA foreign_keys = ON');
+
+      expect(await own(), before, reason: 'from $version');
+      expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+      expect((await db.intakes())[firstDose]!.medicationSupplyItemId, vial);
+      await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
+      expect(await db.query('nikki_supply_adjustments'), isEmpty);
+    }
+  });
+
+  test('forgetOwnersOfDeletedRows can run more than once on one connection',
+      () async {
+    final db = await AppDatabase.getInstance().database;
+
+    await forgetOwnersOfDeletedRows(db);
+    await forgetOwnersOfDeletedRows(db);
+  });
+
+  test(
+      'AppDatabase opens with foreign keys off during Nikki steps and on after',
+      () async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    final previousPath = await databaseFactory.getDatabasesPath();
+    final tempDir = await Directory.systemTemp.createTemp('nikki_fk_test_');
+    addTearDown(() async {
+      await AppDatabase.getInstance().close();
+      AppDatabase.reset();
+      await databaseFactory.setDatabasesPath(previousPath);
+      if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+    });
+
+    await AppDatabase.getInstance().close();
+    AppDatabase.reset();
+    await databaseFactory.setDatabasesPath(tempDir.path);
+
+    final setupDb = await openDatabase(
+      p.join(tempDir.path, 'app_database.db'),
+      version: currentDatabaseVersion,
+      singleInstance: false,
+      onCreate: (db, _) async {
+        for (final statement in historicalSchemaFor(currentDatabaseVersion)) {
+          await db.execute(statement);
+        }
+        await db.execute('CREATE TABLE nikki_schema(name TEXT PRIMARY KEY)');
+        await db.execute('CREATE TABLE _fk_parent(id INTEGER PRIMARY KEY)');
+        await db.execute(
+            'CREATE TABLE _fk_child(id INTEGER PRIMARY KEY, p INTEGER REFERENCES _fk_parent(id))');
+        await db.insert('_fk_parent', {'id': 1});
+        await db.insert('_fk_child', {'id': 1, 'p': 1});
+        await db.execute('''
+          CREATE TRIGGER _check_fk_off AFTER INSERT ON nikki_schema
+          WHEN NEW.name = 'people'
+          BEGIN
+            DELETE FROM _fk_parent WHERE id = 1;
+          END
+        ''');
+      },
+    );
+    await setupDb.close();
+
+    final db = await AppDatabase.getInstance().database;
+
+    expect(await db.query('_fk_parent'), isEmpty);
+    expect(await db.rawQuery('PRAGMA foreign_keys'), [
+      {'foreign_keys': 1},
+    ]);
+  });
+
+  test('upgrade to v26 uses logical_day_start_minutes from preferences',
+      () async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    final previousPath = await databaseFactory.getDatabasesPath();
+    final tempDir = await Directory.systemTemp.createTemp('nikki_v26_test_');
+    addTearDown(() async {
+      logicalDayStartMinutes = 240;
+      await AppDatabase.getInstance().close();
+      AppDatabase.reset();
+      await databaseFactory.setDatabasesPath(previousPath);
+      if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+    });
+
+    await AppDatabase.getInstance().close();
+    AppDatabase.reset();
+    await databaseFactory.setDatabasesPath(tempDir.path);
+    logicalDayStartMinutes = 240;
+
+    final setupDb = await openDatabase(
+      p.join(tempDir.path, 'app_database.db'),
+      version: 25,
+      singleInstance: false,
+      onCreate: (db, _) async {
+        for (final statement in historicalSchemaFor(25)) {
+          await db.execute(statement);
+        }
+        final b25 = monaBackup(25);
+        for (final table in [
+          'supply_items',
+          'medication_schedules',
+          'medication_intakes',
+        ]) {
+          for (final row in rowsOf(b25, table)) {
+            await db.insert(table, row);
+          }
+        }
+        await db.update(
+          'medication_intakes',
+          {
+            'scheduledTime': '05:00',
+            'takenDateTime': '2026-01-05T04:00:00.000Z',
+            'takenTimeZone': 'Europe/Paris',
+          },
+          where: 'id = ?',
+          whereArgs: [firstDose],
+        );
+      },
+    );
+    await setupDb.close();
+
+    SharedPreferences.setMockInitialValues({'logical_day_start_minutes': 360});
+    await PreferencesService.init();
+    final db = await AppDatabase.getInstance().database;
+    final rows = await db
+        .query('medication_intakes', where: 'id = ?', whereArgs: [firstDose]);
+
+    expect(rows.single['scheduledDate'], '2026-01-04T00:00:00.000Z');
+  });
+
+  test(
+      'upgrade reads logical_day_start_minutes from nikki_settings when present',
+      () async {
+    logicalDayStartMinutes = 240;
+    addTearDown(() => logicalDayStartMinutes = 240);
+    final db = await emptyDatabase(25);
+    final b25 = monaBackup(25);
+    for (final table in [
+      'supply_items',
+      'medication_schedules',
+      'medication_intakes',
+    ]) {
+      for (final row in rowsOf(b25, table)) {
+        await db.insert(table, row);
+      }
+    }
+    await db.update(
+      'medication_intakes',
+      {
+        'scheduledTime': '05:00',
+        'takenDateTime': '2026-01-05T04:00:00.000Z',
+        'takenTimeZone': 'Europe/Paris',
+      },
+      where: 'id = ?',
+      whereArgs: [firstDose],
+    );
+    await applyNikkiSteps(db, only: ['people', 'settings']);
+    await db.insert('nikki_settings', {
+      'id': 1,
+      'person': 0,
+      'key': 'logical_day_start_minutes',
+      'value': '360',
+    });
+
+    await AppDatabase.getInstance()
+        .applyAppUpgrades(db, 25, currentDatabaseVersion);
+    final rows = await db
+        .query('medication_intakes', where: 'id = ?', whereArgs: [firstDose]);
+
+    expect(rows.single['scheduledDate'], '2026-01-04T00:00:00.000Z');
+  });
+}

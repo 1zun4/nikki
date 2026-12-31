@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "Vitamin K",
+    "de": "Vitamin K"
+  },
+  "facts": [
+    {
+      "id": "vitamin_k_fat",
+      "text": {
+        "en": "In studies reviewed by EFSA, 13% of vitamin K1 from a supplement in gelatin was absorbed without a meal, and about 80% of a dissolved form with a meal containing fat. From vegetable salads, more vitamin K1 was absorbed the more oil was in the dressing, from 0 to 32 g.",
+        "de": "In Studien, die die EFSA ausgewertet hat, wurden 13 % des Vitamins K1 aus einem Präparat in Gelatine ohne Mahlzeit aufgenommen und etwa 80 % einer gelösten Form mit einer fetthaltigen Mahlzeit. Aus Gemüsesalaten wurde umso mehr Vitamin K1 aufgenommen, je mehr Öl im Dressing war, von 0 bis 32 g."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "EFSA NDA Panel (2017)",
+          "pmid": "32625486",
+          "doi": "10.2903/j.efsa.2017.4780",
+          "quote": "It naturally occurs in food as phylloquinone (vitamin K1) and menaquinones (vitamin K2). […] Mean absorption of free phylloquinone from a supplement ranges from 13% (provided in oil in a hydrophilic matrix, i.e. gelatin, without a meal (Jones et al., 2008)) to about 80% (mixed with detergent solubilised phylloquinone and given as a supplement consumed with a meal containing fat (Shearer et al., 1974)).",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "12 women",
+            "de": "12 Frauen"
+          },
+          "pmid": "28814399",
+          "doi": "10.3945/ajcn.117.153635",
+          "quote": "Women (n = 12) each consumed 5 vegetable salads with salad dressings containing 0, 2, 4, 8, or 32 g soybean oil. […] Across the entire 0-32-g range, soybean oil was linearly related to the chylomicron AUC and Cmax values for α-carotene, lycopene, phylloquinone, and retinyl palmitate.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_k_warfarin",
+      "text": {
+        "en": "Vitamin K works against the blood thinner warfarin. In a study cited by EFSA, 130 µg of vitamin K2 (MK-7) a day had as strong an effect against the related medicine acenocoumarol as 315 µg of vitamin K1.",
+        "de": "Vitamin K wirkt dem Blutverdünner Warfarin entgegen. In einer von der EFSA zitierten Studie wirkten 130 µg Vitamin K2 (MK-7) am Tag dem verwandten Mittel Acenocoumarol so stark entgegen wie 315 µg Vitamin K1."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Jantoven (warfarin, USA)",
+          "setId": "19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+          "quote": "Pharmacodynamic mechanisms for drug interactions with JANTOVEN are synergism (impaired hemostasis, reduced clotting factor synthesis), competitive antagonism (vitamin K)",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "report",
+          "name": "EFSA NDA Panel (2017)",
+          "pmid": "32625486",
+          "doi": "10.2903/j.efsa.2017.4780",
+          "quote": "It naturally occurs in food as phylloquinone (vitamin K1) and menaquinones (vitamin K2). […] Another cross‐over study in the same paper (n = 12), which used the vitamin K γ‐carboxylation antagonist acenocoumarol with weekly‐increasing oral doses of either phylloquinone or MK‐7 as supplements (0–500 and 0–285 μg/day, respectively, with a wash‐out period of 2 weeks), showed that MK‐7 was about 2.5 times more potent than phylloquinone to counter‐act the effect of acenocoumarol (i.e. 130 vs 315 μg/day, respectively, to obtain a comparable effect).",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": {
+    "en": "Vitamin A and beta-carotene",
+    "de": "Vitamin A und Beta-Carotin"
+  },
+  "facts": [
+    {
+      "id": "vitamin_a_units",
+      "text": {
+        "en": "1 IU of vitamin A is 0.3 µg of retinol activity equivalents (RAE), as retinol or as beta-carotene in a supplement. As beta-carotene from food it is 0.05 µg.",
+        "de": "1 IE Vitamin A sind 0,3 µg Retinol-Aktivitätsäquivalente (RAE), als Retinol oder als Beta-Carotin aus einem Präparat. Als Beta-Carotin aus Lebensmitteln sind es 0,05 µg."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2019)",
+          "url": "https://www.fda.gov/media/129863/download",
+          "quote": "1 mcg RAE = 1 mcg pre-formed vitamin A (retinol) 2 mcg supplemental β-carotene 12 mcg dietary β-carotene […] Table 3. Conversion factors from vitamin A (IU) to Vitamin A (mcg RAE) […] Pre-formed vitamin A (retinol) 0.30 Supplemental β-carotene1 0.30 Vitamin A (IU) Dietary β-carotene 0.05 […] Retinol Activity Equivalents (mcg RAE)",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "beta_carotene_fat",
+      "text": {
+        "en": "From vegetable salads, more beta-carotene was absorbed with more oil, from 0 to 8 g, and the most with 32 g. In some people it made hardly any difference.",
+        "de": "Aus Gemüsesalaten wurde mit mehr Öl mehr Beta-Carotin aufgenommen, von 0 bis 8 g, und am meisten mit 32 g. Bei einzelnen machte es kaum einen Unterschied."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "12 women",
+            "de": "12 Frauen"
+          },
+          "pmid": "28814399",
+          "doi": "10.3945/ajcn.117.153635",
+          "quote": "Women (n = 12) each consumed 5 vegetable salads with salad dressings containing 0, 2, 4, 8, or 32 g soybean oil. […] Across 0-8 g of soybean oil, there was a linear increase in the chylomicron AUC and Cmax values for β-carotene. […] Absorption of all carotenoids and fat-soluble vitamins was highest with 32 g oil (P < 0.002). […] However, the effect varied widely, and some individuals showed a negligible response.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "From a cassava porridge with 2 mg of beta-carotene, the body made about as much vitamin A with 6 g of fat as with 20 g.",
+            "de": "Aus einem Maniokbrei mit 2 mg Beta-Carotin bildete der Körper mit 6 g Fett etwa so viel Vitamin A wie mit 20 g."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "10 women",
+                "de": "10 Frauen"
+              },
+              "pmid": "23332040",
+              "doi": "10.1017/S0007114512005004",
+              "quote": "The study was a randomised, cross-over trial of ten American women. […] biofortified cassava (2 mg β-carotene) porridge with added oil (15 ml peanut or rapeseed oil, 20 g total fat); biofortified cassava porridge without added oil (6 g total fat) […] Vitamin A conversion was 4·2 (sd 3·1) and 4·5 (sd 3·1) μg β-carotene:1 μg retinol, with and without added oil, respectively.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitamin_a_isotretinoin",
+      "text": {
+        "en": "The acne medicine isotretinoin is related to vitamin A. Its US label warns that supplements with vitamin A can add to its toxic effects.",
+        "de": "Das Akne-Medikament Isotretinoin ist mit Vitamin A verwandt. Die US-Fachinformation warnt, dass Präparate mit Vitamin A seine giftigen Wirkungen verstärken können."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Isotretinoin (USA)",
+          "setId": "0114567b-3bac-490d-b9eb-03a6c5d90935",
+          "quote": "Because of the relationship of isotretinoin capsules to vitamin A, patients should be advised against taking vitamin supplements containing vitamin A to avoid additive toxic effects.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

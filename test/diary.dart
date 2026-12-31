@@ -1,0 +1,89 @@
+import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/repository.dart';
+import 'package:sqflite/sqflite.dart';
+
+/// @agent claude-opus-5-6
+extension Diary on Database {
+  Future<Map<int, MedicationSchedule>> schedules() async => {
+        for (final row in await query('medication_schedules'))
+          row['id'] as int: MedicationScheduleMapper.fromMap(row),
+      };
+
+  Future<Map<int, MedicationIntake>> intakes() async => {
+        for (final row in await query('medication_intakes'))
+          row['id'] as int: MedicationIntakeMapper.fromMap(row),
+      };
+
+  Future<Map<int, SupplyItem>> supplies() async => {
+        for (final row in await query('supply_items'))
+          row['id'] as int: SupplyItemMapper.fromMap(row),
+      };
+
+  Future<Map<int, BloodTest>> bloodTests() async => {
+        for (final row in await query('blood_tests'))
+          row['id'] as int: BloodTestMapper.fromMap(row),
+      };
+
+  Future<Map<String, List<Map<String, Object?>>>> dump() async => {
+        for (final table in await diaryTables(this))
+          table: await query(table, orderBy: 'id'),
+      };
+
+  Repository<MedicationSchedule> get scheduleRepository => Repository(
+        db: this,
+        tableName: 'medication_schedules',
+        toMap: (it) => it.toMap(),
+        fromMap: MedicationScheduleMapper.fromMap,
+      );
+
+  Repository<MedicationIntake> get intakeRepository => Repository(
+        db: this,
+        tableName: 'medication_intakes',
+        toMap: (it) => it.toMap(),
+        fromMap: MedicationIntakeMapper.fromMap,
+      );
+
+  Repository<SupplyItem> get supplyRepository => Repository(
+        db: this,
+        tableName: 'supply_items',
+        toMap: (it) => it.toMap(),
+        fromMap: SupplyItemMapper.fromMap,
+      );
+
+  Repository<BloodTest> get bloodTestRepository => Repository(
+        db: this,
+        tableName: 'blood_tests',
+        toMap: (it) => it.toMap(),
+        fromMap: BloodTestMapper.fromMap,
+      );
+
+  Future<
+      ({
+        MedicationScheduleProvider schedules,
+        MedicationIntakeProvider intakes,
+        SupplyItemProvider supplies,
+        BloodTestProvider bloodTests,
+      })> providers(PreferencesService preferences) async {
+    final lists = (
+      schedules: MedicationScheduleProvider(
+          preferences: preferences, repository: scheduleRepository),
+      intakes: MedicationIntakeProvider(repository: intakeRepository),
+      supplies: SupplyItemProvider(repository: supplyRepository),
+      bloodTests: BloodTestProvider(repository: bloodTestRepository),
+    );
+    await lists.schedules.fetchSchedules();
+    await lists.intakes.fetchIntakes();
+    await lists.supplies.fetchItems();
+    await lists.bloodTests.fetchBloodTests();
+    return lists;
+  }
+}
