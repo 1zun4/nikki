@@ -207,13 +207,19 @@ void main() {
       1: {MeasurementKind.steps: 8200, MeasurementKind.sleep: 420},
     });
     await show(tester, section);
-    expect(find.text('8,200'), findsOneWidget);
-    expect(find.text('300'), findsNothing);
     expect(find.text('6 h 0 min'), findsOneWidget);
-    final sleep = tester.widget<DatedChart>(find.descendant(
-        of: find.byKey(const ValueKey('sleepCard')),
-        matching: find.byType(DatedChart)));
-    expect([for (final spot in sleep.series.single.spots) spot.y], [7, 6]);
+    List<double> drawn(String card) => [
+          for (final spot in tester
+              .widget<DatedChart>(find.descendant(
+                  of: find.byKey(ValueKey(card)),
+                  matching: find.byType(DatedChart)))
+              .series
+              .single
+              .spots)
+            spot.y,
+        ];
+    expect(drawn('stepsCard'), [8200]);
+    expect(drawn('sleepCard'), [7, 6]);
   });
 
   testWidgets('a pressure without its other half says so', (tester) async {
