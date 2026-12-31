@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:decimal/decimal.dart';
@@ -6,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:m3e_core/m3e_core.dart';
+import 'package:mona/app.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/compound.dart';
@@ -22,17 +25,26 @@ import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
+import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/backup_service.dart';
+import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/services/repository.dart';
+import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/settings/compounds/compound_form_page.dart';
@@ -57,6 +69,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+
+import '../services/notification_service_test.dart'
+    show FakeFlutterLocalNotificationsPlugin;
 
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
@@ -855,6 +870,278 @@ void main() {
       } finally {
         FlutterError.onError = oldOnError;
       }
+    });
+  });
+
+  group('forms leave alone what nobody changed', () {
+    for (final keyboard in [0.0, 300.0]) {
+      testWidgets('next goes through every row, keyboard $keyboard',
+          (tester) async {
+        tester.view.devicePixelRatio = 3;
+        tester.view.physicalSize = const Size(412 * 3, 915 * 3);
+        tester.view.viewInsets = FakeViewPadding(bottom: keyboard * 3);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(wrap(const MultiNutrientTabletPage()));
+        await tester.pump();
+        await tester.enterText(find.byKey(const ValueKey('tabletName')), 'Box');
+        for (var i = 0; i < CompoundCatalogue.euAnnexXiiiOrder.length; i++) {
+          await tester.testTextInput.receiveAction(TextInputAction.next);
+          await tester.pumpAndSettle();
+          final focused = tester
+              .widgetList<EditableText>(find.byType(EditableText))
+              .where((field) => field.focusNode.hasFocus);
+          expect(focused, hasLength(1), reason: 'after row $i');
+          tester.testTextInput.enterText('5');
+          await tester.pump();
+        }
+        await tester.tap(find.byKey(const ValueKey('tabletFormSave')));
+        await flushDb(tester);
+        expect(
+          preferences.compoundByKey('box')!.parts,
+          hasLength(CompoundCatalogue.euAnnexXiiiOrder.length),
+        );
+      });
+    }
+
+    testWidgets('the form of a reminder keeps the time of the tap',
+        (tester) async {
+      final plugin = FakeFlutterLocalNotificationsPlugin();
+      final origCreate = NotificationService.createPlugin;
+      final origSupported = NotificationService.isPlatformSupported;
+      NotificationService.createPlugin = () => plugin;
+      NotificationService.isPlatformSupported = () => true;
+      addTearDown(() {
+        NotificationService.createPlugin = origCreate;
+        NotificationService.isPlatformSupported = origSupported;
+      });
+      final tapped = DateTime.now().toUtc().subtract(const Duration(hours: 5));
+      final slot = tapped.toLocal();
+      const b12 = Molecule(name: 'vitamin b12', massUnit: 'mg');
+      const store = SharedPreferencesNoteStore();
+      final notes = ReminderNotesState()..hold();
+      await tester.runAsync(() async {
+        await preferences.setNotificationsEnabled(false);
+        await scheduleProvider.add(MedicationSchedule(
+          id: 50,
+          name: 'B12',
+          dose: Decimal.one,
+          molecule: b12,
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+          scheduling: DailySchedule(
+              intakeTimes: [TimeOfDay(hour: slot.hour, minute: slot.minute)]),
+        ));
+        await supplyProvider.add(MedicationSupplyItem(
+          id: 51,
+          name: 'Nearly empty',
+          totalDose: Decimal.one,
+          usedDose: Decimal.parse('0.5'),
+          dosePerUnit: Decimal.one,
+          molecule: b12,
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+        ));
+        final note = ReminderNote(
+          kind: ReminderNoteKind.taken,
+          scheduleId: 50,
+          scheduledTime: slot,
+          scheduledDate: Date.fromDateTime(slot),
+          slotTime: TimeOfDay.fromDateTime(slot),
+          tappedAtUtc: tapped,
+        );
+        await store.write(note.storageKey, note.toJson());
+      });
+      await tester.pumpWidget(MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: preferences),
+          ChangeNotifierProvider.value(value: scheduleProvider),
+          ChangeNotifierProvider.value(value: intakeProvider),
+          ChangeNotifierProvider.value(value: supplyProvider),
+          ChangeNotifierProvider.value(value: bloodTestProvider),
+          ChangeNotifierProvider.value(value: stateProvider),
+          ChangeNotifierProvider.value(value: factProvider),
+          ChangeNotifierProvider(create: (_) => TodayProvider()),
+          ChangeNotifierProvider.value(value: notes),
+          ChangeNotifierProvider(
+              create: (_) => IntakeTimeProvider(scheduleProvider)),
+          ChangeNotifierProvider(create: (_) => MeasurementProvider()),
+          ChangeNotifierProvider(create: (_) => AppThemeProvider(preferences)),
+          ChangeNotifierProvider(create: (_) => LocaleProvider(preferences)),
+          ChangeNotifierProvider(create: (_) => AccountProvider(preferences)),
+          ChangeNotifierProvider(
+              create: (_) => DailyBackup(BackupService(preferences))),
+        ],
+        child: const MonaApp(),
+      ));
+      await flushDb(tester);
+      expect(find.byType(TakeMedicationPage), findsNothing);
+      unawaited(notes.release());
+      await flushDb(tester);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(await tester.runAsync(store.readAll), hasLength(1));
+      await tester.tap(find.byKey(const ValueKey('takeIntakeSubmit')));
+      await flushDb(tester);
+      await tester.pump(const Duration(seconds: 2));
+      expect(intakeProvider.takenIntakes.single.takenDateTime, tapped);
+      expect(await tester.runAsync(store.readAll), isEmpty);
+    });
+
+    for (final (total, used, per) in [
+      ('100', '1', '3'),
+      ('1', '0.1', '0.03')
+    ]) {
+      testWidgets('saving an untouched supply keeps $total/$used/$per',
+          (tester) async {
+        final item = MedicationSupplyItem(
+          id: 60,
+          name: 'Box',
+          totalDose: Decimal.parse(total),
+          usedDose: Decimal.parse(used),
+          dosePerUnit: Decimal.parse(per),
+          molecule: const Molecule(name: 'zinc', massUnit: 'mg'),
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+        );
+        await tester.runAsync(() => supplyProvider.add(item));
+        await tester.pumpWidget(wrap(EditItemPage(item: item)));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('editItemSave')));
+        await flushDb(tester);
+        final row =
+            (await tester.runAsync(() => db.query('supply_items')))!.single;
+        expect((row['totalDose'], row['usedDose'], row['dosePerUnit']),
+            (total, used, per));
+      });
+    }
+
+    for (final form in ['schedule', 'editSchedule', 'newItem', 'editItem']) {
+      testWidgets('choosing the same compound again keeps the unit: $form',
+          (tester) async {
+        const zinc = Molecule(name: 'zinc', massUnit: 'mg');
+        final schedule = MedicationSchedule(
+          id: 70,
+          name: 'Zinc',
+          dose: Decimal.parse('500'),
+          molecule: zinc,
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+          scheduling: AsNeededSchedule(),
+        );
+        final item = MedicationSupplyItem(
+          id: 71,
+          name: 'Zinc',
+          totalDose: Decimal.parse('5000'),
+          dosePerUnit: Decimal.parse('500'),
+          molecule: zinc,
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+        );
+        await tester.pumpWidget(wrap(switch (form) {
+          'schedule' => const NewScheduleMainInfoPage(),
+          'editSchedule' => EditScheduleMainInfoPage(schedule: schedule),
+          'newItem' => const NewMedicationItemSpecificsPage(name: 'Zinc'),
+          _ => EditItemPage(item: item),
+        }));
+        await tester.pump();
+        if (form == 'schedule' || form == 'newItem') {
+          await pick(tester, 'zinc', 'Zinc');
+        }
+        List<String?> suffixes() => [
+              for (final field
+                  in tester.widgetList<TextField>(find.byType(TextField)))
+                field.decoration?.suffixText,
+            ];
+        await tapVisible(
+            tester,
+            find.descendant(
+                of: find.byType(DoseUnitPicker), matching: find.text('µg')));
+        final before = suffixes();
+        await pick(tester, 'zinc', 'Zinc');
+        expect(suffixes(), before);
+      });
+    }
+
+    testWidgets('German names count as taken', (tester) async {
+      LocaleSettings.setLocaleRawSync('de');
+      await tester.pumpWidget(wrap(const CompoundFormPage()));
+      await tester.pump();
+      await tester.enterText(
+          find.byKey(const ValueKey('compoundName')), 'Eisen');
+      await tester.pump();
+      expect(find.text(t.compoundDuplicate), findsOneWidget);
+    });
+
+    testWidgets('saving an untouched dose keeps the row', (tester) async {
+      final schedule = MedicationSchedule(
+        id: 80,
+        name: 'Zinc',
+        dose: Decimal.one,
+        molecule: const Molecule(name: 'zinc', massUnit: 'mg'),
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+        scheduling: AsNeededSchedule(),
+      );
+      final manager =
+          MedicationIntakeManager(intakeProvider, supplyProvider, preferences);
+      final logged = (await tester.runAsync(() async {
+        await scheduleProvider.add(schedule);
+        return manager.quickTake(schedule: schedule);
+      })) as QuickTakeLogged;
+      await tester.pumpWidget(wrap(EditIntakePage(logged.intake)));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('editIntakeSave')));
+      await flushDb(tester);
+      expect(await tester.runAsync(() => manager.undoQuickTake(logged.intake)),
+          isTrue);
+    });
+
+    testWidgets('another compound keeps the unit or empties the amount',
+        (tester) async {
+      await tester.pumpWidget(wrap(const NewScheduleMainInfoPage()));
+      await tester.pump();
+      TextField amount() => tester.widget<TextField>(find.descendant(
+            of: find.byKey(const ValueKey('newScheduleAmount')),
+            matching: find.byType(TextField),
+            matchRoot: true,
+          ));
+      Future<void> type(String text) async {
+        await tester.enterText(
+            find.byKey(const ValueKey('newScheduleAmount')), text);
+        await tester.pump();
+      }
+
+      await pick(tester, 'zinc', 'Zinc');
+      await tapVisible(tester, find.byKey(const ValueKey('doseUnit_ug')));
+      await type('500');
+      await pick(tester, 'copper', 'Copper');
+      expect(amount().controller!.text, '500');
+      expect(amount().decoration!.suffixText, 'µg');
+
+      await pick(tester, 'vitamin d3', 'Vitamin D3');
+      await tapVisible(tester, find.byKey(const ValueKey('doseUnit_iu')));
+      await type('2000');
+      await pick(tester, 'zinc', 'Zinc');
+      expect(amount().controller!.text, isEmpty);
+      expect(amount().decoration!.suffixText, 'mg');
+    });
+
+    testWidgets('switching the unit of a supply converts its strength',
+        (tester) async {
+      await tester.pumpWidget(wrap(EditItemPage(
+        item: MedicationSupplyItem(
+          id: 61,
+          name: 'Box',
+          totalDose: Decimal.fromInt(50),
+          dosePerUnit: Decimal.parse('0.5'),
+          molecule: const Molecule(name: 'zinc', massUnit: 'mg'),
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+        ),
+      )));
+      await tester.pump();
+      await tapVisible(tester, find.byKey(const ValueKey('doseUnit_ug')));
+      expect(find.widgetWithText(TextField, '500'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '0.5'), findsNothing);
     });
   });
 }

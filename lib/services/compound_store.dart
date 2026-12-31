@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/i18n/helpers/compound_l10n.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 
@@ -113,7 +114,8 @@ class CompoundStore {
     final normalized = name.trim().toLowerCase();
     for (final compound in allCompounds) {
       if (compound.key == normalized ||
-          compound.name.trim().toLowerCase() == normalized) {
+          compound.name.trim().toLowerCase() == normalized ||
+          compound.localizedName.trim().toLowerCase() == normalized) {
         return compound;
       }
     }

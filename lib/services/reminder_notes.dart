@@ -220,6 +220,7 @@ class ReminderNeedsForm {
   final MedicationSchedule schedule;
   final Date date;
   final TimeOfDay? time;
+  final DateTime tappedAtUtc;
   final MedicationIntake? existingIntake;
 
   const ReminderNeedsForm({
@@ -227,6 +228,7 @@ class ReminderNeedsForm {
     required this.schedule,
     required this.date,
     required this.time,
+    required this.tappedAtUtc,
     this.existingIntake,
   });
 }
@@ -319,6 +321,7 @@ Future<ReminderDrainResult> drainReminderNotes({
               schedule: schedule,
               date: date,
               time: time,
+              tappedAtUtc: note.tappedAtUtc,
             ),
           );
         case QuickTakeAmbiguous(:final existingIntake):
@@ -328,6 +331,7 @@ Future<ReminderDrainResult> drainReminderNotes({
               schedule: schedule,
               date: date,
               time: time,
+              tappedAtUtc: note.tappedAtUtc,
               existingIntake: existingIntake,
             ),
           );

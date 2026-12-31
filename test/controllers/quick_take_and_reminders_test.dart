@@ -33,6 +33,7 @@ import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/services/repository.dart';
+import 'package:mona/util/ids.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -789,6 +790,182 @@ void main() {
         ]);
         expect(fakePlugin.scheduled.length, 200);
         expect(fakePlugin.zonedScheduleCalls, 200);
+      });
+    });
+  });
+
+  group('several at once', () {
+    const zinc = Molecule(name: 'zinc', massUnit: 'mg');
+    MedicationSchedule daily(List<int> hours, {int id = 90}) =>
+        MedicationSchedule(
+          id: id,
+          name: 'Zinc',
+          dose: Decimal.parse('0.05'),
+          molecule: zinc,
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+          startDate: Date(year: 2026, month: 6, day: 1),
+          scheduling: DailySchedule(intakeTimes: [
+            for (final h in hours) TimeOfDay(hour: h, minute: 0)
+          ]),
+        );
+    MedicationSupplyItem box(String used) => MedicationSupplyItem(
+          id: 91,
+          name: 'Box',
+          totalDose: Decimal.fromInt(10),
+          usedDose: Decimal.parse(used),
+          dosePerUnit: Decimal.parse('0.05'),
+          molecule: zinc,
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+        );
+    final day = Date(year: 2026, month: 6, day: 1);
+    Decimal used() =>
+        (supplyProvider.getItemById(91) as MedicationSupplyItem).usedDose;
+    Future<QuickTakeResult> take(MedicationSchedule s, int hour) =>
+        manager.quickTake(
+          schedule: s,
+          scheduledDate: day,
+          scheduledTime: TimeOfDay(hour: hour, minute: 0),
+          takenDateTime: DateTime.utc(2026, 6, 1, hour, 1),
+        );
+
+    for (final gap in [0, 2]) {
+      test('two tiles sharing a supply, $gap ms apart', () async {
+        final s = daily([8, 20]);
+        await scheduleProvider.add(s);
+        await supplyProvider.add(box('0'));
+        final first = take(s, 8);
+        await Future<void>.delayed(Duration(milliseconds: gap));
+        await take(s, 20);
+        await first;
+        expect(intakeProvider.takenIntakes, hasLength(2));
+        expect(used(), Decimal.parse('0.1'));
+      });
+    }
+
+    test('two undos at once keep the unexplained use', () async {
+      final s = daily([8, 20]);
+      await scheduleProvider.add(s);
+      await supplyProvider.add(box('0.2'));
+      final a = await take(s, 8) as QuickTakeLogged;
+      final b = await take(s, 20) as QuickTakeLogged;
+      await Future.wait(
+          [manager.undoQuickTake(a.intake), manager.undoQuickTake(b.intake)]);
+      expect(used(), Decimal.parse('0.2'));
+    });
+
+    test('undo keeps unexplained use, one after the other', () async {
+      final s = daily([8]);
+      await scheduleProvider.add(s);
+      await supplyProvider.add(box('0.2'));
+      final a = await take(s, 8) as QuickTakeLogged;
+      await manager.undoQuickTake(a.intake);
+      expect(used(), Decimal.parse('0.2'));
+    });
+
+    test('notes taken in within one millisecond keep every dose', () async {
+      final s = daily([8, 12, 20]);
+      await scheduleProvider.add(s);
+      final store = _MemoryNoteStore();
+      for (final h in [8, 12, 20]) {
+        final note = ReminderNote(
+          kind: ReminderNoteKind.taken,
+          scheduleId: s.id,
+          scheduledTime: DateTime(2026, 6, 1, h),
+          scheduledDate: day,
+          slotTime: TimeOfDay(hour: h, minute: 0),
+          tappedAtUtc: DateTime.utc(2026, 6, 1, h, 5),
+        );
+        await store.write(note.storageKey, note.toJson());
+      }
+      await withClock(Clock.fixed(DateTime(2026, 6, 1, 21)), () async {
+        await drainReminderNotes(
+          scheduleProvider: scheduleProvider,
+          intakeManager: manager,
+          supplyItemProvider: supplyProvider,
+          store: store,
+        );
+      });
+      expect(store.entries, isEmpty);
+      expect(intakeProvider.takenIntakes, hasLength(3));
+    });
+
+    group('planning', () {
+      late FakeFlutterLocalNotificationsPlugin plugin;
+
+      setUp(() async {
+        plugin = FakeFlutterLocalNotificationsPlugin();
+        final origCreate = NotificationService.createPlugin;
+        final origSupported = NotificationService.isPlatformSupported;
+        NotificationService.createPlugin = () => plugin;
+        NotificationService.isPlatformSupported = () => true;
+        addTearDown(() {
+          NotificationService.createPlugin = origCreate;
+          NotificationService.isPlatformSupported = origSupported;
+        });
+        await preferences.setNotificationsEnabled(true);
+        await scheduleProvider.add(daily([9]));
+      });
+
+      NotificationScheduler startedApp() => NotificationScheduler(
+            NotificationPlanner(intakeProvider, scheduleProvider),
+            preferences,
+            scheduleStateProvider: stateProvider,
+          );
+
+      test('a start plans the next 60 anew and touches nothing else', () async {
+        await withClock(Clock.fixed(DateTime(2026, 6, 1, 7)), () async {
+          await startedApp().regenerateAll('en');
+          final ids = {for (final n in plugin.scheduled) n['id']};
+          expect(ids, hasLength(200));
+          final first = DateTime(2026, 6, 1, 9).millisecondsSinceEpoch;
+          expect(
+            ids,
+            contains(idFor('notification', '90/$first') & 0x7fffffff),
+          );
+
+          final again = startedApp();
+          await again.regenerateAll('en');
+          expect(plugin.zonedScheduleCalls, 260);
+          final anew = plugin.scheduled.skip(140).map((n) => n['date']);
+          expect(anew.first, tz.TZDateTime(tz.local, 2026, 6, 1, 9));
+          expect(anew.last, tz.TZDateTime(tz.local, 2026, 7, 30, 9));
+
+          await again.regenerateAll('en');
+          expect(plugin.zonedScheduleCalls, 260);
+          expect(plugin.cancelCalls, 0);
+          expect({for (final n in plugin.scheduled) n['id']}, ids);
+        });
+      });
+
+      test('a changed meal timing replaces the text of every reminder',
+          () async {
+        await withClock(Clock.fixed(DateTime(2026, 6, 1, 7)), () async {
+          final scheduler = startedApp();
+          await scheduler.regenerateAll('en');
+          await stateProvider.setMealTiming(90, MealTiming.afterMeal);
+          await scheduler.regenerateAll('en');
+
+          expect(plugin.scheduled, hasLength(200));
+          expect(plugin.cancelCalls, 0);
+          for (final reminder in plugin.scheduled) {
+            expect(reminder['body'], endsWith('After a meal'));
+          }
+        });
+      });
+
+      test('a reminder planned without exact alarms counts as changed', () {
+        String payload(AndroidScheduleMode mode) =>
+            NotificationService().encodePayload(
+              scheduleId: 90,
+              scheduledTime: DateTime(2026, 6, 1, 9),
+              androidScheduleMode: mode,
+            );
+        expect(
+          payload(AndroidScheduleMode.inexactAllowWhileIdle),
+          isNot(payload(AndroidScheduleMode.exactAllowWhileIdle)),
+        );
       });
     });
   });

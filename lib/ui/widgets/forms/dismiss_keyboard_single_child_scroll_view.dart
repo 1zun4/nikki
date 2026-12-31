@@ -47,7 +47,7 @@ class _DismissKeyboardSingleChildScrollViewState
       },
       child: SingleChildScrollView(
         padding: widget.padding,
-        child: widget.child,
+        child: FocusTraversalGroup(child: widget.child),
       ),
     );
   }

@@ -104,6 +104,7 @@ class NotificationService {
   static const _slotTimeKey = 'slotTime';
   static const _showJustTakenKey = 'showJustTaken';
   static const _justTakenLabelKey = 'justTakenLabel';
+  static const _scheduleModeKey = 'scheduleMode';
   static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
   String encodePayload({
@@ -113,6 +114,7 @@ class NotificationService {
     TimeOfDay? slotTime,
     bool showJustTakenAction = false,
     String? justTakenLabel,
+    AndroidScheduleMode? androidScheduleMode,
   }) =>
       jsonEncode({
         _scheduleIdKey: scheduleId,
@@ -123,6 +125,8 @@ class NotificationService {
         if (showJustTakenAction) _showJustTakenKey: true,
         if (showJustTakenAction && justTakenLabel != null)
           _justTakenLabelKey: justTakenLabel,
+        if (androidScheduleMode != null)
+          _scheduleModeKey: androidScheduleMode.name,
       });
 
   NotificationPayload? _decodePayload(String? raw, {int? notificationId}) {
@@ -276,6 +280,7 @@ class NotificationService {
       slotTime: slotTime,
       showJustTakenAction: showJustTakenAction,
       justTakenLabel: justTakenLabel,
+      androidScheduleMode: androidScheduleMode,
     );
     final dateTime = tz.TZDateTime(
         tz.local,

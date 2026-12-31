@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
@@ -16,14 +17,18 @@ import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/util/ids.dart';
 
-int _notificationIdFor(int scheduleId, DateTime dateTime) {
-  return Object.hash(scheduleId, dateTime.millisecondsSinceEpoch) & 0x7fffffff;
-}
+/// @agent claude-opus-5-6
+int _notificationIdFor(int scheduleId, DateTime dateTime) =>
+    idFor('notification', '$scheduleId/${dateTime.millisecondsSinceEpoch}') &
+    0x7fffffff;
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class NotificationScheduler {
   static int get maxScheduled => isIOS ? 64 : 200;
+  static const _plannedAnewAtStart = 60;
 
   final NotificationPlanner planner;
   final PreferencesService preferencesService;
@@ -31,6 +36,7 @@ class NotificationScheduler {
 
   Future<void>? _inFlight;
   String? _queuedLocale;
+  bool _hasPlanned = false;
 
   NotificationScheduler(
     this.planner,
@@ -68,6 +74,7 @@ class NotificationScheduler {
       return;
     }
 
+    final mode = await service.scheduleMode();
     final plans = planner.planNotifications(maxScheduled: maxScheduled);
     final desired = <int, _DesiredNotification>{};
     for (final plan in plans) {
@@ -91,6 +98,7 @@ class NotificationScheduler {
         slotTime: slotTime,
         showJustTakenAction: canQuickTake,
         justTakenLabel: justTakenLabel,
+        androidScheduleMode: mode,
       );
       desired[id] = _DesiredNotification(
         id: id,
@@ -110,21 +118,19 @@ class NotificationScheduler {
     };
 
     for (final request in pending) {
-      final match = desired[request.id];
-      if (match == null || !_matchesPending(request, match)) {
-        await service.cancel(request.id);
-      }
+      if (!desired.containsKey(request.id)) await service.cancel(request.id);
     }
 
+    final soonest = desired.values
+        .sortedBy((it) => it.plan.dateTime)
+        .take(_hasPlanned ? 0 : _plannedAnewAtStart)
+        .toSet();
     final toSchedule = [
       for (final entry in desired.values)
-        if (pendingById[entry.id] == null ||
-            !_matchesPending(pendingById[entry.id]!, entry))
+        if (soonest.contains(entry) ||
+            !_isPending(pendingById[entry.id], entry))
           entry,
     ];
-    if (toSchedule.isEmpty) return;
-
-    final mode = await service.scheduleMode();
     for (final item in toSchedule) {
       await service.scheduleNotification(
         id: item.id,
@@ -139,12 +145,14 @@ class NotificationScheduler {
         androidScheduleMode: mode,
       );
     }
+    _hasPlanned = true;
   }
 
-  bool _matchesPending(
-    PendingNotificationRequest pending,
+  bool _isPending(
+    PendingNotificationRequest? pending,
     _DesiredNotification desired,
   ) =>
+      pending != null &&
       pending.title == desired.title &&
       pending.body == desired.body &&
       pending.payload == desired.payload;

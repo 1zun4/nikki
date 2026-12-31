@@ -105,10 +105,30 @@ class _EditItemPageState extends State<EditItemPage> {
       supportsReleaseRate(_molecule, _administrationRoute);
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final unitBefore =
+          _molecule.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
       setState(() {
+        _displayUnit = molecule.unitFor(
+          typed: _dosePerUnitController.text.isEmpty ? null : _displayUnit,
+        );
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
+        if (!_useEsterField) {
+          _ester = null;
+        }
+
+        if (!_supportsReleaseRate) {
+          _dosingBasis = DosingBasis.mass;
+        }
+
+        if (unitBefore !=
+            molecule.localizedDisplayUnit(
+              _dosingBasis,
+              unit: _displayUnit,
+            )) {
+          _dosePerUnitController.clear();
+        }
+        _dosePerUnitEdited = true;
         final entered = _dosePerUnitController.text.toDecimalOrNull;
         if (entered != null) {
           _storedDosePerUnit = molecule.toStoredAmount(
@@ -116,15 +136,6 @@ class _EditItemPageState extends State<EditItemPage> {
             _dosingBasis,
             unit: _displayUnit,
           );
-          _dosePerUnitEdited = true;
-        }
-
-        if (!_useEsterField) {
-          _ester = null;
-        }
-
-        if (!_supportsReleaseRate) {
-          _dosingBasis = DosingBasis.mass;
         }
       });
     }
@@ -134,6 +145,7 @@ class _EditItemPageState extends State<EditItemPage> {
     if (next == _displayUnit) return;
     setState(() {
       _displayUnit = next;
+      if (_dosePerUnitController.text.isEmpty) return;
       _dosePerUnitController.text = _molecule.localizedAmountNumber(
         _storedDosePerUnit,
         _dosingBasis,
@@ -224,8 +236,10 @@ class _EditItemPageState extends State<EditItemPage> {
             unit: _displayUnit,
           )
         : _storedDosePerUnit;
-    final totalDose = dosePerUnit * _totalAmountController.text.toDecimal;
-    final usedDose = dosePerUnit * _usedAmountController.text.toDecimal;
+    final totalDose =
+        _doseIn(_totalAmountController, widget.item.totalDose, dosePerUnit);
+    final usedDose =
+        _doseIn(_usedAmountController, widget.item.usedDose, dosePerUnit);
 
     final updatedItem = widget.item.copyWith(
       name: _nameController.text,
@@ -242,6 +256,15 @@ class _EditItemPageState extends State<EditItemPage> {
 
     Navigator.of(context).pop();
   }
+
+  Decimal _doseIn(
+    TextEditingController amount,
+    Decimal stored,
+    Decimal dosePerUnit,
+  ) =>
+      !_dosePerUnitEdited && amount.text == '${widget.item.getAmount(stored)}'
+          ? stored
+          : dosePerUnit * amount.text.toDecimal;
 
   Future<void> _confirmDelete() async {
     final confirmed = await Dialogs.confirmDeleteDialog(
