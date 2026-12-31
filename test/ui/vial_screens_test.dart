@@ -6,9 +6,11 @@ import 'package:file_selector_platform_interface/file_selector_platform_interfac
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/app.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
@@ -26,18 +28,26 @@ import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
+import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/services/vial_store.dart';
+import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/home_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
@@ -66,6 +76,8 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../diary.dart';
 import '../schedule_table.dart';
+import '../services/notification_service_test.dart'
+    show FakeFlutterLocalNotificationsPlugin;
 import '../vials.dart';
 
 final _png = base64Decode(
@@ -156,6 +168,7 @@ void main() {
     Widget child, {
     double textScale = 1,
     Brightness brightness = Brightness.light,
+    Widget? app,
   }) =>
       MultiProvider(
         providers: [
@@ -170,19 +183,20 @@ void main() {
           ChangeNotifierProvider(
               create: (_) => DailyBackup(BackupService(preferences))),
         ],
-        child: MaterialApp(
-          key: UniqueKey(),
-          theme: ThemeData(brightness: brightness),
-          builder: (context, inner) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
-            child: withMaterialUiTheme(
-              scheme: Theme.of(context).colorScheme,
-              child: inner!,
+        child: app ??
+            MaterialApp(
+              key: UniqueKey(),
+              theme: ThemeData(brightness: brightness),
+              builder: (context, inner) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(textScale)),
+                child: withMaterialUiTheme(
+                  scheme: Theme.of(context).colorScheme,
+                  child: inner!,
+                ),
+              ),
+              home: child,
             ),
-          ),
-          home: child,
-        ),
       );
 
   Future<void> flush(WidgetTester tester) async {
@@ -1306,6 +1320,79 @@ void main() {
       expect(find.byKey(ValueKey('stock_$id')), findsNothing);
     });
   });
+
+  testWidgets('a paused schedule takes its warning off the supplies',
+      (tester) async {
+    await run(tester, () => addVial(aVial(amount: '3')), () async {
+      await tester.pumpWidget(wrap(const Scaffold(body: PharmacyPage())));
+      await flush(tester);
+      expect(find.textContaining('Not enough for the dose on'), findsOneWidget);
+
+      await tester.runAsync(() => schedules.deleteSchedule(schedule));
+      await flush(tester);
+      expect(find.textContaining('Not enough for the dose on'), findsNothing);
+    });
+  });
+
+  for (final isLaunch in [false, true]) {
+    testWidgets(
+        'a stock reminder opens its vial, ${isLaunch ? 'closed' : 'open'} app',
+        (tester) async {
+      final plugin = FakeFlutterLocalNotificationsPlugin();
+      final create = NotificationService.createPlugin;
+      final isSupported = NotificationService.isPlatformSupported;
+      NotificationService.createPlugin = () => plugin;
+      NotificationService.isPlatformSupported = () => true;
+      addTearDown(() {
+        NotificationService.createPlugin = create;
+        NotificationService.isPlatformSupported = isSupported;
+      });
+      await run(tester, () async {
+        await addVial(aVial(name: 'Spare', stage: VialStage.reserve));
+      }, () async {
+        final tap = NotificationResponse(
+          notificationResponseType:
+              NotificationResponseType.selectedNotification,
+          id: 99,
+          payload: NotificationService().encodePayload(
+            scheduleId: null,
+            stockId: vialNamed('Spare').id,
+            scheduledTime: now,
+            isAnnouncement: true,
+          ),
+        );
+        if (isLaunch) {
+          plugin.launchDetails =
+              NotificationAppLaunchDetails(true, notificationResponse: tap);
+        }
+        await tester.pumpWidget(MultiProvider(
+          providers: [
+            ChangeNotifierProvider(
+                create: (_) => ReminderNotesState()..markReady()),
+            ChangeNotifierProvider(create: (_) => BloodTestProvider()),
+            ChangeNotifierProvider(create: (_) => MeasurementProvider()),
+            ChangeNotifierProvider(create: (_) => MealProvider()),
+            ChangeNotifierProvider(
+                create: (_) =>
+                    LinkedAppProvider(onStored: () async {}, apps: const [])),
+            ChangeNotifierProvider(
+                create: (_) => AppThemeProvider(preferences)),
+            ChangeNotifierProvider(create: (_) => LocaleProvider(preferences)),
+          ],
+          child: wrap(const SizedBox(), app: const MonaApp()),
+        ));
+        await flush(tester);
+        if (!isLaunch) {
+          expect(find.byType(VialPage), findsNothing);
+          plugin.capturedOnTap!(tap);
+          await flush(tester);
+        }
+        expect(tester.widget<VialPage>(find.byType(VialPage)).id,
+            vialNamed('Spare').id);
+        await tester.pumpWidget(const SizedBox());
+      });
+    });
+  }
 
   testWidgets('limits: typed, switched off, too high', (tester) async {
     await run(tester, () async {}, () async {

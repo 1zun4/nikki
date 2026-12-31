@@ -244,11 +244,10 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
   }
 
   Widget _notice(BuildContext context, Stocked part) {
-    context.watchOrNull<MedicationIntakeProvider>();
     final limits = context.readOrNull<PreferencesService>()?.stockLimits ??
         const StockLimits();
     final notice =
-        context.supplyNotices().firstWhereOrNull((it) => it.part == part);
+        context.watchSupplyNotices().firstWhereOrNull((it) => it.part == part);
     if (notice == null) return const SizedBox.shrink();
     return TitledCard(
       children: [
