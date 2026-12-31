@@ -245,8 +245,8 @@ class BodyLineChart extends StatelessWidget {
     final yDecimals = interval < 1.0 ? 1 : 0;
     final textScale =
         math.min(MediaQuery.textScalerOf(context).scale(10) / 10, 1.3);
-    final xInterval =
-        math.max(1.0, (maxX / (textScale > 1.1 ? 2 : 4)).ceilToDouble());
+    final isNarrow = textScale > 1.1 || MediaQuery.sizeOf(context).width < 400;
+    final xInterval = math.max(1.0, (maxX / (isNarrow ? 2 : 3)).ceilToDouble());
     final longSpan = origin != null && maxX > 300;
     final xDateFormat =
         longSpan ? DateFormat.yMMM(locale) : DateFormat.MMMd(locale);
@@ -323,6 +323,10 @@ class BodyLineChart extends StatelessWidget {
                         : t.bodyWeekTick(week: v.round());
                     return SideTitleWidget(
                       meta: meta,
+                      fitInside: SideTitleFitInsideData.fromTitleMeta(
+                        meta,
+                        distanceFromEdge: 0,
+                      ),
                       child: Text(
                         text,
                         style: theme.textTheme.labelSmall,
@@ -558,12 +562,15 @@ bool _isAligned(double value, double minY, double interval) {
 /// @agent claude-opus-5-6
 class DatedChart extends StatelessWidget {
   final List<BodyChartSeries> series;
+  final List<({double y, String label, Color color, ChartLineStyle style})>
+      referenceLines;
   final Date origin;
   final String locale;
 
   const DatedChart({
     super.key,
     required this.series,
+    this.referenceLines = const [],
     required this.origin,
     required this.locale,
   });
@@ -577,11 +584,13 @@ class DatedChart extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (series.length >= 2) ...[
+        if (series.length + referenceLines.length >= 2) ...[
           BodyChartLegend(
             items: [
               for (final s in series)
                 (label: s.label, color: s.color, style: s.style),
+              for (final line in referenceLines)
+                (label: line.label, color: line.color, style: line.style),
             ],
           ),
           const SizedBox(height: 12),
@@ -590,6 +599,10 @@ class DatedChart extends StatelessWidget {
           height: 230,
           child: BodyLineChart(
             series: series,
+            referenceLines: [
+              for (final line in referenceLines)
+                (y: line.y, color: line.color, style: line.style),
+            ],
             origin: origin,
             locale: locale,
             longestGapDays: 7,
@@ -604,6 +617,7 @@ class DatedChart extends StatelessWidget {
                     lastValue: valueOf(s, s.spots.last),
                     locale: locale,
                   ),
+              for (final line in referenceLines) line.label,
             ].join('\n'),
           ),
         ),

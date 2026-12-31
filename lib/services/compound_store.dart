@@ -149,7 +149,8 @@ class CompoundStore {
         } catch (_) {}
       }
     }
-    return false;
+    final suspected = await _db.query('nikki_symptoms', columns: ['compound']);
+    return suspected.any((it) => it['compound'] == target);
   }
 
   Future<void> save(Compound compound) async {

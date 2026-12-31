@@ -1267,8 +1267,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Delete {name}?'
   String deleteCompound({required Object name}) => 'Delete ${name}?';
 
-  /// en: 'Used by a schedule, intake, supply or tablet'
-  String get compoundInUse => 'Used by a schedule, intake, supply or tablet';
+  /// en: 'Used by a schedule, intake, supply, tablet or symptom'
+  String get compoundInUse =>
+      'Used by a schedule, intake, supply, tablet or symptom';
 
   /// en: 'A compound with this name already exists'
   String get compoundDuplicate => 'A compound with this name already exists';
@@ -3223,6 +3224,454 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Each point covers the 28 days before it'
   String get energyChartHint => 'Each point covers the 28 days before it';
 
+  /// en: 'Add symptom'
+  String get addSymptom => 'Add symptom';
+
+  /// en: 'Edit symptom'
+  String get editSymptom => 'Edit symptom';
+
+  /// en: 'Edit'
+  String get edit => 'Edit';
+
+  /// en: 'Felt fine'
+  String get feltFine => 'Felt fine';
+
+  /// en: 'I noticed something'
+  String get noticedSomething => 'I noticed something';
+
+  /// en: 'Did you notice anything?'
+  String get symptomQuestion => 'Did you notice anything?';
+
+  /// en: 'From {from} to {to}'
+  String fromTo({required Object from, required Object to}) =>
+      'From ${from} to ${to}';
+
+  /// en: 'Ask once a week'
+  String get asksForSymptoms => 'Ask once a week';
+
+  /// en: 'The question stands on Home, a week after your last answer.'
+  String get asksForSymptomsHint =>
+      'The question stands on Home, a week after your last answer.';
+
+  /// en: 'What did you notice?'
+  String get symptomName => 'What did you notice?';
+
+  /// en: 'In your own words'
+  String get symptomOwnWords => 'In your own words';
+
+  /// en: 'On which days?'
+  String get symptomDays => 'On which days?';
+
+  /// en: 'Began earlier'
+  String get beganEarlier => 'Began earlier';
+
+  /// en: 'Before the first day you chose'
+  String get beganEarlierHint => 'Before the first day you chose';
+
+  /// en: 'How much did it get in the way?'
+  String get symptomImpact => 'How much did it get in the way?';
+
+  /// en: 'Noticed it'
+  String get impactNoticed => 'Noticed it';
+
+  /// en: 'Got in the way'
+  String get impactGotInTheWay => 'Got in the way';
+
+  /// en: 'Stopped the day'
+  String get impactStoppedTheDay => 'Stopped the day';
+
+  /// en: 'Which one do you suspect?'
+  String get suspectedCompound => 'Which one do you suspect?';
+
+  /// en: 'Not sure'
+  String get notSure => 'Not sure';
+
+  /// en: 'Your own guess. Nikki doesn't check it.'
+  String get suspectedCompoundHint =>
+      'Your own guess. Nikki doesn\'t check it.';
+
+  /// en: 'Your guess: {compound}'
+  String suspected({required Object compound}) => 'Your guess: ${compound}';
+
+  /// en: 'What stands here happened on the same days, nothing more. It says nothing about a cause.'
+  String get sameTimeNote =>
+      'What stands here happened on the same days, nothing more. It says nothing about a cause.';
+
+  /// en: 'Nothing else entered for this day.'
+  String get nothingOnDay => 'Nothing else entered for this day.';
+
+  /// en: '{low} to {high} {unit}'
+  String estradiolRange(
+          {required Object low, required Object high, required Object unit}) =>
+      '${low} to ${high} ${unit}';
+
+  /// en: 'Symptoms you enter will appear here'
+  String get noSymptoms => 'Symptoms you enter will appear here';
+
+  /// en: 'Nothing entered yet'
+  String get noSymptomsYet => 'Nothing entered yet';
+
+  /// en: 'Entered with a change of {schedule}'
+  String enteredWithChange({required Object schedule}) =>
+      'Entered with a change of ${schedule}';
+
+  /// en: 'Entered on {date}'
+  String enteredOn({required Object date}) => 'Entered on ${date}';
+
+  /// en: 'Answer to the weekly question of {date}'
+  String answeredOn({required Object date}) =>
+      'Answer to the weekly question of ${date}';
+
+  /// en: 'Delete this answer?'
+  String get deleteAnswer => 'Delete this answer?';
+
+  /// en: 'Nikki may ask about these days again.'
+  String get deleteAnswerHint => 'Nikki may ask about these days again.';
+
+  /// en: 'Delete this symptom?'
+  String get deleteSymptom => 'Delete this symptom?';
+
+  /// en: 'Weekly questions'
+  String get symptomChecks => 'Weekly questions';
+
+  /// en: 'Impact'
+  String get symptomColumnImpact => 'Impact';
+
+  /// en: 'Your guess'
+  String get symptomColumnCompound => 'Your guess';
+
+  /// en: 'Nausea'
+  String get symptomNausea => 'Nausea';
+
+  /// en: 'Vomiting'
+  String get symptomVomiting => 'Vomiting';
+
+  /// en: 'Diarrhea'
+  String get symptomDiarrhea => 'Diarrhea';
+
+  /// en: 'Constipation'
+  String get symptomConstipation => 'Constipation';
+
+  /// en: 'Stomach pain'
+  String get symptomStomachPain => 'Stomach pain';
+
+  /// en: 'Bloating'
+  String get symptomBloating => 'Bloating';
+
+  /// en: 'Less appetite'
+  String get symptomLessAppetite => 'Less appetite';
+
+  /// en: 'Headache'
+  String get symptomHeadache => 'Headache';
+
+  /// en: 'Dizziness'
+  String get symptomDizziness => 'Dizziness';
+
+  /// en: 'Tiredness'
+  String get symptomTiredness => 'Tiredness';
+
+  /// en: 'Poor sleep'
+  String get symptomPoorSleep => 'Poor sleep';
+
+  /// en: 'Hot flashes'
+  String get symptomHotFlashes => 'Hot flashes';
+
+  /// en: 'Sweating'
+  String get symptomSweating => 'Sweating';
+
+  /// en: 'Palpitations'
+  String get symptomPalpitations => 'Palpitations';
+
+  /// en: 'Mood swings'
+  String get symptomMoodSwings => 'Mood swings';
+
+  /// en: 'Low mood'
+  String get symptomLowMood => 'Low mood';
+
+  /// en: 'Anxiety'
+  String get symptomAnxiety => 'Anxiety';
+
+  /// en: 'Tender breasts'
+  String get symptomBreastTenderness => 'Tender breasts';
+
+  /// en: 'Joint pain'
+  String get symptomJointPain => 'Joint pain';
+
+  /// en: 'Muscle cramps'
+  String get symptomMuscleCramps => 'Muscle cramps';
+
+  /// en: 'Pimples'
+  String get symptomPimples => 'Pimples';
+
+  /// en: 'Itching'
+  String get symptomItching => 'Itching';
+
+  /// en: 'Sore injection site'
+  String get symptomSoreInjectionSite => 'Sore injection site';
+
+  /// en: 'Hair loss'
+  String get symptomHairLoss => 'Hair loss';
+
+  /// en: 'Forecast'
+  String get forecast => 'Forecast';
+
+  /// en: 'Weight, fat and lean mass over time'
+  String get forecastSubtitle => 'Weight, fat and lean mass over time';
+
+  /// en: 'Starts on {date} with {weight} and {kcal} a day, from your food, weigh-ins and body fat of the 28 days before.'
+  String forecastBasis(
+          {required Object date,
+          required Object weight,
+          required Object kcal}) =>
+      'Starts on ${date} with ${weight} and ${kcal} a day, from your food, weigh-ins and body fat of the 28 days before.';
+
+  /// en: 'The range is the same calculation with more and with less energy used.'
+  String get forecastRangeHint =>
+      'The range is the same calculation with more and with less energy used.';
+
+  /// en: 'Still needed for a forecast'
+  String get forecastMissing => 'Still needed for a forecast';
+
+  /// en: 'Your height'
+  String get forecastNeedsHeight => 'Your height';
+
+  /// en: 'Food from the last {days} days'
+  String forecastNeedsFood({required Object days}) =>
+      'Food from the last ${days} days';
+
+  /// en: 'The day your hormones started'
+  String get forecastNeedsHormoneStart => 'The day your hormones started';
+
+  /// en: 'The estimated expenditure is no higher than rest and digestion by the formulas. Check whether all food is logged.'
+  String get forecastNeedsActivity =>
+      'The estimated expenditure is no higher than rest and digestion by the formulas. Check whether all food is logged.';
+
+  /// en: 'Nikki doesn't calculate weights below a BMI of {bmi}.'
+  String forecastLimit({required Object bmi}) =>
+      'Nikki doesn\'t calculate weights below a BMI of ${bmi}.';
+
+  /// en: 'The calculation ends on {date}.'
+  String forecastEnds({required Object date}) =>
+      'The calculation ends on ${date}.';
+
+  /// en: 'Present course'
+  String get forecastPresent => 'Present course';
+
+  /// en: 'Your plan'
+  String get forecastPlan => 'Your plan';
+
+  /// en: 'Range from'
+  String get forecastFrom => 'Range from';
+
+  /// en: 'Range to'
+  String get forecastTo => 'Range to';
+
+  /// en: 'Calculate a change'
+  String get forecastMakePlan => 'Calculate a change';
+
+  /// en: 'Food, activity, hormones'
+  String get forecastMakePlanHint => 'Food, activity, hormones';
+
+  /// en: 'Change the plan'
+  String get forecastEditPlan => 'Change the plan';
+
+  /// en: 'Already reached'
+  String get forecastGoalNow => 'Already reached';
+
+  /// en: 'Not within the calculated time'
+  String get forecastGoalNever => 'Not within the calculated time';
+
+  /// en: '{date} at the earliest'
+  String forecastGoalEarliest({required Object date}) =>
+      '${date} at the earliest';
+
+  /// en: 'Stages'
+  String get forecastStages => 'Stages';
+
+  /// en: 'Transition'
+  String get forecastTransition => 'Transition';
+
+  /// en: 'Upkeep'
+  String get forecastUpkeep => 'Upkeep';
+
+  /// en: '{kcal} a day'
+  String forecastStageFood({required Object kcal}) => '${kcal} a day';
+
+  /// en: 'Energy use {kcal} a day'
+  String forecastStageUpkeep({required Object kcal}) =>
+      'Energy use ${kcal} a day';
+
+  /// en: 'about {weight}'
+  String forecastStageWeight({required Object weight}) => 'about ${weight}';
+
+  /// en: 'Food in kcal a day'
+  String get forecastPlanIntake => 'Food in kcal a day';
+
+  /// en: 'Average so far: {kcal}'
+  String forecastPlanIntakeHint({required Object kcal}) =>
+      'Average so far: ${kcal}';
+
+  /// en: 'Extra activity'
+  String get forecastPlanActivity => 'Extra activity';
+
+  /// en: 'A day, on top of the time before the start'
+  String get forecastPlanActivityHint =>
+      'A day, on top of the time before the start';
+
+  /// en: 'Start'
+  String get forecastPlanStart => 'Start';
+
+  /// en: 'End of the plan'
+  String get forecastPlanEnd => 'End of the plan';
+
+  /// en: 'At the goal'
+  String get forecastEndAtGoal => 'At the goal';
+
+  /// en: 'On a day'
+  String get forecastEndOnDate => 'On a day';
+
+  /// en: 'Open'
+  String get forecastEndNever => 'Open';
+
+  /// en: 'Ends on'
+  String get forecastPlanEndDate => 'Ends on';
+
+  /// en: 'Must be after the start'
+  String get forecastPlanEndBeforeStart => 'Must be after the start';
+
+  /// en: 'Transition weeks'
+  String get forecastPlanWeeks => 'Transition weeks';
+
+  /// en: '0 = at once'
+  String get forecastPlanWeeksHint => '0 = at once';
+
+  /// en: '0 = at once. The goal is reached at the end of these weeks.'
+  String get forecastPlanWeeksGoalHint =>
+      '0 = at once. The goal is reached at the end of these weeks.';
+
+  /// en: 'Above upkeep'
+  String get forecastPlanSurplus => 'Above upkeep';
+
+  /// en: 'A day, after the transition'
+  String get forecastPlanSurplusHint => 'A day, after the transition';
+
+  /// en: 'Enter a number up to {max}'
+  String forecastPlanTooHigh({required Object max}) =>
+      'Enter a number up to ${max}';
+
+  /// en: 'Hormones'
+  String get forecastHormones => 'Hormones';
+
+  /// en: 'Don't count'
+  String get forecastHormonesNone => 'Don\'t count';
+
+  /// en: 'Trans women'
+  String get forecastHormonesTransWomen => 'Trans women';
+
+  /// en: 'Trans men'
+  String get forecastHormonesTransMen => 'Trans men';
+
+  /// en: 'Counts the average change measured in studies on this group, from your start date on.'
+  String get forecastHormonesHint =>
+      'Counts the average change measured in studies on this group, from your start date on.';
+
+  /// en: 'Activity'
+  String get forecastActivity => 'Activity';
+
+  /// en: 'Digestion'
+  String get forecastDigestion => 'Digestion';
+
+  /// en: 'Fat and lean mass'
+  String get forecastTissue => 'Fat and lean mass';
+
+  /// en: 'Range'
+  String get forecastRange => 'Range';
+
+  /// en: 'What is left out'
+  String get forecastLeftOut => 'What is left out';
+
+  /// en: 'Source follows'
+  String get sourceFollows => 'Source follows';
+
+  /// en: 'What is left of the expenditure after rest and digestion counts as activity: {kcal} a day, or {perKg} for each {unit}.'
+  String formulaActivity(
+          {required Object kcal,
+          required Object perKg,
+          required Object unit}) =>
+      'What is left of the expenditure after rest and digestion counts as activity: ${kcal} a day, or ${perKg} for each ${unit}.';
+
+  /// en: 'It rises and falls with the weight. Extra activity counts in full and does the same.'
+  String get formulaActivityScales =>
+      'It rises and falls with the weight. Extra activity counts in full and does the same.';
+
+  /// en: 'Extra activity from your plan that is already in the measured days isn't added again.'
+  String get formulaActivityMeasured =>
+      'Extra activity from your plan that is already in the measured days isn\'t added again.';
+
+  /// en: 'Counted from carbohydrates, protein and fat of these days: {share} of the energy eaten.'
+  String formulaDigestionShare({required Object share}) =>
+      'Counted from carbohydrates, protein and fat of these days: ${share} of the energy eaten.';
+
+  /// en: 'Carbohydrates, protein and fat are missing on too many days, so a share for mixed food counts: {share} of the energy eaten.'
+  String formulaDigestionMixed({required Object share}) =>
+      'Carbohydrates, protein and fat are missing on too many days, so a share for mixed food counts: ${share} of the energy eaten.';
+
+  /// en: 'Every day: eaten − used = energy that goes into fat and lean mass or comes out of them.'
+  String get formulaTissue =>
+      'Every day: eaten − used = energy that goes into fat and lean mass or comes out of them.';
+
+  /// en: 'At the start: fat mass {fat}, lean mass {lean}.'
+  String formulaTissueStart({required Object fat, required Object lean}) =>
+      'At the start: fat mass ${fat}, lean mass ${lean}.';
+
+  /// en: 'Straight lines run through the measured points. After the last one nothing more is added.'
+  String get formulaHormones =>
+      'Straight lines run through the measured points. After the last one nothing more is added.';
+
+  /// en: 'What the hormones changed in the measured days is taken out of the expenditure first, so it doesn't count twice.'
+  String get formulaHormonesMeasured =>
+      'What the hormones changed in the measured days is taken out of the expenditure first, so it doesn\'t count twice.';
+
+  /// en: 'Weight has its own line, because in the studies it changed by more than fat and lean mass together.'
+  String get formulaHormonesWeight =>
+      'Weight has its own line, because in the studies it changed by more than fat and lean mass together.';
+
+  /// en: 'Everything is calculated three times: with your expenditure, with more and with less.'
+  String get formulaRange =>
+      'Everything is calculated three times: with your expenditure, with more and with less.';
+
+  /// en: 'More and less is {share}, here {kcal} a day.'
+  String formulaRangeShare({required Object share, required Object kcal}) =>
+      'More and less is ${share}, here ${kcal} a day.';
+
+  /// en: 'Not counted: water, salt and stored carbohydrates.'
+  String get formulaLeftOutWater =>
+      'Not counted: water, salt and stored carbohydrates.';
+
+  /// en: 'Not counted: energy use that changes by more than weight, fat and lean mass explain.'
+  String get formulaLeftOutAdaptation =>
+      'Not counted: energy use that changes by more than weight, fat and lean mass explain.';
+
+  /// en: 'Not counted: moving less at other times because of extra activity.'
+  String get formulaLeftOutActivity =>
+      'Not counted: moving less at other times because of extra activity.';
+
+  /// en: 'Not counted: energy it takes to build fat and lean mass.'
+  String get formulaLeftOutGain =>
+      'Not counted: energy it takes to build fat and lean mass.';
+
+  /// en: 'Not counted: strength training, illness and medicines.'
+  String get formulaLeftOutOther =>
+      'Not counted: strength training, illness and medicines.';
+
+  /// en: 'Digestion counts as a share of the energy eaten.'
+  String get formulaDigestion =>
+      'Digestion counts as a share of the energy eaten.';
+
+  /// en: 'From {kcal} a day to upkeep'
+  String forecastStageTransition({required Object kcal}) =>
+      'From ${kcal} a day to upkeep';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4123,7 +4572,8 @@ extension on Translations {
           'addAnotherIngredient' => 'Add another ingredient',
           'extraIngredients' => 'Other ingredients',
           'deleteCompound' => ({required Object name}) => 'Delete ${name}?',
-          'compoundInUse' => 'Used by a schedule, intake, supply or tablet',
+          'compoundInUse' =>
+            'Used by a schedule, intake, supply, tablet or symptom',
           'compoundDuplicate' => 'A compound with this name already exists',
           'compoundCategoryHormones' => 'Hormones',
           'compoundCategoryVitamins' => 'Vitamins',
@@ -4871,6 +5321,194 @@ extension on Translations {
               'Trend ${value}, ${change} in 30 days',
           'summaryLastWeeks' => 'Last weeks',
           'energyChartHint' => 'Each point covers the 28 days before it',
+          'addSymptom' => 'Add symptom',
+          'editSymptom' => 'Edit symptom',
+          'edit' => 'Edit',
+          'feltFine' => 'Felt fine',
+          'noticedSomething' => 'I noticed something',
+          'symptomQuestion' => 'Did you notice anything?',
+          'fromTo' => ({required Object from, required Object to}) =>
+              'From ${from} to ${to}',
+          'asksForSymptoms' => 'Ask once a week',
+          'asksForSymptomsHint' =>
+            'The question stands on Home, a week after your last answer.',
+          'symptomName' => 'What did you notice?',
+          'symptomOwnWords' => 'In your own words',
+          'symptomDays' => 'On which days?',
+          'beganEarlier' => 'Began earlier',
+          'beganEarlierHint' => 'Before the first day you chose',
+          'symptomImpact' => 'How much did it get in the way?',
+          'impactNoticed' => 'Noticed it',
+          'impactGotInTheWay' => 'Got in the way',
+          'impactStoppedTheDay' => 'Stopped the day',
+          'suspectedCompound' => 'Which one do you suspect?',
+          'notSure' => 'Not sure',
+          'suspectedCompoundHint' => 'Your own guess. Nikki doesn\'t check it.',
+          'suspected' => ({required Object compound}) =>
+              'Your guess: ${compound}',
+          'sameTimeNote' =>
+            'What stands here happened on the same days, nothing more. It says nothing about a cause.',
+          'nothingOnDay' => 'Nothing else entered for this day.',
+          'estradiolRange' => (
+                  {required Object low,
+                  required Object high,
+                  required Object unit}) =>
+              '${low} to ${high} ${unit}',
+          'noSymptoms' => 'Symptoms you enter will appear here',
+          'noSymptomsYet' => 'Nothing entered yet',
+          _ => null,
+        } ??
+        switch (path) {
+          'enteredWithChange' => ({required Object schedule}) =>
+              'Entered with a change of ${schedule}',
+          'enteredOn' => ({required Object date}) => 'Entered on ${date}',
+          'answeredOn' => ({required Object date}) =>
+              'Answer to the weekly question of ${date}',
+          'deleteAnswer' => 'Delete this answer?',
+          'deleteAnswerHint' => 'Nikki may ask about these days again.',
+          'deleteSymptom' => 'Delete this symptom?',
+          'symptomChecks' => 'Weekly questions',
+          'symptomColumnImpact' => 'Impact',
+          'symptomColumnCompound' => 'Your guess',
+          'symptomNausea' => 'Nausea',
+          'symptomVomiting' => 'Vomiting',
+          'symptomDiarrhea' => 'Diarrhea',
+          'symptomConstipation' => 'Constipation',
+          'symptomStomachPain' => 'Stomach pain',
+          'symptomBloating' => 'Bloating',
+          'symptomLessAppetite' => 'Less appetite',
+          'symptomHeadache' => 'Headache',
+          'symptomDizziness' => 'Dizziness',
+          'symptomTiredness' => 'Tiredness',
+          'symptomPoorSleep' => 'Poor sleep',
+          'symptomHotFlashes' => 'Hot flashes',
+          'symptomSweating' => 'Sweating',
+          'symptomPalpitations' => 'Palpitations',
+          'symptomMoodSwings' => 'Mood swings',
+          'symptomLowMood' => 'Low mood',
+          'symptomAnxiety' => 'Anxiety',
+          'symptomBreastTenderness' => 'Tender breasts',
+          'symptomJointPain' => 'Joint pain',
+          'symptomMuscleCramps' => 'Muscle cramps',
+          'symptomPimples' => 'Pimples',
+          'symptomItching' => 'Itching',
+          'symptomSoreInjectionSite' => 'Sore injection site',
+          'symptomHairLoss' => 'Hair loss',
+          'forecast' => 'Forecast',
+          'forecastSubtitle' => 'Weight, fat and lean mass over time',
+          'forecastBasis' => (
+                  {required Object date,
+                  required Object weight,
+                  required Object kcal}) =>
+              'Starts on ${date} with ${weight} and ${kcal} a day, from your food, weigh-ins and body fat of the 28 days before.',
+          'forecastRangeHint' =>
+            'The range is the same calculation with more and with less energy used.',
+          'forecastMissing' => 'Still needed for a forecast',
+          'forecastNeedsHeight' => 'Your height',
+          'forecastNeedsFood' => ({required Object days}) =>
+              'Food from the last ${days} days',
+          'forecastNeedsHormoneStart' => 'The day your hormones started',
+          'forecastNeedsActivity' =>
+            'The estimated expenditure is no higher than rest and digestion by the formulas. Check whether all food is logged.',
+          'forecastLimit' => ({required Object bmi}) =>
+              'Nikki doesn\'t calculate weights below a BMI of ${bmi}.',
+          'forecastEnds' => ({required Object date}) =>
+              'The calculation ends on ${date}.',
+          'forecastPresent' => 'Present course',
+          'forecastPlan' => 'Your plan',
+          'forecastFrom' => 'Range from',
+          'forecastTo' => 'Range to',
+          'forecastMakePlan' => 'Calculate a change',
+          'forecastMakePlanHint' => 'Food, activity, hormones',
+          'forecastEditPlan' => 'Change the plan',
+          'forecastGoalNow' => 'Already reached',
+          'forecastGoalNever' => 'Not within the calculated time',
+          'forecastGoalEarliest' => ({required Object date}) =>
+              '${date} at the earliest',
+          'forecastStages' => 'Stages',
+          'forecastTransition' => 'Transition',
+          'forecastUpkeep' => 'Upkeep',
+          'forecastStageFood' => ({required Object kcal}) => '${kcal} a day',
+          'forecastStageUpkeep' => ({required Object kcal}) =>
+              'Energy use ${kcal} a day',
+          'forecastStageWeight' => ({required Object weight}) =>
+              'about ${weight}',
+          'forecastPlanIntake' => 'Food in kcal a day',
+          'forecastPlanIntakeHint' => ({required Object kcal}) =>
+              'Average so far: ${kcal}',
+          'forecastPlanActivity' => 'Extra activity',
+          'forecastPlanActivityHint' =>
+            'A day, on top of the time before the start',
+          'forecastPlanStart' => 'Start',
+          'forecastPlanEnd' => 'End of the plan',
+          'forecastEndAtGoal' => 'At the goal',
+          'forecastEndOnDate' => 'On a day',
+          'forecastEndNever' => 'Open',
+          'forecastPlanEndDate' => 'Ends on',
+          'forecastPlanEndBeforeStart' => 'Must be after the start',
+          'forecastPlanWeeks' => 'Transition weeks',
+          'forecastPlanWeeksHint' => '0 = at once',
+          'forecastPlanWeeksGoalHint' =>
+            '0 = at once. The goal is reached at the end of these weeks.',
+          'forecastPlanSurplus' => 'Above upkeep',
+          'forecastPlanSurplusHint' => 'A day, after the transition',
+          'forecastPlanTooHigh' => ({required Object max}) =>
+              'Enter a number up to ${max}',
+          'forecastHormones' => 'Hormones',
+          'forecastHormonesNone' => 'Don\'t count',
+          'forecastHormonesTransWomen' => 'Trans women',
+          'forecastHormonesTransMen' => 'Trans men',
+          'forecastHormonesHint' =>
+            'Counts the average change measured in studies on this group, from your start date on.',
+          'forecastActivity' => 'Activity',
+          'forecastDigestion' => 'Digestion',
+          'forecastTissue' => 'Fat and lean mass',
+          'forecastRange' => 'Range',
+          'forecastLeftOut' => 'What is left out',
+          'sourceFollows' => 'Source follows',
+          'formulaActivity' => (
+                  {required Object kcal,
+                  required Object perKg,
+                  required Object unit}) =>
+              'What is left of the expenditure after rest and digestion counts as activity: ${kcal} a day, or ${perKg} for each ${unit}.',
+          'formulaActivityScales' =>
+            'It rises and falls with the weight. Extra activity counts in full and does the same.',
+          'formulaActivityMeasured' =>
+            'Extra activity from your plan that is already in the measured days isn\'t added again.',
+          'formulaDigestionShare' => ({required Object share}) =>
+              'Counted from carbohydrates, protein and fat of these days: ${share} of the energy eaten.',
+          'formulaDigestionMixed' => ({required Object share}) =>
+              'Carbohydrates, protein and fat are missing on too many days, so a share for mixed food counts: ${share} of the energy eaten.',
+          'formulaTissue' =>
+            'Every day: eaten − used = energy that goes into fat and lean mass or comes out of them.',
+          'formulaTissueStart' => (
+                  {required Object fat, required Object lean}) =>
+              'At the start: fat mass ${fat}, lean mass ${lean}.',
+          'formulaHormones' =>
+            'Straight lines run through the measured points. After the last one nothing more is added.',
+          'formulaHormonesMeasured' =>
+            'What the hormones changed in the measured days is taken out of the expenditure first, so it doesn\'t count twice.',
+          'formulaHormonesWeight' =>
+            'Weight has its own line, because in the studies it changed by more than fat and lean mass together.',
+          'formulaRange' =>
+            'Everything is calculated three times: with your expenditure, with more and with less.',
+          'formulaRangeShare' => (
+                  {required Object share, required Object kcal}) =>
+              'More and less is ${share}, here ${kcal} a day.',
+          'formulaLeftOutWater' =>
+            'Not counted: water, salt and stored carbohydrates.',
+          'formulaLeftOutAdaptation' =>
+            'Not counted: energy use that changes by more than weight, fat and lean mass explain.',
+          'formulaLeftOutActivity' =>
+            'Not counted: moving less at other times because of extra activity.',
+          'formulaLeftOutGain' =>
+            'Not counted: energy it takes to build fat and lean mass.',
+          'formulaLeftOutOther' =>
+            'Not counted: strength training, illness and medicines.',
+          'formulaDigestion' =>
+            'Digestion counts as a share of the energy eaten.',
+          'forecastStageTransition' => ({required Object kcal}) =>
+              'From ${kcal} a day to upkeep',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -5034,9 +5672,6 @@ extension on Translations {
                 one: '${count} entry is already in Nikki',
                 other: '${count} entries are already in Nikki',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'importSkippedLines' => (
                   {required num count, required Object lines}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

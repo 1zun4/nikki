@@ -42,6 +42,7 @@ const Map<String, List<String>> nikkiSteps = {
         "ADD COLUMN stage TEXT NOT NULL DEFAULT 'inUse'",
   ],
   'files': [_createFiles],
+  'symptoms': [_createSymptomChecks, _createSymptoms],
 };
 
 const _createPeople = '''
@@ -321,6 +322,31 @@ const _createFiles = '''
       FOREIGN KEY (vialId) REFERENCES nikki_vials(id) ON DELETE CASCADE,
       FOREIGN KEY (bottleId) REFERENCES nikki_mixing_liquids(id) ON DELETE CASCADE,
       FOREIGN KEY (batchId) REFERENCES nikki_batches(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createSymptomChecks = '''
+    CREATE TABLE nikki_symptom_checks(
+      id INTEGER PRIMARY KEY,
+      firstDay TEXT NOT NULL,
+      lastDay TEXT NOT NULL,
+      feltFine INTEGER NOT NULL,
+      answeredAt TEXT NOT NULL
+    )
+    ''';
+
+const _createSymptoms = '''
+    CREATE TABLE nikki_symptoms(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      days TEXT NOT NULL,
+      beganEarlier INTEGER NOT NULL DEFAULT 0,
+      impact TEXT,
+      note TEXT,
+      compound TEXT,
+      checkId INTEGER,
+      enteredAt TEXT NOT NULL,
+      FOREIGN KEY (checkId) REFERENCES nikki_symptom_checks(id) ON DELETE SET NULL
     )
     ''';
 

@@ -4,25 +4,26 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i13;
-import 'dart:ui' as _i16;
+import 'dart:ui' as _i17;
 
 import 'package:flutter/material.dart' as _i3;
 import 'package:flutter_local_notifications/src/flutter_local_notifications_plugin.dart'
-    as _i17;
-import 'package:flutter_local_notifications/src/initialization_settings.dart'
     as _i18;
-import 'package:flutter_local_notifications/src/notification_details.dart'
-    as _i20;
-import 'package:flutter_local_notifications/src/platform_specifics/android/schedule_mode.dart'
-    as _i22;
-import 'package:flutter_local_notifications/src/types.dart' as _i23;
-import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart'
+import 'package:flutter_local_notifications/src/initialization_settings.dart'
     as _i19;
+import 'package:flutter_local_notifications/src/notification_details.dart'
+    as _i21;
+import 'package:flutter_local_notifications/src/platform_specifics/android/schedule_mode.dart'
+    as _i23;
+import 'package:flutter_local_notifications/src/types.dart' as _i24;
+import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart'
+    as _i20;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mona/controllers/notification_planner.dart' as _i5;
 import 'package:mona/data/model/body_units.dart' as _i12;
 import 'package:mona/data/model/compound.dart' as _i10;
 import 'package:mona/data/model/date.dart' as _i15;
+import 'package:mona/data/model/forecast.dart' as _i16;
 import 'package:mona/data/model/molecule.dart' as _i9;
 import 'package:mona/data/model/placement.dart' as _i11;
 import 'package:mona/data/model/planned_notification.dart' as _i6;
@@ -31,7 +32,7 @@ import 'package:mona/data/model/units.dart' as _i8;
 import 'package:mona/services/preferences_service.dart' as _i7;
 import 'package:mona/theme/custom_theme_settings.dart' as _i2;
 import 'package:sqflite/sqlite_api.dart' as _i14;
-import 'package:timezone/timezone.dart' as _i21;
+import 'package:timezone/timezone.dart' as _i22;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -288,6 +289,13 @@ class MockPreferencesService extends _i1.Mock
           Invocation.getter(#stockLimits),
         ),
       ) as _i4.StockLimits);
+
+  @override
+  bool get asksForSymptoms => (super.noSuchMethod(
+        Invocation.getter(#asksForSymptoms),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
 
   @override
   bool get hasListeners => (super.noSuchMethod(
@@ -703,7 +711,28 @@ class MockPreferencesService extends _i1.Mock
       ) as _i13.Future<void>);
 
   @override
-  void addListener(_i16.VoidCallback? listener) => super.noSuchMethod(
+  _i13.Future<void> setForecastPlan(_i16.ForecastPlan? plan) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setForecastPlan,
+          [plan],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  _i13.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
+        Invocation.method(
+          #setAsksForSymptoms,
+          [isEnabled],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  void addListener(_i17.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -712,7 +741,7 @@ class MockPreferencesService extends _i1.Mock
       );
 
   @override
-  void removeListener(_i16.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i17.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
@@ -743,13 +772,13 @@ class MockPreferencesService extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockFlutterLocalNotificationsPlugin extends _i1.Mock
-    implements _i17.FlutterLocalNotificationsPlugin {
+    implements _i18.FlutterLocalNotificationsPlugin {
   @override
   _i13.Future<bool?> initialize({
-    required _i18.InitializationSettings? settings,
-    _i19.DidReceiveNotificationResponseCallback?
+    required _i19.InitializationSettings? settings,
+    _i20.DidReceiveNotificationResponseCallback?
         onDidReceiveNotificationResponse,
-    _i19.DidReceiveBackgroundNotificationResponseCallback?
+    _i20.DidReceiveBackgroundNotificationResponseCallback?
         onDidReceiveBackgroundNotificationResponse,
   }) =>
       (super.noSuchMethod(
@@ -768,24 +797,24 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
       ) as _i13.Future<bool?>);
 
   @override
-  _i13.Future<_i19.NotificationAppLaunchDetails?>
+  _i13.Future<_i20.NotificationAppLaunchDetails?>
       getNotificationAppLaunchDetails() => (super.noSuchMethod(
             Invocation.method(
               #getNotificationAppLaunchDetails,
               [],
             ),
             returnValue:
-                _i13.Future<_i19.NotificationAppLaunchDetails?>.value(),
+                _i13.Future<_i20.NotificationAppLaunchDetails?>.value(),
             returnValueForMissingStub:
-                _i13.Future<_i19.NotificationAppLaunchDetails?>.value(),
-          ) as _i13.Future<_i19.NotificationAppLaunchDetails?>);
+                _i13.Future<_i20.NotificationAppLaunchDetails?>.value(),
+          ) as _i13.Future<_i20.NotificationAppLaunchDetails?>);
 
   @override
   _i13.Future<void> show({
     required int? id,
     String? title,
     String? body,
-    _i20.NotificationDetails? notificationDetails,
+    _i21.NotificationDetails? notificationDetails,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -845,13 +874,13 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
   @override
   _i13.Future<void> zonedSchedule({
     required int? id,
-    required _i21.TZDateTime? scheduledDate,
-    required _i20.NotificationDetails? notificationDetails,
-    required _i22.AndroidScheduleMode? androidScheduleMode,
+    required _i22.TZDateTime? scheduledDate,
+    required _i21.NotificationDetails? notificationDetails,
+    required _i23.AndroidScheduleMode? androidScheduleMode,
     String? title,
     String? body,
     String? payload,
-    _i23.DateTimeComponents? matchDateTimeComponents,
+    _i24.DateTimeComponents? matchDateTimeComponents,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -875,9 +904,9 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
   @override
   _i13.Future<void> periodicallyShow({
     required int? id,
-    required _i19.RepeatInterval? repeatInterval,
-    required _i20.NotificationDetails? notificationDetails,
-    required _i22.AndroidScheduleMode? androidScheduleMode,
+    required _i20.RepeatInterval? repeatInterval,
+    required _i21.NotificationDetails? notificationDetails,
+    required _i23.AndroidScheduleMode? androidScheduleMode,
     String? title,
     String? body,
     String? payload,
@@ -904,11 +933,11 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
   _i13.Future<void> periodicallyShowWithDuration({
     required int? id,
     required Duration? repeatDurationInterval,
-    required _i20.NotificationDetails? notificationDetails,
+    required _i21.NotificationDetails? notificationDetails,
     String? title,
     String? body,
-    _i22.AndroidScheduleMode? androidScheduleMode =
-        _i22.AndroidScheduleMode.exact,
+    _i23.AndroidScheduleMode? androidScheduleMode =
+        _i23.AndroidScheduleMode.exact,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -930,31 +959,31 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
       ) as _i13.Future<void>);
 
   @override
-  _i13.Future<List<_i19.PendingNotificationRequest>>
+  _i13.Future<List<_i20.PendingNotificationRequest>>
       pendingNotificationRequests() => (super.noSuchMethod(
             Invocation.method(
               #pendingNotificationRequests,
               [],
             ),
             returnValue:
-                _i13.Future<List<_i19.PendingNotificationRequest>>.value(
-                    <_i19.PendingNotificationRequest>[]),
+                _i13.Future<List<_i20.PendingNotificationRequest>>.value(
+                    <_i20.PendingNotificationRequest>[]),
             returnValueForMissingStub:
-                _i13.Future<List<_i19.PendingNotificationRequest>>.value(
-                    <_i19.PendingNotificationRequest>[]),
-          ) as _i13.Future<List<_i19.PendingNotificationRequest>>);
+                _i13.Future<List<_i20.PendingNotificationRequest>>.value(
+                    <_i20.PendingNotificationRequest>[]),
+          ) as _i13.Future<List<_i20.PendingNotificationRequest>>);
 
   @override
-  _i13.Future<List<_i19.ActiveNotification>> getActiveNotifications() =>
+  _i13.Future<List<_i20.ActiveNotification>> getActiveNotifications() =>
       (super.noSuchMethod(
         Invocation.method(
           #getActiveNotifications,
           [],
         ),
-        returnValue: _i13.Future<List<_i19.ActiveNotification>>.value(
-            <_i19.ActiveNotification>[]),
+        returnValue: _i13.Future<List<_i20.ActiveNotification>>.value(
+            <_i20.ActiveNotification>[]),
         returnValueForMissingStub:
-            _i13.Future<List<_i19.ActiveNotification>>.value(
-                <_i19.ActiveNotification>[]),
-      ) as _i13.Future<List<_i19.ActiveNotification>>);
+            _i13.Future<List<_i20.ActiveNotification>>.value(
+                <_i20.ActiveNotification>[]),
+      ) as _i13.Future<List<_i20.ActiveNotification>>);
 }

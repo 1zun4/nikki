@@ -12,6 +12,8 @@ const _tables = [
   'nikki_vials',
   'nikki_mixing_liquids',
   'nikki_batches',
+  'nikki_symptom_checks',
+  'nikki_symptoms',
   'nikki_meals',
 ];
 

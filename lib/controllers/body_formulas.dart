@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:mona/data/model/body_report.dart';
+import 'package:mona/data/model/forecast.dart';
 import 'package:mona/data/model/measurement.dart';
 
 const kJPerKcal = 4.184;
@@ -144,6 +145,70 @@ double energyOfTissueKcal({required double fatKg, required double leanKg}) =>
 /// @agent claude-opus-5-6
 double restingEnergyKcal({required double leanKg, required double fatKg}) =>
     (1114 + 90.4 * leanKg + 13.2 * fatKg) / kJPerKcal;
+
+/// @agent claude-opus-5-6
+({double fatKg, double leanKg})? tissueChangeOfEnergy({
+  required double fatKg,
+  required double leanKg,
+  required double kcal,
+}) {
+  if (!kcal.isFinite) return null;
+  var changeKg = kcal / energyOfTissueKcal(fatKg: 1, leanKg: 0);
+  for (var i = 0; i < 100; i++) {
+    final change =
+        splitWeightChange(fatKg: fatKg, leanKg: leanKg, changeKg: changeKg);
+    if (change == null) return null;
+    final stored =
+        energyOfTissueKcal(fatKg: change.fatKg, leanKg: change.leanKg);
+    if ((stored - kcal).abs() < 1e-7) return change;
+    changeKg *= kcal / stored;
+  }
+  return null;
+}
+
+/// @agent claude-opus-5-6
+double? digestionShareOf({
+  required double? carbsG,
+  required double? proteinG,
+  required double? fatG,
+}) {
+  if (carbsG == null || proteinG == null || fatG == null) return null;
+  final carbs = 4 * carbsG;
+  final protein = 4 * proteinG;
+  final fat = 9 * fatG;
+  final total = carbs + protein + fat;
+  if (total <= 0) return null;
+  return (0.075 * carbs + 0.25 * protein + 0.025 * fat) / total;
+}
+
+/// @agent claude-opus-5-6
+BodyChange hormoneChange(HormoneTherapy therapy, int days) {
+  final months = days / (365.25 / 12);
+  final points = switch (therapy) {
+    HormoneTherapy.none => const <BodyChange>[],
+    HormoneTherapy.transWomen => const [
+        (fatKg: 3.0, leanKg: -2.4, weightKg: 1.8),
+        (fatKg: 3.6, leanKg: -4.2, weightKg: 3.0),
+      ],
+    HormoneTherapy.transMen => const [
+        (fatKg: -2.6, leanKg: 3.9, weightKg: 1.7),
+      ],
+  };
+  var before = (fatKg: 0.0, leanKg: 0.0, weightKg: 0.0);
+  for (final (year, after) in points.indexed) {
+    final part = (months / 12 - year).clamp(0.0, 1.0);
+    if (part < 1) {
+      double between(double from, double to) => from + (to - from) * part;
+      return (
+        fatKg: between(before.fatKg, after.fatKg),
+        leanKg: between(before.leanKg, after.leanKg),
+        weightKg: between(before.weightKg, after.weightKg),
+      );
+    }
+    before = after;
+  }
+  return before;
+}
 
 /// @agent gemini-4-neon
 double _log10(double x) => math.log(x) / math.ln10;

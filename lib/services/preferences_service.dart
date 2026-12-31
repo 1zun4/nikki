@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/forecast.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
@@ -46,6 +47,8 @@ class PreferencesService extends ChangeNotifier {
   static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
   static const _stockLimitsKey = 'stock_limits';
+  static const _forecastPlanKey = 'forecast_plan';
+  static const _symptomQuestionKey = 'symptom_question';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -83,6 +86,8 @@ class PreferencesService extends ChangeNotifier {
     _goalStartKgKey,
     _navyFormulaKey,
     _stockLimitsKey,
+    _forecastPlanKey,
+    _symptomQuestionKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -560,6 +565,31 @@ class PreferencesService extends ChangeNotifier {
     if (limits == stockLimits) return;
     await _settings.setString(_stockLimitsKey, '$limits');
     notifyListeners();
+  }
+
+  ForecastPlan? get forecastPlan {
+    final raw = _settings.getString(_forecastPlanKey);
+    return raw == null ? null : ForecastPlan.parse(raw);
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> setForecastPlan(ForecastPlan? plan) async {
+    if (plan == null) {
+      await _settings.remove(_forecastPlanKey);
+    } else {
+      await _settings.setString(_forecastPlanKey, plan.toJson());
+    }
+    notifyListeners();
+  }
+
+  /// @agent claude-opus-5-6
+  bool get asksForSymptoms => _settings.getBool(_symptomQuestionKey) ?? true;
+
+  /// @agent claude-opus-5-6
+  Future<void> setAsksForSymptoms(bool isEnabled) async {
+    final write = _settings.setBool(_symptomQuestionKey, isEnabled);
+    notifyListeners();
+    await write;
   }
 
   /// @agent gemini-4-neon

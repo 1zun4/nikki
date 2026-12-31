@@ -1,0 +1,2 @@
+INSERT INTO nikki_symptoms (id, name, days, beganEarlier, impact, note, compound, checkId, enteredAt) VALUES (960001, 'headache', '["2026-12-18T00:00:00.000Z","2026-12-19T00:00:00.000Z"]', 1, 'gotInTheWay', 'Better after a walk', 'vitamin c', 950002, '2026-12-21T09:05:00.000Z');
+INSERT INTO nikki_symptoms (id, name, days, beganEarlier, impact, note, compound, checkId, enteredAt) VALUES (960002, 'Cold hands', '["2026-12-27T00:00:00.000Z"]', 0, NULL, NULL, NULL, NULL, '2026-12-27T20:30:00.000Z');

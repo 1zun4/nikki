@@ -6,16 +6,20 @@
 
 import 'dart:math' as math;
 
+import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/intake_params.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
+import 'package:mona/ui/views/levels/level_entry_spots.dart';
 
 extension BloodTestLookup on List<BloodTest> {
   ValueComparison comparisonAt(double offset) =>
@@ -55,6 +59,27 @@ class GraphCalculator {
 
     return points.map((p) => FlSpot(p.x.toDouble(), p.y.toDouble())).toList();
   }
+
+  /// @agent claude-opus-5-6
+  ({double low, double high})? rangeOn(
+      Date day, List<MedicationIntake> intakes, EstradiolUnit unit,
+      {double factor = 1.0}) {
+    final start = _startOf(day);
+    final end = _startOf(day.add(const Duration(days: 1)));
+    final now = clock.now();
+    if (!start.isBefore(now)) return null;
+
+    final spots = generateLevelsSpots(intakes, unit,
+        factor: factor,
+        tMin: start,
+        tMax: end.isAfter(now) ? now : end,
+        numPoints: 48);
+    if (!spots.isMeaningfulIn(unit)) return null;
+    return (low: spots.map((spot) => spot.y).min, high: spots.peakY);
+  }
+
+  DateTime _startOf(Date day) => day.toDateTimeAt(TimeOfDay(
+      hour: logicalDayStartMinutes ~/ 60, minute: logicalDayStartMinutes % 60));
 
   double _levelAt(
       HormoneSimulation simulation, DateTime t, EstradiolUnit unit) {

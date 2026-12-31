@@ -11,6 +11,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/body/body_settings_page.dart';
 import 'package:mona/ui/views/body/chart.dart';
 import 'package:mona/ui/views/body/composition_page.dart';
+import 'package:mona/ui/views/body/forecast_page.dart';
 import 'package:mona/ui/views/body/scale_values.dart';
 import 'package:mona/ui/views/body/weight_chart_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
@@ -68,6 +69,25 @@ class BodyOverviewSection extends StatelessWidget {
         if (report.goalProgress case final gp?)
           _GoalProgressCard(progress: gp, unit: weightUnit, locale: locale),
         if (report.latestWeightDay != null) ...[
+          M3ESegmentedColumn(
+            padding: EdgeInsets.zero,
+            margin: const EdgeInsets.symmetric(vertical: 8),
+            color: colorScheme.surface,
+            children: [
+              TappableListTile(
+                key: const ValueKey('forecastTile'),
+                leading: const Icon(Symbols.timeline_rounded),
+                title: t.forecast,
+                subtitle: t.forecastSubtitle,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ForecastPage(),
+                  ),
+                ),
+              ),
+            ],
+          ),
           _BmiCard(
             bmi: report.bmi,
             heightCm: heightCm,

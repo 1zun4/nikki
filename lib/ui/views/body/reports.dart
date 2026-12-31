@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:mona/controllers/body_calculator.dart';
 import 'package:mona/controllers/diary_days.dart';
 import 'package:mona/controllers/food_calculator.dart';
+import 'package:mona/controllers/forecast_calculator.dart';
 import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/food_report.dart';
+import 'package:mona/data/model/forecast.dart';
 import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -34,6 +36,20 @@ extension Reports on BuildContext {
       select((MeasurementProvider p) => p.dayTotals),
       select((MealProvider p) => p.meals),
       watchBodyReport(),
+    );
+  }
+
+  Forecast watchForecast() {
+    final (heightCm, plan, hrtStart) = select(
+        (PreferencesService p) => (p.heightCm, p.forecastPlan, p.hrtStartDate));
+    final firstTaken =
+        select((MedicationIntakeProvider p) => p.firstHrtTakenLocalDate);
+    return buildForecast(
+      watchBodyReport(),
+      watchFoodReport(),
+      heightCm: heightCm,
+      plan: plan,
+      hormonesSince: hrtStart ?? firstTaken,
     );
   }
 

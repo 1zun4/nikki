@@ -27,7 +27,9 @@ extension SkippedDoseL10n on SkippedDose {
 /// @agent claude-opus-5-6
 extension DoseDateL10n on BuildContext {
   String doseDate(Date date, [TimeOfDay? time]) => [
-        date.format(DateFormat.MMMEd(intlLanguageTag)),
+        date.format(date.year == Date.today().year
+            ? DateFormat.MMMEd(intlLanguageTag)
+            : DateFormat.yMMMEd(intlLanguageTag)),
         if (time != null) time.format(this),
       ].join(', ');
 

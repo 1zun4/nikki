@@ -12,6 +12,15 @@ import 'package:provider/provider.dart';
 class CurveNote extends StatelessWidget {
   const CurveNote({super.key});
 
+  static void show(BuildContext context) => showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (_) => const SafeArea(
+          child: SingleChildScrollView(child: CurveNote()),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -48,24 +57,13 @@ class CurveLabel extends StatelessWidget {
 
   final bool isCompact;
 
-  void _openNote(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (_) => const SafeArea(
-        child: SingleChildScrollView(child: CurveNote()),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     if (isCompact) {
       return IconButton(
         tooltip: t.curveEstimate,
         icon: const Icon(Symbols.info_rounded),
-        onPressed: () => _openNote(context),
+        onPressed: () => CurveNote.show(context),
       );
     }
 
@@ -74,7 +72,7 @@ class CurveLabel extends StatelessWidget {
           textStyle: Theme.of(context).textTheme.labelMedium),
       icon: const Icon(Symbols.info_rounded),
       label: Text(t.curveEstimate),
-      onPressed: () => _openNote(context),
+      onPressed: () => CurveNote.show(context),
     );
   }
 }

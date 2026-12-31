@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/measurement.dart';
@@ -13,12 +15,15 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/symptom.dart';
+import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
+import 'package:mona/i18n/helpers/symptom_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/util/timezone_location.dart';
@@ -134,6 +139,31 @@ final List<MergeTableDisplay> mergeTables = [
     formatValue: _siteGroupPlain,
   ),
   MergeTableDisplay(
+    table: 'nikki_symptom_checks',
+    icon: Symbols.event_available_rounded,
+    label: () => t.symptomChecks,
+    rowTitle: _checkTitle,
+    groupSummary: (rows, format) => _dayRangeSummary([
+      for (final row in rows) SymptomCheck.fromMap(row.values).lastDay,
+    ], format),
+    columnLabels: _symptomLabels,
+    formatValue: _symptomPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_symptoms',
+    icon: Symbols.sick_rounded,
+    label: () => t.symptoms,
+    rowTitle: (values, format) => switch (Symptom.fromMap(values)) {
+      final symptom =>
+        '${symptom.lastDay.format(format)}\n${symptom.localizedName}',
+    },
+    groupSummary: (rows, format) => _dayRangeSummary([
+      for (final row in rows) Symptom.fromMap(row.values).lastDay,
+    ], format),
+    columnLabels: _symptomLabels,
+    formatValue: _symptomPlain,
+  ),
+  MergeTableDisplay(
     table: 'nikki_meals',
     icon: Symbols.restaurant_rounded,
     label: () => t.meals,
@@ -217,6 +247,43 @@ String _measurementTitle(Map<String, Object?> values, DateFormat format) {
       ? formatTrimmedDecimal(val, format.locale)
       : '${formatTrimmedDecimal(val, format.locale)} $unit';
   return '${format.format(local)}\n$kindLabel: $formattedVal';
+}
+
+/// @agent claude-opus-5-6
+String _checkTitle(Map<String, Object?> values, DateFormat format) {
+  final check = SymptomCheck.fromMap(values);
+  return t.fromTo(
+    from: check.firstDay.format(format),
+    to: check.lastDay.format(format),
+  );
+}
+
+/// @agent claude-opus-5-6
+String _dayRangeSummary(List<Date> days, DateFormat format) {
+  final sorted = days.sortedBy((it) => it.value);
+  return {sorted.first.format(format), sorted.last.format(format)}.join(' – ');
+}
+
+/// @agent claude-opus-5-6
+String? _symptomPlain(
+    String column, Map<String, Object?> row, DateFormat format) {
+  if (row[column] == null) return t.none;
+  if (row case {'days': _}) {
+    final symptom = Symptom.fromMap(row);
+    return switch (column) {
+      'name' => symptom.localizedName,
+      'days' => symptom.days.localizedRanges(format.locale),
+      'impact' => symptom.impact?.localizedName,
+      'note' || 'compound' => '${row[column]}',
+      _ => null,
+    };
+  }
+  final check = SymptomCheck.fromMap(row);
+  return switch (column) {
+    'firstDay' => check.firstDay.format(format),
+    'lastDay' => check.lastDay.format(format),
+    _ => null,
+  };
 }
 
 /// @agent gemini-4-neon
@@ -359,6 +426,21 @@ final _measurementLabels = <String, String Function()>{
   'value': () => t.bodyColumnValue,
   'unit': () => t.bodyColumnUnit,
   'source': () => t.bodyColumnSource,
+};
+
+final _symptomLabels = <String, String Function()>{
+  'name': () => t.name,
+  'days': () => t.date,
+  'beganEarlier': () => t.beganEarlier,
+  'impact': () => t.symptomColumnImpact,
+  'note': () => t.notes,
+  'compound': () => t.symptomColumnCompound,
+  'checkId': () => t.symptomChecks,
+  'enteredAt': () => t.date,
+  'firstDay': () => t.date,
+  'lastDay': () => t.date,
+  'feltFine': () => t.feltFine,
+  'answeredAt': () => t.date,
 };
 
 final _mealLabels = <String, String Function()>{

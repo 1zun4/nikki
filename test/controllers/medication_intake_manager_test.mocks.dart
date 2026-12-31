@@ -16,6 +16,7 @@ import 'package:mona/data/model/consumable_supply_item.dart' as _i15;
 import 'package:mona/data/model/date.dart' as _i11;
 import 'package:mona/data/model/dose_history.dart' as _i20;
 import 'package:mona/data/model/ester.dart' as _i27;
+import 'package:mona/data/model/forecast.dart' as _i34;
 import 'package:mona/data/model/medication_intake.dart' as _i9;
 import 'package:mona/data/model/medication_supply_item.dart' as _i14;
 import 'package:mona/data/model/molecule.dart' as _i25;
@@ -1049,6 +1050,13 @@ class MockPreferencesService extends _i1.Mock
       ) as _i7.StockLimits);
 
   @override
+  bool get asksForSymptoms => (super.noSuchMethod(
+        Invocation.getter(#asksForSymptoms),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   bool get hasListeners => (super.noSuchMethod(
         Invocation.getter(#hasListeners),
         returnValue: false,
@@ -1456,6 +1464,27 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setStockLimits,
           [limits],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setForecastPlan(_i34.ForecastPlan? plan) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setForecastPlan,
+          [plan],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
+        Invocation.method(
+          #setAsksForSymptoms,
+          [isEnabled],
         ),
         returnValue: _i10.Future<void>.value(),
         returnValueForMissingStub: _i10.Future<void>.value(),
