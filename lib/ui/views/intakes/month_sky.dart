@@ -122,6 +122,16 @@ Offset _scaled(Offset place, Size size) =>
     Offset(place.dx * size.width, place.dy * size.height);
 
 /// @agent claude-opus-5-6
+Rect _cellAround(Offset place, Size size) {
+  final cell = Size(size.width / _columns, size.height / _rows);
+  return Offset(
+        (place.dx * _columns).floor() * cell.width,
+        (place.dy * _rows).floor() * cell.height,
+      ) &
+      cell;
+}
+
+/// @agent claude-opus-5-6
 class MonthSkyPainter extends CustomPainter {
   final List<Star> stars;
   final List<Offset> places;
@@ -197,11 +207,7 @@ class MonthSkyPainter extends CustomPainter {
         for (final (index, star) in stars.indexed)
           CustomPainterSemantics(
             key: ValueKey(star.date),
-            rect: Rect.fromCenter(
-              center: _scaled(places[index], size),
-              width: 48,
-              height: 48,
-            ),
+            rect: _cellAround(places[index], size),
             properties: SemanticsProperties(
               label: labelOf(star),
               button: true,

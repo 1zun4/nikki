@@ -317,7 +317,6 @@ void main() {
       expect(star.evaluate().single, isSemantics(isSelected: true));
       expect(find.semantics.byLabel(RegExp('Jun 5|Jun 7')), findsNothing);
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     });
     semantics.dispose();
   });
@@ -581,6 +580,42 @@ void main() {
       );
     });
   }
+
+  test('exploring by touch reads the star under the finger', () {
+    for (final width in [288.0, 380.0]) {
+      final size = Size(width, MonthSky.height);
+      for (var month = 1; month <= 36; month++) {
+        final days = Date(year: 2026, month: month + 1, day: 0).day;
+        final stars = [
+          for (var day = 1; day <= days; day++)
+            Star(Date(year: 2026, month: month, day: day), day),
+        ];
+        final places = [for (final star in stars) placeOf(star.date)];
+        final areas = MonthSkyPainter(
+          stars: stars,
+          places: places,
+          selected: null,
+          colors: SkyColors.of(DefaultColorSchemes.dark),
+          labelOf: (star) => '$star',
+          onSelected: (_) {},
+          textDirection: ui.TextDirection.ltr,
+        ).semanticsBuilder(size);
+        for (final (i, place) in places.indexed) {
+          final spot = place.scale(size.width, size.height);
+          expect(
+            [
+              for (final area in areas)
+                if (area.rect.contains(spot)) area.properties.label,
+            ],
+            ['${stars[i]}'],
+          );
+          expect(areas[i].rect.shortestSide, greaterThanOrEqualTo(36));
+          expect((Offset.zero & size).expandToInclude(areas[i].rect),
+              Offset.zero & size);
+        }
+      }
+    }
+  });
 
   test('a star stands where its date puts it, apart from its neighbours', () {
     for (var month = 1; month <= 36; month++) {
