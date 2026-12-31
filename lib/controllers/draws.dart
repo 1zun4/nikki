@@ -97,8 +97,8 @@ Map<int, VialHistory> vialHistories(
   final withSyringe = {
     for (final item in supplies.whereType<MedicationSupplyItem>())
       if (records.vials[item.id] == null ||
-          item.measureOf(records.vials[item.id]!.pen) == Measure.milliliters &&
-              records.vials[item.id]!.pen == null)
+          records.vials[item.id]!.pen == null &&
+              item.measureOf(null) == Measure.milliliters)
         item.id,
   };
   final decimals = <String, Decimal>{};

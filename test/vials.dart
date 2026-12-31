@@ -131,7 +131,10 @@ class VialDiary {
         deadSpace: intake.deadSpace,
         takenDateTime: on == null ? intake.takenDateTime! : day(on),
         takenTimeZone: intake.takenTimeZone!,
-        medicationItem: item(vialId ?? intake.medicationSupplyItemId!),
+        medicationItem: switch (vialId ?? intake.medicationSupplyItemId) {
+          final id? => item(id),
+          null => null,
+        },
         otherVials: otherVials,
       );
 

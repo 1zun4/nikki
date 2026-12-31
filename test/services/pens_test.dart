@@ -99,6 +99,13 @@ void main() {
     expect(diary.item(pen.id).remainingDose, mg('12.6'));
   });
 
+  test('lost clicks are weighed as clicks, not as mg', () async {
+    final contents = contentsOf(await add('15', '0.05', pen: PenKind.clicks));
+    expect(contents.draw(mg('14.9'), lost: mg('2')).doesNotFit, isEmpty);
+    expect(contents.draw(mg('14.9'), lost: mg('3')).doesNotFit,
+        {VialProblem.vialTooEmpty});
+  });
+
   test('a pen by volume takes the share of its units', () async {
     final pen = await add('15', '5', pen: PenKind.volume);
     final contents = contentsOf(pen);
@@ -260,6 +267,21 @@ void main() {
     expect(diary.supplies.deletedVialsOfDose(intake.id).single.measure,
         Measure.doses);
     expect(contentsOf(clicks).volume.value, Rational.fromInt(260));
+  });
+
+  test('a dose keeps its clicks after its pen was deleted', () async {
+    final pen = await add('15', '0.05', pen: PenKind.clicks);
+    final intake = await diary.take(pen.id, 1, '2.4');
+    await diary.supplies.deleteItem(diary.item(pen.id));
+    await diary.refresh();
+    await diary.edit(diary.intakes.intakes.single, on: 2);
+    await diary.refresh();
+    final row = (await diary.db.query('nikki_intake_supplies',
+            where: 'id = ?', whereArgs: [intake.id]))
+        .single;
+    final part = IntakeSupply.fromMap(row);
+    expect(part.supplyItemId, isNull);
+    expect((part.measure, part.volume), (Measure.clicks, Rational.fromInt(48)));
   });
 
   group('a pen without its amount', () {
