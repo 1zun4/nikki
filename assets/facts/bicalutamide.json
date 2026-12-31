@@ -10,6 +10,13 @@
         "bicalutamide"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 5.8,
+        "unit": "days"
+      },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of bicalutamide",
         "de": "Halbwertszeit von Bicalutamid"

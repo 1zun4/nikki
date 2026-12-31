@@ -11,6 +11,9 @@
         "vitamin k2"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Vitamin K and fat",
         "de": "Vitamin K und Fett"

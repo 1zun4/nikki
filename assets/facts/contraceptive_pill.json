@@ -14,6 +14,9 @@
         "from": 18,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of ethinyl estradiol",
         "de": "Halbwertszeit von Ethinylestradiol"
@@ -84,6 +87,9 @@
         "from": 34,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of levonorgestrel",
         "de": "Halbwertszeit von Levonorgestrel"
@@ -141,7 +147,12 @@
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }
-          ]
+          ],
+          "halfLife": {
+            "from": 8,
+            "to": 18,
+            "unit": "hours"
+          }
         }
       ]
     }

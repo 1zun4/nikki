@@ -283,6 +283,7 @@
         "en": "How to take dulaglutide",
         "de": "Dulaglutid anwenden"
       },
+      "routes": ["injection"],
       "text": {
         "en": "The US label says: once a week at any time, with or without food, under the skin of belly, thigh or upper arm, changing the spot each time.",
         "de": "Die US-Fachinformation sagt: einmal pro Woche zu jeder Uhrzeit, mit oder ohne Essen, unter die Haut von Bauch, Oberschenkel oder Oberarm, jedes Mal an einer anderen Stelle."
@@ -308,6 +309,7 @@
         "en": "Missed dose of dulaglutide",
         "de": "Dulaglutid vergessen"
       },
+      "routes": ["injection"],
       "text": {
         "en": "After a missed dose, the US label says to inject as soon as possible if at least 3 days (72 hours) remain until the next dose, otherwise to skip it.",
         "de": "Nach einer vergessenen Dosis sagt die US-Fachinformation: so bald wie möglich spritzen, wenn noch mindestens 3 Tage (72 Stunden) bis zur nächsten bleiben, sonst auslassen."

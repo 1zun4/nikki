@@ -53,6 +53,14 @@
         "cjc-1295 dac"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 5.8,
+        "to": 8.1,
+        "unit": "days"
+      },
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Half-life of CJC-1295 DAC",
         "de": "Halbwertszeit von CJC-1295 DAC"

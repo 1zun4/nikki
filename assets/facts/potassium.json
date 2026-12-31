@@ -38,6 +38,9 @@
         "potassium"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Potassium and meals",
         "de": "Kalium und Mahlzeiten"

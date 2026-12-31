@@ -10,6 +10,9 @@
         "vitamin d3"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Vitamin D3 and fat (peak)",
         "de": "Vitamin D3 und Fett (Spitzenwert)"
@@ -61,6 +64,9 @@
         "vitamin d3"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Vitamin D3 and fat (over weeks)",
         "de": "Vitamin D3 und Fett (über Wochen)"

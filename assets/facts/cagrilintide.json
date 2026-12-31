@@ -11,6 +11,14 @@
         "cagrisema"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 159,
+        "to": 195,
+        "unit": "hours"
+      },
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Half-life of cagrilintide",
         "de": "Halbwertszeit von Cagrilintid"

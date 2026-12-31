@@ -15,6 +15,9 @@
         "to": 6,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of finasteride",
         "de": "Halbwertszeit von Finasterid"

@@ -280,6 +280,7 @@
         "en": "How to take tirzepatide",
         "de": "Tirzepatid anwenden"
       },
+      "routes": ["injection"],
       "text": {
         "en": "The US labels of Mounjaro and Zepbound say: once a week at any time, with or without a meal, under the skin of belly, thigh, or back of the upper arm by another person, changing the spot each time.",
         "de": "Die US-Fachinformationen von Mounjaro und Zepbound sagen: einmal pro Woche zu jeder Uhrzeit, mit oder ohne Mahlzeit, unter die Haut von Bauch, Oberschenkel oder durch eine andere Person hinten am Oberarm, jedes Mal woanders."
@@ -313,6 +314,7 @@
         "en": "Missed dose of tirzepatide",
         "de": "Tirzepatid vergessen"
       },
+      "routes": ["injection"],
       "text": {
         "en": "After a missed dose, the US labels of Mounjaro and Zepbound say to inject within 4 days (96 hours), otherwise skip it. When changing the weekly day, leave at least 3 days (72 hours) between doses.",
         "de": "Nach einer vergessenen Dosis sagen die US-Fachinformationen von Mounjaro und Zepbound: innerhalb von 4 Tagen (96 Stunden) spritzen, sonst auslassen. Bei Wechsel des Wochentags mindestens 3 Tage (72 Stunden) lassen."
@@ -346,6 +348,7 @@
         "en": "Two missed doses of Zepbound",
         "de": "Zepbound zweimal vergessen"
       },
+      "routes": ["injection"],
       "text": {
         "en": "If 2 or more weekly doses of Zepbound are missed in a row, the US label says to consider restarting at a lower dose to reduce stomach side effects.",
         "de": "Werden 2 oder mehr Wochendosen Zepbound in Folge verpasst, nennt die US-Fachinformation einen Neustart mit einer niedrigeren Dosis gegen Magen-Darm-Beschwerden."

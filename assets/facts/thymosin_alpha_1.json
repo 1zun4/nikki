@@ -14,6 +14,9 @@
         "from": 2,
         "unit": "hours"
       },
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Half-life of TA-1",
         "de": "Halbwertszeit von TA-1"

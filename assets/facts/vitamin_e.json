@@ -35,6 +35,9 @@
         "vitamin e"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Vitamin E and fat",
         "de": "Vitamin E und Fett"

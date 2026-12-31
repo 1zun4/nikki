@@ -161,7 +161,8 @@ Fact? sourcedHalfLife(
   Iterable<Fact> facts,
 ) =>
     facts.firstWhereOrNull((fact) =>
-        fact.routes.contains(route) &&
+        fact.halfLife != null &&
+        fact.holdsFor(route) &&
         fact.compounds.contains(molecule.normalizedName));
 
 Map<int, List<(VialHistory, Decimal)>> _blendsOfDoses(

@@ -15,6 +15,9 @@
         "to": 5,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of glipizide",
         "de": "Halbwertszeit von Glipizid"
@@ -62,6 +65,9 @@
         "from": 10,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of glibenclamide",
         "de": "Halbwertszeit von Glibenclamid"
@@ -91,6 +97,9 @@
         "from": 11,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of gliclazide",
         "de": "Halbwertszeit von Gliclazid"

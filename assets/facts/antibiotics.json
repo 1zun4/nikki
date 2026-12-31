@@ -18,6 +18,9 @@
         "multivitamin"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Antibiotics and minerals",
         "de": "Antibiotika und Mineralstoffe"
@@ -56,6 +59,9 @@
         "multivitamin"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Ciprofloxacin and multivitamins",
         "de": "Ciprofloxacin und Multivitamine"
@@ -89,6 +95,9 @@
         "from": 4,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of ciprofloxacin",
         "de": "Halbwertszeit von Ciprofloxacin"
@@ -119,6 +128,9 @@
         "to": 22,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of doxycycline",
         "de": "Halbwertszeit von Doxycyclin"

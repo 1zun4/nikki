@@ -10,6 +10,13 @@
         "isotretinoin"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 21,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of isotretinoin",
         "de": "Halbwertszeit von Isotretinoin"

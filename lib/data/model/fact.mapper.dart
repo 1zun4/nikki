@@ -420,6 +420,7 @@ class StatementMapper extends ClassMapperBase<Statement> {
       FactMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
+      HalfLifeMapper.ensureInitialized();
     }
     return _instance!;
   }
@@ -434,15 +435,26 @@ class StatementMapper extends ClassMapperBase<Statement> {
     'sources',
     _$sources,
   );
+  static HalfLife? _$halfLife(Statement v) => v.halfLife;
+  static const Field<Statement, HalfLife> _f$halfLife = Field(
+    'halfLife',
+    _$halfLife,
+    opt: true,
+  );
 
   @override
   final MappableFields<Statement> fields = const {
     #text: _f$text,
     #sources: _f$sources,
+    #halfLife: _f$halfLife,
   };
 
   static Statement _instantiate(DecodingData data) {
-    return Statement(text: data.dec(_f$text), sources: data.dec(_f$sources));
+    return Statement(
+      text: data.dec(_f$text),
+      sources: data.dec(_f$sources),
+      halfLife: data.dec(_f$halfLife),
+    );
   }
 
   @override

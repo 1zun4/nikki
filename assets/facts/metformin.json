@@ -14,6 +14,9 @@
         "from": 6.2,
         "unit": "hours"
       },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of metformin",
         "de": "Halbwertszeit von Metformin"

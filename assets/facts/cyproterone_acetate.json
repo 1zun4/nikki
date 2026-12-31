@@ -10,6 +10,13 @@
         "cyproterone acetate"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 54,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Half-life of cyproterone acetate",
         "de": "Halbwertszeit von Cyproteronacetat"

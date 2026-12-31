@@ -15,6 +15,9 @@
         "to": 2.8,
         "unit": "hours"
       },
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Half-life of somatropin",
         "de": "Halbwertszeit von Somatropin"
@@ -48,7 +51,12 @@
               "checkedBy": "openFda",
               "checkedOn": "2026-12-31"
             }
-          ]
+          ],
+          "halfLife": {
+            "from": 7,
+            "to": 10,
+            "unit": "hours"
+          }
         },
         {
           "text": {
@@ -64,7 +72,11 @@
               "checkedBy": "openFda",
               "checkedOn": "2026-12-31"
             }
-          ]
+          ],
+          "halfLife": {
+            "from": 4.28,
+            "unit": "hours"
+          }
         }
       ]
     }

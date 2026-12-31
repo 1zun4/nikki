@@ -36,6 +36,9 @@
         "beta-carotene"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Beta-carotene and fat",
         "de": "Beta-Carotin und Fett"

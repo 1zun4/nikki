@@ -14,6 +14,9 @@
         "from": 2.7,
         "unit": "hours"
       },
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Half-life of bremelanotide",
         "de": "Halbwertszeit von Bremelanotid"
@@ -43,6 +46,9 @@
         "from": 11,
         "unit": "hours"
       },
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Half-life of setmelanotide",
         "de": "Halbwertszeit von Setmelanotid"
