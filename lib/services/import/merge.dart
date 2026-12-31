@@ -514,13 +514,21 @@ Future<List<IncomingRow>> _onMissingDays(
           columns: ['id', 'source', '$day AS day'], where: visibleRows(table)))
         if (!own.contains(row['id'])) (table, row['source'], row['day']),
   };
+  final corrected = {
+    for (final row in await db.query('nikki_measurements',
+        columns: ['id', 'key'],
+        where: "source = 'manual' AND key IS NOT NULL "
+            "AND ${visibleRows('nikki_measurements')}"))
+      if (!own.contains(row['id'])) row['key'],
+  };
   return [
     for (final row in incoming)
-      if (!filled.contains((
-        row.table,
-        row.values['source'],
-        row.values['day'] ?? '${row.values['time']}'.substring(0, 10),
-      )))
+      if (!corrected.contains(row.values['key']) &&
+          !filled.contains((
+            row.table,
+            row.values['source'],
+            row.values['day'] ?? '${row.values['time']}'.substring(0, 10),
+          )))
         row,
   ];
 }

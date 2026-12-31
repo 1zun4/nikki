@@ -55,8 +55,10 @@ class FetchedDays {
         for (final row in await _db.query(
           _measurements,
           columns: ['key', 'time'],
-          where: 'source = ? AND kind = ? AND ${_yours(_measurements)}',
-          whereArgs: [_source, MeasurementKind.weight.dbName],
+          where: "source IN (?, 'manual') AND key IS NOT NULL "
+              'AND ${_yours(_measurements)}',
+          whereArgs: [_source],
+          orderBy: "source = 'manual' DESC",
         ))
           if (int.tryParse('${row['key']}'.split('/').first)
               case final seconds?)
@@ -84,6 +86,16 @@ class FetchedDays {
             row['key'],
         };
         final remembered = await _remembered(txn, _measurements);
+        final stored = {
+          for (final row
+              in await txn.query(_measurements, columns: ['id', 'kind']))
+            row['id']: MeasurementKind.fromDbName(row['kind'] as String),
+        };
+        final deleted = {
+          for (final day in remembered.values)
+            for (final id in day.ids)
+              if (!stored.containsKey(id)) id,
+        };
         final batch = txn.batch();
         for (final food in foods) {
           batch.insert('nikki_foods', food.toMap(),
@@ -92,18 +104,6 @@ class FetchedDays {
         for (final day in days) {
           if (day.measured case final content?) {
             final earlier = remembered[day.day]?.ids ?? const <int>[];
-            final kinds = {
-              for (final row in earlier.isEmpty
-                  ? const <Map<String, Object?>>[]
-                  : await txn.query(_measurements,
-                      columns: ['id', 'kind'],
-                      where: 'id IN (${earlier.join(', ')})'))
-                row['id']: MeasurementKind.fromDbName(row['kind'] as String),
-            };
-            final deleted = {
-              for (final id in earlier)
-                if (!kinds.containsKey(id)) id,
-            };
             batch.delete(
               _measurements,
               where: 'kind IN (${[for (final _ in day.kinds) '?'].join(', ')}) '
@@ -124,9 +124,8 @@ class FetchedDays {
               _insert(batch, _measurements, it.key!, it.toMap());
             }
             _remember(batch, _measurements, day.day, content, {
-              ...deleted,
-              for (final MapEntry(key: id, value: kind) in kinds.entries)
-                if (!day.kinds.contains(kind)) id as int,
+              for (final id in earlier)
+                if (!day.kinds.contains(stored[id])) id,
               for (final it in day.measurements) _idOf(_measurements, it.key!),
             });
           }
