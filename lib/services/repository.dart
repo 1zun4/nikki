@@ -26,15 +26,26 @@ class Repository<T> {
 
   Future<int> insert(T element) async {
     final db = await _dbFuture;
-    return await db.transaction((txn) async {
-      final id = await txn.insert(
-        tableName,
-        toMap(element),
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-      await setOwner(txn, tableName, id);
-      return id;
+    return await db.transaction((txn) => _insertIn(txn, element));
+  }
+
+  Future<void> insertAll(List<T> elements) async {
+    final db = await _dbFuture;
+    await db.transaction((txn) async {
+      for (final element in elements) {
+        await _insertIn(txn, element);
+      }
     });
+  }
+
+  Future<int> _insertIn(Transaction txn, T element) async {
+    final id = await txn.insert(
+      tableName,
+      toMap(element),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+    await setOwner(txn, tableName, id);
+    return id;
   }
 
   Future<List<T>> getAll() async {

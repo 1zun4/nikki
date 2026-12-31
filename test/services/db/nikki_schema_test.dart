@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/services/compound_store.dart';
 import 'package:mona/services/db/app_database.dart';
@@ -81,6 +82,7 @@ void main() {
         'nikki_supply_adjustments',
         'nikki_compounds',
         'nikki_schedule_states',
+        'nikki_schedule_changes',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -143,6 +145,16 @@ void main() {
       await db.insert('nikki_schedule_states', {
         'id': pills,
         'mealTiming': 'withMeal',
+      });
+      await db.insert('nikki_schedule_changes', {
+        'id': 6,
+        'scheduleId': pills,
+        'dateTime': '2026-01-20T18:30:00.000Z',
+        'date': '2026-01-20T00:00:00.000Z',
+        'status': 'paused',
+        'startDate': '2026-01-01T00:00:00.000Z',
+        'dose': '2',
+        'scheduling': '{"type":"asNeeded"}',
       });
       Future<Map<String, Object?>> own() async => (await db.dump())
         ..removeWhere((table, _) => !table.startsWith('nikki_'));
@@ -345,13 +357,18 @@ void main() {
       'scripts/update_test/medication_schedules.sql',
       'scripts/update_test/nikki_compounds.sql',
       'scripts/update_test/nikki_schedule_states.sql',
+      'scripts/update_test/nikki_schedule_changes.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);
       }
     }
 
-    for (final table in ['nikki_compounds', 'nikki_schedule_states']) {
+    for (final table in [
+      'nikki_compounds',
+      'nikki_schedule_states',
+      'nikki_schedule_changes',
+    ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);
       expect(rows, isNotEmpty, reason: table);
@@ -376,6 +393,26 @@ void main() {
     expect(states.mealTimingOf(582), MealTiming.afterMeal);
     expect(states.mealTimingOf(725), MealTiming.beforeMeal);
     expect(states.mealTimingOf(794), MealTiming.independent);
+    final schedules = await db.schedules();
+    expect(
+      [
+        for (final id in [25, 56, 582, 794, 930001])
+          states.regimenOf(schedules[id]!),
+      ].map((it) => (
+            it.changes.length,
+            it.state.endDate != null,
+            it.state.reminderOnly,
+            it.state.draw,
+          )),
+      [
+        (0, false, false, '12.5 units'),
+        (1, false, false, null),
+        (2, true, false, null),
+        (0, false, true, null),
+        (0, false, false, null),
+      ],
+    );
+    expect(schedules[930001]!.scheduling, isA<WashoutSchedule>());
 
     await db.delete('medication_schedules', where: 'id = ?', whereArgs: [56]);
     final remainingStates = await db.query(
@@ -384,6 +421,14 @@ void main() {
       whereArgs: [56],
     );
     expect(remainingStates, isEmpty);
+    expect(
+      await db.query(
+        'nikki_schedule_changes',
+        where: 'scheduleId = ?',
+        whereArgs: [56],
+      ),
+      isEmpty,
+    );
     states.pruneMissing({582, 725, 794});
     expect(states.mealTimingOf(56), isNull);
   });

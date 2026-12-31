@@ -2,10 +2,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:m3e_core/m3e_core.dart';
-import 'package:material_symbols_icons/symbols.dart';
+import 'package:intl/intl.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
@@ -13,26 +15,26 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/home/settings/schedules/scheduling_fields.dart';
+import 'package:mona/ui/widgets/coming_doses_card.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
-import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/meal_timing_picker.dart';
 import 'package:mona/ui/widgets/schedule_facts_card.dart';
-import 'package:mona/ui/widgets/scheduling_type_picker.dart';
-import 'package:mona/ui/widgets/switch_tile.dart';
-import 'package:mona/ui/widgets/time_list_card.dart';
-import 'package:mona/ui/widgets/weekday_picker.dart';
-import 'package:mona/util/regex_patterns.dart';
-import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 class NewScheduleSchedulingPage extends StatefulWidget {
   final String name;
   final Decimal dose;
@@ -42,6 +44,9 @@ class NewScheduleSchedulingPage extends StatefulWidget {
   final Date startDate;
   final DosingBasis dosingBasis;
   final DoseUnit? displayUnit;
+  final Date? endDate;
+  final bool reminderOnly;
+  final String? draw;
 
   const NewScheduleSchedulingPage({
     super.key,
@@ -53,6 +58,9 @@ class NewScheduleSchedulingPage extends StatefulWidget {
     required this.dosingBasis,
     this.ester,
     this.displayUnit,
+    this.endDate,
+    this.reminderOnly = false,
+    this.draw,
   });
 
   @override
@@ -60,132 +68,51 @@ class NewScheduleSchedulingPage extends StatefulWidget {
       _NewScheduleSchedulingPageState();
 }
 
+/// @agent claude-opus-5-6
 class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
-  SchedulingType _type = SchedulingType.daily;
-
-  late TextEditingController _intervalDaysController;
-  final List<TimeOfDay> _intakeOrNotificationTimes = [];
-  bool _dailyNotify = true;
-  bool _anchorToLastIntake = false;
-  final List<int> _weeklyDays = [];
-  late TextEditingController _monthlyDayController;
-  late TextEditingController _monthlyIntervalController;
+  SchedulingStrategy? _scheduling;
   MealTiming? _mealTiming;
 
-  String? get _intervalDaysError =>
-      IntervalDaysSchedule.validateIntervalDays(_intervalDaysController.text);
-  String? get _dailyIntakeTimesError =>
-      DailySchedule.validateIntakeTimes(_intakeOrNotificationTimes);
-  String? get _weeklyDaysError =>
-      WeeklySchedule.validateDaysOfWeek(_weeklyDays);
-  String? get _monthlyDayError =>
-      MonthlySchedule.validateDayOfMonth(_monthlyDayController.text);
-  String? get _monthlyIntervalError =>
-      MonthlySchedule.validateIntervalMonths(_monthlyIntervalController.text);
+  late final MedicationSchedule _draft = MedicationSchedule(
+    name: widget.name,
+    dose: widget.dose,
+    scheduling: const AsNeededSchedule(),
+    startDate: widget.startDate,
+    molecule: widget.molecule,
+    administrationRoute: widget.administrationRoute,
+    ester: widget.ester,
+    dosingBasis: widget.dosingBasis,
+  );
 
-  bool get _isFormValid {
-    return switch (_type) {
-      SchedulingType.intervalDays => _intervalDaysError == null,
-      SchedulingType.daily => _dailyIntakeTimesError == null,
-      SchedulingType.weekly => _weeklyDaysError == null,
-      SchedulingType.monthly =>
-        _monthlyDayError == null && _monthlyIntervalError == null,
-      SchedulingType.asNeeded => true,
-    };
-  }
-
-  void _refresh() => setState(() {});
+  Regimen _regimenFor(MedicationSchedule schedule) => Regimen(
+        schedule,
+        state: ScheduleState(
+          scheduleId: schedule.id,
+          mealTiming: _mealTiming,
+          endDate: widget.endDate,
+          reminderOnly: widget.reminderOnly,
+          draw: widget.draw,
+        ),
+      );
 
   void _closeAll() {
     Navigator.of(context, rootNavigator: true).pop();
   }
 
-  Future<void> _addTime() async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-    );
-    if (picked == null) return;
-
-    final alreadyExists = _intakeOrNotificationTimes
-        .any((t) => t.hour == picked.hour && t.minute == picked.minute);
-    if (alreadyExists) return;
-
-    setState(() {
-      _intakeOrNotificationTimes.add(picked);
-      _sortTimes();
-    });
-  }
-
-  Future<void> _editTime(int index) async {
-    final current = _intakeOrNotificationTimes[index];
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: current,
-    );
-    if (picked == null) return;
-    if (picked.hour == current.hour && picked.minute == current.minute) return;
-
-    final isDuplicate = _intakeOrNotificationTimes
-        .any((t) => t.hour == picked.hour && t.minute == picked.minute);
-    if (isDuplicate) return;
-
-    setState(() {
-      _intakeOrNotificationTimes[index] = picked;
-      _sortTimes();
-    });
-  }
-
-  void _sortTimes() {
-    _intakeOrNotificationTimes.sort((a, b) {
-      final hourCompare = a.hour.compareTo(b.hour);
-      return hourCompare != 0 ? hourCompare : a.minute.compareTo(b.minute);
-    });
-  }
-
   Future<void> _save() async {
-    if (!_isFormValid) return;
+    final scheduling = _scheduling;
+    if (scheduling == null) return;
 
-    final SchedulingStrategy scheduling = switch (_type) {
-      SchedulingType.intervalDays => _anchorToLastIntake
-          ? DynamicIntervalSchedule(
-              intervalDays: _intervalDaysController.text.toInt,
-              notificationTimes: List.unmodifiable(_intakeOrNotificationTimes),
-            )
-          : IntervalDaysSchedule(
-              intervalDays: _intervalDaysController.text.toInt,
-              notificationTimes: List.unmodifiable(_intakeOrNotificationTimes),
-            ),
-      SchedulingType.daily => DailySchedule(
-          intakeTimes: List.unmodifiable(_intakeOrNotificationTimes),
-          notify: _dailyNotify,
-        ),
-      SchedulingType.weekly => WeeklySchedule(
-          daysOfWeek: List.unmodifiable(_weeklyDays),
-          notificationTimes: List.unmodifiable(_intakeOrNotificationTimes),
-        ),
-      SchedulingType.monthly => MonthlySchedule(
-          dayOfMonth: _monthlyDayController.text.toInt,
-          intervalMonths: _monthlyIntervalController.text.toInt,
-          notificationTimes: List.unmodifiable(_intakeOrNotificationTimes),
-        ),
-      SchedulingType.asNeeded => AsNeededSchedule(),
-    };
-
-    final schedule = MedicationSchedule(
-      name: widget.name,
-      dose: widget.dose,
+    final regimen = _regimenFor(_draft.copyWith(
+      id: clock.now().millisecondsSinceEpoch,
       scheduling: scheduling,
-      startDate: widget.startDate,
-      molecule: widget.molecule,
-      administrationRoute: widget.administrationRoute,
-      ester: widget.ester,
-      dosingBasis: widget.dosingBasis,
+    ));
+    final manager = ScheduleManager(
+      context.read<MedicationScheduleProvider>(),
+      context.readOrNull<ScheduleStateProvider>(),
     );
-
-    final scheduleProvider =
-        Provider.of<MedicationScheduleProvider>(context, listen: false);
-    final scheduleStateProvider = context.readOrNull<ScheduleStateProvider>();
+    final intakes = context.readOrNull<MedicationIntakeProvider>();
+    final supplies = context.readOrNull<SupplyItemProvider>();
     final preferences = context.readOrNull<PreferencesService>();
     if (widget.displayUnit != null && preferences != null) {
       await preferences.setCompoundDisplayUnit(
@@ -193,30 +120,50 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
         widget.displayUnit!,
       );
     }
-    await scheduleProvider.add(schedule);
-    if (_mealTiming != null && scheduleStateProvider != null) {
-      await scheduleStateProvider.setMealTiming(schedule.id, _mealTiming);
+    await manager.add(regimen.schedule, regimen.state);
+
+    final past = regimen.dosesBetween(widget.startDate, Date.today()).length;
+    if (past > 0 &&
+        mounted &&
+        intakes != null &&
+        supplies != null &&
+        preferences != null &&
+        await _wantsPastDoses(past)) {
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .addPastDoses(regimen, before: Date.today());
     }
 
     if (!mounted) return;
     Navigator.of(context, rootNavigator: true).pop();
   }
 
-  @override
-  void initState() {
-    super.initState();
-    _intervalDaysController = TextEditingController();
-    _monthlyDayController = TextEditingController();
-    _monthlyIntervalController = TextEditingController(text: '1');
-  }
-
-  @override
-  void dispose() {
-    _intervalDaysController.dispose();
-    _monthlyDayController.dispose();
-    _monthlyIntervalController.dispose();
-    super.dispose();
-  }
+  Future<bool> _wantsPastDoses(int count) async =>
+      await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          title: Text(t.pastDosesQuestion),
+          content: Text(t.pastDosesExplanation(
+            count: count,
+            date: widget.startDate
+                .format(DateFormat.yMMMd(context.intlLanguageTag)),
+          )),
+          actions: [
+            TextButton(
+              key: const ValueKey('noPastDoses'),
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(t.noPastDoses),
+            ),
+            TextButton(
+              key: const ValueKey('addPastDoses'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(t.addPastDoses),
+            ),
+          ],
+        ),
+      ) ??
+      false;
 
   @override
   Widget build(BuildContext context) {
@@ -224,22 +171,22 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
       title: widget.name,
       submitButtonLabel: t.save,
       submitButtonKey: const ValueKey('newScheduleSave'),
-      isFormValid: _isFormValid,
+      isFormValid: _scheduling != null,
       saveChanges: _save,
       closeAll: _closeAll,
       fields: <Widget>[
-        SchedulingTypePicker(
-          value: _type,
-          onChanged: (type) => setState(() => _type = type),
+        SchedulingFields(
+          initial: null,
+          schedule: _draft,
+          unit: widget.displayUnit,
+          hasAmounts: !widget.reminderOnly,
+          onChanged: (scheduling) => setState(() => _scheduling = scheduling),
         ),
-        FormSpacer(),
-        ...switch (_type) {
-          SchedulingType.intervalDays => _intervalDaysSpecifics(),
-          SchedulingType.daily => _dailySpecifics(),
-          SchedulingType.weekly => _weeklySpecifics(),
-          SchedulingType.monthly => _monthlySpecifics(),
-          SchedulingType.asNeeded => [],
-        },
+        if (_scheduling case final scheduling?)
+          ComingDosesCard(
+            regimen: _regimenFor(_draft.copyWith(scheduling: scheduling)),
+            unit: widget.displayUnit,
+          ),
         FormSpacer(),
         MealTimingPicker(
           value: _mealTiming,
@@ -251,131 +198,5 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
         ),
       ],
     );
-  }
-
-  List<Widget> _intervalDaysSpecifics() {
-    return [
-      FormTextField(
-        controller: _intervalDaysController,
-        label: t.every,
-        fieldKey: const ValueKey('newScheduleEvery'),
-        suffixText: t.days,
-        errorText: _intervalDaysError,
-        onChanged: _refresh,
-        inputType: TextInputType.number,
-        regexFormatter: RegexPatterns.intNumber,
-      ),
-      M3ESegmentedColumn(
-        padding: EdgeInsets.zero,
-        margin: EdgeInsets.symmetric(vertical: 8),
-        children: [
-          SwitchTile(
-            title: t.anchorToLastIntake,
-            subtitle: t.anchorToLastIntakeDescription,
-            value: _anchorToLastIntake,
-            onChanged: (value) => setState(() => _anchorToLastIntake = value),
-          ),
-        ],
-      ),
-      TimeListCard(
-        times: _intakeOrNotificationTimes,
-        rowIcon: Symbols.notifications_rounded,
-        addLabel: t.addNotification,
-        onAdd: _addTime,
-        onEdit: _editTime,
-        onDelete: _deleteTime,
-      ),
-    ];
-  }
-
-  List<Widget> _dailySpecifics() {
-    return [
-      TimeListCard(
-        times: _intakeOrNotificationTimes,
-        rowIcon: widget.administrationRoute.icon,
-        addLabel: t.addIntakeTime,
-        addTileKey: const ValueKey('addNotificationTile'),
-        onAdd: _addTime,
-        onEdit: _editTime,
-        onDelete: _deleteTime,
-        trailingChildren: [
-          SwitchTile(
-            title: t.enableNotifications,
-            subtitle: t.enableNotificationsDescription,
-            value: _dailyNotify,
-            tintEnabled: false,
-            onChanged: (value) => setState(() => _dailyNotify = value),
-          ),
-        ],
-      ),
-    ];
-  }
-
-  List<Widget> _weeklySpecifics() {
-    return [
-      WeekdayPicker(
-        selectedDays: _weeklyDays,
-        onDayToggled: _toggleWeeklyDay,
-      ),
-      FormSpacer(),
-      TimeListCard(
-        times: _intakeOrNotificationTimes,
-        rowIcon: Symbols.notifications_rounded,
-        addLabel: t.addNotification,
-        onAdd: _addTime,
-        onEdit: _editTime,
-        onDelete: _deleteTime,
-      ),
-    ];
-  }
-
-  void _toggleWeeklyDay(int day, bool selected) {
-    setState(() {
-      if (selected) {
-        _weeklyDays.add(day);
-      } else {
-        _weeklyDays.remove(day);
-      }
-    });
-  }
-
-  List<Widget> _monthlySpecifics() {
-    return [
-      FormTextField(
-        controller: _monthlyDayController,
-        label: t.dayOfMonth,
-        fieldKey: const ValueKey('newScheduleDayOfMonth'),
-        errorText: _monthlyDayError,
-        onChanged: _refresh,
-        inputType: TextInputType.number,
-        regexFormatter: RegexPatterns.intNumber,
-      ),
-      FormSpacer(),
-      FormTextField(
-        controller: _monthlyIntervalController,
-        label: t.every,
-        fieldKey: const ValueKey('newScheduleEveryMonths'),
-        suffixText: t.months,
-        errorText: _monthlyIntervalError,
-        onChanged: _refresh,
-        inputType: TextInputType.number,
-        regexFormatter: RegexPatterns.intNumber,
-      ),
-      FormSpacer(),
-      TimeListCard(
-        times: _intakeOrNotificationTimes,
-        rowIcon: Symbols.notifications_rounded,
-        addLabel: t.addNotification,
-        onAdd: _addTime,
-        onEdit: _editTime,
-        onDelete: _deleteTime,
-      ),
-    ];
-  }
-
-  void _deleteTime(int index) {
-    setState(() {
-      _intakeOrNotificationTimes.removeAt(index);
-    });
   }
 }

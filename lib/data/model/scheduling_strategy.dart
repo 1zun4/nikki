@@ -2,7 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/custom_mappers.dart';
 import 'package:mona/data/model/date.dart';
@@ -11,6 +13,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:mona/util/validators.dart';
 
+part 'dated_schedule.dart';
 part 'scheduling_strategy.mapper.dart';
 
 const int maxIntervalDays = 3650;
@@ -26,7 +29,17 @@ enum ScheduleStatus {
   asNeeded,
 }
 
-enum SchedulingType { daily, intervalDays, weekly, monthly, asNeeded }
+/// @agent claude-opus-5-6
+enum SchedulingType {
+  daily,
+  intervalDays,
+  weekly,
+  monthly,
+  blocks,
+  cycle,
+  titration,
+  asNeeded,
+}
 
 @MappableClass(discriminatorKey: 'type')
 sealed class SchedulingStrategy with SchedulingStrategyMappable {

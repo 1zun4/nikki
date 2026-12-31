@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -28,6 +29,7 @@ import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -47,7 +49,11 @@ class HomePage extends StatelessWidget {
     ];
 
     final occurrences = splitByDay(
-      SlotsBuilder(intakeProvider, scheduleProvider).intakeSlots(),
+      SlotsBuilder(
+        intakeProvider,
+        scheduleProvider,
+        scheduleStateProvider?.regimenOf ?? Regimen.new,
+      ).intakeSlots(),
       scheduleOrder: scheduleProvider.schedules.map((s) => s.id).toList(),
     );
 

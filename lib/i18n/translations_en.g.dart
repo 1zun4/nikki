@@ -1678,6 +1678,186 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Glibenclamide'
   String get compoundGlibenclamide => 'Glibenclamide';
 
+  /// en: 'Add a block'
+  String get addBlock => 'Add a block';
+
+  /// en: 'Add as taken'
+  String get addPastDoses => 'Add as taken';
+
+  /// en: 'Add a step'
+  String get addStep => 'Add a step';
+
+  /// en: 'The amounts are in the steps.'
+  String get amountIsInSteps => 'The amounts are in the steps.';
+
+  /// en: 'Block {number}'
+  String blockNumber({required Object number}) => 'Block ${number}';
+
+  /// en: 'Two blocks have the same day and time.'
+  String get blocksClash => 'Two blocks have the same day and time.';
+
+  /// en: 'With breaks'
+  String get breaks => 'With breaks';
+
+  /// en: 'Weeks on, then weeks off, counted from the start date'
+  String get breaksDescription =>
+      'Weeks on, then weeks off, counted from the start date';
+
+  /// en: 'Bring back'
+  String get bringBackSchedule => 'Bring back';
+
+  /// en: 'It comes back paused.'
+  String get bringBackScheduleDescription => 'It comes back paused.';
+
+  /// en: 'Coming doses'
+  String get comingDoses => 'Coming doses';
+
+  /// en: 'Days off'
+  String get daysOff => 'Days off';
+
+  /// en: 'Days on'
+  String get daysOn => 'Days on';
+
+  /// en: 'Draw'
+  String get draw => 'Draw';
+
+  /// en: 'Draw {draw}'
+  String drawAmount({required Object draw}) => 'Draw ${draw}';
+
+  /// en: 'For example 50 units. Nikki shows it as you typed it.'
+  String get drawHint =>
+      'For example 50 units. Nikki shows it as you typed it.';
+
+  /// en: 'Empty means {amount}'
+  String emptyMeansAmount({required Object amount}) => 'Empty means ${amount}';
+
+  /// en: 'End date'
+  String get endDate => 'End date';
+
+  /// en: 'Open'
+  String get endDateOpen => 'Open';
+
+  /// en: 'End date passed on {date}'
+  String endDatePassed({required Object date}) => 'End date passed on ${date}';
+
+  /// en: 'End'
+  String get endSchedule => 'End';
+
+  /// en: 'No more doses and reminders. You can bring it back later.'
+  String get endScheduleDescription =>
+      'No more doses and reminders. You can bring it back later.';
+
+  /// en: 'Ended on {date}'
+  String endedOn({required Object date}) => 'Ended on ${date}';
+
+  /// en: 'Until {date}'
+  String endsOn({required Object date}) => 'Until ${date}';
+
+  /// en: 'The first step starts in week 1.'
+  String get firstStepInWeekOne => 'The first step starts in week 1.';
+
+  /// en: 'From week {week}'
+  String fromWeek({required Object week}) => 'From week ${week}';
+
+  /// en: 'No dose is due.'
+  String get noComingDoses => 'No dose is due.';
+
+  /// en: 'No'
+  String get noPastDoses => 'No';
+
+  /// en: 'Add past doses?'
+  String get pastDosesQuestion => 'Add past doses?';
+
+  /// en: 'Pause'
+  String get pauseSchedule => 'Pause';
+
+  /// en: 'No doses and no reminders until you resume.'
+  String get pauseScheduleDescription =>
+      'No doses and no reminders until you resume.';
+
+  /// en: 'Paused since {date}'
+  String pausedSince({required Object date}) => 'Paused since ${date}';
+
+  /// en: 'From {date}: {phase}'
+  String phaseStarts({required Object date, required Object phase}) =>
+      'From ${date}: ${phase}';
+
+  /// en: 'Realign'
+  String get realignSchedule => 'Realign';
+
+  /// en: 'Choose the day from which the schedule counts. Past days stay as they were.'
+  String get realignScheduleDescription =>
+      'Choose the day from which the schedule counts. Past days stay as they were.';
+
+  /// en: 'Reason'
+  String get reason => 'Reason';
+
+  /// en: 'Reminder only'
+  String get reminderOnly => 'Reminder only';
+
+  /// en: 'No amounts and no supply'
+  String get reminderOnlyDescription => 'No amounts and no supply';
+
+  /// en: 'Resume'
+  String get resumeSchedule => 'Resume';
+
+  /// en: 'Doses and reminders go on from today.'
+  String get resumeScheduleDescription =>
+      'Doses and reminders go on from today.';
+
+  /// en: 'Schedule changed'
+  String get scheduleChanged => 'Schedule changed';
+
+  /// en: 'Changes'
+  String get scheduleChanges => 'Changes';
+
+  /// en: 'Weekday blocks'
+  String get scheduleFrequencyBlocks => 'Weekday blocks';
+
+  /// en: 'Weekdays with their own times and amounts'
+  String get scheduleFrequencyBlocksDescription =>
+      'Weekdays with their own times and amounts';
+
+  /// en: 'Cycle'
+  String get scheduleFrequencyCycle => 'Cycle';
+
+  /// en: 'Days on, then days off'
+  String get scheduleFrequencyCycleDescription => 'Days on, then days off';
+
+  /// en: 'Titration'
+  String get scheduleFrequencyTitration => 'Titration';
+
+  /// en: 'An amount that changes over the weeks'
+  String get scheduleFrequencyTitrationDescription =>
+      'An amount that changes over the weeks';
+
+  /// en: 'Resumed'
+  String get scheduleResumed => 'Resumed';
+
+  /// en: 'From week'
+  String get startWeek => 'From week';
+
+  /// en: 'Another step starts in this week.'
+  String get startWeekTaken => 'Another step starts in this week.';
+
+  /// en: 'Steps'
+  String get steps => 'Steps';
+
+  /// en: 'Symptoms'
+  String get symptoms => 'Symptoms';
+
+  /// en: 'This time is already in the list.'
+  String get timeTaken => 'This time is already in the list.';
+
+  /// en: 'weeks'
+  String get unitWeeks => 'weeks';
+
+  /// en: 'Weeks off'
+  String get weeksOff => 'Weeks off';
+
+  /// en: 'Weeks on'
+  String get weeksOn => 'Weeks on';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1909,6 +2089,56 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'piece',
         other: 'pieces',
+      );
+
+  /// en: '(one) {{count} day off} (other) {{count} days off}'
+  String daysOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} day off',
+        other: '${count} days off',
+      );
+
+  /// en: '(one) {{count} day on} (other) {{count} days on}'
+  String daysOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} day on',
+        other: '${count} days on',
+      );
+
+  /// en: '(one) {{count} dose was due between {date} and today. Nikki can add it as taken on time. Your supplies stay as they are.} (other) {{count} doses were due between {date} and today. Nikki can add them as taken on time. Your supplies stay as they are.}'
+  String pastDosesExplanation({required num count, required Object date}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one:
+            '${count} dose was due between ${date} and today. Nikki can add it as taken on time. Your supplies stay as they are.',
+        other:
+            '${count} doses were due between ${date} and today. Nikki can add them as taken on time. Your supplies stay as they are.',
+      );
+
+  /// en: '(one) {Titration, {count} step} (other) {Titration, {count} steps}'
+  String titrationSteps({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Titration, ${count} step',
+        other: 'Titration, ${count} steps',
+      );
+
+  /// en: '(one) {{count} week off} (other) {{count} weeks off}'
+  String weeksOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} week off',
+        other: '${count} weeks off',
+      );
+
+  /// en: '(one) {{count} week on} (other) {{count} weeks on}'
+  String weeksOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} week on',
+        other: '${count} weeks on',
       );
 }
 
@@ -2524,6 +2754,73 @@ extension on Translations {
           'compoundGlipizide' => 'Glipizide',
           'compoundGliclazide' => 'Gliclazide',
           'compoundGlibenclamide' => 'Glibenclamide',
+          'addBlock' => 'Add a block',
+          'addPastDoses' => 'Add as taken',
+          'addStep' => 'Add a step',
+          'amountIsInSteps' => 'The amounts are in the steps.',
+          'blockNumber' => ({required Object number}) => 'Block ${number}',
+          'blocksClash' => 'Two blocks have the same day and time.',
+          'breaks' => 'With breaks',
+          'breaksDescription' =>
+            'Weeks on, then weeks off, counted from the start date',
+          'bringBackSchedule' => 'Bring back',
+          'bringBackScheduleDescription' => 'It comes back paused.',
+          'comingDoses' => 'Coming doses',
+          'daysOff' => 'Days off',
+          'daysOn' => 'Days on',
+          'draw' => 'Draw',
+          'drawAmount' => ({required Object draw}) => 'Draw ${draw}',
+          'drawHint' => 'For example 50 units. Nikki shows it as you typed it.',
+          'emptyMeansAmount' => ({required Object amount}) =>
+              'Empty means ${amount}',
+          'endDate' => 'End date',
+          'endDateOpen' => 'Open',
+          'endDatePassed' => ({required Object date}) =>
+              'End date passed on ${date}',
+          'endSchedule' => 'End',
+          'endScheduleDescription' =>
+            'No more doses and reminders. You can bring it back later.',
+          'endedOn' => ({required Object date}) => 'Ended on ${date}',
+          'endsOn' => ({required Object date}) => 'Until ${date}',
+          'firstStepInWeekOne' => 'The first step starts in week 1.',
+          'fromWeek' => ({required Object week}) => 'From week ${week}',
+          'noComingDoses' => 'No dose is due.',
+          'noPastDoses' => 'No',
+          'pastDosesQuestion' => 'Add past doses?',
+          'pauseSchedule' => 'Pause',
+          'pauseScheduleDescription' =>
+            'No doses and no reminders until you resume.',
+          'pausedSince' => ({required Object date}) => 'Paused since ${date}',
+          'phaseStarts' => ({required Object date, required Object phase}) =>
+              'From ${date}: ${phase}',
+          'realignSchedule' => 'Realign',
+          'realignScheduleDescription' =>
+            'Choose the day from which the schedule counts. Past days stay as they were.',
+          'reason' => 'Reason',
+          'reminderOnly' => 'Reminder only',
+          'reminderOnlyDescription' => 'No amounts and no supply',
+          'resumeSchedule' => 'Resume',
+          'resumeScheduleDescription' =>
+            'Doses and reminders go on from today.',
+          'scheduleChanged' => 'Schedule changed',
+          'scheduleChanges' => 'Changes',
+          'scheduleFrequencyBlocks' => 'Weekday blocks',
+          'scheduleFrequencyBlocksDescription' =>
+            'Weekdays with their own times and amounts',
+          'scheduleFrequencyCycle' => 'Cycle',
+          'scheduleFrequencyCycleDescription' => 'Days on, then days off',
+          'scheduleFrequencyTitration' => 'Titration',
+          'scheduleFrequencyTitrationDescription' =>
+            'An amount that changes over the weeks',
+          'scheduleResumed' => 'Resumed',
+          'startWeek' => 'From week',
+          'startWeekTaken' => 'Another step starts in this week.',
+          'steps' => 'Steps',
+          'symptoms' => 'Symptoms',
+          'timeTaken' => 'This time is already in the list.',
+          'unitWeeks' => 'weeks',
+          'weeksOff' => 'Weeks off',
+          'weeksOn' => 'Weeks on',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -2698,6 +2995,45 @@ extension on Translations {
                 count,
                 one: 'piece',
                 other: 'pieces',
+              ),
+          'daysOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} day off',
+                other: '${count} days off',
+              ),
+          'daysOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} day on',
+                other: '${count} days on',
+              ),
+          'pastDosesExplanation' => (
+                  {required num count, required Object date}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one:
+                    '${count} dose was due between ${date} and today. Nikki can add it as taken on time. Your supplies stay as they are.',
+                other:
+                    '${count} doses were due between ${date} and today. Nikki can add them as taken on time. Your supplies stay as they are.',
+              ),
+          'titrationSteps' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Titration, ${count} step',
+                other: 'Titration, ${count} steps',
+              ),
+          'weeksOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} week off',
+                other: '${count} weeks off',
+              ),
+          'weeksOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} week on',
+                other: '${count} weeks on',
               ),
           _ => null,
         };

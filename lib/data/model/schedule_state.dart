@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+import 'package:mona/data/model/date.dart';
+
 /// @agent gemini-4-neon
 enum MealTiming {
   beforeMeal,
@@ -15,34 +18,53 @@ enum MealTiming {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class ScheduleState {
   final int scheduleId;
   final MealTiming? mealTiming;
+  final Date? endDate;
+  final bool reminderOnly;
+  final String? draw;
 
   const ScheduleState({
     required this.scheduleId,
     this.mealTiming,
+    this.endDate,
+    this.reminderOnly = false,
+    this.draw,
   });
 
-  bool get isEmpty => mealTiming == null;
+  bool get isEmpty =>
+      mealTiming == null && endDate == null && !reminderOnly && draw == null;
 
   ScheduleState copyWith({
-    MealTiming? mealTiming,
-    bool clearMealTiming = false,
+    ValueGetter<MealTiming?>? mealTiming,
+    ValueGetter<Date?>? endDate,
+    bool? reminderOnly,
+    ValueGetter<String?>? draw,
   }) =>
       ScheduleState(
         scheduleId: scheduleId,
-        mealTiming: clearMealTiming ? null : (mealTiming ?? this.mealTiming),
+        mealTiming: mealTiming == null ? this.mealTiming : mealTiming(),
+        endDate: endDate == null ? this.endDate : endDate(),
+        reminderOnly: reminderOnly ?? this.reminderOnly,
+        draw: draw == null ? this.draw : draw(),
       );
 
   Map<String, Object?> toMap() => {
         'id': scheduleId,
         'mealTiming': mealTiming?.name,
+        'endDate': endDate?.toString(),
+        'reminderOnly': reminderOnly ? 1 : 0,
+        'draw': draw,
       };
 
   factory ScheduleState.fromMap(Map<String, Object?> map) => ScheduleState(
         scheduleId: map['id'] as int,
         mealTiming: MealTiming.fromName(map['mealTiming'] as String?),
+        endDate: (map['endDate'] as String?)?.toDate,
+        reminderOnly: map['reminderOnly'] == 1,
+        draw: map['draw'] as String?,
       );
 
   @override
@@ -50,8 +72,12 @@ class ScheduleState {
       identical(this, other) ||
       other is ScheduleState &&
           other.scheduleId == scheduleId &&
-          other.mealTiming == mealTiming;
+          other.mealTiming == mealTiming &&
+          other.endDate == endDate &&
+          other.reminderOnly == reminderOnly &&
+          other.draw == draw;
 
   @override
-  int get hashCode => Object.hash(scheduleId, mealTiming);
+  int get hashCode =>
+      Object.hash(scheduleId, mealTiming, endDate, reminderOnly, draw);
 }

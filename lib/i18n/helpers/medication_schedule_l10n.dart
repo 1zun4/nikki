@@ -17,31 +17,48 @@ extension MedicationScheduleL10n on MedicationSchedule {
       '${molecule.localizedNameWithEster(ester)} • '
       '${administrationRoute.localizedName}';
 
+  String get localizedFrequency => scheduling.localizedFrequency;
+
+  String get localizedSummaryWithFrequency =>
+      '$localizedSummary\n$localizedFrequency';
+}
+
+/// @agent claude-opus-5-6
+extension SchedulingStrategyL10n on SchedulingStrategy {
   String get localizedFrequency {
-    return switch (scheduling) {
+    return switch (this) {
       IntervalDaysSchedule(intervalDays: final n) =>
         t.scheduleFrequencyEveryNDays(count: n),
       DynamicIntervalSchedule(intervalDays: final n) =>
         t.scheduleFrequencyEveryNDays(count: n),
       DailySchedule _ => t.scheduleFrequencyEveryNDays(count: 1),
-      WeeklySchedule s => () {
-          if (s.daysOfWeek.length == 7) {
-            return t.scheduleFrequencyEveryNDays(count: 1);
-          }
-          final formatter = DateFormat.E(
-              intlSafeLanguageTag(LocaleSettings.currentLocale.languageTag));
-          final days = s.daysOfWeek
-              .map((d) => formatter.format(DateTime(2024, 1, d)))
-              .join(', ');
-          return days[0].toUpperCase() + days.substring(1);
-        }(),
+      WeeklySchedule(:final daysOfWeek) => localizedWeekdays(daysOfWeek),
       MonthlySchedule(:final dayOfMonth, :final intervalMonths) =>
         t.scheduleFrequencyOnDayEveryNMonths(
             count: intervalMonths, day: dayOfMonth),
       AsNeededSchedule _ => t.scheduleFrequencyAsNeeded,
+      CycleSchedule(:final daysOn, :final daysOff) =>
+        '${t.daysOnCount(count: daysOn)}, ${t.daysOffCount(count: daysOff)}',
+      BlocksSchedule(:final blocks) => blocks
+          .map((block) => localizedWeekdays(block.daysOfWeek))
+          .toSet()
+          .join(' • '),
+      TitrationSchedule(:final steps) => t.titrationSteps(count: steps.length),
+      WashoutSchedule(:final weeksOn, :final weeksOff, :final scheduling) => [
+          scheduling.localizedFrequency,
+          '${t.weeksOnCount(count: weeksOn)}, '
+              '${t.weeksOffCount(count: weeksOff)}',
+        ].join(' • '),
     };
   }
+}
 
-  String get localizedSummaryWithFrequency =>
-      '$localizedSummary\n$localizedFrequency';
+/// @agent claude-opus-5-6
+String localizedWeekdays(List<int> daysOfWeek) {
+  if (daysOfWeek.length == 7) return t.scheduleFrequencyEveryNDays(count: 1);
+  final formatter = DateFormat.E(
+      intlSafeLanguageTag(LocaleSettings.currentLocale.languageTag));
+  final days =
+      daysOfWeek.map((d) => formatter.format(DateTime(2024, 1, d))).join(', ');
+  return days[0].toUpperCase() + days.substring(1);
 }

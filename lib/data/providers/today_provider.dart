@@ -8,12 +8,16 @@ import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mona/data/model/date.dart';
 
+/// @agent claude-opus-5-6
 class TodayProvider extends ChangeNotifier with WidgetsBindingObserver {
   Date _today = Date.today();
   Timer? _dayChangeTimer;
 
-  TodayProvider() {
+  final Listenable? _dayStart;
+
+  TodayProvider({Listenable? dayStart}) : _dayStart = dayStart {
     WidgetsBinding.instance.addObserver(this);
+    _dayStart?.addListener(_restart);
     _scheduleDayChange();
   }
 
@@ -22,11 +26,15 @@ class TodayProvider extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _refresh();
-      _scheduleDayChange();
+      _restart();
     } else if (state == AppLifecycleState.paused) {
       _dayChangeTimer?.cancel();
     }
+  }
+
+  void _restart() {
+    _refresh();
+    _scheduleDayChange();
   }
 
   void _refresh() {
@@ -42,10 +50,7 @@ class TodayProvider extends ChangeNotifier with WidgetsBindingObserver {
     final now = clock.now();
     final delay = _nextDayChange(now).difference(now) +
         const Duration(seconds: 1); // 1 second of slack to avoid race condition
-    _dayChangeTimer = Timer(delay, () {
-      _refresh();
-      _scheduleDayChange();
-    });
+    _dayChangeTimer = Timer(delay, _restart);
   }
 
   DateTime _nextDayChange(DateTime now) {
@@ -61,6 +66,7 @@ class TodayProvider extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void dispose() {
     _dayChangeTimer?.cancel();
+    _dayStart?.removeListener(_restart);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

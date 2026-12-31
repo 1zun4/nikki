@@ -7,6 +7,13 @@ const Map<String, List<String>> nikkiSteps = {
   'supply adjustments': [_createSupplyAdjustments],
   'compounds': [_createCompounds],
   'schedule states': [_createScheduleStates],
+  'schedule changes': [
+    'ALTER TABLE nikki_schedule_states ADD COLUMN endDate TEXT',
+    'ALTER TABLE nikki_schedule_states '
+        'ADD COLUMN reminderOnly INTEGER NOT NULL DEFAULT 0',
+    'ALTER TABLE nikki_schedule_states ADD COLUMN draw TEXT',
+    _createScheduleChanges,
+  ],
 };
 
 const _createPeople = '''
@@ -86,6 +93,23 @@ const _createScheduleStates = '''
       id INTEGER PRIMARY KEY,
       mealTiming TEXT,
       FOREIGN KEY (id) REFERENCES medication_schedules(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createScheduleChanges = '''
+    CREATE TABLE nikki_schedule_changes(
+      id INTEGER PRIMARY KEY,
+      scheduleId INTEGER NOT NULL,
+      dateTime TEXT NOT NULL,
+      date TEXT NOT NULL,
+      status TEXT NOT NULL,
+      startDate TEXT NOT NULL,
+      endDate TEXT,
+      dose TEXT NOT NULL,
+      scheduling TEXT NOT NULL,
+      reason TEXT,
+      symptoms TEXT,
+      FOREIGN KEY (scheduleId) REFERENCES medication_schedules(id) ON DELETE CASCADE
     )
     ''';
 

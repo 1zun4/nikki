@@ -10,6 +10,7 @@ import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 
 const swallowedAlongsideTag = 'swallowed';
@@ -129,6 +130,7 @@ List<Fact> factsForBloodTest({
   required Iterable<MedicationSchedule> schedules,
   Iterable<MedicationIntake> intakes = const [],
   required Compound? Function(Molecule) compoundFor,
+  Regimen Function(MedicationSchedule) regimenOf = Regimen.new,
 }) {
   final windowStart = testLocalDateTime.subtract(const Duration(days: 7));
   final hasBiotinIntake = intakes.any((intake) {
@@ -148,7 +150,7 @@ List<Fact> factsForBloodTest({
           return false;
         }
         return _hasDueTimeInWindow(
-          schedule,
+          regimenOf(schedule),
           windowStart: windowStart,
           windowEnd: testLocalDateTime,
           intakes: intakes,
@@ -165,16 +167,29 @@ List<Fact> factsForBloodTest({
 
 /// @agent claude-opus-5-6
 bool _hasDueTimeInWindow(
-  MedicationSchedule schedule, {
+  Regimen regimen, {
   required DateTime windowStart,
   required DateTime windowEnd,
   required Iterable<MedicationIntake> intakes,
 }) {
+  final schedule = regimen.schedule;
+  final firstDay = windowStart.toDate;
+  final lastDay = windowEnd.toDate;
+  if (schedule.scheduling is DatedSchedule) {
+    return regimen
+        .dosesBetween(firstDay, lastDay.add(const Duration(days: 1)))
+        .map((due) => due.$1
+            .toDateTimeAt(due.$2.time ?? const TimeOfDay(hour: 12, minute: 0)))
+        .any((due) => !due.isBefore(windowStart) && !due.isAfter(windowEnd));
+  }
   final start = schedule.startDate;
   final (dates, times) = withClock(
     Clock.fixed(windowStart),
     () => switch (schedule.scheduling) {
-      AsNeededSchedule() => (const <Date>[], const <TimeOfDay>[]),
+      AsNeededSchedule() || DatedSchedule() => (
+          const <Date>[],
+          const <TimeOfDay>[]
+        ),
       final DailySchedule daily => (
           daily.getNextDates(start, 9),
           daily.intakeTimes,
@@ -210,12 +225,10 @@ bool _hasDueTimeInWindow(
         ),
     },
   );
-  final firstDay = windowStart.toDate;
-  final lastDay = windowEnd.toDate;
-  return dates.any(
-    (date) => times.isEmpty
-        ? !date.isBefore(firstDay) && !date.isAfter(lastDay)
-        : times.map(date.toDateTimeAt).any(
-            (due) => !due.isBefore(windowStart) && !due.isAfter(windowEnd)),
-  );
+  return dates.where(regimen.isPlannedOn).any(
+        (date) => times.isEmpty
+            ? !date.isBefore(firstDay) && !date.isAfter(lastDay)
+            : times.map(date.toDateTimeAt).any(
+                (due) => !due.isBefore(windowStart) && !due.isAfter(windowEnd)),
+      );
 }

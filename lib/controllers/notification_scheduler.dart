@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
@@ -12,16 +13,22 @@ import 'package:mona/data/model/planned_notification.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 
-int _notificationIdFor(int scheduleId, DateTime dateTime) {
-  return Object.hash(scheduleId, dateTime.millisecondsSinceEpoch) & 0x7fffffff;
+/// @agent claude-opus-5-6
+int _notificationIdFor(PlannedNotification plan) {
+  final PlannedNotification(:schedule, :dateTime, :startsPhase) = plan;
+  final hash = Object.hash(schedule.id, dateTime.millisecondsSinceEpoch);
+  return (startsPhase == null ? hash : Object.hash(hash, 'phase')) & 0x7fffffff;
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class NotificationScheduler {
   static int get maxScheduled => isIOS ? 64 : 200;
 
@@ -71,16 +78,19 @@ class NotificationScheduler {
     final plans = planner.planNotifications(maxScheduled: maxScheduled);
     final desired = <int, _DesiredNotification>{};
     for (final plan in plans) {
-      final id = _notificationIdFor(plan.schedule.id, plan.dateTime);
-      final canQuickTake = MedicationIntakeManager.routeAllowsQuickTake(
-        plan.schedule.administrationRoute,
-      );
+      final id = _notificationIdFor(plan);
+      final canQuickTake = plan.startsPhase == null &&
+          ((scheduleStateProvider?.stateOf(plan.schedule.id)?.reminderOnly ??
+                  false) ||
+              MedicationIntakeManager.routeAllowsQuickTake(
+                plan.schedule.administrationRoute,
+              ));
       final title = t.notificationMedicationReminderTitle(
         scheduleName: plan.schedule.name,
       );
       final body = _body(plan, localeName);
       final scheduledDate = plan.scheduledDate ?? plan.dateTime.toDate;
-      final slotTime = plan.schedule.scheduling is DailySchedule
+      final slotTime = plan.schedule.scheduling.hasSlots
           ? (plan.scheduledTime ?? TimeOfDay.fromDateTime(plan.dateTime))
           : null;
       final justTakenLabel = canQuickTake ? t.justTaken : null;
@@ -91,6 +101,7 @@ class NotificationScheduler {
         slotTime: slotTime,
         showJustTakenAction: canQuickTake,
         justTakenLabel: justTakenLabel,
+        isAnnouncement: plan.startsPhase != null,
       );
       desired[id] = _DesiredNotification(
         id: id,
@@ -136,6 +147,7 @@ class NotificationScheduler {
         slotTime: item.slotTime,
         showJustTakenAction: item.showJustTakenAction,
         justTakenLabel: item.justTakenLabel,
+        isAnnouncement: item.plan.startsPhase != null,
         androidScheduleMode: mode,
       );
     }
@@ -150,8 +162,18 @@ class NotificationScheduler {
       pending.payload == desired.payload;
 
   String _body(PlannedNotification plan, String localeName) {
-    final base = switch (plan.schedule.scheduling) {
-      DailySchedule() => t.notificationMedicationReminderBodyTime(
+    final schedule = plan.schedule;
+    if (plan.startsPhase case final phase?) {
+      return t.phaseStarts(
+        date: DateFormat.MMMMEEEEd(localeName)
+            .format(plan.scheduledDate!.toDateTime()),
+        phase: phase.localizedFor(schedule),
+      );
+    }
+    final base = switch (schedule.scheduling) {
+      DailySchedule() ||
+      DatedSchedule() =>
+        t.notificationMedicationReminderBodyTime(
           time: DateFormat.Hm(localeName).format(plan.dateTime),
         ),
       WeeklySchedule() => t.notificationMedicationReminderBodyWeekday(
@@ -165,9 +187,13 @@ class NotificationScheduler {
           date: DateFormat.MMMMd(localeName).format(plan.dateTime),
         ),
     };
-    final mealTiming = scheduleStateProvider?.mealTimingOf(plan.schedule.id);
-    if (mealTiming == null) return base;
-    return '$base • ${mealTiming.localizedName}';
+    final mealTiming = scheduleStateProvider?.mealTimingOf(schedule.id);
+    return [
+      base,
+      if (schedule.scheduling is DatedSchedule && plan.dose != Decimal.zero)
+        schedule.molecule.localizedAmount(plan.dose!, schedule.dosingBasis),
+      if (mealTiming != null) mealTiming.localizedName,
+    ].join(' • ');
   }
 }
 

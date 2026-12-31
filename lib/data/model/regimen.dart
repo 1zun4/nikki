@@ -1,0 +1,151 @@
+import 'package:collection/collection.dart';
+import 'package:decimal/decimal.dart';
+import 'package:flutter/material.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/schedule_change.dart';
+import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
+
+const _day = Duration(days: 1);
+const _searchedDays = 1100;
+
+/// @agent claude-opus-5-6
+typedef Rule = ({
+  SchedulingStrategy scheduling,
+  Date startDate,
+  Date? endDate,
+  Decimal dose,
+  String? draw,
+});
+
+/// @agent claude-opus-5-6
+@immutable
+class Regimen {
+  final MedicationSchedule schedule;
+  final ScheduleState state;
+  final List<ScheduleChange> changes;
+
+  Regimen(this.schedule, {ScheduleState? state, this.changes = const []})
+      : state = state ?? ScheduleState(scheduleId: schedule.id);
+
+  RegimenStatus get status =>
+      changes.lastOrNull?.status ?? RegimenStatus.active;
+
+  bool get isOver => state.endDate?.isBeforeToday ?? false;
+
+  bool get isRunning => status == RegimenStatus.active && !isOver;
+
+  Date? get statusSince => status == RegimenStatus.active
+      ? null
+      : changes.reversed.takeWhile((it) => it.status == status).last.date;
+
+  RegimenStatus statusOn(Date date) =>
+      changes.lastWhereOrNull((it) => !it.date.isAfter(date))?.status ??
+      RegimenStatus.active;
+
+  Rule ruleOn(Date date) =>
+      switch (changes.firstWhereOrNull((it) => it.date.isAfter(date))) {
+        final old? => (
+            scheduling: old.scheduling,
+            startDate: old.startDate,
+            endDate: old.endDate,
+            dose: old.dose,
+            draw: null,
+          ),
+        null => (
+            scheduling: schedule.scheduling,
+            startDate: schedule.startDate,
+            endDate: state.endDate,
+            dose: schedule.dose,
+            draw: state.draw,
+          ),
+      };
+
+  bool isPlannedOn(Date date) =>
+      statusOn(date) == RegimenStatus.active &&
+      !(ruleOn(date).endDate?.isBefore(date) ?? false);
+
+  List<DueDose> dosesOn(Date date) =>
+      isPlannedOn(date) ? _dosesBy(ruleOn(date), date) : const [];
+
+  List<Phase> phasesOn(Date date) => isPlannedOn(date)
+      ? ruleOn(date)
+          .scheduling
+          .phasesOn(date, startDate: ruleOn(date).startDate)
+      : const [];
+
+  List<DueDose> _dosesBy(Rule rule, Date date) => [
+        for (final due in rule.scheduling.dosesOn(
+          date,
+          startDate: rule.startDate,
+          dose: rule.dose,
+          draw: rule.draw,
+        ))
+          state.reminderOnly
+              ? (time: due.time, dose: Decimal.zero, draw: null)
+              : due,
+      ];
+
+  Iterable<(Date, DueDose)> dosesBetween(Date from, Date before) sync* {
+    for (var day = from; day.isBefore(before); day = day.add(_day)) {
+      for (final due in dosesOn(day)) {
+        yield (day, due);
+      }
+    }
+  }
+
+  Date? nextDateFrom(Date date) {
+    final start = schedule.startDate;
+    return _search(
+      date.isBefore(start) && changes.isEmpty ? start : date,
+      _day,
+      dosesOn,
+    );
+  }
+
+  Date? lastDateBefore(Date date) =>
+      _search(date.subtract(_day), -_day, dosesOn);
+
+  bool wasStoppedAfter(Date date) => changes
+      .any((it) => it.status != RegimenStatus.active && it.date.isAfter(date));
+
+  Date? _search(
+      Date from, Duration step, List<DueDose> Function(Date date) dosesOn) {
+    final first = [
+      schedule.startDate,
+      for (final change in changes) change.startDate,
+    ].reduce((a, b) => a.isBefore(b) ? a : b);
+    var day = from;
+    for (var i = 0; i < _searchedDays; i++) {
+      if (step.isNegative && day.isBefore(first)) return null;
+      if (dosesOn(day).isNotEmpty) return day;
+      day = day.add(step);
+    }
+    return null;
+  }
+
+  DueDose doseOn(Date date, {TimeOfDay? time}) {
+    final rule = ruleOn(date);
+    List<DueDose> dosesOn(Date day) => _dosesBy(rule, day);
+    final day = _search(date, -_day, dosesOn) ?? _search(date, _day, dosesOn);
+    if (day == null) {
+      return (
+        time: null,
+        dose: state.reminderOnly ? Decimal.zero : rule.dose,
+        draw: state.reminderOnly ? null : rule.draw,
+      );
+    }
+    final doses = dosesOn(day);
+    if (day != date || time == null) {
+      return day.isBefore(date) ? doses.last : doses.first;
+    }
+    final moment = date.toDateTimeAt(time);
+    return minBy(
+      doses,
+      (due) => due.time == null
+          ? Duration.zero
+          : date.toDateTimeAt(due.time!).difference(moment).abs(),
+    )!;
+  }
+}

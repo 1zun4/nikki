@@ -1147,6 +1147,132 @@ class TranslationsDe extends Translations
   @override
   String get compoundGlibenclamide => 'Glibenclamid';
   @override
+  String get addBlock => 'Block hinzufügen';
+  @override
+  String get addPastDoses => 'Als genommen eintragen';
+  @override
+  String get addStep => 'Schritt hinzufügen';
+  @override
+  String get amountIsInSteps => 'Die Mengen stehen in den Schritten.';
+  @override
+  String blockNumber({required Object number}) => 'Block ${number}';
+  @override
+  String get blocksClash =>
+      'Zwei Blöcke haben denselben Tag und dieselbe Uhrzeit.';
+  @override
+  String get breaks => 'Mit Pausen';
+  @override
+  String get breaksDescription =>
+      'Erst Wochen mit Einnahme, dann Wochen Pause, ab dem Startdatum gezählt';
+  @override
+  String get bringBackSchedule => 'Zurückholen';
+  @override
+  String get bringBackScheduleDescription =>
+      'Der Zeitplan kommt pausiert zurück.';
+  @override
+  String get comingDoses => 'Nächste Einnahmen';
+  @override
+  String get daysOff => 'Tage Pause';
+  @override
+  String get daysOn => 'Tage mit Einnahme';
+  @override
+  String get draw => 'Aufziehen';
+  @override
+  String drawAmount({required Object draw}) => '${draw} aufziehen';
+  @override
+  String get drawHint =>
+      'Zum Beispiel 50 Einheiten. Nikki zeigt es so, wie du es eintippst.';
+  @override
+  String emptyMeansAmount({required Object amount}) => 'Leer heißt ${amount}';
+  @override
+  String get endDate => 'Enddatum';
+  @override
+  String get endDateOpen => 'Offen';
+  @override
+  String endDatePassed({required Object date}) => 'Enddatum war am ${date}';
+  @override
+  String get endSchedule => 'Beenden';
+  @override
+  String get endScheduleDescription =>
+      'Keine Einnahmen und Erinnerungen mehr. Du kannst den Zeitplan später zurückholen.';
+  @override
+  String endedOn({required Object date}) => 'Beendet am ${date}';
+  @override
+  String endsOn({required Object date}) => 'Bis ${date}';
+  @override
+  String get firstStepInWeekOne => 'Der erste Schritt beginnt in Woche 1.';
+  @override
+  String fromWeek({required Object week}) => 'Ab Woche ${week}';
+  @override
+  String get noComingDoses => 'Keine Einnahme steht an.';
+  @override
+  String get noPastDoses => 'Nein';
+  @override
+  String get pastDosesQuestion => 'Vergangene Einnahmen eintragen?';
+  @override
+  String get pauseSchedule => 'Pausieren';
+  @override
+  String get pauseScheduleDescription =>
+      'Keine Einnahmen und Erinnerungen, bis du fortsetzt.';
+  @override
+  String pausedSince({required Object date}) => 'Pausiert seit ${date}';
+  @override
+  String phaseStarts({required Object date, required Object phase}) =>
+      'Ab ${date}: ${phase}';
+  @override
+  String get realignSchedule => 'Neu ausrichten';
+  @override
+  String get realignScheduleDescription =>
+      'Wähle den Tag, ab dem der Zeitplan zählt. Vergangene Tage bleiben, wie sie waren.';
+  @override
+  String get reason => 'Grund';
+  @override
+  String get reminderOnly => 'Nur erinnern';
+  @override
+  String get reminderOnlyDescription => 'Ohne Mengen und Vorrat';
+  @override
+  String get resumeSchedule => 'Fortsetzen';
+  @override
+  String get resumeScheduleDescription =>
+      'Einnahmen und Erinnerungen gehen ab heute weiter.';
+  @override
+  String get scheduleChanged => 'Zeitplan geändert';
+  @override
+  String get scheduleChanges => 'Änderungen';
+  @override
+  String get scheduleFrequencyBlocks => 'Wochentag-Blöcke';
+  @override
+  String get scheduleFrequencyBlocksDescription =>
+      'Wochentage mit eigenen Zeiten und Mengen';
+  @override
+  String get scheduleFrequencyCycle => 'Zyklus';
+  @override
+  String get scheduleFrequencyCycleDescription =>
+      'Tage mit Einnahme, dann Tage Pause';
+  @override
+  String get scheduleFrequencyTitration => 'Titration';
+  @override
+  String get scheduleFrequencyTitrationDescription =>
+      'Eine Menge, die sich über die Wochen ändert';
+  @override
+  String get scheduleResumed => 'Fortgesetzt';
+  @override
+  String get startWeek => 'Ab Woche';
+  @override
+  String get startWeekTaken => 'In dieser Woche beginnt schon ein Schritt.';
+  @override
+  String get steps => 'Schritte';
+  @override
+  String get symptoms => 'Symptome';
+  @override
+  String get timeTaken => 'Diese Uhrzeit steht schon in der Liste.';
+  @override
+  String get unitWeeks => 'Wochen';
+  @override
+  String get weeksOff => 'Wochen Pause';
+  @override
+  String get weeksOn => 'Wochen mit Einnahme';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1349,6 +1475,50 @@ class TranslationsDe extends Translations
         count,
         one: 'Stück',
         other: 'Stück',
+      );
+  @override
+  String daysOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag Pause',
+        other: '${count} Tage Pause',
+      );
+  @override
+  String daysOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag Einnahme',
+        other: '${count} Tage Einnahme',
+      );
+  @override
+  String pastDosesExplanation({required num count, required Object date}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            '${count} Einnahme war zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+        other:
+            '${count} Einnahmen waren zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+      );
+  @override
+  String titrationSteps({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Titration, ${count} Schritt',
+        other: 'Titration, ${count} Schritte',
+      );
+  @override
+  String weeksOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Woche Pause',
+        other: '${count} Wochen Pause',
+      );
+  @override
+  String weeksOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Woche Einnahme',
+        other: '${count} Wochen Einnahme',
       );
 }
 
@@ -1966,6 +2136,80 @@ extension on TranslationsDe {
           'compoundGlipizide' => 'Glipizid',
           'compoundGliclazide' => 'Gliclazid',
           'compoundGlibenclamide' => 'Glibenclamid',
+          'addBlock' => 'Block hinzufügen',
+          'addPastDoses' => 'Als genommen eintragen',
+          'addStep' => 'Schritt hinzufügen',
+          'amountIsInSteps' => 'Die Mengen stehen in den Schritten.',
+          'blockNumber' => ({required Object number}) => 'Block ${number}',
+          'blocksClash' =>
+            'Zwei Blöcke haben denselben Tag und dieselbe Uhrzeit.',
+          'breaks' => 'Mit Pausen',
+          'breaksDescription' =>
+            'Erst Wochen mit Einnahme, dann Wochen Pause, ab dem Startdatum gezählt',
+          'bringBackSchedule' => 'Zurückholen',
+          'bringBackScheduleDescription' =>
+            'Der Zeitplan kommt pausiert zurück.',
+          'comingDoses' => 'Nächste Einnahmen',
+          'daysOff' => 'Tage Pause',
+          'daysOn' => 'Tage mit Einnahme',
+          'draw' => 'Aufziehen',
+          'drawAmount' => ({required Object draw}) => '${draw} aufziehen',
+          'drawHint' =>
+            'Zum Beispiel 50 Einheiten. Nikki zeigt es so, wie du es eintippst.',
+          'emptyMeansAmount' => ({required Object amount}) =>
+              'Leer heißt ${amount}',
+          'endDate' => 'Enddatum',
+          _ => null,
+        } ??
+        switch (path) {
+          'endDateOpen' => 'Offen',
+          'endDatePassed' => ({required Object date}) =>
+              'Enddatum war am ${date}',
+          'endSchedule' => 'Beenden',
+          'endScheduleDescription' =>
+            'Keine Einnahmen und Erinnerungen mehr. Du kannst den Zeitplan später zurückholen.',
+          'endedOn' => ({required Object date}) => 'Beendet am ${date}',
+          'endsOn' => ({required Object date}) => 'Bis ${date}',
+          'firstStepInWeekOne' => 'Der erste Schritt beginnt in Woche 1.',
+          'fromWeek' => ({required Object week}) => 'Ab Woche ${week}',
+          'noComingDoses' => 'Keine Einnahme steht an.',
+          'noPastDoses' => 'Nein',
+          'pastDosesQuestion' => 'Vergangene Einnahmen eintragen?',
+          'pauseSchedule' => 'Pausieren',
+          'pauseScheduleDescription' =>
+            'Keine Einnahmen und Erinnerungen, bis du fortsetzt.',
+          'pausedSince' => ({required Object date}) => 'Pausiert seit ${date}',
+          'phaseStarts' => ({required Object date, required Object phase}) =>
+              'Ab ${date}: ${phase}',
+          'realignSchedule' => 'Neu ausrichten',
+          'realignScheduleDescription' =>
+            'Wähle den Tag, ab dem der Zeitplan zählt. Vergangene Tage bleiben, wie sie waren.',
+          'reason' => 'Grund',
+          'reminderOnly' => 'Nur erinnern',
+          'reminderOnlyDescription' => 'Ohne Mengen und Vorrat',
+          'resumeSchedule' => 'Fortsetzen',
+          'resumeScheduleDescription' =>
+            'Einnahmen und Erinnerungen gehen ab heute weiter.',
+          'scheduleChanged' => 'Zeitplan geändert',
+          'scheduleChanges' => 'Änderungen',
+          'scheduleFrequencyBlocks' => 'Wochentag-Blöcke',
+          'scheduleFrequencyBlocksDescription' =>
+            'Wochentage mit eigenen Zeiten und Mengen',
+          'scheduleFrequencyCycle' => 'Zyklus',
+          'scheduleFrequencyCycleDescription' =>
+            'Tage mit Einnahme, dann Tage Pause',
+          'scheduleFrequencyTitration' => 'Titration',
+          'scheduleFrequencyTitrationDescription' =>
+            'Eine Menge, die sich über die Wochen ändert',
+          'scheduleResumed' => 'Fortgesetzt',
+          'startWeek' => 'Ab Woche',
+          'startWeekTaken' => 'In dieser Woche beginnt schon ein Schritt.',
+          'steps' => 'Schritte',
+          'symptoms' => 'Symptome',
+          'timeTaken' => 'Diese Uhrzeit steht schon in der Liste.',
+          'unitWeeks' => 'Wochen',
+          'weeksOff' => 'Wochen Pause',
+          'weeksOn' => 'Wochen mit Einnahme',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2075,9 +2319,6 @@ extension on TranslationsDe {
                 one: 'Tag ${day}, jeden Monat',
                 other: 'Tag ${day}, alle ${count} Monate',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'onHrtForDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2143,6 +2384,45 @@ extension on TranslationsDe {
                 count,
                 one: 'Stück',
                 other: 'Stück',
+              ),
+          'daysOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag Pause',
+                other: '${count} Tage Pause',
+              ),
+          'daysOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag Einnahme',
+                other: '${count} Tage Einnahme',
+              ),
+          'pastDosesExplanation' => (
+                  {required num count, required Object date}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    '${count} Einnahme war zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+                other:
+                    '${count} Einnahmen waren zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+              ),
+          'titrationSteps' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Titration, ${count} Schritt',
+                other: 'Titration, ${count} Schritte',
+              ),
+          'weeksOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Woche Pause',
+                other: '${count} Wochen Pause',
+              ),
+          'weeksOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Woche Einnahme',
+                other: '${count} Wochen Einnahme',
               ),
           _ => null,
         };

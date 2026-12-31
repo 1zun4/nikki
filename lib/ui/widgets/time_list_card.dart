@@ -8,8 +8,10 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
+/// @agent claude-opus-5-6
 class TimeListCard extends StatelessWidget {
   final List<TimeOfDay> times;
+  final List<String?>? details;
   final IconData rowIcon;
   final String addLabel;
   final VoidCallback onAdd;
@@ -21,6 +23,7 @@ class TimeListCard extends StatelessWidget {
   const TimeListCard({
     super.key,
     required this.times,
+    this.details,
     required this.rowIcon,
     required this.addLabel,
     required this.onAdd,
@@ -44,6 +47,7 @@ class TimeListCard extends StatelessWidget {
           TappableListTile(
             leading: Icon(rowIcon),
             title: times[i].format(context),
+            subtitle: details?[i],
             onTap: () => onEdit(i),
             trailing: IconButton(
               icon: const Icon(Symbols.delete_outline_rounded),

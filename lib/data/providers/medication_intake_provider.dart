@@ -90,6 +90,12 @@ class MedicationIntakeProvider extends ChangeNotifier {
     await fetchIntakes();
   }
 
+  /// @agent claude-opus-5-6
+  Future<void> addAll(List<MedicationIntake> intakes) async {
+    await repository.insertAll(intakes);
+    await fetchIntakes();
+  }
+
   Future<void> updateIntake(MedicationIntake intake) async {
     await repository.update(intake, intake.id);
     await fetchIntakes();

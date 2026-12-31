@@ -25,6 +25,7 @@ typedef NotificationPayload = ({
 });
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class NotificationService {
   @visibleForTesting
   static FlutterLocalNotificationsPlugin Function()? createPlugin =
@@ -104,6 +105,7 @@ class NotificationService {
   static const _slotTimeKey = 'slotTime';
   static const _showJustTakenKey = 'showJustTaken';
   static const _justTakenLabelKey = 'justTakenLabel';
+  static const _isAnnouncementKey = 'isAnnouncement';
   static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
   String encodePayload({
@@ -113,6 +115,7 @@ class NotificationService {
     TimeOfDay? slotTime,
     bool showJustTakenAction = false,
     String? justTakenLabel,
+    bool isAnnouncement = false,
   }) =>
       jsonEncode({
         _scheduleIdKey: scheduleId,
@@ -123,6 +126,7 @@ class NotificationService {
         if (showJustTakenAction) _showJustTakenKey: true,
         if (showJustTakenAction && justTakenLabel != null)
           _justTakenLabelKey: justTakenLabel,
+        if (isAnnouncement) _isAnnouncementKey: true,
       });
 
   NotificationPayload? _decodePayload(String? raw, {int? notificationId}) {
@@ -134,7 +138,7 @@ class NotificationService {
     } catch (_) {
       return null;
     }
-    if (decoded is! Map) return null;
+    if (decoded is! Map || decoded[_isAnnouncementKey] == true) return null;
     final scheduleId = decoded[_scheduleIdKey];
     final scheduledTime =
         (decoded[_scheduledTimeKey] as String?)?.toDateTimeOrNull;
@@ -267,6 +271,7 @@ class NotificationService {
     TimeOfDay? slotTime,
     bool showJustTakenAction = false,
     String? justTakenLabel,
+    bool isAnnouncement = false,
     AndroidScheduleMode? androidScheduleMode,
   }) async {
     final payload = encodePayload(
@@ -276,6 +281,7 @@ class NotificationService {
       slotTime: slotTime,
       showJustTakenAction: showJustTakenAction,
       justTakenLabel: justTakenLabel,
+      isAnnouncement: isAnnouncement,
     );
     final dateTime = tz.TZDateTime(
         tz.local,

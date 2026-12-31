@@ -3,6 +3,7 @@ import 'dart:ui' show IsolateNameServer;
 
 import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
@@ -19,6 +20,7 @@ import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/util/ids.dart';
@@ -243,6 +245,7 @@ class ReminderDrainResult {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 Future<ReminderDrainResult> drainReminderNotes({
   required MedicationScheduleProvider scheduleProvider,
   required MedicationIntakeManager intakeManager,
@@ -293,15 +296,18 @@ Future<ReminderDrainResult> drainReminderNotes({
         ownerRows.isEmpty ? yourself : ownerRows.first['person'] as int;
 
     final date = note.scheduledDate ?? note.scheduledTime.toDate;
-    final time = schedule.scheduling is DailySchedule
+    final time = schedule.scheduling.hasSlots
         ? (note.slotTime ?? TimeOfDay.fromDateTime(note.scheduledTime))
         : null;
 
     if (note.kind != ReminderNoteKind.taken) continue;
+    final regimen = await readRegimen(database, schedule);
+    final dose = regimen.doseOn(date, time: time).dose;
 
     if (owner == selectedPerson) {
       final result = await intakeManager.quickTake(
         schedule: schedule,
+        dose: dose,
         scheduledDate: date,
         scheduledTime: time,
         takenDateTime: note.tappedAtUtc,
@@ -336,6 +342,7 @@ Future<ReminderDrainResult> drainReminderNotes({
       final outcome = await _logForOtherOwner(
         db: database,
         schedule: schedule,
+        dose: dose,
         owner: owner,
         scheduledDate: date,
         scheduledTime: time,
@@ -365,6 +372,7 @@ enum _OtherOwnerOutcome { logged, alreadyLogged, keepForOwner }
 Future<_OtherOwnerOutcome> _logForOtherOwner({
   required Database db,
   required MedicationSchedule schedule,
+  required Decimal dose,
   required int owner,
   required Date scheduledDate,
   required TimeOfDay? scheduledTime,
@@ -383,7 +391,7 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   final taken = intakes.where((i) => i.isTaken).toList()
     ..sort((a, b) => b.takenDateTime!.compareTo(a.takenDateTime!));
 
-  if (schedule.scheduling is DailySchedule) {
+  if (schedule.scheduling.hasSlots) {
     final slotLogged = taken.any(
       (i) =>
           i.scheduledDate == scheduledDate && i.scheduledTime == scheduledTime,
@@ -406,9 +414,11 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     if (already) return _OtherOwnerOutcome.alreadyLogged;
   }
 
-  if (!MedicationIntakeManager.routeAllowsQuickTake(
-    schedule.administrationRoute,
-  )) {
+  final isMeasured = dose > Decimal.zero;
+  if (isMeasured &&
+      !MedicationIntakeManager.routeAllowsQuickTake(
+        schedule.administrationRoute,
+      )) {
     return _OtherOwnerOutcome.keepForOwner;
   }
 
@@ -420,7 +430,7 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     for (final row in supplyRows)
       SupplyItemMapper.fromMap(Map<String, dynamic>.from(row)),
   ];
-  final options = supplies
+  final options = (isMeasured ? supplies : const <SupplyItem>[])
       .whereType<MedicationSupplyItem>()
       .where(
         (item) =>
@@ -443,12 +453,14 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     }
   }
   suggested ??= options.firstOrNull;
-  if (suggested != null && !suggested.canUseDose(schedule.dose)) {
+  if (suggested != null && !suggested.canUseDose(dose)) {
     return _OtherOwnerOutcome.keepForOwner;
   }
 
   final supplyById = {for (final item in supplies) item.id: item};
-  final consumableIds = lastIntake?.consumableSupplyItemIds ?? const <int>[];
+  final consumableIds = isMeasured
+      ? lastIntake?.consumableSupplyItemIds ?? const <int>[]
+      : const <int>[];
   final consumables = [
     for (final id in consumableIds)
       if (supplyById[id] case final ConsumableSupplyItem item) item,
@@ -462,7 +474,7 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   final timezone = await FlutterTimezone.getLocalTimezone();
   final intake = MedicationIntake(
     id: randomId(),
-    takenDose: schedule.dose,
+    takenDose: dose,
     scheduledDate: scheduledDate,
     scheduledTime: scheduledTime,
     takenDateTime: tappedAtUtc.toUtc(),
