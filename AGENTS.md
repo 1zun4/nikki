@@ -4,7 +4,7 @@ Fork of [Mona](https://github.com/mona-hrt/mona) (Flutter, Android): a diary for
 
 ## Offline
 
-The diary stays on the phone. No account, no server, no sync, nothing social, no AI service. Nikki only goes online for what somebody switched on: looking for updates.
+The diary stays on the phone. No account, no server, no sync, nothing social, no AI service. Nikki only goes online for what somebody switched on: looking for updates, and fetching their own data from Mi Fit and YAZIO after a sign-in. Passwords are never stored, tokens lie only in `secureStorage`, never in a table, the preferences, a backup or a log.
 
 ## Facts
 

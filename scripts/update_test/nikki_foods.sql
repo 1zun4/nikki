@@ -1,0 +1,2 @@
+INSERT INTO nikki_foods (id, source, key, name, producer, unit, nutrients) VALUES (2001, 'yazio', 'f3b1c2d4-0000-4000-8000-000000000001', 'Rolled oats', 'Example Mill', 'g', '{"energy_kcal":3.7,"carbs_g":0.59,"protein_g":0.13,"fat_g":0.07,"iron_mg":0.04}');
+INSERT INTO nikki_foods (id, source, key, name, unit, nutrients) VALUES (2002, 'yazio', 'recipe/f3b1c2d4-0000-4000-8000-000000000002', 'Lentil soup', 'portion', '{"energy_kcal":310.0}');

@@ -100,9 +100,18 @@ class BackupService {
       extensions: ['csv'],
       uniformTypeIdentifiers: ['public.comma-separated-values-text'],
     );
+    const zipGroup = XTypeGroup(
+      label: 'ZIP',
+      extensions: ['zip'],
+      uniformTypeIdentifiers: ['public.zip-archive'],
+    );
     final file = await openFile(
-      acceptedTypeGroups:
-          isAndroid ? const [] : [jsonGroup, if (includeCsv) csvGroup],
+      acceptedTypeGroups: isAndroid
+          ? const []
+          : [
+              jsonGroup,
+              if (includeCsv) ...[csvGroup, zipGroup],
+            ],
     );
     return file?.readAsBytes();
   }
