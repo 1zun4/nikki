@@ -1077,9 +1077,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Import from another app'
   String get importFromApp => 'Import from another app';
 
-  /// en: 'Adds a backup of Mona or a measurements CSV to your diary'
+  /// en: 'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary'
   String get importFromAppDescription =>
-      'Adds a backup of Mona or a measurements CSV to your diary';
+      'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary';
 
   /// en: 'This is a backup of Nikki. Use “Restore” for it.'
   String get importIsNikkiBackup =>
@@ -1115,9 +1115,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importUnknownHint =>
       'Nikki doesn\'t know these parts of the file.';
 
-  /// en: 'Nikki can't read this file. It reads backups of Mona and measurements CSV files.'
+  /// en: 'Nikki can't read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.'
   String get importUnreadable =>
-      'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.';
+      'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.';
 
   /// en: 'Open {source}'
   String openSource({required Object source}) => 'Open ${source}';
@@ -1160,6 +1160,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'The backup of {date} replaces everything in Nikki. You can't undo this.'
   String restoreWarning({required Object date}) =>
       'The backup of ${date} replaces everything in Nikki. You can\'t undo this.';
+
+  /// en: 'Sign in'
+  String get signIn => 'Sign in';
+
+  /// en: 'Sign in again'
+  String get signInAgain => 'Sign in again';
+
+  /// en: 'Sign out'
+  String get signOut => 'Sign out';
 
   /// en: 'Community model, {name}'
   String sourceCommunityModel({required Object name}) =>
@@ -1823,6 +1832,167 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Source'
   String get bodyColumnSource => 'Source';
 
+  /// en: 'Energy eaten'
+  String get energyEaten => 'Energy eaten';
+
+  /// en: 'Calorie goal'
+  String get energyGoal => 'Calorie goal';
+
+  /// en: 'Carbohydrates'
+  String get carbs => 'Carbohydrates';
+
+  /// en: 'Protein'
+  String get protein => 'Protein';
+
+  /// en: 'Fat'
+  String get fat => 'Fat';
+
+  /// en: 'Water'
+  String get water => 'Water';
+
+  /// en: 'Steps'
+  String get steps => 'Steps';
+
+  /// en: 'Active energy'
+  String get activeEnergy => 'Active energy';
+
+  /// en: 'Meals'
+  String get meals => 'Meals';
+
+  /// en: 'Meal'
+  String get meal => 'Meal';
+
+  /// en: 'Nutrients'
+  String get nutrients => 'Nutrients';
+
+  /// en: 'Mi Fit and YAZIO'
+  String get linkedApps => 'Mi Fit and YAZIO';
+
+  /// en: 'Weigh-ins, meals, water and steps'
+  String get linkedAppsDescription => 'Weigh-ins, meals, water and steps';
+
+  /// en: 'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.'
+  String get linkedAppsUnofficial =>
+      'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.';
+
+  /// en: 'Weight and body values from your Xiaomi scale'
+  String get miFitDescription =>
+      'Weight and body values from your Xiaomi scale';
+
+  /// en: 'Meals, water, steps, weight and your calorie goal'
+  String get yazioDescription =>
+      'Meals, water, steps, weight and your calorie goal';
+
+  /// en: 'Signed in as'
+  String get signedInAs => 'Signed in as';
+
+  /// en: 'Sync now'
+  String get fetchNow => 'Sync now';
+
+  /// en: 'Not synced yet'
+  String get neverFetched => 'Not synced yet';
+
+  /// en: 'Last sync {date}'
+  String lastFetched({required Object date}) => 'Last sync ${date}';
+
+  /// en: 'Day {done} of {total}'
+  String fetchProgress({required Object done, required Object total}) =>
+      'Day ${done} of ${total}';
+
+  /// en: '{app} can't be reached. Check your connection.'
+  String appUnreachable({required Object app}) =>
+      '${app} can\'t be reached. Check your connection.';
+
+  /// en: '{app} got too many requests. Try again in a few hours.'
+  String appBusy({required Object app}) =>
+      '${app} got too many requests. Try again in a few hours.';
+
+  /// en: '{app} did not accept this address or password. Check both and try again.'
+  String appWrongPassword({required Object app}) =>
+      '${app} did not accept this address or password. Check both and try again.';
+
+  /// en: 'Xiaomi asks for a check that Nikki can't show. Sign in once at account.xiaomi.com in your browser, then try again here.'
+  String get appNeedsBrowser =>
+      'Xiaomi asks for a check that Nikki can\'t show. Sign in once at account.xiaomi.com in your browser, then try again here.';
+
+  /// en: '{app} no longer accepts this sign-in. Sign in again.'
+  String appSignedOut({required Object app}) =>
+      '${app} no longer accepts this sign-in. Sign in again.';
+
+  /// en: '{app} sent something Nikki can't read. What is in your diary stays.'
+  String appNonsense({required Object app}) =>
+      '${app} sent something Nikki can\'t read. What is in your diary stays.';
+
+  /// en: '{app} did not answer as expected. Try again later.'
+  String appFailed({required Object app}) =>
+      '${app} did not answer as expected. Try again later.';
+
+  /// en: 'This phone could not save it. Check the free space.'
+  String get appNotStored =>
+      'This phone could not save it. Check the free space.';
+
+  /// en: 'This phone can't read the saved sign-in any more. Sign in again, your diary is still here.'
+  String get appUnreadable =>
+      'This phone can\'t read the saved sign-in any more. Sign in again, your diary is still here.';
+
+  /// en: 'Sign in to {app}'
+  String signInToApp({required Object app}) => 'Sign in to ${app}';
+
+  /// en: 'Email address'
+  String get emailAddress => 'Email address';
+
+  /// en: 'Xiaomi account'
+  String get xiaomiUser => 'Xiaomi account';
+
+  /// en: 'Email, phone number or ID'
+  String get xiaomiUserHint => 'Email, phone number or ID';
+
+  /// en: 'Password'
+  String get password => 'Password';
+
+  /// en: 'Show password'
+  String get showPassword => 'Show password';
+
+  /// en: 'Hide password'
+  String get hidePassword => 'Hide password';
+
+  /// en: 'Your password goes to {app} once and is not saved. The sign-in stays on this phone and is in no backup.'
+  String passwordUsedOnce({required Object app}) =>
+      'Your password goes to ${app} once and is not saved. The sign-in stays on this phone and is in no backup.';
+
+  /// en: 'Enter code'
+  String get enterCode => 'Enter code';
+
+  /// en: 'Code'
+  String get code => 'Code';
+
+  /// en: 'Xiaomi sent you a code.'
+  String get codeSent => 'Xiaomi sent you a code.';
+
+  /// en: 'Xiaomi sent a code to {target}.'
+  String codeSentTo({required Object target}) =>
+      'Xiaomi sent a code to ${target}.';
+
+  /// en: 'This code is wrong or has expired. Cancel and sign in again for a new one.'
+  String get wrongCode =>
+      'This code is wrong or has expired. Cancel and sign in again for a new one.';
+
+  /// en: 'Sign out of {app}?'
+  String signOutOfApp({required Object app}) => 'Sign out of ${app}?';
+
+  /// en: 'What {app} brought into your diary can stay or go too. Values you typed or corrected yourself always stay.'
+  String signOutOfAppQuestion({required Object app}) =>
+      'What ${app} brought into your diary can stay or go too. Values you typed or corrected yourself always stay.';
+
+  /// en: 'Keep data'
+  String get keepAppData => 'Keep data';
+
+  /// en: 'Delete data'
+  String get deleteAppData => 'Delete data';
+
+  /// en: 'Signing out did not work. Try again.'
+  String get signOutFailed => 'Signing out did not work. Try again.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2062,6 +2232,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'piece',
         other: 'pieces',
+      );
+
+  /// en: '(one) {{count} value made no sense and was left out} (other) {{count} values made no sense and were left out}'
+  String appLeftOut({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} value made no sense and was left out',
+        other: '${count} values made no sense and were left out',
+      );
+
+  /// en: '(one) {{count} day could not be read and stays as it was} (other) {{count} days could not be read and stay as they were}'
+  String appSkippedDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} day could not be read and stays as it was',
+        other: '${count} days could not be read and stay as they were',
       );
 }
 
@@ -2447,7 +2633,7 @@ extension on Translations {
           'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
           'importFromApp' => 'Import from another app',
           'importFromAppDescription' =>
-            'Adds a backup of Mona or a measurements CSV to your diary',
+            'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary',
           'importIsNikkiBackup' =>
             'This is a backup of Nikki. Use “Restore” for it.',
           'importMissing' => 'Not in the file',
@@ -2462,7 +2648,7 @@ extension on Translations {
           'importUnknown' => 'Not imported',
           'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
           'importUnreadable' =>
-            'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.',
+            'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.',
           'openSource' => ({required Object source}) => 'Open ${source}',
           'quoteCheckedByHand' => ({required Object date}) =>
               'Quote checked by hand, ${date}',
@@ -2482,6 +2668,9 @@ extension on Translations {
           'restoreQuestion' => 'Replace your diary?',
           'restoreWarning' => ({required Object date}) =>
               'The backup of ${date} replaces everything in Nikki. You can\'t undo this.',
+          'signIn' => 'Sign in',
+          'signInAgain' => 'Sign in again',
+          'signOut' => 'Sign out',
           'sourceCommunityModel' => ({required Object name}) =>
               'Community model, ${name}',
           'sourceGuideline' => ({required Object name}) => 'Guideline, ${name}',
@@ -2654,13 +2843,13 @@ extension on Translations {
           'bodyThigh' => 'Thigh',
           'bodyArm' => 'Arm',
           'bodyNeck' => 'Neck',
+          _ => null,
+        } ??
+        switch (path) {
           'bodyNeckHint' => 'Just below the larynx',
           'bodyWhr' => 'Waist-to-hip ratio',
           'bodyWhrMissing' =>
             'Add waist (WHO) and hip to calculate waist-to-hip ratio.',
-          _ => null,
-        } ??
-        switch (path) {
           'bodyNavyTitle' => 'Body fat from tape (US Navy)',
           'bodyNavyBoth' => 'Both',
           'bodyNavyWomen' => 'Women\'s',
@@ -2735,6 +2924,70 @@ extension on Translations {
           'bodyColumnValue' => 'Value',
           'bodyColumnUnit' => 'Unit',
           'bodyColumnSource' => 'Source',
+          'energyEaten' => 'Energy eaten',
+          'energyGoal' => 'Calorie goal',
+          'carbs' => 'Carbohydrates',
+          'protein' => 'Protein',
+          'fat' => 'Fat',
+          'water' => 'Water',
+          'steps' => 'Steps',
+          'activeEnergy' => 'Active energy',
+          'meals' => 'Meals',
+          'meal' => 'Meal',
+          'nutrients' => 'Nutrients',
+          'linkedApps' => 'Mi Fit and YAZIO',
+          'linkedAppsDescription' => 'Weigh-ins, meals, water and steps',
+          'linkedAppsUnofficial' =>
+            'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.',
+          'miFitDescription' => 'Weight and body values from your Xiaomi scale',
+          'yazioDescription' =>
+            'Meals, water, steps, weight and your calorie goal',
+          'signedInAs' => 'Signed in as',
+          'fetchNow' => 'Sync now',
+          'neverFetched' => 'Not synced yet',
+          'lastFetched' => ({required Object date}) => 'Last sync ${date}',
+          'fetchProgress' => ({required Object done, required Object total}) =>
+              'Day ${done} of ${total}',
+          'appUnreachable' => ({required Object app}) =>
+              '${app} can\'t be reached. Check your connection.',
+          'appBusy' => ({required Object app}) =>
+              '${app} got too many requests. Try again in a few hours.',
+          'appWrongPassword' => ({required Object app}) =>
+              '${app} did not accept this address or password. Check both and try again.',
+          'appNeedsBrowser' =>
+            'Xiaomi asks for a check that Nikki can\'t show. Sign in once at account.xiaomi.com in your browser, then try again here.',
+          'appSignedOut' => ({required Object app}) =>
+              '${app} no longer accepts this sign-in. Sign in again.',
+          'appNonsense' => ({required Object app}) =>
+              '${app} sent something Nikki can\'t read. What is in your diary stays.',
+          'appFailed' => ({required Object app}) =>
+              '${app} did not answer as expected. Try again later.',
+          'appNotStored' =>
+            'This phone could not save it. Check the free space.',
+          'appUnreadable' =>
+            'This phone can\'t read the saved sign-in any more. Sign in again, your diary is still here.',
+          'signInToApp' => ({required Object app}) => 'Sign in to ${app}',
+          'emailAddress' => 'Email address',
+          'xiaomiUser' => 'Xiaomi account',
+          'xiaomiUserHint' => 'Email, phone number or ID',
+          'password' => 'Password',
+          'showPassword' => 'Show password',
+          'hidePassword' => 'Hide password',
+          'passwordUsedOnce' => ({required Object app}) =>
+              'Your password goes to ${app} once and is not saved. The sign-in stays on this phone and is in no backup.',
+          'enterCode' => 'Enter code',
+          'code' => 'Code',
+          'codeSent' => 'Xiaomi sent you a code.',
+          'codeSentTo' => ({required Object target}) =>
+              'Xiaomi sent a code to ${target}.',
+          'wrongCode' =>
+            'This code is wrong or has expired. Cancel and sign in again for a new one.',
+          'signOutOfApp' => ({required Object app}) => 'Sign out of ${app}?',
+          'signOutOfAppQuestion' => ({required Object app}) =>
+              'What ${app} brought into your diary can stay or go too. Values you typed or corrected yourself always stay.',
+          'keepAppData' => 'Keep data',
+          'deleteAppData' => 'Delete data',
+          'signOutFailed' => 'Signing out did not work. Try again.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -2916,6 +3169,18 @@ extension on Translations {
                 count,
                 one: 'piece',
                 other: 'pieces',
+              ),
+          'appLeftOut' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} value made no sense and was left out',
+                other: '${count} values made no sense and were left out',
+              ),
+          'appSkippedDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} day could not be read and stays as it was',
+                other: '${count} days could not be read and stay as they were',
               ),
           _ => null,
         };

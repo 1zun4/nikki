@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:clock/clock.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/data/model/body_units.dart';
@@ -10,6 +12,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -20,6 +23,8 @@ import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/import/measurements_csv.dart';
 import 'package:mona/services/import/merge.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/body/body_page.dart';
 import 'package:mona/ui/views/body/body_settings_page.dart';
@@ -40,7 +45,35 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../diary.dart';
 
+/// @agent claude-opus-5-6
+class _App implements LinkedApp {
+  AppProblem? problem;
+  int syncs = 0;
+
+  @override
+  String get id => 'yazio';
+
+  @override
+  String get name => 'YAZIO';
+
+  @override
+  String get source => 'yazio';
+
+  @override
+  Future<Map<String, String>?> signIn(String user, String password,
+          {required AskCode askCode}) async =>
+      null;
+
+  @override
+  Future<AppReport> sync(Tokens tokens, FetchedDays days,
+      {void Function(int done, int total)? onProgress}) async {
+    syncs++;
+    return problem == null ? (leftOut: 0, skippedDays: 0) : throw problem!;
+  }
+}
+
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 void main() {
   late Database db;
   late PreferencesService prefs;
@@ -81,6 +114,7 @@ void main() {
     bool dark = false,
     double textScale = 1.0,
     Locale locale = const Locale('en'),
+    List<LinkedApp> apps = const [],
   }) =>
       MultiProvider(
         providers: [
@@ -88,6 +122,9 @@ void main() {
           ChangeNotifierProvider<MeasurementProvider>.value(
               value: measurements),
           ChangeNotifierProvider<FactProvider>.value(value: facts),
+          ChangeNotifierProvider(
+              create: (_) =>
+                  LinkedAppProvider(onStored: () async {}, apps: apps)),
         ],
         child: MaterialApp(
           locale: locale,
@@ -718,6 +755,42 @@ void main() {
     expect(find.textContaining('lb · in'), findsOneWidget);
   });
 
+  testWidgets('a corrected value of the scale becomes one typed by hand',
+      (tester) async {
+    await resetDb(tester);
+    final weighed = Measurement(
+      time: DateTime(2026, 6, 2, 7),
+      kind: MeasurementKind.weight,
+      value: 174.4,
+      unit: 'kg',
+      source: 'scale',
+      key: '1/weight',
+    );
+    await tester.runAsync(() => measurements.addAll([
+          weighed,
+          Measurement(
+            time: DateTime(2026, 6, 2, 12),
+            kind: MeasurementKind.energy,
+            value: 1800,
+            unit: 'kcal',
+            source: 'yazio',
+          ),
+        ]));
+    await tester.pumpWidget(wrap(const MeasurementsPage()));
+    await settle(tester);
+    expect(find.textContaining('Mi Fit'), findsOneWidget);
+    expect(find.textContaining('kcal'), findsNothing);
+
+    await pushPage(tester, NewWeightPage(existing: weighed));
+    await tester.enterText(find.byKey(const ValueKey('weightField')), '74.4');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('saveWeightButton')));
+    await settle(tester);
+    final corrected = measurements.measurements.single;
+    expect((corrected.id, corrected.value, corrected.source),
+        (weighed.id, 74.4, 'manual'));
+  });
+
   testWidgets(
       'MeasurementsPage groups by calendar day and ImportPage shows skipped lines',
       (tester) async {
@@ -808,4 +881,78 @@ void main() {
     await settle(tester);
     expect(find.textContaining('74.2'), findsWidgets);
   });
+
+  testWidgets('a sign-in that cannot be read is named on the empty tab',
+      (tester) async {
+    await resetDb(tester);
+    FlutterSecureStorage.setMockInitialValues({'yazio': 'no json'});
+    await tester
+        .pumpWidget(wrap(const Scaffold(body: BodyPage()), apps: [_App()]));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('yazioNotice')), findsOneWidget);
+  });
+
+  for (final hasValues in [true, false]) {
+    testWidgets(
+        'a linked app ${hasValues ? 'beside values' : 'without any value'} '
+        'can be pulled and says what is wrong', (tester) async {
+      await resetDb(tester);
+      if (hasValues) {
+        await tester.runAsync(() => measurements.addAll(fullDiary()));
+      }
+      final app = _App();
+      final notice = find.byKey(const ValueKey('yazioNotice'));
+      Future<void> pull() async {
+        await tester.fling(find.byType(BodyPage), const Offset(0, 400), 1500);
+        await settle(tester);
+      }
+
+      FlutterSecureStorage.setMockInitialValues({});
+      await tester
+          .pumpWidget(wrap(const Scaffold(body: BodyPage()), apps: [app]));
+      await settle(tester);
+      expect(find.text(t.bodyEmpty), hasValues ? findsNothing : findsOneWidget);
+      if (hasValues) {
+        final indicator =
+            tester.widget<RefreshIndicator>(find.byType(RefreshIndicator));
+        expect(
+            indicator.notificationPredicate(ScrollEndNotification(
+                metrics: FixedScrollMetrics(
+                    minScrollExtent: 0,
+                    maxScrollExtent: 0,
+                    pixels: 0,
+                    viewportDimension: 1,
+                    axisDirection: AxisDirection.down,
+                    devicePixelRatio: 1),
+                context: tester.element(find.byType(BodyPage)))),
+            isFalse);
+      }
+      await pull();
+      expect((app.syncs, notice.evaluate().length), (0, 0));
+
+      await tester.pumpWidget(const SizedBox());
+      FlutterSecureStorage.setMockInitialValues({
+        'yazio': jsonEncode({
+          'user': 'me@example.org',
+          'tokens': {'access': 'a'},
+          'lastTry': clock.now().toIso8601String(),
+        }),
+      });
+      await tester
+          .pumpWidget(wrap(const Scaffold(body: BodyPage()), apps: [app]));
+      await settle(tester);
+      expect(app.syncs, 0);
+      expect(find.text(t.bodyEmpty), hasValues ? findsNothing : findsOneWidget);
+
+      app.problem = AppProblem.unreachable;
+      await pull();
+      expect((app.syncs, notice.evaluate().length), (1, 0));
+      app.problem = AppProblem.nonsense;
+      await pull();
+      expect((app.syncs, notice.evaluate().length), (2, 1));
+      app.problem = null;
+      await pull();
+      expect((app.syncs, notice.evaluate().length), (3, 0));
+    });
+  }
 }
