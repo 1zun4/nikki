@@ -19,12 +19,12 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
-const _entryTables = [
-  'medication_schedules',
-  'medication_intakes',
-  'supply_items',
-  'blood_tests',
-];
+const _metaTables = {
+  'nikki_people',
+  'nikki_settings',
+  'nikki_owners',
+  'nikki_imported_rows',
+};
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -35,7 +35,8 @@ class BackupService {
 
   Future<bool> hasDiaryEntries() async {
     final db = await AppDatabase.getInstance().database;
-    for (final table in _entryTables) {
+    for (final table in await diaryTables(db)) {
+      if (_metaTables.contains(table)) continue;
       final rows = await db.query(table, columns: ['id'], limit: 1);
       if (rows.isNotEmpty) return true;
     }

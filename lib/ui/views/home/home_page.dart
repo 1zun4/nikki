@@ -55,27 +55,18 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ...cards,
-              if (scheduleProvider.schedules.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 32),
-                  child: Center(
-                    child: Text(t.empty_home, textAlign: TextAlign.center),
-                  ),
-                )
-              else ...[
-                _SectionTitle(_todayTitle(context)),
-                if (occurrences.today.isEmpty)
-                  _NoIntakesDueCard()
-                else
-                  _IntakeCardList(occurrences.today),
-                if (occurrences.asNeeded.isNotEmpty) ...[
-                  _SectionTitle(t.asNeeded),
-                  _IntakeCardList(occurrences.asNeeded),
-                ],
-                if (occurrences.upcoming.isNotEmpty) ...[
-                  _SectionTitle(t.upcoming),
-                  _IntakeCardList(occurrences.upcoming),
-                ],
+              _SectionTitle(_todayTitle(context)),
+              if (occurrences.today.isEmpty)
+                _NoIntakesDueCard()
+              else
+                _IntakeCardList(occurrences.today),
+              if (occurrences.asNeeded.isNotEmpty) ...[
+                _SectionTitle(t.asNeeded),
+                _IntakeCardList(occurrences.asNeeded),
+              ],
+              if (occurrences.upcoming.isNotEmpty) ...[
+                _SectionTitle(t.upcoming),
+                _IntakeCardList(occurrences.upcoming),
               ],
               const SizedBox(height: borderPadding),
             ],

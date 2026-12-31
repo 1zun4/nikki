@@ -21,61 +21,6 @@ const _knownMetadata = {
 };
 
 /// @agent gemini-4-neon
-Future<
-    ({
-      Map<String, List<Map<String, Object?>>> tables,
-      Map<String, int> unknownParts,
-    })> _readCurrentMona(
-  Map<String, Object?> data,
-  Map<String, Map<String, String>> schema,
-  Map<String, int> baseUnknown,
-) async {
-  final unknownParts = Map<String, int>.from(baseUnknown);
-  final out = <String, List<Map<String, Object?>>>{
-    for (final table in schema.keys) table: [],
-  };
-  final normalize = MonaRowNormalizer();
-  var processed = 0;
-  for (final MapEntry(key: table, value: rows) in data.entries) {
-    final columnTypes = schema[table];
-    if (columnTypes == null) {
-      unknownParts[table] = rows == null
-          ? 0
-          : rows is List
-              ? rows.length
-              : 1;
-      continue;
-    }
-    final list = rows as List<Object?>? ?? const [];
-    final seenIds = <int>{};
-    final parsed = out[table]!;
-    for (final row in list.cast<Map<String, Object?>>()) {
-      final id = row['id'];
-      if (id is! int) throw FormatException('$table: $id');
-      if (!seenIds.add(id)) {
-        throw FormatException('UNIQUE constraint failed: $table.id');
-      }
-      final known = <String, Object?>{};
-      for (final MapEntry(key: field, :value) in row.entries) {
-        final type = columnTypes[field];
-        if (type == null) {
-          if (value == null) continue;
-          unknownParts['$table.$field'] =
-              (unknownParts['$table.$field'] ?? 0) + 1;
-        } else if (value == null || _matchesColumnType(type, value)) {
-          known[field] = value;
-        } else {
-          throw FormatException('$table.$field: $value');
-        }
-      }
-      parsed.add(normalize(table, known));
-      if (++processed % 1000 == 0) await Future<void>.delayed(Duration.zero);
-    }
-  }
-  return (tables: out, unknownParts: unknownParts);
-}
-
-/// @agent gemini-4-neon
 Object? _decodeJson(Uint8List bytes) {
   try {
     return jsonDecode(utf8.decode(bytes));
@@ -83,6 +28,15 @@ Object? _decodeJson(Uint8List bytes) {
     return null;
   }
 }
+
+/// @agent gemini-4-neon
+Map<String, List<Map<String, Object?>>> _asMonaTables(
+  Map<String, List<Map<String, Object?>>> raw,
+) =>
+    {
+      for (final MapEntry(key: table, value: rows) in raw.entries)
+        table: [for (final row in rows) asMonaWrites(table, row)],
+    };
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -171,23 +125,6 @@ class BackupFile {
           }
         },
       );
-      if (!isNikkis && version == currentDatabaseVersion) {
-        final schema = {
-          for (final table in await diaryTables(db))
-            table: {
-              for (final column
-                  in await db.rawQuery('PRAGMA table_info($table)'))
-                column['name'] as String:
-                    (column['type'] as String? ?? '').toUpperCase(),
-            },
-        };
-        final result =
-            await _readCurrentMona(_data, schema, _topUnknownParts());
-        unknownParts
-          ..clear()
-          ..addAll(result.unknownParts);
-        return result.tables;
-      }
       final steps = isNikkis ? _nikkiSteps! : const <String>[];
       await applyNikkiSteps(db, only: steps);
       await _insertRows(db);
@@ -205,12 +142,10 @@ class BackupFile {
           throw const FormatException('nikki_people: missing 0');
         }
       }
-      return {
-        for (final table in await diaryTables(db))
-          table: [
-            for (final row in await db.query(table)) asMonaWrites(table, row),
-          ],
+      final raw = {
+        for (final table in await diaryTables(db)) table: await db.query(table),
       };
+      return await Isolate.run(() => _asMonaTables(raw));
     } catch (error) {
       final reason = '$error'.split(RegExp("\n| sql '")).first;
       throw FormatException(t.backupDamaged(error: reason));
@@ -220,19 +155,17 @@ class BackupFile {
     }
   }
 
-  Map<String, int> _topUnknownParts() => {
+  Future<void> _insertRows(Database db) async {
+    unknownParts
+      ..clear()
+      ..addAll({
         for (final part in _content.keys)
           if (!_knownParts.contains(part) ||
               (!isNikkis && part == 'preferences'))
             part: 1,
         for (final field in _metadata.keys)
           if (!_knownMetadata.contains(field)) 'metadata.$field': 1,
-      };
-
-  Future<void> _insertRows(Database db) async {
-    unknownParts
-      ..clear()
-      ..addAll(_topUnknownParts());
+      });
 
     final tables = (await diaryTables(db)).toSet();
     if (isNikkis) {

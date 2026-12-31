@@ -168,6 +168,21 @@ void main() {
     expect(folder, before);
   });
 
+  test('writes a backup when only an invented diary table has entries',
+      () async {
+    final db = await AppDatabase.getInstance().database;
+    await db.delete('medication_schedules');
+    await db.execute(
+        'CREATE TABLE nikki_weights(id INTEGER PRIMARY KEY, kg REAL NOT NULL)');
+    await db.insert('nikki_weights', {'id': 1, 'kg': 62.5});
+
+    final daily = await chooseFolder(1);
+
+    expect(daily.isOn, isTrue);
+    expect(daily.last, DateTime(2026, 1, 1, 9));
+    expect(folder, contains('nikki_daily_2026-01-01T09-00-00.json'));
+  });
+
   test('does not fail or stall when an old backup cannot be deleted', () async {
     await chooseFolder(1);
     for (var day = 2; day <= 7; day++) {

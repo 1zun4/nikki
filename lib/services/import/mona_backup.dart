@@ -71,6 +71,5 @@ class MonaBackup implements Source {
         key: '${row['id']}',
         id: row['id'] as int,
         values: {...row}..remove('id'),
-        normalized: true,
       );
 }

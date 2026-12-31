@@ -5,7 +5,6 @@ import 'package:decimal/decimal.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dead_space.dart';
-import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/util/ids.dart';
@@ -22,32 +21,6 @@ const _drawColumns = [
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 Map<int, Decimal> drawnFrom(
-  Iterable<SupplyItem> supplies,
-  Iterable<MedicationIntake> intakes,
-) {
-  final medication = {
-    for (final item in supplies.whereType<MedicationSupplyItem>())
-      item.id: item,
-  };
-  final drawn = <int, Decimal>{};
-  void draw(int id, Decimal amount) =>
-      drawn[id] = (drawn[id] ?? Decimal.zero) + amount;
-
-  for (final intake in intakes) {
-    if (medication[intake.medicationSupplyItemId] case final item?) {
-      final lost = (intake.wastedAmount ?? Decimal.zero) +
-          (intake.deadSpace?.value ?? Decimal.zero) * microlitersToMilliliters;
-      draw(item.id, intake.takenDose + item.getDose(lost));
-    }
-    for (final id in intake.consumableSupplyItemIds) {
-      draw(id, Decimal.one);
-    }
-  }
-  return drawn;
-}
-
-/// @agent gemini-4-neon
-Map<int, Decimal> drawnFromRows(
   Iterable<SupplyItem> supplies,
   Iterable<Map<String, Object?>> intakeRows,
 ) {
@@ -104,19 +77,21 @@ Map<int, Decimal> drawnFromRows(
 }
 
 /// @agent gemini-4-neon
+Future<List<Map<String, Object?>>> drawIntakes(DatabaseExecutor db) => db.query(
+      'medication_intakes',
+      columns: _drawColumns,
+      where:
+          "medicationSupplyItemId IS NOT NULL OR consumableSupplyItemIds != '[]'",
+    );
+
+/// @agent gemini-4-neon
 Future<void> recordUnexplainedStock(DatabaseExecutor db) async {
   final supplies = [
     for (final row in await db.query('supply_items'))
       SupplyItemMapper.fromMap(row),
   ];
   if (supplies.isEmpty) return;
-  final intakeRows = await db.query(
-    'medication_intakes',
-    columns: _drawColumns,
-    where:
-        "medicationSupplyItemId IS NOT NULL OR consumableSupplyItemIds != '[]'",
-  );
-  final drawn = drawnFromRows(supplies, intakeRows);
+  final drawn = drawnFrom(supplies, await drawIntakes(db));
   final adjusted = <int, Decimal>{};
   for (final row in await db.query('nikki_supply_adjustments')) {
     final id = row['supplyItemId'] as int;
@@ -155,13 +130,7 @@ Future<void> settleStock(DatabaseExecutor db, Set<int> supplyIds) async {
       if (supplies[id] case final item?) item,
   ];
   if (touched.isEmpty) return;
-  final intakeRows = await db.query(
-    'medication_intakes',
-    columns: _drawColumns,
-    where:
-        "medicationSupplyItemId IS NOT NULL OR consumableSupplyItemIds != '[]'",
-  );
-  final drawn = drawnFromRows(touched, intakeRows);
+  final drawn = drawnFrom(touched, await drawIntakes(db));
   final adjusted = <int, Decimal>{};
   for (final row in await db.query('nikki_supply_adjustments')) {
     final id = row['supplyItemId'] as int;

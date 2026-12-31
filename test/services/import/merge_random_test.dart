@@ -86,7 +86,8 @@ Set<Object?> _ids(List<Map<String, Object?>> rows) =>
 /// @agent gemini-4-neon
 Future<void> _expectStockAddsUp(Database db) async {
   final supplies = await db.supplies();
-  final drawn = drawnFrom(supplies.values, (await db.intakes()).values);
+  final drawn =
+      drawnFrom(supplies.values, await db.query('medication_intakes'));
   for (final item in supplies.values) {
     var left = item.startedWith - (drawn[item.id] ?? Decimal.zero);
     for (final row in await db.query('nikki_supply_adjustments',

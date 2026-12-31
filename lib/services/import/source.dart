@@ -24,14 +24,12 @@ class Incoming {
 }
 
 /// @agent claude-opus-5-6
-/// @agent gemini-4-neon
 class IncomingRow {
   final String table;
   final String key;
   final int? id;
   final RowLink? describes;
   final Map<String, Object?> values;
-  final bool normalized;
 
   const IncomingRow({
     required this.table,
@@ -39,7 +37,6 @@ class IncomingRow {
     this.id,
     this.describes,
     required this.values,
-    this.normalized = false,
   });
 
   RowLink get link => RowLink(table, key);

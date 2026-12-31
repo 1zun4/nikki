@@ -22,24 +22,9 @@ String visibleRows(String table) => 'COALESCE('
 /// @agent gemini-4-neon
 Future<void> setOwner(DatabaseExecutor db, String table, int rowId) async {
   if (_shared.contains(table)) return;
-  if (selectedPerson == yourself) {
-    await db.delete(
-      'nikki_owners',
-      where: 'tableName = ? AND rowId = ?',
-      whereArgs: [table, rowId],
-    );
-    return;
-  }
-  await db.insert(
-    'nikki_owners',
-    {
-      'id': idFor('nikki_owners', '$table/$rowId'),
-      'tableName': table,
-      'rowId': rowId,
-      'person': selectedPerson,
-    },
-    conflictAlgorithm: ConflictAlgorithm.replace,
-  );
+  final batch = db.batch();
+  batchSetOwner(batch, table, rowId);
+  await batch.commit(noResult: true);
 }
 
 /// @agent gemini-4-neon

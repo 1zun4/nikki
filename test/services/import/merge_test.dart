@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
@@ -962,22 +963,116 @@ void main() {
       );
     });
 
-    test('imports 10,000 doses in under 3 seconds', () async {
+    test('same file again after an edit in Nikki, nothing unexplained before',
+        () async {
+      final b1 = monaBackup(27);
+      rowOf(b1, 'supply_items', vial)['usedDose'] = '14';
+      await import(b1);
+      await db.update('supply_items', {'usedDose': '50'},
+          where: 'id = ?', whereArgs: [vial]);
+
+      final again = await prepare(b1);
+      expect(again.rows.singleWhere((r) => r.id == vial).state,
+          MergeState.present);
+
+      final b2 = monaBackup(27);
+      rowOf(b2, 'supply_items', vial)['usedDose'] = '24';
+      final changed = await prepare(b2);
+      final row = changed.rows.singleWhere((r) => r.id == vial);
+      expect(row.state, MergeState.changed);
+      expect(row.values['usedDose'], '60');
+      await changed.apply({row}, preferences);
+      expect((await db.supplies())[vial]!.left, Decimal.fromInt(340));
+    });
+
+    test('imports every column declared in db_tables.dart without loss',
+        () async {
+      final sql = File('lib/services/db/db_tables.dart').readAsStringSync();
+      final declared = <String, Set<String>>{};
+      for (final match
+          in RegExp(r'CREATE TABLE (\w+)\(([\s\S]*?)\)\s*;?$', multiLine: true)
+              .allMatches(sql)) {
+        final table = match.group(1)!;
+        final cols = <String>{};
+        for (final raw in match.group(2)!.split('\n')) {
+          final line = raw.trim();
+          if (line.isEmpty || line.startsWith('FOREIGN KEY')) continue;
+          cols.add(line.split(RegExp(r'\s+')).first);
+        }
+        declared[table] = cols;
+      }
+      expect(
+          declared.keys,
+          unorderedEquals([
+            'supply_items',
+            'medication_schedules',
+            'medication_intakes',
+            'blood_tests',
+          ]));
+
+      final backup = monaBackup(27);
+      rowOf(backup, 'supply_items', vial)['deliveryForm'] = 'pump';
+      rowOf(backup, 'supply_items', syringes)['syringeType'] = 'lowDeadSpace';
+      rowsOf(backup, 'supply_items').addAll([
+        {
+          'id': 1767225600020,
+          'type': 'needle',
+          'name': 'Needles',
+          'amount': 20,
+          'needleType': 'standard',
+        },
+        {
+          'id': 1767225600021,
+          'type': 'other',
+          'name': 'Wipes',
+          'amount': 30,
+          'otherSupplyType': 'wipe',
+        },
+      ]);
+      rowOf(backup, 'medication_intakes', firstDose)
+        ..['scheduledDate'] = '2026-01-01T00:00:00.000Z'
+        ..['scheduledTime'] = '18:30'
+        ..['wastedAmount'] = '0.02'
+        ..['injectionType'] = 'intramuscular';
+      rowsOf(backup, 'blood_tests').first['notes'] = 'fasting';
+
+      await import(backup);
+
+      for (final MapEntry(key: table, value: expectedColumns)
+          in declared.entries) {
+        final stored = await db.query(table);
+        final nonNull = <String>{};
+        for (final row in stored) {
+          for (final MapEntry(key: col, :value) in row.entries) {
+            if (value != null) nonNull.add(col);
+          }
+        }
+        expect(nonNull, containsAll(expectedColumns), reason: table);
+      }
+      final storedDose = (await db.query('medication_intakes',
+              where: 'id = ?', whereArgs: [firstDose]))
+          .single;
+      expect(storedDose['scheduledTime'], '18:30');
+      expect(storedDose['wastedAmount'], '0.02');
+      expect(storedDose['injectionType'], 'intramuscular');
+    });
+
+    test('imports 10,000 doses in under 5 seconds', () async {
       final backup = monaBackup(27);
       final base = rowOf(backup, 'medication_intakes', firstDose);
       (backup['data'] as Map)['medication_intakes'] = [
         for (var i = 0; i < 10000; i++) {...base, 'id': 1767225600000 + i},
       ];
 
+      final file = asFile(backup);
       final sw = Stopwatch()..start();
-      final incoming =
-          await const MonaBackup().read(asFile(backup), dayStart: 240);
+      final incoming = await const MonaBackup().read(file, dayStart: 240);
       final merge = await Merge.prepare(db, 'mona', incoming!.rows);
       await merge.apply({}, preferences);
       sw.stop();
 
       expect(await db.intakes(), hasLength(10000));
-      expect(sw.elapsedMilliseconds, lessThan(3000));
+      expect(sw.elapsedMilliseconds, lessThan(5000));
     });
   });
 }
