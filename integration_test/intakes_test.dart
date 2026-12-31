@@ -135,6 +135,7 @@ void main() {
     await $(confirmDeleteButton).tap(); // confirm in the dialog
 
     await $(_emptyIntakes).waitUntilVisible();
+    await $.pumpAndSettle();
     expect($(_emptyIntakes), findsOneWidget);
     expect($(ListTile), findsNothing);
   });

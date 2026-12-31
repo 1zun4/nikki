@@ -32,6 +32,9 @@ class Regimen {
     this.siteGroup,
   }) : state = state ?? ScheduleState(scheduleId: schedule.id);
 
+  Iterable<ScheduleChange> get symptomNotes =>
+      changes.where((it) => it.symptoms?.trim().isNotEmpty ?? false);
+
   RegimenStatus get status =>
       changes.lastOrNull?.status ?? RegimenStatus.active;
 

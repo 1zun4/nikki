@@ -16,8 +16,10 @@ import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/helpers/symptom_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -28,7 +30,9 @@ import 'package:mona/ui/views/home/daily_backup_notice.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/overdue_doses_page.dart';
 import 'package:mona/ui/views/home/split_by_day.dart';
+import 'package:mona/ui/views/home/symptom_question.dart';
 import 'package:mona/ui/views/home/week_card.dart';
+import 'package:mona/ui/views/symptoms/symptoms_page.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
@@ -40,17 +44,27 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.watch<TodayProvider>(); // needed for the titles and intake cards
+    // needed for the titles and intake cards
+    final today = context.watch<TodayProvider>().today;
     context.watch<IntakeTimeProvider>(); // needed for the daily intake cards
-    context.watch<PreferencesService>();
+    final preferences = context.watch<PreferencesService>();
     final scheduleProvider = context.watch<MedicationScheduleProvider>();
     final scheduleStateProvider = context.watchOrNull<ScheduleStateProvider>();
     final intakeProvider = context.watch<MedicationIntakeProvider>();
     final reminderNotes = context.watchOrNull<ReminderNotesState>();
     final daily = context.watch<DailyBackup>();
+    final symptoms = context.watchOrNull<SymptomProvider>();
+    final question = preferences.asksForSymptoms
+        ? symptoms?.questionOn(
+            today,
+            firstDose: intakeProvider.firstTakenLocalDate,
+          )
+        : null;
 
     final cards = <Widget>[
       if (daily.hasFailed) const DailyBackupNotice(),
+      if (question case (:final firstDay, :final lastDay))
+        SymptomQuestion(firstDay: firstDay, lastDay: lastDay),
     ];
 
     final occurrences = splitByDay(
@@ -66,8 +80,11 @@ class HomePage extends StatelessWidget {
       isLoading: scheduleProvider.isLoading ||
           intakeProvider.isLoading ||
           (scheduleStateProvider?.isLoading ?? false) ||
+          (symptoms?.isLoading ?? false) ||
           (reminderNotes?.isPending ?? false),
-      isEmpty: scheduleProvider.schedules.isEmpty && cards.isEmpty,
+      isEmpty: scheduleProvider.schedules.isEmpty &&
+          cards.isEmpty &&
+          (symptoms?.isEmpty ?? true),
       emptyMessage: t.empty_home,
       child: SingleChildScrollView(
         child: Padding(
@@ -92,6 +109,7 @@ class HomePage extends StatelessWidget {
               if (scheduleProvider.schedules
                   .any((it) => it.scheduling is! AsNeededSchedule))
                 const WeekCard(),
+              if (symptoms != null) _SymptomsCard(symptoms),
               if (occurrences.asNeeded.isNotEmpty) ...[
                 _SectionTitle(t.asNeeded),
                 _IntakeCardList(occurrences.asNeeded),
@@ -170,6 +188,50 @@ class _OverdueReviewCard extends StatelessWidget {
               : const Icon(Symbols.chevron_right_rounded),
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const OverdueDosesPage()),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+class _SymptomsCard extends StatelessWidget {
+  const _SymptomsCard(this.symptoms);
+
+  final SymptomProvider symptoms;
+
+  @override
+  Widget build(BuildContext context) {
+    final symptom = symptoms.symptoms.firstOrNull;
+    final check = symptoms.checks.where((it) => it.feltFine).firstOrNull;
+    return M3ESegmentedColumn(
+      padding: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      color: Theme.of(context).colorScheme.surface,
+      children: [
+        TappableListTile(
+          key: const ValueKey('openSymptoms'),
+          leading: const Icon(Symbols.sick_rounded),
+          title: t.symptoms,
+          subtitle: switch ((symptom, check)) {
+            (null, null) => t.noSymptomsYet,
+            (final symptom?, final check)
+                when check == null || !check.lastDay.isAfter(symptom.lastDay) =>
+              [
+                symptom.localizedName,
+                symptom.lastDay.localizedShort(context.intlLanguageTag),
+              ].join(' • '),
+            (_, final check) => [
+                t.feltFine,
+                context.localizedPeriod(check!.firstDay, check.lastDay),
+              ].join(' • '),
+          },
+          trailing: context.isNarrow
+              ? null
+              : const Icon(Symbols.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const SymptomsPage()),
           ),
         ),
       ],

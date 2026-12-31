@@ -1267,8 +1267,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Delete {name}?'
   String deleteCompound({required Object name}) => 'Delete ${name}?';
 
-  /// en: 'Used by a schedule, intake, supply or tablet'
-  String get compoundInUse => 'Used by a schedule, intake, supply or tablet';
+  /// en: 'Used by a schedule, intake, supply, tablet or symptom'
+  String get compoundInUse =>
+      'Used by a schedule, intake, supply, tablet or symptom';
 
   /// en: 'A compound with this name already exists'
   String get compoundDuplicate => 'A compound with this name already exists';
@@ -3098,6 +3099,194 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Each point covers the 28 days before it'
   String get energyChartHint => 'Each point covers the 28 days before it';
 
+  /// en: 'Add symptom'
+  String get addSymptom => 'Add symptom';
+
+  /// en: 'Edit symptom'
+  String get editSymptom => 'Edit symptom';
+
+  /// en: 'Edit'
+  String get edit => 'Edit';
+
+  /// en: 'Felt fine'
+  String get feltFine => 'Felt fine';
+
+  /// en: 'I noticed something'
+  String get noticedSomething => 'I noticed something';
+
+  /// en: 'Did you notice anything?'
+  String get symptomQuestion => 'Did you notice anything?';
+
+  /// en: 'From {from} to {to}'
+  String fromTo({required Object from, required Object to}) =>
+      'From ${from} to ${to}';
+
+  /// en: 'Ask once a week'
+  String get asksForSymptoms => 'Ask once a week';
+
+  /// en: 'The question stands on Home, a week after your last answer.'
+  String get asksForSymptomsHint =>
+      'The question stands on Home, a week after your last answer.';
+
+  /// en: 'What did you notice?'
+  String get symptomName => 'What did you notice?';
+
+  /// en: 'In your own words'
+  String get symptomOwnWords => 'In your own words';
+
+  /// en: 'On which days?'
+  String get symptomDays => 'On which days?';
+
+  /// en: 'Began earlier'
+  String get beganEarlier => 'Began earlier';
+
+  /// en: 'Before the first day you chose'
+  String get beganEarlierHint => 'Before the first day you chose';
+
+  /// en: 'How much did it get in the way?'
+  String get symptomImpact => 'How much did it get in the way?';
+
+  /// en: 'Noticed it'
+  String get impactNoticed => 'Noticed it';
+
+  /// en: 'Got in the way'
+  String get impactGotInTheWay => 'Got in the way';
+
+  /// en: 'Stopped the day'
+  String get impactStoppedTheDay => 'Stopped the day';
+
+  /// en: 'Which one do you suspect?'
+  String get suspectedCompound => 'Which one do you suspect?';
+
+  /// en: 'Not sure'
+  String get notSure => 'Not sure';
+
+  /// en: 'Your own guess. Nikki doesn't check it.'
+  String get suspectedCompoundHint =>
+      'Your own guess. Nikki doesn\'t check it.';
+
+  /// en: 'Your guess: {compound}'
+  String suspected({required Object compound}) => 'Your guess: ${compound}';
+
+  /// en: 'What stands here happened on the same days, nothing more. It says nothing about a cause.'
+  String get sameTimeNote =>
+      'What stands here happened on the same days, nothing more. It says nothing about a cause.';
+
+  /// en: 'Nothing else entered for this day.'
+  String get nothingOnDay => 'Nothing else entered for this day.';
+
+  /// en: '{low} to {high} {unit}'
+  String estradiolRange(
+          {required Object low, required Object high, required Object unit}) =>
+      '${low} to ${high} ${unit}';
+
+  /// en: 'Symptoms you enter will appear here'
+  String get noSymptoms => 'Symptoms you enter will appear here';
+
+  /// en: 'Nothing entered yet'
+  String get noSymptomsYet => 'Nothing entered yet';
+
+  /// en: 'Entered with a change of {schedule}'
+  String enteredWithChange({required Object schedule}) =>
+      'Entered with a change of ${schedule}';
+
+  /// en: 'Entered on {date}'
+  String enteredOn({required Object date}) => 'Entered on ${date}';
+
+  /// en: 'Answer to the weekly question of {date}'
+  String answeredOn({required Object date}) =>
+      'Answer to the weekly question of ${date}';
+
+  /// en: 'Delete this answer?'
+  String get deleteAnswer => 'Delete this answer?';
+
+  /// en: 'Nikki may ask about these days again.'
+  String get deleteAnswerHint => 'Nikki may ask about these days again.';
+
+  /// en: 'Delete this symptom?'
+  String get deleteSymptom => 'Delete this symptom?';
+
+  /// en: 'Weekly questions'
+  String get symptomChecks => 'Weekly questions';
+
+  /// en: 'Impact'
+  String get symptomColumnImpact => 'Impact';
+
+  /// en: 'Your guess'
+  String get symptomColumnCompound => 'Your guess';
+
+  /// en: 'Nausea'
+  String get symptomNausea => 'Nausea';
+
+  /// en: 'Vomiting'
+  String get symptomVomiting => 'Vomiting';
+
+  /// en: 'Diarrhea'
+  String get symptomDiarrhea => 'Diarrhea';
+
+  /// en: 'Constipation'
+  String get symptomConstipation => 'Constipation';
+
+  /// en: 'Stomach pain'
+  String get symptomStomachPain => 'Stomach pain';
+
+  /// en: 'Bloating'
+  String get symptomBloating => 'Bloating';
+
+  /// en: 'Less appetite'
+  String get symptomLessAppetite => 'Less appetite';
+
+  /// en: 'Headache'
+  String get symptomHeadache => 'Headache';
+
+  /// en: 'Dizziness'
+  String get symptomDizziness => 'Dizziness';
+
+  /// en: 'Tiredness'
+  String get symptomTiredness => 'Tiredness';
+
+  /// en: 'Poor sleep'
+  String get symptomPoorSleep => 'Poor sleep';
+
+  /// en: 'Hot flashes'
+  String get symptomHotFlashes => 'Hot flashes';
+
+  /// en: 'Sweating'
+  String get symptomSweating => 'Sweating';
+
+  /// en: 'Palpitations'
+  String get symptomPalpitations => 'Palpitations';
+
+  /// en: 'Mood swings'
+  String get symptomMoodSwings => 'Mood swings';
+
+  /// en: 'Low mood'
+  String get symptomLowMood => 'Low mood';
+
+  /// en: 'Anxiety'
+  String get symptomAnxiety => 'Anxiety';
+
+  /// en: 'Tender breasts'
+  String get symptomBreastTenderness => 'Tender breasts';
+
+  /// en: 'Joint pain'
+  String get symptomJointPain => 'Joint pain';
+
+  /// en: 'Muscle cramps'
+  String get symptomMuscleCramps => 'Muscle cramps';
+
+  /// en: 'Pimples'
+  String get symptomPimples => 'Pimples';
+
+  /// en: 'Itching'
+  String get symptomItching => 'Itching';
+
+  /// en: 'Sore injection site'
+  String get symptomSoreInjectionSite => 'Sore injection site';
+
+  /// en: 'Hair loss'
+  String get symptomHairLoss => 'Hair loss';
+
   /// en: 'Forecast'
   String get forecast => 'Forecast';
 
@@ -4242,7 +4431,8 @@ extension on Translations {
           'addAnotherIngredient' => 'Add another ingredient',
           'extraIngredients' => 'Other ingredients',
           'deleteCompound' => ({required Object name}) => 'Delete ${name}?',
-          'compoundInUse' => 'Used by a schedule, intake, supply or tablet',
+          'compoundInUse' =>
+            'Used by a schedule, intake, supply, tablet or symptom',
           'compoundDuplicate' => 'A compound with this name already exists',
           'compoundCategoryHormones' => 'Hormones',
           'compoundCategoryVitamins' => 'Vitamins',
@@ -4940,6 +5130,76 @@ extension on Translations {
               'Trend ${value}, ${change} in 30 days',
           'summaryLastWeeks' => 'Last weeks',
           'energyChartHint' => 'Each point covers the 28 days before it',
+          'addSymptom' => 'Add symptom',
+          'editSymptom' => 'Edit symptom',
+          'edit' => 'Edit',
+          'feltFine' => 'Felt fine',
+          'noticedSomething' => 'I noticed something',
+          'symptomQuestion' => 'Did you notice anything?',
+          'fromTo' => ({required Object from, required Object to}) =>
+              'From ${from} to ${to}',
+          'asksForSymptoms' => 'Ask once a week',
+          'asksForSymptomsHint' =>
+            'The question stands on Home, a week after your last answer.',
+          'symptomName' => 'What did you notice?',
+          'symptomOwnWords' => 'In your own words',
+          'symptomDays' => 'On which days?',
+          'beganEarlier' => 'Began earlier',
+          'beganEarlierHint' => 'Before the first day you chose',
+          'symptomImpact' => 'How much did it get in the way?',
+          'impactNoticed' => 'Noticed it',
+          'impactGotInTheWay' => 'Got in the way',
+          'impactStoppedTheDay' => 'Stopped the day',
+          'suspectedCompound' => 'Which one do you suspect?',
+          'notSure' => 'Not sure',
+          'suspectedCompoundHint' => 'Your own guess. Nikki doesn\'t check it.',
+          'suspected' => ({required Object compound}) =>
+              'Your guess: ${compound}',
+          'sameTimeNote' =>
+            'What stands here happened on the same days, nothing more. It says nothing about a cause.',
+          'nothingOnDay' => 'Nothing else entered for this day.',
+          'estradiolRange' => (
+                  {required Object low,
+                  required Object high,
+                  required Object unit}) =>
+              '${low} to ${high} ${unit}',
+          'noSymptoms' => 'Symptoms you enter will appear here',
+          'noSymptomsYet' => 'Nothing entered yet',
+          'enteredWithChange' => ({required Object schedule}) =>
+              'Entered with a change of ${schedule}',
+          'enteredOn' => ({required Object date}) => 'Entered on ${date}',
+          'answeredOn' => ({required Object date}) =>
+              'Answer to the weekly question of ${date}',
+          'deleteAnswer' => 'Delete this answer?',
+          'deleteAnswerHint' => 'Nikki may ask about these days again.',
+          'deleteSymptom' => 'Delete this symptom?',
+          'symptomChecks' => 'Weekly questions',
+          'symptomColumnImpact' => 'Impact',
+          'symptomColumnCompound' => 'Your guess',
+          'symptomNausea' => 'Nausea',
+          'symptomVomiting' => 'Vomiting',
+          'symptomDiarrhea' => 'Diarrhea',
+          'symptomConstipation' => 'Constipation',
+          'symptomStomachPain' => 'Stomach pain',
+          'symptomBloating' => 'Bloating',
+          'symptomLessAppetite' => 'Less appetite',
+          'symptomHeadache' => 'Headache',
+          'symptomDizziness' => 'Dizziness',
+          'symptomTiredness' => 'Tiredness',
+          'symptomPoorSleep' => 'Poor sleep',
+          'symptomHotFlashes' => 'Hot flashes',
+          'symptomSweating' => 'Sweating',
+          'symptomPalpitations' => 'Palpitations',
+          'symptomMoodSwings' => 'Mood swings',
+          'symptomLowMood' => 'Low mood',
+          'symptomAnxiety' => 'Anxiety',
+          'symptomBreastTenderness' => 'Tender breasts',
+          'symptomJointPain' => 'Joint pain',
+          'symptomMuscleCramps' => 'Muscle cramps',
+          'symptomPimples' => 'Pimples',
+          'symptomItching' => 'Itching',
+          'symptomSoreInjectionSite' => 'Sore injection site',
+          'symptomHairLoss' => 'Hair loss',
           'forecast' => 'Forecast',
           'forecastSubtitle' => 'Weight, fat and lean mass over time',
           'forecastBasis' => (
@@ -4953,6 +5213,9 @@ extension on Translations {
           'forecastNeedsHeight' => 'Your height',
           'forecastNeedsFood' => ({required Object days}) =>
               'Food from the last ${days} days',
+          _ => null,
+        } ??
+        switch (path) {
           'forecastNeedsHormoneStart' => 'The day your hormones started',
           'forecastNeedsActivity' =>
             'The estimated expenditure is no higher than rest and digestion by the formulas. Check whether all food is logged.',
@@ -5041,9 +5304,6 @@ extension on Translations {
           'formulaRangeShare' => (
                   {required Object share, required Object kcal}) =>
               'More and less is ${share}, here ${kcal} a day.',
-          _ => null,
-        } ??
-        switch (path) {
           'formulaLeftOutWater' =>
             'Not counted: water, salt and stored carbohydrates.',
           'formulaLeftOutAdaptation' =>

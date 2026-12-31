@@ -857,7 +857,7 @@ class TranslationsDe extends Translations
   String deleteCompound({required Object name}) => '${name} löschen?';
   @override
   String get compoundInUse =>
-      'Wird in einem Plan, einer Einnahme, einem Vorrat oder einer Tablette genutzt';
+      'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette oder einem Symptom genutzt';
   @override
   String get compoundDuplicate =>
       'Ein Wirkstoff mit diesem Namen existiert schon';
@@ -2131,6 +2131,136 @@ class TranslationsDe extends Translations
   @override
   String get energyChartHint => 'Jeder Punkt umfasst die 28 Tage davor';
   @override
+  String get addSymptom => 'Symptom hinzufügen';
+  @override
+  String get editSymptom => 'Symptom bearbeiten';
+  @override
+  String get edit => 'Bearbeiten';
+  @override
+  String get feltFine => 'Alles gut';
+  @override
+  String get noticedSomething => 'Mir ist etwas aufgefallen';
+  @override
+  String get symptomQuestion => 'Ist dir etwas aufgefallen?';
+  @override
+  String fromTo({required Object from, required Object to}) =>
+      '${from} bis ${to}';
+  @override
+  String get asksForSymptoms => 'Einmal pro Woche fragen';
+  @override
+  String get asksForSymptomsHint =>
+      'Die Frage steht auf der Startseite, eine Woche nach deiner letzten Antwort.';
+  @override
+  String get symptomName => 'Was ist dir aufgefallen?';
+  @override
+  String get symptomOwnWords => 'In eigenen Worten';
+  @override
+  String get symptomDays => 'An welchen Tagen?';
+  @override
+  String get beganEarlier => 'Begann früher';
+  @override
+  String get beganEarlierHint => 'Vor dem ersten gewählten Tag';
+  @override
+  String get symptomImpact => 'Wie sehr hat es gestört?';
+  @override
+  String get impactNoticed => 'Bemerkt';
+  @override
+  String get impactGotInTheWay => 'Hat gestört';
+  @override
+  String get impactStoppedTheDay => 'Tag fiel aus';
+  @override
+  String get suspectedCompound => 'Was hast du im Verdacht?';
+  @override
+  String get notSure => 'Nicht sicher';
+  @override
+  String get suspectedCompoundHint =>
+      'Deine eigene Vermutung. Nikki prüft sie nicht.';
+  @override
+  String suspected({required Object compound}) =>
+      'Deine Vermutung: ${compound}';
+  @override
+  String get sameTimeNote =>
+      'Was hier steht, ist an denselben Tagen passiert, mehr nicht. Über eine Ursache sagt es nichts.';
+  @override
+  String get nothingOnDay => 'Für diesen Tag ist sonst nichts eingetragen.';
+  @override
+  String estradiolRange(
+          {required Object low, required Object high, required Object unit}) =>
+      '${low} bis ${high} ${unit}';
+  @override
+  String get noSymptoms => 'Hier erscheinen Symptome, die du einträgst';
+  @override
+  String get noSymptomsYet => 'Noch nichts eingetragen';
+  @override
+  String enteredWithChange({required Object schedule}) =>
+      'Bei einer Änderung von ${schedule} eingetragen';
+  @override
+  String enteredOn({required Object date}) => 'Eingetragen am ${date}';
+  @override
+  String answeredOn({required Object date}) =>
+      'Antwort auf die Wochenfrage vom ${date}';
+  @override
+  String get deleteAnswer => 'Diese Antwort löschen?';
+  @override
+  String get deleteAnswerHint =>
+      'Nikki fragt vielleicht noch einmal nach diesen Tagen.';
+  @override
+  String get deleteSymptom => 'Dieses Symptom löschen?';
+  @override
+  String get symptomChecks => 'Wochenfragen';
+  @override
+  String get symptomColumnImpact => 'Wie sehr';
+  @override
+  String get symptomColumnCompound => 'Deine Vermutung';
+  @override
+  String get symptomNausea => 'Übelkeit';
+  @override
+  String get symptomVomiting => 'Erbrechen';
+  @override
+  String get symptomDiarrhea => 'Durchfall';
+  @override
+  String get symptomConstipation => 'Verstopfung';
+  @override
+  String get symptomStomachPain => 'Bauchschmerzen';
+  @override
+  String get symptomBloating => 'Blähbauch';
+  @override
+  String get symptomLessAppetite => 'Weniger Appetit';
+  @override
+  String get symptomHeadache => 'Kopfschmerzen';
+  @override
+  String get symptomDizziness => 'Schwindel';
+  @override
+  String get symptomTiredness => 'Müdigkeit';
+  @override
+  String get symptomPoorSleep => 'Schlechter Schlaf';
+  @override
+  String get symptomHotFlashes => 'Hitzewallungen';
+  @override
+  String get symptomSweating => 'Schwitzen';
+  @override
+  String get symptomPalpitations => 'Herzklopfen';
+  @override
+  String get symptomMoodSwings => 'Stimmung schwankt';
+  @override
+  String get symptomLowMood => 'Gedrückte Stimmung';
+  @override
+  String get symptomAnxiety => 'Angst';
+  @override
+  String get symptomBreastTenderness => 'Brustspannen';
+  @override
+  String get symptomJointPain => 'Gelenkschmerzen';
+  @override
+  String get symptomMuscleCramps => 'Muskelkrämpfe';
+  @override
+  String get symptomPimples => 'Pickel';
+  @override
+  String get symptomItching => 'Juckreiz';
+  @override
+  String get symptomSoreInjectionSite => 'Wunde Einstichstelle';
+  @override
+  String get symptomHairLoss => 'Haarausfall';
+  @override
   String get forecast => 'Prognose';
   @override
   String get forecastSubtitle => 'Gewicht, Fett und Magermasse im Verlauf';
@@ -3145,7 +3275,7 @@ extension on TranslationsDe {
           'extraIngredients' => 'Weitere Bestandteile',
           'deleteCompound' => ({required Object name}) => '${name} löschen?',
           'compoundInUse' =>
-            'Wird in einem Plan, einer Einnahme, einem Vorrat oder einer Tablette genutzt',
+            'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette oder einem Symptom genutzt',
           'compoundDuplicate' =>
             'Ein Wirkstoff mit diesem Namen existiert schon',
           'compoundCategoryHormones' => 'Hormone',
@@ -3863,6 +3993,78 @@ extension on TranslationsDe {
               'Trend ${value}, ${change} in 30 Tagen',
           'summaryLastWeeks' => 'Letzte Wochen',
           'energyChartHint' => 'Jeder Punkt umfasst die 28 Tage davor',
+          'addSymptom' => 'Symptom hinzufügen',
+          'editSymptom' => 'Symptom bearbeiten',
+          'edit' => 'Bearbeiten',
+          'feltFine' => 'Alles gut',
+          'noticedSomething' => 'Mir ist etwas aufgefallen',
+          'symptomQuestion' => 'Ist dir etwas aufgefallen?',
+          'fromTo' => ({required Object from, required Object to}) =>
+              '${from} bis ${to}',
+          'asksForSymptoms' => 'Einmal pro Woche fragen',
+          'asksForSymptomsHint' =>
+            'Die Frage steht auf der Startseite, eine Woche nach deiner letzten Antwort.',
+          'symptomName' => 'Was ist dir aufgefallen?',
+          'symptomOwnWords' => 'In eigenen Worten',
+          'symptomDays' => 'An welchen Tagen?',
+          'beganEarlier' => 'Begann früher',
+          'beganEarlierHint' => 'Vor dem ersten gewählten Tag',
+          'symptomImpact' => 'Wie sehr hat es gestört?',
+          'impactNoticed' => 'Bemerkt',
+          'impactGotInTheWay' => 'Hat gestört',
+          'impactStoppedTheDay' => 'Tag fiel aus',
+          'suspectedCompound' => 'Was hast du im Verdacht?',
+          'notSure' => 'Nicht sicher',
+          'suspectedCompoundHint' =>
+            'Deine eigene Vermutung. Nikki prüft sie nicht.',
+          'suspected' => ({required Object compound}) =>
+              'Deine Vermutung: ${compound}',
+          'sameTimeNote' =>
+            'Was hier steht, ist an denselben Tagen passiert, mehr nicht. Über eine Ursache sagt es nichts.',
+          'nothingOnDay' => 'Für diesen Tag ist sonst nichts eingetragen.',
+          'estradiolRange' => (
+                  {required Object low,
+                  required Object high,
+                  required Object unit}) =>
+              '${low} bis ${high} ${unit}',
+          'noSymptoms' => 'Hier erscheinen Symptome, die du einträgst',
+          'noSymptomsYet' => 'Noch nichts eingetragen',
+          'enteredWithChange' => ({required Object schedule}) =>
+              'Bei einer Änderung von ${schedule} eingetragen',
+          'enteredOn' => ({required Object date}) => 'Eingetragen am ${date}',
+          'answeredOn' => ({required Object date}) =>
+              'Antwort auf die Wochenfrage vom ${date}',
+          'deleteAnswer' => 'Diese Antwort löschen?',
+          'deleteAnswerHint' =>
+            'Nikki fragt vielleicht noch einmal nach diesen Tagen.',
+          'deleteSymptom' => 'Dieses Symptom löschen?',
+          'symptomChecks' => 'Wochenfragen',
+          'symptomColumnImpact' => 'Wie sehr',
+          'symptomColumnCompound' => 'Deine Vermutung',
+          'symptomNausea' => 'Übelkeit',
+          'symptomVomiting' => 'Erbrechen',
+          'symptomDiarrhea' => 'Durchfall',
+          'symptomConstipation' => 'Verstopfung',
+          'symptomStomachPain' => 'Bauchschmerzen',
+          'symptomBloating' => 'Blähbauch',
+          'symptomLessAppetite' => 'Weniger Appetit',
+          'symptomHeadache' => 'Kopfschmerzen',
+          'symptomDizziness' => 'Schwindel',
+          'symptomTiredness' => 'Müdigkeit',
+          'symptomPoorSleep' => 'Schlechter Schlaf',
+          'symptomHotFlashes' => 'Hitzewallungen',
+          'symptomSweating' => 'Schwitzen',
+          'symptomPalpitations' => 'Herzklopfen',
+          'symptomMoodSwings' => 'Stimmung schwankt',
+          'symptomLowMood' => 'Gedrückte Stimmung',
+          'symptomAnxiety' => 'Angst',
+          'symptomBreastTenderness' => 'Brustspannen',
+          'symptomJointPain' => 'Gelenkschmerzen',
+          'symptomMuscleCramps' => 'Muskelkrämpfe',
+          'symptomPimples' => 'Pickel',
+          'symptomItching' => 'Juckreiz',
+          'symptomSoreInjectionSite' => 'Wunde Einstichstelle',
+          'symptomHairLoss' => 'Haarausfall',
           'forecast' => 'Prognose',
           'forecastSubtitle' => 'Gewicht, Fett und Magermasse im Verlauf',
           'forecastBasis' => (
@@ -3904,6 +4106,9 @@ extension on TranslationsDe {
           'forecastStageWeight' => ({required Object weight}) =>
               'etwa ${weight}',
           'forecastPlanIntake' => 'Essen in kcal am Tag',
+          _ => null,
+        } ??
+        switch (path) {
           'forecastPlanIntakeHint' => ({required Object kcal}) =>
               'Bisher im Schnitt: ${kcal}',
           'forecastPlanActivity' => 'Mehr Bewegung',
@@ -4063,9 +4268,6 @@ extension on TranslationsDe {
                 one: 'Hub',
                 other: 'Hübe',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'administrationRouteUnitImplant' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

@@ -908,6 +908,13 @@ class MockPreferencesService extends _i1.Mock
       ) as _i26.NavyFormulaChoice);
 
   @override
+  bool get asksForSymptoms => (super.noSuchMethod(
+        Invocation.getter(#asksForSymptoms),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   bool get hasListeners => (super.noSuchMethod(
         Invocation.getter(#hasListeners),
         returnValue: false,
@@ -1313,6 +1320,16 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setForecastPlan,
           [plan],
+        ),
+        returnValue: _i9.Future<void>.value(),
+        returnValueForMissingStub: _i9.Future<void>.value(),
+      ) as _i9.Future<void>);
+
+  @override
+  _i9.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
+        Invocation.method(
+          #setAsksForSymptoms,
+          [isEnabled],
         ),
         returnValue: _i9.Future<void>.value(),
         returnValueForMissingStub: _i9.Future<void>.value(),

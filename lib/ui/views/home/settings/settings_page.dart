@@ -30,6 +30,7 @@ import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
 import 'package:mona/ui/views/home/settings/theme_page.dart';
 import 'package:mona/ui/views/home/settings/time_on_hrt_page.dart';
 import 'package:mona/ui/views/home/settings/units_page.dart';
+import 'package:mona/ui/views/symptoms/symptoms_page.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -333,6 +334,18 @@ class _SettingsPageState extends State<SettingsPage>
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
                         builder: (context) => const ThemePage()),
+                  );
+                },
+              ),
+              TappableListTile(
+                key: const ValueKey('settingsSymptomsTile'),
+                title: t.symptoms,
+                subtitle: t.asksForSymptoms,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                        builder: (context) => const SymptomsPage()),
                   );
                 },
               ),

@@ -46,6 +46,7 @@ class PreferencesService extends ChangeNotifier {
   static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
   static const _forecastPlanKey = 'forecast_plan';
+  static const _symptomQuestionKey = 'symptom_question';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -83,6 +84,7 @@ class PreferencesService extends ChangeNotifier {
     _goalStartKgKey,
     _navyFormulaKey,
     _forecastPlanKey,
+    _symptomQuestionKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -565,6 +567,16 @@ class PreferencesService extends ChangeNotifier {
       await _settings.setString(_forecastPlanKey, plan.toJson());
     }
     notifyListeners();
+  }
+
+  /// @agent claude-opus-5-6
+  bool get asksForSymptoms => _settings.getBool(_symptomQuestionKey) ?? true;
+
+  /// @agent claude-opus-5-6
+  Future<void> setAsksForSymptoms(bool isEnabled) async {
+    final write = _settings.setBool(_symptomQuestionKey, isEnabled);
+    notifyListeners();
+    await write;
   }
 
   /// @agent gemini-4-neon
