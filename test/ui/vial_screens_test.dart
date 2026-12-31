@@ -1302,7 +1302,8 @@ void main() {
     await run(tester, () async {
       await addVial(aVial());
       await addVial(aVial(name: 'Spare', stage: VialStage.reserve));
-      await addVial(aVial(name: 'Old spare', stage: VialStage.reserve)
+      await addVial(aVial(
+              name: 'Old spare', amount: '1', stage: VialStage.reserve)
           .withColumns({'expiresOn': '${Date(year: 2026, month: 6, day: 1)}'}));
     }, () async {
       await tester.pumpWidget(wrap(const HomePage()));
