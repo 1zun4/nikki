@@ -26,6 +26,7 @@ import 'package:mona/ui/views/supplies/strength_change.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/views/supplies/vial_drawing.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
+import 'package:mona/ui/views/supplies/vial_start_page.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
@@ -419,6 +420,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
   }
 
   Widget _start(BuildContext context, VialHistory history) => TappableListTile(
+        key: const ValueKey('vialStart'),
         leading: const Icon(Symbols.vaccines_rounded),
         title: '${t.vialFilled}: '
             '${history.item.molecule.localizedMass(history.item.totalDose)}',
@@ -427,6 +429,8 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
           history.start.strength
               .localizedBy((it) => history.item.molecule.localizedStrength(it)),
         ].join(' • '),
+        trailing: const Icon(Symbols.chevron_right_rounded),
+        onTap: () => _open(VialStartPage(vialId: widget.id)),
       );
 
   Widget _mixing(BuildContext context, VialLiquid liquid) => TappableListTile(

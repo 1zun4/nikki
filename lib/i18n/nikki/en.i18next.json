@@ -549,6 +549,8 @@
   "discardVial": "Mark as discarded",
   "discardVialHint": "Its history stays.",
   "vialFilled": "At the start",
+  "correctStart": "Correct the start",
+  "unitWouldChange": "Another unit would turn earlier amounts into other ones",
   "vialMixed": "Mixed",
   "historyDose": "Dose",
   "historyWaste": "with {{amount}} lost",

@@ -1,10 +1,12 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
+import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/services/import/source.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -499,6 +501,35 @@ void main() {
         await diary.store
             .correctStart(1, totalDose: _d('1'), strength: _f('4')),
         isNotNull);
+  });
+
+  test('the parts of a corrected blend add up to the dose', () async {
+    await diary.store.addVials(Vial(
+      id: 0,
+      stage: VialStage.inUse,
+      name: 'Blend',
+      molecule: diary.item(1).molecule,
+      administrationRoute: AdministrationRoute.injection,
+      amount: _d('15'),
+      parts: [
+        CompoundPart(compound: 'BPC-157', amount: _d('10')),
+        CompoundPart(compound: 'TB-500', amount: _d('5')),
+      ],
+      startStrength: _f('7.5'),
+    ));
+    await diary.refresh();
+    final id =
+        diary.supplies.items.map((it) => it.id).firstWhere((it) => it != 1);
+    await diary.store.correctStart(id, totalDose: _d('12'), strength: _f('6'));
+
+    expect(
+      [
+        for (final (_, share)
+            in partsOfDose([(await diary.history(id), _d('3'))]))
+          share,
+      ],
+      [_f('2'), _f('1')],
+    );
   });
 
   test('an import leaves the strength of a vial with added liquid', () async {

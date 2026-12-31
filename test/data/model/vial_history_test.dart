@@ -208,7 +208,7 @@ void main() {
         .withAmount(_d('12'))
         .withLiquid(_f('0.4'));
     List<Rational> amounts(Rational of) => [
-          for (final (_, amount) in blend.partsIn(of, totalDose: total)) amount,
+          for (final (_, amount) in blend.partsIn(of)) amount,
         ];
 
     expect(amounts(contents.strength.value!), [_f('4'), _f('2')]);

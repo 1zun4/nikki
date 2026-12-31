@@ -182,18 +182,14 @@ class VialStore {
         if (totalDose <= Decimal.zero || strength <= Rational.zero) {
           throw const _Refused(VialProblem.notPositive);
         }
-        await _save(
-          txn,
-          'nikki_vials',
-          {
-            ...before.startedVial.withStartStrength(strength).toMap(),
-          },
-        );
+        final after =
+            before.withStart(totalDose: totalDose, strength: strength);
+        await _save(txn, 'nikki_vials', after.vial!.toMap());
         await txn.update(
           'supply_items',
           {
             'totalDose': '$totalDose',
-            if (!before.keepsStrengths) 'dosePerUnit': '${strength.stored}',
+            'dosePerUnit': '${after.item.dosePerUnit}',
           },
           where: 'id = ?',
           whereArgs: [supplyItemId],

@@ -140,7 +140,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
               ])
             : _isBlend
                 ? Vial(id: 0, stage: VialStage.inUse, parts: _parts)
-                    .partsIn(dose.toRational(), totalDose: contents.amount)
+                    .partsIn(dose.toRational())
                 : const <(CompoundPart, Rational)>[];
     return Scaffold(
       appBar: AppBar(title: Text(t.mixingCalculator)),

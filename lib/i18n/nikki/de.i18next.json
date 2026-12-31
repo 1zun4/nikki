@@ -551,6 +551,8 @@
   "discardVial": "Als entsorgt markieren",
   "discardVialHint": "Der Verlauf bleibt.",
   "vialFilled": "Am Anfang",
+  "correctStart": "Anfang berichtigen",
+  "unitWouldChange": "Mit einer anderen Einheit würden frühere Mengen zu anderen",
   "vialMixed": "Gemischt",
   "historyDose": "Dosis",
   "historyWaste": "mit {{amount}} Verlust",

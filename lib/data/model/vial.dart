@@ -142,14 +142,14 @@ class Vial {
         if (keepsStrengths != null) 'keepsStrengths': keepsStrengths ? 1 : 0,
       });
 
-  List<(CompoundPart, Rational)> partsIn(
-    Rational amount, {
-    required Decimal totalDose,
-  }) =>
-      [
-        for (final part in parts)
-          (part, part.amount.toRational() * amount / totalDose.toRational()),
-      ];
+  List<(CompoundPart, Rational)> partsIn(Rational amount) {
+    final total = parts.fold(
+        Rational.zero, (sum, part) => sum + part.amount.toRational());
+    return [
+      for (final part in parts)
+        (part, part.amount.toRational() * amount / total),
+    ];
+  }
 }
 
 /// @agent claude-opus-5-6

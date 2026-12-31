@@ -1821,6 +1821,11 @@ class TranslationsDe extends Translations
   @override
   String get vialFilled => 'Am Anfang';
   @override
+  String get correctStart => 'Anfang berichtigen';
+  @override
+  String get unitWouldChange =>
+      'Mit einer anderen Einheit würden frühere Mengen zu anderen';
+  @override
   String get vialMixed => 'Gemischt';
   @override
   String get historyDose => 'Dosis';
@@ -3213,6 +3218,9 @@ extension on TranslationsDe {
           'discardVial' => 'Als entsorgt markieren',
           'discardVialHint' => 'Der Verlauf bleibt.',
           'vialFilled' => 'Am Anfang',
+          'correctStart' => 'Anfang berichtigen',
+          'unitWouldChange' =>
+            'Mit einer anderen Einheit würden frühere Mengen zu anderen',
           'vialMixed' => 'Gemischt',
           'historyDose' => 'Dosis',
           'historyWaste' => ({required Object amount}) =>

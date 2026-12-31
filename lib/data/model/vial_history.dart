@@ -73,10 +73,7 @@ List<(CompoundPart, Rational)> partsOfDose(
 ) {
   final shares = <String, (CompoundPart, Rational)>{};
   for (final (history, amount) in sources) {
-    for (final (part, share) in history.vial?.partsIn(
-          amount.toRational(),
-          totalDose: history.item.totalDose,
-        ) ??
+    for (final (part, share) in history.vial?.partsIn(amount.toRational()) ??
         const <(CompoundPart, Rational)>[]) {
       final before = shares[part.normalizedCompound]?.$2 ?? Rational.zero;
       shares[part.normalizedCompound] = (part, before + share);
@@ -126,6 +123,18 @@ class VialHistory {
           if (it.intakeId != intakeId) it,
         if (dose != null) dose,
       ]);
+
+  VialHistory withStart({
+    required Decimal totalDose,
+    required Rational strength,
+  }) =>
+      copyWith(
+        item: item.copyWith(
+          totalDose: totalDose,
+          dosePerUnit: keepsStrengths ? item.dosePerUnit : strength.stored,
+        ),
+        vial: startedVial.withStartStrength(strength),
+      );
 
   VialStep? stepOf(int intakeId) =>
       steps.where((step) => step.dose?.intakeId == intakeId).firstOrNull;

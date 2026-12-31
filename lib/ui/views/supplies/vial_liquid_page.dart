@@ -12,12 +12,15 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
 import 'package:mona/ui/views/supplies/mix_page.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
+import 'package:mona/ui/views/supplies/vial_start_page.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:mona/util/ids.dart';
@@ -73,6 +76,10 @@ class _VialLiquidPageState extends State<VialLiquidPage>
           if (it.id != _id) it,
       ];
 
+  void _replaceWith(Widget page) => Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => page),
+      );
+
   Future<void> _delete(VialHistory history) async {
     final isConfirmed = await confirmStrengthChange(
       context,
@@ -126,6 +133,30 @@ class _VialLiquidPageState extends State<VialLiquidPage>
           Padding(
             padding: const EdgeInsets.all(contentInset),
             child: ProblemText(problem.localizedText),
+          ),
+        if (_added?.problem == VialProblem.takesLiquidAway)
+          TitledCard(
+            children: [
+              TappableListTile(
+                key: const ValueKey('liquidToAdjustment'),
+                leading: const Icon(Symbols.straighten_rounded),
+                title: t.adjustVial,
+                onTap: () => _replaceWith(AdjustVialPage(item: history.item)),
+              ),
+              TappableListTile(
+                key: const ValueKey('liquidToStart'),
+                leading: const Icon(Symbols.edit_rounded),
+                title: t.strengthWrongFromStart,
+                onTap: () => _replaceWith(
+                  switch (
+                      history.liquids.where(history.isAtMixing).firstOrNull) {
+                    final mixing? =>
+                      VialLiquidPage(vialId: widget.vialId, liquid: mixing),
+                    null => VialStartPage(vialId: widget.vialId),
+                  },
+                ),
+              ),
+            ],
           ),
         BottleField(
           value: _bottleId,

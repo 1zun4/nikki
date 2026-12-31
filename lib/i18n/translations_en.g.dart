@@ -2654,6 +2654,13 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'At the start'
   String get vialFilled => 'At the start';
 
+  /// en: 'Correct the start'
+  String get correctStart => 'Correct the start';
+
+  /// en: 'Another unit would turn earlier amounts into other ones'
+  String get unitWouldChange =>
+      'Another unit would turn earlier amounts into other ones';
+
   /// en: 'Mixed'
   String get vialMixed => 'Mixed';
 
@@ -4127,6 +4134,9 @@ extension on Translations {
           'discardVial' => 'Mark as discarded',
           'discardVialHint' => 'Its history stays.',
           'vialFilled' => 'At the start',
+          'correctStart' => 'Correct the start',
+          'unitWouldChange' =>
+            'Another unit would turn earlier amounts into other ones',
           'vialMixed' => 'Mixed',
           'historyDose' => 'Dose',
           'historyWaste' => ({required Object amount}) => 'with ${amount} lost',

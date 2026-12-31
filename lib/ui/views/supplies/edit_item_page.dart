@@ -23,6 +23,7 @@ import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
@@ -37,6 +38,7 @@ import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
@@ -105,7 +107,8 @@ class _EditItemPageState extends State<EditItemPage> {
       _dosePerUnitError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
-      _esterError == null;
+      _esterError == null &&
+      !_changesUnit;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -115,17 +118,15 @@ class _EditItemPageState extends State<EditItemPage> {
       supportsReleaseRate(_molecule, _administrationRoute);
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final keepsAmount = _hasAddedLiquid ||
+          molecule.massUnit == _molecule.massUnit &&
+              _displayUnit != DoseUnit.iu;
       setState(() {
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
-        final entered = _dosePerUnitController.text.toDecimalOrNull;
-        if (entered != null) {
-          _storedDosePerUnit = molecule.toStoredAmount(
-            entered,
-            _dosingBasis,
-            unit: _displayUnit,
-          );
+        if (!keepsAmount) {
+          _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
+          _dosePerUnitController.clear();
           _dosePerUnitEdited = true;
         }
 
@@ -168,6 +169,7 @@ class _EditItemPageState extends State<EditItemPage> {
 
   void _onAdministrationRouteChanged(AdministrationRoute? administrationRoute) {
     if (administrationRoute != null) {
+      final basisBefore = _dosingBasis;
       setState(() {
         _administrationRoute = administrationRoute;
 
@@ -185,12 +187,12 @@ class _EditItemPageState extends State<EditItemPage> {
           _dosingBasis = DosingBasis.mass;
         }
       });
-      _onDosePerUnitChanged();
+      if (_dosingBasis != basisBefore) _onDosePerUnitChanged();
     }
   }
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
-    if (dosingBasis != null) {
+    if (dosingBasis != null && dosingBasis != _dosingBasis) {
       _dosingBasis = dosingBasis;
       _onDosePerUnitChanged();
     }
@@ -222,6 +224,10 @@ class _EditItemPageState extends State<EditItemPage> {
       _administrationRoute == AdministrationRoute.injection;
 
   bool get _hasAddedLiquid => _isVial && _history!.hasAddedLiquid;
+
+  bool get _changesUnit =>
+      (_history?.steps.isNotEmpty ?? false) &&
+      _molecule.massUnit != widget.item.molecule.massUnit;
 
   Future<bool> _askAboutStrength() async {
     final wasWrong = await showDialog<bool>(
@@ -444,6 +450,11 @@ class _EditItemPageState extends State<EditItemPage> {
           onChanged: _onMoleculeChanged,
           label: t.molecule,
         ),
+        if (_changesUnit)
+          Padding(
+            padding: const EdgeInsets.all(contentInset),
+            child: ProblemText(t.unitWouldChange),
+          ),
         FormDropdownField<AdministrationRoute>(
           value: _administrationRoute,
           items: administrationRouteDropdownMenuItems(),
