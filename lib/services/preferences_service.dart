@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/forecast.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
@@ -43,6 +44,7 @@ class PreferencesService extends ChangeNotifier {
   static const _goalWeightKgKey = 'goal_weight_kg';
   static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
+  static const _forecastPlanKey = 'forecast_plan';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -78,6 +80,7 @@ class PreferencesService extends ChangeNotifier {
     _goalWeightKgKey,
     _goalStartKgKey,
     _navyFormulaKey,
+    _forecastPlanKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -518,6 +521,22 @@ class PreferencesService extends ChangeNotifier {
     final write = _settings.setInt(_navyFormulaKey, choice.index);
     notifyListeners();
     await write;
+  }
+
+  /// @agent claude-opus-5-6
+  ForecastPlan? get forecastPlan {
+    final raw = _settings.getString(_forecastPlanKey);
+    return raw == null ? null : ForecastPlan.parse(raw);
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> setForecastPlan(ForecastPlan? plan) async {
+    if (plan == null) {
+      await _settings.remove(_forecastPlanKey);
+    } else {
+      await _settings.setString(_forecastPlanKey, plan.toJson());
+    }
+    notifyListeners();
   }
 
   /// @agent gemini-4-neon
