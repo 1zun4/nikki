@@ -509,30 +509,33 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
         .takenIntakes
         .firstWhereOrNull((it) => it.id == dose.intakeId);
     final volume = step.drawnVolume ?? step.volumeOfDose;
-    return TappableListTile(
-      key: ValueKey('dose_${dose.intakeId}'),
-      leading: Icon(step.hasOtherStrength
-          ? Symbols.help_rounded
-          : Symbols.syringe_rounded),
-      title: [
-        molecule.localizedMass(dose.amount),
-        if (volume != null) _drawText(volume),
-      ].join(' • '),
-      subtitle: [
-        date,
-        if (dose.lost > Decimal.zero)
-          t.historyWaste(amount: dose.lost.toRational().localizedVolume),
-        if (context
-                .read<SupplyItemProvider>()
-                .vialsOfDose(dose.intakeId)
-                .length >
-            1)
-          t.splitVials,
-        rest,
-      ].join('\n'),
-      trailing:
-          intake == null ? null : const Icon(Symbols.chevron_right_rounded),
-      onTap: intake == null ? null : () => _open(EditIntakePage(intake)),
+    return Material(
+      type: MaterialType.transparency,
+      child: ListTile(
+        key: ValueKey('dose_${dose.intakeId}'),
+        leading: Icon(step.hasOtherStrength
+            ? Symbols.help_rounded
+            : Symbols.syringe_rounded),
+        title: FittingText([
+          molecule.localizedMass(dose.amount),
+          if (volume != null) _drawText(volume),
+        ].join(' • ')),
+        subtitle: Text([
+          date,
+          if (dose.lost > Decimal.zero)
+            t.historyWaste(amount: dose.lost.toRational().localizedVolume),
+          if (context
+                  .read<SupplyItemProvider>()
+                  .vialsOfDose(dose.intakeId)
+                  .length >
+              1)
+            t.splitVials,
+          rest,
+        ].join('\n')),
+        trailing:
+            intake == null ? null : const Icon(Symbols.chevron_right_rounded),
+        onTap: intake == null ? null : () => _open(EditIntakePage(intake)),
+      ),
     );
   }
 

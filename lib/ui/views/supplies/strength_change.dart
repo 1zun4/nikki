@@ -133,7 +133,7 @@ class _Comparison extends StatelessWidget {
                 style: theme.textTheme.labelMedium
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
-              Text(
+              FittingText(
                 value,
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: isNew ? theme.colorScheme.tertiary : null,

@@ -82,37 +82,38 @@ void main() {
     await $.addVial('First', '10');
     await $.openVial('First');
     await $.type('mixingVolume_0', '2');
-    await $('5 mg/mL').scrollTo();
+    await $('5\u00A0mg/\u2060mL').scrollTo();
     await $.tapKey('mixVial');
 
     await $.openDose();
-    await $('40 units').scrollTo();
+    await $('40\u00A0units').scrollTo();
     await $.take();
     await $(IntakeTile)
         .containing('Weekly shot')
-        .containing(find.textContaining('Draw 40 units (0.4 mL)'))
+        .containing(find.textContaining('Draw 40\u00A0units (0.4\u00A0mL)'))
         .waitUntilVisible();
 
     await $.openVial('First');
-    await $('1.6 mL').waitUntilVisible();
+    await $('1.6\u00A0mL').waitUntilVisible();
     await $.tapKey('addLiquid');
     await $.type('liquid_added', '0.4');
-    await $('50 units (0.5 mL)').scrollTo();
+    await $('50\u00A0units (0.5\u00A0mL)').scrollTo();
     await $.tapKey('vialLiquidSave');
-    await $('4 mg/mL').waitUntilVisible();
-    await $('2 mg • 40 units (0.4 mL)').scrollTo();
+    await $('4\u00A0mg/\u2060mL').waitUntilVisible();
+    await $('2\u00A0mg • 40\u00A0units (0.4\u00A0mL)').scrollTo();
     await $.leavePage();
 
     await $.openDose();
-    await $('50 units').scrollTo();
+    await $('50\u00A0units').scrollTo();
     await $.leavePage();
-    await $(find.textContaining('Draw 50 units (0.5 mL)')).waitUntilVisible();
+    await $(find.textContaining('Draw 50\u00A0units (0.5\u00A0mL)'))
+        .waitUntilVisible();
 
     await $.openVial('First');
-    await $(find.textContaining('Liquid added: +0.4 mL')).scrollTo().tap();
+    await $(find.textContaining('Liquid added: +0.4\u00A0mL')).scrollTo().tap();
     await $.tapKey('vialLiquidDelete');
     await $.tapKey('confirmStrengthChange');
-    await $('5 mg/mL').scrollTo(scrollDirection: AxisDirection.up);
+    await $('5\u00A0mg/\u2060mL').scrollTo(scrollDirection: AxisDirection.up);
     await $.leavePage();
 
     await $.openDose();
@@ -123,13 +124,13 @@ void main() {
     await $.openDose();
     await $.tapKey('takeRestFrom');
     await $(ListTile).containing('Second').last.tap();
-    await $('30 units').scrollTo();
-    await $('20 units (0.2 mL)').scrollTo();
-    await $('10 units (0.1 mL)').scrollTo();
+    await $('30\u00A0units').scrollTo();
+    await $('20\u00A0units (0.2\u00A0mL)').scrollTo();
+    await $('10\u00A0units (0.1\u00A0mL)').scrollTo();
     await $.take();
 
     await $.openVial('Second');
-    await $('0.9 mL').waitUntilVisible();
+    await $('0.9\u00A0mL').waitUntilVisible();
     await $.leavePage();
     await $.openIntakes();
     await $(const ValueKey('intakesList')).$(ListTile).first.tap();
@@ -138,9 +139,9 @@ void main() {
     await $(confirmDeleteButton).tap();
     await $.pumpAndSettle();
     await $.openVial('Second');
-    await $('1 mL').waitUntilVisible();
+    await $('1\u00A0mL').waitUntilVisible();
     await $.leavePage();
     await $.openVial('First');
-    await $('0.2 mL').waitUntilVisible();
+    await $('0.2\u00A0mL').waitUntilVisible();
   });
 }

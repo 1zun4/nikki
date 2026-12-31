@@ -59,7 +59,7 @@ class LargeValue extends StatelessWidget {
             style: theme.textTheme.labelLarge
                 ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
-          Text(
+          FittingText(
             value,
             style: theme.textTheme.headlineSmall?.copyWith(color: color),
           ),
@@ -67,6 +67,38 @@ class LargeValue extends StatelessWidget {
       ),
     );
   }
+}
+
+/// @agent claude-opus-5-6
+class FittingText extends StatelessWidget {
+  final String text;
+  final TextStyle? style;
+
+  const FittingText(this.text, {super.key, this.style});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) {
+          final style = DefaultTextStyle.of(context).style.merge(this.style);
+          final painter = TextPainter(
+            text: TextSpan(text: text, style: style),
+            textDirection: Directionality.of(context),
+            textScaler: MediaQuery.textScalerOf(context),
+          )..layout();
+          final widest = painter.minIntrinsicWidth.ceilToDouble();
+          painter.dispose();
+          final factor = (constraints.maxWidth - 1) / widest;
+          return Text(
+            text,
+            style: factor < 1
+                ? style.apply(
+                    fontSizeFactor: factor,
+                    letterSpacingFactor: factor,
+                  )
+                : style,
+          );
+        },
+      );
 }
 
 /// @agent claude-opus-5-6

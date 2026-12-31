@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -71,6 +74,14 @@ void main() {
   late ScheduleStateProvider states;
 
   setUpAll(() async {
+    final roboto = FontLoader('Roboto');
+    for (final weight in ['Regular', 'Medium', 'Bold']) {
+      roboto.addFont(File('${Platform.environment['FLUTTER_ROOT']}'
+              '/bin/cache/artifacts/material_fonts/Roboto-$weight.ttf')
+          .readAsBytes()
+          .then(ByteData.sublistView));
+    }
+    await roboto.load();
     await initializeDateFormatting('en');
     await initializeDateFormatting('de');
   });
@@ -169,6 +180,25 @@ void main() {
     await flush(tester);
   }
 
+  Iterable<String> splitNumbers() sync* {
+    for (final element in find.byType(RichText).evaluate()) {
+      final paragraph = element.renderObject! as RenderParagraph;
+      final text = paragraph.text.toPlainText();
+      for (final match in RegExp('[-+]?[0-9][0-9.,]*\u00A0'
+              '((mg|µg|IE)(/\u2060mL)?|mL|Einheit(en)?)')
+          .allMatches(text)) {
+        final lines = {
+          for (final box in paragraph.getBoxesForSelection(TextSelection(
+            baseOffset: match.start,
+            extentOffset: match.end,
+          )))
+            box.top,
+        };
+        if (lines.length > 1) yield match[0]!;
+      }
+    }
+  }
+
   String textOf(WidgetTester tester, String name) =>
       tester.widget<TextField>(key(name)).controller!.text;
 
@@ -252,11 +282,11 @@ void main() {
       await pickCompound(tester, 'Tirzepatide');
       await type(tester, 'vialAmount', '10');
       await type(tester, 'vialVolume', '3');
-      expect(find.text('3.3333 mg/mL'), findsOneWidget);
+      expect(find.text('3.3333\u00A0mg/\u2060mL'), findsOneWidget);
 
       await tapKey(tester, 'doseUnit_ug');
       expect(textOf(tester, 'vialAmount'), '10000');
-      expect(find.text('3333.3333 µg/mL'), findsOneWidget);
+      expect(find.text('3333.3333\u00A0µg/\u2060mL'), findsOneWidget);
       await tapKey(tester, 'doseUnit_ug');
       expect(textOf(tester, 'vialAmount'), '10000');
       await tapKey(tester, 'doseUnit_mg');
@@ -283,7 +313,7 @@ void main() {
       await tapKey(tester, 'vialByStrength');
       await type(tester, 'vialStrength', '5');
       await type(tester, 'vialVolume', '2');
-      expect(find.text('10 mg'), findsOneWidget);
+      expect(find.text('10\u00A0mg'), findsOneWidget);
       await tapKey(tester, 'vialReserve');
       await tapKey(tester, 'newVialAdd');
       final item = supplies.medicationItems.single;
@@ -312,11 +342,11 @@ void main() {
       await type(tester, 'mixingVolume_0', '1,5');
       await tester.tap(find.byType(DropdownButtonFormField<int?>));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Hospira • 30 mL left').last);
+      await tester.tap(find.text('Hospira • 30\u00A0mL left').last);
       await tester.pumpAndSettle();
       await tapKey(tester, 'anotherBottle');
       await type(tester, 'mixingVolume_1', '0.5');
-      expect(find.text('5 mg/mL'), findsOneWidget);
+      expect(find.text('5\u00A0mg/\u2060mL'), findsOneWidget);
       await tapKey(tester, 'mixVial');
 
       expect(supplies.powders, isEmpty);
@@ -337,8 +367,9 @@ void main() {
     }, () async {
       final id = supplies.medicationItems.single.id;
       await show(tester, VialPage(id: id));
-      expect(find.text('1.6 mL'), findsOneWidget);
-      expect(find.text('2 mg • 40 units (0.4 mL)'), findsOneWidget);
+      expect(find.text('1.6\u00A0mL'), findsOneWidget);
+      expect(
+          find.text('2\u00A0mg • 40\u00A0units (0.4\u00A0mL)'), findsOneWidget);
 
       await tapKey(tester, 'addLiquid');
       await type(tester, 'liquid_added', '0.4');
@@ -351,8 +382,8 @@ void main() {
       expect(find.textContaining('takes liquid away'), findsOneWidget);
       await type(tester, 'liquid_volume', '2');
 
-      expect(find.text('40 units (0.4 mL)'), findsOneWidget);
-      expect(find.text('50 units (0.5 mL)'), findsOneWidget);
+      expect(find.text('40\u00A0units (0.4\u00A0mL)'), findsOneWidget);
+      expect(find.text('50\u00A0units (0.5\u00A0mL)'), findsOneWidget);
       expect(find.text('Tirzepatide: Check this one yourself'), findsOneWidget);
       expect(find.text('You typed its draw: 40 u'), findsOneWidget);
       await tester.tap(key('vialLiquidSave'));
@@ -360,12 +391,13 @@ void main() {
       await flush(tester);
 
       expect(supplies.historyOf(id)!.liquids, hasLength(1));
-      expect(find.text('4 mg/mL'), findsOneWidget);
-      expect(find.text('2 mg • 40 units (0.4 mL)'), findsOneWidget);
+      expect(find.text('4\u00A0mg/\u2060mL'), findsOneWidget);
+      expect(
+          find.text('2\u00A0mg • 40\u00A0units (0.4\u00A0mL)'), findsOneWidget);
 
       await show(tester, TakeMedicationPage(schedule));
-      expect(find.text('50 units'), findsOneWidget);
-      expect(find.text('0.5 mL'), findsOneWidget);
+      expect(find.text('50\u00A0units'), findsOneWidget);
+      expect(find.text('0.5\u00A0mL'), findsOneWidget);
       expect(key('syringeBar'), findsOneWidget);
     });
   });
@@ -403,10 +435,11 @@ void main() {
       final intake = intakes.takenIntakes.single;
       expect(supplies.dosesToAnswer, {intake.id: vial.id});
       await show(tester, VialPage(id: vial.id));
-      expect(find.text('40 units (0.4 mL) drawn, that was 1.6 mg'),
-          findsOneWidget);
       expect(
-          find.text('2 mg taken, that was 50 units (0.5 mL)'), findsOneWidget);
+          find.text('40\u00A0units (0.4\u00A0mL) drawn, that was 1.6\u00A0mg'),
+          findsOneWidget);
+      expect(find.text('2\u00A0mg taken, that was 50\u00A0units (0.5\u00A0mL)'),
+          findsOneWidget);
       await tapKey(tester, 'keepDrawn_${intake.id}');
       expect(supplies.dosesToAnswer, isEmpty);
       expect(intakes.takenIntakes.single.takenDose, mg('1.6'));
@@ -431,9 +464,9 @@ void main() {
       expect(find.text('The vial does not hold that much'), findsOneWidget);
       await tapKey(tester, 'takeRestFrom');
       await tapKey(tester, 'secondVial_${vialNamed('New').id}');
-      expect(find.text('30 units'), findsOneWidget);
-      expect(find.text('20 units (0.2 mL)'), findsOneWidget);
-      expect(find.text('10 units (0.1 mL)'), findsOneWidget);
+      expect(find.text('30\u00A0units'), findsOneWidget);
+      expect(find.text('20\u00A0units (0.2\u00A0mL)'), findsOneWidget);
+      expect(find.text('10\u00A0units (0.1\u00A0mL)'), findsOneWidget);
       await tapKey(tester, 'takeIntakeSubmit');
       await tester.pump(const Duration(seconds: 2));
       await tester.pumpAndSettle();
@@ -445,13 +478,13 @@ void main() {
       expect(states.syringeOf(intake.id), SyringeSize.units50);
 
       await show(tester, EditIntakePage(intake));
-      expect(find.text('1. Old • 1 mg'), findsOneWidget);
-      expect(find.text('2. New • 1 mg'), findsOneWidget);
-      expect(find.text('30 units'), findsOneWidget);
+      expect(find.text('1. Old • 1\u00A0mg'), findsOneWidget);
+      expect(find.text('2. New • 1\u00A0mg'), findsOneWidget);
+      expect(find.text('30\u00A0units'), findsOneWidget);
       expect(find.text('Does not fit into this syringe'), findsNothing);
       await tester.enterText(find.byType(TextField).at(2), '9');
       await tester.pumpAndSettle();
-      expect(find.text('100 units'), findsOneWidget);
+      expect(find.text('100\u00A0units'), findsOneWidget);
       expect(find.text('Does not fit into this syringe'), findsOneWidget);
       await tapKey(tester, 'editIntakeDelete');
       await tapKey(tester, 'confirmDeleteConfirmButton');
@@ -504,10 +537,10 @@ void main() {
       await supplies.deleteItem(vialNamed('Old'));
     }, () async {
       await show(tester, EditIntakePage(intakes.takenIntakes.single));
-      expect(find.text('30 units'), findsOneWidget);
-      expect(find.text('1. Deleted vial • 1 mg'), findsOneWidget);
-      expect(find.text('20 units (0.2 mL)'), findsOneWidget);
-      expect(find.text('2. New • 1 mg'), findsOneWidget);
+      expect(find.text('30\u00A0units'), findsOneWidget);
+      expect(find.text('1. Deleted vial • 1\u00A0mg'), findsOneWidget);
+      expect(find.text('20\u00A0units (0.2\u00A0mL)'), findsOneWidget);
+      expect(find.text('2. New • 1\u00A0mg'), findsOneWidget);
       await tester.enterText(find.byType(TextField).at(2), '0.5');
       await tester.pumpAndSettle();
       expect(find.text('Smaller than what came from the other vial'),
@@ -563,8 +596,8 @@ void main() {
       ]));
     }, () async {
       await show(tester, TakeMedicationPage(schedule));
-      expect(find.text('1.333 mg'), findsOneWidget);
-      expect(find.text('666.667 µg'), findsOneWidget);
+      expect(find.text('1.333\u00A0mg'), findsOneWidget);
+      expect(find.text('666.667\u00A0µg'), findsOneWidget);
     });
   });
 
@@ -578,11 +611,11 @@ void main() {
           store.addLiquid(liquid(vial.id, '0.4', DateTime(2026, 6, 9, 8))));
     }, () async {
       await show(tester, EditIntakePage(intakes.takenIntakes.single));
-      expect(find.text('40 units'), findsOneWidget);
+      expect(find.text('40\u00A0units'), findsOneWidget);
       await tapKey(tester, 'editIntakeDelete');
       await tapKey(tester, 'confirmDeleteConfirmButton');
-      expect(find.text('4.1667 mg/mL'), findsOneWidget);
-      expect(find.text('48 units (0.48 mL)'), findsOneWidget);
+      expect(find.text('4.1667\u00A0mg/\u2060mL'), findsOneWidget);
+      expect(find.text('48\u00A0units (0.48\u00A0mL)'), findsOneWidget);
       expect(intakes.takenIntakes, hasLength(1));
       await tapKey(tester, 'confirmStrengthChange');
       await flush(tester);
@@ -724,8 +757,8 @@ void main() {
 
       await tapKey(tester, 'startByStrength');
       await type(tester, 'startStrength', '10');
-      expect(find.text('20 mg'), findsWidgets);
-      expect(find.text('8 mg/mL'), findsOneWidget);
+      expect(find.text('20\u00A0mg'), findsWidgets);
+      expect(find.text('8\u00A0mg/\u2060mL'), findsOneWidget);
       await tapKey(tester, 'startByTotal');
       await type(tester, 'startAmount', '20');
       await tapKey(tester, 'vialStartSave');
@@ -856,12 +889,12 @@ void main() {
       await type(tester, 'calculatorAmount', '10');
       await type(tester, 'calculatorVolume', '2.5');
       await type(tester, 'calculatorDose', '1');
-      expect(find.text('25 units'), findsOneWidget);
-      expect(find.text('0.25 mL'), findsOneWidget);
+      expect(find.text('25\u00A0units'), findsOneWidget);
+      expect(find.text('0.25\u00A0mL'), findsOneWidget);
       await type(tester, 'calculatorAmount', '80');
       await type(tester, 'calculatorVolume', '4');
       await type(tester, 'calculatorDose', '4');
-      expect(find.text('20 units'), findsOneWidget);
+      expect(find.text('20\u00A0units'), findsOneWidget);
 
       final ug = find
           .descendant(
@@ -875,11 +908,11 @@ void main() {
       await tester.tap(ug);
       await tester.pumpAndSettle();
       expect(textOf(tester, 'calculatorDose'), '4000');
-      expect(find.text('20 units'), findsOneWidget);
+      expect(find.text('20\u00A0units'), findsOneWidget);
 
       await tapKey(tester, 'calculatorByStrength');
       await type(tester, 'calculatorStrength', '20');
-      expect(find.text('20 units'), findsOneWidget);
+      expect(find.text('20\u00A0units'), findsOneWidget);
 
       await tapKey(tester, 'calculatorInUse');
       await tester.ensureVisible(find.byType(DropdownButtonFormField<int>));
@@ -890,7 +923,93 @@ void main() {
       await type(tester, 'liquid_strength', '4');
       expect(textOf(tester, 'liquid_added'), '0.5');
       expect(textOf(tester, 'calculatorDose'), '4000');
-      expect(find.text('100 units'), findsOneWidget);
+      expect(find.text('100\u00A0units'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the calculator keeps the unit of a blend', (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const MixingCalculatorPage());
+      await type(tester, 'calculatorDose', '1');
+      await tapKey(tester, 'calculatorBlend');
+      for (final (name, amount) in [('HCG', '5000'), ('Somatropin', '10')]) {
+        await tapKey(tester, 'addBlendPart');
+        await tester.enterText(key('compoundSearch'), name);
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(ListTile, name).first);
+        await flush(tester);
+        await type(tester, 'extraIngredientAmount', amount);
+        await tapKey(tester, 'confirmExtraIngredient');
+      }
+      expect(textOf(tester, 'calculatorDose'), '');
+      await type(tester, 'calculatorVolume', '2');
+      await type(tester, 'calculatorDose', '250.5');
+      expect(find.text('2505\u00A0IU/\u2060mL'), findsOneWidget);
+      expect(find.text('5010\u00A0IU'), findsOneWidget);
+      expect(find.text('10\u00A0units'), findsOneWidget);
+      expect(find.text('250\u00A0IU'), findsOneWidget);
+      expect(find.text('0.5\u00A0IU'), findsOneWidget);
+      expect(find.textContaining('mg'), findsNothing);
+
+      await tapKey(tester, 'calculatorBlend');
+      expect(textOf(tester, 'calculatorDose'), '');
+      expect(find.text('mg'), findsWidgets);
+      expect(find.text('IU'), findsNothing);
+    });
+  });
+
+  testWidgets('liquid at the moment of a dose shows what will be saved',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      await take(supplies.medicationItems.single, now);
+    }, () async {
+      final id = supplies.medicationItems.single.id;
+      await show(tester, VialLiquidPage(vialId: id));
+      await type(tester, 'liquid_volume', '2.4');
+      expect(textOf(tester, 'liquid_added'), '0.4');
+      expect(textOf(tester, 'liquid_strength'), '4.1667');
+      await tapKey(tester, 'vialLiquidSave');
+      expect(
+          supplies.contentsOf(supplies.medicationItems.single).strength.value,
+          '25/6'.toFraction);
+    });
+  });
+
+  testWidgets('a supply card rounds the strength and keeps a small rest',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial(strength: '80/21'));
+      await supplies.changeVials((store) => store.adjust(
+          supplies.medicationItems.single.id,
+          left: mg('0.1'),
+          reason: AdjustmentReason.counted));
+    }, () async {
+      await show(tester, const Scaffold(body: PharmacyPage()));
+      expect(
+          find.text(
+              'tirzepatide • 3.8095\u00A0mg/\u2060mL\n0.026\u00A0mL left'),
+          findsOneWidget);
+    });
+  });
+
+  testWidgets('used liquid typed by hand follows a corrected strength',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      final item = supplies.medicationItems.single;
+      await supplies.updateItem(item.copyWith(usedDose: mg('2.5')));
+    }, () async {
+      await show(tester, EditItemPage(item: supplies.medicationItems.single));
+      await tester.ensureVisible(find.widgetWithText(TextField, '5'));
+      await tester.enterText(find.widgetWithText(TextField, '5'), '4');
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'editItemSave');
+      await tapKey(tester, 'strengthWrongFromStart');
+      final item = supplies.medicationItems.single;
+      expect(item.totalDose, mg('8'));
+      expect(item.usedDose, mg('2'));
+      expect(supplies.contentsOf(item).volume.value, '1.5'.toFraction);
     });
   });
 
@@ -964,6 +1083,8 @@ void main() {
               await flush(tester);
               expect(tester.takeException(), isNull,
                   reason: '$name, $width dp, scale $scale, $brightness');
+              expect(splitNumbers(), isEmpty,
+                  reason: '$name, $width dp, scale $scale');
               final scrollable = find.byType(Scrollable).first;
               if (tester.any(scrollable)) {
                 await tester.drag(scrollable, const Offset(0, -20000),

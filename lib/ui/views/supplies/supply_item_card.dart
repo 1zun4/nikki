@@ -8,13 +8,15 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/supply_item.dart';
-import 'package:mona/i18n/helpers/supply_item_l10n.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/views/supplies/edit_consumable_item_page.dart'
     as consumable;
 import 'package:mona/ui/views/supplies/edit_item_page.dart' as medication;
 import 'package:mona/ui/views/supplies/vial_drawing.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
+import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 class SupplyItemCard extends StatelessWidget {
@@ -35,7 +37,7 @@ class SupplyItemCard extends StatelessWidget {
       background: heroBackground,
       title: item.name,
       stage: stage,
-      summary: item.localizedSummary,
+      summary: context.watch<SupplyItemProvider>().localizedSummaryOf(item),
       page: _page,
     );
   }

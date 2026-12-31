@@ -1,16 +1,22 @@
 import 'package:decimal/decimal.dart';
 import 'package:intl/intl.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:rational/rational.dart';
+
+const _noBreak = '\u00A0';
+const _noBreakAfterSlash = '\u2060';
 
 String? get _numberLocale => Intl.verifiedLocale(
       LocaleSettings.currentLocale.languageTag,
@@ -39,11 +45,12 @@ extension FractionL10n on Rational {
     return format.format(stored.round(scale: places).toDouble());
   }
 
-  String get localizedVolume => '${localized(digits: 3)} ${t.milliliters}';
+  String get localizedVolume =>
+      '${localized(digits: 3)}$_noBreak${t.milliliters}';
 
   String get localizedUnits {
     final count = localized(digits: 1);
-    return '$count ${t.syringeUnits(count: count == '1' ? 1 : 2)}';
+    return '$count$_noBreak${t.syringeUnits(count: count == '1' ? 1 : 2)}';
   }
 }
 
@@ -65,31 +72,46 @@ extension VialAmountL10n on Molecule {
           .localized(digits: digits);
 
   String localizedMass(Decimal amount, {DoseUnit? unit}) =>
-      '${localizedNumberOf(amount, unit: unit)} ${localizedDisplayUnit(
+      '${localizedNumberOf(amount, unit: unit)}$_noBreak${localizedDisplayUnit(
         DosingBasis.mass,
         unit: unit,
         count: toDisplayAmount(amount, DosingBasis.mass, unit: unit),
       )}';
 
   String strengthUnit({DoseUnit? unit}) =>
-      '${localizedDisplayUnit(DosingBasis.mass, unit: unit)}/${t.milliliters}';
+      '${localizedDisplayUnit(DosingBasis.mass, unit: unit)}'
+      '/$_noBreakAfterSlash${t.milliliters}';
 
   String localizedStrength(Rational strength, {DoseUnit? unit}) =>
-      '${localizedNumberOf(strength.stored, unit: unit, digits: 4)} '
+      '${localizedNumberOf(strength.stored, unit: unit, digits: 4)}$_noBreak'
       '${strengthUnit(unit: unit)}';
 }
 
 /// @agent claude-opus-5-6
 extension SuppliedVialL10n on SupplyItemProvider {
-  String localizedVial(MedicationSupplyItem item) {
-    final contents = contentsOf(item);
-    return [
-      contents.strength.localizedBy(item.molecule.localizedStrength),
-      contents.volume
-          .localizedBy((volume) => t.leftOf(left: volume.localizedVolume)),
-      if (stageOf(item) != VialStage.inUse) stageOf(item).localizedName,
-    ].join(' • ');
-  }
+  String _localizedStrength(MedicationSupplyItem item) =>
+      contentsOf(item).strength.localizedBy(item.molecule.localizedStrength);
+
+  String _localizedLeft(MedicationSupplyItem item) => contentsOf(item)
+      .volume
+      .localizedBy((volume) => t.leftOf(left: volume.localizedVolume));
+
+  String localizedVial(MedicationSupplyItem item) => [
+        _localizedStrength(item),
+        _localizedLeft(item),
+        if (stageOf(item) != VialStage.inUse) stageOf(item).localizedName,
+      ].join(' • ');
+
+  String localizedSummaryOf(SupplyItem item) => switch (item) {
+        MedicationSupplyItem(
+          administrationRoute: AdministrationRoute.injection,
+          :final molecule,
+          :final ester
+        ) =>
+          '${molecule.localizedNameWithEster(ester)} • '
+              '${_localizedStrength(item)}\n${_localizedLeft(item)}',
+        _ => item.localizedSummary,
+      };
 }
 
 /// @agent claude-opus-5-6
