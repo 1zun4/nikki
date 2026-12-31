@@ -976,6 +976,25 @@ void main() {
     });
   });
 
+  testWidgets('liquid by a strength typed in µg', (tester) async {
+    await run(tester, () async {
+      await preferences.setCompoundDisplayUnit(_tirzepatide, DoseUnit.ug);
+      await addVial(aVial());
+    }, () async {
+      final id = supplies.medicationItems.single.id;
+      await show(tester, VialLiquidPage(vialId: id));
+      await type(tester, 'liquid_strength', '4000');
+      expect(textOf(tester, 'liquid_added'), '0.5');
+      expect(textOf(tester, 'liquid_volume'), '2.5');
+      expect(find.text('5000\u00A0µg/\u2060mL'), findsOneWidget);
+      expect(find.text('4000\u00A0µg/\u2060mL'), findsOneWidget);
+      await tapKey(tester, 'vialLiquidSave');
+      final item = supplies.medicationItems.single;
+      expect(item.dosePerUnit, mg('4'));
+      expect(item.remainingDose, mg('10'));
+    });
+  });
+
   testWidgets('a supply card rounds the strength and keeps a small rest',
       (tester) async {
     await run(tester, () async {

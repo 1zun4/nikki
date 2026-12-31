@@ -408,6 +408,16 @@ void main() {
       expect(await diary.deleteLiquid(liquid), VialProblem.notMixed);
     });
 
+    test('a mixing entry corrected after the amount', () async {
+      await mix([diary.liquid(5, 1, '2', id: 11)]);
+      await diary.store.correctStart(5, totalDose: _d('12'), strength: _f('6'));
+
+      await diary.store.changeLiquid(diary.liquid(5, 1, '3', id: 11));
+      await diary.refresh();
+
+      await expectVial(5, '12', '3', '4');
+    });
+
     test('refuses what cannot be and changes nothing', () async {
       final before = await diary.db.dump();
       expect(await mix([]), VialProblem.notMixed);
