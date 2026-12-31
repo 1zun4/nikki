@@ -659,6 +659,168 @@ class TranslationsDe extends Translations
   @override
   String get deliveryFormGram => 'Tube';
   @override
+  String get account => 'Konto';
+  @override
+  String get accountOff => 'Aus. Nikki funktioniert auch ohne.';
+  @override
+  String get accountIntroduction =>
+      'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.';
+  @override
+  String get createAccount => 'Konto anlegen';
+  @override
+  String get createAccountDescription =>
+      'Halte Papier oder einen Passwortmanager bereit';
+  @override
+  String get signInWithWords => 'Mit 24 Wörtern anmelden';
+  @override
+  String get signInWithWordsDescription => 'Wenn du schon ein Konto hast';
+  @override
+  String get server => 'Server';
+  @override
+  String get serverAddress => 'Adresse des Servers';
+  @override
+  String get serverAddressInvalid =>
+      'Gib eine Adresse wie nikki.example.org ein';
+  @override
+  String get whatTheServerLearns => 'Was der Server erfährt';
+  @override
+  String get serverLearns =>
+      'Deine IP-Adresse, wann du dein Konto benutzt und welche Namen du deinen Geräten gibst';
+  @override
+  String get serverNeverLearns =>
+      'Nie deine 24 Wörter und nichts aus deinem Tagebuch';
+  @override
+  String get whatNobodyCanRestore => 'Was niemand wiederherstellen kann';
+  @override
+  String get wordsAreTheOnlyWayIn =>
+      'Es gibt keine E-Mail-Adresse, kein Passwort und kein Zurücksetzen. Ohne die 24 Wörter und ohne ein angemeldetes Handy kommt niemand mehr hinein.';
+  @override
+  String get whoeverHasTheWords =>
+      'Wer die 24 Wörter hat, hat das Konto. Schick sie niemandem.';
+  @override
+  String get deviceName => 'Name dieses Handys';
+  @override
+  String get deviceNameDefault => 'Android-Handy';
+  @override
+  String get invitation => 'Einladung';
+  @override
+  String get yourWords => 'Deine 24 Wörter';
+  @override
+  String get yourWordsIntroduction =>
+      'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.';
+  @override
+  String get copyWords => 'Kopieren';
+  @override
+  String get wordsCopied =>
+      'Kopiert. Andere Apps können die Zwischenablage lesen.';
+  @override
+  String get enterWords => '24 Wörter eingeben';
+  @override
+  String get enterWordsAgain =>
+      'Gib deine 24 Wörter noch einmal ein. So weißt du, dass sie richtig aufgeschrieben sind.';
+  @override
+  String get enterWordsToSignIn =>
+      'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.';
+  @override
+  String get wordsField => '24 Wörter';
+  @override
+  String wordCount({required Object count}) => '${count} von 24';
+  @override
+  String wordUnknown({required Object word}) =>
+      '„${word}“ gehört nicht zu den Wörtern';
+  @override
+  String get wordsWrong =>
+      'Ein Wort ist falsch oder steht an der falschen Stelle';
+  @override
+  String get wordsDiffer => 'Das sind nicht die Wörter von der Seite davor';
+  @override
+  String get accountCreated => 'Konto angelegt';
+  @override
+  String get signIn => 'Anmelden';
+  @override
+  String get signedIn => 'Angemeldet';
+  @override
+  String get devices => 'Geräte';
+  @override
+  String get thisPhone => 'Dieses Handy';
+  @override
+  String lastUsed({required Object time}) => 'Zuletzt benutzt: ${time}';
+  @override
+  String get phoneMayDoEverything => 'Darf alles';
+  @override
+  String get browserMayUseTheDiary =>
+      'Darf nur das Tagebuch lesen und schreiben';
+  @override
+  String signOutDevice({required Object name}) => '${name} abmelden?';
+  @override
+  String get signOutPhoneExplanation =>
+      'Es behält sein Tagebuch und seinen Schlüssel. Wer es entsperren kann, kann es wieder anmelden.';
+  @override
+  String get signOutBrowserExplanation =>
+      'Zum Anmelden braucht er dann wieder dein Handy.';
+  @override
+  String get signOut => 'Abmelden';
+  @override
+  String get signOutThisPhone => 'Auf diesem Handy abmelden';
+  @override
+  String get signOutThisPhoneExplanation =>
+      'Dein Tagebuch bleibt auf diesem Handy. Um dich wieder anzumelden, brauchst du die 24 Wörter.';
+  @override
+  String get signOutWithoutServer =>
+      'Wenn du dich trotzdem abmeldest, steht dieses Handy in der Liste der Geräte, bis ein anderes es abmeldet.';
+  @override
+  String get signOutAnyway => 'Trotzdem abmelden';
+  @override
+  String get signedOutElsewhere => 'Dieses Handy ist abgemeldet';
+  @override
+  String get signedOutElsewhereExplanation =>
+      'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.';
+  @override
+  String get signInAgain => 'Wieder anmelden';
+  @override
+  String get keyUnreadable =>
+      'Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.';
+  @override
+  String get deleteAccount => 'Konto löschen';
+  @override
+  String get deleteAccountQuestion => 'Dein Konto löschen?';
+  @override
+  String get deleteAccountExplanation =>
+      'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.';
+  @override
+  String get accountDeleted => 'Konto gelöscht';
+  @override
+  String get screenLockTitle => 'Bist du es?';
+  @override
+  String get screenLockReason => 'Entsperre, um dein Konto zu ändern';
+  @override
+  String get tryAgain => 'Noch einmal versuchen';
+  @override
+  String serverUnreachable({required Object server}) =>
+      '${server} ist nicht erreichbar';
+  @override
+  String serverIsNotNikki({required Object server}) =>
+      '${server} ist kein Nikki-Server';
+  @override
+  String serverFailed({required Object server}) =>
+      '${server} konnte das nicht tun. Versuch es später noch einmal.';
+  @override
+  String signUpClosed({required Object server}) =>
+      '${server} nimmt gerade keine neuen Konten an';
+  @override
+  String get invitationNeeded =>
+      'Diese Einladung ist unbekannt oder schon benutzt';
+  @override
+  String unknownAccount({required Object server}) =>
+      '${server} kennt kein Konto mit diesen Wörtern';
+  @override
+  String get tooManyRequests => 'Zu viele Versuche. Warte eine Minute.';
+  @override
+  String get tooManySessions =>
+      'Zu viele Geräte sind angemeldet. Melde zuerst eines ab.';
+  @override
+  String get accountFailed => 'Das hat nicht geklappt. Versuch es noch einmal.';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1162,6 +1324,96 @@ extension on TranslationsDe {
       'deliveryFormPump' => 'Pumpe',
       'deliveryFormSachet' => 'Beutel',
       'deliveryFormGram' => 'Tube',
+      'account' => 'Konto',
+      'accountOff' => 'Aus. Nikki funktioniert auch ohne.',
+      'accountIntroduction' =>
+        'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.',
+      'createAccount' => 'Konto anlegen',
+      'createAccountDescription' =>
+        'Halte Papier oder einen Passwortmanager bereit',
+      'signInWithWords' => 'Mit 24 Wörtern anmelden',
+      'signInWithWordsDescription' => 'Wenn du schon ein Konto hast',
+      'server' => 'Server',
+      'serverAddress' => 'Adresse des Servers',
+      'serverAddressInvalid' => 'Gib eine Adresse wie nikki.example.org ein',
+      'whatTheServerLearns' => 'Was der Server erfährt',
+      'serverLearns' =>
+        'Deine IP-Adresse, wann du dein Konto benutzt und welche Namen du deinen Geräten gibst',
+      'serverNeverLearns' =>
+        'Nie deine 24 Wörter und nichts aus deinem Tagebuch',
+      'whatNobodyCanRestore' => 'Was niemand wiederherstellen kann',
+      'wordsAreTheOnlyWayIn' =>
+        'Es gibt keine E-Mail-Adresse, kein Passwort und kein Zurücksetzen. Ohne die 24 Wörter und ohne ein angemeldetes Handy kommt niemand mehr hinein.',
+      'whoeverHasTheWords' =>
+        'Wer die 24 Wörter hat, hat das Konto. Schick sie niemandem.',
+      'deviceName' => 'Name dieses Handys',
+      'deviceNameDefault' => 'Android-Handy',
+      'invitation' => 'Einladung',
+      'yourWords' => 'Deine 24 Wörter',
+      'yourWordsIntroduction' =>
+        'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.',
+      'copyWords' => 'Kopieren',
+      'wordsCopied' => 'Kopiert. Andere Apps können die Zwischenablage lesen.',
+      'enterWords' => '24 Wörter eingeben',
+      'enterWordsAgain' =>
+        'Gib deine 24 Wörter noch einmal ein. So weißt du, dass sie richtig aufgeschrieben sind.',
+      'enterWordsToSignIn' =>
+        'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.',
+      'wordsField' => '24 Wörter',
+      'wordCount' => ({required Object count}) => '${count} von 24',
+      'wordUnknown' => ({required Object word}) =>
+          '„${word}“ gehört nicht zu den Wörtern',
+      'wordsWrong' => 'Ein Wort ist falsch oder steht an der falschen Stelle',
+      'wordsDiffer' => 'Das sind nicht die Wörter von der Seite davor',
+      'accountCreated' => 'Konto angelegt',
+      'signIn' => 'Anmelden',
+      'signedIn' => 'Angemeldet',
+      'devices' => 'Geräte',
+      'thisPhone' => 'Dieses Handy',
+      'lastUsed' => ({required Object time}) => 'Zuletzt benutzt: ${time}',
+      'phoneMayDoEverything' => 'Darf alles',
+      'browserMayUseTheDiary' => 'Darf nur das Tagebuch lesen und schreiben',
+      'signOutDevice' => ({required Object name}) => '${name} abmelden?',
+      'signOutPhoneExplanation' =>
+        'Es behält sein Tagebuch und seinen Schlüssel. Wer es entsperren kann, kann es wieder anmelden.',
+      'signOutBrowserExplanation' =>
+        'Zum Anmelden braucht er dann wieder dein Handy.',
+      'signOut' => 'Abmelden',
+      'signOutThisPhone' => 'Auf diesem Handy abmelden',
+      'signOutThisPhoneExplanation' =>
+        'Dein Tagebuch bleibt auf diesem Handy. Um dich wieder anzumelden, brauchst du die 24 Wörter.',
+      'signOutWithoutServer' =>
+        'Wenn du dich trotzdem abmeldest, steht dieses Handy in der Liste der Geräte, bis ein anderes es abmeldet.',
+      'signOutAnyway' => 'Trotzdem abmelden',
+      'signedOutElsewhere' => 'Dieses Handy ist abgemeldet',
+      'signedOutElsewhereExplanation' =>
+        'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.',
+      'signInAgain' => 'Wieder anmelden',
+      'keyUnreadable' =>
+        'Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.',
+      'deleteAccount' => 'Konto löschen',
+      'deleteAccountQuestion' => 'Dein Konto löschen?',
+      'deleteAccountExplanation' =>
+        'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.',
+      'accountDeleted' => 'Konto gelöscht',
+      'screenLockTitle' => 'Bist du es?',
+      'screenLockReason' => 'Entsperre, um dein Konto zu ändern',
+      'tryAgain' => 'Noch einmal versuchen',
+      'serverUnreachable' => ({required Object server}) =>
+          '${server} ist nicht erreichbar',
+      'serverIsNotNikki' => ({required Object server}) =>
+          '${server} ist kein Nikki-Server',
+      'serverFailed' => ({required Object server}) =>
+          '${server} konnte das nicht tun. Versuch es später noch einmal.',
+      'signUpClosed' => ({required Object server}) =>
+          '${server} nimmt gerade keine neuen Konten an',
+      'invitationNeeded' => 'Diese Einladung ist unbekannt oder schon benutzt',
+      'unknownAccount' => ({required Object server}) =>
+          '${server} kennt kein Konto mit diesen Wörtern',
+      'tooManyRequests' => 'Zu viele Versuche. Warte eine Minute.',
+      'tooManySessions' =>
+        'Zu viele Geräte sind angemeldet. Melde zuerst eines ab.',
+      'accountFailed' => 'Das hat nicht geklappt. Versuch es noch einmal.',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,

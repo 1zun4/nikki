@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
@@ -18,6 +19,7 @@ import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/update_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/home/settings/account/account_page.dart';
 import 'package:mona/ui/views/home/settings/application_sites_page.dart';
 import 'package:mona/ui/views/home/settings/language_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
@@ -339,6 +341,23 @@ class _SettingsPageState extends State<SettingsPage>
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
                         builder: (context) => const ThemePage()),
+                  );
+                },
+              ),
+              TappableListTile(
+                key: const ValueKey('settingsAccountTile'),
+                title: t.account,
+                subtitle: context
+                        .watch<AccountProvider>()
+                        .account
+                        ?.server
+                        .authority ??
+                    t.accountOff,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                        builder: (context) => const AccountPage()),
                   );
                 },
               ),

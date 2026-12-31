@@ -43,6 +43,7 @@ path = [
   ".github/workflows/ci.yml",
   ".github/workflows/pages.yml",
   ".github/workflows/release.yml",
+  ".github/workflows/server.yml",
   "AGENTS.md",
   "CLAUDE.md",
   "lib/i18n/nikki/**",

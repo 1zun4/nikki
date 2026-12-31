@@ -51,6 +51,9 @@ class PreferencesService extends ChangeNotifier {
   static const _customThemeSettingsKey = 'custom_theme_settings';
   static const bool defaultCustomThemeEnabled = false;
 
+  static const _serverAddressKey = 'server_address';
+  static const defaultServerAddress = 'https://nikki.ccbluex.net';
+
   late final SharedPreferences _prefs;
 
   PreferencesService._(this._prefs);
@@ -240,6 +243,14 @@ class PreferencesService extends ChangeNotifier {
     } else {
       await _prefs.setString(_hrtStartDateKey, date.toString());
     }
+    notifyListeners();
+  }
+
+  Uri get serverAddress =>
+      Uri.parse(_prefs.getString(_serverAddressKey) ?? defaultServerAddress);
+
+  Future<void> setServerAddress(Uri address) async {
+    await _prefs.setString(_serverAddressKey, address.toString());
     notifyListeners();
   }
 

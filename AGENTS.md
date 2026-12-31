@@ -21,6 +21,20 @@ Use Mona's own parts: `M3ESegmentedColumn` cards on `surfaceContainer`, `ModelFo
 - `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
 - Real health data never enters the repository, screenshots or logs. Fixtures are invented.
 
+- Keys, tokens and passwords lie only in `secureStorage`, never in a table, the preferences, a backup or a log. It has `resetOnError: false`: a key that cannot be read asks for the 24 words instead of being deleted.
+
+## Account and server
+
+`server/` (Rust, axum, SeaORM, MariaDB) holds accounts, sessions and encrypted items. It never gets a secret, a word or a data key; `server/e2e.sh search` proves that in CI.
+
+- `AccountSecret` derives the sign-in key and the data key with HKDF-SHA-256 from the contexts `nikki sign-in` and `nikki data`. Changing one locks everybody out.
+- Starting or ending a session and deleting the account carry `Authorization: Signature <public key>.<nonce>.<signature>` over host, method with path, nonce and body, one per line. The host is what the app calls the server (`address.authority`) and has to equal `PUBLIC_HOST`. Everything else takes a session's token. A browser's session only reaches items.
+- Settings are environment variables (`server/src/config.rs`). `TUNNEL` is the network cloudflared connects from; without it `CF-Connecting-IP` is ignored and everybody behind the tunnel counts as one address.
+- `SIGN_UP` is `closed` unless set. The first account: `SIGN_UP=invite`, `nikki-server invite` prints a code, then back to `closed`.
+- `DELETED_ACCOUNTS` is a file outside the database, on a volume of its own. The server deletes the accounts in it again every hour, so a restored backup brings none back.
+- Migrations run at start and only change the schema.
+- `sodium` stays at 4.1.2 until Flutter ships Dart 3.14, `flutter_secure_storage` at 10 until `package_info_plus` allows win32 6.
+
 ## Texts
 
 Mona's texts are in `lib/i18n/*.i18next.json`; leave them alone. Nikki's texts are in `lib/i18n/nikki/`, always in English and German (short, „du“), and win over Mona's. `scripts/i18n.sh` generates the rest and writes "Nikki" for "Mona".
@@ -37,6 +51,15 @@ TZ=Europe/Paris flutter test
 flutter build apk --debug --flavor standalone
 dart run patrol_cli:main test --flavor standalone --target integration_test/<file>
 ```
+
+```sh
+cd server
+cargo fmt --check && cargo clippy --all-targets -- -D warnings
+TEST_DATABASE_URL=mysql://root:<password>@127.0.0.1/<database> cargo test
+docker build -t nikki-server . && ./e2e.sh start <docker network> open
+```
+
+`e2e.sh start` writes the server's address to `.patrol.env`, where `account_test.dart` finds it. `server_live_test.dart` takes the same variables from the environment and needs `invite` instead of `open`.
 
 - Every feature gets unit tests and an `integration_test/<feature>_test.dart` that drives the real app on an Android emulator. Run it before the PR.
 - Start an emulator with `-gpu swiftshader_indirect`; with `-gpu software` it dies at Flutter's first frame.
