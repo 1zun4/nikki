@@ -1,3 +1,5 @@
+use std::fs::{create_dir, remove_file};
+
 use ed25519_dalek::SigningKey;
 use rand::random;
 use sea_orm::{ColumnTrait, EntityTrait, PaginatorTrait, QueryFilter};
@@ -166,8 +168,8 @@ async fn an_account_stays_when_its_deletion_cannot_be_noted() {
     let server = Server::new().await;
     let (key, token) = server.account().await;
     let path = &server.state.config.deleted_accounts;
-    std::fs::remove_file(path).unwrap();
-    std::fs::create_dir(path).unwrap();
+    remove_file(path).unwrap();
+    create_dir(path).unwrap();
 
     let answer = server.signed(&key, "DELETE /account", &Value::Null).await;
 

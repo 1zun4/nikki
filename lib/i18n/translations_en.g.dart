@@ -998,12 +998,27 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Account'
   String get account => 'Account';
 
-  /// en: 'Off. Nikki works without one.'
-  String get accountOff => 'Off. Nikki works without one.';
+  /// en: 'Account created'
+  String get accountCreated => 'Account created';
+
+  /// en: 'Account deleted'
+  String get accountDeleted => 'Account deleted';
+
+  /// en: 'That did not work. Try again.'
+  String get accountFailed => 'That did not work. Try again.';
 
   /// en: 'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.'
   String get accountIntroduction =>
       'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.';
+
+  /// en: 'Off. Nikki works without one.'
+  String get accountOff => 'Off. Nikki works without one.';
+
+  /// en: 'May only read and write the diary'
+  String get browserMayUseTheDiary => 'May only read and write the diary';
+
+  /// en: 'Copy'
+  String get copyWords => 'Copy';
 
   /// en: 'Create an account'
   String get createAccount => 'Create an account';
@@ -1012,42 +1027,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get createAccountDescription =>
       'Have paper or a password manager ready';
 
-  /// en: 'Sign in with 24 words'
-  String get signInWithWords => 'Sign in with 24 words';
+  /// en: 'Delete account'
+  String get deleteAccount => 'Delete account';
 
-  /// en: 'If you already have an account'
-  String get signInWithWordsDescription => 'If you already have an account';
+  /// en: 'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.'
+  String get deleteAccountExplanation =>
+      'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.';
 
-  /// en: 'Server'
-  String get server => 'Server';
-
-  /// en: 'Server address'
-  String get serverAddress => 'Server address';
-
-  /// en: 'Enter an address like nikki.example.org'
-  String get serverAddressInvalid => 'Enter an address like nikki.example.org';
-
-  /// en: 'What the server learns'
-  String get whatTheServerLearns => 'What the server learns';
-
-  /// en: 'Your IP address, when you use your account and the names you give your devices'
-  String get serverLearns =>
-      'Your IP address, when you use your account and the names you give your devices';
-
-  /// en: 'Never your 24 words and nothing from your diary'
-  String get serverNeverLearns =>
-      'Never your 24 words and nothing from your diary';
-
-  /// en: 'What nobody can restore'
-  String get whatNobodyCanRestore => 'What nobody can restore';
-
-  /// en: 'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.'
-  String get wordsAreTheOnlyWayIn =>
-      'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.';
-
-  /// en: 'Whoever has the 24 words has the account. Never send them to anybody.'
-  String get whoeverHasTheWords =>
-      'Whoever has the 24 words has the account. Never send them to anybody.';
+  /// en: 'Delete your account?'
+  String get deleteAccountQuestion => 'Delete your account?';
 
   /// en: 'Name of this phone'
   String get deviceName => 'Name of this phone';
@@ -1055,21 +1043,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Android phone'
   String get deviceNameDefault => 'Android phone';
 
-  /// en: 'Invitation'
-  String get invitation => 'Invitation';
-
-  /// en: 'Your 24 words'
-  String get yourWords => 'Your 24 words';
-
-  /// en: 'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.'
-  String get yourWordsIntroduction =>
-      'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.';
-
-  /// en: 'Copy'
-  String get copyWords => 'Copy';
-
-  /// en: 'Copied. Other apps can read the clipboard.'
-  String get wordsCopied => 'Copied. Other apps can read the clipboard.';
+  /// en: 'Devices'
+  String get devices => 'Devices';
 
   /// en: 'Enter the 24 words'
   String get enterWords => 'Enter the 24 words';
@@ -1082,36 +1057,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get enterWordsToSignIn =>
       'Enter the 24 words you wrote down when you created the account.';
 
-  /// en: '24 words'
-  String get wordsField => '24 words';
+  /// en: 'Invitation'
+  String get invitation => 'Invitation';
 
-  /// en: '{count} of 24'
-  String wordCount({required Object count}) => '${count} of 24';
+  /// en: 'This invitation is unknown or already used'
+  String get invitationNeeded => 'This invitation is unknown or already used';
 
-  /// en: '“{word}” is not one of the words'
-  String wordUnknown({required Object word}) =>
-      '“${word}” is not one of the words';
-
-  /// en: 'A word is wrong or in the wrong place'
-  String get wordsWrong => 'A word is wrong or in the wrong place';
-
-  /// en: 'These are not the words from the page before'
-  String get wordsDiffer => 'These are not the words from the page before';
-
-  /// en: 'Account created'
-  String get accountCreated => 'Account created';
-
-  /// en: 'Sign in'
-  String get signIn => 'Sign in';
-
-  /// en: 'Signed in'
-  String get signedIn => 'Signed in';
-
-  /// en: 'Devices'
-  String get devices => 'Devices';
-
-  /// en: 'This phone'
-  String get thisPhone => 'This phone';
+  /// en: 'This phone can't read its key any more. Sign in again with the 24 words. Your diary is still here.'
+  String get keyUnreadable =>
+      'This phone can\'t read its key any more. Sign in again with the 24 words. Your diary is still here.';
 
   /// en: 'Last used {time}'
   String lastUsed({required Object time}) => 'Last used ${time}';
@@ -1119,8 +1073,62 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'May do everything'
   String get phoneMayDoEverything => 'May do everything';
 
-  /// en: 'May only read and write the diary'
-  String get browserMayUseTheDiary => 'May only read and write the diary';
+  /// en: 'Unlock to change your account'
+  String get screenLockReason => 'Unlock to change your account';
+
+  /// en: 'Is it you?'
+  String get screenLockTitle => 'Is it you?';
+
+  /// en: 'Server'
+  String get server => 'Server';
+
+  /// en: 'Server address'
+  String get serverAddress => 'Server address';
+
+  /// en: 'Enter an address like nikki.example.org'
+  String get serverAddressInvalid => 'Enter an address like nikki.example.org';
+
+  /// en: '{server} could not do that. Try again later.'
+  String serverFailed({required Object server}) =>
+      '${server} could not do that. Try again later.';
+
+  /// en: '{server} is not a Nikki server'
+  String serverIsNotNikki({required Object server}) =>
+      '${server} is not a Nikki server';
+
+  /// en: 'Your IP address, when you use your account and the names you give your devices'
+  String get serverLearns =>
+      'Your IP address, when you use your account and the names you give your devices';
+
+  /// en: 'Never your 24 words and nothing from your diary'
+  String get serverNeverLearns =>
+      'Never your 24 words and nothing from your diary';
+
+  /// en: '{server} can't be reached'
+  String serverUnreachable({required Object server}) =>
+      '${server} can\'t be reached';
+
+  /// en: 'Sign in'
+  String get signIn => 'Sign in';
+
+  /// en: 'Sign in again'
+  String get signInAgain => 'Sign in again';
+
+  /// en: 'Sign in with 24 words'
+  String get signInWithWords => 'Sign in with 24 words';
+
+  /// en: 'If you already have an account'
+  String get signInWithWordsDescription => 'If you already have an account';
+
+  /// en: 'Sign out'
+  String get signOut => 'Sign out';
+
+  /// en: 'Sign out anyway'
+  String get signOutAnyway => 'Sign out anyway';
+
+  /// en: 'It needs your phone to sign in again.'
+  String get signOutBrowserExplanation =>
+      'It needs your phone to sign in again.';
 
   /// en: 'Sign out {name}?'
   String signOutDevice({required Object name}) => 'Sign out ${name}?';
@@ -1128,13 +1136,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'It keeps its diary and its key. Whoever can unlock it can sign in again.'
   String get signOutPhoneExplanation =>
       'It keeps its diary and its key. Whoever can unlock it can sign in again.';
-
-  /// en: 'It needs your phone to sign in again.'
-  String get signOutBrowserExplanation =>
-      'It needs your phone to sign in again.';
-
-  /// en: 'Sign out'
-  String get signOut => 'Sign out';
 
   /// en: 'Sign out on this phone'
   String get signOutThisPhone => 'Sign out on this phone';
@@ -1147,8 +1148,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get signOutWithoutServer =>
       'If you sign out anyway, this phone stays in the list of devices until another one signs it out.';
 
-  /// en: 'Sign out anyway'
-  String get signOutAnyway => 'Sign out anyway';
+  /// en: '{server} takes no new accounts at the moment'
+  String signUpClosed({required Object server}) =>
+      '${server} takes no new accounts at the moment';
+
+  /// en: 'Signed in'
+  String get signedIn => 'Signed in';
 
   /// en: 'This phone is signed out'
   String get signedOutElsewhere => 'This phone is signed out';
@@ -1157,57 +1162,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get signedOutElsewhereExplanation =>
       'The server does not know its session any more, for example because another device signed it out. Your diary is still here.';
 
-  /// en: 'Sign in again'
-  String get signInAgain => 'Sign in again';
-
-  /// en: 'This phone can't read its key any more. Sign in again with the 24 words. Your diary is still here.'
-  String get keyUnreadable =>
-      'This phone can\'t read its key any more. Sign in again with the 24 words. Your diary is still here.';
-
-  /// en: 'Delete account'
-  String get deleteAccount => 'Delete account';
-
-  /// en: 'Delete your account?'
-  String get deleteAccountQuestion => 'Delete your account?';
-
-  /// en: 'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.'
-  String get deleteAccountExplanation =>
-      'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.';
-
-  /// en: 'Account deleted'
-  String get accountDeleted => 'Account deleted';
-
-  /// en: 'Is it you?'
-  String get screenLockTitle => 'Is it you?';
-
-  /// en: 'Unlock to change your account'
-  String get screenLockReason => 'Unlock to change your account';
-
-  /// en: 'Try again'
-  String get tryAgain => 'Try again';
-
-  /// en: '{server} can't be reached'
-  String serverUnreachable({required Object server}) =>
-      '${server} can\'t be reached';
-
-  /// en: '{server} is not a Nikki server'
-  String serverIsNotNikki({required Object server}) =>
-      '${server} is not a Nikki server';
-
-  /// en: '{server} could not do that. Try again later.'
-  String serverFailed({required Object server}) =>
-      '${server} could not do that. Try again later.';
-
-  /// en: '{server} takes no new accounts at the moment'
-  String signUpClosed({required Object server}) =>
-      '${server} takes no new accounts at the moment';
-
-  /// en: 'This invitation is unknown or already used'
-  String get invitationNeeded => 'This invitation is unknown or already used';
-
-  /// en: '{server} has no account with these words'
-  String unknownAccount({required Object server}) =>
-      '${server} has no account with these words';
+  /// en: 'This phone'
+  String get thisPhone => 'This phone';
 
   /// en: 'Too many tries. Wait a minute.'
   String get tooManyRequests => 'Too many tries. Wait a minute.';
@@ -1216,8 +1172,52 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get tooManySessions =>
       'Too many devices are signed in. Sign one out first.';
 
-  /// en: 'That did not work. Try again.'
-  String get accountFailed => 'That did not work. Try again.';
+  /// en: 'Try again'
+  String get tryAgain => 'Try again';
+
+  /// en: '{server} has no account with these words'
+  String unknownAccount({required Object server}) =>
+      '${server} has no account with these words';
+
+  /// en: 'What nobody can restore'
+  String get whatNobodyCanRestore => 'What nobody can restore';
+
+  /// en: 'What the server learns'
+  String get whatTheServerLearns => 'What the server learns';
+
+  /// en: 'Whoever has the 24 words has the account. Never send them to anybody.'
+  String get whoeverHasTheWords =>
+      'Whoever has the 24 words has the account. Never send them to anybody.';
+
+  /// en: '{count} of 24'
+  String wordCount({required Object count}) => '${count} of 24';
+
+  /// en: '“{word}” is not one of the words'
+  String wordUnknown({required Object word}) =>
+      '“${word}” is not one of the words';
+
+  /// en: 'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.'
+  String get wordsAreTheOnlyWayIn =>
+      'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.';
+
+  /// en: 'Copied. Other apps can read the clipboard.'
+  String get wordsCopied => 'Copied. Other apps can read the clipboard.';
+
+  /// en: 'These are not the words from the page before'
+  String get wordsDiffer => 'These are not the words from the page before';
+
+  /// en: '24 words'
+  String get wordsField => '24 words';
+
+  /// en: 'A word is wrong or in the wrong place'
+  String get wordsWrong => 'A word is wrong or in the wrong place';
+
+  /// en: 'Your 24 words'
+  String get yourWords => 'Your 24 words';
+
+  /// en: 'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.'
+  String get yourWordsIntroduction =>
+      'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -1764,92 +1764,92 @@ extension on Translations {
       'invalidTotalAmount' => 'Invalid total amount',
       'cannotExceedTotalCapacity' => 'Cannot exceed total capacity',
       'account' => 'Account',
-      'accountOff' => 'Off. Nikki works without one.',
+      'accountCreated' => 'Account created',
+      'accountDeleted' => 'Account deleted',
+      'accountFailed' => 'That did not work. Try again.',
       'accountIntroduction' =>
         'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.',
+      'accountOff' => 'Off. Nikki works without one.',
+      'browserMayUseTheDiary' => 'May only read and write the diary',
+      'copyWords' => 'Copy',
       'createAccount' => 'Create an account',
       'createAccountDescription' => 'Have paper or a password manager ready',
-      'signInWithWords' => 'Sign in with 24 words',
-      'signInWithWordsDescription' => 'If you already have an account',
-      'server' => 'Server',
-      'serverAddress' => 'Server address',
-      'serverAddressInvalid' => 'Enter an address like nikki.example.org',
-      'whatTheServerLearns' => 'What the server learns',
-      'serverLearns' =>
-        'Your IP address, when you use your account and the names you give your devices',
-      'serverNeverLearns' => 'Never your 24 words and nothing from your diary',
-      'whatNobodyCanRestore' => 'What nobody can restore',
-      'wordsAreTheOnlyWayIn' =>
-        'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.',
-      'whoeverHasTheWords' =>
-        'Whoever has the 24 words has the account. Never send them to anybody.',
+      'deleteAccount' => 'Delete account',
+      'deleteAccountExplanation' =>
+        'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.',
+      'deleteAccountQuestion' => 'Delete your account?',
       'deviceName' => 'Name of this phone',
       'deviceNameDefault' => 'Android phone',
-      'invitation' => 'Invitation',
-      'yourWords' => 'Your 24 words',
-      'yourWordsIntroduction' =>
-        'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.',
-      'copyWords' => 'Copy',
-      'wordsCopied' => 'Copied. Other apps can read the clipboard.',
+      'devices' => 'Devices',
       'enterWords' => 'Enter the 24 words',
       'enterWordsAgain' =>
         'Enter your 24 words again, so that you know they are written down correctly.',
       'enterWordsToSignIn' =>
         'Enter the 24 words you wrote down when you created the account.',
-      'wordsField' => '24 words',
-      'wordCount' => ({required Object count}) => '${count} of 24',
-      'wordUnknown' => ({required Object word}) =>
-          '“${word}” is not one of the words',
-      'wordsWrong' => 'A word is wrong or in the wrong place',
-      'wordsDiffer' => 'These are not the words from the page before',
-      'accountCreated' => 'Account created',
-      'signIn' => 'Sign in',
-      'signedIn' => 'Signed in',
-      'devices' => 'Devices',
-      'thisPhone' => 'This phone',
+      'invitation' => 'Invitation',
+      'invitationNeeded' => 'This invitation is unknown or already used',
+      'keyUnreadable' =>
+        'This phone can\'t read its key any more. Sign in again with the 24 words. Your diary is still here.',
       'lastUsed' => ({required Object time}) => 'Last used ${time}',
       'phoneMayDoEverything' => 'May do everything',
-      'browserMayUseTheDiary' => 'May only read and write the diary',
+      'screenLockReason' => 'Unlock to change your account',
+      'screenLockTitle' => 'Is it you?',
+      'server' => 'Server',
+      'serverAddress' => 'Server address',
+      'serverAddressInvalid' => 'Enter an address like nikki.example.org',
+      'serverFailed' => ({required Object server}) =>
+          '${server} could not do that. Try again later.',
+      'serverIsNotNikki' => ({required Object server}) =>
+          '${server} is not a Nikki server',
+      'serverLearns' =>
+        'Your IP address, when you use your account and the names you give your devices',
+      'serverNeverLearns' => 'Never your 24 words and nothing from your diary',
+      'serverUnreachable' => ({required Object server}) =>
+          '${server} can\'t be reached',
+      'signIn' => 'Sign in',
+      'signInAgain' => 'Sign in again',
+      'signInWithWords' => 'Sign in with 24 words',
+      'signInWithWordsDescription' => 'If you already have an account',
+      'signOut' => 'Sign out',
+      'signOutAnyway' => 'Sign out anyway',
+      'signOutBrowserExplanation' => 'It needs your phone to sign in again.',
       'signOutDevice' => ({required Object name}) => 'Sign out ${name}?',
       'signOutPhoneExplanation' =>
         'It keeps its diary and its key. Whoever can unlock it can sign in again.',
-      'signOutBrowserExplanation' => 'It needs your phone to sign in again.',
-      'signOut' => 'Sign out',
       'signOutThisPhone' => 'Sign out on this phone',
       'signOutThisPhoneExplanation' =>
         'Your diary stays on this phone. To sign in again you need the 24 words.',
       'signOutWithoutServer' =>
         'If you sign out anyway, this phone stays in the list of devices until another one signs it out.',
-      'signOutAnyway' => 'Sign out anyway',
+      'signUpClosed' => ({required Object server}) =>
+          '${server} takes no new accounts at the moment',
+      'signedIn' => 'Signed in',
       'signedOutElsewhere' => 'This phone is signed out',
       'signedOutElsewhereExplanation' =>
         'The server does not know its session any more, for example because another device signed it out. Your diary is still here.',
-      'signInAgain' => 'Sign in again',
-      'keyUnreadable' =>
-        'This phone can\'t read its key any more. Sign in again with the 24 words. Your diary is still here.',
-      'deleteAccount' => 'Delete account',
-      'deleteAccountQuestion' => 'Delete your account?',
-      'deleteAccountExplanation' =>
-        'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.',
-      'accountDeleted' => 'Account deleted',
-      'screenLockTitle' => 'Is it you?',
-      'screenLockReason' => 'Unlock to change your account',
-      'tryAgain' => 'Try again',
-      'serverUnreachable' => ({required Object server}) =>
-          '${server} can\'t be reached',
-      'serverIsNotNikki' => ({required Object server}) =>
-          '${server} is not a Nikki server',
-      'serverFailed' => ({required Object server}) =>
-          '${server} could not do that. Try again later.',
-      'signUpClosed' => ({required Object server}) =>
-          '${server} takes no new accounts at the moment',
-      'invitationNeeded' => 'This invitation is unknown or already used',
-      'unknownAccount' => ({required Object server}) =>
-          '${server} has no account with these words',
+      'thisPhone' => 'This phone',
       'tooManyRequests' => 'Too many tries. Wait a minute.',
       'tooManySessions' =>
         'Too many devices are signed in. Sign one out first.',
-      'accountFailed' => 'That did not work. Try again.',
+      'tryAgain' => 'Try again',
+      'unknownAccount' => ({required Object server}) =>
+          '${server} has no account with these words',
+      'whatNobodyCanRestore' => 'What nobody can restore',
+      'whatTheServerLearns' => 'What the server learns',
+      'whoeverHasTheWords' =>
+        'Whoever has the 24 words has the account. Never send them to anybody.',
+      'wordCount' => ({required Object count}) => '${count} of 24',
+      'wordUnknown' => ({required Object word}) =>
+          '“${word}” is not one of the words',
+      'wordsAreTheOnlyWayIn' =>
+        'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.',
+      'wordsCopied' => 'Copied. Other apps can read the clipboard.',
+      'wordsDiffer' => 'These are not the words from the page before',
+      'wordsField' => '24 words',
+      'wordsWrong' => 'A word is wrong or in the wrong place',
+      'yourWords' => 'Your 24 words',
+      'yourWordsIntroduction' =>
+        'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

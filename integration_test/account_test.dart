@@ -26,6 +26,7 @@ const _signOut = ValueKey('signOut');
 const _deleteAccount = ValueKey('deleteAccount');
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   final server = Server(Uri.parse(_address));
 
@@ -58,10 +59,11 @@ void main() {
       containsAll(['Pixel 8', 'Test']),
     );
 
-    await $(BackButton).tap();
+    await $.tester.pageBack();
+    await $.pumpAndSettle();
     await $(_settingsAccountTile)
         .containing(Uri.parse(_address).authority)
-        .waitUntilVisible();
+        .scrollTo();
   });
 
   patrolTest('signs in with the words and signs out another phone', ($) async {
@@ -93,8 +95,9 @@ void main() {
     final own = sessions.singleWhere((session) => session.id != other.session);
     await server.endSession(await _signingKey(secret), own.id);
 
-    await $(BackButton).tap();
-    await $(_settingsAccountTile).tap();
+    await $.tester.pageBack();
+    await $.pumpAndSettle();
+    await $(_settingsAccountTile).scrollTo().tap();
     await $('This phone is signed out').waitUntilVisible();
     await $(_signInAgain).tap();
 

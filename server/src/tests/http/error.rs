@@ -1,9 +1,8 @@
-use axum::body::Body;
+use axum::body::{Body, to_bytes};
 use axum::http::Method;
+use axum::response::IntoResponse;
 use sea_orm::DbErr;
 use serde_json::json;
-
-use axum::response::IntoResponse;
 
 use crate::http::error::ApiError;
 use crate::tests::{Server, request};
@@ -13,9 +12,7 @@ use crate::tests::{Server, request};
 async fn a_failure_inside_is_not_told() {
     let response = ApiError::from(DbErr::Custom("mysql://nikki:secret".into())).into_response();
     assert_eq!(response.status(), 500);
-    let body = axum::body::to_bytes(response.into_body(), 1024)
-        .await
-        .unwrap();
+    let body = to_bytes(response.into_body(), 1024).await.unwrap();
     assert!(!String::from_utf8(body.to_vec()).unwrap().contains("secret"));
 }
 

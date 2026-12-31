@@ -23,6 +23,7 @@ class _OpenLock extends ScreenLock {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   late Map<String, (int, Object?)> answers;
   late List<http.Request> requests;
@@ -277,5 +278,49 @@ void main() {
       expect(find.text(t.accountDeleted), findsOneWidget);
       expect(find.byKey(const ValueKey('createAccount')), findsOneWidget);
     });
+  });
+
+  testWidgets('signing in shows the devices at the top of the page',
+      (tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+    final preferences = await PreferencesService.init();
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: preferences),
+        ChangeNotifierProvider(
+          create: (_) => AccountProvider(
+            preferences,
+            lock: _OpenLock(),
+            client: MockClient((request) async {
+              requests.add(request);
+              final (status, body) =
+                  request.method == 'POST' && request.url.path == '/sessions'
+                      ? (201, {'account': 'a', 'session': 's', 'token': 't'})
+                      : answers[request.url.path] ??
+                          (throw http.ClientException('offline'));
+              return http.Response(
+                  body == null ? '' : jsonEncode(body), status);
+            }),
+          ),
+        ),
+      ],
+      child: const MaterialApp(home: AccountPage()),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('signInWithWords')), 200);
+    await tester.ensureVisible(find.byKey(const ValueKey('signInWithWords')));
+    await tester.pumpAndSettle();
+    await tap(tester, 'signInWithWords');
+    await enter(
+        tester, 'wordsField', AccountSecret.random(sodium).words.join(' '));
+    await tap(tester, 'enterWordsSubmit');
+
+    final scrollable = tester.state<ScrollableState>(find.byType(Scrollable));
+    expect(scrollable.position.pixels, 0);
+    expect(find.text('Pixel 8').hitTestable(), findsOneWidget);
   });
 }

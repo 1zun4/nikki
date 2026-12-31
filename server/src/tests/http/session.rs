@@ -1,8 +1,11 @@
 use chrono::{NaiveDateTime, SubsecRound, TimeDelta, Utc};
+use data_encoding::BASE64URL_NOPAD;
+use rand::random;
 use rstest::rstest;
 use sea_orm::sea_query::Expr;
 use sea_orm::{ColumnTrait, EntityTrait, QueryFilter};
 use serde_json::{Value, json};
+use uuid::Uuid;
 
 use crate::entities::session;
 use crate::tests::Server;
@@ -30,7 +33,7 @@ async fn only_a_browser_is_signed_out_by_time(
 ) {
     let server = Server::new().await;
     let (key, _) = server.account().await;
-    let name = format!("{kind} {hours} {}", rand::random::<u64>());
+    let name = format!("{kind} {hours} {}", random::<u64>());
     let token = server
         .signed(
             &key,
@@ -59,10 +62,8 @@ async fn only_a_browser_is_signed_out_by_time(
 async fn the_database_keeps_only_a_hash_of_the_token() {
     let server = Server::new().await;
     let (_, token) = server.account().await;
-    let bytes = data_encoding::BASE64URL_NOPAD
-        .decode(token.as_bytes())
-        .unwrap();
-    let id = uuid::Uuid::from_slice(&bytes[..16]).unwrap();
+    let bytes = BASE64URL_NOPAD.decode(token.as_bytes()).unwrap();
+    let id = Uuid::from_slice(&bytes[..16]).unwrap();
 
     let row = session::Entity::find_by_id(id)
         .one(&server.state.db)

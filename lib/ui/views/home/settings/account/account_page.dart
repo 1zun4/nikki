@@ -27,6 +27,7 @@ class AccountPage extends StatefulWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _AccountPageState extends State<AccountPage> {
   bool _isBusy = false;
 
@@ -163,6 +164,7 @@ class _AccountPageState extends State<AccountPage> {
           : AbsorbPointer(
               absorbing: _isBusy,
               child: ListView(
+                key: ValueKey(account != null),
                 padding: pagePadding +
                     EdgeInsets.only(
                         bottom: MediaQuery.paddingOf(context).bottom),

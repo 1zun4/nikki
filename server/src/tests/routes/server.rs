@@ -1,7 +1,7 @@
 use axum::body::Body;
 use axum::http::Method;
 use rstest::rstest;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 use crate::config::SignUp;
 use crate::routes::document;
@@ -34,6 +34,6 @@ async fn it_says_who_can_sign_up(#[case] sign_up: SignUp, #[case] said: &str) {
     let answer = server
         .send(request(Method::GET, "/server", None, Body::empty()))
         .await;
-    assert_eq!(answer.body, serde_json::json!({ "signUp": said }));
+    assert_eq!(answer.body, json!({ "signUp": said }));
     assert_ne!(answer.body, Value::Null);
 }
