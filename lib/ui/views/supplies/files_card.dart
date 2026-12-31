@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart' show ImagePicker, ImageSource;
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -45,6 +46,10 @@ class _FilesCardState extends State<FilesCard> {
     setState(() => _isBusy = true);
     try {
       await action();
+    } on PlatformException catch (error) {
+      _say(error.code == 'camera_access_denied'
+          ? t.cameraDenied
+          : t.fileFailed(error: error));
     } catch (error) {
       _say(t.fileFailed(error: error));
     } finally {
