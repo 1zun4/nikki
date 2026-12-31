@@ -94,7 +94,9 @@ class NotificationScheduler {
       if (pending.isNotEmpty) {
         await service.cancelAllPendingNotifications();
       }
-      if (stockNotices != null) await _rememberStockReminders(const {});
+      if (stockNotices != null) {
+        await _rememberStockReminders(await _shownStockReminders());
+      }
       return;
     }
 
@@ -172,6 +174,7 @@ class NotificationScheduler {
       await service.scheduleNotification(
         id: item.id,
         scheduleId: item.scheduleId,
+        stockId: item.stockId,
         title: item.title,
         body: item.body,
         scheduledTime: item.dateTime,
@@ -194,28 +197,28 @@ class NotificationScheduler {
   ) async {
     final notices = stockNotices?.call();
     if (notices == null) return const [];
+    final shown = await _shownStockReminders();
     final daysBefore = preferencesService.stockLimits.daysBefore;
-    final prefs = await SharedPreferences.getInstance();
-    final before = jsonDecode(prefs.getString(_stockRemindersKey) ?? '{}')
-        as Map<String, Object?>;
+    if (daysBefore == null) {
+      await _rememberStockReminders(shown);
+      return const [];
+    }
     final now = clock.now();
-    final times = <String, DateTime>{};
-    final reminders = <_DesiredNotification>[];
+    final past = <String, DateTime>{};
+    final coming = <String, _DesiredNotification>{};
     for (final notice in notices) {
-      if (daysBefore == null) break;
       for (final MapEntry(:key, value: date) in notice.reminders.entries) {
-        final time = _reminderTime(
-          date,
-          date.subtract(Duration(days: daysBefore)),
-          DateTime.tryParse('${before[key]}'),
-          now,
-        );
+        if (coming.containsKey(key)) continue;
+        final time = _reminderTime(date, daysBefore, shown[key], now);
         if (time == null) continue;
-        times[key] = time;
-        if (!time.isAfter(now)) continue;
-        reminders.add(_DesiredNotification(
+        if (!time.isAfter(now)) {
+          past[key] = time;
+          continue;
+        }
+        coming[key] = _DesiredNotification(
           id: idFor('notification', key) & 0x7fffffff,
           dateTime: time,
+          stockId: notice.part.id,
           isAnnouncement: true,
           title: notice.part.localizedName,
           body: key == notice.runOutKey
@@ -224,34 +227,55 @@ class NotificationScheduler {
           scheduledDate: time.toDate,
           payload: service.encodePayload(
             scheduleId: null,
+            stockId: notice.part.id,
             scheduledTime: time,
             scheduledDate: time.toDate,
             isAnnouncement: true,
             androidScheduleMode: mode,
           ),
-        ));
+        );
       }
     }
-    await _rememberStockReminders(times);
-    return reminders
-        .sortedBy((it) => it.dateTime)
-        .take(maxScheduled ~/ 4)
-        .toList();
+    final soonest = coming.entries
+        .sortedBy((it) => it.value.dateTime)
+        .take(maxScheduled ~/ 4);
+    await _rememberStockReminders({
+      ...past,
+      for (final MapEntry(:key, value: it) in soonest) key: it.dateTime,
+    });
+    return [for (final it in soonest) it.value];
   }
 
   DateTime? _reminderTime(
     Date date,
-    Date firstDay,
-    DateTime? before,
+    int daysBefore,
+    DateTime? shown,
     DateTime now,
   ) {
     DateTime at(Date day) => DateTime(day.year, day.month, day.day, 10);
+    final firstDay = date.subtract(Duration(days: daysBefore));
+    if (shown != null &&
+        firstDay.isBefore(shown.toDate.add(Duration(days: daysBefore)))) {
+      return shown;
+    }
     final planned = at(firstDay);
     if (planned.isAfter(now)) return planned;
-    if (before != null && !before.isAfter(at(date))) return before;
     final next = DateTime(
         now.year, now.month, now.hour < 10 ? now.day : now.day + 1, 10);
     return next.isAfter(at(date)) ? null : next;
+  }
+
+  Future<Map<String, DateTime>> _shownStockReminders() async {
+    final prefs = await SharedPreferences.getInstance();
+    final planned = jsonDecode(prefs.getString(_stockRemindersKey) ?? '{}')
+        as Map<String, Object?>;
+    final now = clock.now();
+    return {
+      for (final MapEntry(:key, value: raw) in planned.entries)
+        if (DateTime.tryParse('$raw')?.toLocal() case final time?
+            when !time.isAfter(now))
+          key: time,
+    };
   }
 
   Future<void> _rememberStockReminders(Map<String, DateTime> times) async {
@@ -260,7 +284,7 @@ class NotificationScheduler {
       _stockRemindersKey,
       jsonEncode({
         for (final MapEntry(:key, value: time) in times.entries)
-          key: time.toIso8601String(),
+          key: time.toUtc().toIso8601String(),
       }),
     );
   }
@@ -318,6 +342,7 @@ class _DesiredNotification {
   final int id;
   final DateTime dateTime;
   final int? scheduleId;
+  final int? stockId;
   final bool isAnnouncement;
   final String title;
   final String body;
@@ -332,6 +357,7 @@ class _DesiredNotification {
     required this.id,
     required this.dateTime,
     this.scheduleId,
+    this.stockId,
     required this.isAnnouncement,
     required this.title,
     required this.body,
