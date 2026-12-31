@@ -60,7 +60,11 @@ class _LabResultPageState extends State<LabResultPage> {
         final match = _typedBound.firstMatch(_value.text);
         if (match == null) return;
         _bound = LabBound.values.firstWhere((it) => it.symbol == match[1]);
-        _value.text = _value.text.substring(match.end).trimLeft();
+        final number = _value.text.substring(match.end).trimLeft();
+        _value.value = TextEditingValue(
+          text: number,
+          selection: TextSelection.collapsed(offset: number.length),
+        );
       });
 
   String? get _unitError => _known == null ? null : requiredString(_unit);
