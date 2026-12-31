@@ -1984,7 +1984,7 @@ class TranslationsDe extends Translations
   @override
   String limitVialsValue({required Object value}) => 'Ab ${value} % Rest';
   @override
-  String limitBottlesValue({required Object value}) => 'Ab ${value} ml Rest';
+  String limitBottlesValue({required Object value}) => 'Ab ${value} mL Rest';
   @override
   String get limitOff => 'Aus';
   @override
@@ -3384,7 +3384,7 @@ extension on TranslationsDe {
           'limitVialsValue' => ({required Object value}) =>
               'Ab ${value} % Rest',
           'limitBottlesValue' => ({required Object value}) =>
-              'Ab ${value} ml Rest',
+              'Ab ${value} mL Rest',
           'limitOff' => 'Aus',
           'limitWhole' => ({required Object max}) =>
               'Nur ganze Zahlen bis ${max}',

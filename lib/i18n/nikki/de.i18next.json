@@ -632,7 +632,7 @@
   "limitPieces": "Tabletten, Pflaster, Nadeln und Ähnliches",
   "limitDays": "Bevor etwas ausgeht, verfällt oder entsorgt werden soll",
   "limitVialsValue": "Ab {{value}} % Rest",
-  "limitBottlesValue": "Ab {{value}} ml Rest",
+  "limitBottlesValue": "Ab {{value}} mL Rest",
   "limitPiecesValue_one": "Ab {{count}} Stück",
   "limitPiecesValue_other": "Ab {{count}} Stück",
   "limitDaysValue_one": "{{count}} Tag vorher, auf Home und als Erinnerung",

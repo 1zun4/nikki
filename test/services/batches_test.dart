@@ -105,6 +105,18 @@ void main() {
           (member(id) as StockedItem).vial!.openedOn, VialDiary.day(3).toDate);
     });
 
+    test('keeps the day of opening that was typed', () async {
+      await diary.store.addVials(
+        _vial().withColumns({'openedOn': '2026-02-01T00:00:00.000Z'}),
+        batch: _batch,
+      );
+      await diary.supplies.fetchItems();
+      await setStage(members().single, VialStage.inUse);
+
+      expect((members().single as StockedItem).vial!.openedOn,
+          Date(year: 2026, month: 2, day: 1));
+    });
+
     test('whose vials are discarded keeps them, and they come back as before',
         () async {
       await addThree();
@@ -142,6 +154,7 @@ void main() {
       expect(member(second.id).stage, VialStage.discarded);
       expect(unopened(), 1);
       await bringBack(member(second.id));
+      expect(member(second.id).stage, VialStage.powder);
       expect(unopened(), 2);
     });
 
@@ -175,6 +188,7 @@ void main() {
       expect(diary.supplies.batches, isEmpty);
       expect(diary.supplies.stock, hasLength(3));
       expect(diary.supplies.stock.map((it) => it.batchId).toSet(), {null});
+      expect(await diary.db.query('nikki_vials'), hasLength(3));
     });
 
     test('is not made when its vials are refused', () async {
