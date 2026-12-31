@@ -331,8 +331,9 @@ EnergyPeriod _energyPeriod(
     if (day?.fatPct case final pct? when pct > 0 && pct < 100) fatPcts.add(pct);
   }
 
+  final weighInSpan = weights.isEmpty ? 0 : weights.last.$1 - weights.first.$1;
   final hasWeighIns = weights.length >= EnergyPeriod.weighInDaysNeeded &&
-      weights.last.$1 - weights.first.$1 >= EnergyPeriod.weighInSpanNeeded;
+      weighInSpan >= EnergyPeriod.weighInSpanNeeded;
   final line = hasWeighIns ? _lineThrough(weights) : null;
   final fatPct = fatPcts.isEmpty ? null : fatPcts.average;
   final intake = intakes.isEmpty ? null : intakes.average;
@@ -357,6 +358,7 @@ EnergyPeriod _energyPeriod(
     end: end,
     loggedDays: intakes.length,
     weighInDays: weights.length,
+    weighInSpan: weighInSpan,
     intakeKcal: intake,
     startKg: line?.start,
     changeKg: changeKg,

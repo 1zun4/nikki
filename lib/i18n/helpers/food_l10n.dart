@@ -49,6 +49,7 @@ extension EnergyPeriodL10n on EnergyPeriod {
                 needed: EnergyPeriod.weighInDaysNeeded,
                 span: EnergyPeriod.weighInSpanNeeded,
                 have: weighInDays,
+                apart: weighInSpan,
               ),
             EnergyGap.bodyFat => t.energyNeedsBodyFat(days: EnergyPeriod.days),
             EnergyGap.contradiction => t.energyContradiction,

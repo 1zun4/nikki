@@ -1426,7 +1426,7 @@ class TranslationsDe extends Translations
   String get trackedNothing => 'Kein Eintrag';
   @override
   String trackedSummary({required Object food, required Object weight}) =>
-      'Essen an ${food} Tagen, nur gewogen an ${weight}';
+      'Tage mit Essen: ${food}, nur gewogen: ${weight}';
   @override
   String get allDays => 'Alle Tage';
   @override
@@ -1467,6 +1467,9 @@ class TranslationsDe extends Translations
   @override
   String get energyEstimate => 'Schätzung aus Essen, Gewicht und Körperfett';
   @override
+  String get energyMeaning =>
+      'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.';
+  @override
   String get energyMissing => 'Für eine Schätzung fehlt noch';
   @override
   String energyNeedsFood(
@@ -1478,8 +1481,9 @@ class TranslationsDe extends Translations
   String energyNeedsWeighIns(
           {required Object needed,
           required Object span,
-          required Object have}) =>
-      'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander, bisher an ${have}';
+          required Object have,
+          required Object apart}) =>
+      'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander. Bisher an ${have}, ${apart} Tage auseinander';
   @override
   String energyNeedsBodyFat({required Object days}) =>
       'Körperfett, mindestens einmal in diesen ${days} Tagen';
@@ -2589,7 +2593,7 @@ extension on TranslationsDe {
           'trackedNothing' => 'Kein Eintrag',
           'trackedSummary' => (
                   {required Object food, required Object weight}) =>
-              'Essen an ${food} Tagen, nur gewogen an ${weight}',
+              'Tage mit Essen: ${food}, nur gewogen: ${weight}',
           'allDays' => 'Alle Tage',
           'dayTitle' => 'Tag',
           'earlierDay' => 'Früherer Tag',
@@ -2610,6 +2614,8 @@ extension on TranslationsDe {
           'energyResting' => 'Ruheenergie',
           'perDay' => ({required Object value}) => '${value} am Tag',
           'energyEstimate' => 'Schätzung aus Essen, Gewicht und Körperfett',
+          'energyMeaning' =>
+            'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.',
           'energyMissing' => 'Für eine Schätzung fehlt noch',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -2619,8 +2625,9 @@ extension on TranslationsDe {
           'energyNeedsWeighIns' => (
                   {required Object needed,
                   required Object span,
-                  required Object have}) =>
-              'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander, bisher an ${have}',
+                  required Object have,
+                  required Object apart}) =>
+              'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander. Bisher an ${have}, ${apart} Tage auseinander',
           'energyNeedsBodyFat' => ({required Object days}) =>
               'Körperfett, mindestens einmal in diesen ${days} Tagen',
           'energyContradiction' =>

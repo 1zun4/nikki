@@ -2086,9 +2086,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'No entry'
   String get trackedNothing => 'No entry';
 
-  /// en: 'Food on {food} days, only a weigh-in on {weight}'
+  /// en: 'Days with food: {food}, only a weigh-in: {weight}'
   String trackedSummary({required Object food, required Object weight}) =>
-      'Food on ${food} days, only a weigh-in on ${weight}';
+      'Days with food: ${food}, only a weigh-in: ${weight}';
 
   /// en: 'All days'
   String get allDays => 'All days';
@@ -2148,6 +2148,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Estimate from food, weight and body fat'
   String get energyEstimate => 'Estimate from food, weight and body fat';
 
+  /// en: 'Calculated from your entries, not measured. It says nothing about how much you should eat.'
+  String get energyMeaning =>
+      'Calculated from your entries, not measured. It says nothing about how much you should eat.';
+
   /// en: 'Still needed for an estimate'
   String get energyMissing => 'Still needed for an estimate';
 
@@ -2158,12 +2162,13 @@ class Translations with BaseTranslations<AppLocale, Translations> {
           required Object have}) =>
       'Food on ${needed} of ${days} days, so far on ${have}';
 
-  /// en: 'Weigh-ins on {needed} days, the first and last {span} days apart, so far on {have}'
+  /// en: 'Weigh-ins on {needed} days, the first and last {span} days apart. So far on {have}, {apart} days apart'
   String energyNeedsWeighIns(
           {required Object needed,
           required Object span,
-          required Object have}) =>
-      'Weigh-ins on ${needed} days, the first and last ${span} days apart, so far on ${have}';
+          required Object have,
+          required Object apart}) =>
+      'Weigh-ins on ${needed} days, the first and last ${span} days apart. So far on ${have}, ${apart} days apart';
 
   /// en: 'Body fat, at least once in these {days} days'
   String energyNeedsBodyFat({required Object days}) =>
@@ -3328,7 +3333,7 @@ extension on Translations {
           'trackedNothing' => 'No entry',
           'trackedSummary' => (
                   {required Object food, required Object weight}) =>
-              'Food on ${food} days, only a weigh-in on ${weight}',
+              'Days with food: ${food}, only a weigh-in: ${weight}',
           'allDays' => 'All days',
           'dayTitle' => 'Day',
           'earlierDay' => 'Earlier day',
@@ -3348,6 +3353,8 @@ extension on Translations {
           'energyResting' => 'Resting energy',
           'perDay' => ({required Object value}) => '${value} a day',
           'energyEstimate' => 'Estimate from food, weight and body fat',
+          'energyMeaning' =>
+            'Calculated from your entries, not measured. It says nothing about how much you should eat.',
           'energyMissing' => 'Still needed for an estimate',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -3357,8 +3364,9 @@ extension on Translations {
           'energyNeedsWeighIns' => (
                   {required Object needed,
                   required Object span,
-                  required Object have}) =>
-              'Weigh-ins on ${needed} days, the first and last ${span} days apart, so far on ${have}',
+                  required Object have,
+                  required Object apart}) =>
+              'Weigh-ins on ${needed} days, the first and last ${span} days apart. So far on ${have}, ${apart} days apart',
           'energyNeedsBodyFat' => ({required Object days}) =>
               'Body fat, at least once in these ${days} days',
           'energyContradiction' =>
