@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/controllers/food_calculator.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/linked_apps/fetched_days.dart';
@@ -93,10 +94,11 @@ void main() {
         ..put('2026-06-01', MeasurementKind.heartRate, 9000)
         ..put('2026-06-01', MeasurementKind.hrv, double.nan)
         ..put('2026-06-01', MeasurementKind.protein, 20)
+        ..put('2026-06-01', MeasurementKind.carbs, 0)
         ..put('2026-06-01', MeasurementKind.water, 900);
       expect((await sync()).leftOut, 2);
-      expect([for (final row in (await db.measurements()).values) row.kind],
-          [MeasurementKind.water]);
+      expect({for (final row in (await db.measurements()).values) row.kind},
+          {MeasurementKind.protein, MeasurementKind.water});
     });
   });
 
@@ -310,6 +312,23 @@ void main() {
       expect(await stored('steps'), {'2026-02-10': 4000});
     });
 
+    test('is read again when an older diary was restored', () async {
+      phone
+        ..put('2025-01-10', MeasurementKind.steps, 4000)
+        ..put('2026-06-02', MeasurementKind.steps, 8000);
+      final before = await db.dump();
+      await sync();
+      final after = await db.dump();
+      for (final table in after.keys) {
+        await db.delete(table);
+        for (final row in before[table]!) {
+          await db.insert(table, row);
+        }
+      }
+      await sync();
+      expect(await db.dump(), after);
+    });
+
     test('of a value ticked later is read for that value alone', () async {
       phone
         ..put('2026-01-10', MeasurementKind.steps, 4000)
@@ -327,6 +346,55 @@ void main() {
           hasLength(greaterThan(3)));
     });
   });
+
+  test('another person never gets the values of the phone', () async {
+    final other = await db.insert('nikki_people', {'id': 5, 'name': 'Ada'});
+    addTearDown(() => selectedPerson = yourself);
+    selectedPerson = other;
+    await db.measurementRepository.insert(Measurement(
+      time: DateTime(2026, 6, 2, 12),
+      kind: MeasurementKind.steps,
+      value: 50,
+      unit: '',
+      key: '2026-06-02/steps',
+    ));
+    phone.put('2026-06-02', MeasurementKind.steps, 8000);
+    await sync();
+    expect([for (final it in await db.measurementRepository.getAll()) it.value],
+        [50]);
+    selectedPerson = yourself;
+    expect([for (final it in await db.measurementRepository.getAll()) it.value],
+        [8000]);
+  });
+
+  test('stops between two windows even when there is nothing to store',
+      () async {
+    phone
+      ..put('2025-01-10', MeasurementKind.steps, 4000)
+      ..onRead = () async {
+        if (phone.asked.length == 6) days.stop();
+      };
+    await expectLater(sync(), throwsA(AppProblem.signedOut));
+    expect(phone.asked, hasLength(lessThan(9)));
+  });
+
+  test('ten years of every value are stored in seconds', () async {
+    for (var day = DateTime.utc(2016, 6, 3);
+        day.isBefore(DateTime.utc(2026, 6, 3));
+        day = day.add(const Duration(days: 1))) {
+      for (final value in HealthValue.values) {
+        for (final kind in value.kinds) {
+          if (kind != MeasurementKind.sleep) {
+            phone.put('$day'.substring(0, 10), kind, 60 + day.day);
+          }
+        }
+      }
+    }
+    final watch = Stopwatch()..start();
+    await sync();
+    expect(await db.query('nikki_measurements'), hasLength(3652 * 13));
+    expect(watch.elapsed, lessThan(const Duration(seconds: 15)));
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('fills only days on which no other source has the value', () async {
     phone
@@ -397,6 +465,7 @@ void main() {
               {'start': 0, 'end': 3600000, 'offset': null},
             ],
           'minutesAsleep' => throw PlatformException(code: 'busy'),
+          'ask' => throw PlatformException(code: 'restart'),
           _ => throw PlatformException(code: 'denied'),
         };
       });
@@ -417,6 +486,8 @@ void main() {
       await expectLater(records.minutesAsleep(DateTime(2026), DateTime(2026)),
           throwsA(AppProblem.busy));
       await expectLater(records.openSettings(), throwsA(AppProblem.notAllowed));
+      await expectLater(records.ask({HealthValue.steps}, history: false),
+          throwsA(AppProblem.needsRestart));
     });
   });
 }

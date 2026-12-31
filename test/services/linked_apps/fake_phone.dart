@@ -20,6 +20,8 @@ class FakePhone implements HealthRecords {
   final totals = <String, Map<MeasurementKind, Object?>>{};
   final sleep = <SleepRecord>[];
   final asked = <String>[];
+  bool revokesWhenClosed = false;
+  bool isGivenBack = false;
   bool isInBackground = false;
   int? breaksAfter;
   Future<void> Function()? onRead;
@@ -58,6 +60,7 @@ class FakePhone implements HealthRecords {
   @override
   Future<void> ask(Set<HealthValue> values, {required bool history}) async {
     asked.add('ask ${values.map((it) => it.name).join(' ')} $history');
+    if (isGivenBack) throw AppProblem.needsRestart;
     allowed = {...allowed, ...values.difference(refused)};
     hasHistory = hasHistory || history && offersHistory;
   }
@@ -115,6 +118,7 @@ class FakePhone implements HealthRecords {
   @override
   Future<void> giveBack() async {
     asked.add('giveBack');
+    isGivenBack = revokesWhenClosed;
     allowed = {};
   }
 }

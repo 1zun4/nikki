@@ -175,6 +175,7 @@ class PhoneHealthRecords implements HealthRecords {
       throw switch (error.code) {
         'denied' => AppProblem.notAllowed,
         'busy' => AppProblem.busy,
+        'restart' => AppProblem.needsRestart,
         _ => AppProblem.failed,
       };
     }

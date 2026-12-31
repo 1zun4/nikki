@@ -15,6 +15,7 @@ enum AppProblem implements Exception {
   failed,
   notStored,
   notAllowed,
+  needsRestart,
 }
 
 /// @agent claude-opus-5-6

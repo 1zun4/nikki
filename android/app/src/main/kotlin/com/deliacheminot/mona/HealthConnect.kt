@@ -131,7 +131,7 @@ class HealthConnect : FlutterPlugin, ActivityAware, MethodCallHandler {
             val isOutdated = status == HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED
             return mapOf("store" to if (isOutdated) "outdated" else "missing")
         }
-        val granted = client.permissionController.getGrantedPermissions()
+        val granted = if (isGivenBack) emptySet() else client.permissionController.getGrantedPermissions()
         return mapOf(
             "store" to "ready",
             "allowed" to RECORDS.filterValues { HealthPermission.getReadPermission(it) in granted }.keys.toList(),
@@ -148,6 +148,10 @@ class HealthConnect : FlutterPlugin, ActivityAware, MethodCallHandler {
         val launcher = question
         if (launcher == null || asked != null) {
             result.error("failed", "no question possible", null)
+            return
+        }
+        if (isGivenBack) {
+            result.error("restart", "the permissions end with this process", null)
             return
         }
         asked = result
@@ -205,12 +209,15 @@ class HealthConnect : FlutterPlugin, ActivityAware, MethodCallHandler {
             }
         }
         if ("hrv" in values) {
-            all(HeartRateVariabilityRmssdRecord::class, from, until)
-                .groupBy { date(it.time, it.zoneOffset).toString() }
-                .forEach { (day, records) ->
-                    days.getOrPut(day) { mutableMapOf() }["hrv"] =
-                        records.map { it.heartRateVariabilityMillis }.average()
-                }
+            val sums = mutableMapOf<String, Pair<Double, Int>>()
+            forEach(HeartRateVariabilityRmssdRecord::class, from, until) {
+                val day = date(it.time, it.zoneOffset).toString()
+                val (sum, count) = sums[day] ?: (0.0 to 0)
+                sums[day] = sum + it.heartRateVariabilityMillis to count + 1
+            }
+            for ((day, total) in sums) {
+                days.getOrPut(day) { mutableMapOf() }["hrv"] = total.first / total.second
+            }
         }
         return days
     }
@@ -225,30 +232,33 @@ class HealthConnect : FlutterPlugin, ActivityAware, MethodCallHandler {
         else -> null
     }
 
-    private suspend fun nights(from: LocalDate, until: LocalDate): List<Map<String, Any?>> =
-        all(SleepSessionRecord::class, from, until).map {
-            mapOf(
-                "start" to it.startTime.toEpochMilli(),
-                "end" to it.endTime.toEpochMilli(),
-                "offset" to it.endZoneOffset?.totalSeconds,
+    private suspend fun nights(from: LocalDate, until: LocalDate): List<Map<String, Any?>> = buildList {
+        forEach(SleepSessionRecord::class, from, until) {
+            add(
+                mapOf(
+                    "start" to it.startTime.toEpochMilli(),
+                    "end" to it.endTime.toEpochMilli(),
+                    "offset" to it.endZoneOffset?.totalSeconds,
+                )
             )
         }
+    }
 
     private suspend fun minutesAsleep(start: Instant, end: Instant): Double? =
         client.aggregate(
             AggregateRequest(setOf(SleepSessionRecord.SLEEP_DURATION_TOTAL), TimeRangeFilter.between(start, end))
         )[SleepSessionRecord.SLEEP_DURATION_TOTAL]?.let { it.seconds / 60.0 }
 
-    private suspend fun <T : Record> all(type: KClass<T>, from: LocalDate, until: LocalDate): List<T> {
-        val records = mutableListOf<T>()
+    private suspend fun <T : Record> forEach(
+        type: KClass<T>, from: LocalDate, until: LocalDate, take: (T) -> Unit,
+    ) {
         var token: String? = null
         do {
             val page = client.readRecords(ReadRecordsRequest(type, between(from, until), pageToken = token))
-            records += page.records
+            page.records.forEach(take)
             val next = page.pageToken?.takeIf { it.isNotEmpty() && it != token }
             token = next
         } while (next != null)
-        return records
     }
 
     private fun between(from: LocalDate, until: LocalDate): TimeRangeFilter =
@@ -261,6 +271,7 @@ class HealthConnect : FlutterPlugin, ActivityAware, MethodCallHandler {
     private suspend fun giveBack() {
         if (status() != HealthConnectClient.SDK_AVAILABLE) return
         client.permissionController.revokeAllPermissions()
+        isGivenBack = client.permissionController.getGrantedPermissions().isNotEmpty()
     }
 
     private fun MethodCall.values(): List<String> = argument<List<String>>("values").orEmpty()
@@ -271,6 +282,7 @@ class HealthConnect : FlutterPlugin, ActivityAware, MethodCallHandler {
         Instant.ofEpochMilli(requireNotNull(argument<Number>(name)).toLong())
 
     private companion object {
+        var isGivenBack = false
         val RECORDS: Map<String, KClass<out Record>> = mapOf(
             "sleep" to SleepSessionRecord::class,
             "heartRate" to HeartRateRecord::class,

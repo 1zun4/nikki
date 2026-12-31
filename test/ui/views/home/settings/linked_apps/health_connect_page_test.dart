@@ -143,6 +143,23 @@ void main() {
     expect(provider.links.single.isSignedIn, isFalse);
   });
 
+  testWidgets('connecting again waits until the permissions are really gone',
+      (tester) async {
+    await open(tester, size: const Size(500, 3000), scale: 1);
+    phone.revokesWhenClosed = true;
+    await tap(tester, 'health_connectChoose');
+    await tap(tester, 'health_steps');
+    await tap(tester, 'healthConnectAllow');
+    await tap(tester, 'health_connectSignOut');
+    await tester.tap(find.byKey(const ValueKey('signOutKeepData')));
+    await settle(tester);
+    await tap(tester, 'health_connectChoose');
+    await tap(tester, 'health_steps');
+    await tap(tester, 'healthConnectAllow');
+    expect(find.text(t.appNeedsRestart(app: 'Health Connect')), findsOneWidget);
+    expect(provider.links.single.isSignedIn, isFalse);
+  });
+
   for (final store in [HealthStore.outdated, HealthStore.missing]) {
     testWidgets('a phone where health connect is ${store.name} says so',
         (tester) async {

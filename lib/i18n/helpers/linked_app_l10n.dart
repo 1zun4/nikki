@@ -18,6 +18,7 @@ extension AppProblemL10n on AppProblem {
         AppProblem.failed => t.appFailed(app: app.name),
         AppProblem.notStored => t.appNotStored,
         AppProblem.notAllowed => t.appNotAllowed(app: app.name),
+        AppProblem.needsRestart => t.appNeedsRestart(app: app.name),
       };
 }
 

@@ -50,7 +50,7 @@ class HealthConnect implements LinkedApp {
       throw AppProblem.notAllowed;
     }
     try {
-      return await _read(tokens, days, readable,
+      return await _read(days, readable,
           hasHistory: access.hasHistory, onProgress: onProgress);
     } on AppProblem catch (problem) {
       if (problem != AppProblem.notAllowed) rethrow;
@@ -63,7 +63,6 @@ class HealthConnect implements LinkedApp {
   }
 
   Future<AppReport> _read(
-    Tokens tokens,
     FetchedDays days,
     Set<HealthValue> readable, {
     required bool hasHistory,
@@ -71,10 +70,11 @@ class HealthConnect implements LinkedApp {
   }) async {
     final sieve = Sieve();
     final known = await days.measured();
+    final readings = await days.readings();
     final today = dayOf(clock.now());
     final tomorrow = _plus(today, 1);
     final read = {
-      for (final value in readable) value: _readIn(tokens, value),
+      for (final value in readable) value: _readIn(readings, value),
     };
 
     Future<void> window(int number, Set<HealthValue> values) async {
@@ -92,7 +92,7 @@ class HealthConnect implements LinkedApp {
           until: today,
         );
       }
-      await tokens.renew(_tokensOf(read, values));
+      await days.rememberReadings(_readingsOf(read, values));
     }
 
     await window(0, readable);
@@ -117,7 +117,7 @@ class HealthConnect implements LinkedApp {
         for (final value in open) {
           read[value] = (back: _firstEver, until: today);
         }
-        await tokens.renew(_tokensOf(read, open));
+        await days.rememberReadings(_readingsOf(read, open));
       }
     }
     return (leftOut: sieve.leftOut, skippedDays: 0);
@@ -189,12 +189,11 @@ class HealthConnect implements LinkedApp {
     final hasEaten = totals[MeasurementKind.energy.dbName] != null;
     return {
       for (final kind in kinds)
-        if (!_macros.contains(kind) || hasEaten)
-          if (_macros.contains(kind)
-                  ? sieve.number(totals[kind.dbName])
-                  : sieve.positive(totals[kind.dbName], max: kind.highest)
-              case final value?)
-            kind: rounded(value),
+        if (_macros.contains(kind) && hasEaten
+                ? sieve.number(totals[kind.dbName])
+                : sieve.positive(totals[kind.dbName], max: kind.highest)
+            case final value?)
+          kind: rounded(value),
     };
   }
 
@@ -225,18 +224,18 @@ class HealthConnect implements LinkedApp {
     return asleep;
   }
 
-  _Read? _readIn(Tokens tokens, HealthValue value) =>
-      switch (tokens['read/${value.name}']?.split(' ')) {
+  _Read? _readIn(Map<String, String> readings, HealthValue value) =>
+      switch (readings[value.name]?.split('/')) {
         [final back, final until] => (back: back, until: until),
         _ => null,
       };
 
-  Map<String, String> _tokensOf(
+  Map<String, String> _readingsOf(
           Map<HealthValue, _Read?> read, Set<HealthValue> values) =>
       {
         for (final value in values)
           if (read[value] case (:final back, :final until))
-            'read/${value.name}': '$back $until',
+            value.name: '$back/$until',
       };
 }
 
