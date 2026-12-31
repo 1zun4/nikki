@@ -1,0 +1,748 @@
+import 'package:clock/clock.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/data/providers/today_provider.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/backup_service.dart';
+import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/vial_store.dart';
+import 'package:mona/theme/material_ui_theme.dart';
+import 'package:mona/ui/views/home/home_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
+import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/views/intakes/edit_intake_page.dart';
+import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
+import 'package:mona/ui/views/supplies/bottle_page.dart';
+import 'package:mona/ui/views/supplies/edit_item_page.dart';
+import 'package:mona/ui/views/supplies/mix_page.dart';
+import 'package:mona/ui/views/supplies/mixing_calculator_page.dart';
+import 'package:mona/ui/views/supplies/new_item_page.dart';
+import 'package:mona/ui/views/supplies/new_vial_page.dart';
+import 'package:mona/ui/views/supplies/pharmacy_page.dart';
+import 'package:mona/ui/views/supplies/vial_details_page.dart';
+import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
+import 'package:mona/ui/views/supplies/vial_page.dart';
+import 'package:mona/util/fractions.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqlite_api.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+import '../diary.dart';
+import '../schedule_table.dart';
+import '../vials.dart';
+
+const _tirzepatide = Molecule(name: 'tirzepatide', massUnit: 'mg');
+const _eight = TimeOfDay(hour: 8, minute: 0);
+
+/// @agent claude-opus-5-6
+void main() {
+  tzdata.initializeTimeZones();
+  final now = DateTime(2026, 6, 10, 12);
+
+  late Database db;
+  late PreferencesService preferences;
+  late MedicationScheduleProvider schedules;
+  late MedicationIntakeProvider intakes;
+  late SupplyItemProvider supplies;
+  late ScheduleStateProvider states;
+
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+    await initializeDateFormatting('de');
+  });
+
+  final schedule = MedicationSchedule(
+    id: 1,
+    name: 'Tirzepatide',
+    dose: mg('2'),
+    scheduling: const DailySchedule(intakeTimes: [_eight]),
+    startDate: Date(year: 2026, month: 6, day: 10),
+    molecule: _tirzepatide,
+    administrationRoute: AdministrationRoute.injection,
+    dosingBasis: DosingBasis.mass,
+  );
+
+  setUp(() async {
+    LocaleSettings.setLocaleRawSync('en');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('flutter_timezone'),
+            (_) async => {'identifier': 'Europe/Paris'});
+    SharedPreferences.setMockInitialValues({});
+    db = await VialDiary.fastDatabase();
+    preferences = await PreferencesService.init();
+    (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
+        await db.providers(preferences);
+    states = ScheduleStateProvider(db: db);
+    await states.fetchStates();
+    await schedules.add(schedule);
+  });
+
+  tearDown(() => LocaleSettings.setLocaleRawSync('en'));
+
+  Widget wrap(
+    Widget child, {
+    double textScale = 1,
+    Brightness brightness = Brightness.light,
+  }) =>
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: preferences),
+          ChangeNotifierProvider.value(value: schedules),
+          ChangeNotifierProvider.value(value: intakes),
+          ChangeNotifierProvider.value(value: supplies),
+          ChangeNotifierProvider.value(value: states),
+          ChangeNotifierProvider(create: (_) => FactProvider(topics: const [])),
+          ChangeNotifierProvider(create: (_) => TodayProvider()),
+          ChangeNotifierProvider(create: (_) => IntakeTimeProvider(schedules)),
+          ChangeNotifierProvider(
+              create: (_) => DailyBackup(BackupService(preferences))),
+        ],
+        child: MaterialApp(
+          key: UniqueKey(),
+          theme: ThemeData(brightness: brightness),
+          builder: (context, inner) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: withMaterialUiTheme(
+              scheme: Theme.of(context).colorScheme,
+              child: inner!,
+            ),
+          ),
+          home: child,
+        ),
+      );
+
+  Future<void> flush(WidgetTester tester) async {
+    for (var i = 0; i < 60; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 2)));
+      await tester.idle();
+    }
+    await tester.pumpAndSettle();
+  }
+
+  Finder key(String name) => find.byKey(ValueKey(name)).first;
+
+  Future<void> tapKey(WidgetTester tester, String name) async {
+    await tester.ensureVisible(key(name));
+    await tester.pumpAndSettle();
+    await tester.tap(key(name));
+    await flush(tester);
+  }
+
+  Future<void> type(WidgetTester tester, String name, String text) async {
+    await tester.ensureVisible(key(name));
+    await tester.pumpAndSettle();
+    await tester.enterText(key(name), text);
+    await tester.pumpAndSettle();
+  }
+
+  String textOf(WidgetTester tester, String name) =>
+      tester.widget<TextField>(key(name)).controller!.text;
+
+  Vial aVial({
+    VialStage stage = VialStage.inUse,
+    String name = 'Tirzepatide 10',
+    String amount = '10',
+    String? strength = '5',
+    List<CompoundPart> parts = const [],
+  }) =>
+      Vial(
+        id: 0,
+        stage: stage,
+        name: name,
+        molecule: _tirzepatide,
+        administrationRoute: AdministrationRoute.injection,
+        amount: mg(amount),
+        parts: parts,
+        startStrength: strength?.toFraction,
+        syringe: SyringeSize.units50,
+        brand: 'Musterlabor für Peptide',
+        lot: 'A-1234',
+        expiresOn: Date(year: 2027, month: 1, day: 31),
+      );
+
+  Future<void> addVial(Vial vial) async {
+    expect(await supplies.changeVials((store) => store.addVials(vial)), isNull);
+  }
+
+  MedicationSupplyItem vialNamed(String name) =>
+      supplies.medicationItems.singleWhere((item) => item.name == name);
+
+  Future<MedicationIntake> take(
+    MedicationSupplyItem vial,
+    DateTime time, [
+    String dose = '2',
+  ]) =>
+      MedicationIntakeManager(intakes, supplies, preferences).takeMedication(
+        takenDose: mg(dose),
+        takenDateTime: time.toUtc(),
+        medicationItem: vial,
+        schedule: schedule,
+      );
+
+  VialLiquid liquid(int vialId, String volume, DateTime time,
+          {int id = 77, int? bottleId}) =>
+      VialLiquid(
+        id: id,
+        vialId: vialId,
+        bottleId: bottleId,
+        volume: volume.toFraction,
+        time: time,
+        note: 'BAC',
+      );
+
+  Future<void> run(
+    WidgetTester tester,
+    Future<void> Function() prepare,
+    Future<void> Function() body,
+  ) =>
+      withClock(Clock.fixed(now), () async {
+        await tester.runAsync(prepare);
+        await body();
+      });
+
+  Future<void> show(WidgetTester tester, Widget page) async {
+    await tester.pumpWidget(wrap(Builder(
+      builder: (context) => TextButton(
+        onPressed: () => Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => page)),
+        child: const Text('open'),
+      ),
+    )));
+    await tester.tap(find.text('open'));
+    await flush(tester);
+  }
+
+  testWidgets('a new vial by total amount, three at once', (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const NewVialPage(name: 'Tirzepatide 10'));
+      await tapKey(tester, 'moleculeField');
+      await tester.enterText(key('compoundSearch'), 'Tirzepatide');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, 'Tirzepatide').first);
+      await flush(tester);
+      await type(tester, 'vialAmount', '10');
+      await type(tester, 'vialVolume', '3');
+      expect(find.text('3.3333 mg/mL'), findsOneWidget);
+
+      await tapKey(tester, 'doseUnit_ug');
+      expect(textOf(tester, 'vialAmount'), '10000');
+      expect(find.text('3333.3333 µg/mL'), findsOneWidget);
+      await tapKey(tester, 'doseUnit_ug');
+      expect(textOf(tester, 'vialAmount'), '10000');
+      await tapKey(tester, 'doseUnit_mg');
+      expect(textOf(tester, 'vialAmount'), '10');
+
+      await type(tester, 'vialCount', '3');
+      await tester.tap(key('newVialAdd'));
+      await tester.tap(key('newVialAdd'));
+      await flush(tester);
+
+      expect(supplies.medicationItems, hasLength(3));
+      for (final item in supplies.medicationItems) {
+        expect(item.totalDose, mg('10'));
+        expect(supplies.contentsOf(item).volume.value, '3'.toFraction);
+        expect(supplies.contentsOf(item).strength.value, '10/3'.toFraction);
+      }
+    });
+  });
+
+  testWidgets('a new vial by strength, in reserve', (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const NewVialPage(name: 'Spare'));
+      await tapKey(tester, 'moleculeField');
+      await tester.enterText(key('compoundSearch'), 'Tirzepatide');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, 'Tirzepatide').first);
+      await flush(tester);
+      await tapKey(tester, 'vialByStrength');
+      await type(tester, 'vialStrength', '5');
+      await type(tester, 'vialVolume', '2');
+      expect(find.text('10 mg'), findsOneWidget);
+      await tapKey(tester, 'vialReserve');
+      await tapKey(tester, 'newVialAdd');
+      final item = supplies.medicationItems.single;
+      expect(item.totalDose, mg('10'));
+      expect(supplies.stageOf(item), VialStage.reserve);
+      expect(
+        MedicationIntakeManager(intakes, supplies, preferences)
+            .suggestMedicationItem(schedule: schedule),
+        isNull,
+      );
+    });
+  });
+
+  testWidgets('mixes powder with two bottles', (tester) async {
+    await run(tester, () async {
+      await addVial(aVial(stage: VialStage.powder, strength: null));
+      await supplies.changeVials((store) async {
+        await store.saveBottle(
+            MixingLiquid(id: 5, volume: mg('30'), brand: 'Hospira'));
+        await store
+            .saveBottle(MixingLiquid(id: 6, volume: mg('1'), brand: 'Rest'));
+        return null;
+      });
+    }, () async {
+      await show(tester, MixPage(powder: supplies.powders.single));
+      await type(tester, 'mixingVolume_0', '1,5');
+      await tester.tap(find.byType(DropdownButtonFormField<int?>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hospira • 30 mL left').last);
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'anotherBottle');
+      await type(tester, 'mixingVolume_1', '0.5');
+      expect(find.text('5 mg/mL'), findsOneWidget);
+      await tapKey(tester, 'mixVial');
+
+      expect(supplies.powders, isEmpty);
+      final item = supplies.medicationItems.single;
+      expect(supplies.contentsOf(item).strength.value, '5'.toFraction);
+      expect(supplies.contentsOf(item).volume.value, '2'.toFraction);
+      expect(supplies.bottles.first.$2, '28.5'.toFraction);
+      expect(find.text('open'), findsOneWidget);
+    });
+  });
+
+  testWidgets('liquid added: three fields, the card, the new draw',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      await take(vialNamed('Tirzepatide 10'), DateTime(2026, 6, 9, 8));
+      await states.setState(const ScheduleState(scheduleId: 1, draw: '40 u'));
+    }, () async {
+      final id = supplies.medicationItems.single.id;
+      await show(tester, VialPage(id: id));
+      expect(find.text('1.6 mL'), findsOneWidget);
+      expect(find.text('2 mg • 40 units (0.4 mL)'), findsOneWidget);
+
+      await tapKey(tester, 'addLiquid');
+      await type(tester, 'liquid_added', '0.4');
+      expect(textOf(tester, 'liquid_volume'), '2');
+      expect(textOf(tester, 'liquid_strength'), '4');
+      await type(tester, 'liquid_strength', '4');
+      expect(textOf(tester, 'liquid_added'), '0.4');
+      await type(tester, 'liquid_volume', '1');
+      expect(textOf(tester, 'liquid_added'), '');
+      expect(find.textContaining('takes liquid away'), findsOneWidget);
+      await type(tester, 'liquid_volume', '2');
+
+      expect(find.text('40 units (0.4 mL)'), findsOneWidget);
+      expect(find.text('50 units (0.5 mL)'), findsOneWidget);
+      expect(find.text('Tirzepatide: Check this one yourself'), findsOneWidget);
+      expect(find.text('You typed its draw: 40 u'), findsOneWidget);
+      await tester.tap(key('vialLiquidSave'));
+      await tester.tap(key('vialLiquidSave'));
+      await flush(tester);
+
+      expect(supplies.historyOf(id)!.liquids, hasLength(1));
+      expect(find.text('4 mg/mL'), findsOneWidget);
+      expect(find.text('2 mg • 40 units (0.4 mL)'), findsOneWidget);
+
+      await show(tester, TakeMedicationPage(schedule));
+      expect(find.text('50 units'), findsOneWidget);
+      expect(find.text('0.5 mL'), findsOneWidget);
+      expect(key('syringeBar'), findsOneWidget);
+    });
+  });
+
+  testWidgets('saving liquid nobody touched keeps the fraction',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      final id = supplies.medicationItems.single.id;
+      await supplies.changeVials((store) =>
+          store.addLiquid(liquid(id, '1/3', DateTime(2026, 6, 9, 9))));
+    }, () async {
+      final before = await tester.runAsync(() => db.dump());
+      final id = supplies.medicationItems.single.id;
+      await show(
+        tester,
+        VialLiquidPage(
+            vialId: id, liquid: supplies.historyOf(id)!.liquids.single),
+      );
+      expect(textOf(tester, 'liquid_added'), '0.333');
+      await tapKey(tester, 'vialLiquidSave');
+      expect(await tester.runAsync(() => db.dump()), before);
+    });
+  });
+
+  testWidgets('asks about a dose drawn with another strength', (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      final vial = supplies.medicationItems.single;
+      await take(vial, DateTime(2026, 6, 9, 8));
+      await supplies.changeVials((store) =>
+          store.addLiquid(liquid(vial.id, '0.5', DateTime(2026, 6, 8, 8))));
+    }, () async {
+      final vial = supplies.medicationItems.single;
+      final intake = intakes.takenIntakes.single;
+      expect(supplies.dosesToAnswer, {intake.id: vial.id});
+      await show(tester, VialPage(id: vial.id));
+      expect(find.text('40 units (0.4 mL) drawn, that was 1.6 mg'),
+          findsOneWidget);
+      expect(
+          find.text('2 mg taken, that was 50 units (0.5 mL)'), findsOneWidget);
+      await tapKey(tester, 'keepDrawn_${intake.id}');
+      expect(supplies.dosesToAnswer, isEmpty);
+      expect(intakes.takenIntakes.single.takenDose, mg('1.6'));
+      expect(supplies.contentsOf(supplies.medicationItems.single).amount,
+          mg('8.4'));
+    });
+  });
+
+  testWidgets('one dose from two vials, then deleted', (tester) async {
+    await run(tester, () async {
+      await addVial(aVial(name: 'Old', amount: '1'));
+      await addVial(aVial(name: 'New', strength: '10'));
+      await supplies.changeVials((store) async {
+        await store.saveVial(supplies
+            .historyOf(vialNamed('New').id)!
+            .vial!
+            .withColumns({'stage': 'reserve'}));
+        return null;
+      });
+    }, () async {
+      await show(tester, TakeMedicationPage(schedule));
+      expect(find.text('The vial does not hold that much'), findsOneWidget);
+      await tapKey(tester, 'takeRestFrom');
+      await tapKey(tester, 'secondVial_${vialNamed('New').id}');
+      expect(find.text('30 units'), findsOneWidget);
+      expect(find.text('20 units (0.2 mL)'), findsOneWidget);
+      expect(find.text('10 units (0.1 mL)'), findsOneWidget);
+      await tapKey(tester, 'takeIntakeSubmit');
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+
+      expect(supplies.stageOf(vialNamed('Old')), VialStage.empty);
+      expect(vialNamed('New').remainingDose, mg('9'));
+      expect(supplies.stageOf(vialNamed('New')), VialStage.inUse);
+      final intake = intakes.takenIntakes.single;
+      expect(states.syringeOf(intake.id), SyringeSize.units50);
+
+      await show(tester, EditIntakePage(intake));
+      expect(find.text('1. Old • 1 mg'), findsOneWidget);
+      expect(find.text('2. New • 1 mg'), findsOneWidget);
+      await tapKey(tester, 'editIntakeDelete');
+      await tapKey(tester, 'confirmDeleteConfirmButton');
+      await flush(tester);
+      expect(vialNamed('Old').remainingDose, mg('1'));
+      expect(vialNamed('New').remainingDose, mg('10'));
+    });
+  });
+
+  testWidgets('a dose smaller than the part of the other vial cannot be saved',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial(name: 'Old', amount: '1'));
+      await addVial(aVial(name: 'New'));
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .takeMedication(
+        takenDose: mg('2'),
+        takenDateTime: now.toUtc(),
+        medicationItem: vialNamed('New'),
+        schedule: schedule,
+        otherVials: {vialNamed('Old').id: mg('1')},
+      );
+    }, () async {
+      await show(tester, EditIntakePage(intakes.takenIntakes.single));
+      await tester.enterText(find.byType(TextField).at(2), '0.5');
+      await tester.pumpAndSettle();
+      expect(find.text('Smaller than what came from the other vial'),
+          findsOneWidget);
+      await tapKey(tester, 'onlyOneVial');
+      await tapKey(tester, 'editIntakeSave');
+      expect(vialNamed('Old').remainingDose, mg('1'));
+      expect(vialNamed('New').remainingDose, mg('9.5'));
+    });
+  });
+
+  testWidgets('a blend shows each part of the dose', (tester) async {
+    await run(tester, () async {
+      await addVial(aVial(amount: '15', strength: '7.5', parts: [
+        CompoundPart(compound: 'Part A', amount: mg('10')),
+        CompoundPart(
+          compound: 'Part B',
+          amount: mg('5'),
+          displayUnit: DoseUnit.ug,
+        ),
+      ]));
+    }, () async {
+      await show(tester, TakeMedicationPage(schedule));
+      expect(find.text('1.333 mg'), findsOneWidget);
+      expect(find.text('666.667 µg'), findsOneWidget);
+    });
+  });
+
+  testWidgets('deleting a dose from before the liquid shows the change first',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      final vial = supplies.medicationItems.single;
+      await take(vial, DateTime(2026, 6, 8, 8));
+      await supplies.changeVials((store) =>
+          store.addLiquid(liquid(vial.id, '0.4', DateTime(2026, 6, 9, 8))));
+    }, () async {
+      await show(tester, EditIntakePage(intakes.takenIntakes.single));
+      expect(find.text('40 units'), findsOneWidget);
+      await tapKey(tester, 'editIntakeDelete');
+      await tapKey(tester, 'confirmDeleteConfirmButton');
+      expect(find.text('4.1667 mg/mL'), findsOneWidget);
+      expect(find.text('48 units (0.48 mL)'), findsOneWidget);
+      expect(intakes.takenIntakes, hasLength(1));
+      await tapKey(tester, 'confirmStrengthChange');
+      await flush(tester);
+      expect(intakes.takenIntakes, isEmpty);
+      expect(supplies.contentsOf(supplies.medicationItems.single).volume.value,
+          '2.4'.toFraction);
+    });
+  });
+
+  testWidgets("Mona's form asks what happened to the strength", (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      await take(supplies.medicationItems.single, DateTime(2026, 6, 9, 8));
+    }, () async {
+      final before = await tester.runAsync(() => db.dump());
+      final item = supplies.medicationItems.single;
+      await show(tester, EditItemPage(item: item));
+      await tapKey(tester, 'editItemSave');
+      expect(await tester.runAsync(() => db.dump()), before);
+
+      await show(tester, EditItemPage(item: item));
+      await tester.ensureVisible(find.widgetWithText(TextField, '5'));
+      await tester.enterText(find.widgetWithText(TextField, '5'), '4');
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'editItemSave');
+      await tapKey(tester, 'strengthLiquidAdded');
+      expect(key('liquid_added'), findsOneWidget);
+      expect(await tester.runAsync(() => db.dump()), before);
+
+      await show(tester, EditItemPage(item: item));
+      await tester.ensureVisible(find.widgetWithText(TextField, '5'));
+      await tester.enterText(find.widgetWithText(TextField, '5'), '4');
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'editItemSave');
+      await tapKey(tester, 'strengthWrongFromStart');
+      final contents = supplies.contentsOf(supplies.medicationItems.single);
+      expect(contents.strength.value, '4'.toFraction);
+      expect(contents.amount, mg('6'));
+    });
+  });
+
+  testWidgets('no strength in the form of a vial with added liquid',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      await supplies.changeVials((store) => store.addLiquid(liquid(
+          supplies.medicationItems.single.id,
+          '1/10',
+          DateTime(2026, 6, 9, 8))));
+    }, () async {
+      final item = supplies.medicationItems.single;
+      await show(tester, EditItemPage(item: item));
+      expect(find.textContaining('Liquid went into this vial'), findsOneWidget);
+      expect(find.text('Concentration'), findsNothing);
+      await type(tester, 'editItemName', 'Renamed');
+      await tapKey(tester, 'editItemSave');
+      final renamed = supplies.medicationItems.single;
+      expect(renamed.name, 'Renamed');
+      expect(renamed.dosePerUnit, item.dosePerUnit);
+      expect(renamed.totalDose, item.totalDose);
+    });
+  });
+
+  testWidgets('adjust, delete the adjustment, discard', (tester) async {
+    await run(tester, () => addVial(aVial()), () async {
+      final id = supplies.medicationItems.single.id;
+      await show(tester, VialPage(id: id));
+      await tapKey(tester, 'adjustVial');
+      await type(tester, 'adjustVialVolume', '1.5');
+      await tapKey(tester, 'adjustVialSave');
+      expect(vialNamed('Tirzepatide 10').remainingDose, mg('7.5'));
+      final change = supplies.historyOf(id)!.adjustments.single;
+      expect(find.byTooltip('Delete this adjustment?'), findsOneWidget);
+      await tester.ensureVisible(find.byTooltip('Delete this adjustment?'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Delete this adjustment?'));
+      await tester.pumpAndSettle();
+      expect(change.reason, 'counted');
+      await tapKey(tester, 'confirmStrengthChange');
+      expect(vialNamed('Tirzepatide 10').remainingDose, mg('10'));
+
+      await tapKey(tester, 'discardVial');
+      expect(
+          supplies.stageOf(vialNamed('Tirzepatide 10')), VialStage.discarded);
+      expect(
+        supplies.getItemsForMedication(
+            _tirzepatide, AdministrationRoute.injection, null),
+        isEmpty,
+      );
+    });
+  });
+
+  testWidgets('the calculator: published examples', (tester) async {
+    await run(tester, () => addVial(aVial()), () async {
+      await show(tester, const MixingCalculatorPage());
+      await type(tester, 'calculatorAmount', '10');
+      await type(tester, 'calculatorVolume', '2.5');
+      await type(tester, 'calculatorDose', '1');
+      expect(find.text('25 units'), findsOneWidget);
+      expect(find.text('0.25 mL'), findsOneWidget);
+      await type(tester, 'calculatorAmount', '80');
+      await type(tester, 'calculatorVolume', '4');
+      await type(tester, 'calculatorDose', '4');
+      expect(find.text('20 units'), findsOneWidget);
+
+      final ug = find
+          .descendant(
+              of: key('calculatorDoseUnit'),
+              matching: find.byKey(const ValueKey('doseUnit_ug')))
+          .first;
+      await tester.ensureVisible(ug);
+      await tester.pumpAndSettle();
+      await tester.tap(ug);
+      await tester.pumpAndSettle();
+      await tester.tap(ug);
+      await tester.pumpAndSettle();
+      expect(textOf(tester, 'calculatorDose'), '4000');
+      expect(find.text('20 units'), findsOneWidget);
+
+      await tapKey(tester, 'calculatorByStrength');
+      await type(tester, 'calculatorStrength', '20');
+      expect(find.text('20 units'), findsOneWidget);
+
+      await tapKey(tester, 'calculatorInUse');
+      await tester.ensureVisible(find.byType(DropdownButtonFormField<int>));
+      await tester.tap(find.byType(DropdownButtonFormField<int>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Tirzepatide 10').last);
+      await tester.pumpAndSettle();
+      await type(tester, 'liquid_strength', '4');
+      expect(textOf(tester, 'liquid_added'), '0.5');
+      expect(textOf(tester, 'calculatorDose'), '4000');
+      expect(find.text('100 units'), findsOneWidget);
+    });
+  });
+
+  final pages = <String, Widget Function()>{
+    'supplies': () => const Scaffold(body: PharmacyPage()),
+    'new item': NewItemPage.new,
+    'new vial': () => const NewVialPage(name: 'Tirzepatid von der Apotheke'),
+    'bottle': () => BottlePage(
+          bottle: supplies.bottles.single.$1,
+          left: supplies.bottles.single.$2,
+        ),
+    'mix': () => MixPage(powder: supplies.powders.single),
+    'vial': () => VialPage(id: vialNamed('Tirzepatide 10').id),
+    'details': () => VialDetailsPage(
+          vial: supplies.historyOf(vialNamed('Tirzepatide 10').id)!.vial!,
+          name: 'Tirzepatide 10',
+        ),
+    'liquid': () => VialLiquidPage(
+          vialId: vialNamed('Tirzepatide 10').id,
+          liquid: supplies
+              .historyOf(vialNamed('Tirzepatide 10').id)!
+              .liquids
+              .single,
+        ),
+    'adjust': () => AdjustVialPage(item: vialNamed('Tirzepatide 10')),
+    'calculator': () => const MixingCalculatorPage(),
+    'take': () => TakeMedicationPage(schedule),
+    'edit dose': () => EditIntakePage(intakes.takenIntakes.first),
+    'edit item': () => EditItemPage(item: vialNamed('Tirzepatide 10')),
+    'schedule': () => SchedulePage(scheduleId: 1),
+    'home': () => const HomePage(),
+  };
+
+  for (final MapEntry(key: name, value: page) in pages.entries) {
+    testWidgets('$name fits every size, in German, light and dark',
+        (tester) async {
+      LocaleSettings.setLocaleRawSync('de');
+      addTearDown(tester.view.reset);
+      tester.view.devicePixelRatio = 1;
+      await run(tester, () async {
+        await addVial(aVial(parts: [
+          CompoundPart(compound: 'Tirzepatide', amount: mg('9.995')),
+          CompoundPart(
+            compound: 'Vitamin B12',
+            amount: mg('0.005'),
+            displayUnit: DoseUnit.ug,
+          ),
+        ]));
+        final vial = vialNamed('Tirzepatide 10');
+        await take(vial, DateTime(2026, 6, 9, 8));
+        await supplies.changeVials((store) async {
+          await store.saveBottle(MixingLiquid(
+              id: 5, volume: mg('30'), brand: 'Bakteriostatisches Wasser'));
+          return store.addLiquid(
+              liquid(vial.id, '0.5', DateTime(2026, 6, 8, 8), bottleId: 5));
+        });
+        await supplies.changeVials((store) => store.adjust(vial.id,
+            left: mg('1.5'), reason: AdjustmentReason.spilled));
+        await addVial(aVial(name: 'Zweites Vial', stage: VialStage.reserve));
+        await addVial(
+            aVial(name: 'Pulver', stage: VialStage.powder, strength: null));
+      }, () async {
+        for (final width in [320.0, 412.0]) {
+          for (final scale in [1.0, 2.0]) {
+            for (final brightness in Brightness.values) {
+              tester.view.physicalSize = Size(width, 800);
+              await tester.pumpWidget(const SizedBox());
+              await tester.pumpWidget(
+                  wrap(page(), textScale: scale, brightness: brightness));
+              await flush(tester);
+              expect(tester.takeException(), isNull,
+                  reason: '$name, $width dp, scale $scale, $brightness');
+              final scrollable = find.byType(Scrollable).first;
+              if (tester.any(scrollable)) {
+                await tester.drag(scrollable, const Offset(0, -20000),
+                    warnIfMissed: false);
+                await tester.pumpAndSettle();
+                expect(tester.takeException(), isNull,
+                    reason: '$name at its end, $width dp, scale $scale');
+              }
+              for (final button in tester.widgetList<IconButton>(
+                find.byWidgetPredicate((it) =>
+                    it is IconButton &&
+                    it.icon is Icon &&
+                    (it.icon as Icon).icon == Symbols.delete_rounded),
+              )) {
+                expect(button.tooltip, isNotNull);
+              }
+            }
+          }
+        }
+      });
+    });
+  }
+  test('a store of its own changes nothing by reading', () async {
+    await addVial(aVial());
+    final before = await db.dump();
+    await VialStore(db).history(supplies.medicationItems.single.id);
+    expect(await db.dump(), before);
+  });
+}
