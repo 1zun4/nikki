@@ -1,0 +1,434 @@
+{
+  "title": {
+    "en": "Dulaglutide (Trulicity)",
+    "de": "Dulaglutid (Trulicity)"
+  },
+  "facts": [
+    {
+      "id": "dulaglutide_status",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "Approved as Trulicity for type 2 diabetes in adults, in the EU since 2014, and today also in children and teens from age 10 to 17.",
+        "de": "Als Trulicity für Typ-2-Diabetes bei Erwachsenen zugelassen, in der EU seit 2014, heute auch bei Kindern und Jugendlichen von 10 bis 17 Jahren."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "As an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. […] ranging from 10 to 17 years",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (EU)",
+          "euNumber": "EU/1/14/956/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/trulicity-epar-product-information_en.pdf",
+          "quote": "Trulicity is indicated for the treatment of patients 10 years and above with insufficiently controlled type 2 diabetes mellitus […] Date of first authorisation: 21 November 2014",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_status_heart",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of Trulicity also names it to lower the risk of heart attack, stroke and death from them in adults with type 2 diabetes who have heart or blood-vessel disease or several risk factors.",
+        "de": "Die US-Fachinformation von Trulicity nennt es auch, um bei Erwachsenen mit Typ-2-Diabetes und Herz-Kreislauf-Krankheit oder mehreren Risikofaktoren Herzinfarkt, Schlaganfall und Tod dadurch zu senken."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "To reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with type 2 diabetes mellitus who have established cardiovascular disease or multiple cardiovascular risk factors.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_mechanism",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Dulaglutide imitates the body's own hormone GLP-1 and is 90% identical to it. When blood sugar is high, it raises insulin. It also lowers glucagon and slows the emptying of the stomach.",
+        "de": "Dulaglutid ahmt das körpereigene Hormon GLP-1 nach und ist zu 90 % mit ihm identisch. Bei hohem Blutzucker erhöht es Insulin. Außerdem senkt es Glucagon und verzögert die Magenentleerung."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "TRULICITY contains dulaglutide, which is a human GLP-1 receptor agonist with 90% amino acid sequence homology to endogenous human GLP-1 (7-37). Dulaglutide activates the GLP-1 receptor […] leading to glucose-dependent insulin release. Dulaglutide also decreases glucagon secretion and slows gastric emptying.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_heart",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In adults aged 50 or older with type 2 diabetes and heart risk, 12.0% with 1.5 mg a week had a heart attack, stroke or cardiovascular death over a median of 5.4 years, with placebo 13.4%. The maker paid.",
+        "de": "Bei Erwachsenen ab 50 Jahren mit Typ-2-Diabetes und Herzrisiko hatten 12,0 % mit 1,5 mg pro Woche im Median über 5,4 Jahre Herzinfarkt, Schlaganfall oder Herz-Kreislauf-Tod, mit Placebo 13,4 %. Der Hersteller zahlte."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "9,901 adults aged 50 or older with type 2 diabetes and heart or blood-vessel disease or risk factors",
+            "de": "9.901 Erwachsene ab 50 Jahren mit Typ-2-Diabetes und Herz-Kreislauf-Krankheit oder Risikofaktoren"
+          },
+          "pmid": "31189511",
+          "doi": "10.1016/S0140-6736(19)31149-3",
+          "quote": "Men and women aged at least 50 years with type 2 diabetes who had either a previous cardiovascular event or cardiovascular risk factors […] weekly subcutaneous injection of dulaglutide (1·5 mg) or placebo. […] non-fatal myocardial infarction, non-fatal stroke, or death from cardiovascular causes […] Between Aug 18, 2011, and Aug 14, 2013, 9901 participants […] During a median follow-up of 5·4 years […] occurred in 594 (12·0%) participants […] in the dulaglutide group and in 663 (13·4%) participants […] in the placebo group […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_heart_mortality",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over a median of 5.4 years in adults aged 50 or older with type 2 diabetes and heart risk, death from any cause did not differ clearly between 1.5 mg dulaglutide a week (10.8%) and placebo (12.0%). The maker paid.",
+        "de": "Im Median über 5,4 Jahre bei Erwachsenen ab 50 Jahren mit Typ-2-Diabetes und Herzrisiko unterschieden sich Todesfälle aller Ursachen mit 1,5 mg Dulaglutid pro Woche (10,8 %) und Placebo (12,0 %) nicht klar. Der Hersteller zahlte."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "9,901 adults aged 50 or older with type 2 diabetes and heart or blood-vessel disease or risk factors",
+            "de": "9.901 Erwachsene ab 50 Jahren mit Typ-2-Diabetes und Herz-Kreislauf-Krankheit oder Risikofaktoren"
+          },
+          "pmid": "31189511",
+          "doi": "10.1016/S0140-6736(19)31149-3",
+          "quote": "Men and women aged at least 50 years with type 2 diabetes who had either a previous cardiovascular event or cardiovascular risk factors […] weekly subcutaneous injection of dulaglutide (1·5 mg) or placebo. […] Between Aug 18, 2011, and Aug 14, 2013, 9901 participants […] During a median follow-up of 5·4 years […] All-cause mortality did not differ between groups (536 [10·8%] in the dulaglutide group vs 592 [12·0%] in the placebo group […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_higher_doses",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 36 weeks in type 2 diabetes, 4.5 mg of dulaglutide a week lowered long-term blood sugar more on average than 1.5 mg (1.77 and 1.54 percentage points) and weight by 4.6 kg instead of 3.0 kg. The maker paid.",
+        "de": "In 36 Wochen bei Typ-2-Diabetes senkten 4,5 mg Dulaglutid pro Woche den Langzeitblutzucker im Schnitt stärker als 1,5 mg (1,77 und 1,54 Prozentpunkte) und das Gewicht um 4,6 kg statt 3,0 kg. Der Hersteller zahlte."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,842 adults with type 2 diabetes on metformin",
+            "de": "1.842 Erwachsene mit Typ-2-Diabetes unter Metformin"
+          },
+          "pmid": "33397768",
+          "doi": "10.2337/dc20-1473",
+          "quote": "in patients with type 2 diabetes inadequately controlled with metformin. […] once-weekly dulaglutide 1.5 mg, 3.0 mg, or 4.5 mg […] randomly assigned patients (N = 1,842) […] At 36 weeks, dulaglutide 4.5 mg provided superior HbA1c reductions compared with 1.5 mg (treatment-regimen estimand: -1.77 vs. -1.54% […] Dulaglutide 4.5 mg was superior to 1.5 mg for weight loss at 36 weeks for both estimands (treatment regimen: -4.6 vs. -3.0 kg […] The trial was sponsored by Eli Lilly and Company",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_semaglutide_sugar",
+      "compounds": [
+        "dulaglutide",
+        "semaglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In an open-label 40-week trial in type 2 diabetes, weekly dulaglutide (1.5 mg) lowered long-term blood sugar by 1.4 percentage points on average, semaglutide (1.0 mg) by 1.8 points. The maker of semaglutide paid.",
+        "de": "In einem offenen 40-Wochen-Vergleich bei Typ-2-Diabetes senkte wöchentliches Dulaglutid (1,5 mg) den Langzeitblutzucker im Schnitt um 1,4 Prozentpunkte, Semaglutid (1,0 mg) um 1,8. Der Hersteller von Semaglutid zahlte."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,201 adults with type 2 diabetes on metformin",
+            "de": "1.201 Erwachsene mit Typ-2-Diabetes unter Metformin"
+          },
+          "pmid": "29397376",
+          "doi": "10.1016/S2213-8587(18)30024-X",
+          "quote": "This was an open-label, parallel-group, phase 3b trial […] type 2 diabetes […] once a week treatment […] both at week 40. […] 1201 patients were randomly assigned to treatment […] mean percentage HbA1c was reduced by […] and by 1·8 (0·06) percentage points with semaglutide 1·0 mg versus 1·4 (0·06) percentage points with dulaglutide 1·5 mg […] Funding: Novo Nordisk.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_semaglutide_weight",
+      "compounds": [
+        "dulaglutide",
+        "semaglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In an open-label comparison over 40 weeks in type 2 diabetes, weekly dulaglutide (1.5 mg) lowered weight by 3.0 kg on average, semaglutide (1.0 mg) by 6.5 kg. The maker of semaglutide paid for the study.",
+        "de": "In einem offenen Vergleich über 40 Wochen bei Typ-2-Diabetes senkte wöchentliches Dulaglutid (1,5 mg) das Gewicht im Schnitt um 3,0 kg, Semaglutid (1,0 mg) um 6,5 kg. Der Hersteller von Semaglutid bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,201 adults with type 2 diabetes on metformin",
+            "de": "1.201 Erwachsene mit Typ-2-Diabetes unter Metformin"
+          },
+          "pmid": "29397376",
+          "doi": "10.1016/S2213-8587(18)30024-X",
+          "quote": "This was an open-label, parallel-group, phase 3b trial […] type 2 diabetes […] once a week treatment […] both at week 40. […] 1201 patients were randomly assigned to treatment […] mean bodyweight was reduced by […] and by 6·5 kg (0·28) with semaglutide 1·0 mg compared with 3·0 kg (0·27) with dulaglutide 1·5 mg […] Funding: Novo Nordisk.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_half_life",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "halfLife",
+      "text": {
+        "en": "After an injection under the skin, the half-life is about 5 days. Blood levels peak after 24 to 72 hours (median 48 hours), and on average 65% reached the blood at 0.75 mg and 47% at 1.5 mg.",
+        "de": "Nach einer Spritze unter die Haut beträgt die Halbwertszeit etwa 5 Tage. Der Höchstwert im Blut kommt nach 24 bis 72 Stunden (im Median 48 Stunden). Im Mittel gelangten 65 % bei 0,75 mg und 47 % bei 1,5 mg ins Blut."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Following subcutaneous administration, the time to maximum plasma concentration of dulaglutide at steady state ranges from 24 to 72 hours, with a median of 48 hours. […] The mean absolute bioavailability of dulaglutide following subcutaneous administration of single 0.75 mg and 1.5 mg doses was 65% and 47%, respectively. […] The elimination half-life of dulaglutide was approximately 5 days.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_dose_adults",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "For type 2 diabetes in adults, the US label of Trulicity starts with 0.75 mg once a week. After 4 weeks it names 1.5 mg, then 1.5 mg steps after at least 4 weeks up to 4.5 mg.",
+        "de": "Für Typ-2-Diabetes bei Erwachsenen beginnt die US-Fachinformation von Trulicity mit 0,75 mg einmal pro Woche. Nach 4 Wochen nennt sie 1,5 mg, danach 1,5-mg-Schritte nach mindestens 4 Wochen bis 4,5 mg."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "type 2 diabetes mellitus. […] Recommended starting dosage is 0.75 mg injected subcutaneously once weekly. After 4 weeks, the dosage may be increased to 1.5 mg once weekly for additional glycemic control. If additional glycemic control is needed, increase dosage in 1.5 mg increments after at least 4 weeks on the current dosage. Maximum recommended dosage is 4.5 mg injected subcutaneously once weekly.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_dose_teens",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "For children and teens from age 10 to 17 with type 2 diabetes, the US label of Trulicity starts with 0.75 mg once a week and names at most 1.5 mg after at least 4 weeks.",
+        "de": "Für Kinder und Jugendliche von 10 bis 17 Jahren mit Typ-2-Diabetes beginnt die US-Fachinformation von Trulicity mit 0,75 mg einmal pro Woche und nennt höchstens 1,5 mg nach mindestens 4 Wochen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "pediatric patients 10 years of age and older with type 2 diabetes mellitus. […] Pediatric Dosage ( 2.2 ) Recommended starting dosage is 0.75 mg injected subcutaneously once weekly. If additional glycemic control is needed, increase dosage to the maximum recommended dosage of 1.5 mg once weekly after at least 4 weeks on the 0.75 mg dosage. […] ranging from 10 to 17 years",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_taking",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "The US label says: once a week at any time, with or without food, under the skin of belly, thigh or upper arm, changing the spot each time.",
+        "de": "Die US-Fachinformation sagt: einmal pro Woche zu jeder Uhrzeit, mit oder ohne Essen, unter die Haut von Bauch, Oberschenkel oder Oberarm, jedes Mal an einer anderen Stelle."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Administer TRULICITY once weekly, any time of day, with or without food. Inject TRULICITY subcutaneously in the abdomen, thigh, or upper arm. Rotate injection sites with each dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_missed_dose",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "After a missed dose, the US label says to inject as soon as possible if at least 3 days (72 hours) remain until the next dose, otherwise to skip it.",
+        "de": "Nach einer vergessenen Dosis sagt die US-Fachinformation: so bald wie möglich spritzen, wenn noch mindestens 3 Tage (72 Stunden) bis zur nächsten bleiben, sonst auslassen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "If a dose is missed, instruct patients to administer the dose as soon as possible if there are at least 3 days (72 hours) until the next scheduled dose. If less than 3 days remain before the next scheduled dose, skip the missed dose",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_storage",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "Trulicity single-dose pens belong in the original carton in the refrigerator at 2°C to 8°C and must not freeze. If needed, a pen can stay at room temperature up to 30°C for 14 days in total.",
+        "de": "Trulicity-Einzeldosis-Pens gehören im Originalkarton bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Bei Bedarf darf ein Pen bis 30 °C insgesamt 14 Tage bei Raumtemperatur bleiben."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Store TRULICITY in the refrigerator at 36°F to 46°F (2°C to 8°C). If needed, each single-dose pen can be kept at room temperature, not to exceed 86°F (30°C) for a total of 14 days. Do not freeze TRULICITY. […] Storage of TRULICITY in the original carton is recommended until time of administration.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_side_effects",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In adults with type 2 diabetes on 0.75 and 1.5 mg of Trulicity a week, the main side effects were nausea (12.4% and 21.1%, placebo 5.3%), diarrhea (8.9% and 12.6%, 6.7%) and vomiting (6.0% and 12.7%, 2.3%).",
+        "de": "Bei Erwachsenen mit Typ-2-Diabetes mit 0,75 und 1,5 mg Trulicity pro Woche waren die häufigsten Nebenwirkungen Übelkeit (12,4 % und 21,1 %, Placebo 5,3 %), Durchfall (8,9 % und 12,6 %, 6,7 %) und Erbrechen (6,0 % und 12,7 %, 2,3 %)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "TRULICITY-Treated Adult Patients with Type 2 Diabetes Mellitus […] Placebo (N=568) % TRULICITY 0.75 mg (N=836) % TRULICITY 1.5 mg (N=834) % Nausea 5.3 12.4 21.1 Diarrhea a 6.7 8.9 12.6 Vomiting b 2.3 6.0 12.7",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_pregnancy_breastfeeding",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The EU label of Trulicity says dulaglutide is not recommended during pregnancy and should not be used while breastfeeding. The US label says to use it in pregnancy only if the benefit justifies the risk.",
+        "de": "Laut EU-Fachinformation von Trulicity wird Dulaglutid in der Schwangerschaft nicht empfohlen und darf in der Stillzeit nicht angewendet werden. Die US-Fachinformation nennt es in der Schwangerschaft nur, wenn der Nutzen das Risiko rechtfertigt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (EU)",
+          "euNumber": "EU/1/14/956/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/trulicity-epar-product-information_en.pdf",
+          "quote": "the use of dulaglutide is not recommended during pregnancy. […] Dulaglutide should not be used during breast-feeding.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Should be used during pregnancy only if the potential benefit justifies the potential risk to fetus",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_oral_medicines",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "alongside": [
+        "swallowed"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Dulaglutide slows stomach emptying, most after the first dose and less with later doses, and can slow how swallowed medicines are absorbed. For 3 mg and 4.5 mg, experience with other medicines is limited.",
+        "de": "Dulaglutid verzögert die Magenentleerung, am stärksten nach der ersten Dosis und später weniger, und kann die Aufnahme geschluckter Medikamente verlangsamen. Für 3 mg und 4,5 mg ist die Erfahrung mit anderen Mitteln begrenzt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "TRULICITY delays gastric emptying and thus has the potential to reduce the rate of absorption of concomitantly administered oral medications. […] The delay is largest after the first dose and diminishes with subsequent doses. […] There is limited experience with the use of concomitant medications in clinical trials with TRULICITY doses of 3 mg and 4.5 mg.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dulaglutide_contraceptive_pill",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "alongside": [
+        "ethinyl estradiol",
+        "norgestimate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "With 1.5 mg of dulaglutide, as much ethinyl estradiol and norelgestromin (from norgestimate) reached the blood as without it. Peaks were 13% and 26% lower and 0.30 and 2 hours later. The EU label says no dose change is needed.",
+        "de": "Mit 1,5 mg Dulaglutid gelangte so viel Ethinylestradiol und Norelgestromin (aus Norgestimat) ins Blut wie ohne. Die Höchstwerte waren 13 % und 26 % niedriger und 0,30 und 2 Stunden später. Laut EU-Fachinformation bleibt die Dosis unverändert."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (EU)",
+          "euNumber": "EU/1/14/956/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/trulicity-epar-product-information_en.pdf",
+          "quote": "Coadministration of dulaglutide (1.5 mg) with an oral contraceptive (norgestimate 0.18 mg/ethinyl estradiol 0.025 mg) did not affect the overall exposure to norelgestromin and ethinyl estradiol. Statistically significant reductions in Cmax of 26 % and 13 % and delays in tmax of 2 and 0.30 hours were observed for norelgestromin and ethinyl estradiol, respectively. These observations are not clinically relevant. No dose adjustment for oral contraceptives is required when given together with dulaglutide.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
