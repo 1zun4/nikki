@@ -299,6 +299,13 @@ class MockPreferencesService extends _i1.Mock
       ) as bool);
 
   @override
+  bool get showsNightSky => (super.noSuchMethod(
+        Invocation.getter(#showsNightSky),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   bool get hasListeners => (super.noSuchMethod(
         Invocation.getter(#hasListeners),
         returnValue: false,
@@ -743,6 +750,16 @@ class MockPreferencesService extends _i1.Mock
   _i13.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setAsksForSymptoms,
+          [isEnabled],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  _i13.Future<void> setShowsNightSky(bool? isEnabled) => (super.noSuchMethod(
+        Invocation.method(
+          #setShowsNightSky,
           [isEnabled],
         ),
         returnValue: _i13.Future<void>.value(),

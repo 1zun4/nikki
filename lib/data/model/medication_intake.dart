@@ -107,6 +107,11 @@ class MedicationIntake with MedicationIntakeMappable {
 }
 
 /// @agent claude-opus-5-6
+extension DiaryDate on MedicationIntake {
+  Date get day => scheduledDate ?? takenLocalDate!;
+}
+
+/// @agent claude-opus-5-6
 extension SiteHistory on List<MedicationIntake> {
   Map<Placement, MedicationIntake> get lastByPlacement {
     final last = <Placement, MedicationIntake>{};

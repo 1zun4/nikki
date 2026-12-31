@@ -50,6 +50,7 @@ class PreferencesService extends ChangeNotifier {
   static const _stockLimitsKey = 'stock_limits';
   static const _forecastPlanKey = 'forecast_plan';
   static const _symptomQuestionKey = 'symptom_question';
+  static const _nightSkyKey = 'night_sky';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -89,6 +90,7 @@ class PreferencesService extends ChangeNotifier {
     _stockLimitsKey,
     _forecastPlanKey,
     _symptomQuestionKey,
+    _nightSkyKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -596,6 +598,16 @@ class PreferencesService extends ChangeNotifier {
   /// @agent claude-opus-5-6
   Future<void> setAsksForSymptoms(bool isEnabled) async {
     final write = _settings.setBool(_symptomQuestionKey, isEnabled);
+    notifyListeners();
+    await write;
+  }
+
+  /// @agent claude-opus-5-6
+  bool get showsNightSky => _settings.getBool(_nightSkyKey) ?? true;
+
+  /// @agent claude-opus-5-6
+  Future<void> setShowsNightSky(bool isEnabled) async {
+    final write = _settings.setBool(_nightSkyKey, isEnabled);
     notifyListeners();
     await write;
   }

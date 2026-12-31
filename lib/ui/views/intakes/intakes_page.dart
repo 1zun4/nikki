@@ -19,6 +19,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/intakes/hrt_counter_card.dart';
+import 'package:mona/ui/views/intakes/night_sky_card.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/hrt_duration.dart';
@@ -54,6 +55,10 @@ class IntakesPage extends StatelessWidget {
                   ),
                 ),
               ),
+              if (preferencesService.showsNightSky)
+                const SliverToBoxAdapter(
+                  child: Padding(padding: pagePadding, child: NightSkyCard()),
+                ),
               SliverToBoxAdapter(
                 child: SizedBox(height: 8),
               ),

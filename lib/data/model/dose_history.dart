@@ -449,8 +449,3 @@ class _Slot {
 
   _Slot(this.date, this.due);
 }
-
-/// @agent claude-opus-5-6
-extension on MedicationIntake {
-  Date get day => scheduledDate ?? takenLocalDate!;
-}

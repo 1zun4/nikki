@@ -3971,6 +3971,52 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
+  /// en: 'Night sky'
+  String get nightSky => 'Night sky';
+
+  /// en: 'A star for every day with all doses'
+  String get nightSkyHint => 'A star for every day with all doses';
+
+  /// en: 'A star will appear here for every day on which all due doses were taken.'
+  String get nightSkyEmpty =>
+      'A star will appear here for every day on which all due doses were taken.';
+
+  /// en: 'Tap a star to see its day'
+  String get nightSkyTap => 'Tap a star to see its day';
+
+  /// en: 'Recap'
+  String get recap => 'Recap';
+
+  /// en: 'Three months in numbers'
+  String get recapHint => 'Three months in numbers';
+
+  /// en: 'Nothing was entered in these three months.'
+  String get recapEmpty => 'Nothing was entered in these three months.';
+
+  /// en: 'These three months are still running.'
+  String get recapRunning => 'These three months are still running.';
+
+  /// en: 'Previous three months'
+  String get previousSeason => 'Previous three months';
+
+  /// en: 'Next three months'
+  String get nextSeason => 'Next three months';
+
+  /// en: 'Doses taken'
+  String get dosesTaken => 'Doses taken';
+
+  /// en: 'Longest run'
+  String get longestRun => 'Longest run';
+
+  /// en: 'Most used sites'
+  String get mostUsedSites => 'Most used sites';
+
+  /// en: 'Night sky and recap'
+  String get showsNightSky => 'Night sky and recap';
+
+  /// en: 'Both stand on the Intakes page.'
+  String get showsNightSkyHint => 'Both stand on the Intakes page.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4444,6 +4490,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'week',
         other: 'weeks',
+      );
+
+  /// en: '(one) {{count} dose day} (other) {{count} dose days in a row}'
+  String runOfDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose day',
+        other: '${count} dose days in a row',
+      );
+
+  /// en: '(one) {{month}, {count} star} (other) {{month}, {count} stars}'
+  String starsInMonth({required num count, required Object month}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${month}, ${count} star',
+        other: '${month}, ${count} stars',
       );
 }
 
@@ -5965,6 +6027,22 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
+          'nightSky' => 'Night sky',
+          'nightSkyHint' => 'A star for every day with all doses',
+          'nightSkyEmpty' =>
+            'A star will appear here for every day on which all due doses were taken.',
+          'nightSkyTap' => 'Tap a star to see its day',
+          'recap' => 'Recap',
+          'recapHint' => 'Three months in numbers',
+          'recapEmpty' => 'Nothing was entered in these three months.',
+          'recapRunning' => 'These three months are still running.',
+          'previousSeason' => 'Previous three months',
+          'nextSeason' => 'Next three months',
+          'dosesTaken' => 'Doses taken',
+          'longestRun' => 'Longest run',
+          'mostUsedSites' => 'Most used sites',
+          'showsNightSky' => 'Night sky and recap',
+          'showsNightSkyHint' => 'Both stand on the Intakes page.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6323,6 +6401,18 @@ extension on Translations {
                 count,
                 one: 'week',
                 other: 'weeks',
+              ),
+          'runOfDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose day',
+                other: '${count} dose days in a row',
+              ),
+          'starsInMonth' => ({required num count, required Object month}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${month}, ${count} star',
+                other: '${month}, ${count} stars',
               ),
           _ => null,
         };
