@@ -326,6 +326,13 @@ class FactMapper extends ClassMapperBase<Fact> {
     opt: true,
     def: const [],
   );
+  static List<String> _$markers(Fact v) => v.markers;
+  static const Field<Fact, List<String>> _f$markers = Field(
+    'markers',
+    _$markers,
+    opt: true,
+    def: const [],
+  );
   static FactAspect? _$aspect(Fact v) => v.aspect;
   static const Field<Fact, FactAspect> _f$aspect = Field(
     'aspect',
@@ -371,6 +378,7 @@ class FactMapper extends ClassMapperBase<Fact> {
     #id: _f$id,
     #compounds: _f$compounds,
     #alongside: _f$alongside,
+    #markers: _f$markers,
     #aspect: _f$aspect,
     #label: _f$label,
     #halfLife: _f$halfLife,
@@ -385,6 +393,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       id: data.dec(_f$id),
       compounds: data.dec(_f$compounds),
       alongside: data.dec(_f$alongside),
+      markers: data.dec(_f$markers),
       aspect: data.dec(_f$aspect),
       label: data.dec(_f$label),
       halfLife: data.dec(_f$halfLife),

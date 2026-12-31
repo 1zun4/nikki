@@ -98,6 +98,7 @@ void main() {
         'nikki_files',
         'nikki_symptom_checks',
         'nikki_symptoms',
+        'nikki_lab_results',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -521,6 +522,8 @@ void main() {
       'scripts/update_test/nikki_mixing_liquids.sql',
       'scripts/update_test/nikki_vial_liquids.sql',
       'scripts/update_test/nikki_intake_supplies.sql',
+      'scripts/update_test/blood_tests.sql',
+      'scripts/update_test/nikki_lab_results.sql',
       'scripts/update_test/nikki_files.sql',
       'scripts/update_test/nikki_symptom_checks.sql',
       'scripts/update_test/nikki_symptoms.sql',
@@ -545,6 +548,7 @@ void main() {
       'nikki_files',
       'nikki_symptom_checks',
       'nikki_symptoms',
+      'nikki_lab_results',
     ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);

@@ -24,6 +24,7 @@ import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/compound_curve_page/compound_curves_card.dart';
 import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
+import 'package:mona/ui/views/levels/lab_values/lab_markers_card.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/levels/level_entry_spots.dart';
 import 'package:mona/ui/views/levels/levels_page/baby_bar_chart_graph.dart';
@@ -31,6 +32,7 @@ import 'package:mona/ui/views/levels/levels_page/baby_main_chart_graph.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_page.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
@@ -76,6 +78,7 @@ class LevelsPage extends StatelessWidget {
               medicationIntakeProvider.isLoading || bloodTestProvider.isLoading,
           isEmpty: medicationIntakeProvider.plottableIntakes.isEmpty &&
               levelRows.isEmpty &&
+              bloodTestProvider.labEntriesSortedDesc.isEmpty &&
               !medicationIntakeProvider.intakes.any(hasCompoundCurve),
           emptyMessage: t.empty_levels,
           child: SingleChildScrollView(
@@ -121,6 +124,7 @@ class LevelsPage extends StatelessWidget {
                         ),
                     ],
                   ),
+                const LabMarkersCard(),
               ],
             ),
           ),
@@ -239,8 +243,9 @@ class _LevelTile extends StatelessWidget {
             Icon(Symbols.water_drop_rounded, color: colorScheme.onSurface),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(label, style: theme.textTheme.titleMedium),
+              child: FittingText(label, style: theme.textTheme.titleMedium),
             ),
+            const SizedBox(width: 8),
             Text(
                 entries.first.localDate
                     .format(DateFormat.MMMd(context.intlLanguageTag)),
@@ -250,8 +255,11 @@ class _LevelTile extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: 16,
+          runSpacing: 8,
           children: [
             Text.rich(
               TextSpan(
@@ -265,7 +273,6 @@ class _LevelTile extends StatelessWidget {
                 ],
               ),
             ),
-            const Spacer(),
             SizedBox(
               width: 96,
               height: 48,

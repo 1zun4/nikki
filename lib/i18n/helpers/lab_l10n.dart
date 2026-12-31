@@ -1,0 +1,124 @@
+import 'package:collection/collection.dart';
+import 'package:mona/data/model/lab_marker.dart';
+import 'package:mona/data/model/lab_result.dart';
+import 'package:mona/i18n/helpers/half_life_l10n.dart';
+import 'package:mona/i18n/translations.g.dart';
+
+const _noBreak = '\u00A0';
+
+/// @agent claude-opus-5-6
+extension LabMarkerL10n on LabMarker {
+  String get localizedName => nameIn(t);
+
+  Iterable<String> get names => {
+        nameIn(t),
+        nameIn(AppLocale.en.buildSync()),
+        nameIn(AppLocale.de.buildSync()),
+      };
+
+  String nameIn(Translations texts) => switch (this) {
+        LabMarker.lh => texts.labMarkerLh,
+        LabMarker.fsh => texts.labMarkerFsh,
+        LabMarker.prolactin => texts.labMarkerProlactin,
+        LabMarker.progesterone => texts.labMarkerProgesterone,
+        LabMarker.shbg => texts.labMarkerShbg,
+        LabMarker.freeTestosterone => texts.labMarkerFreeTestosterone,
+        LabMarker.dihydrotestosterone => texts.labMarkerDihydrotestosterone,
+        LabMarker.dheaSulfate => texts.labMarkerDheaSulfate,
+        LabMarker.igf1 => texts.labMarkerIgf1,
+        LabMarker.cortisol => texts.labMarkerCortisol,
+        LabMarker.insulin => texts.labMarkerInsulin,
+        LabMarker.tsh => texts.labMarkerTsh,
+        LabMarker.freeT3 => texts.labMarkerFreeT3,
+        LabMarker.freeT4 => texts.labMarkerFreeT4,
+        LabMarker.hba1c => texts.labMarkerHba1c,
+        LabMarker.glucose => texts.labMarkerGlucose,
+        LabMarker.totalCholesterol => texts.labMarkerTotalCholesterol,
+        LabMarker.ldlCholesterol => texts.labMarkerLdlCholesterol,
+        LabMarker.hdlCholesterol => texts.labMarkerHdlCholesterol,
+        LabMarker.triglycerides => texts.labMarkerTriglycerides,
+        LabMarker.lipoproteinA => texts.labMarkerLipoproteinA,
+        LabMarker.alt => texts.labMarkerAlt,
+        LabMarker.ast => texts.labMarkerAst,
+        LabMarker.ggt => texts.labMarkerGgt,
+        LabMarker.alkalinePhosphatase => texts.labMarkerAlkalinePhosphatase,
+        LabMarker.bilirubin => texts.labMarkerBilirubin,
+        LabMarker.albumin => texts.labMarkerAlbumin,
+        LabMarker.creatinine => texts.labMarkerCreatinine,
+        LabMarker.egfr => texts.labMarkerEgfr,
+        LabMarker.urea => texts.labMarkerUrea,
+        LabMarker.uricAcid => texts.labMarkerUricAcid,
+        LabMarker.sodium => texts.labMarkerSodium,
+        LabMarker.potassium => texts.labMarkerPotassium,
+        LabMarker.calcium => texts.labMarkerCalcium,
+        LabMarker.magnesium => texts.labMarkerMagnesium,
+        LabMarker.haemoglobin => texts.labMarkerHaemoglobin,
+        LabMarker.haematocrit => texts.labMarkerHaematocrit,
+        LabMarker.redCells => texts.labMarkerRedCells,
+        LabMarker.whiteCells => texts.labMarkerWhiteCells,
+        LabMarker.platelets => texts.labMarkerPlatelets,
+        LabMarker.ferritin => texts.labMarkerFerritin,
+        LabMarker.iron => texts.labMarkerIron,
+        LabMarker.transferrinSaturation => texts.labMarkerTransferrinSaturation,
+        LabMarker.vitaminD => texts.labMarkerVitaminD,
+        LabMarker.vitaminB12 => texts.labMarkerVitaminB12,
+        LabMarker.folate => texts.labMarkerFolate,
+        LabMarker.zinc => texts.labMarkerZinc,
+        LabMarker.crp => texts.labMarkerCrp,
+      };
+}
+
+/// @agent claude-opus-5-6
+extension LabBoundL10n on LabBound {
+  String get localizedName => switch (this) {
+        LabBound.exact => t.labExact,
+        LabBound.below => t.labBelow,
+        LabBound.above => t.labAbove,
+      };
+}
+
+/// @agent claude-opus-5-6
+extension LabResultL10n on LabResult {
+  String get localizedMarker => knownMarker?.localizedName ?? marker;
+
+  String get localizedNumber => value.replaceAll('.', decimalSeparator);
+
+  String get localizedNumberWithBound => bound == LabBound.exact
+      ? localizedNumber
+      : '${bound.symbol}$_noBreak$localizedNumber';
+
+  String get localizedValue =>
+      [localizedNumberWithBound, if (unit.isNotEmpty) unit].join(_noBreak);
+
+  String? get localizedReferenceRange => switch (referenceRange) {
+        final range? => [range, if (unit.isNotEmpty) unit].join(_noBreak),
+        null => null,
+      };
+}
+
+/// @agent claude-opus-5-6
+bool isMonasHormone(String typed) =>
+    const {'estradiol', 'oestradiol', 'östradiol', 'e2', 'testosteron'}
+        .contains(_comparable(typed)) ||
+    {t.estradiol, t.testosterone, 'testosterone'}
+        .map(_comparable)
+        .contains(_comparable(typed));
+
+/// @agent claude-opus-5-6
+String labMarkerFrom(String typed) {
+  final text = _comparable(typed);
+  return LabMarker.values
+          .firstWhereOrNull((marker) => {
+                marker.name,
+                for (final name in marker.names) ...[
+                  name,
+                  if (marker != LabMarker.lipoproteinA)
+                    ...name.split(RegExp('[()]')),
+                ],
+              }.map(_comparable).contains(text))
+          ?.name ??
+      typed.trim();
+}
+
+String _comparable(String text) =>
+    LabResult.markerKeyOf(text).replaceAll('μ', 'µ');

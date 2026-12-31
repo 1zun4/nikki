@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:flutter/material.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 
+/// @agent claude-opus-5-6
 class TappableListTile extends StatelessWidget {
   const TappableListTile({
     super.key,
@@ -12,6 +14,7 @@ class TappableListTile extends StatelessWidget {
     this.leading,
     this.trailing,
     this.onTap,
+    this.fitsTitle = false,
   });
 
   final String title;
@@ -19,6 +22,7 @@ class TappableListTile extends StatelessWidget {
   final Widget? leading;
   final Widget? trailing;
   final VoidCallback? onTap;
+  final bool fitsTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +30,7 @@ class TappableListTile extends StatelessWidget {
       type: MaterialType.transparency,
       child: ListTile(
         leading: leading,
-        title: Text(title),
+        title: fitsTitle ? FittingText(title) : Text(title),
         subtitle: subtitle == null ? null : Text(subtitle!),
         trailing: trailing,
         onTap: onTap,

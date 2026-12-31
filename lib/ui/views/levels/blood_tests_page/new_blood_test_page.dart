@@ -10,17 +10,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/lab_result.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
-import 'package:mona/ui/widgets/blood_test_biotin_facts_card.dart';
+import 'package:mona/ui/views/levels/blood_tests_page/edit_blood_test_page.dart';
+import 'package:mona/ui/views/levels/lab_values/lab_results_card.dart';
+import 'package:mona/ui/widgets/blood_test_facts_card.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_level_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
 
@@ -37,6 +42,8 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
   late TextEditingController _notesController;
   late DateTime _testDateTime;
   late PreferencesService _preferencesService;
+  List<LabResult> _labResults = [];
+  bool _isSaving = false;
 
   String? get _testDateError => BloodTest.validateDate(_testDateTime);
 
@@ -61,7 +68,8 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
     });
   }
 
-  void _addBloodTest() async {
+  /// @agent claude-opus-5-6
+  Future<BloodTest> _addBloodTest() async {
     final bloodTestProvider =
         Provider.of<BloodTestProvider>(context, listen: false);
     final estradiolLevels = _estradiolLevelsController.text.toDecimalOrNull;
@@ -84,10 +92,28 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
           : null,
       notes: notes,
     );
-    await bloodTestProvider.add(bloodtest);
+    await bloodTestProvider.add(bloodtest, labResults: _labResults);
+    return bloodtest;
+  }
 
+  Future<void> _save({bool addsReport = false}) async {
+    if (_isSaving) return;
+    _isSaving = true;
+    final BloodTest bloodTest;
+    try {
+      bloodTest = await _addBloodTest();
+    } catch (_) {
+      _isSaving = false;
+      rethrow;
+    }
     if (!mounted) return;
-    Navigator.pop(context);
+    if (!addsReport) return Navigator.pop(context);
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => EditBloodTestPage(bloodtest: bloodTest),
+      ),
+    );
   }
 
   @override
@@ -115,7 +141,7 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
       avatar: Symbols.lab_panel_rounded,
       submitButtonLabel: t.add,
       isFormValid: _isFormValid,
-      saveChanges: _addBloodTest,
+      saveChanges: _save,
       fields: <Widget>[
         FormLevelField(
           controller: _estradiolLevelsController,
@@ -137,6 +163,10 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
           errorText: _testosteroneError,
           suffixText: _preferencesService.testosteroneUnit.localizedName,
         ),
+        LabResultsCard(
+          results: _labResults,
+          onChanged: (results) => setState(() => _labResults = results),
+        ),
         FormSpacer(),
         FormDateTimeField(
           datetime: _testDateTime,
@@ -144,7 +174,10 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
           errorText: _testDateError,
           onChanged: _onDateTimeChanged,
         ),
-        BloodTestBiotinFactsCard(testLocalDateTime: _testDateTime),
+        BloodTestFactsCard(
+          testLocalDateTime: _testDateTime,
+          markers: {for (final result in _labResults) result.markerKey},
+        ),
         FormTextField(
           controller: _notesController,
           label: t.notes,
@@ -152,6 +185,18 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
           onChanged: _refresh,
           inputType: TextInputType.multiline,
           multiline: true,
+        ),
+        TitledCard(
+          title: t.labReport,
+          children: [
+            TappableListTile(
+              key: const ValueKey('addLabReport'),
+              leading: const Icon(Symbols.attach_file_rounded),
+              title: t.labAddReport,
+              subtitle: t.labAddReportHint,
+              onTap: _isFormValid ? () => _save(addsReport: true) : null,
+            ),
+          ],
         ),
       ],
     );

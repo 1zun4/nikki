@@ -1,0 +1,57 @@
+/// @agent claude-opus-5-6
+enum LabMarker {
+  lh(['IU/L', 'mIU/mL', 'U/L']),
+  fsh(['IU/L', 'mIU/mL', 'U/L']),
+  prolactin(['ng/mL', 'µg/L', 'mIU/L', 'mU/L']),
+  progesterone(['ng/mL', 'nmol/L', 'µg/L']),
+  shbg(['nmol/L']),
+  freeTestosterone(['pg/mL', 'pmol/L', 'ng/dL', 'ng/L']),
+  dihydrotestosterone(['pg/mL', 'ng/dL', 'nmol/L', 'ng/L']),
+  dheaSulfate(['µg/dL', 'µmol/L', 'µg/mL']),
+  igf1(['ng/mL', 'µg/L', 'nmol/L']),
+  cortisol(['µg/dL', 'nmol/L', 'µg/L']),
+  insulin(['µIU/mL', 'mU/L', 'pmol/L']),
+  tsh(['mIU/L', 'mU/L', 'µIU/mL']),
+  freeT3(['pg/mL', 'pmol/L', 'ng/L']),
+  freeT4(['ng/dL', 'pmol/L', 'ng/L']),
+  hba1c(['%', 'mmol/mol']),
+  glucose(['mg/dL', 'mmol/L']),
+  totalCholesterol(['mg/dL', 'mmol/L']),
+  ldlCholesterol(['mg/dL', 'mmol/L']),
+  hdlCholesterol(['mg/dL', 'mmol/L']),
+  triglycerides(['mg/dL', 'mmol/L']),
+  lipoproteinA(['nmol/L', 'mg/dL']),
+  alt(['U/L', 'µkat/L']),
+  ast(['U/L', 'µkat/L']),
+  ggt(['U/L', 'µkat/L']),
+  alkalinePhosphatase(['U/L', 'µkat/L']),
+  bilirubin(['mg/dL', 'µmol/L']),
+  albumin(['g/dL', 'g/L']),
+  creatinine(['mg/dL', 'µmol/L']),
+  egfr(['mL/min/1.73 m²', 'mL/min']),
+  urea(['mg/dL', 'mmol/L']),
+  uricAcid(['mg/dL', 'µmol/L']),
+  sodium(['mmol/L', 'mEq/L']),
+  potassium(['mmol/L', 'mEq/L']),
+  calcium(['mmol/L', 'mg/dL']),
+  magnesium(['mmol/L', 'mg/dL']),
+  haemoglobin(['g/dL', 'g/L', 'mmol/L']),
+  haematocrit(['%', 'L/L']),
+  redCells(['10¹²/L', '10⁶/µL']),
+  whiteCells(['10⁹/L', '10³/µL']),
+  platelets(['10⁹/L', '10³/µL']),
+  ferritin(['ng/mL', 'µg/L']),
+  iron(['µg/dL', 'µmol/L']),
+  transferrinSaturation(['%']),
+  vitaminD(['ng/mL', 'nmol/L', 'µg/L']),
+  vitaminB12(['pg/mL', 'pmol/L', 'ng/L']),
+  folate(['ng/mL', 'nmol/L', 'µg/L']),
+  zinc(['µg/dL', 'µmol/L']),
+  crp(['mg/L', 'mg/dL']);
+
+  const LabMarker(this.units);
+
+  final List<String> units;
+
+  static LabMarker? named(String name) => values.asNameMap()[name];
+}

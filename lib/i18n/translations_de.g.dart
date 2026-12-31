@@ -2745,6 +2745,156 @@ class TranslationsDe extends Translations
   @override
   String lessThan({required Object value}) => 'weniger als ${value}';
   @override
+  String get labMarkerLh => 'LH';
+  @override
+  String get labMarkerFsh => 'FSH';
+  @override
+  String get labMarkerProlactin => 'Prolaktin';
+  @override
+  String get labMarkerProgesterone => 'Progesteron';
+  @override
+  String get labMarkerShbg => 'SHBG';
+  @override
+  String get labMarkerFreeTestosterone => 'Freies Testosteron';
+  @override
+  String get labMarkerDihydrotestosterone => 'Dihydrotestosteron (DHT)';
+  @override
+  String get labMarkerDheaSulfate => 'DHEA-Sulfat (DHEA-S)';
+  @override
+  String get labMarkerIgf1 => 'IGF-I (IGF-1)';
+  @override
+  String get labMarkerCortisol => 'Cortisol';
+  @override
+  String get labMarkerInsulin => 'Insulin';
+  @override
+  String get labMarkerTsh => 'TSH';
+  @override
+  String get labMarkerFreeT3 => 'Freies T3 (fT3)';
+  @override
+  String get labMarkerFreeT4 => 'Freies T4 (fT4)';
+  @override
+  String get labMarkerHba1c => 'HbA1c';
+  @override
+  String get labMarkerGlucose => 'Glukose';
+  @override
+  String get labMarkerTotalCholesterol => 'Gesamtcholesterin';
+  @override
+  String get labMarkerLdlCholesterol => 'LDL-Cholesterin (LDL)';
+  @override
+  String get labMarkerHdlCholesterol => 'HDL-Cholesterin (HDL)';
+  @override
+  String get labMarkerTriglycerides => 'Triglyzeride';
+  @override
+  String get labMarkerLipoproteinA => 'Lipoprotein(a)';
+  @override
+  String get labMarkerAlt => 'ALT (GPT)';
+  @override
+  String get labMarkerAst => 'AST (GOT)';
+  @override
+  String get labMarkerGgt => 'GGT (γ-GT)';
+  @override
+  String get labMarkerAlkalinePhosphatase => 'Alkalische Phosphatase (AP)';
+  @override
+  String get labMarkerBilirubin => 'Bilirubin';
+  @override
+  String get labMarkerAlbumin => 'Albumin';
+  @override
+  String get labMarkerCreatinine => 'Kreatinin';
+  @override
+  String get labMarkerEgfr => 'eGFR';
+  @override
+  String get labMarkerUrea => 'Harnstoff';
+  @override
+  String get labMarkerUricAcid => 'Harnsäure';
+  @override
+  String get labMarkerSodium => 'Natrium';
+  @override
+  String get labMarkerPotassium => 'Kalium';
+  @override
+  String get labMarkerCalcium => 'Calcium';
+  @override
+  String get labMarkerMagnesium => 'Magnesium';
+  @override
+  String get labMarkerHaemoglobin => 'Hämoglobin (Hb)';
+  @override
+  String get labMarkerHaematocrit => 'Hämatokrit (Hkt)';
+  @override
+  String get labMarkerRedCells => 'Erythrozyten';
+  @override
+  String get labMarkerWhiteCells => 'Leukozyten';
+  @override
+  String get labMarkerPlatelets => 'Thrombozyten';
+  @override
+  String get labMarkerFerritin => 'Ferritin';
+  @override
+  String get labMarkerIron => 'Eisen';
+  @override
+  String get labMarkerTransferrinSaturation => 'Transferrinsättigung';
+  @override
+  String get labMarkerVitaminD => 'Vitamin D (25-OH)';
+  @override
+  String get labMarkerVitaminB12 => 'Vitamin B12';
+  @override
+  String get labMarkerFolate => 'Folsäure';
+  @override
+  String get labMarkerZinc => 'Zink';
+  @override
+  String get labMarkerCrp => 'CRP';
+  @override
+  String get labOtherValues => 'Weitere Laborwerte';
+  @override
+  String get labAddValue => 'Laborwert hinzufügen';
+  @override
+  String get labChooseMarker => 'Laborwert wählen';
+  @override
+  String get labSearch => 'Name';
+  @override
+  String get labInDiary => 'Schon in deinem Tagebuch';
+  @override
+  String get labAllMarkers => 'Alle';
+  @override
+  String get labOwnField =>
+      'Estradiol und Testosteron haben im Bluttest eigene Felder.';
+  @override
+  String get labValue => 'Wert';
+  @override
+  String get labUnit => 'Einheit';
+  @override
+  String get labOtherUnit => 'Andere Einheit';
+  @override
+  String get labUnitHint => 'Wie auf dem Befund. Nikki rechnet sie nicht um.';
+  @override
+  String get labReferenceRange => 'Referenzbereich';
+  @override
+  String get labReferenceRangeHint =>
+      'Wie dort gedruckt. Nikki kennt keine eigenen Bereiche.';
+  @override
+  String labReferenceOf({required Object range}) =>
+      'Referenzbereich auf diesem Befund: ${range}';
+  @override
+  String get labExact => 'Genau dieser Wert';
+  @override
+  String get labBelow => 'Unter dieser Zahl';
+  @override
+  String get labAbove => 'Über dieser Zahl';
+  @override
+  String get labBelowLegend => 'Befund sagt „<“: unter der gezeigten Zahl';
+  @override
+  String get labAboveLegend => 'Befund sagt „>“: über der gezeigten Zahl';
+  @override
+  String get labDone => 'Fertig';
+  @override
+  String get labUnitsApart =>
+      'Werte in verschiedenen Einheiten sind nicht verbunden. Jede Einheit hat ihr eigenes Diagramm.';
+  @override
+  String get labWithoutUnit => 'Ohne Einheit';
+  @override
+  String get labReport => 'Befund';
+  @override
+  String get labAddReport => 'Speichern und Befund hinzufügen';
+  @override
+  String get labAddReportHint => 'Als Foto oder PDF';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3159,6 +3309,13 @@ class TranslationsDe extends Translations
         count,
         one: 'Woche',
         other: 'Wochen',
+      );
+  @override
+  String labMoreValues({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} weiterer Wert',
+        other: '${count} weitere Werte',
       );
 }
 
@@ -4701,6 +4858,83 @@ extension on TranslationsDe {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} bis ${to}',
           'lessThan' => ({required Object value}) => 'weniger als ${value}',
+          'labMarkerLh' => 'LH',
+          'labMarkerFsh' => 'FSH',
+          'labMarkerProlactin' => 'Prolaktin',
+          'labMarkerProgesterone' => 'Progesteron',
+          'labMarkerShbg' => 'SHBG',
+          'labMarkerFreeTestosterone' => 'Freies Testosteron',
+          'labMarkerDihydrotestosterone' => 'Dihydrotestosteron (DHT)',
+          'labMarkerDheaSulfate' => 'DHEA-Sulfat (DHEA-S)',
+          'labMarkerIgf1' => 'IGF-I (IGF-1)',
+          'labMarkerCortisol' => 'Cortisol',
+          'labMarkerInsulin' => 'Insulin',
+          'labMarkerTsh' => 'TSH',
+          'labMarkerFreeT3' => 'Freies T3 (fT3)',
+          'labMarkerFreeT4' => 'Freies T4 (fT4)',
+          'labMarkerHba1c' => 'HbA1c',
+          'labMarkerGlucose' => 'Glukose',
+          'labMarkerTotalCholesterol' => 'Gesamtcholesterin',
+          'labMarkerLdlCholesterol' => 'LDL-Cholesterin (LDL)',
+          'labMarkerHdlCholesterol' => 'HDL-Cholesterin (HDL)',
+          'labMarkerTriglycerides' => 'Triglyzeride',
+          'labMarkerLipoproteinA' => 'Lipoprotein(a)',
+          'labMarkerAlt' => 'ALT (GPT)',
+          'labMarkerAst' => 'AST (GOT)',
+          'labMarkerGgt' => 'GGT (γ-GT)',
+          'labMarkerAlkalinePhosphatase' => 'Alkalische Phosphatase (AP)',
+          'labMarkerBilirubin' => 'Bilirubin',
+          'labMarkerAlbumin' => 'Albumin',
+          'labMarkerCreatinine' => 'Kreatinin',
+          'labMarkerEgfr' => 'eGFR',
+          'labMarkerUrea' => 'Harnstoff',
+          'labMarkerUricAcid' => 'Harnsäure',
+          'labMarkerSodium' => 'Natrium',
+          'labMarkerPotassium' => 'Kalium',
+          'labMarkerCalcium' => 'Calcium',
+          'labMarkerMagnesium' => 'Magnesium',
+          'labMarkerHaemoglobin' => 'Hämoglobin (Hb)',
+          'labMarkerHaematocrit' => 'Hämatokrit (Hkt)',
+          'labMarkerRedCells' => 'Erythrozyten',
+          'labMarkerWhiteCells' => 'Leukozyten',
+          'labMarkerPlatelets' => 'Thrombozyten',
+          'labMarkerFerritin' => 'Ferritin',
+          'labMarkerIron' => 'Eisen',
+          'labMarkerTransferrinSaturation' => 'Transferrinsättigung',
+          'labMarkerVitaminD' => 'Vitamin D (25-OH)',
+          'labMarkerVitaminB12' => 'Vitamin B12',
+          'labMarkerFolate' => 'Folsäure',
+          'labMarkerZinc' => 'Zink',
+          'labMarkerCrp' => 'CRP',
+          'labOtherValues' => 'Weitere Laborwerte',
+          'labAddValue' => 'Laborwert hinzufügen',
+          'labChooseMarker' => 'Laborwert wählen',
+          'labSearch' => 'Name',
+          'labInDiary' => 'Schon in deinem Tagebuch',
+          'labAllMarkers' => 'Alle',
+          'labOwnField' =>
+            'Estradiol und Testosteron haben im Bluttest eigene Felder.',
+          'labValue' => 'Wert',
+          'labUnit' => 'Einheit',
+          'labOtherUnit' => 'Andere Einheit',
+          'labUnitHint' => 'Wie auf dem Befund. Nikki rechnet sie nicht um.',
+          'labReferenceRange' => 'Referenzbereich',
+          'labReferenceRangeHint' =>
+            'Wie dort gedruckt. Nikki kennt keine eigenen Bereiche.',
+          'labReferenceOf' => ({required Object range}) =>
+              'Referenzbereich auf diesem Befund: ${range}',
+          'labExact' => 'Genau dieser Wert',
+          'labBelow' => 'Unter dieser Zahl',
+          'labAbove' => 'Über dieser Zahl',
+          'labBelowLegend' => 'Befund sagt „<“: unter der gezeigten Zahl',
+          'labAboveLegend' => 'Befund sagt „>“: über der gezeigten Zahl',
+          'labDone' => 'Fertig',
+          'labUnitsApart' =>
+            'Werte in verschiedenen Einheiten sind nicht verbunden. Jede Einheit hat ihr eigenes Diagramm.',
+          'labWithoutUnit' => 'Ohne Einheit',
+          'labReport' => 'Befund',
+          'labAddReport' => 'Speichern und Befund hinzufügen',
+          'labAddReportHint' => 'Als Foto oder PDF',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5061,6 +5295,12 @@ extension on TranslationsDe {
                 count,
                 one: 'Woche',
                 other: 'Wochen',
+              ),
+          'labMoreValues' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} weiterer Wert',
+                other: '${count} weitere Werte',
               ),
           _ => null,
         };

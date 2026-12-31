@@ -22,6 +22,9 @@ NumberFormat _format({bool isPercent = false}) {
 }
 
 /// @agent claude-opus-5-6
+String get decimalSeparator => _format().symbols.DECIMAL_SEP;
+
+/// @agent claude-opus-5-6
 String localizedNumber(num value, {int digits = 3}) {
   final magnitude =
       value == 0 ? 0 : (math.log(value.abs()) / math.ln10).floor();

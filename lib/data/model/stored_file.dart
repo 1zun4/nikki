@@ -39,7 +39,8 @@ enum FileHolder {
   supplyItem('supplyItemId'),
   vial('vialId'),
   bottle('bottleId'),
-  batch('batchId');
+  batch('batchId'),
+  bloodTest('bloodTestId');
 
   const FileHolder(this.column);
 
