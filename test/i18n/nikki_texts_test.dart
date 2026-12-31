@@ -47,14 +47,17 @@ void main() {
   });
 
   test('every own text exists in English and German and is not blank', () {
-    Map<String, dynamic> load(String locale) => jsonDecode(
-            File('lib/i18n/nikki/$locale.i18next.json').readAsStringSync())
-        as Map<String, dynamic>;
+    Map<String, dynamic> load(String path) =>
+        jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+    final en = load('lib/i18n/nikki/en.i18next.json');
+    final de = load('lib/i18n/nikki/de.i18next.json');
+    final monaEn = load('lib/i18n/en.i18next.json');
 
-    final en = load('en');
-    final de = load('de');
-
-    expect(de.keys.toSet(), en.keys.toSet());
+    expect(de.keys, containsAll(en.keys));
+    expect(en.keys.toSet()..addAll(monaEn.keys), containsAll(de.keys));
+    for (final MapEntry(:key, :value) in en.entries) {
+      expect(monaEn[key], isNot(value), reason: key);
+    }
     for (final map in [en, de]) {
       for (final MapEntry(:key, :value) in map.entries) {
         expect(value, isA<String>(), reason: key);

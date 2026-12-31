@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: imports and daily backup",
+  "tool": "antigravity",
+  "models": [
+    {
+      "model": "gemini-4-neon",
+      "provider": "google",
+      "tokens": {
+        "input": 262282,
+        "cachedInput": 6945025,
+        "cacheWrite": 0,
+        "output": 96914
+      },
+      "usd": 3.28
+    }
+  ]
+}

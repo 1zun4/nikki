@@ -1,0 +1,16 @@
+import 'package:flutter/widgets.dart';
+import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:provider/provider.dart';
+
+/// @agent claude-opus-5-6
+extension Diary on BuildContext {
+  Future<void> reloadDiary() => Future.wait([
+        read<SupplyItemProvider>().fetchItems(),
+        read<BloodTestProvider>().fetchBloodTests(),
+        read<MedicationScheduleProvider>().fetchSchedules(),
+        read<MedicationIntakeProvider>().fetchIntakes(),
+      ]);
+}

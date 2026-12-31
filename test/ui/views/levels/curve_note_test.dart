@@ -38,7 +38,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(rootBundle.clear);
     SharedPreferences.setMockInitialValues({});
-    final preferences = await PreferencesService.init();
+    final preferences = (await tester.runAsync(PreferencesService.init))!;
     final intakes = GenericRepositoryMock<MedicationIntake>()
       ..insert(anInjection(
           takenDateTime:
@@ -104,7 +104,7 @@ void main() {
   testWidgets('says when calibration is off', (tester) async {
     final preferences = await show(tester, const LevelsPage());
 
-    await preferences.setCalibrationEnabled(false);
+    await tester.runAsync(() => preferences.setCalibrationEnabled(false));
     await tester.tap(find.text(estimate));
     await tester.pumpAndSettle();
 
