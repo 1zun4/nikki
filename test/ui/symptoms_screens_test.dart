@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -500,80 +501,169 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('everything fits in German, small, twice the text size',
+  testWidgets('words and impacts say whether they are chosen, by shape too',
       (tester) async {
-    LocaleSettings.setLocaleRawSync('de');
-    await tester.runAsync(() async {
-      final fonts = '${Platform.environment['FLUTTER_ROOT']}'
-          '/bin/cache/artifacts/material_fonts';
-      final loader = FontLoader('Roboto');
-      for (final weight in ['Regular', 'Medium', 'Bold']) {
-        final bytes = await File('$fonts/Roboto-$weight.ttf').readAsBytes();
-        loader.addFont(Future.value(ByteData.sublistView(bytes)));
-      }
-      await loader.load();
-    });
-
-    Set<String> brokenWords() => {
-          for (final text
-              in tester.allRenderObjects.whereType<RenderParagraph>())
-            for (final word
-                in RegExp(r'[^\s/-]+').allMatches(text.text.toPlainText()))
-              if (text
-                      .getBoxesForSelection(TextSelection(
-                        baseOffset: word.start,
-                        extentOffset: word.end,
-                      ))
-                      .map((box) => box.top.round())
-                      .toSet()
-                      .length >
-                  1)
-                word[0]!,
-        };
-
-    final broken = <String>{};
+    sized(tester);
+    final handle = tester.ensureSemantics();
     await at(now, () async {
-      await fill(tester);
-      await tester.runAsync(() => symptoms.add(Symptom(
-            id: 1,
-            name: 'moodSwings',
-            days: [_june(3), _june(9), _june(10)],
-            beganEarlier: true,
-            impact: SymptomImpact.stoppedTheDay,
-            compound: 'vitamin c',
-            note: 'Nach dem Frühstück auf der langen Reise',
-          )));
-      final pages = <Widget>[
-        const Scaffold(body: HomePage()),
-        const SymptomsPage(),
-        const SymptomPage(1),
-        const EditSymptomPage(),
-        EditSymptomPage(symptom: symptoms.symptoms.single),
-      ];
-      for (final page in pages) {
-        for (final (width, textScale) in [
-          (320.0, 1.0),
-          (320.0, 2.0),
-          (412.0, 2.0),
-        ]) {
-          sized(tester, Size(width, 6000));
-          await tester.pumpWidget(wrap(
-            page,
-            textScale: textScale,
-            brightness: Brightness.dark,
-          ));
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull,
-              reason: '$page $width $textScale');
-          broken.addAll([
-            for (final word
-                in brokenWords().difference({'Löschen', 'Speichern'}))
-              '$word: ${page.runtimeType} $width $textScale',
-          ]);
-          await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(wrap(const EditSymptomPage()));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'word_nausea');
+      await tapKey(tester, 'impact_gotInTheWay');
+
+      for (final (key, label, isSelected) in [
+        ('word_nausea', 'Nausea', true),
+        ('word_vomiting', 'Vomiting', false),
+        ('impact_gotInTheWay', 'Got in the way', true),
+        ('impact_noticed', 'Noticed it', false),
+      ]) {
+        final chip = find.byKey(ValueKey(key));
+        expect(
+          tester.getSemantics(chip),
+          matchesSemantics(
+            label: label,
+            isButton: true,
+            hasEnabledState: true,
+            isEnabled: true,
+            hasSelectedState: true,
+            isSelected: isSelected,
+            isFocusable: true,
+            hasTapAction: true,
+            hasFocusAction: true,
+          ),
+          reason: key,
+        );
+        if (isSelected) {
+          expect(tester.widget<ChoiceChip>(chip).showCheckmark, isNot(false));
+          expect(find.descendant(of: chip, matching: find.byType(Icon)),
+              findsNothing);
         }
       }
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     });
-    expect(broken, isEmpty);
+    handle.dispose();
   });
+
+  testWidgets('a guess shows the new name of a renamed compound',
+      (tester) async {
+    sized(tester);
+    await at(now, () async {
+      await tester.runAsync(() async {
+        final compound = Compound.fromMolecule(
+            const Molecule(name: 'Evening mix', massUnit: 'mg'));
+        await preferences.saveCompound(compound);
+        await symptoms.add(Symptom(
+          id: 1,
+          name: 'nausea',
+          days: [_june(9)],
+          compound: compound.key,
+        ));
+        await preferences.saveCompound(compound.copyWith(name: 'Night mix'));
+      });
+      await tester.pumpWidget(wrap(const SymptomPage(1)));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Your guess: Night mix'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a day of another year says its year', (tester) async {
+    sized(tester);
+    await at(now, () async {
+      await tester.runAsync(() => symptoms.add(Symptom(
+            id: 1,
+            name: 'nausea',
+            days: [Date(year: 2025, month: 6, day: 9), _june(9)],
+          )));
+      await tester.pumpWidget(wrap(const SymptomPage(1)));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mon, Jun 9, 2025'), findsOneWidget);
+      expect(find.text('Tue, Jun 9'), findsOneWidget);
+    });
+  });
+
+  for (final (language, brightness) in [
+    ('de', Brightness.light),
+    ('de', Brightness.dark),
+    ('en', Brightness.light),
+    ('en', Brightness.dark),
+  ]) {
+    testWidgets(
+        'everything fits in $language, ${brightness.name}, small, twice the '
+        'text size', (tester) async {
+      LocaleSettings.setLocaleRawSync(language);
+      await tester.runAsync(() async {
+        final fonts = '${Platform.environment['FLUTTER_ROOT']}'
+            '/bin/cache/artifacts/material_fonts';
+        final loader = FontLoader('Roboto');
+        for (final weight in ['Regular', 'Medium', 'Bold']) {
+          final bytes = await File('$fonts/Roboto-$weight.ttf').readAsBytes();
+          loader.addFont(Future.value(ByteData.sublistView(bytes)));
+        }
+        await loader.load();
+      });
+
+      Set<String> brokenWords() => {
+            for (final text
+                in tester.allRenderObjects.whereType<RenderParagraph>())
+              for (final word
+                  in RegExp(r'[^\s/-]+').allMatches(text.text.toPlainText()))
+                if (text
+                        .getBoxesForSelection(TextSelection(
+                          baseOffset: word.start,
+                          extentOffset: word.end,
+                        ))
+                        .map((box) => box.top.round())
+                        .toSet()
+                        .length >
+                    1)
+                  word[0]!,
+          };
+
+      final broken = <String>{};
+      await at(now, () async {
+        await fill(tester);
+        await tester.runAsync(() => symptoms.add(Symptom(
+              id: 1,
+              name: 'moodSwings',
+              days: [_june(3), _june(9), _june(10)],
+              beganEarlier: true,
+              impact: SymptomImpact.stoppedTheDay,
+              compound: 'vitamin c',
+              note: 'Nach dem Frühstück auf der langen Reise',
+            )));
+        final pages = <Widget>[
+          const Scaffold(body: HomePage()),
+          const SymptomsPage(),
+          const SymptomPage(1),
+          const EditSymptomPage(),
+          EditSymptomPage(symptom: symptoms.symptoms.single),
+        ];
+        for (final page in pages) {
+          for (final (width, textScale) in [
+            (320.0, 1.0),
+            (320.0, 2.0),
+            (412.0, 2.0),
+          ]) {
+            sized(tester, Size(width, 6000));
+            await tester.pumpWidget(wrap(
+              page,
+              textScale: textScale,
+              brightness: brightness,
+            ));
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull,
+                reason: '$page $width $textScale');
+            broken.addAll([
+              for (final word in brokenWords())
+                '$word: ${page.runtimeType} $width $textScale',
+            ]);
+            await tester.pumpWidget(const SizedBox());
+          }
+        }
+      });
+      expect(broken, isEmpty);
+    });
+  }
 }

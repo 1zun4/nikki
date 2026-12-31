@@ -194,8 +194,7 @@ class _EditSymptomPageState extends State<EditSymptomPage> {
             for (final impact in SymptomImpact.values)
               ChoiceChip(
                 key: ValueKey('impact_${impact.name}'),
-                avatar: Icon(impact.icon),
-                showCheckmark: false,
+                avatar: _impact == impact ? null : Icon(impact.icon),
                 label: Text(impact.localizedName),
                 selected: _impact == impact,
                 onSelected: (selected) =>

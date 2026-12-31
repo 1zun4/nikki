@@ -111,6 +111,23 @@ void main() {
     expect(symptoms.questionOn(_june(10), firstDose: _june(1)), isNotNull);
   });
 
+  test('a deleted answer brings back the question of the answer before',
+      () async {
+    for (final day in [9, 16]) {
+      await symptoms.answerFeltFine(_check(feltFine: true, lastDay: day));
+    }
+    expect(symptoms.questionOn(_june(17)), isNull);
+
+    await symptoms.deleteCheck(symptoms.checks.first);
+
+    expect(symptoms.questionOn(_june(17)),
+        (firstDay: _june(9), lastDay: _june(17)));
+    await symptoms.deleteCheck(symptoms.checks.single);
+    expect(symptoms.questionOn(_june(17)), isNull);
+    expect(symptoms.questionOn(_june(17), firstDose: _june(1)),
+        (firstDay: _june(10), lastDay: _june(17)));
+  });
+
   test('a suspected compound is in use', () async {
     expect(await preferences.isCompoundInUse('vitamin c'), isFalse);
     await symptoms
