@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -15,5 +16,6 @@ extension Diary on BuildContext {
         read<MedicationScheduleProvider>().fetchSchedules(),
         read<MedicationIntakeProvider>().fetchIntakes(),
         read<MeasurementProvider>().fetchMeasurements(),
+        read<MealProvider>().fetchMeals(),
       ]);
 }

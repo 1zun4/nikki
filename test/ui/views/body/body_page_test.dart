@@ -14,6 +14,7 @@ import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -826,6 +827,7 @@ void main() {
       SupplyItemProvider supplies,
       BloodTestProvider bloodTests,
       MeasurementProvider measurements,
+      MealProvider meals,
     }) lists;
     await tester.runAsync(() async {
       lists = await db.providers(prefs);
@@ -842,6 +844,7 @@ void main() {
             value: lists.bloodTests),
         ChangeNotifierProvider<MeasurementProvider>.value(
             value: lists.measurements),
+        ChangeNotifierProvider<MealProvider>.value(value: lists.meals),
       ],
       child: MaterialApp(
         home: ImportPage(Uint8List.fromList(utf8.encode(csv))),
