@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/services/compound_store.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
 import 'package:mona/services/db/nikki_schema.dart';
@@ -317,5 +320,47 @@ void main() {
         .query('medication_intakes', where: 'id = ?', whereArgs: [firstDose]);
 
     expect(rows.single['scheduledDate'], '2026-01-04T00:00:00.000Z');
+  });
+
+  test('update_test SQL files seed every column and parse cleanly', () async {
+    final db = await emptyDatabase();
+    await applyNikkiSteps(db);
+    await db.execute('PRAGMA foreign_keys = ON');
+
+    for (final file in [
+      'scripts/update_test/medication_schedules.sql',
+      'scripts/update_test/nikki_compounds.sql',
+      'scripts/update_test/nikki_schedule_states.sql',
+    ]) {
+      for (final line in File(file).readAsLinesSync()) {
+        if (line.trim().isNotEmpty) await db.execute(line);
+      }
+    }
+
+    for (final table in ['nikki_compounds', 'nikki_schedule_states']) {
+      final info = await db.rawQuery("PRAGMA table_info('$table')");
+      final rows = await db.query(table);
+      expect(rows, isNotEmpty, reason: table);
+      for (final col in info) {
+        final name = col['name'] as String;
+        expect(
+          rows.any((row) => row[name] != null),
+          isTrue,
+          reason: '$table.$name never filled',
+        );
+      }
+    }
+
+    final store = CompoundStore(db);
+    await store.load();
+    expect(store.byName('daily a-z')?.parts, hasLength(2));
+    expect(store.byName('vitamin d3')?.iuForm, isNotNull);
+
+    final states = ScheduleStateProvider(db: db);
+    await states.fetchStates();
+    expect(states.mealTimingOf(56), MealTiming.withMeal);
+    expect(states.mealTimingOf(582), MealTiming.afterMeal);
+    expect(states.mealTimingOf(725), MealTiming.beforeMeal);
+    expect(states.mealTimingOf(794), MealTiming.independent);
   });
 }
