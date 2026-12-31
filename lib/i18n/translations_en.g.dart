@@ -3986,13 +3986,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Delete all photos'
   String get deleteProgressPhotos => 'Delete all photos';
 
-  /// en: 'Delete all {count} photos?'
-  String deleteProgressPhotosQuestion({required Object count}) =>
-      'Delete all ${count} photos?';
-
-  /// en: 'You can't undo this. Backups you already made keep it.'
+  /// en: 'You can't undo this. Backups you already made keep what is in them.'
   String get deleteProgressPhotoHint =>
-      'You can\'t undo this. Backups you already made keep it.';
+      'You can\'t undo this. Backups you already made keep what is in them.';
 
   /// en: 'No photos yet. They stay in Nikki on this phone and never show up in your gallery.'
   String get noProgressPhotos =>
@@ -4015,9 +4011,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Another pose'
   String get poseOther => 'Another pose';
-
-  /// en: 'Name of the pose'
-  String get poseName => 'Name of the pose';
 
   /// en: 'All poses'
   String get allPoses => 'All poses';
@@ -4060,9 +4053,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Progress photos in backups'
   String get photosInBackups => 'Progress photos in backups';
 
-  /// en: 'Whoever gets a backup can look at them. When this is off, they are only on this phone and gone when you lose it.'
+  /// en: 'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.'
   String get photosInBackupsHint =>
-      'Whoever gets a backup can look at them. When this is off, they are only on this phone and gone when you lose it.';
+      'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.';
 
   /// en: 'Allow screenshots'
   String get allowPhotoScreenshots => 'Allow screenshots';
@@ -4580,6 +4573,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'week',
         other: 'weeks',
+      );
+
+  /// en: '(one) {Delete your photo?} (other) {Delete all {count} photos?}'
+  String deleteProgressPhotosQuestion({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Delete your photo?',
+        other: 'Delete all ${count} photos?',
       );
 
   /// en: '(one) {A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.} (other) {{count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.}'
@@ -6125,10 +6126,8 @@ extension on Translations {
           'editProgressPhoto' => 'Change the photo',
           'deleteProgressPhoto' => 'Delete this photo?',
           'deleteProgressPhotos' => 'Delete all photos',
-          'deleteProgressPhotosQuestion' => ({required Object count}) =>
-              'Delete all ${count} photos?',
           'deleteProgressPhotoHint' =>
-            'You can\'t undo this. Backups you already made keep it.',
+            'You can\'t undo this. Backups you already made keep what is in them.',
           'noProgressPhotos' =>
             'No photos yet. They stay in Nikki on this phone and never show up in your gallery.',
           'pose' => 'Pose',
@@ -6137,7 +6136,6 @@ extension on Translations {
           'poseBack' => 'Back',
           'poseFace' => 'Face',
           'poseOther' => 'Another pose',
-          'poseName' => 'Name of the pose',
           'allPoses' => 'All poses',
           'photoDate' => 'Date',
           'choosePhoto' => 'Choose a photo',
@@ -6154,7 +6152,7 @@ extension on Translations {
           'photoSettings' => 'Photo settings',
           'photosInBackups' => 'Progress photos in backups',
           'photosInBackupsHint' =>
-            'Whoever gets a backup can look at them. When this is off, they are only on this phone and gone when you lose it.',
+            'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.',
           'allowPhotoScreenshots' => 'Allow screenshots',
           'allowPhotoScreenshotsHint' =>
             'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.',
@@ -6530,6 +6528,12 @@ extension on Translations {
                 count,
                 one: 'week',
                 other: 'weeks',
+              ),
+          'deleteProgressPhotosQuestion' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Delete your photo?',
+                other: 'Delete all ${count} photos?',
               ),
           'besidesHint' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

@@ -2755,11 +2755,8 @@ class TranslationsDe extends Translations
   @override
   String get deleteProgressPhotos => 'Alle Fotos löschen';
   @override
-  String deleteProgressPhotosQuestion({required Object count}) =>
-      'Alle ${count} Fotos löschen?';
-  @override
   String get deleteProgressPhotoHint =>
-      'Das lässt sich nicht rückgängig machen. In Backups, die es schon gibt, bleibt es.';
+      'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.';
   @override
   String get noProgressPhotos =>
       'Noch keine Fotos. Sie bleiben in Nikki auf diesem Handy und tauchen nie in deiner Galerie auf.';
@@ -2775,8 +2772,6 @@ class TranslationsDe extends Translations
   String get poseFace => 'Gesicht';
   @override
   String get poseOther => 'Andere Pose';
-  @override
-  String get poseName => 'Name der Pose';
   @override
   String get allPoses => 'Alle Posen';
   @override
@@ -2807,7 +2802,7 @@ class TranslationsDe extends Translations
   String get photosInBackups => 'Verlaufsfotos in Backups';
   @override
   String get photosInBackupsHint =>
-      'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, sind sie nur auf diesem Handy und weg, wenn du es verlierst.';
+      'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, fehlen sie in neuen Backups und sind weg, wenn du dieses Handy verlierst. Backups, die es schon gibt, behalten sie.';
   @override
   String get allowPhotoScreenshots => 'Screenshots erlauben';
   @override
@@ -3253,6 +3248,13 @@ class TranslationsDe extends Translations
         count,
         one: 'Woche',
         other: 'Wochen',
+      );
+  @override
+  String deleteProgressPhotosQuestion({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Dein Foto löschen?',
+        other: 'Alle ${count} Fotos löschen?',
       );
   @override
   String besidesHint({required num count}) =>
@@ -4818,10 +4820,8 @@ extension on TranslationsDe {
           'editProgressPhoto' => 'Foto ändern',
           'deleteProgressPhoto' => 'Dieses Foto löschen?',
           'deleteProgressPhotos' => 'Alle Fotos löschen',
-          'deleteProgressPhotosQuestion' => ({required Object count}) =>
-              'Alle ${count} Fotos löschen?',
           'deleteProgressPhotoHint' =>
-            'Das lässt sich nicht rückgängig machen. In Backups, die es schon gibt, bleibt es.',
+            'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.',
           'noProgressPhotos' =>
             'Noch keine Fotos. Sie bleiben in Nikki auf diesem Handy und tauchen nie in deiner Galerie auf.',
           'pose' => 'Pose',
@@ -4830,7 +4830,6 @@ extension on TranslationsDe {
           'poseBack' => 'Hinten',
           'poseFace' => 'Gesicht',
           'poseOther' => 'Andere Pose',
-          'poseName' => 'Name der Pose',
           'allPoses' => 'Alle Posen',
           'photoDate' => 'Datum',
           'choosePhoto' => 'Foto wählen',
@@ -4847,7 +4846,7 @@ extension on TranslationsDe {
           'photoSettings' => 'Foto-Einstellungen',
           'photosInBackups' => 'Verlaufsfotos in Backups',
           'photosInBackupsHint' =>
-            'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, sind sie nur auf diesem Handy und weg, wenn du es verlierst.',
+            'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, fehlen sie in neuen Backups und sind weg, wenn du dieses Handy verlierst. Backups, die es schon gibt, behalten sie.',
           'allowPhotoScreenshots' => 'Screenshots erlauben',
           'allowPhotoScreenshotsHint' =>
             'Ist das aus, sperrt Android Screenshots der Seiten mit Fotos, auch deine. Die Liste der letzten Apps verbirgt sie. Vor Android 13 tut sie das nur, solange das hier aus ist.',
@@ -5225,6 +5224,12 @@ extension on TranslationsDe {
                 count,
                 one: 'Woche',
                 other: 'Wochen',
+              ),
+          'deleteProgressPhotosQuestion' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Dein Foto löschen?',
+                other: 'Alle ${count} Fotos löschen?',
               ),
           'besidesHint' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

@@ -20,7 +20,7 @@ class PhotoSettingsPage extends StatelessWidget {
     final isConfirmed = await Dialogs.confirmDeleteDialog(
       context: context,
       title: t.deleteProgressPhotosQuestion(count: count),
-      content: t.irreversibleAction,
+      content: t.deleteProgressPhotoHint,
     );
     if (isConfirmed == true) await photos.deleteAll();
   }

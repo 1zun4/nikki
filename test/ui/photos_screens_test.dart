@@ -481,6 +481,8 @@ void main() {
       await show(tester, const PhotoSettingsPage());
       expect(preferences.photosInBackups, isFalse);
       expect(preferences.allowsPhotoScreenshots, isFalse);
+      expect(find.textContaining('Backups you already made keep them'),
+          findsOneWidget);
       expect(find.textContaining('Whoever gets a backup can look at them'),
           findsOneWidget);
 

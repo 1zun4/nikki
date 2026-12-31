@@ -14,6 +14,6 @@ Progress photos lie only in Nikki's own folder, where no gallery and no other ap
 
 A backup is a file you save or share yourself. With the daily backup, Nikki saves one in the folder you chose, which can also belong to a cloud app. The photos of your vials and your certificates are part of it, in the daily backup as files in the folder "nikki_files" beside it. Progress photos are only part of a backup if you switch that on. Whoever has the files can read them. A photo you delete stays in the backups that already have it.
 
-When backups are switched on in Android's settings, Android encrypts the diary with your screen lock and copies it to your Google account or to a new phone. Nikki doesn't see these copies. Photos and certificates only go along to a new phone, not to your Google account, but the dates and poses of your progress photos do, as part of the diary.
+When backups are switched on in Android's settings, Android encrypts the diary with your screen lock and copies it to your Google account or to a new phone. Nikki doesn't see these copies. Photos and certificates only go along to a new phone, not to your Google account, but what the diary says about them does: names, dates, poses and a checksum of each file.
 
 Deleting the app deletes its data, but not your backups.
