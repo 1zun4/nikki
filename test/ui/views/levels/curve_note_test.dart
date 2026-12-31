@@ -47,6 +47,14 @@ void main() {
       ..insert(anInjection(
           takenDateTime:
               DateTime.now().toUtc().subtract(const Duration(days: 2))));
+    final supplies = (await tester.runAsync(() async {
+      final provider =
+          SupplyItemProvider(repository: GenericRepositoryMock<SupplyItem>());
+      while (provider.isLoading) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      return provider;
+    }))!;
     final home = pushed
         ? Builder(
             builder: (context) => TextButton(
@@ -68,9 +76,7 @@ void main() {
             create: (_) => MedicationScheduleProvider(
                 preferences: preferences,
                 repository: GenericRepositoryMock<MedicationSchedule>())),
-        ChangeNotifierProvider(
-            create: (_) => SupplyItemProvider(
-                repository: GenericRepositoryMock<SupplyItem>())),
+        ChangeNotifierProvider.value(value: supplies),
         ChangeNotifierProvider.value(value: preferences),
       ],
       child: MaterialApp(home: home),
