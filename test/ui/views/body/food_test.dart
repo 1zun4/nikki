@@ -521,6 +521,9 @@ void main() {
         final seen = rect.intersect(const Rect.fromLTRB(8, 0, 312, 900));
         expect(seen.width, greaterThanOrEqualTo(math.min(rect.width, 296)),
             reason: name);
+        if (name == t.bodyProgress) {
+          expect(rect.center.dx, closeTo(160, 30), reason: name);
+        }
       }
     }
   });

@@ -15,6 +15,7 @@ import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/body/chart.dart';
 import 'package:mona/ui/views/body/day_page.dart';
 import 'package:mona/ui/views/body/day_values.dart';
 import 'package:mona/ui/views/body/food_values_page.dart';
@@ -197,6 +198,22 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.byType(DayPage), findsOneWidget);
+  });
+
+  testWidgets('the running day waits, and sleep is drawn in hours',
+      (tester) async {
+    await fill(tester, {
+      0: {MeasurementKind.steps: 300, MeasurementKind.sleep: 360},
+      1: {MeasurementKind.steps: 8200, MeasurementKind.sleep: 420},
+    });
+    await show(tester, section);
+    expect(find.text('8,200'), findsOneWidget);
+    expect(find.text('300'), findsNothing);
+    expect(find.text('6 h 0 min'), findsOneWidget);
+    final sleep = tester.widget<DatedChart>(find.descendant(
+        of: find.byKey(const ValueKey('sleepCard')),
+        matching: find.byType(DatedChart)));
+    expect([for (final spot in sleep.series.single.spots) spot.y], [7, 6]);
   });
 
   testWidgets('a pressure without its other half says so', (tester) async {

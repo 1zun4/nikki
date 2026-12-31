@@ -137,7 +137,7 @@ void main() {
 
     test('keeps the date of the place where it was slept', () {
       final night = Night(
-        start: DateTime.utc(2026, 6, 1, 15),
+        start: DateTime.utc(2026, 6, 1, 14),
         end: DateTime.utc(2026, 6, 1, 22, 30),
         offset: const Duration(hours: 9),
       );
