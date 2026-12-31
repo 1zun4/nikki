@@ -511,6 +511,9 @@
       "compounds": [
         "liraglutide"
       ],
+      "alongside": [
+        "swallowed"
+      ],
       "aspect": "warnings",
       "text": {
         "en": "Liraglutide slows the emptying of the stomach and can affect how swallowed medicines are absorbed, the US labels of Victoza and Saxenda say.",

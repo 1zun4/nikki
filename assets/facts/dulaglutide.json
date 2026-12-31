@@ -385,6 +385,9 @@
       "compounds": [
         "dulaglutide"
       ],
+      "alongside": [
+        "swallowed"
+      ],
       "aspect": "warnings",
       "text": {
         "en": "Dulaglutide slows stomach emptying, most after the first dose and less with later doses, and can slow how swallowed medicines are absorbed. For 3 mg and 4.5 mg, experience with other medicines is limited.",

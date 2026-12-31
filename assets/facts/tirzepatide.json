@@ -469,6 +469,9 @@
       "compounds": [
         "tirzepatide"
       ],
+      "alongside": [
+        "swallowed"
+      ],
       "aspect": "warnings",
       "text": {
         "en": "Tirzepatide slows the emptying of the stomach and can change how swallowed medicines are absorbed. The delay is largest after the first dose and fades over time.",
