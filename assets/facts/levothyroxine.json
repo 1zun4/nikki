@@ -6,6 +6,12 @@
   "facts": [
     {
       "id": "levothyroxine_iron",
+      "compounds": [
+        "levothyroxine"
+      ],
+      "alongside": [
+        "iron"
+      ],
       "text": {
         "en": "Iron can bind the thyroid medicine levothyroxine; its US label names a gap of at least 4 hours. When people took both together for 12 weeks, TSH rose from 1.6 to 5.4 mU/L.",
         "de": "Eisen kann das Schilddrüsenmittel Levothyroxin binden; die US-Fachinformation nennt mindestens 4 Stunden Abstand. Als Menschen beides 12 Wochen lang zusammen einnahmen, stieg TSH von 1,6 auf 5,4 mU/L."
@@ -35,6 +41,12 @@
     },
     {
       "id": "levothyroxine_calcium",
+      "compounds": [
+        "levothyroxine"
+      ],
+      "alongside": [
+        "calcium"
+      ],
       "text": {
         "en": "Calcium carbonate can bind the thyroid medicine levothyroxine; its US label names a gap of at least 4 hours. TSH was 3.33 mU/L when calcium was taken within 2 hours after it, and 2.16 mU/L with 6 to 8 hours between them.",
         "de": "Calciumcarbonat kann das Schilddrüsenmittel Levothyroxin binden; die US-Fachinformation nennt mindestens 4 Stunden Abstand. TSH lag bei 3,33 mU/L, wenn Calcium innerhalb von 2 Stunden danach genommen wurde, und bei 2,16 mU/L mit 6 bis 8 Stunden dazwischen."
@@ -64,6 +76,12 @@
     },
     {
       "id": "levothyroxine_magnesium",
+      "compounds": [
+        "levothyroxine"
+      ],
+      "alongside": [
+        "magnesium"
+      ],
       "text": {
         "en": "Taken together with magnesium aspartate, 12% less levothyroxine reached the blood. With magnesium citrate the difference was not significant.",
         "de": "Zusammen mit Magnesiumaspartat gelangten 12 % weniger Levothyroxin ins Blut. Mit Magnesiumcitrat war der Unterschied nicht signifikant."

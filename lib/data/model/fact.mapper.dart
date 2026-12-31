@@ -8,6 +8,80 @@
 
 part of 'fact.dart';
 
+class FactAspectMapper extends EnumMapper<FactAspect> {
+  FactAspectMapper._();
+
+  static FactAspectMapper? _instance;
+  static FactAspectMapper ensureInitialized() {
+    if (_instance == null) {
+      MapperContainer.globals.use(_instance = FactAspectMapper._());
+    }
+    return _instance!;
+  }
+
+  static FactAspect fromValue(dynamic value) {
+    ensureInitialized();
+    return MapperContainer.globals.fromValue(value);
+  }
+
+  @override
+  FactAspect decode(dynamic value) {
+    switch (value) {
+      case r'status':
+        return FactAspect.status;
+      case r'mechanism':
+        return FactAspect.mechanism;
+      case r'studied':
+        return FactAspect.studied;
+      case r'halfLife':
+        return FactAspect.halfLife;
+      case r'dose':
+        return FactAspect.dose;
+      case r'taking':
+        return FactAspect.taking;
+      case r'storage':
+        return FactAspect.storage;
+      case r'sideEffects':
+        return FactAspect.sideEffects;
+      case r'warnings':
+        return FactAspect.warnings;
+      default:
+        throw MapperException.unknownEnumValue(value);
+    }
+  }
+
+  @override
+  dynamic encode(FactAspect self) {
+    switch (self) {
+      case FactAspect.status:
+        return r'status';
+      case FactAspect.mechanism:
+        return r'mechanism';
+      case FactAspect.studied:
+        return r'studied';
+      case FactAspect.halfLife:
+        return r'halfLife';
+      case FactAspect.dose:
+        return r'dose';
+      case FactAspect.taking:
+        return r'taking';
+      case FactAspect.storage:
+        return r'storage';
+      case FactAspect.sideEffects:
+        return r'sideEffects';
+      case FactAspect.warnings:
+        return r'warnings';
+    }
+  }
+}
+
+extension FactAspectMapperExtension on FactAspect {
+  String toValue() {
+    FactAspectMapper.ensureInitialized();
+    return MapperContainer.globals.toValue<FactAspect>(this) as String;
+  }
+}
+
 class SourceKindMapper extends EnumMapper<SourceKind> {
   SourceKindMapper._();
 
@@ -216,6 +290,7 @@ class FactMapper extends ClassMapperBase<Fact> {
     if (_instance == null) {
       MapperContainer.globals.use(_instance = FactMapper._());
       StatementMapper.ensureInitialized();
+      FactAspectMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
       StatementMapper.ensureInitialized();
@@ -228,6 +303,26 @@ class FactMapper extends ClassMapperBase<Fact> {
 
   static String _$id(Fact v) => v.id;
   static const Field<Fact, String> _f$id = Field('id', _$id);
+  static List<String> _$compounds(Fact v) => v.compounds;
+  static const Field<Fact, List<String>> _f$compounds = Field(
+    'compounds',
+    _$compounds,
+    opt: true,
+    def: const [],
+  );
+  static List<String> _$alongside(Fact v) => v.alongside;
+  static const Field<Fact, List<String>> _f$alongside = Field(
+    'alongside',
+    _$alongside,
+    opt: true,
+    def: const [],
+  );
+  static FactAspect? _$aspect(Fact v) => v.aspect;
+  static const Field<Fact, FactAspect> _f$aspect = Field(
+    'aspect',
+    _$aspect,
+    opt: true,
+  );
   static LocalizedText _$text(Fact v) => v.text;
   static const Field<Fact, LocalizedText> _f$text = Field('text', _$text);
   static List<FactSource> _$sources(Fact v) => v.sources;
@@ -246,6 +341,9 @@ class FactMapper extends ClassMapperBase<Fact> {
   @override
   final MappableFields<Fact> fields = const {
     #id: _f$id,
+    #compounds: _f$compounds,
+    #alongside: _f$alongside,
+    #aspect: _f$aspect,
     #text: _f$text,
     #sources: _f$sources,
     #disagreeing: _f$disagreeing,
@@ -254,6 +352,9 @@ class FactMapper extends ClassMapperBase<Fact> {
   static Fact _instantiate(DecodingData data) {
     return Fact(
       id: data.dec(_f$id),
+      compounds: data.dec(_f$compounds),
+      alongside: data.dec(_f$alongside),
+      aspect: data.dec(_f$aspect),
       text: data.dec(_f$text),
       sources: data.dec(_f$sources),
       disagreeing: data.dec(_f$disagreeing),

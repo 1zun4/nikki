@@ -6,6 +6,9 @@
   "facts": [
     {
       "id": "vitamin_b3_flushing",
+      "compounds": [
+        "vitamin b3"
+      ],
       "text": {
         "en": "Prescription nicotinic acid (extended-release) causes less flushing when it is not taken on an empty stomach, says its US label. Alcohol, hot drinks and spicy food can make it worse. Of 333 patients, 83% had at least one flush within 3 to 6 months, against 18% with placebo or gemfibrozil.",
         "de": "Verschreibungspflichtige Nicotinsäure (retardiert) macht laut US-Fachinformation weniger Hautrötung mit Hitze (Flush), wenn man sie nicht auf leeren Magen nimmt. Alkohol, heiße Getränke und Scharfes können sie verstärken. Von 333 Personen hatten 83 % in 3 bis 6 Monaten mindestens einen Flush, mit Placebo oder Gemfibrozil 18 %."

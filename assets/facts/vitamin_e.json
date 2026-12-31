@@ -6,6 +6,9 @@
   "facts": [
     {
       "id": "vitamin_e_units",
+      "compounds": [
+        "vitamin e"
+      ],
       "text": {
         "en": "1 IU of vitamin E is 0.67 mg if it is natural (RRR-alpha-tocopherol) and 0.45 mg if it is synthetic (all-rac-alpha-tocopherol).",
         "de": "1 IE Vitamin E sind 0,67 mg, wenn es natürlich ist (RRR-Alpha-Tocopherol), und 0,45 mg, wenn es synthetisch ist (all-rac-Alpha-Tocopherol)."
@@ -23,6 +26,9 @@
     },
     {
       "id": "vitamin_e_fat",
+      "compounds": [
+        "vitamin e"
+      ],
       "text": {
         "en": "After a capsule with 150 mg of vitamin E, blood levels were higher with toast and butter (17.5 g of fat) than with low-fat cereal (2.7 g) or water. From fortified apples, 10% was absorbed without fat, 20% when fat made up 6% of the energy and 33% at 21%.",
         "de": "Nach einer Kapsel mit 150 mg Vitamin E waren die Blutwerte mit Toast und Butter (17,5 g Fett) höher als mit fettarmem Müsli (2,7 g) oder Wasser. Aus angereicherten Äpfeln wurden ohne Fett 10 % aufgenommen, 20 %, wenn Fett 6 % der Energie ausmachte, und 33 % bei 21 %."

@@ -6,6 +6,10 @@
   "facts": [
     {
       "id": "vitamin_a_units",
+      "compounds": [
+        "vitamin a",
+        "beta-carotene"
+      ],
       "text": {
         "en": "1 IU of vitamin A is 0.3 µg of retinol activity equivalents (RAE), as retinol or as beta-carotene in a supplement. As beta-carotene from food it is 0.05 µg.",
         "de": "1 IE Vitamin A sind 0,3 µg Retinol-Aktivitätsäquivalente (RAE), als Retinol oder als Beta-Carotin aus einem Präparat. Als Beta-Carotin aus Lebensmitteln sind es 0,05 µg."
@@ -23,6 +27,9 @@
     },
     {
       "id": "beta_carotene_fat",
+      "compounds": [
+        "beta-carotene"
+      ],
       "text": {
         "en": "From vegetable salads, more beta-carotene was absorbed with more oil, from 0 to 8 g, and the most with 32 g. In some people it made hardly any difference.",
         "de": "Aus Gemüsesalaten wurde mit mehr Öl mehr Beta-Carotin aufgenommen, von 0 bis 8 g, und am meisten mit 32 g. Bei einzelnen machte es kaum einen Unterschied."
@@ -66,6 +73,12 @@
     },
     {
       "id": "vitamin_a_isotretinoin",
+      "compounds": [
+        "isotretinoin"
+      ],
+      "alongside": [
+        "vitamin a"
+      ],
       "text": {
         "en": "The acne medicine isotretinoin is related to vitamin A. Its US label warns that supplements with vitamin A can add to its toxic effects.",
         "de": "Das Akne-Medikament Isotretinoin ist mit Vitamin A verwandt. Die US-Fachinformation warnt, dass Präparate mit Vitamin A seine giftigen Wirkungen verstärken können."

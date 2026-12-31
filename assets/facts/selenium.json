@@ -6,6 +6,12 @@
   "facts": [
     {
       "id": "selenium_selenite_vitamin_c",
+      "compounds": [
+        "selenium"
+      ],
+      "alongside": [
+        "vitamin c"
+      ],
       "text": {
         "en": "Taken together with 1 g of vitamin C 2 hours before a meal, almost no selenium from 1 mg as sodium selenite was available. With a light breakfast and orange juice (60 mg of vitamin C) this did not happen.",
         "de": "Zusammen mit 1 g Vitamin C 2 Stunden vor einer Mahlzeit war aus 1 mg Selen als Natriumselenit fast kein Selen verfügbar. Mit einem leichten Frühstück und Orangensaft (60 mg Vitamin C) geschah das nicht."

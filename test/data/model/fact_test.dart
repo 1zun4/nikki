@@ -59,6 +59,48 @@ void main() {
     expect(() => FactTopicMapper.fromMap(entry), rejected);
   });
 
+  test('knows what a fact is about', () {
+    final entry = topic(source());
+    entry['facts'][0]
+      ..['compounds'] = ['iron']
+      ..['alongside'] = ['calcium']
+      ..['aspect'] = 'taking';
+    final fact = FactTopicMapper.fromMap(entry).facts.single;
+
+    expect(fact.compounds, ['iron']);
+    expect(fact.alongside, ['calcium']);
+    expect(fact.aspect, FactAspect.taking);
+  });
+
+  for (final (name, about) in [
+    (
+      'a capital letter',
+      {
+        'compounds': ['Iron'],
+      }
+    ),
+    (
+      'a space around it',
+      {
+        'compounds': ['iron '],
+      }
+    ),
+    (
+      'no compound beside what it is taken with',
+      {
+        'alongside': ['calcium'],
+      }
+    ),
+    ('an unknown aspect', {'aspect': 'benefit'}),
+  ]) {
+    test('refuses a fact with $name', () {
+      final entry = topic(source());
+      (entry['facts'][0] as Map<String, dynamic>).addAll(about);
+
+      expect(() => FactTopicMapper.fromMap(entry), rejected);
+    });
+  }
+
   for (final language in ['en', 'de']) {
     test('refuses a statement that is missing in $language', () {
       final missing = topic(source());
@@ -177,7 +219,15 @@ void main() {
           final factMap = fact as Map<String, dynamic>;
           _expectOnlyKeys(
               factMap,
-              const {'id', 'text', 'sources', 'disagreeing'},
+              const {
+                'id',
+                'compounds',
+                'alongside',
+                'aspect',
+                'text',
+                'sources',
+                'disagreeing',
+              },
               '${file.path} ${factMap['id']}');
           _checkStatementKeys(factMap, '${file.path} ${factMap['id']}');
           for (final other

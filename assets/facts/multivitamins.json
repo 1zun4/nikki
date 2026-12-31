@@ -6,6 +6,9 @@
   "facts": [
     {
       "id": "multivitamin_meal_b12_folate",
+      "compounds": [
+        "multivitamin"
+      ],
       "text": {
         "en": "From two multivitamins for pregnancy, 30% and 33% more vitamin B12 was absorbed on an empty stomach than after a meal, and 117% and 57% more folate.",
         "de": "Aus zwei Multivitaminpräparaten für die Schwangerschaft wurden nüchtern 30 % und 33 % mehr Vitamin B12 aufgenommen als nach einer Mahlzeit, und 117 % und 57 % mehr Folat."

@@ -6,6 +6,9 @@
   "facts": [
     {
       "id": "zinc_milk",
+      "compounds": [
+        "zinc"
+      ],
       "text": {
         "en": "With water, 55.8% of the zinc was absorbed, with whole milk 27.6% and with lactose-free milk 24.6%.",
         "de": "Mit Wasser wurden 55,8 % des Zinks aufgenommen, mit Vollmilch 27,6 % und mit laktosefreier Milch 24,6 %."
@@ -27,6 +30,12 @@
     },
     {
       "id": "zinc_iron",
+      "compounds": [
+        "zinc"
+      ],
+      "alongside": [
+        "iron"
+      ],
       "text": {
         "en": "Women who took 60 mg of iron every day during pregnancy absorbed 20.5% of the zinc on an empty stomach, women without iron 47%.",
         "de": "Frauen, die in der Schwangerschaft täglich 60 mg Eisen nahmen, nahmen nüchtern 20,5 % des Zinks auf, Frauen ohne Eisen 47 %."
@@ -66,6 +75,9 @@
     },
     {
       "id": "zinc_copper",
+      "compounds": [
+        "zinc"
+      ],
       "text": {
         "en": "When men ate 18.5 mg of zinc a day for 2 weeks after a time with less, their bodies kept less copper. The copper in the blood stayed in the normal range.",
         "de": "Als Männer nach einer Zeit mit weniger Zink 18,5 mg am Tag aßen, 2 Wochen lang, behielt ihr Körper weniger Kupfer. Das Kupfer im Blut blieb im normalen Bereich."

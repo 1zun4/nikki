@@ -6,6 +6,17 @@
   "facts": [
     {
       "id": "antibiotics_minerals",
+      "compounds": [
+        "ciprofloxacin",
+        "doxycycline"
+      ],
+      "alongside": [
+        "calcium",
+        "iron",
+        "zinc",
+        "magnesium",
+        "multivitamin"
+      ],
       "text": {
         "en": "The US label of the antibiotic ciprofloxacin names a gap to calcium, iron, zinc and antacids with magnesium or aluminum: at least 2 hours before or 6 hours after them. Doxycycline is absorbed less well with iron and with antacids containing calcium, magnesium or aluminum.",
         "de": "Die US-Fachinformation des Antibiotikums Ciprofloxacin nennt einen Abstand zu Calcium, Eisen, Zink und Magensäuremitteln mit Magnesium oder Aluminium: mindestens 2 Stunden davor oder 6 Stunden danach. Doxycyclin wird mit Eisen und mit calcium-, magnesium- oder aluminiumhaltigen Mitteln gegen Magensäure schlechter aufgenommen."
@@ -31,6 +42,14 @@
     },
     {
       "id": "antibiotics_iron_multivitamin",
+      "compounds": [
+        "ciprofloxacin"
+      ],
+      "alongside": [
+        "iron",
+        "zinc",
+        "multivitamin"
+      ],
       "text": {
         "en": "Together with iron tablets or a multivitamin with zinc, less ciprofloxacin reached the blood: 5.4 and 11.3 µg·h/mL, instead of 14.5 and 15.7 without them.",
         "de": "Zusammen mit Eisentabletten oder einem Multivitamin mit Zink gelangte weniger Ciprofloxacin ins Blut: 5,4 und 11,3 µg·h/mL, statt 14,5 und 15,7 ohne sie."

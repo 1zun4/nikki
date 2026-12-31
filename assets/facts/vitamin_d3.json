@@ -6,6 +6,9 @@
   "facts": [
     {
       "id": "vitamin_d3_fat_peak",
+      "compounds": [
+        "vitamin d3"
+      ],
       "text": {
         "en": "After 50,000 IU with a meal containing fat, the peak of vitamin D3 in the blood was 32% higher than with a fat-free meal.",
         "de": "Nach 50.000 IE mit einer fetthaltigen Mahlzeit lag der Höchstwert von Vitamin D3 im Blut um 32 % höher als mit einer fettfreien."
@@ -49,6 +52,9 @@
     },
     {
       "id": "vitamin_d3_fat_25_oh_d",
+      "compounds": [
+        "vitamin d3"
+      ],
       "text": {
         "en": "7 and 14 days after 50,000 IU, 25(OH)D in the blood was higher if the dose came with a high-fat meal instead of a low-fat one: 53.7 against 33.7 nmol/L on day 14. Before the dose, the two groups had 42.7 and 36.4 nmol/L.",
         "de": "7 und 14 Tage nach 50.000 IE war 25(OH)D im Blut höher, wenn es zur Dosis eine fettreiche statt einer fettarmen Mahlzeit gab: 53,7 gegenüber 33,7 nmol/L am Tag 14. Vor der Dosis hatten die beiden Gruppen 42,7 und 36,4 nmol/L."
@@ -112,6 +118,9 @@
     },
     {
       "id": "vitamin_d3_units",
+      "compounds": [
+        "vitamin d3"
+      ],
       "text": {
         "en": "1 IU of vitamin D equals 0.025 µg, and 1 µg equals 40 IU. The same conversion applies to vitamin D2 (ergocalciferol) and vitamin D3 (cholecalciferol).",
         "de": "1 IE Vitamin D entspricht 0,025 µg, und 1 µg entspricht 40 IE. Dieselbe Umrechnung gilt für Vitamin D2 (Ergocalciferol) und Vitamin D3 (Cholecalciferol)."

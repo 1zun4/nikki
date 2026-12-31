@@ -6,6 +6,9 @@
   "facts": [
     {
       "id": "omega_3_fat_form",
+      "compounds": [
+        "omega-3"
+      ],
       "text": {
         "en": "From omega-3 as ethyl esters, 25 times as much EPA and DHA reached the blood with a high-fat meal as on an empty stomach. From omega-3 as phospholipids and free fatty acids it was 1.7 times as much.",
         "de": "Aus Omega-3 als Ethylester gelangte mit einer fettreichen Mahlzeit 25-mal so viel EPA und DHA ins Blut wie nüchtern. Aus Omega-3 als Phospholipide und freie Fettsäuren war es 1,7-mal so viel."
@@ -49,6 +52,9 @@
     },
     {
       "id": "omega_3_bleeding",
+      "compounds": [
+        "omega-3"
+      ],
       "text": {
         "en": "Bleeding was not significantly more frequent with omega-3 than without. With high doses of purified EPA it was, by 50%, or 0.6 percentage points.",
         "de": "Blutungen waren mit Omega-3 nicht signifikant häufiger als ohne. Mit hohen Dosen von reinem EPA waren sie es, um 50 % oder 0,6 Prozentpunkte."

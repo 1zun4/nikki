@@ -6,6 +6,9 @@
   "facts": [
     {
       "id": "vitamin_b2_dose_limit",
+      "compounds": [
+        "vitamin b2"
+      ],
       "text": {
         "en": "After single doses of 20, 40 and 60 mg of vitamin B2, at most 27 mg were absorbed from one dose.",
         "de": "Nach Einzeldosen von 20, 40 und 60 mg Vitamin B2 wurden aus einer Dosis höchstens 27 mg aufgenommen."
