@@ -18,6 +18,7 @@ class Incoming {
   final List<int> skippedLines;
   final String? appVersion;
   final DateTime? savedAt;
+  final bool onlyMissingDays;
 
   const Incoming({
     required this.rows,
@@ -25,6 +26,7 @@ class Incoming {
     this.skippedLines = const [],
     this.appVersion,
     this.savedAt,
+    this.onlyMissingDays = false,
   });
 }
 

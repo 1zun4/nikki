@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: mi fit and yazio",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 24, "cachedInput": 1829844, "cacheWrite": 206907, "output": 29713 },
+      "usd": 1.99
+    }
+  ]
+}

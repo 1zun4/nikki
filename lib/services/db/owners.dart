@@ -9,6 +9,7 @@ const _tables = [
   'blood_tests',
   'nikki_measurements',
   'nikki_site_groups',
+  'nikki_meals',
 ];
 
 const _shared = {'supply_items'};
