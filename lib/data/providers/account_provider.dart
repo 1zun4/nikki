@@ -13,6 +13,7 @@ import 'package:mona/services/server.dart';
 import 'package:sodium/sodium.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class AccountProvider extends ChangeNotifier {
   static const _key = 'account';
 
@@ -53,12 +54,17 @@ class AccountProvider extends ChangeNotifier {
   Future<void> _load() async {
     try {
       final stored = await _storage.read(key: _key);
-      if (stored != null) _account = Account.fromJson(jsonDecode(stored));
-    } on Exception {
+      if (stored != null) {
+        final decoded = jsonDecode(stored);
+        if (decoded is! Map<String, dynamic>) throw const FormatException();
+        _account = Account.fromJson(decoded);
+      }
+    } on Object {
       _isUnreadable = true;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
-    _isLoading = false;
-    notifyListeners();
   }
 
   Future<AccountSecret> newSecret() async =>
@@ -123,6 +129,10 @@ class AccountProvider extends ChangeNotifier {
 
   Future<void> _signIn(AccountSecret secret, String deviceName,
       Future<SignedIn> Function(SigningKey) signIn) async {
+    if (_isUnreadable) {
+      await _storage.deleteAll(
+          aOptions: const AndroidOptions(resetOnError: true));
+    }
     final address = server.address;
     final signedIn = await _withKey(secret, signIn);
     final account = Account(
@@ -133,10 +143,6 @@ class AccountProvider extends ChangeNotifier {
       deviceName: deviceName,
       secret: secret,
     );
-    if (_isUnreadable) {
-      await _storage.deleteAll(
-          aOptions: const AndroidOptions(resetOnError: true));
-    }
     await _storage.write(key: _key, value: jsonEncode(account));
     _account = account;
     _isUnreadable = false;

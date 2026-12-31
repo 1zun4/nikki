@@ -672,6 +672,9 @@ class TranslationsDe extends Translations
   @override
   String get accountOff => 'Aus. Nikki funktioniert auch ohne.';
   @override
+  String get accountUnreadable =>
+      'Schlüssel nicht lesbar. Melde dich wieder an.';
+  @override
   String get browserMayUseTheDiary =>
       'Darf nur das Tagebuch lesen und schreiben';
   @override
@@ -742,6 +745,8 @@ class TranslationsDe extends Translations
   String quoteCompared({required Object service, required Object date}) =>
       'Zitat mit ${service} verglichen, ${date}';
   @override
+  String get screenLockHint => 'Bestätige deine Bildschirmsperre';
+  @override
   String get screenLockReason => 'Entsperre, um dein Konto zu ändern';
   @override
   String get screenLockTitle => 'Bist du es?';
@@ -752,6 +757,9 @@ class TranslationsDe extends Translations
   @override
   String get serverAddressInvalid =>
       'Gib eine Adresse wie nikki.example.org ein';
+  @override
+  String get serverAddressNoUmlauts =>
+      'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt';
   @override
   String serverFailed({required Object server}) =>
       '${server} konnte das nicht tun. Versuch es später noch einmal.';
@@ -1374,6 +1382,7 @@ extension on TranslationsDe {
       'accountIntroduction' =>
         'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.',
       'accountOff' => 'Aus. Nikki funktioniert auch ohne.',
+      'accountUnreadable' => 'Schlüssel nicht lesbar. Melde dich wieder an.',
       'browserMayUseTheDiary' => 'Darf nur das Tagebuch lesen und schreiben',
       'copyWords' => 'Kopieren',
       'createAccount' => 'Konto anlegen',
@@ -1413,11 +1422,14 @@ extension on TranslationsDe {
           'Zitat von Hand geprüft, ${date}',
       'quoteCompared' => ({required Object service, required Object date}) =>
           'Zitat mit ${service} verglichen, ${date}',
+      'screenLockHint' => 'Bestätige deine Bildschirmsperre',
       'screenLockReason' => 'Entsperre, um dein Konto zu ändern',
       'screenLockTitle' => 'Bist du es?',
       'server' => 'Server',
       'serverAddress' => 'Adresse des Servers',
       'serverAddressInvalid' => 'Gib eine Adresse wie nikki.example.org ein',
+      'serverAddressNoUmlauts' =>
+        'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt',
       'serverFailed' => ({required Object server}) =>
           '${server} konnte das nicht tun. Versuch es später noch einmal.',
       'serverIsNotNikki' => ({required Object server}) =>

@@ -13,11 +13,18 @@ class ServerAddressDialog extends StatefulWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _ServerAddressDialogState extends State<ServerAddressDialog> {
   late final _controller =
       TextEditingController(text: widget.address.toString());
 
   Uri? get _address => Server.addressIn(_controller.text);
+
+  String? get _errorText {
+    if (_address != null) return null;
+    if (Server.hasNonAscii(_controller.text)) return t.serverAddressNoUmlauts;
+    return t.serverAddressInvalid;
+  }
 
   void _submit() {
     final address = _address;
@@ -33,6 +40,7 @@ class _ServerAddressDialogState extends State<ServerAddressDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true,
       title: Text(t.serverAddress),
       content: TextField(
         key: const ValueKey('serverAddressField'),
@@ -41,7 +49,7 @@ class _ServerAddressDialogState extends State<ServerAddressDialog> {
         autocorrect: false,
         keyboardType: TextInputType.url,
         decoration: InputDecoration(
-          errorText: _address == null ? t.serverAddressInvalid : null,
+          errorText: _errorText,
           errorMaxLines: 2,
         ),
         onChanged: (_) => setState(() {}),

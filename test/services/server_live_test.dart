@@ -33,6 +33,7 @@ class _Recorder extends http.BaseClient {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   test('an account from invitation to deletion', () async {
     final sodium = await SodiumInit.init();
@@ -85,7 +86,7 @@ void main() {
 
     final kept = AccountSecret.random(sodium);
     final keptKey = kept.signingKey(sodium);
-    await server.createAccount(keptKey,
+    final keptSession = await server.createAccount(keptKey,
         deviceName: 'Phone', invitation: second);
 
     if (_traces case final folder?) {
@@ -93,9 +94,15 @@ void main() {
           .writeAsStringSync(recorder.traffic.toString());
       File('$folder/public.txt')
           .writeAsStringSync(_spellings(keptKey.publicKey).join('\n'));
+      File('$folder/tokens.txt').writeAsStringSync([
+        phone.token,
+        tablet.token,
+        keptSession.token,
+      ].join('\n'));
       File('$folder/secrets.txt').writeAsStringSync([
         for (final secret in [secret, kept]) ...[
           ..._spellings(secret.bytes),
+          ..._spellings(_signingSeed(sodium, secret)),
           ..._spellings(secret.dataKey(sodium).extractBytes()),
           for (var i = 0; i < 23; i++) secret.words.skip(i).take(2).join(' '),
         ]
@@ -129,6 +136,22 @@ class _OtherHost extends http.BaseClient {
           request.method, Uri.parse(_address!).replace(path: request.url.path))
         ..headers.addAll(request.headers)
         ..body = (request as http.Request).body);
+}
+
+/// @agent gemini-4-neon
+Uint8List _signingSeed(Sodium sodium, AccountSecret secret) {
+  final master = sodium.secureCopy(secret.bytes);
+  try {
+    final seed = sodium.crypto.kdfHkdfSha256
+        .expand(masterKey: master, context: 'nikki sign-in', outLen: 32);
+    try {
+      return seed.extractBytes();
+    } finally {
+      seed.dispose();
+    }
+  } finally {
+    master.dispose();
+  }
 }
 
 /// @agent claude-opus-5-6

@@ -83,7 +83,7 @@ class _AccountPageState extends State<AccountPage> {
         return isSignedIn ? t.signedIn : null;
       });
 
-  Future<void> _endSession(Session session) async {
+  Future<bool> _endSession(Session session) async {
     final confirmed = await Dialogs.confirmDeleteDialog(
       context: context,
       title: t.signOutDevice(name: session.name),
@@ -93,11 +93,13 @@ class _AccountPageState extends State<AccountPage> {
       },
       confirm: t.signOut,
     );
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true || !mounted) return false;
+    var ended = false;
     await _run(() async {
-      await _provider.endSession(session);
+      ended = await _provider.endSession(session);
       return null;
     });
+    return ended;
   }
 
   Future<void> _signOut() async {

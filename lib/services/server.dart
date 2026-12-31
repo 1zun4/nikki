@@ -32,19 +32,28 @@ enum ServerProblem implements Exception {
 typedef SignedIn = ({String account, String session, String token});
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class Server {
+  static final _nonAscii = RegExp(r'[^\x00-\x7F]');
+  static final _dnsLabel = RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$');
+  static final _hasLetter = RegExp(r'[a-z]');
+
   final Uri address;
   final http.Client _client;
 
   Server(this.address, {http.Client? client})
       : _client = client ?? http.Client();
 
+  static bool hasNonAscii(String text) => _nonAscii.hasMatch(text.trim());
+
   static Uri? addressIn(String text, {bool allowHttp = kDebugMode}) {
     final typed = text.trim();
+    if (typed.isEmpty || _nonAscii.hasMatch(typed)) return null;
     final uri = Uri.tryParse(typed.contains('://') ? typed : 'https://$typed');
     if (uri == null ||
         !(uri.isScheme('https') || allowHttp && uri.isScheme('http')) ||
-        !RegExp(r'^[a-z0-9.:-]+$').hasMatch(uri.host) ||
+        !_isValidHost(uri.host) ||
+        (uri.hasPort && (uri.port < 1 || uri.port > 65535)) ||
         uri.userInfo.isNotEmpty ||
         !{'', '/'}.contains(uri.path) ||
         uri.hasQuery ||
@@ -52,6 +61,26 @@ class Server {
       return null;
     }
     return Uri(scheme: uri.scheme, host: uri.host, port: uri.port);
+  }
+
+  static bool _isValidHost(String host) {
+    if (host.isEmpty || host.length > 253) return false;
+    if (host.contains(':')) {
+      try {
+        Uri.parseIPv6Address(host);
+        return true;
+      } on FormatException {
+        return false;
+      }
+    }
+    try {
+      Uri.parseIPv4Address(host);
+      return true;
+    } on FormatException {
+      final labels = host.split('.');
+      return labels.every(_dnsLabel.hasMatch) &&
+          _hasLetter.hasMatch(labels.last);
+    }
   }
 
   Future<SignUp> signUp() async => switch (await _send('GET', '/server')) {
@@ -80,11 +109,16 @@ class Server {
     final sessions =
         await _send('GET', '/sessions', authorization: 'Bearer $token');
     if (sessions is! List) throw ServerProblem.notNikki;
-    return sessions.cast<Map<String, dynamic>>().map(Session.fromJson).toList();
+    return [
+      for (final item in sessions)
+        Session.tryFromJson(item) ?? (throw ServerProblem.notNikki),
+    ];
   }
 
-  Future<void> endSession(SigningKey key, String id) =>
-      _signed(key, 'DELETE', '/sessions/$id');
+  Future<void> endSession(SigningKey key, String id) {
+    if (!Session.isUuid(id)) throw ServerProblem.notNikki;
+    return _signed(key, 'DELETE', '/sessions/${Uri.encodeComponent(id)}');
+  }
 
   Future<void> deleteAccount(SigningKey key) =>
       _signed(key, 'DELETE', '/account');
@@ -96,7 +130,8 @@ class Server {
           'account': final String account,
           'session': final String session,
           'token': final String token,
-        } =>
+        }
+            when Session.isUuid(session) =>
           (account: account, session: session, token: token),
         _ => throw ServerProblem.notNikki,
       };
@@ -142,6 +177,7 @@ class Server {
 
   Object? _answer(http.Response response) {
     if (response.statusCode == 204) return null;
+    if (response.statusCode == 429) throw ServerProblem.tooManyRequests;
     final Object? answer;
     try {
       answer = jsonDecode(utf8.decode(response.bodyBytes));

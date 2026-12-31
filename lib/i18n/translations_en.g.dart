@@ -1014,6 +1014,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Off. Nikki works without one.'
   String get accountOff => 'Off. Nikki works without one.';
 
+  /// en: 'Key can't be read. Sign in again.'
+  String get accountUnreadable => 'Key can\'t be read. Sign in again.';
+
   /// en: 'May only read and write the diary'
   String get browserMayUseTheDiary => 'May only read and write the diary';
 
@@ -1111,6 +1114,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String quoteCompared({required Object service, required Object date}) =>
       'Quote compared with ${service}, ${date}';
 
+  /// en: 'Confirm your screen lock'
+  String get screenLockHint => 'Confirm your screen lock';
+
   /// en: 'Unlock to change your account'
   String get screenLockReason => 'Unlock to change your account';
 
@@ -1125,6 +1131,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Enter an address like nikki.example.org'
   String get serverAddressInvalid => 'Enter an address like nikki.example.org';
+
+  /// en: 'Addresses with umlauts or special letters are not supported'
+  String get serverAddressNoUmlauts =>
+      'Addresses with umlauts or special letters are not supported';
 
   /// en: '{server} could not do that. Try again later.'
   String serverFailed({required Object server}) =>
@@ -1831,6 +1841,7 @@ extension on Translations {
       'accountIntroduction' =>
         'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.',
       'accountOff' => 'Off. Nikki works without one.',
+      'accountUnreadable' => 'Key can\'t be read. Sign in again.',
       'browserMayUseTheDiary' => 'May only read and write the diary',
       'copyWords' => 'Copy',
       'createAccount' => 'Create an account',
@@ -1869,11 +1880,14 @@ extension on Translations {
           'Quote checked by hand, ${date}',
       'quoteCompared' => ({required Object service, required Object date}) =>
           'Quote compared with ${service}, ${date}',
+      'screenLockHint' => 'Confirm your screen lock',
       'screenLockReason' => 'Unlock to change your account',
       'screenLockTitle' => 'Is it you?',
       'server' => 'Server',
       'serverAddress' => 'Server address',
       'serverAddressInvalid' => 'Enter an address like nikki.example.org',
+      'serverAddressNoUmlauts' =>
+        'Addresses with umlauts or special letters are not supported',
       'serverFailed' => ({required Object server}) =>
           '${server} could not do that. Try again later.',
       'serverIsNotNikki' => ({required Object server}) =>

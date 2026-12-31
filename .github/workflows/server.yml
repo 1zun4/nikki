@@ -6,14 +6,18 @@ on:
     paths:
       - server/**
       - lib/data/model/account_secret.dart
+      - lib/data/model/session.dart
       - lib/services/server.dart
+      - pubspec.lock
       - test/services/server_live_test.dart
       - .github/workflows/server.yml
   pull_request:
     paths:
       - server/**
       - lib/data/model/account_secret.dart
+      - lib/data/model/session.dart
       - lib/services/server.dart
+      - pubspec.lock
       - test/services/server_live_test.dart
       - .github/workflows/server.yml
 

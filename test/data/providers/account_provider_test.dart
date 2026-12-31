@@ -72,14 +72,33 @@ class _LostKeystore extends FlutterSecureStorage {
   }
 }
 
+/// @agent gemini-4-neon
+class _FailingDeleteStorage extends _LostKeystore {
+  @override
+  Future<void> deleteAll({
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    throw PlatformException(code: 'cannot reset');
+  }
+}
+
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
+  const sessionId = '11111111-1111-4111-8111-111111111111';
+  const otherId = '22222222-2222-4222-8222-222222222222';
+
   late PreferencesService preferences;
   late _Lock lock;
   late List<String> asked;
   late Map<String, (int, Object?)> answers;
 
-  final signedIn = {'account': 'a', 'session': 's', 'token': 't'};
+  final signedIn = {'account': 'a', 'session': sessionId, 'token': 't'};
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -92,8 +111,8 @@ void main() {
       'POST /accounts': (201, signedIn),
       'POST /sessions': (201, signedIn),
       'DELETE /account': (204, null),
-      'DELETE /sessions/s': (204, null),
-      'DELETE /sessions/other': (204, null),
+      'DELETE /sessions/$sessionId': (204, null),
+      'DELETE /sessions/$otherId': (204, null),
     };
   });
 
@@ -148,10 +167,11 @@ void main() {
     final account = (await provider()).account!;
 
     expect(account.secret.bytes, secret.bytes);
-    expect((account.id, account.session, account.token), ('a', 's', 't'));
+    expect((account.id, account.session, account.token), ('a', sessionId, 't'));
     expect(account.deviceName, 'Phone');
     expect((await secureStorage.readAll()).keys, ['account']);
     expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
+    expect(secureStorage.aOptions.toMap()['resetOnError'], 'false');
   });
 
   test('creating again after a lost answer signs in', () async {
@@ -226,11 +246,35 @@ void main() {
     expect(ended.account!.secret.bytes, secret.bytes);
   });
 
+  test('malformed storage content ends as unreadable without hanging',
+      () async {
+    for (final broken in ['[]', '{}', '"text"', 'not json']) {
+      FlutterSecureStorage.setMockInitialValues({'account': broken});
+      final loaded = await provider();
+      expect(loaded.isLoading, isFalse);
+      expect(loaded.isUnreadable, isTrue);
+      expect(loaded.hasAccount, isTrue);
+      expect(loaded.account, isNull);
+    }
+  });
+
+  test('storage is reset before asking the server when unreadable', () async {
+    final storage = _FailingDeleteStorage();
+    final broken = await provider(storage: storage);
+    expect(broken.isUnreadable, isTrue);
+
+    await expectLater(
+      broken.create(await broken.newSecret(), deviceName: 'Phone'),
+      throwsA(isA<PlatformException>()),
+    );
+    expect(asked, isEmpty);
+  });
+
   test('nothing ends without the screen lock', () async {
     final locked = await signedInProvider();
     lock.opens = false;
 
-    expect(await locked.endSession(session('other')), isFalse);
+    expect(await locked.endSession(session(otherId)), isFalse);
     expect(await locked.signOut(), isFalse);
     expect(await locked.signOut(tellServer: false), isFalse);
     expect(await locked.delete(), isFalse);
@@ -242,16 +286,16 @@ void main() {
   test('ending another session leaves this phone signed in', () async {
     final phone = await signedInProvider();
 
-    expect(await phone.endSession(session('other')), isTrue);
+    expect(await phone.endSession(session(otherId)), isTrue);
 
-    expect(asked, ['DELETE /sessions/other']);
+    expect(asked, ['DELETE /sessions/$otherId']);
     expect(phone.account, isNotNull);
   });
 
   for (final (name, purpose, leave) in [
     (
       'signing out',
-      'DELETE /sessions/s',
+      'DELETE /sessions/$sessionId',
       (AccountProvider provider) => provider.signOut()
     ),
     (
@@ -317,7 +361,7 @@ void main() {
 
     await watched.create(secret, deviceName: 'Phone');
     await watched.signInAgain();
-    await watched.endSession(session('other'));
+    await watched.endSession(session(otherId));
     await watched.delete();
 
     final traffic = sent.toString();

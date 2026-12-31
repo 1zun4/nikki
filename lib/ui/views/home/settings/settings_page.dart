@@ -355,20 +355,23 @@ class _SettingsPageState extends State<SettingsPage>
                   );
                 },
               ),
-              TappableListTile(
-                key: const ValueKey('settingsAccountTile'),
-                title: t.account,
-                subtitle: context
-                        .watch<AccountProvider>()
-                        .account
-                        ?.server
-                        .authority ??
-                    t.accountOff,
-                trailing: const Icon(Symbols.chevron_right_rounded),
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                        builder: (context) => const AccountPage()),
+              Builder(
+                builder: (context) {
+                  final accountProvider = context.watch<AccountProvider>();
+                  return TappableListTile(
+                    key: const ValueKey('settingsAccountTile'),
+                    title: t.account,
+                    subtitle: accountProvider.isUnreadable
+                        ? t.accountUnreadable
+                        : accountProvider.account?.server.authority ??
+                            t.accountOff,
+                    trailing: const Icon(Symbols.chevron_right_rounded),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                            builder: (context) => const AccountPage()),
+                      );
+                    },
                   );
                 },
               ),

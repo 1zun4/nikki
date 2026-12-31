@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
+import 'package:fake_async/fake_async.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -9,7 +11,11 @@ import 'package:mona/data/model/session.dart';
 import 'package:mona/services/server.dart';
 import 'package:sodium/sodium.dart';
 
+const _session1 = '11111111-1111-4111-8111-111111111111';
+const _session2 = '22222222-2222-4222-8222-222222222222';
+
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   late Sodium sodium;
   late SigningKey key;
@@ -32,9 +38,20 @@ void main() {
       ('nikki.example.org:8443', 'https://nikki.example.org:8443'),
       ('https://nikki.example.org:443', 'https://nikki.example.org'),
       ('192.168.1.2:8080', 'https://192.168.1.2:8080'),
+      ('[::1]:8080', 'https://[::1]:8080'),
+      ('nikki.example.org:65535', 'https://nikki.example.org:65535'),
       ('', null),
       ('https://', null),
       ('my server', null),
+      ('.', null),
+      ('..', null),
+      ('---', null),
+      ('a..b', null),
+      ('-bad-.example.org', null),
+      ('1.2.3.999', null),
+      ('nikki.example.org:0', null),
+      ('nikki.example.org:99999', null),
+      ('bücher.example.org', null),
       ('http://nikki.example.org', null),
       ('ftp://nikki.example.org', null),
       ('https://nikki.example.org/path', null),
@@ -50,6 +67,12 @@ void main() {
     test('only a debug build talks without encryption', () {
       const address = 'http://10.0.2.2:8080';
       expect(Server.addressIn(address, allowHttp: true).toString(), address);
+      expect(Server.addressIn(address) != null, kDebugMode);
+    });
+
+    test('umlauts are detected for a clear message', () {
+      expect(Server.hasNonAscii('bücher.example.org'), isTrue);
+      expect(Server.hasNonAscii('nikki.example.org'), isFalse);
     });
   });
 
@@ -60,13 +83,13 @@ void main() {
       return request.url.path == '/nonces'
           ? http.Response('{"nonce": "AbC-_1"}', 201)
           : http.Response(
-              '{"account": "a", "session": "s", "token": "t"}', 201);
+              '{"account": "a", "session": "$_session1", "token": "t"}', 201);
     });
 
     final signedIn =
         await server.createAccount(key, deviceName: 'Händi', invitation: 'X');
 
-    expect(signedIn, (account: 'a', session: 's', token: 't'));
+    expect(signedIn, (account: 'a', session: _session1, token: 't'));
     final request = requests.last;
     expect(request.method, 'POST');
     expect(jsonDecode(request.body), {'name': 'Händi', 'invitation': 'X'});
@@ -93,14 +116,14 @@ void main() {
       return http.Response.bytes(
           utf8.encode(jsonEncode([
             {
-              'id': '1',
+              'id': _session1,
               'name': 'Händi',
               'kind': 'phone',
               'createdAt': '2026-12-30T10:00:00Z',
               'lastUsedAt': '2026-12-31T11:22:33Z',
             },
             {
-              'id': '2',
+              'id': _session2,
               'name': 'Firefox',
               'kind': 'browser',
               'createdAt': '2026-12-30T10:00:00Z',
@@ -114,10 +137,58 @@ void main() {
 
     expect(
         sessions.map((session) => (session.id, session.name, session.kind)), [
-      ('1', 'Händi', SessionKind.phone),
-      ('2', 'Firefox', SessionKind.browser),
+      (_session1, 'Händi', SessionKind.phone),
+      (_session2, 'Firefox', SessionKind.browser),
     ]);
     expect(sessions.first.lastUsedAt, DateTime.utc(2026, 12, 31, 11, 22, 33));
+  });
+
+  test('malformed sessions and non-uuid ids are refused as not nikki',
+      () async {
+    for (final body in [
+      '[123]',
+      jsonEncode([
+        {
+          'id': '../account',
+          'name': 'Phone',
+          'kind': 'phone',
+          'lastUsedAt': '2026-12-31T11:22:33Z',
+        }
+      ]),
+      jsonEncode([
+        {
+          'id': _session1,
+          'name': 'Phone',
+          'kind': 'tablet',
+          'lastUsedAt': '2026-12-31T11:22:33Z',
+        }
+      ]),
+      jsonEncode([
+        {
+          'id': _session1,
+          'name': 'Phone',
+          'kind': 'phone',
+          'lastUsedAt': 'not-a-date',
+        }
+      ]),
+    ]) {
+      final server = answering((_) => http.Response(body, 200));
+      await expectLater(
+          server.sessions('token'), throwsA(ServerProblem.notNikki));
+    }
+
+    var called = 0;
+    final server = answering((_) {
+      called++;
+      return http.Response('', 204);
+    });
+    for (final badId in ['../account', 'abc\nPOST /account', '1']) {
+      await expectLater(
+        () => server.endSession(key, badId),
+        throwsA(ServerProblem.notNikki),
+      );
+    }
+    expect(called, 0);
   });
 
   group('problems', () {
@@ -127,6 +198,13 @@ void main() {
       (404, '{"code": "unknown_account"}', ServerProblem.unknownAccount),
       (409, '{"code": "account_exists"}', ServerProblem.accountExists),
       (429, '{"code": "too_many_requests"}', ServerProblem.tooManyRequests),
+      (
+        429,
+        '<html>429 Too Many Requests</html>',
+        ServerProblem.tooManyRequests
+      ),
+      (429, '{"error": "slow down"}', ServerProblem.tooManyRequests),
+      (429, '', ServerProblem.tooManyRequests),
       (418, '{"code": "something_new"}', ServerProblem.failed),
       (500, '{"code": "database"}', ServerProblem.failed),
       (500, '[]', ServerProblem.failed),
@@ -147,6 +225,24 @@ void main() {
     test('a dead line is unreachable', () {
       final server = answering((_) => throw http.ClientException('dead'));
       expect(server.signUp(), throwsA(ServerProblem.unreachable));
+    });
+
+    test('a hanging server times out after 20 seconds', () {
+      fakeAsync((async) {
+        final server = Server(
+          Uri.parse('https://nikki.example.org'),
+          client: MockClient((_) => Completer<http.Response>().future),
+        );
+        Object? caught;
+        server.signUp().catchError((Object error) {
+          caught = error;
+          return SignUp.closed;
+        });
+        async.elapse(const Duration(seconds: 19));
+        expect(caught, isNull);
+        async.elapse(const Duration(seconds: 2));
+        expect(caught, ServerProblem.unreachable);
+      });
     });
   });
 }

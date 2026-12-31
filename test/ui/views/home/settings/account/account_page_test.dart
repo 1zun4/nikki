@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,15 +7,28 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:mockito/mockito.dart';
 import 'package:mona/data/model/account_secret.dart';
 import 'package:mona/data/providers/account_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/device_privacy.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/screen_lock.dart';
 import 'package:mona/ui/views/home/settings/account/account_page.dart';
+import 'package:mona/ui/views/home/settings/account/server_address_dialog.dart';
+import 'package:mona/ui/views/home/settings/account/words_page.dart';
+import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
+import 'package:mona/ui/views/home/settings/settings_page.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sodium/sodium.dart';
+
+import '../../../../../mocks/mocks.mocks.dart';
+
+const _phoneId = '11111111-1111-4111-8111-111111111111';
+const _browserId = '22222222-2222-4222-8222-222222222222';
+const _otherPhoneId = '33333333-3333-4333-8333-333333333333';
 
 /// @agent claude-opus-5-6
 class _OpenLock extends ScreenLock {
@@ -36,7 +50,7 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     LocaleSettings.setLocaleSync(AppLocale.en);
     requests = [];
-    final signedIn = {'account': 'a', 'session': 's', 'token': 't'};
+    final signedIn = {'account': 'a', 'session': _phoneId, 'token': 't'};
     answers = {
       '/server': (200, {'signUp': 'invite'}),
       '/nonces': (201, {'nonce': 'AAAA'}),
@@ -45,8 +59,8 @@ void main() {
         200,
         [
           for (final (id, name, kind) in [
-            ('s', 'Pixel 8', 'phone'),
-            ('b', 'Firefox', 'browser'),
+            (_phoneId, 'Pixel 8', 'phone'),
+            (_browserId, 'Firefox', 'browser'),
           ])
             {
               'id': id,
@@ -216,7 +230,7 @@ void main() {
         'account': jsonEncode({
           'server': 'https://nikki.example.org',
           'id': 'a',
-          'session': 's',
+          'session': _phoneId,
           'token': 't',
           'deviceName': 'Pixel 8',
           'secret': base64.encode(Uint8List(32)),
@@ -295,11 +309,13 @@ void main() {
             lock: _OpenLock(),
             client: MockClient((request) async {
               requests.add(request);
-              final (status, body) =
-                  request.method == 'POST' && request.url.path == '/sessions'
-                      ? (201, {'account': 'a', 'session': 's', 'token': 't'})
-                      : answers[request.url.path] ??
-                          (throw http.ClientException('offline'));
+              final (
+                status,
+                body
+              ) = request.method == 'POST' && request.url.path == '/sessions'
+                  ? (201, {'account': 'a', 'session': _phoneId, 'token': 't'})
+                  : answers[request.url.path] ??
+                      (throw http.ClientException('offline'));
               return http.Response(
                   body == null ? '' : jsonEncode(body), status);
             }),
@@ -322,5 +338,280 @@ void main() {
     final scrollable = tester.state<ScrollableState>(find.byType(Scrollable));
     expect(scrollable.position.pixels, 0);
     expect(find.text('Pixel 8').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets(
+      'words pages guard the screen and copy uses the sensitive channel',
+      (tester) async {
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(DevicePrivacy.channel, (call) async {
+      calls.add(call);
+      return null;
+    });
+    addTearDown(() => TestDefaultBinaryMessengerBinding
+        .instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(DevicePrivacy.channel, null));
+
+    await open(tester);
+    await tap(tester, 'createAccount');
+    await enter(tester, 'invitation', 'ABCD');
+    await tap(tester, 'newAccountNext');
+
+    expect(calls.map((c) => c.method), ['acquireSecure']);
+    final words = [
+      for (var number = 1; number <= 24; number++)
+        tester.widget<Text>(find.byKey(ValueKey('word_$number'))).data!
+    ].join(' ');
+    await tester.ensureVisible(find.byKey(const ValueKey('copyWords')));
+    await tester.pumpAndSettle();
+    await tap(tester, 'copyWords');
+    expect(
+      calls.any((c) => c.method == 'copySensitive' && c.arguments == words),
+      isTrue,
+    );
+
+    await tap(tester, 'wordsNext');
+    expect(calls.where((c) => c.method == 'acquireSecure'), hasLength(2));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(calls.where((c) => c.method == 'releaseSecure'), hasLength(2));
+  });
+
+  testWidgets(
+      'typing the 24th word does not flash unknown and umlauts stay flagged',
+      (tester) async {
+    await open(tester);
+    await tap(tester, 'signInWithWords');
+    final words = AccountSecret.random(sodium).words;
+
+    await enter(tester, 'wordsField', '${words.take(23).join(' ')} u');
+    expect(find.text(t.wordUnknown(word: 'u')), findsNothing);
+
+    await enter(tester, 'wordsField', '${words.take(23).join(' ')} u ');
+    expect(find.text(t.wordUnknown(word: 'u')), findsOneWidget);
+
+    await enter(tester, 'wordsField', 'ähead ');
+    expect(find.text(t.wordUnknown(word: 'ähead')), findsOneWidget);
+  });
+
+  testWidgets('cannot go back or close while a request is running',
+      (tester) async {
+    final completer = Completer<http.Response>();
+    final preferences = await PreferencesService.init();
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: preferences),
+        ChangeNotifierProvider(
+          create: (_) => AccountProvider(
+            preferences,
+            lock: _OpenLock(),
+            client: MockClient((request) {
+              if (request.url.path == '/accounts') return completer.future;
+              final (status, body) = answers[request.url.path]!;
+              return Future.value(http.Response(jsonEncode(body), status));
+            }),
+          ),
+        ),
+      ],
+      child: const MaterialApp(home: AccountPage()),
+    ));
+    await tester.pumpAndSettle();
+
+    await tap(tester, 'createAccount');
+    await enter(tester, 'invitation', 'ABCD');
+    await tap(tester, 'newAccountNext');
+    final words = [
+      for (var number = 1; number <= 24; number++)
+        tester.widget<Text>(find.byKey(ValueKey('word_$number'))).data!
+    ].join(' ');
+    await tap(tester, 'wordsNext');
+    await enter(tester, 'wordsField', words);
+
+    await tester.tap(find.byKey(const ValueKey('enterWordsSubmit')));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pageBack();
+    await tester.pump();
+    expect(find.text(t.enterWords), findsOneWidget);
+
+    completer.complete(http.Response(
+        jsonEncode({'account': 'a', 'session': _phoneId, 'token': 't'}), 201));
+    await tester.pumpAndSettle();
+    expect(find.text(t.accountCreated), findsOneWidget);
+  });
+
+  testWidgets('narrow words page uses one column and dialog scrolls',
+      (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final secret = AccountSecret(
+        Uint8List.fromList([for (var byte = 0; byte < 32; byte++) byte]));
+
+    await tester.pumpWidget(MaterialApp(
+      home: MediaQuery(
+        data: const MediaQueryData(
+          size: Size(320, 568),
+          textScaler: TextScaler.linear(2.0),
+        ),
+        child: WordsPage(secret: secret, deviceName: 'Phone'),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byKey(const ValueKey('word_1'))).width,
+        greaterThan(100));
+
+    tester.view.physicalSize = const Size(568, 320);
+    await tester.pumpWidget(MaterialApp(
+      home: MediaQuery(
+        data: const MediaQueryData(
+          size: Size(568, 320),
+          textScaler: TextScaler.linear(2.0),
+        ),
+        child: Scaffold(
+          body: ServerAddressDialog(
+              address: Uri.parse('https://nikki.example.org')),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await enter(tester, 'serverAddressField', 'bücher.example.org');
+    expect(find.text(t.serverAddressNoUmlauts), findsOneWidget);
+  });
+
+  testWidgets(
+      'devices use id keys, do not refetch on cancel and label sign-out',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
+    try {
+      answers['/sessions'] = (
+        200,
+        [
+          {
+            'id': _phoneId,
+            'name': 'Android phone',
+            'kind': 'phone',
+            'lastUsedAt': '2026-12-31T12:00:00Z',
+          },
+          {
+            'id': _otherPhoneId,
+            'name': 'Android phone',
+            'kind': 'phone',
+            'lastUsedAt': '2026-12-31T12:00:00Z',
+          },
+        ]
+      );
+      FlutterSecureStorage.setMockInitialValues({
+        'account': jsonEncode({
+          'server': 'https://nikki.example.org',
+          'id': 'a',
+          'session': _phoneId,
+          'token': 't',
+          'deviceName': 'Android phone',
+          'secret': base64.encode(Uint8List(32)),
+        }),
+      });
+      await open(tester);
+
+      expect(find.byKey(const ValueKey('device_$_phoneId')), findsOneWidget);
+      expect(
+          find.byKey(const ValueKey('device_$_otherPhoneId')), findsOneWidget);
+      expect(find.byTooltip(t.signOut), findsOneWidget);
+      expect(
+        tester
+            .getSemantics(find.byKey(const ValueKey('device_$_otherPhoneId')))
+            .label,
+        contains(t.signOut),
+      );
+
+      final initialFetches =
+          requests.where((r) => r.url.path == '/sessions').length;
+      await tester.tap(find.byKey(const ValueKey('device_$_otherPhoneId')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.cancel));
+      await tester.pumpAndSettle();
+      expect(
+        requests.where((r) => r.url.path == '/sessions').length,
+        initialFetches,
+      );
+    } finally {
+      semantics.dispose();
+    }
+  });
+
+  testWidgets('settings shows unreadable key and secret hides demo mode',
+      (tester) async {
+    FlutterSecureStorage.setMockInitialValues({'account': '[]'});
+    final preferences = await PreferencesService.init();
+    final schedules = MockMedicationScheduleProvider();
+    when(schedules.isLoading).thenReturn(false);
+    when(schedules.schedules).thenReturn([]);
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: preferences),
+        ChangeNotifierProvider<MedicationScheduleProvider>.value(
+            value: schedules),
+        ChangeNotifierProvider(
+          create: (_) => AccountProvider(
+            preferences,
+            lock: _OpenLock(),
+            client: MockClient((_) async => http.Response('', 204)),
+          ),
+        ),
+      ],
+      child: const MaterialApp(home: SettingsPage()),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.accountUnreadable), findsOneWidget);
+    expect(find.text(t.accountOff), findsNothing);
+
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: preferences),
+        ChangeNotifierProvider(
+          create: (_) => AccountProvider(
+            preferences,
+            lock: _OpenLock(),
+            client: MockClient((_) async => http.Response('', 204)),
+          ),
+        ),
+      ],
+      child: const MaterialApp(home: SecretSettingsPage()),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Demo mode'), findsNothing);
+
+    FlutterSecureStorage.setMockInitialValues({});
+    await tester.pumpWidget(MultiProvider(
+      key: const ValueKey('signedOutSecret'),
+      providers: [
+        ChangeNotifierProvider.value(value: preferences),
+        ChangeNotifierProvider(
+          create: (_) => AccountProvider(
+            preferences,
+            lock: _OpenLock(),
+            client: MockClient((_) async => http.Response('', 204)),
+          ),
+        ),
+      ],
+      child: const MaterialApp(home: SecretSettingsPage()),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Demo mode'), findsOneWidget);
   });
 }

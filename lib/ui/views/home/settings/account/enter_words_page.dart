@@ -4,6 +4,7 @@ import 'package:mona/data/model/account_secret.dart';
 import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/i18n/helpers/server_problem_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/device_privacy.dart';
 import 'package:mona/services/server.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -30,11 +31,18 @@ class EnterWordsPage extends StatefulWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _EnterWordsPageState extends State<EnterWordsPage> {
   final _wordsController = TextEditingController();
   late final _nameController =
       TextEditingController(text: widget.deviceName ?? t.deviceNameDefault);
   bool _isBusy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    DevicePrivacy.acquireSecure();
+  }
 
   bool get _isNew => widget.newSecret != null;
 
@@ -44,14 +52,17 @@ class _EnterWordsPageState extends State<EnterWordsPage> {
 
   String? get _wordsError {
     final words = _words;
-    final isTyping = RegExp(r'[a-z]$', caseSensitive: false)
-            .hasMatch(_wordsController.text) &&
-        words.length < AccountSecret.wordCount;
+    final endsWithLetter =
+        RegExp(r'\p{L}$', unicode: true).hasMatch(_wordsController.text);
+    final isTyping = endsWithLetter &&
+        (words.length < AccountSecret.wordCount ||
+            words.length == AccountSecret.wordCount &&
+                !AccountSecret.isWord(words.last));
     final finished = isTyping ? words.take(words.length - 1) : words;
     final unknown =
         finished.firstWhereOrNull((word) => !AccountSecret.isWord(word));
     if (unknown != null) return t.wordUnknown(word: unknown);
-    if (words.length < AccountSecret.wordCount) return null;
+    if (words.length < AccountSecret.wordCount || isTyping) return null;
     if (_secret == null) return t.wordsWrong;
     if (_isNew && !_isExpected) return t.wordsDiffer;
     return null;
@@ -96,6 +107,7 @@ class _EnterWordsPageState extends State<EnterWordsPage> {
 
   @override
   void dispose() {
+    DevicePrivacy.releaseSecure();
     _wordsController.dispose();
     _nameController.dispose();
     super.dispose();
@@ -103,46 +115,49 @@ class _EnterWordsPageState extends State<EnterWordsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return ModelForm(
-      title: t.enterWords,
-      submitButtonLabel: _isNew ? t.createAccount : t.signIn,
-      submitButtonKey: const ValueKey('enterWordsSubmit'),
-      isFormValid: _isFormValid,
-      saveChanges: _submit,
-      closeAll: _isNew
-          ? () => Navigator.of(context, rootNavigator: true).pop()
-          : null,
-      fields: [
-        Text(_isNew ? t.enterWordsAgain : t.enterWordsToSignIn),
-        FormSpacer(),
-        FormTextField(
-          controller: _wordsController,
-          label: t.wordsField,
-          fieldKey: const ValueKey('wordsField'),
-          onChanged: _refresh,
-          inputType: TextInputType.text,
-          multiline: true,
-          sensitive: true,
-          errorText: _wordsError,
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: Text(t.wordCount(count: _words.length)),
-        ),
-        if (!_isNew)
+    return PopScope(
+      canPop: !_isBusy,
+      child: ModelForm(
+        title: t.enterWords,
+        submitButtonLabel: _isNew ? t.createAccount : t.signIn,
+        submitButtonKey: const ValueKey('enterWordsSubmit'),
+        isFormValid: _isFormValid,
+        saveChanges: _submit,
+        closeAll: _isNew && !_isBusy
+            ? () => Navigator.of(context, rootNavigator: true).pop()
+            : null,
+        fields: [
+          Text(_isNew ? t.enterWordsAgain : t.enterWordsToSignIn),
+          FormSpacer(),
           FormTextField(
-            controller: _nameController,
-            label: t.deviceName,
-            fieldKey: const ValueKey('deviceName'),
+            controller: _wordsController,
+            label: t.wordsField,
+            fieldKey: const ValueKey('wordsField'),
             onChanged: _refresh,
             inputType: TextInputType.text,
-            regexFormatter: RegexPatterns.deviceName,
+            multiline: true,
+            sensitive: true,
+            errorText: _wordsError,
           ),
-        if (_isBusy) ...[
-          FormSpacer(),
-          const Center(child: CircularProgressIndicator()),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Text(t.wordCount(count: _words.length)),
+          ),
+          if (!_isNew)
+            FormTextField(
+              controller: _nameController,
+              label: t.deviceName,
+              fieldKey: const ValueKey('deviceName'),
+              onChanged: _refresh,
+              inputType: TextInputType.text,
+              regexFormatter: RegexPatterns.deviceName,
+            ),
+          if (_isBusy) ...[
+            FormSpacer(),
+            const Center(child: CircularProgressIndicator()),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

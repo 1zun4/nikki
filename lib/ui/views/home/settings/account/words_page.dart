@@ -1,17 +1,18 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/account_secret.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/device_privacy.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/account/enter_words_page.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 
 /// @agent claude-opus-5-6
-class WordsPage extends StatelessWidget {
+/// @agent gemini-4-neon
+class WordsPage extends StatefulWidget {
   final AccountSecret secret;
   final String deviceName;
   final String? invitation;
@@ -23,8 +24,27 @@ class WordsPage extends StatelessWidget {
     this.invitation,
   });
 
+  @override
+  State<WordsPage> createState() => _WordsPageState();
+}
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+class _WordsPageState extends State<WordsPage> {
+  @override
+  void initState() {
+    super.initState();
+    DevicePrivacy.acquireSecure();
+  }
+
+  @override
+  void dispose() {
+    DevicePrivacy.releaseSecure();
+    super.dispose();
+  }
+
   Future<void> _copy(BuildContext context) async {
-    await Clipboard.setData(ClipboardData(text: secret.words.join(' ')));
+    await DevicePrivacy.copySensitive(widget.secret.words.join(' '));
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(t.wordsCopied)));
@@ -39,29 +59,44 @@ class WordsPage extends StatelessWidget {
       isFormValid: true,
       saveChanges: () => Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (context) => EnterWordsPage(
-          newSecret: secret,
-          deviceName: deviceName,
-          invitation: invitation,
+          newSecret: widget.secret,
+          deviceName: widget.deviceName,
+          invitation: widget.invitation,
         ),
       )),
       closeAll: () => Navigator.of(context, rootNavigator: true).pop(),
       fields: [
         Text(t.yourWordsIntroduction),
         FormSpacer(),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
-          children: [
-            for (final column in secret.words.indexed.slices(12))
-              Expanded(
-                child: M3ESegmentedColumn(
-                  padding: EdgeInsets.zero,
-                  children: [
-                    for (final (index, word) in column) _Word(index + 1, word),
-                  ],
-                ),
-              ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final scale = MediaQuery.textScalerOf(context).scale(1);
+            if (constraints.maxWidth / scale < 320) {
+              return M3ESegmentedColumn(
+                padding: EdgeInsets.zero,
+                children: [
+                  for (final (index, word) in widget.secret.words.indexed)
+                    _Word(index + 1, word),
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 8,
+              children: [
+                for (final column in widget.secret.words.indexed.slices(12))
+                  Expanded(
+                    child: M3ESegmentedColumn(
+                      padding: EdgeInsets.zero,
+                      children: [
+                        for (final (index, word) in column)
+                          _Word(index + 1, word),
+                      ],
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
         Align(
           alignment: AlignmentDirectional.centerEnd,

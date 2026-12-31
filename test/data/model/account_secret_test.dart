@@ -10,6 +10,7 @@ const _sentence = 'abandon amount liar amount expire adjust cage candy arch '
     'attend journey unaware';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   late Sodium sodium;
   final secret = AccountSecret(
@@ -70,6 +71,13 @@ void main() {
       expect(AccountSecret.wordsIn(text), words, reason: text);
     }
     expect(AccountSecret.wordsIn(' 1. '), isEmpty);
+  });
+
+  test('umlauts stay part of the word instead of splitting it', () {
+    expect(AccountSecret.wordsIn('abändon'), ['abändon']);
+    expect(AccountSecret.wordsIn('ähead'), ['ähead']);
+    expect(AccountSecret.wordsIn('öpen straße'), ['öpen', 'straße']);
+    expect(AccountSecret.isWord('ähead'), isFalse);
   });
 
   test('wrong words are refused', () {

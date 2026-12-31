@@ -14,9 +14,10 @@ import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class Devices extends StatefulWidget {
   final Account account;
-  final Future<void> Function(Session) endSession;
+  final Future<bool> Function(Session) endSession;
 
   const Devices({super.key, required this.account, required this.endSession});
 
@@ -25,6 +26,7 @@ class Devices extends StatefulWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _DevicesState extends State<Devices> {
   late Future<List<Session>> _sessions = _fetch();
 
@@ -35,8 +37,8 @@ class _DevicesState extends State<Devices> {
       });
 
   Future<void> _end(Session session) async {
-    await widget.endSession(session);
-    if (mounted) _refresh();
+    final ended = await widget.endSession(session);
+    if (ended && mounted) _refresh();
   }
 
   @override
@@ -84,12 +86,17 @@ class _DevicesState extends State<Devices> {
         ),
     };
     return TappableListTile(
-      key: ValueKey('device_${session.name}'),
+      key: ValueKey('device_${session.id}'),
       leading: CircleAvatar(child: Icon(icon)),
       title: session.name,
       subtitle: '${isThisPhone ? t.thisPhone : t.lastUsed(time: time)}'
           '\n$rights',
-      trailing: isThisPhone ? null : const Icon(Symbols.logout_rounded),
+      trailing: isThisPhone
+          ? null
+          : Tooltip(
+              message: t.signOut,
+              child: Icon(Symbols.logout_rounded, semanticLabel: t.signOut),
+            ),
       onTap: isThisPhone ? null : () => _end(session),
     );
   }

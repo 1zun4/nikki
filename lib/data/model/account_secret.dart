@@ -4,6 +4,7 @@ import 'package:bip39_mnemonic/bip39_mnemonic.dart';
 import 'package:sodium/sodium.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class AccountSecret {
   static const wordCount = 24;
 
@@ -24,7 +25,8 @@ class AccountSecret {
   }
 
   static List<String> wordsIn(String text) => [
-        for (final word in RegExp('[a-z]+').allMatches(text.toLowerCase()))
+        for (final word
+            in RegExp(r'\p{L}+', unicode: true).allMatches(text.toLowerCase()))
           word[0]!
       ];
 
