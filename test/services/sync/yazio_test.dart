@@ -182,6 +182,19 @@ void main() {
         {'energy': 1700, 'steps': 5000, 'active_energy': 200});
   });
 
+  test('a new goal replaces the old one on a day without food', () async {
+    final tokens = await signedIn();
+    fake.eaten = [
+      {'date': '2026-05-20', 'energy': 0, 'energy_goal': 2100},
+    ];
+    await sync(tokens);
+    fake.eaten = [
+      {'date': '2026-05-20', 'energy': 0, 'energy_goal': 1900},
+    ];
+    await sync(tokens);
+    expect(await measured('2026-05-20'), {'energy_goal': 1900});
+  });
+
   test('water drunk after the last look at a day is caught the day after',
       () async {
     final tokens = await signedIn();

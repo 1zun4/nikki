@@ -105,7 +105,8 @@ class Yazio implements LinkedApp {
           if (diary != null) MeasurementKind.water,
         }.difference({
           if (diary == null && totals[MeasurementKind.energy] == null)
-            ..._eatenKinds,
+            for (final kind in _eatenKinds)
+              if (totals[kind] == null) kind,
         }),
         measurements: [
           ...weighed,

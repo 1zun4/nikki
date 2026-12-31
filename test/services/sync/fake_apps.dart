@@ -6,7 +6,7 @@ class FakeApps {
   final HttpServer _server;
   final Uri address;
   final asked = <String>[];
-  final sentCookies = <String, String?>{};
+  final hosts = <String?>{};
 
   String password = 'correct horse';
   String? codeWanted;
@@ -59,7 +59,7 @@ class FakeApps {
       final body = await utf8.decodeStream(request);
       final path = request.uri.path;
       asked.add('${request.method} ${request.uri}');
-      sentCookies[path] = request.headers.value('cookie');
+      hosts.add(request.headers.value('host'));
       secrets.addAll([appToken, accessToken, 'refresh-$accessToken']);
       await onRequest?.call('${request.uri}');
       for (final MapEntry(key: part, value: (status, bytes))
@@ -78,7 +78,6 @@ class FakeApps {
 
   Future<void> _answer(HttpRequest request, String path, String body) async {
     final response = request.response;
-    final base = 'http://${request.headers.value('host')}';
     void say(Object? json, {bool isXiaomi = false}) => response.add(
         utf8.encode('${isXiaomi ? '&&&START&&&' : ''}${jsonEncode(json)}'));
     void refuse(int status) => response.statusCode = status;
@@ -86,13 +85,13 @@ class FakeApps {
     switch (path) {
       case '/oauth2/authorize':
         say({
-          'data': {'oauthLoginUrl': '$base/pass/serviceLogin'},
+          'data': {'oauthLoginUrl': '/pass/serviceLogin'},
         }, isXiaomi: true);
       case '/pass/serviceLogin':
         final cookie = request.headers.value('cookie') ?? '';
         say(
           cookie.contains('passToken=pass-token-secret') && knowsXiaomiPass
-              ? {'location': '$base/sts'}
+              ? {'location': '/sts'}
               : {'sid': 's', 'callback': 'c', '_sign': 'x', 'qs': 'q'},
           isXiaomi: true,
         );
@@ -107,9 +106,9 @@ class FakeApps {
                       ? {
                           'code': 0,
                           'notificationUrl':
-                              '$base/fe/service/identity/authStart?context=1',
+                              '/fe/service/identity/authStart?context=1',
                         }
-                      : {'code': 0, 'location': '$base/sts'},
+                      : {'code': 0, 'location': '/sts'},
           isXiaomi: true,
         );
       case '/identity/list':
@@ -123,7 +122,7 @@ class FakeApps {
       case '/identity/auth/verifyEmail':
         say(
           Uri.splitQueryString(body)['ticket'] == codeWanted
-              ? {'code': 0, 'location': '$base/sts'}
+              ? {'code': 0, 'location': '/sts'}
               : {'code': 70014, 'desc': 'wrong code'},
           isXiaomi: true,
         );

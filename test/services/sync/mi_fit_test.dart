@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,6 +69,24 @@ void main() {
       expect(asked, [('m***@example.org', false), ('m***@example.org', true)]);
       expect(tokens, containsPair('app', fake.appToken));
       expect(fake.count('sendEmailTicket'), 1);
+    });
+
+    test('at the real addresses and at no other', () async {
+      fake
+        ..codeWanted = '123456'
+        ..weighIns = [weighIn(DateTime(2026, 6, 2, 7), 74.4)];
+      await HttpOverrides.runWithHttpOverrides(() async {
+        miFit = MiFit();
+        final tokens = await miFit.signIn('me@example.org', fake.password,
+            askCode: (_, {required again}) async => '123456');
+        await sync(Tokens(tokens!));
+      }, RoutedToFake(fake));
+      expect(await stored(), hasLength(1));
+      expect(fake.hosts, {
+        'account.xiaomi.com',
+        'account.zepp.com',
+        'api-mifit-de2.zepp.com',
+      });
     });
 
     test('not when the code is cancelled', () async {
