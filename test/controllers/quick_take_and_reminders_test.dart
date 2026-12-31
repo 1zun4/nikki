@@ -56,6 +56,7 @@ class _MemoryNoteStore implements ReminderNoteStore {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   tzdata.initializeTimeZones();
@@ -435,6 +436,8 @@ void main() {
 
     test('SharedPreferencesNoteStore writes, reloads and removes notes',
         () async {
+      final otherEngine = await SharedPreferences.getInstance();
+      SharedPreferences.resetStatic();
       const store = SharedPreferencesNoteStore();
       final note = ReminderNote(
         kind: ReminderNoteKind.taken,
@@ -449,6 +452,9 @@ void main() {
       expect(all.keys, contains(note.storageKey));
       final parsed = ReminderNote.fromJson(all[note.storageKey])!;
       expect(parsed.scheduledDate, Date(year: 2026, month: 6, day: 1));
+      await otherEngine.setString('${reminderNotePrefix}other_engine', 'note');
+      expect((await store.readAll()).values, contains('note'));
+      await store.remove('${reminderNotePrefix}other_engine');
       expect(parsed.slotTime, const TimeOfDay(hour: 8, minute: 0));
       await store.remove(note.storageKey);
       expect(await store.readAll(), isEmpty);
@@ -544,6 +550,52 @@ void main() {
       expect(intakeProvider.takenIntakes.single.takenDateTime, tapTime);
     });
 
+    test('keeps the note when its dose cannot be stored', () async {
+      final store = _MemoryNoteStore();
+      final schedule = aMedicationSchedule(
+        id: 36,
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+      );
+      await scheduleProvider.add(schedule);
+      final note = ReminderNote(
+        kind: ReminderNoteKind.taken,
+        scheduleId: 36,
+        scheduledTime: DateTime(2026, 6, 1, 8, 0),
+        tappedAtUtc: DateTime.utc(2026, 6, 1, 8, 5),
+      );
+      await store.write(note.storageKey, note.toJson());
+      await db.execute('CREATE TEMP TRIGGER full BEFORE INSERT ON '
+          "medication_intakes BEGIN SELECT RAISE(ABORT, 'disk full'); END");
+
+      Future<ReminderDrainResult> drain() => drainReminderNotes(
+            scheduleProvider: scheduleProvider,
+            intakeManager: manager,
+            store: store,
+          );
+      await expectLater(drain(), throwsA(isA<DatabaseException>()));
+      expect(store.entries, hasLength(1));
+
+      await db.execute('DROP TRIGGER full');
+      expect((await drain()).loggedCount, 1);
+      expect(store.entries, isEmpty);
+    });
+
+    test('takes notes in once, after the last reload has finished', () async {
+      final notes = ReminderNotesState();
+      var drained = 0;
+      notes.registerReloadHandler(() async => drained++);
+
+      notes.hold();
+      notes.hold();
+      await notes.release();
+      expect(notes.isHeld, isTrue);
+      expect(drained, 0);
+      await notes.release();
+      expect(notes.isHeld, isFalse);
+      expect(drained, 1);
+    });
+
     test('drains another person reminder note under that person owner id',
         () async {
       await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
@@ -567,6 +619,22 @@ void main() {
       selectedPerson = yourself;
       await scheduleProvider.fetchSchedules();
       await intakeProvider.fetchIntakes();
+      final yours = MedicationSupplyItem(
+        id: 350,
+        name: 'Yours',
+        totalDose: Decimal.one,
+        dosePerUnit: Decimal.parse('0.05'),
+        molecule: d3,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+      );
+      await supplyProvider.add(yours);
+      await db.insert('nikki_owners', {
+        'id': 351,
+        'tableName': 'supply_items',
+        'rowId': 350,
+        'person': yourself,
+      });
 
       final store = _MemoryNoteStore();
       final note = ReminderNote(
@@ -594,6 +662,7 @@ void main() {
       await intakeProvider.fetchIntakes();
       expect(intakeProvider.takenIntakes, hasLength(1));
       expect(intakeProvider.takenIntakes.single.scheduleId, 35);
+      expect(intakeProvider.takenIntakes.single.medicationSupplyItemId, isNull);
     });
 
     test(

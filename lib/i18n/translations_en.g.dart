@@ -1657,6 +1657,27 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Doxycycline'
   String get compoundDoxycycline => 'Doxycycline';
 
+  /// en: 'Ethinyl estradiol'
+  String get compoundEthinylEstradiol => 'Ethinyl estradiol';
+
+  /// en: 'Levonorgestrel'
+  String get compoundLevonorgestrel => 'Levonorgestrel';
+
+  /// en: 'Norgestimate'
+  String get compoundNorgestimate => 'Norgestimate';
+
+  /// en: 'Glimepiride'
+  String get compoundGlimepiride => 'Glimepiride';
+
+  /// en: 'Glipizide'
+  String get compoundGlipizide => 'Glipizide';
+
+  /// en: 'Gliclazide'
+  String get compoundGliclazide => 'Gliclazide';
+
+  /// en: 'Glibenclamide'
+  String get compoundGlibenclamide => 'Glibenclamide';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2493,6 +2514,16 @@ extension on Translations {
           'compoundLevothyroxine' => 'Levothyroxine',
           'compoundCiprofloxacin' => 'Ciprofloxacin',
           'compoundDoxycycline' => 'Doxycycline',
+          'compoundEthinylEstradiol' => 'Ethinyl estradiol',
+          'compoundLevonorgestrel' => 'Levonorgestrel',
+          'compoundNorgestimate' => 'Norgestimate',
+          'compoundGlimepiride' => 'Glimepiride',
+          _ => null,
+        } ??
+        switch (path) {
+          'compoundGlipizide' => 'Glipizide',
+          'compoundGliclazide' => 'Gliclazide',
+          'compoundGlibenclamide' => 'Glibenclamide',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -2518,9 +2549,6 @@ extension on Translations {
                 one: 'Day ${day}, every month',
                 other: 'Day ${day}, every ${count} months',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'schedulesCreated' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

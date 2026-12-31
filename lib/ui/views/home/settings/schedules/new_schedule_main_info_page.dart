@@ -100,7 +100,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           _autoFilledName = filled;
         }
         if (_administrationRoute == null &&
-            compound?.category == CompoundCategory.vitamin) {
+            (compound?.category == CompoundCategory.vitamin ||
+                (compound?.isTablet ?? false))) {
           _administrationRoute = AdministrationRoute.oral;
         }
         final entered = _doseController.text.toDecimalOrNull;
@@ -161,6 +162,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           _dosingBasis = DosingBasis.mass;
         }
       });
+      _onDoseChanged();
     }
   }
 
@@ -174,9 +176,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
     if (dosingBasis != null) {
-      setState(() {
-        _dosingBasis = dosingBasis;
-      });
+      _dosingBasis = dosingBasis;
+      _onDoseChanged();
     }
   }
 

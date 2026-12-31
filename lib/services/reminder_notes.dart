@@ -361,6 +361,7 @@ Future<ReminderDrainResult> drainReminderNotes({
 enum _OtherOwnerOutcome { logged, alreadyLogged, keepForOwner }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 Future<_OtherOwnerOutcome> _logForOtherOwner({
   required Database db,
   required MedicationSchedule schedule,
@@ -371,9 +372,9 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
 }) async {
   final intakeRows = await db.query(
     'medication_intakes',
-    where: 'scheduleId = ? AND '
-        "COALESCE((SELECT person FROM nikki_owners WHERE tableName = 'medication_intakes' AND rowId = medication_intakes.id), $yourself) = ?",
-    whereArgs: [schedule.id, owner],
+    where:
+        "scheduleId = ? AND ${visibleRows('medication_intakes', person: owner)}",
+    whereArgs: [schedule.id],
   );
   final intakes = [
     for (final row in intakeRows)
@@ -411,7 +412,10 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     return _OtherOwnerOutcome.keepForOwner;
   }
 
-  final supplyRows = await db.query('supply_items');
+  final supplyRows = await db.query(
+    'supply_items',
+    where: visibleRows('supply_items', person: owner),
+  );
   final supplies = [
     for (final row in supplyRows)
       SupplyItemMapper.fromMap(Map<String, dynamic>.from(row)),
@@ -492,11 +496,15 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class ReminderNotesState extends ChangeNotifier {
   bool _isPending = true;
+  int _holds = 0;
   Future<void> Function()? _onDiaryReloaded;
 
   bool get isPending => _isPending;
+
+  bool get isHeld => _holds > 0;
 
   void markReady() {
     if (!_isPending) return;
@@ -508,8 +516,10 @@ class ReminderNotesState extends ChangeNotifier {
     _onDiaryReloaded = handler;
   }
 
-  Future<void> notifyDiaryReloaded() async {
-    final handler = _onDiaryReloaded;
-    if (handler != null) await handler();
+  void hold() => _holds++;
+
+  Future<void> release() async {
+    _holds--;
+    if (!isHeld) await _onDiaryReloaded?.call();
   }
 }

@@ -10,7 +10,6 @@ import 'dart:ui' show IsolateNameServer;
 
 import 'package:clock/clock.dart';
 import 'package:dynamic_system_colors/dynamic_system_colors.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
@@ -48,6 +47,7 @@ class MonaApp extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   String? _lastTimeZone;
@@ -67,7 +67,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   bool _drainingNotes = false;
   bool _drainAgain = false;
   bool _lastNotificationsEnabled = false;
-  List<int> _lastScheduleOrder = const [];
+  int _lastDayStart = logicalDayStartMinutes;
 
   @override
   void initState() {
@@ -77,10 +77,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     _registerReminderPort();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await NotificationService().initialize(
-        onTap: _handleNotificationTap,
-        onJustTaken: _handleNotificationJustTaken,
-      );
+      await NotificationService().initialize(onTap: _handleNotificationTap);
       if (!mounted) return;
       _medicationScheduleProvider = context.read<MedicationScheduleProvider>();
       _scheduleStateProvider = context.read<ScheduleStateProvider>();
@@ -96,13 +93,14 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
         scheduleStateProvider: _scheduleStateProvider,
       );
       _lastNotificationsEnabled = _preferencesService.notificationsEnabled;
-      _lastScheduleOrder = List<int>.of(_preferencesService.scheduleOrder);
+      _lastDayStart = _preferencesService.logicalDayStartMinutesRaw;
       _initialized = true;
 
       _medicationScheduleProvider.addListener(_onSchedulesChanged);
       _scheduleStateProvider.addListener(_regenerateNotifications);
       _medicationIntakeProvider.addListener(_regenerateNotifications);
       _preferencesService.addListener(_onPreferencesChanged);
+      _localeProvider.addListener(_regenerateNotifications);
 
       _medicationIntakeProvider.addListener(_regenerateHomeWidget);
       _localeProvider.addListener(_regenerateHomeWidget);
@@ -137,6 +135,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _scheduleStateProvider.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateNotifications);
       _preferencesService.removeListener(_onPreferencesChanged);
+      _localeProvider.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateHomeWidget);
       _localeProvider.removeListener(_regenerateHomeWidget);
       _preferencesService.removeListener(_regenerateHomeWidget);
@@ -161,13 +160,12 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   void _onPreferencesChanged() {
     if (!_initialized || !mounted) return;
     final enabled = _preferencesService.notificationsEnabled;
-    final order = _preferencesService.scheduleOrder;
-    if (enabled == _lastNotificationsEnabled &&
-        listEquals(order, _lastScheduleOrder)) {
+    final dayStart = _preferencesService.logicalDayStartMinutesRaw;
+    if (enabled == _lastNotificationsEnabled && dayStart == _lastDayStart) {
       return;
     }
     _lastNotificationsEnabled = enabled;
-    _lastScheduleOrder = List<int>.of(order);
+    _lastDayStart = dayStart;
     _regenerateNotifications();
   }
 
@@ -211,6 +209,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
 
   Future<void> _drainPendingNotes() async {
     if (!_initialized || !_initialLoadComplete || !mounted) return;
+    if (_reminderNotesState.isHeld) return;
     if (_drainingNotes) {
       _drainAgain = true;
       return;
@@ -263,68 +262,6 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     } finally {
       _drainingNotes = false;
       if (mounted) _reminderNotesState.markReady();
-    }
-  }
-
-  Future<void> _handleNotificationJustTaken(NotificationPayload payload) async {
-    if (!_initialized || !mounted) return;
-    final notificationId = payload.notificationId;
-    if (notificationId != null) NotificationService().cancel(notificationId);
-
-    final schedule =
-        _medicationScheduleProvider.getScheduleById(payload.scheduleId);
-    if (schedule == null) return;
-
-    final date = payload.scheduledDate ?? payload.scheduledTime.toDate;
-    final time = schedule.scheduling is DailySchedule
-        ? (payload.slotTime ?? TimeOfDay.fromDateTime(payload.scheduledTime))
-        : null;
-    final manager = MedicationIntakeManager(
-      _medicationIntakeProvider,
-      _supplyItemProvider,
-      _preferencesService,
-    );
-    final result = await manager.quickTake(
-      schedule: schedule,
-      scheduledDate: date,
-      scheduledTime: time,
-      takenDateTime: clock.now().toUtc(),
-    );
-    if (!mounted) return;
-    switch (result) {
-      case QuickTakeNeedsForm():
-        _navigatorKey.currentState?.push(
-          MaterialPageRoute<void>(
-            fullscreenDialog: true,
-            builder: (_) => TakeMedicationPage(
-              schedule,
-              scheduledTime: time,
-              scheduledDate: date,
-            ),
-          ),
-        );
-      case QuickTakeAmbiguous(:final existingIntake):
-        final navigator = _navigatorKey.currentState;
-        if (navigator == null) return;
-        final formatted = TimeOfDay.fromDateTime(
-          existingIntake.takenLocalDateTime ?? clock.now(),
-        ).format(navigator.context);
-        navigator.push(
-          MaterialPageRoute<void>(
-            fullscreenDialog: true,
-            builder: (_) => TakeMedicationPage(
-              schedule,
-              scheduledTime: time,
-              scheduledDate: date,
-              existingIntakeNotice: t.existingIntakeNotice(time: formatted),
-            ),
-          ),
-        );
-      case QuickTakeLogged():
-        _regenerateNotifications();
-        _regenerateHomeWidget();
-      case QuickTakeAlreadyLogged():
-        break;
     }
   }
 

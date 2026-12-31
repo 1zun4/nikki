@@ -38,6 +38,7 @@ import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/settings/compounds/compound_form_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/compounds_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/multi_nutrient_tablet_page.dart';
+import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_scheduling_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_main_info_page.dart';
@@ -50,6 +51,7 @@ import 'package:mona/ui/views/supplies/new_medication_item_specifics_page.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
+import 'package:mona/ui/widgets/dosing_basis_field.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
@@ -57,6 +59,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   tzdata.initializeTimeZones();
@@ -182,135 +185,180 @@ void main() {
       );
 
   Future<void> flushDb(WidgetTester tester) async {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 100)),
-    );
-    await tester.pump();
+    for (var i = 0; i < 8; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder.first);
+    await tester.pumpAndSettle();
+    await tester.tap(finder.first);
+    await tester.pumpAndSettle();
+  }
+
+  Future<Object?> stored(
+    WidgetTester tester,
+    String table,
+    String column,
+  ) async =>
+      (await tester.runAsync(() => db.query(table)))!.single[column];
+
+  Future<void> pick(WidgetTester tester, String search, String name) async {
+    await tapVisible(tester, find.byKey(const ValueKey('moleculeField')));
+    await tester.enterText(
+        find.byKey(const ValueKey('compoundSearch')), search);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, name).first);
+    await tester.pumpAndSettle();
   }
 
   group('typing 500 µg saves 0.5 mg in DB across every form', () {
-    testWidgets(
-        'TakeMedicationPage, EditIntakePage, EditScheduleMainInfoPage, NewMedicationItemSpecificsPage and EditItemPage save 0.5 mg for 500 µg',
+    const b12 = Molecule(name: 'vitamin b12', massUnit: 'mg');
+    final schedule = MedicationSchedule(
+      id: 1001,
+      name: 'B12 Daily',
+      dose: Decimal.parse('0.25'),
+      molecule: b12,
+      administrationRoute: AdministrationRoute.oral,
+      dosingBasis: DosingBasis.mass,
+      scheduling:
+          DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+    );
+    final supply = MedicationSupplyItem(
+      id: 1002,
+      name: 'B12 Box',
+      totalDose: Decimal.parse('2.5'),
+      dosePerUnit: Decimal.parse('0.25'),
+      molecule: b12,
+      administrationRoute: AdministrationRoute.oral,
+      dosingBasis: DosingBasis.mass,
+    );
+
+    testWidgets('new schedule', (tester) async {
+      await tester.pumpWidget(wrap(const NewScheduleMainInfoPage()));
+      await pick(tester, 'b12', 'Vitamin B12');
+      await tester.enterText(
+          find.byKey(const ValueKey('newScheduleAmount')), '500');
+      await tester.pump();
+      await tapVisible(tester, find.byKey(const ValueKey('newScheduleNext')));
+      await tapVisible(
+          tester, find.byKey(const ValueKey('addNotificationTile')));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await tapVisible(
+          tester, find.byKey(const ValueKey('mealTiming_withMeal')));
+      await tester.tap(find.byKey(const ValueKey('newScheduleSave')));
+      await flushDb(tester);
+
+      expect(await stored(tester, 'medication_schedules', 'dose'), '0.5');
+      expect(
+          await stored(tester, 'medication_schedules', 'name'), 'Vitamin B12');
+      expect(await stored(tester, 'nikki_schedule_states', 'mealTiming'),
+          'withMeal');
+    });
+
+    testWidgets('edit schedule, also after switching the unit twice',
         (tester) async {
-      const b12 = Molecule(name: 'vitamin b12', massUnit: 'mg');
-      await tester.runAsync(
-        () => preferences.setCompoundDisplayUnit(b12, DoseUnit.ug),
-      );
-
-      final schedule = MedicationSchedule(
-        id: 1001,
-        name: 'B12 Daily',
-        dose: Decimal.parse('0.25'),
-        molecule: b12,
-        administrationRoute: AdministrationRoute.oral,
-        dosingBasis: DosingBasis.mass,
-        scheduling:
-            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
-      );
       await tester.runAsync(() => scheduleProvider.add(schedule));
-
-      await tester.pumpWidget(wrap(TakeMedicationPage(schedule)));
+      await tester
+          .pumpWidget(wrap(EditScheduleMainInfoPage(schedule: schedule)));
       await tester.pump();
-      await tester.enterText(find.byType(TextField).first, '500');
+      await tester.enterText(find.widgetWithText(TextField, '250'), '500');
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('takeIntakeSubmit')));
-      await flushDb(tester);
-      await tester.pump(const Duration(seconds: 1));
-
-      final intakeRows = await tester.runAsync(
-        () => db.query('medication_intakes', where: 'scheduleId = 1001'),
-      );
-      expect(intakeRows, hasLength(1));
-      expect(Decimal.parse(intakeRows!.single['takenDose'] as String),
-          Decimal.parse('0.5'));
-
-      final savedIntake = MedicationIntakeMapper.fromMap(
-        Map<String, dynamic>.from(intakeRows.single),
-      );
-      await tester.pumpWidget(wrap(EditIntakePage(savedIntake)));
-      await tester.pump();
-      await tester.enterText(find.byType(TextField).first, '750');
-      await tester.pump();
-      await tester.tap(find.byType(M3EButton).last);
-      await flushDb(tester);
-
-      final editedIntakeRows = await tester.runAsync(
-        () => db.query(
-          'medication_intakes',
-          where: 'id = ?',
-          whereArgs: [savedIntake.id],
-        ),
-      );
-      expect(Decimal.parse(editedIntakeRows!.single['takenDose'] as String),
-          Decimal.parse('0.75'));
-
-      await tester.pumpWidget(wrap(EditScheduleMainInfoPage(schedule: schedule)));
-      await tester.pump();
-      final editSchedFields = find.byType(TextField);
-      await tester.enterText(editSchedFields.at(1), '500');
-      await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('doseUnit_mg')).first);
-      await tester.pump();
-      expect(find.text('0.5'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('doseUnit_ug')).first);
-      await tester.pump();
-      expect(find.text('500'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('doseUnit_mg')));
+      expect(find.widgetWithText(TextField, '0.5'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('doseUnit_ug')));
+      expect(find.widgetWithText(TextField, '500'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('editScheduleSave')));
       await flushDb(tester);
 
-      final schedRows = await tester.runAsync(
-        () => db.query('medication_schedules', where: 'id = 1001'),
-      );
-      expect(Decimal.parse(schedRows!.single['dose'] as String),
-          Decimal.parse('0.5'));
+      expect(await stored(tester, 'medication_schedules', 'dose'), '0.5');
+    });
 
+    testWidgets('take and edit intake', (tester) async {
+      await tester.runAsync(() => scheduleProvider.add(schedule));
+      await tester.pumpWidget(wrap(TakeMedicationPage(schedule)));
+      await tester.pump();
+      await tester.enterText(find.widgetWithText(TextField, '250'), '500');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('takeIntakeSubmit')));
+      await flushDb(tester);
+      expect(await stored(tester, 'medication_intakes', 'takenDose'), '0.5');
+
+      final intake = intakeProvider.takenIntakes.single
+          .copyWith(takenDose: Decimal.parse('0.25'));
+      await tester.runAsync(() => intakeProvider.updateIntake(intake));
+      await tester.pumpWidget(wrap(EditIntakePage(intake)));
+      await tester.pump();
+      await tester.enterText(find.widgetWithText(TextField, '250'), '500');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('editIntakeSave')));
+      await flushDb(tester);
+      expect(await stored(tester, 'medication_intakes', 'takenDose'), '0.5');
+    });
+
+    testWidgets('new supply', (tester) async {
       await tester.pumpWidget(
         wrap(const NewMedicationItemSpecificsPage(name: 'B12 Box')),
       );
-      await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('moleculeField')));
-      await tester.pumpAndSettle();
+      await pick(tester, 'b12', 'Vitamin B12');
       await tester.enterText(
-        find.byKey(const ValueKey('compoundSearch')),
-        'Vitamin B12',
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Vitamin B12').first);
-      await tester.pumpAndSettle();
-      await tester
-          .tap(find.byType(DropdownButtonFormField<AdministrationRoute>));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Oral').last);
-      await tester.pumpAndSettle();
-      final newItemFields = find.byType(TextField);
-      await tester.enterText(newItemFields.at(0), '10');
-      await tester.enterText(newItemFields.at(1), '500');
+          find.byKey(const ValueKey('newMedicationItemTotalAmount')), '10');
+      await tester.enterText(
+          find.byKey(const ValueKey('newMedicationItemConcentration')), '500');
       await tester.pump();
-      await tester.tap(find.byType(M3EButton).last);
+      await tester.tap(find.byKey(const ValueKey('newMedicationItemAdd')));
       await flushDb(tester);
 
-      final itemRows = await tester.runAsync(() => db.query('supply_items'));
-      expect(itemRows, hasLength(1));
-      expect(Decimal.parse(itemRows!.single['dosePerUnit'] as String),
-          Decimal.parse('0.5'));
+      expect(await stored(tester, 'supply_items', 'dosePerUnit'), '0.5');
+      expect(await stored(tester, 'supply_items', 'totalDose'), '5');
+    });
 
-      final savedItem = SupplyItemMapper.fromMap(
-        Map<String, dynamic>.from(itemRows.single),
-      ) as MedicationSupplyItem;
-      await tester.pumpWidget(wrap(EditItemPage(item: savedItem)));
+    testWidgets('edit supply', (tester) async {
+      await tester.runAsync(() => supplyProvider.add(supply));
+      await tester.pumpWidget(wrap(EditItemPage(item: supply)));
       await tester.pump();
-      final editItemFields = find.byType(TextField);
-      await tester.enterText(editItemFields.at(2), '600');
+      await tester.enterText(find.widgetWithText(TextField, '250'), '500');
       await tester.pump();
-      await tester.tap(find.byType(M3EButton).last);
+      await tester.tap(find.byKey(const ValueKey('editItemSave')));
       await flushDb(tester);
 
-      final editedItemRows = await tester.runAsync(
-        () => db.query('supply_items',
-            where: 'id = ?', whereArgs: [savedItem.id]),
+      expect(await stored(tester, 'supply_items', 'dosePerUnit'), '0.5');
+    });
+
+    testWidgets('an amount typed as µg/day is read anew as µg', (tester) async {
+      final patch = MedicationSchedule(
+        id: 1003,
+        name: 'Patch',
+        dose: Decimal.fromInt(50),
+        molecule: KnownMolecules.estradiol,
+        administrationRoute: AdministrationRoute.patch,
+        dosingBasis: DosingBasis.releaseRate,
+        scheduling: IntervalDaysSchedule(intervalDays: 3),
       );
-      expect(Decimal.parse(editedItemRows!.single['dosePerUnit'] as String),
-          Decimal.parse('0.6'));
+      await tester.runAsync(() async {
+        await preferences.setCompoundDisplayUnit(
+            KnownMolecules.estradiol, DoseUnit.ug);
+        await scheduleProvider.add(patch);
+      });
+      await tester.pumpWidget(wrap(EditScheduleMainInfoPage(schedule: patch)));
+      await tester.pump();
+      await tapVisible(
+        tester,
+        find.descendant(
+          of: find.byType(DosingBasisField),
+          matching: find.text('µg'),
+        ),
+      );
+      expect(find.widgetWithText(TextField, '50'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('editScheduleSave')));
+      await flushDb(tester);
+
+      expect(await stored(tester, 'medication_schedules', 'dose'), '0.05');
     });
 
     testWidgets(
@@ -337,8 +385,7 @@ void main() {
         '2000',
       );
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('doseUnit_ug')).first);
-      await tester.pump();
+      await tapVisible(tester, find.byKey(const ValueKey('doseUnit_ug')));
 
       expect(find.text('50'), findsOneWidget);
       expect(preferences.compoundFor(d3)!.displayUnit, DoseUnit.iu);
@@ -346,7 +393,8 @@ void main() {
   });
 
   group('DoseUnitPicker, CompoundPickerPage and Compounds UI', () {
-    testWidgets('DoseUnitPicker shows IU only for vitamin D with >=48 dp targets',
+    testWidgets(
+        'DoseUnitPicker shows IU only for vitamin D with >=48 dp targets',
         (tester) async {
       DoseUnit selected = DoseUnit.iu;
       await tester.pumpWidget(wrap(Scaffold(
@@ -362,7 +410,7 @@ void main() {
       await tester.pump();
 
       expect(find.byKey(const ValueKey('doseUnit_iu')), findsWidgets);
-      expect(find.text('Vitamin D3 units'), findsOneWidget);
+      expect(find.text('Vitamin D3 units (IU / µg)'), findsOneWidget);
       expect(
         tester.getSize(find.byKey(const ValueKey('doseUnitPicker'))).height,
         greaterThanOrEqualTo(48),
@@ -370,7 +418,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('doseUnit_ug')).first);
       await tester.pump();
-      expect(find.text('Vitamin D3 units'), findsNothing);
+      expect(find.text('Vitamin D3 units (IU / µg)'), findsNothing);
 
       await tester.pumpWidget(wrap(Scaffold(
         body: DoseUnitPicker(
@@ -473,11 +521,12 @@ void main() {
 
       await tester.enterText(
           find.byKey(const ValueKey('tabletName')), 'Box A-Z');
-      await tester.enterText(
-          find.byKey(const ValueKey('euRow_vitamin a')), '800');
-      await tester.enterText(
-          find.byKey(const ValueKey('euRow_vitamin d3')), '20');
-      await tester.pump();
+      for (final amount in ['800', '20']) {
+        await tester.testTextInput.receiveAction(TextInputAction.next);
+        await tester.pump();
+        tester.testTextInput.enterText(amount);
+        await tester.pump();
+      }
 
       await tester.tap(find.byKey(const ValueKey('tabletFormSave')));
       await flushDb(tester);
@@ -493,6 +542,78 @@ void main() {
       expect(saved.parts.last.amount, Decimal.parse('0.02'));
       expect(CompoundCatalogue.euAnnexXiiiOrder, hasLength(27));
     });
+  });
+
+  testWidgets('CompoundsPage creates, refuses a double, renames and deletes',
+      (tester) async {
+    await tester.pumpWidget(wrap(const CompoundsPage()));
+    await tester.pump();
+    expect(find.text(t.noOwnCompounds), findsOneWidget);
+
+    Future<void> name(String text) async {
+      await tester.enterText(find.byKey(const ValueKey('compoundName')), text);
+      await tester.pump();
+    }
+
+    await tapVisible(tester, find.byKey(const ValueKey('addCompoundFab')));
+    await name('Eisen');
+    expect(find.text(t.compoundDuplicate), findsNothing);
+    await name('iron');
+    expect(find.text(t.compoundDuplicate), findsOneWidget);
+    await name('Moon Dust');
+    await tapVisible(tester, find.byKey(const ValueKey('compoundUnit_ug')));
+    await tester.tap(find.byKey(const ValueKey('compoundFormSave')));
+    await flushDb(tester);
+    await tester.pumpAndSettle();
+    expect(preferences.ownCompounds.single.displayUnit, DoseUnit.ug);
+
+    await tapVisible(tester, find.text('Moon Dust'));
+    await name('Star Dust');
+    await tester.tap(find.byKey(const ValueKey('compoundFormSave')));
+    await flushDb(tester);
+    await tester.pumpAndSettle();
+    expect(preferences.ownCompounds.single.key, 'moon dust');
+    expect(find.text('Star Dust'), findsOneWidget);
+
+    await tapVisible(tester, find.text('Star Dust'));
+    await flushDb(tester);
+    await tapVisible(tester, find.byKey(const ValueKey('compoundFormDelete')));
+    await tester.tap(find.byKey(const ValueKey('confirmDeleteConfirmButton')));
+    await flushDb(tester);
+    await tester.pumpAndSettle();
+    expect(preferences.ownCompounds, isEmpty);
+  });
+
+  testWidgets('a schedule shows its facts and can lose its meal timing',
+      (tester) async {
+    MedicationSchedule daily(int id, String name) => MedicationSchedule(
+          id: id,
+          name: name,
+          dose: Decimal.fromInt(14),
+          molecule: Molecule(name: name, massUnit: 'mg'),
+          administrationRoute: AdministrationRoute.oral,
+          dosingBasis: DosingBasis.mass,
+          scheduling:
+              DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+        );
+    final iron = daily(1101, 'iron');
+    await tester.runAsync(() async {
+      await scheduleProvider.add(iron);
+      await scheduleProvider.add(daily(1102, 'calcium'));
+      await stateProvider.setMealTiming(1101, MealTiming.beforeMeal);
+    });
+    await tester.pumpWidget(wrap(EditScheduleSchedulingPage(schedule: iron)));
+    await tester.pump();
+
+    await tapVisible(tester, find.byKey(const ValueKey('showMoreFacts')));
+    expect(find.text('Iron and calcium'), findsOneWidget);
+    await tapVisible(
+        tester, find.byKey(const ValueKey('mealTiming_beforeMeal')));
+    await tester.tap(find.byType(M3EButton).last);
+    await flushDb(tester);
+
+    expect(await tester.runAsync(() => db.query('nikki_schedule_states')),
+        isEmpty);
   });
 
   group('CollapsibleFactsCard, IntakeTile and EditBloodTestPage', () {
@@ -520,6 +641,15 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('showMoreFacts')));
       await tester.pump();
       expect(find.byKey(const ValueKey('showMoreFacts')), findsNothing);
+
+      final first = ironFacts.first;
+      expect(find.text(first.text.en), findsNothing);
+      await tapVisible(tester, find.text(first.label!.en));
+      expect(find.text(first.text.en), findsOneWidget);
+
+      await tapVisible(
+          tester, find.byKey(const ValueKey('allFactsOnCompound')));
+      expect(find.byType(FactsPage), findsOneWidget);
     });
 
     testWidgets(
@@ -562,6 +692,7 @@ void main() {
       expect(find.textContaining('With a meal'), findsOneWidget);
 
       await tester.tap(buttonFinder);
+      await tester.tap(buttonFinder);
       await flushDb(tester);
       await tester.pump();
 
@@ -571,6 +702,25 @@ void main() {
       await tester.tap(find.text('Undo'));
       await flushDb(tester);
       expect(intakeProvider.takenIntakes, isEmpty);
+
+      Future<void> pumpTile(
+              MedicationSchedule schedule, ScheduleStatus status) =>
+          tester.pumpWidget(wrap(Scaffold(
+            body: IntakeTile(IntakeSlot(
+              schedule: schedule,
+              status: status,
+              date: Date.today(),
+              time: const TimeOfDay(hour: 8, minute: 0),
+            )),
+          )));
+
+      await pumpTile(schedule, ScheduleStatus.taken);
+      expect(buttonFinder, findsNothing);
+      await pumpTile(
+        schedule.copyWith(administrationRoute: AdministrationRoute.injection),
+        ScheduleStatus.today,
+      );
+      expect(buttonFinder, findsNothing);
     });
 
     testWidgets('EditBloodTestPage shows biotin fact when biotin is active',

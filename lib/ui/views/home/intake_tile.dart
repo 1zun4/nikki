@@ -28,6 +28,7 @@ import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class IntakeTile extends StatelessWidget {
   const IntakeTile(this.slot, {super.key});
 
@@ -66,17 +67,18 @@ class IntakeTile extends StatelessWidget {
       supplyProvider,
       preferences,
     );
+    final messenger = ScaffoldMessenger.of(context);
     final result = await manager.quickTake(
       schedule: schedule,
       scheduledDate: slot.date,
       scheduledTime: slot.time,
       takenDateTime: clock.now().toUtc(),
     );
-    if (!context.mounted) return;
     switch (result) {
       case QuickTakeNeedsForm():
-        _openPage(context);
+        if (context.mounted) _openPage(context);
       case QuickTakeAmbiguous(:final existingIntake):
+        if (!context.mounted) return;
         final existingTime = TimeOfDay.fromDateTime(
           existingIntake.takenLocalDateTime ?? clock.now(),
         ).format(context);
@@ -87,11 +89,11 @@ class IntakeTile extends StatelessWidget {
       case QuickTakeAlreadyLogged():
         return;
       case QuickTakeLogged(:final intake):
+        if (!messenger.mounted) return;
         HapticFeedback.lightImpact();
         final time =
             TimeOfDay.fromDateTime(intake.takenLocalDateTime ?? clock.now())
-                .format(context);
-        final messenger = ScaffoldMessenger.of(context);
+                .format(messenger.context);
         var undone = false;
         messenger.hideCurrentSnackBar();
         messenger.showSnackBar(

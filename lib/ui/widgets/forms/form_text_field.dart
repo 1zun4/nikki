@@ -19,8 +19,6 @@ class FormTextField extends StatelessWidget {
   final String? errorText;
   final String? regexFormatter;
   final TextInputAction? textInputAction;
-  final FocusNode? focusNode;
-  final ValueChanged<String>? onSubmitted;
 
   /// Key applied to the inner [TextField] (not the outer widget), so e2e tests
   /// can target the input without depending on its (localized) label.
@@ -37,8 +35,6 @@ class FormTextField extends StatelessWidget {
     this.errorText,
     this.regexFormatter,
     this.textInputAction,
-    this.focusNode,
-    this.onSubmitted,
     this.readonly = false,
     this.multiline = false,
     this.sensitive = false,
@@ -52,9 +48,7 @@ class FormTextField extends StatelessWidget {
       child: TextField(
         key: fieldKey,
         controller: controller,
-        focusNode: focusNode,
         textInputAction: textInputAction,
-        onSubmitted: onSubmitted,
         keyboardType: multiline ? TextInputType.multiline : inputType,
         inputFormatters: regexFormatter != null
             ? <TextInputFormatter>[

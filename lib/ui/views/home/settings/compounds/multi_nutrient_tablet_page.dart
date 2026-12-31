@@ -1,6 +1,5 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/compound.dart';
@@ -41,12 +40,11 @@ class MultiNutrientTabletPage extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
   late final TextEditingController _nameController;
   late final TextEditingController _notesController;
   late final List<TextEditingController> _euControllers;
-  late final List<FocusNode> _euFocusNodes;
-  final FocusNode _notesFocusNode = FocusNode();
   late final List<CompoundPart> _extraParts;
   bool _inUse = true;
 
@@ -73,10 +71,6 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
         TextEditingController(
           text: _initialEuText(row, existingByKey[row.compoundKey]),
         ),
-    ];
-    _euFocusNodes = [
-      for (var i = 0; i < CompoundCatalogue.euAnnexXiiiOrder.length; i++)
-        FocusNode(),
     ];
     _extraParts = [
       for (final part in existing?.parts ?? const <CompoundPart>[])
@@ -115,10 +109,6 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
     for (final controller in _euControllers) {
       controller.dispose();
     }
-    for (final focusNode in _euFocusNodes) {
-      focusNode.dispose();
-    }
-    _notesFocusNode.dispose();
     super.dispose();
   }
 
@@ -271,32 +261,23 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
           onChanged: () => setState(() {}),
           inputType: TextInputType.text,
           textInputAction: TextInputAction.next,
-          onSubmitted: (_) => _euFocusNodes.first.requestFocus(),
           errorText:
               _nameController.text.isEmpty ? null : _nameError(preferences),
         ),
         FormSpacer(),
-        M3ESegmentedColumn(
-          padding: EdgeInsets.zero,
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            for (var i = 0; i < CompoundCatalogue.euAnnexXiiiOrder.length; i++)
-              _EuNutrientFieldRow(
-                nutrient: CompoundCatalogue.euAnnexXiiiOrder[i],
-                controller: _euControllers[i],
-                focusNode: _euFocusNodes[i],
-                errorText: _euRowError(i),
-                onChanged: () => setState(() {}),
-                onSubmitted: () {
-                  if (i + 1 < _euFocusNodes.length) {
-                    _euFocusNodes[i + 1].requestFocus();
-                  } else {
-                    _notesFocusNode.requestFocus();
-                  }
-                },
-              ),
-          ],
-        ),
+        for (final (i, row) in CompoundCatalogue.euAnnexXiiiOrder.indexed)
+          FormTextField(
+            controller: _euControllers[i],
+            label:
+                '${Molecule(name: row.compoundKey, massUnit: 'mg').localizedName}'
+                ' (${row.unit.localizedName})',
+            fieldKey: ValueKey('euRow_${row.compoundKey}'),
+            onChanged: () => setState(() {}),
+            inputType: const TextInputType.numberWithOptions(decimal: true),
+            textInputAction: TextInputAction.next,
+            regexFormatter: RegexPatterns.floatNumber,
+            errorText: _euRowError(i),
+          ),
         if (_extraParts.isNotEmpty) ...[
           FormSpacer(),
           Padding(
@@ -349,7 +330,6 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
         FormSpacer(),
         FormTextField(
           controller: _notesController,
-          focusNode: _notesFocusNode,
           label: t.notes,
           fieldKey: const ValueKey('tabletNotes'),
           onChanged: () => setState(() {}),
@@ -370,92 +350,6 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// @agent gemini-4-neon
-class _EuNutrientFieldRow extends StatelessWidget {
-  final EuLabelNutrient nutrient;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final String? errorText;
-  final VoidCallback onChanged;
-  final VoidCallback onSubmitted;
-
-  const _EuNutrientFieldRow({
-    required this.nutrient,
-    required this.controller,
-    required this.focusNode,
-    required this.errorText,
-    required this.onChanged,
-    required this.onSubmitted,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final label =
-        Molecule(name: nutrient.compoundKey, massUnit: 'mg').localizedName;
-    final unitText = nutrient.unit.localizedName;
-    final textField = TextField(
-      key: ValueKey('euRow_${nutrient.compoundKey}'),
-      controller: controller,
-      focusNode: focusNode,
-      textInputAction: TextInputAction.next,
-      onSubmitted: (_) => onSubmitted(),
-      onChanged: (_) => onChanged(),
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      textAlign: TextAlign.end,
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(RegexPatterns.floatNumber)),
-      ],
-      decoration: InputDecoration(
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 12,
-        ),
-        border: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
-        ),
-        suffixText: unitText,
-        errorText: errorText,
-      ),
-    );
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final scaledBody = MediaQuery.textScalerOf(context).scale(14);
-        final stacked = constraints.maxWidth < 290 && scaledBody > 20;
-        if (stacked) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(label, style: Theme.of(context).textTheme.bodyMedium),
-                const SizedBox(height: 6),
-                textField,
-              ],
-            ),
-          );
-        }
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ),
-              const SizedBox(width: 12),
-              SizedBox(width: 124, child: textField),
-            ],
-          ),
-        );
-      },
     );
   }
 }

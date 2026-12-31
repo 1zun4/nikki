@@ -378,7 +378,13 @@ void main() {
         where: 'key = ?',
         whereArgs: ['custom_molecules'],
       );
-      expect(remaining, hasLength(1));
+      expect(jsonDecode(remaining.single['value'] as String), [
+        {'bad': 123},
+      ]);
+
+      await store.delete('goodone');
+      await store.migrateLegacy(prefs);
+      expect(store.byKey('goodone'), isNull);
     });
   });
 
@@ -399,8 +405,12 @@ void main() {
       referenced.remove(swallowedAlongsideTag);
 
       expect(referenced, isNotEmpty);
-      final missing =
-          referenced.where((name) => !CompoundCatalogue.contains(name));
+      final synonyms = {
+        for (final compound in CompoundCatalogue.all)
+          for (final synonym in compound.synonyms) synonym.toLowerCase(),
+      };
+      final missing = referenced.where((name) =>
+          !CompoundCatalogue.contains(name) && !synonyms.contains(name));
       expect(missing, isEmpty, reason: 'Missing from catalogue: $missing');
     });
 

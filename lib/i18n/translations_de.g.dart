@@ -1133,6 +1133,20 @@ class TranslationsDe extends Translations
   @override
   String get compoundDoxycycline => 'Doxycyclin';
   @override
+  String get compoundEthinylEstradiol => 'Ethinylestradiol';
+  @override
+  String get compoundLevonorgestrel => 'Levonorgestrel';
+  @override
+  String get compoundNorgestimate => 'Norgestimat';
+  @override
+  String get compoundGlimepiride => 'Glimepirid';
+  @override
+  String get compoundGlipizide => 'Glipizid';
+  @override
+  String get compoundGliclazide => 'Gliclazid';
+  @override
+  String get compoundGlibenclamide => 'Glibenclamid';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1945,6 +1959,13 @@ extension on TranslationsDe {
           'compoundLevothyroxine' => 'Levothyroxin',
           'compoundCiprofloxacin' => 'Ciprofloxacin',
           'compoundDoxycycline' => 'Doxycyclin',
+          'compoundEthinylEstradiol' => 'Ethinylestradiol',
+          'compoundLevonorgestrel' => 'Levonorgestrel',
+          'compoundNorgestimate' => 'Norgestimat',
+          'compoundGlimepiride' => 'Glimepirid',
+          'compoundGlipizide' => 'Glipizid',
+          'compoundGliclazide' => 'Gliclazid',
+          'compoundGlibenclamide' => 'Glibenclamid',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2054,6 +2075,9 @@ extension on TranslationsDe {
                 one: 'Tag ${day}, jeden Monat',
                 other: 'Tag ${day}, alle ${count} Monate',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'onHrtForDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2096,9 +2120,6 @@ extension on TranslationsDe {
                 one: 'Beutel',
                 other: 'Beutel',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'importDone' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

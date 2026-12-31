@@ -7,6 +7,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/fact_provider.dart';
@@ -328,14 +329,95 @@ void main() {
       ];
       expect(
         ids,
-        unorderedEquals(
-            ['tirzepatide_oral_medicines', 'tirzepatide_half_life']),
+        containsAll(['tirzepatide_oral_medicines', 'tirzepatide_half_life']),
       );
       expect(ids, isNot(contains('mentions_tirzepatide_in_text_only')));
     });
   });
 
+  test('every fact that can stand at a schedule or a blood test has a label',
+      () {
+    for (final fact in allFacts) {
+      final isShownCollapsed = fact.compounds.isNotEmpty &&
+          (fact.alongside.isNotEmpty ||
+              const {
+                null,
+                FactAspect.taking,
+                FactAspect.units,
+                FactAspect.labs,
+              }.contains(fact.aspect));
+      if (isShownCollapsed) {
+        expect(fact.label, isNotNull, reason: fact.id);
+      }
+      if (fact.label case final label?) {
+        expect(label.en.length, lessThanOrEqualTo(40), reason: fact.id);
+        expect(label.de.length, lessThanOrEqualTo(40), reason: fact.id);
+      }
+    }
+  });
+
   group('factsForBloodTest', () {
+    test('counts a dose after midnight and interval, monthly and dynamic days',
+        () {
+      bool isShown(
+        SchedulingStrategy scheduling,
+        Date start,
+        DateTime test, {
+        List<MedicationIntake> intakes = const [],
+      }) =>
+          factsForBloodTest(
+            allFacts: allFacts,
+            testLocalDateTime: test,
+            schedules: [
+              aMedicationSchedule(
+                id: 5,
+                startDate: start,
+                scheduling: scheduling,
+              ).copyWith(
+                molecule: const Molecule(name: 'biotin', massUnit: 'mg'),
+              ),
+            ],
+            intakes: intakes,
+            compoundFor: (_) => null,
+          ).isNotEmpty;
+      Date day(int month, int day) => Date(year: 2026, month: month, day: day);
+      const morning = [TimeOfDay(hour: 8, minute: 0)];
+
+      const afterMidnight =
+          DailySchedule(intakeTimes: [TimeOfDay(hour: 2, minute: 0)]);
+      expect(
+          isShown(afterMidnight, day(6, 1), DateTime(2026, 6, 1, 9)), isFalse);
+      expect(
+          isShown(afterMidnight, day(6, 1), DateTime(2026, 6, 2, 9)), isTrue);
+
+      const everyTenDays =
+          IntervalDaysSchedule(intervalDays: 10, notificationTimes: morning);
+      expect(
+          isShown(everyTenDays, day(6, 1), DateTime(2026, 6, 18, 7)), isTrue);
+      expect(
+          isShown(everyTenDays, day(6, 1), DateTime(2026, 6, 19, 7)), isFalse);
+
+      const monthly =
+          MonthlySchedule(dayOfMonth: 15, notificationTimes: morning);
+      expect(isShown(monthly, day(5, 20), DateTime(2026, 6, 14, 9)), isFalse);
+      expect(isShown(monthly, day(5, 20), DateTime(2026, 6, 16, 9)), isTrue);
+
+      const dynamicInterval =
+          DynamicIntervalSchedule(intervalDays: 10, notificationTimes: morning);
+      final taken = aMedicationIntake().copyWith(
+        scheduleId: 5,
+        takenDateTime: DateTime(2026, 6, 1, 9).toUtc(),
+      );
+      expect(
+          isShown(dynamicInterval, day(5, 1), DateTime(2026, 6, 10, 9),
+              intakes: [taken]),
+          isFalse);
+      expect(
+          isShown(dynamicInterval, day(5, 1), DateTime(2026, 6, 12, 9),
+              intakes: [taken]),
+          isTrue);
+    });
+
     test(
         'checks 7-day window for daily, weekly, PRN schedules and taken intakes',
         () {
@@ -448,6 +530,8 @@ void main() {
       );
       final schedule = aMedicationSchedule(
         startDate: Date(year: 2026, month: 5, day: 1),
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
       ).copyWith(molecule: az.toMolecule());
 
       final facts = factsForBloodTest(

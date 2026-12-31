@@ -61,28 +61,24 @@ extension CompoundL10n on Compound {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 extension MoleculeAmountL10n on Molecule {
   bool get isConvertibleMass => massUnit == 'mg';
 
-  DoseUnit? displayDoseUnit({Compound? compound}) {
-    if (!isConvertibleMass) return null;
-    final c = compound ?? activeCompoundFor(this);
-    if (c != null) return c.effectiveDisplayUnit;
-    return DoseUnit.mg;
-  }
+  DoseUnit? displayDoseUnit() => isConvertibleMass
+      ? activeCompoundFor(this)?.effectiveDisplayUnit ?? DoseUnit.mg
+      : null;
 
   String localizedDisplayUnit(
     DosingBasis basis, {
     DoseUnit? unit,
-    Compound? compound,
     Decimal? count,
   }) {
     if (basis == DosingBasis.releaseRate) return localizedUnit(basis);
     if (!isConvertibleMass) {
       return localizedUnitString(massUnit, count: count);
     }
-    final effective =
-        _safeDisplayUnit(unit ?? displayDoseUnit(compound: compound));
+    final effective = _safeDisplayUnit(unit ?? displayDoseUnit());
     return localizedUnitString(effective.symbol, count: count);
   }
 
@@ -90,13 +86,11 @@ extension MoleculeAmountL10n on Molecule {
     Decimal storedAmount,
     DosingBasis basis, {
     DoseUnit? unit,
-    Compound? compound,
   }) {
     if (basis == DosingBasis.releaseRate || !isConvertibleMass) {
       return storedAmount;
     }
-    final effective =
-        _safeDisplayUnit(unit ?? displayDoseUnit(compound: compound));
+    final effective = _safeDisplayUnit(unit ?? displayDoseUnit());
     return fromStoredDose(
       storedAmount,
       storedMassUnit: massUnit,
@@ -109,13 +103,11 @@ extension MoleculeAmountL10n on Molecule {
     Decimal enteredAmount,
     DosingBasis basis, {
     DoseUnit? unit,
-    Compound? compound,
   }) {
     if (basis == DosingBasis.releaseRate || !isConvertibleMass) {
       return enteredAmount;
     }
-    final effective =
-        _safeDisplayUnit(unit ?? displayDoseUnit(compound: compound));
+    final effective = _safeDisplayUnit(unit ?? displayDoseUnit());
     return toStoredDose(
       enteredAmount,
       from: effective,
@@ -128,26 +120,22 @@ extension MoleculeAmountL10n on Molecule {
     Decimal storedAmount,
     DosingBasis basis, {
     DoseUnit? unit,
-    Compound? compound,
   }) =>
-      '${toDisplayAmount(storedAmount, basis, unit: unit, compound: compound)}';
+      '${toDisplayAmount(storedAmount, basis, unit: unit)}';
 
   String localizedAmount(
     Decimal storedAmount,
     DosingBasis basis, {
     DoseUnit? unit,
-    Compound? compound,
   }) {
     final display = toDisplayAmount(
       storedAmount,
       basis,
       unit: unit,
-      compound: compound,
     );
     final unitText = localizedDisplayUnit(
       basis,
       unit: unit,
-      compound: compound,
       count: display,
     );
     return '$display $unitText';
@@ -183,10 +171,11 @@ String localizedUnitString(String unit, {Decimal? count}) {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 String? compoundDisplayName(Molecule molecule) {
   final key = molecule.normalizedName;
-  final known = _catalogueDisplayNames[key];
-  if (known != null) return known();
+  final known = _catalogueNameForTranslations(key, t);
+  if (known != null) return known;
   final active = activeCompoundByKey(key);
   if (active != null && active.isCustom) return active.name;
   return null;
@@ -238,6 +227,13 @@ String? _catalogueNameForTranslations(String key, Translations tr) =>
       'levothyroxine' => tr.compoundLevothyroxine,
       'ciprofloxacin' => tr.compoundCiprofloxacin,
       'doxycycline' => tr.compoundDoxycycline,
+      'ethinyl estradiol' => tr.compoundEthinylEstradiol,
+      'levonorgestrel' => tr.compoundLevonorgestrel,
+      'norgestimate' => tr.compoundNorgestimate,
+      'glimepiride' => tr.compoundGlimepiride,
+      'glipizide' => tr.compoundGlipizide,
+      'gliclazide' => tr.compoundGliclazide,
+      'glibenclamide' => tr.compoundGlibenclamide,
       'estradiol' => tr.estradiol,
       'progesterone' => tr.progesterone,
       'testosterone' => tr.testosterone,
@@ -256,43 +252,3 @@ String? _catalogueNameForTranslations(String key, Translations tr) =>
       'pioglitazone' => tr.pioglitazone,
       _ => null,
     };
-
-final Map<String, String Function()> _catalogueDisplayNames = {
-  'vitamin d3': () => t.compoundVitaminD3,
-  'vitamin a': () => t.compoundVitaminA,
-  'beta-carotene': () => t.compoundBetaCarotene,
-  'vitamin b1': () => t.compoundVitaminB1,
-  'vitamin b2': () => t.compoundVitaminB2,
-  'vitamin b3': () => t.compoundVitaminB3,
-  'vitamin b6': () => t.compoundVitaminB6,
-  'biotin': () => t.compoundBiotin,
-  'folate': () => t.compoundFolate,
-  'vitamin b12': () => t.compoundVitaminB12,
-  'pantothenic acid': () => t.compoundPantothenicAcid,
-  'vitamin c': () => t.compoundVitaminC,
-  'vitamin e': () => t.compoundVitaminE,
-  'vitamin k1': () => t.compoundVitaminK1,
-  'vitamin k2': () => t.compoundVitaminK2,
-  'iron': () => t.compoundIron,
-  'calcium': () => t.compoundCalcium,
-  'magnesium': () => t.compoundMagnesium,
-  'zinc': () => t.compoundZinc,
-  'copper': () => t.compoundCopper,
-  'selenium': () => t.compoundSelenium,
-  'potassium': () => t.compoundPotassium,
-  'chloride': () => t.compoundChloride,
-  'phosphorus': () => t.compoundPhosphorus,
-  'manganese': () => t.compoundManganese,
-  'fluoride': () => t.compoundFluoride,
-  'chromium': () => t.compoundChromium,
-  'molybdenum': () => t.compoundMolybdenum,
-  'iodine': () => t.compoundIodine,
-  'omega-3': () => t.compoundOmega3,
-  'multivitamin': () => t.compoundMultivitamin,
-  'isotretinoin': () => t.compoundIsotretinoin,
-  'warfarin': () => t.compoundWarfarin,
-  'metformin': () => t.compoundMetformin,
-  'levothyroxine': () => t.compoundLevothyroxine,
-  'ciprofloxacin': () => t.compoundCiprofloxacin,
-  'doxycycline': () => t.compoundDoxycycline,
-};

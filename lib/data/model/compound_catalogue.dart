@@ -10,6 +10,7 @@ class EuLabelNutrient {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 abstract final class CompoundCatalogue {
   static const List<EuLabelNutrient> euAnnexXiiiOrder = [
     EuLabelNutrient('vitamin a', DoseUnit.ug),
@@ -474,6 +475,47 @@ abstract final class CompoundCatalogue {
       synonyms: const ['Doxycyclin', 'Doxy'],
       rawUnit: 'mg',
       displayUnit: DoseUnit.mg,
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
+      name: 'ethinyl estradiol',
+      displaySynonymEn: 'EE',
+      displaySynonymDe: 'EE',
+      synonyms: const ['Ethinylestradiol', 'EE'],
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
+      name: 'levonorgestrel',
+      synonyms: const [],
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
+      name: 'norgestimate',
+      synonyms: const ['Norgestimat'],
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
+      name: 'glimepiride',
+      displaySynonymEn: 'Amaryl',
+      displaySynonymDe: 'Amaryl',
+      synonyms: const ['Glimepirid', 'Amaryl'],
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
+      name: 'glipizide',
+      synonyms: const ['Glipizid'],
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
+      name: 'gliclazide',
+      synonyms: const ['Gliclazid'],
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
+      name: 'glibenclamide',
+      displaySynonymEn: 'Glyburide',
+      displaySynonymDe: 'Euglucon',
+      synonyms: const ['Glyburide', 'Glibenclamid', 'Euglucon'],
       category: CompoundCategory.medicine,
     ),
   ];

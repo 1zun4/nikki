@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
@@ -162,118 +163,59 @@ List<Fact> factsForBloodTest({
   ];
 }
 
-/// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 bool _hasDueTimeInWindow(
   MedicationSchedule schedule, {
   required DateTime windowStart,
   required DateTime windowEnd,
   required Iterable<MedicationIntake> intakes,
 }) {
-  final endDate = Date(
-    year: windowEnd.year,
-    month: windowEnd.month,
-    day: windowEnd.day,
+  final start = schedule.startDate;
+  final (dates, times) = withClock(
+    Clock.fixed(windowStart),
+    () => switch (schedule.scheduling) {
+      AsNeededSchedule() => (const <Date>[], const <TimeOfDay>[]),
+      final DailySchedule daily => (
+          daily.getNextDates(start, 9),
+          daily.intakeTimes,
+        ),
+      final WeeklySchedule weekly => (
+          weekly.getNextDates(start, 9),
+          weekly.notificationTimes,
+        ),
+      final IntervalDaysSchedule interval => (
+          interval.getNextDates(start, 9),
+          interval.notificationTimes,
+        ),
+      final MonthlySchedule monthly => (
+          monthly.getNextDates(start, 1),
+          monthly.notificationTimes,
+        ),
+      final DynamicIntervalSchedule dynamicInterval => (
+          [
+            dynamicInterval.intakeDate(
+              start,
+              maxBy(
+                [
+                  for (final intake in intakes)
+                    if (intake.scheduleId == schedule.id && intake.isTaken)
+                      if (intake.takenLocalDateTime case final takenAt?)
+                        if (!takenAt.isAfter(windowEnd)) takenAt,
+                ],
+                (takenAt) => takenAt,
+              )?.toDate,
+            ),
+          ],
+          dynamicInterval.notificationTimes,
+        ),
+    },
   );
-  if (schedule.startDate.isAfter(endDate)) return false;
-  final startDate = Date(
-    year: windowStart.year,
-    month: windowStart.month,
-    day: windowStart.day,
+  final firstDay = windowStart.toDate;
+  final lastDay = windowEnd.toDate;
+  return dates.any(
+    (date) => times.isEmpty
+        ? !date.isBefore(firstDay) && !date.isAfter(lastDay)
+        : times.map(date.toDateTimeAt).any(
+            (due) => !due.isBefore(windowStart) && !due.isAfter(windowEnd)),
   );
-
-  bool hasTimeOn(Date date, List<TimeOfDay> times) {
-    if (times.isEmpty) {
-      final dayStart = DateTime(date.year, date.month, date.day);
-      final dayEnd = DateTime(date.year, date.month, date.day, 23, 59, 59);
-      return !dayEnd.isBefore(windowStart) && !dayStart.isAfter(windowEnd);
-    }
-    for (final time in times) {
-      final moment = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        time.hour,
-        time.minute,
-      );
-      if (!moment.isBefore(windowStart) && !moment.isAfter(windowEnd)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  switch (schedule.scheduling) {
-    case AsNeededSchedule():
-      return false;
-    case DailySchedule(:final intakeTimes):
-      for (var d = startDate;
-          !d.isAfter(endDate);
-          d = d.add(const Duration(days: 1))) {
-        if (!d.isBefore(schedule.startDate) && hasTimeOn(d, intakeTimes)) {
-          return true;
-        }
-      }
-      return false;
-    case WeeklySchedule(:final daysOfWeek, :final notificationTimes):
-      for (var d = startDate;
-          !d.isAfter(endDate);
-          d = d.add(const Duration(days: 1))) {
-        if (!d.isBefore(schedule.startDate) &&
-            daysOfWeek.contains(d.weekday) &&
-            hasTimeOn(d, notificationTimes)) {
-          return true;
-        }
-      }
-      return false;
-    case IntervalDaysSchedule(:final intervalDays, :final notificationTimes):
-      for (var d = startDate;
-          !d.isAfter(endDate);
-          d = d.add(const Duration(days: 1))) {
-        if (d.isBefore(schedule.startDate)) continue;
-        final diff = d.differenceInDays(schedule.startDate);
-        if (diff % intervalDays == 0 && hasTimeOn(d, notificationTimes)) {
-          return true;
-        }
-      }
-      return false;
-    case DynamicIntervalSchedule(:final intervalDays, :final notificationTimes):
-      Date? lastTaken;
-      for (final intake in intakes) {
-        if (intake.scheduleId != schedule.id || !intake.isTaken) continue;
-        final localDate = intake.takenLocalDate;
-        if (localDate == null) continue;
-        if (lastTaken == null || localDate.isAfter(lastTaken)) {
-          lastTaken = localDate;
-        }
-      }
-      var due = lastTaken == null
-          ? schedule.startDate
-          : lastTaken.add(Duration(days: intervalDays));
-      while (!due.isAfter(endDate)) {
-        if (!due.isBefore(startDate) && hasTimeOn(due, notificationTimes)) {
-          return true;
-        }
-        due = due.add(Duration(days: intervalDays));
-      }
-      return false;
-    case MonthlySchedule(
-        :final dayOfMonth,
-        :final intervalMonths,
-        :final notificationTimes,
-      ):
-      for (var d = startDate;
-          !d.isAfter(endDate);
-          d = d.add(const Duration(days: 1))) {
-        if (d.isBefore(schedule.startDate)) continue;
-        final monthsDiff = (d.year - schedule.startDate.year) * 12 +
-            (d.month - schedule.startDate.month);
-        if (monthsDiff < 0 || monthsDiff % intervalMonths != 0) continue;
-        final lastDay = DateTime(d.year, d.month + 1, 0).day;
-        final targetDay = dayOfMonth > lastDay ? lastDay : dayOfMonth;
-        if (d.day == targetDay && hasTimeOn(d, notificationTimes)) {
-          return true;
-        }
-      }
-      return false;
-  }
 }

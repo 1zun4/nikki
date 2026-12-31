@@ -158,6 +158,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           _dosingBasis = DosingBasis.mass;
         }
       });
+      _onDoseChanged();
     }
   }
 
@@ -171,9 +172,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
     if (dosingBasis != null) {
-      setState(() {
-        _dosingBasis = dosingBasis;
-      });
+      _dosingBasis = dosingBasis;
+      _onDoseChanged();
     }
   }
 

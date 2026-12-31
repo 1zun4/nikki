@@ -52,10 +52,8 @@ class NotificationService {
       _notificationsPlugin.resolvePlatformSpecificImplementation<
           IOSFlutterLocalNotificationsPlugin>();
 
-  Future<void> initialize({
-    void Function(NotificationPayload tap)? onTap,
-    void Function(NotificationPayload tap)? onJustTaken,
-  }) async {
+  Future<void> initialize(
+      {void Function(NotificationPayload tap)? onTap}) async {
     if (_initialized) return;
 
     tzdata.initializeTimeZones();
@@ -80,14 +78,7 @@ class NotificationService {
       onDidReceiveNotificationResponse: (response) {
         final payload =
             _decodePayload(response.payload, notificationId: response.id);
-        if (payload == null) return;
-        if (response.notificationResponseType ==
-                NotificationResponseType.selectedNotificationAction &&
-            response.actionId == justTakenActionId) {
-          onJustTaken?.call(payload);
-        } else {
-          onTap?.call(payload);
-        }
+        if (payload != null) onTap?.call(payload);
       },
       onDidReceiveBackgroundNotificationResponse:
           onBackgroundNotificationResponse,
@@ -113,7 +104,7 @@ class NotificationService {
   static const _slotTimeKey = 'slotTime';
   static const _showJustTakenKey = 'showJustTaken';
   static const _justTakenLabelKey = 'justTakenLabel';
-  static const _isRepeatingKey = 'isRepeating';
+  static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
   String encodePayload({
     required int scheduleId,
@@ -333,7 +324,7 @@ class NotificationService {
         return false;
       }
       if (payload is! Map) return false;
-      if (payload[_isRepeatingKey] == true) return false;
+      if (payload[_isRepeatingKey] == true) return false; // TODO: remove
       final scheduledTime =
           (payload[_scheduledTimeKey] as String?)?.toDateTimeOrNull;
       if (scheduledTime == null) return false;

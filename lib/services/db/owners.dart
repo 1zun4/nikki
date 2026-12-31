@@ -12,11 +12,14 @@ const _tables = [
 const _shared = {'supply_items'};
 
 /// @agent claude-opus-5-6
-String visibleRows(String table) => 'COALESCE('
-    "(SELECT person FROM nikki_owners WHERE tableName = '$table' "
-    'AND rowId = $table.id), '
-    '${_shared.contains(table) ? selectedPerson : yourself}'
-    ') = $selectedPerson';
+String visibleRows(String table, {int? person}) {
+  final viewer = person ?? selectedPerson;
+  return 'COALESCE('
+      "(SELECT person FROM nikki_owners WHERE tableName = '$table' "
+      'AND rowId = $table.id), '
+      '${_shared.contains(table) ? viewer : yourself}'
+      ') = $viewer';
+}
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon

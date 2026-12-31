@@ -10,17 +10,26 @@ import 'package:provider/provider.dart';
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 extension Diary on BuildContext {
-  Future<void> reloadDiary() async {
+  Future<void> reloadDiary({Future<void> Function()? after}) async {
     final notes = readOrNull<ReminderNotesState>();
-    await Future.wait([
-      read<SupplyItemProvider>().fetchItems(),
-      read<BloodTestProvider>().fetchBloodTests(),
-      read<MedicationScheduleProvider>().fetchSchedules(),
-      if (readOrNull<ScheduleStateProvider>() case final states?)
-        states.fetchStates(),
-      read<MedicationIntakeProvider>().fetchIntakes(),
-    ]);
-    await notes?.notifyDiaryReloaded();
+    final supplies = read<SupplyItemProvider>();
+    final bloodTests = read<BloodTestProvider>();
+    final schedules = read<MedicationScheduleProvider>();
+    final states = readOrNull<ScheduleStateProvider>();
+    final intakes = read<MedicationIntakeProvider>();
+    notes?.hold();
+    try {
+      await after?.call();
+      await Future.wait([
+        supplies.fetchItems(),
+        bloodTests.fetchBloodTests(),
+        schedules.fetchSchedules(),
+        if (states != null) states.fetchStates(),
+        intakes.fetchIntakes(),
+      ]);
+    } finally {
+      await notes?.release();
+    }
   }
 
   T? watchOrNull<T>() {

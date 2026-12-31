@@ -175,14 +175,14 @@ class _EditItemPageState extends State<EditItemPage> {
           _dosingBasis = DosingBasis.mass;
         }
       });
+      _onDosePerUnitChanged();
     }
   }
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
     if (dosingBasis != null) {
-      setState(() {
-        _dosingBasis = dosingBasis;
-      });
+      _dosingBasis = dosingBasis;
+      _onDosePerUnitChanged();
     }
   }
 

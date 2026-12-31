@@ -76,8 +76,7 @@ Decimal fromStoredDose(
     DoseUnit.mg => storedAmount,
     DoseUnit.ug => storedAmount * _thousandDecimal,
     DoseUnit.iu => supportsVitaminDIu(compoundKey)
-        ? (storedAmount.toRational() / vitaminDMgPerIu.toRational())
-            .toDecimal(scaleOnInfinitePrecision: 4)
+        ? (storedAmount / vitaminDMgPerIu).toDecimal()
         : storedAmount,
     DoseUnit.pieces => storedAmount,
   };
@@ -264,10 +263,6 @@ class Compound {
         key,
         for (final part in parts) part.normalizedCompound,
         if (countsAsMultivitamin) 'multivitamin',
-      };
-
-  Set<String> get ingredientCompounds => {
-        for (final part in parts) part.normalizedCompound,
       };
 
   Compound copyWith({

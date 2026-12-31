@@ -211,5 +211,12 @@
   "compoundMetformin": "Metformin",
   "compoundLevothyroxine": "Levothyroxine",
   "compoundCiprofloxacin": "Ciprofloxacin",
-  "compoundDoxycycline": "Doxycycline"
+  "compoundDoxycycline": "Doxycycline",
+  "compoundEthinylEstradiol": "Ethinyl estradiol",
+  "compoundLevonorgestrel": "Levonorgestrel",
+  "compoundNorgestimate": "Norgestimate",
+  "compoundGlimepiride": "Glimepiride",
+  "compoundGlipizide": "Glipizide",
+  "compoundGliclazide": "Gliclazide",
+  "compoundGlibenclamide": "Glibenclamide"
 }

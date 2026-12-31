@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/controllers/notification_planner.dart';
@@ -141,7 +142,7 @@ class NotificationScheduler {
   }
 
   bool _matchesPending(
-    dynamic pending,
+    PendingNotificationRequest pending,
     _DesiredNotification desired,
   ) =>
       pending.title == desired.title &&

@@ -220,6 +220,20 @@ void main() {
     ]);
   });
 
+  test('a deleted schedule takes its meal timing with it', () async {
+    final db = await AppDatabase.getInstance().database;
+    final schedule =
+        rowsOf(monaBackup(currentDatabaseVersion), 'medication_schedules')
+            .first;
+    await db.insert('medication_schedules', schedule);
+    await db.insert('nikki_schedule_states',
+        {'id': schedule['id'], 'mealTiming': 'withMeal'});
+
+    await db.delete('medication_schedules');
+
+    expect(await db.query('nikki_schedule_states'), isEmpty);
+  });
+
   test('upgrade to v26 uses logical_day_start_minutes from preferences',
       () async {
     sqfliteFfiInit();

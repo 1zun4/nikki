@@ -108,7 +108,8 @@ class _NewMedicationItemSpecificsPageState
         _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
         final compound = _preferencesService.compoundFor(molecule);
         if (_administrationRoute == null &&
-            compound?.category == CompoundCategory.vitamin) {
+            (compound?.category == CompoundCategory.vitamin ||
+                (compound?.isTablet ?? false))) {
           _administrationRoute = AdministrationRoute.oral;
         }
         final entered = _dosePerUnitController.text.toDecimalOrNull;
@@ -174,14 +175,14 @@ class _NewMedicationItemSpecificsPageState
           _dosingBasis = DosingBasis.mass;
         }
       });
+      _onDosePerUnitChanged();
     }
   }
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
     if (dosingBasis != null) {
-      setState(() {
-        _dosingBasis = dosingBasis;
-      });
+      _dosingBasis = dosingBasis;
+      _onDosePerUnitChanged();
     }
   }
 

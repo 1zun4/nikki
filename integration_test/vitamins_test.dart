@@ -235,7 +235,7 @@ void main() {
 
     await $.platform.mobile.pressHome();
     await _tapNotificationJustTaken($);
-    await $.platform.mobile.openApp(appId: 'net.ccbluex.nikki');
+    await $.platform.mobile.openApp();
     await $.pumpAndSettle();
 
     final deadline = DateTime.now().add(const Duration(seconds: 15));
@@ -312,7 +312,7 @@ void main() {
     expect(notes, hasLength(1));
     expect(await db.query('medication_intakes'), isEmpty);
 
-    await $.platform.mobile.openApp(appId: 'net.ccbluex.nikki');
+    await $.platform.mobile.openApp();
     await $.launchApp();
     await $('Taken').waitUntilVisible(timeout: const Duration(seconds: 15));
 
