@@ -148,7 +148,7 @@ void main() {
         aspect: aspect,
         compounds: compounds,
         halfLife: halfLife,
-        routes: routes,
+        routes: [for (final route in routes) route.name],
         text: LocalizedText(en: 'Text', de: 'Text'),
         sources: [
           FactSource(

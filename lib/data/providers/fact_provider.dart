@@ -87,7 +87,7 @@ List<Fact> factsForSchedule({
       : scheduleCompounds;
   final matched = <Fact>[];
   for (final fact in allFacts) {
-    if (fact.compounds.isEmpty || !fact.holdsFor(route)) continue;
+    if (fact.compounds.isEmpty || !fact.holdsFor(route?.name)) continue;
     if (fact.alongside.isEmpty) {
       final isTimingAspect =
           fact.aspect == null || fact.aspect == FactAspect.taking;

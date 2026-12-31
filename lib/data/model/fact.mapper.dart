@@ -301,7 +301,6 @@ class FactMapper extends ClassMapperBase<Fact> {
       FactAspectMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
       HalfLifeMapper.ensureInitialized();
-      AdministrationRouteMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
       StatementMapper.ensureInitialized();
     }
@@ -345,8 +344,8 @@ class FactMapper extends ClassMapperBase<Fact> {
     _$halfLife,
     opt: true,
   );
-  static List<AdministrationRoute> _$routes(Fact v) => v.routes;
-  static const Field<Fact, List<AdministrationRoute>> _f$routes = Field(
+  static List<String> _$routes(Fact v) => v.routes;
+  static const Field<Fact, List<String>> _f$routes = Field(
     'routes',
     _$routes,
     opt: true,

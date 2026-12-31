@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/fact.dart';
 
 /// @agent claude-opus-5-6
@@ -263,7 +264,7 @@ void main() {
               compound: (
                 _rounded(halfLife.shortestHours),
                 _rounded(halfLife.longestHours),
-                fact.routes.map((it) => it.name).join(' '),
+                fact.routes.join(' '),
               ),
       }, {
         'bicalutamide': (139.2, 139.2, 'oral'),
@@ -296,6 +297,15 @@ void main() {
         'tamoxifen': (120, 168, 'oral'),
         'tirzepatide': (120, 144, 'injection'),
       });
+    });
+
+    test('routes that exist', () {
+      final routes = AdministrationRoute.values.map((it) => it.name).toSet();
+      expect(
+          facts
+              .where((fact) => !routes.containsAll(fact.routes))
+              .map((fact) => fact.id),
+          isEmpty);
     });
 
     test('a disagreement of more than twofold', () {

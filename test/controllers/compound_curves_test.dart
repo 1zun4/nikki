@@ -189,7 +189,7 @@ void main() {
         aspect: FactAspect.halfLife,
         compounds: compounds,
         halfLife: HalfLife(from: 5, to: 6, unit: TimeUnit.days),
-        routes: routes,
+        routes: [for (final route in routes) route.name],
         text: LocalizedText(en: 'Text', de: 'Text'),
         sources: [
           FactSource(

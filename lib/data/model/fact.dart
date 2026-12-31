@@ -1,6 +1,5 @@
 import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
-import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/half_life.dart';
 
 part 'fact.mapper.dart';
@@ -43,7 +42,7 @@ class Fact extends Statement with FactMappable {
   final List<String> alongside;
   final FactAspect? aspect;
   final LocalizedText? label;
-  final List<AdministrationRoute> routes;
+  final List<String> routes;
   final List<Statement> disagreeing;
 
   Fact({
@@ -75,7 +74,7 @@ class Fact extends Statement with FactMappable {
     }
   }
 
-  bool holdsFor(AdministrationRoute? route) =>
+  bool holdsFor(String? route) =>
       route == null || routes.isEmpty || routes.contains(route);
 
   HalfLife? get disagreeingHalfLife {

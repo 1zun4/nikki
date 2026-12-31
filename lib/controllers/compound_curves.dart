@@ -162,7 +162,7 @@ Fact? sourcedHalfLife(
 ) =>
     facts.firstWhereOrNull((fact) =>
         fact.halfLife != null &&
-        fact.holdsFor(route) &&
+        fact.holdsFor(route.name) &&
         fact.compounds.contains(molecule.normalizedName));
 
 Map<int, List<(VialHistory, Decimal)>> _blendsOfDoses(

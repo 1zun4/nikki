@@ -319,7 +319,8 @@ void main() {
           topics
               .expand((topic) => topic.facts)
               .where((fact) => shown().contains(fact.id))
-              .where((fact) => !fact.holdsFor(AdministrationRoute.injection)),
+              .where(
+                  (fact) => !fact.holdsFor(AdministrationRoute.injection.name)),
           isEmpty);
 
       await tester.pageBack();
