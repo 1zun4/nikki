@@ -421,6 +421,5 @@
   "siteLowerRightAbdomen": "Lower right abdomen",
   "siteLeftHip": "Left hip",
   "siteRightHip": "Right hip",
-  "placementSuggestionPerScheduleTitle": "Suggest per schedule",
   "placementSuggestionPerScheduleDescription": "Base the next-site suggestion on this schedule's history only. Schedules with a group always count every dose."
 }
