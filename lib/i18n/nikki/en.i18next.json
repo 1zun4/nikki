@@ -901,6 +901,7 @@
   "curveShare": "{{percent}} of the last dose ({{dose}})",
   "curveSourced": "Estimate. Half-life {{halfLife}}, from a source",
   "curveTyped": "Estimate. Half-life {{halfLife}}, typed by you",
+  "curveOtherSources": "Other sources: {{halfLife}}",
   "curveTypedBy": "You typed this half-life. Nikki has not checked it.",
   "curveLogged": "Logged doses",
   "curvePlanned": "With planned doses",

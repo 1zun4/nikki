@@ -86,7 +86,7 @@ void main() {
               .then(ByteData.sublistView)))
         .load();
     topics = [
-      for (final name in ['tirzepatide', 'semaglutide'])
+      for (final name in ['tirzepatide', 'semaglutide', 'somatropin'])
         FactTopicMapper.fromJson(
             File('assets/facts/$name.json').readAsStringSync()),
     ];
@@ -490,6 +490,35 @@ void main() {
       expect(find.text('125\u00A0µg'), findsOneWidget);
       expect(
           chartOf(tester).lineBarsData.first.spots.last.y, closeTo(125, 1e-9));
+    });
+  });
+
+  testWidgets('sources that disagree stand beside the estimate',
+      (tester) async {
+    const somatropin = Molecule(name: 'Somatropin', massUnit: 'IU');
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() => intakes.addAll([
+            intake(1, DateTime(2026, 6, 12, 8), '2', molecule: somatropin),
+            intake(2, DateTime(2026, 6, 5, 12), '5', molecule: _tirzepatide),
+          ]));
+      for (final page in [
+        const LevelsPage(),
+        const CompoundCurvePage(curveKey: (
+          compound: 'somatropin',
+          unit: 'IU',
+          route: AdministrationRoute.injection,
+        )),
+      ]) {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(wrap(page));
+        await flush(tester);
+        expect(
+            find.text('Estimate. Half-life 2.5 to 2.8\u00A0hours, from a '
+                'source\nOther sources: 4.28 to 10\u00A0hours'),
+            findsOneWidget);
+        expect(find.textContaining('Other sources'), findsOneWidget);
+      }
     });
   });
 

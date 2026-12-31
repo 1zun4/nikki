@@ -904,6 +904,7 @@
   "curveShare": "{{percent}} der letzten Dosis ({{dose}})",
   "curveSourced": "Schätzung. Halbwertszeit {{halfLife}}, mit Quelle",
   "curveTyped": "Schätzung. Halbwertszeit {{halfLife}}, von dir eingetragen",
+  "curveOtherSources": "Andere Quellen: {{halfLife}}",
   "curveTypedBy": "Diese Halbwertszeit hast du eingetragen. Nikki hat sie nicht geprüft.",
   "curveLogged": "Eingetragene Dosen",
   "curvePlanned": "Mit geplanten Dosen",

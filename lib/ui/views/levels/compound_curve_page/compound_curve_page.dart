@@ -52,7 +52,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
     setState(() => _targetDate = _targetDate.subtract(shift));
   }
 
-  List<Fact> _absorptionOf(CompoundCurve curve) => [
+  List<Fact> _otherFactsOf(CompoundCurve curve) => [
         for (final fact in context.read<FactProvider>().allFacts)
           if (fact.aspect == FactAspect.halfLife &&
               fact.halfLife == null &&
@@ -76,7 +76,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                     padding: const EdgeInsets.all(contentInset),
                     child: Text(t.curveTypedBy),
                   ),
-                for (final fact in _absorptionOf(curve)) FactTile(fact),
+                for (final fact in _otherFactsOf(curve)) FactTile(fact),
                 Padding(
                   padding: const EdgeInsets.all(contentInset),
                   child: Text(t.curveLeavesOut),

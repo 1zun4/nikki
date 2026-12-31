@@ -3742,6 +3742,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String curveTyped({required Object halfLife}) =>
       'Estimate. Half-life ${halfLife}, typed by you';
 
+  /// en: 'Other sources: {halfLife}'
+  String curveOtherSources({required Object halfLife}) =>
+      'Other sources: ${halfLife}';
+
   /// en: 'You typed this half-life. Nikki has not checked it.'
   String get curveTypedBy =>
       'You typed this half-life. Nikki has not checked it.';
@@ -5727,6 +5731,8 @@ extension on Translations {
               'Estimate. Half-life ${halfLife}, from a source',
           'curveTyped' => ({required Object halfLife}) =>
               'Estimate. Half-life ${halfLife}, typed by you',
+          'curveOtherSources' => ({required Object halfLife}) =>
+              'Other sources: ${halfLife}',
           'curveTypedBy' =>
             'You typed this half-life. Nikki has not checked it.',
           'curveLogged' => 'Logged doses',

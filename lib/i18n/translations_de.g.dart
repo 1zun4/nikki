@@ -2585,6 +2585,9 @@ class TranslationsDe extends Translations
   String curveTyped({required Object halfLife}) =>
       'Schätzung. Halbwertszeit ${halfLife}, von dir eingetragen';
   @override
+  String curveOtherSources({required Object halfLife}) =>
+      'Andere Quellen: ${halfLife}';
+  @override
   String get curveTypedBy =>
       'Diese Halbwertszeit hast du eingetragen. Nikki hat sie nicht geprüft.';
   @override
@@ -4503,6 +4506,8 @@ extension on TranslationsDe {
               'Schätzung. Halbwertszeit ${halfLife}, mit Quelle',
           'curveTyped' => ({required Object halfLife}) =>
               'Schätzung. Halbwertszeit ${halfLife}, von dir eingetragen',
+          'curveOtherSources' => ({required Object halfLife}) =>
+              'Andere Quellen: ${halfLife}',
           'curveTypedBy' =>
             'Diese Halbwertszeit hast du eingetragen. Nikki hat sie nicht geprüft.',
           'curveLogged' => 'Eingetragene Dosen',

@@ -148,7 +148,10 @@ class _CurveTile extends StatelessWidget {
 }
 
 /// @agent claude-opus-5-6
-String estimateOf(CompoundCurve curve, HalfLife halfLife) =>
-    curve.source == null
-        ? t.curveTyped(halfLife: halfLife.localizedText)
-        : t.curveSourced(halfLife: halfLife.localizedText);
+String estimateOf(CompoundCurve curve, HalfLife halfLife) => [
+      curve.source == null
+          ? t.curveTyped(halfLife: halfLife.localizedText)
+          : t.curveSourced(halfLife: halfLife.localizedText),
+      if (curve.source?.disagreeingHalfLife case final other?)
+        t.curveOtherSources(halfLife: other.localizedText),
+    ].join('\n');
