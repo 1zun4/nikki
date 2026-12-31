@@ -28,6 +28,194 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "leuprorelin_first_rise",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In most men with prostate cancer, leuprorelin first raised testosterone during the first week. By the end of the second week, it was back at the starting level or below.",
+        "de": "Bei den meisten Männern mit Prostatakrebs erhöhte Leuprorelin das Testosteron in der ersten Woche zunächst. Am Ende der zweiten Woche war es wieder auf dem Ausgangswert oder darunter."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "In the majority of patients testosterone levels increased above baseline during the first week, declining thereafter to baseline levels or below by the end of the second week of treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "Leuprolide acetate injection is indicated in the palliative treatment of advanced prostatic cancer.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "leuprorelin_recovery",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label of a daily leuprorelin injection says that the pituitary gland and the ovaries or testicles usually work normally again 4 to 12 weeks after stopping.",
+        "de": "Die US-Fachinformation einer täglichen Leuprorelin-Spritze schreibt, dass Hirnanhangsdrüse und Eierstöcke oder Hoden meist 4 bis 12 Wochen nach dem Absetzen wieder normal arbeiten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "35634415-000f-47db-9bd7-9e16eef3f02e",
+          "quote": "Administration of leuprolide acetate in therapeutic doses results in suppression of the pituitary-gonadal system. Normal function is usually restored within 4 to 12 weeks after treatment is discontinued.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "leuprorelin_contraindications",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label rules leuprorelin out with an allergy to it or to similar medicines (GnRH agonists). It may harm a fetus. It also warns of severe skin reactions, some with damage to organs.",
+        "de": "Die US-Fachinformation schließt Leuprorelin aus bei Allergie dagegen oder gegen ähnliche Mittel (GnRH-Agonisten). Es kann einem Fötus schaden. Sie warnt auch vor schweren Hautreaktionen, manche mit Schäden an Organen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "contraindicated in patients known to be hypersensitive to GnRH, GnRH agonist analogs or any of the excipients in leuprolide acetate injection",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "Leuprolide acetate may cause fetal harm. […] Leuprolide acetate can cause severe cutaneous adverse reactions (SCARs), including Stevens-Johnson syndrome/toxic epidermal necrolysis (SJS/TEN) […] including cases with visceral involvement and/or requiring skin grafts",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "leuprorelin_depot_dose",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For advanced prostate cancer, US labels name depot injections of leuprorelin of 7.5 mg every month, 22.5 mg every 3 months, 30 mg every 4 months or 45 mg every 6 months. Eligard goes under the skin, Lupron Depot into a muscle.",
+        "de": "Für fortgeschrittenen Prostatakrebs nennen US-Fachinformationen Depotspritzen mit Leuprorelin: 7,5 mg jeden Monat, 22,5 mg alle 3 Monate, 30 mg alle 4 Monate oder 45 mg alle 6 Monate. Eligard kommt unter die Haut, Lupron Depot in einen Muskel."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Eligard (USA)",
+          "setId": "b7b679a9-6823-4ef8-8d31-3ab5058ffcfc",
+          "quote": "7.5 mg subcutaneously every month ( 2.1 ) 22.5 mg subcutaneously every 3 months ( 2.1 ) 30 mg subcutaneously every 4 months ( 2.1 ) 45 mg subcutaneously every 6 months",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Lupron Depot (USA)",
+          "setId": "cbc8f94e-7330-4465-05ad-16d64493a5dd",
+          "quote": "LUPRON DEPOT 7.5 mg for 1-month administration, given as a single intramuscular injection every 4 weeks. […] LUPRON DEPOT 22.5 mg for 3-month administration, given as a single intramuscular injection every 12 weeks. […] LUPRON DEPOT 30 mg for 4-month administration, given as a single intramuscular injection every 16 weeks. […] LUPRON DEPOT 45 mg for 6-month administration, given as a single intramuscular injection every 24 weeks.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "gnrh_agonists_heart",
+      "compounds": [
+        "leuprorelin acetate",
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "US labels of leuprorelin and triptorelin say that heart attacks, sudden cardiac death and strokes were reported more often in men on such medicines. They call the risk low, judging by the reported figures.",
+        "de": "US-Fachinformationen von Leuprorelin und Triptorelin schreiben, dass Herzinfarkte, plötzlicher Herztod und Schlaganfälle bei Männern mit solchen Mitteln häufiger berichtet wurden. Nach den berichteten Zahlen nennen sie das Risiko gering."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Lupron Depot (USA)",
+          "setId": "cbc8f94e-7330-4465-05ad-16d64493a5dd",
+          "quote": "Increased risk of developing myocardial infarction, sudden cardiac death and stroke has been reported in association with use of GnRH agonists in men. The risk appears low based on the reported odds ratios",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trelstar (USA)",
+          "setId": "b1b84d62-a369-a4b7-5c41-dd1f553a18f3",
+          "quote": "Increased risk of developing myocardial infarction, sudden cardiac death and stroke has been reported in association with the use of GnRH agonists (including TRELSTAR) in men. The risk appears low based on the reported odds ratios",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "gnrh_agonists_sugar",
+      "compounds": [
+        "leuprorelin acetate",
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "US labels of leuprorelin and triptorelin for men with prostate cancer warn of raised blood sugar, diabetes and raised blood fats, and name cases of fatty liver disease. They have blood fats and blood sugar checked.",
+        "de": "US-Fachinformationen von Leuprorelin und Triptorelin für Männer mit Prostatakrebs warnen vor erhöhtem Blutzucker, Diabetes und erhöhten Blutfetten und nennen Fälle von Fettleber. Laut Fachinformation werden Blutfette und Blutzucker kontrolliert."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Lupron Depot (USA)",
+          "setId": "cbc8f94e-7330-4465-05ad-16d64493a5dd",
+          "quote": "The use of GnRH agonists may lead to metabolic changes such as hyperglycemia, diabetes mellitus, and hyperlipidemia. Non-alcoholic fatty liver disease, including cirrhosis, occurred in the post-marketing setting. […] Monitor for changes in serum lipids, blood glucose and/or glycosylated hemoglobin (HbA1c)",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trelstar (USA)",
+          "setId": "b1b84d62-a369-a4b7-5c41-dd1f553a18f3",
+          "quote": "The use of GnRH agonists (including TRELSTAR) may lead to metabolic changes such as hyperglycemia, diabetes mellitus, and hyperlipidemia. Non-alcoholic fatty liver disease, including cirrhosis, occurred in the post-marketing setting.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

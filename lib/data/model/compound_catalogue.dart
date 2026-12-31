@@ -490,6 +490,19 @@ abstract final class CompoundCatalogue {
       category: CompoundCategory.medicine,
     ),
     Compound(
+      name: 'medroxyprogesterone acetate',
+      displaySynonymEn: 'Provera',
+      displaySynonymDe: 'Medroxyprogesteronacetat',
+      synonyms: const [
+        'Medroxyprogesteronacetat',
+        'Medroxyprogesterone',
+        'Medroxyprogesteron',
+        'Provera',
+        'MPA',
+      ],
+      category: CompoundCategory.medicine,
+    ),
+    Compound(
       name: 'norgestimate',
       synonyms: const ['Norgestimat'],
       category: CompoundCategory.medicine,

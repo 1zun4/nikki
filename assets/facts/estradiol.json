@@ -1,0 +1,806 @@
+{
+  "title": {
+    "en": "Estradiol",
+    "de": "Estradiol"
+  },
+  "facts": [
+    {
+      "id": "estradiol_tablet_dose",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "For moderate to severe hot flushes and for thinning, dry vaginal tissue in menopause, the US label of estradiol tablets starts with 1 to 2 mg a day and adjusts from there.",
+        "de": "Bei mittelstarken bis starken Hitzewallungen und bei dünner, trockener Scheidenhaut in den Wechseljahren beginnt die US-Fachinformation von Estradiol-Tabletten mit 1 bis 2 mg am Tag und passt dann an."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Estradiol tablets (USA)",
+          "setId": "9333d92f-2585-4b99-aaea-87c01c95125e",
+          "quote": "For treatment of moderate to severe vasomotor symptoms, vulval and vaginal atrophy associated with the menopause […] The usual initial dosage range is 1 to 2 mg daily of estradiol adjusted as necessary to control presenting symptoms.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_injection_dose",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For symptoms of menopause, the US labels name 10 to 20 mg of estradiol valerate every 4 weeks, or 1 to 5 mg of estradiol cypionate every 3 to 4 weeks, injected into a muscle.",
+        "de": "Bei Wechseljahresbeschwerden nennen die US-Fachinformationen 10 bis 20 mg Estradiolvalerat alle 4 Wochen oder 1 bis 5 mg Estradiolcypionat alle 3 bis 4 Wochen, in einen Muskel gespritzt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Estradiol valerate injection (USA)",
+          "setId": "2e5c7559-7420-168d-6272-92bb4d20035d",
+          "quote": "inject deeply into the upper, outer quadrant of the gluteal muscle […] For treatment of moderate to severe vasomotor symptoms, vulvar and vaginal atrophy associated with the menopause […] The usual dosage is 10 to 20 mg Estradiol valerate injection, USP every four weeks.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Depo-Estradiol (USA)",
+          "setId": "9a4229fd-fecd-4ac1-9c4f-6d442533457f",
+          "quote": "DEPO-Estradiol INJECTION IS FOR INTRAMUSCULAR USE ONLY. […] treatment of moderate to severe vasomotor symptoms, vulval and vaginal atrophy associated with the menopause […] The usual dosage range is 1 to 5 mg injected every 3 to 4 weeks.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_patch_place",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "patch"
+      ],
+      "label": {
+        "en": "Where the patch goes",
+        "de": "Wohin das Pflaster kommt"
+      },
+      "text": {
+        "en": "The US label of the patch Minivelle puts it on clean, dry skin of the lower abdomen or the buttocks, not on the breasts. It is replaced every 3 to 4 days, and the same spot is used again after 1 week at the earliest.",
+        "de": "Die US-Fachinformation des Pflasters Minivelle klebt es auf saubere, trockene Haut am Unterbauch oder Gesäß, nicht auf die Brüste. Es wird alle 3 bis 4 Tage gewechselt, dieselbe Stelle ist frühestens nach 1 Woche wieder dran."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minivelle (USA)",
+          "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+          "quote": "Place the adhesive side of MINIVELLE on a clean, dry area on the lower abdomen (below the umbilicus) or buttocks. Do not apply MINIVELLE to the breasts. Replace MINIVELLE twice weekly (every 3-4 days). Rotate the sites of application, with an interval of at least 1 week allowed between applications to a particular site.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_patch_fell_off",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "patch"
+      ],
+      "label": {
+        "en": "A patch that fell off or was forgotten",
+        "de": "Pflaster abgefallen oder vergessen"
+      },
+      "text": {
+        "en": "If the patch Minivelle falls off, its US label has the same one or a new one put on, and the change days stay as they were. A forgotten patch is put on as soon as possible, also without moving the change days.",
+        "de": "Fällt das Pflaster Minivelle ab, wird laut US-Fachinformation dasselbe oder ein neues aufgeklebt, und die Wechseltage bleiben, wie sie waren. Ein vergessenes Pflaster kommt so bald wie möglich drauf, auch ohne die Wechseltage zu verschieben."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minivelle (USA)",
+          "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+          "quote": "In the event that a system falls off, reapply the same system or apply a new system to another location. In either case, continue the original treatment schedule. If a woman has forgotten to apply MINIVELLE, have her apply a new system as soon as possible. Apply the new system on the original treatment schedule.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_gel_apply",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "gel"
+      ],
+      "label": {
+        "en": "Applying estradiol gel",
+        "de": "Estradiol-Gel auftragen"
+      },
+      "text": {
+        "en": "The US label of the gel Divigel puts it on the upper thigh, right and left on alternating days, on an area of about two palm prints. It dries before dressing, and the spot is not washed within 1 hour.",
+        "de": "Die US-Fachinformation des Gels Divigel trägt es auf den Oberschenkel auf, tageweise abwechselnd rechts und links, auf eine Fläche von etwa zwei Handabdrücken. Es trocknet vor dem Anziehen, und die Stelle wird 1 Stunde lang nicht gewaschen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Divigel (USA)",
+          "setId": "b80834aa-414f-4f50-805e-af3f71a46142",
+          "quote": "(approximately the size of two palm prints). […] apply Divigel to the right or left upper thigh on alternating days. […] Allow gel to dry after application before dressing. Do not wash the application site within 1 hour after applying Divigel.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_sublingual_peak",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral",
+        "sublingual"
+      ],
+      "text": {
+        "en": "After a single 1 mg tablet, estradiol in the blood of 10 trans women peaked after 1 hour at 144 pg/mL when it melted under the tongue. When it was swallowed, the highest value was 35 pg/mL after 8 hours, at the last measurement.",
+        "de": "Nach einer einzelnen Tablette mit 1 mg erreichte Estradiol im Blut von 10 trans Frauen unter der Zunge nach 1 Stunde einen Höchstwert von 144 pg/mL. Geschluckt waren es höchstens 35 pg/mL nach 8 Stunden, bei der letzten Messung."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 trans women",
+            "de": "10 trans Frauen"
+          },
+          "pmid": "34781041",
+          "doi": "10.1016/j.eprac.2021.11.081",
+          "quote": "Single doses of 17β-E2 were administered orally (1 mg) to 10 transgender women and then sublingually (1 mg) after a 1-week washout period. Blood samples were collected at baseline (0 hour) and at 1, 2, 3, 4, 6, and 8 hours after dosing. […] sublingual E2 had a significantly higher peak serum E2 concentration of 144 pg/mL, measured using LC-MS/MS, compared with an oral E2 concentration of 35 pg/mL, measured using LC-MS/MS (P = .003). Sublingual E2 peaked at 1 hour and oral E2 peaked at 8 hours",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_levels_injection",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a clinic in Toronto, trans women who injected estradiol had an average level of 1,557 pmol/L (424.1 pg/mL). That was markedly more than with tablets swallowed or under the tongue, or with patches and gel.",
+        "de": "In einer Klinik in Toronto hatten trans Frauen, die Estradiol spritzten, im Mittel einen Spiegel von 1.557 pmol/L (424,1 pg/mL). Das war deutlich mehr als mit geschluckten Tabletten, Tabletten unter der Zunge oder mit Pflastern und Gel."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "286 trans women, four forms of estradiol",
+            "de": "286 trans Frauen, vier Formen von Estradiol"
+          },
+          "pmid": "40547262",
+          "doi": "10.1089/trgh.2023.0138",
+          "quote": "transfeminine individuals attending an endocrinology clinic in Toronto, Canada. Study participants were grouped according to the route of estradiol administration: oral, injectable, transdermal, and sublingual. […] We included 286 patients. […] The mean estradiol in the injectable group (1557 pmol/L, 424.1 pg/mL) was markedly higher than the estradiol levels observed in all other routes of estradiol.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_patch_testosterone",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "patch",
+        "sublingual"
+      ],
+      "text": {
+        "en": "When trans women started hormones in a randomized study, patches lowered testosterone faster than estradiol under the tongue once or twice a day, with similar estradiol levels. All took spironolactone as well, and doses were adjusted every month.",
+        "de": "Als trans Frauen in einer Studie mit Zufallsgruppen Hormone begannen, senkten Pflaster das Testosteron schneller als Estradiol unter der Zunge ein- oder zweimal am Tag, bei ähnlichen Estradiolwerten. Alle nahmen auch Spironolacton, und die Dosen wurden jeden Monat angepasst."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Trans women, measured after 1 and 6 months",
+            "de": "Trans Frauen, gemessen nach 1 und 6 Monaten"
+          },
+          "pmid": "38962490",
+          "doi": "10.1210/jendso/bvae108",
+          "quote": "To evaluate 1 month and 6 months testosterone suppression […] randomly assigned to receive either once-daily sublingual, twice-daily sublingual, or transdermal 17-beta estradiol. All participants received spironolactone as an antiandrogen. Doses were titrated at monthly intervals […] Transdermal 17-beta estradiol resulted in more rapid suppression of total testosterone, lower estrone levels, with no differences in estradiol levels when compared to once-daily and twice-daily sublingual estradiol.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_breast_form",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After 12 months of hormones, the breast volume of trans women had typically grown by 69 mL with estradiol through the skin and by 62 mL with swallowed estradiol. The growth was not linked to the form.",
+        "de": "Nach 12 Monaten Hormonen war das Brustvolumen von trans Frauen mit Estradiol über die Haut typischerweise um 69 mL gewachsen und mit geschlucktem Estradiol um 62 mL. Das Wachstum hing nicht mit der Form zusammen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "212 trans women",
+            "de": "212 trans Frauen"
+          },
+          "pmid": "34632510",
+          "doi": "10.1210/clinem/dgab741",
+          "quote": "included 212 adult trans women at a gender identity clinic […] After 12 months of hormone treatment […] Breast volume increased by 69 mL (IQR, 58-134) in transdermal and 62 mL (IQR, 32-95) in oral estradiol users. […] Change in fat percentage and breast development in trans women were not associated with estrone concentrations nor with administration route.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_clots_count",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In the US, trans women had more blood clots in veins than cis men: 4.1 more per 1,000 people within 2 years, and 16.7 more within 8 years. The gap was wider in those who started hormones during the study.",
+        "de": "In den USA hatten trans Frauen mehr Blutgerinnsel in Venen als cis Männer: 4,1 mehr pro 1.000 Personen innerhalb von 2 Jahren und 16,7 mehr innerhalb von 8 Jahren. Der Abstand war größer bei denen, die in der Studie mit Hormonen begannen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "2,842 trans women, followed for 4.0 years on average",
+            "de": "2.842 trans Frauen, im Mittel 4,0 Jahre beobachtet"
+          },
+          "pmid": "29987313",
+          "doi": "10.7326/M17-2785",
+          "quote": "Kaiser Permanente in Georgia and northern and southern California. […] 2842 transfeminine and 2118 transmasculine members with a mean follow-up of 4.0 and 3.6 years, respectively […] Transfeminine participants had a higher incidence of VTE, with 2- and 8-year risk differences of 4.1 (95% CI, 1.6 to 6.7) and 16.7 (CI, 6.4 to 27.5) per 1000 persons relative to cisgender men […] More pronounced differences for VTE and ischemic stroke were observed among transfeminine participants who initiated hormone therapy during follow-up.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_clots_form",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In the US, trans women who stayed on swallowed estrogen had blood clots in veins 1.9 times as often as cis men (possible: 1.0 to 3.5). With estrogen that was not swallowed, it was 1.0 times (possible: 0.4 to 2.4). Both ranges include no difference.",
+        "de": "In den USA hatten trans Frauen, die bei geschlucktem Östrogen blieben, 1,9-mal so oft Blutgerinnsel in Venen wie cis Männer (möglich: 1,0 bis 3,5). Mit Östrogen, das nicht geschluckt wurde, war es 1,0-mal so oft (möglich: 0,4 bis 2,4). Beide Spannen lassen auch keinen Unterschied zu."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "3,325 trans women",
+            "de": "3.325 trans Frauen"
+          },
+          "pmid": "37527367",
+          "quote": "enrolled in Kaiser Permanente (KP) health plans in Georgia and northern and southern California. […] a cohort of 3325 TF members of KP who initiated HT […] In a subgroup that started and remained on oral estrogen, the HR for VTE was 1.9 (95% CI, 1.0-3.5) compared with cisgender men and 2.5 (95% CI, 1.4-4.5) compared with cisgender women. In contrast, the corresponding HR estimates for VTE in persons who started and remained on parenteral estrogen were 1.0 (95% CI, 0.4-2.4)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_stroke_form",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Trans women in the US who stayed on estrogen that was not swallowed had strokes 2.8 times as often as cis men (possible: 1.4 to 5.6). The increase was most pronounced with injections. The authors write that this still has to be confirmed.",
+        "de": "Trans Frauen in den USA, die bei Östrogen blieben, das nicht geschluckt wird, hatten 2,8-mal so oft Schlaganfälle wie cis Männer (möglich: 1,4 bis 5,6). Am deutlichsten war der Anstieg mit Spritzen. Das müsse sich noch bestätigen, schreibt das Team."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "3,325 trans women",
+            "de": "3.325 trans Frauen"
+          },
+          "pmid": "37527367",
+          "quote": "enrolled in Kaiser Permanente (KP) health plans in Georgia and northern and southern California. […] a cohort of 3325 TF members of KP who initiated HT […] In the analyses for IS, the largest HR estimates were observed among TF persons who remained on parenteral estrogen for the duration of follow-up, at 2.8 (95% CI, 1.4-5.6) and 4.1 (95% CI, 1.9-8.7) relative to cisgender men and women, respectively. This increase in IS risk was most pronounced among persons who received injectable estradiol. […] If confirmed, these results should be taken into consideration",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a Dutch cohort, trans women on hormones had strokes about as often as men in the general population.",
+            "de": "In einer niederländischen Gruppe hatten trans Frauen mit Hormonen etwa so oft Schlaganfälle wie Männer in der Bevölkerung."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "2,714 trans women",
+                "de": "2.714 trans Frauen"
+              },
+              "pmid": "41187090",
+              "doi": "10.1093/eurheartj/ehaf837",
+              "quote": "transgender women (N = 2714, 23 907 person-years) had lower myocardial infarction risk (.50 [.32; .71]), similar cerebrovascular accident risk (.94 [.72; 1.19])",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estradiol_heart_dutch",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Compared with men in the general population, trans women on hormones in Amsterdam had about half as many heart attacks, and blood clots in veins 1.81 times as often. Income, work and education were taken into account.",
+        "de": "Verglichen mit Männern in der Bevölkerung hatten trans Frauen mit Hormonen in Amsterdam etwa halb so viele Herzinfarkte und 1,81-mal so oft Blutgerinnsel in Venen. Einkommen, Arbeit und Bildung wurden berücksichtigt."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "2,714 trans women",
+            "de": "2.714 trans Frauen"
+          },
+          "pmid": "41187090",
+          "doi": "10.1093/eurheartj/ehaf837",
+          "quote": "at the Amsterdam gender clinic. […] adjusted for socioeconomic status, estimated by education, employment, and income. […] transgender women (N = 2714, 23 907 person-years) had lower myocardial infarction risk (.50 [.32; .71]), similar cerebrovascular accident risk (.94 [.72; 1.19]), and higher venous thromboembolism risk (1.81 [1.33; 2.35]) compared with general population men.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_surgery",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Before operations that raise the risk of blood clots, US labels of estradiol have it stopped at least 4 to 6 weeks ahead if feasible, and also during long periods of lying still.",
+        "de": "Vor Operationen, die das Risiko für Blutgerinnsel erhöhen, setzen US-Fachinformationen Estradiol wenn möglich mindestens 4 bis 6 Wochen vorher ab, ebenso während langer Zeiten im Liegen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Estradiol tablets (USA)",
+          "setId": "9333d92f-2585-4b99-aaea-87c01c95125e",
+          "quote": "If feasible, estrogens should be discontinued at least 4 to 6 weeks before surgery of the type associated with an increased risk of thromboembolism, or during periods of prolonged immobilization.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Minivelle (USA)",
+          "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+          "quote": "If feasible, discontinue Minivelle at least 4 to 6 weeks before surgery of the type associated with an increased risk of thromboembolism, or during periods of prolonged immobilization.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A review sees no support for routinely stopping all hormones of trans people before surgery. Most of the evidence for stopping estrogen comes from swallowed forms that trans people typically do not take, and even there reports conflict.",
+            "de": "Eine Übersicht sieht keine Grundlage dafür, vor Operationen routinemäßig alle Hormone von trans Menschen abzusetzen. Die meisten Belege für das Absetzen von Östrogen stammen von geschluckten Formen, die trans Menschen meist nicht nehmen, und selbst dort widersprechen sie sich."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "30516808",
+              "doi": "10.1001/jamasurg.2018.4598",
+              "quote": "Eighteen articles addressing perioperative outcomes were identified […] The data linking estrogen use and thrombosis is inconsistent in the perioperative period […] Current evidence does not support routine discontinuation of all CSHT prior to surgery […] Most of the evidence that supports discontinuation of estrogen prior to surgery is based on oral estrogen regimens that are not typically used in transgender patients, and even with those formulations, there are conflicting reports on perioperative risk.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In 178 trans women with genital surgery, 0.0% of those who stopped estrogen 2 weeks before had a blood clot within 90 days, and 1.6% of those who kept taking it. The study was too small to tell a true difference.",
+            "de": "Bei 178 trans Frauen mit Genitaloperation hatten 0,0 % derer, die Östrogen 2 Wochen vorher absetzten, innerhalb von 90 Tagen ein Blutgerinnsel, und 1,6 % derer, die es weiternahmen. Die Studie war zu klein, um einen echten Unterschied zu erkennen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "178 trans women",
+                "de": "178 trans Frauen"
+              },
+              "pmid": "33243691",
+              "doi": "10.1016/j.jsxm.2020.10.018",
+              "quote": "all patients stopped estrogen therapy for 2 weeks before surgery […] all patients continued estrogen therapy perioperatively […] 178 patients were included in the study […] Rates of 90-day VTE were not different between groups (0.0% vs 1.6%, P = .166). […] The main weakness of this study is its limited power to measure true differences in VTE risk based on estrogen continuation.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estradiol_boxed_warning",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label of the tablets warns: per 10,000 women after menopause, swallowed conjugated estrogens with medroxyprogesterone acetate brought 34 blood clots a year against 16 on placebo, 29 strokes against 21, 37 serious heart events against 30 and 41 breast cancers against 33. It assumes similar risks for other estrogens.",
+        "de": "Laut US-Fachinformation der Tabletten gab es pro 10.000 Frauen nach der Menopause mit geschluckten konjugierten Östrogenen und Medroxyprogesteronacetat im Jahr 34 Blutgerinnsel statt 16 mit Placebo, 29 statt 21 Schlaganfälle, 37 statt 30 Herzereignisse, 41 statt 33 Brustkrebse. Für andere Östrogene nimmt sie Ähnliches an."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Estradiol tablets (USA)",
+          "setId": "9333d92f-2585-4b99-aaea-87c01c95125e",
+          "quote": "reported increased risks of myocardial infarction, stroke, invasive breast cancer, pulmonary emboli, and deep vein thrombosis in postmenopausal women (50 to 79 years of age) during 5 years of treatment with oral conjugated estrogens (CE 0.625 mg) combined with medroxyprogesterone acetate (MPA 2.5 mg) relative to placebo […] Other doses of oral conjugated estrogens with medroxyprogesterone acetate, and other combinations and dosage forms of estrogens and progestins were not studied in the WHI clinical trials and, in the absence of comparable data, these risks should be assumed to be similar.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Estradiol tablets (USA)",
+          "setId": "9333d92f-2585-4b99-aaea-87c01c95125e",
+          "quote": "coronary heart disease (CHD) events (defined as nonfatal myocardial infarction and CHD death) was observed in women receiving CE/MPA compared to women receiving placebo (37 vs 30 per 10,000 women-years). […] an increased risk of stroke was observed in women receiving CE/MPA compared to women receiving placebo (29 vs 21 per 10,000 women-years). […] The rate of VTE was 34 per 10,000 women-years in the CE/MPA group compared to 16 per 10,000 women-years in the placebo group. […] the absolute risk was 41 versus 33 cases per 10,000 women-years, for CE plus MPA compared with placebo.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "The US label of a patch says it is not known what such study results on the heart and blood vessels mean for other estrogens, other ways of taking them or lower doses.",
+            "de": "Die US-Fachinformation eines Pflasters schreibt, es sei nicht bekannt, was solche Studienergebnisse zu Herz und Gefäßen für andere Östrogene, andere Anwendungsformen oder niedrigere Dosen bedeuten."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Minivelle (USA)",
+              "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+              "quote": "the relevance of the WHI findings regarding adverse cardiovascular events to lower CE doses, other routes of administration, or other estrogen products is not known. Without such data, it is not possible to definitively exclude these risks or determine the extent of these risks for other products",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estradiol_uterus",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of a patch warns in a box: in women with a uterus, estrogen without a progestogen raises the risk of cancer of the lining of the uterus. A progestogen lowers the risk of a thickened lining, which can come before the cancer.",
+        "de": "Die US-Fachinformation eines Pflasters warnt im Kasten: Bei Frauen mit Gebärmutter erhöht Östrogen ohne Gestagen das Risiko für Krebs der Gebärmutterschleimhaut. Ein Gestagen senkt das Risiko einer verdickten Schleimhaut, die dem Krebs vorausgehen kann."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minivelle (USA)",
+          "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+          "quote": "There is an increased risk of endometrial cancer in a woman with a uterus who uses unopposed estrogens. Adding a progestogen to estrogen-only therapy has been shown to reduce the risk of endometrial hyperplasia, which may be a precursor to endometrial cancer.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_contraindications",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "US labels rule estradiol out with breast cancer (also in the past) and tumors that depend on estrogen, blood clots now or before, a recent stroke or heart attack, liver disease, unexplained genital bleeding, pregnancy or an allergy to it; the label of a patch also with known clotting disorders.",
+        "de": "US-Fachinformationen schließen Estradiol aus bei Brustkrebs (auch früher) und östrogenabhängigen Tumoren, Blutgerinnseln jetzt oder früher, kürzlichem Schlaganfall oder Herzinfarkt, Leberkrankheit, ungeklärter Genitalblutung, Schwangerschaft oder Allergie; die eines Pflasters auch bei bekannter Gerinnungsstörung."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Estradiol tablets (USA)",
+          "setId": "9333d92f-2585-4b99-aaea-87c01c95125e",
+          "quote": "Estrogens should not be used in individuals with any of the following conditions: 1. Undiagnosed abnormal genital bleeding. 2. Known, suspected or history of cancer of the breast except in appropriately selected patients being treated for metastatic disease. 3. Known or suspected estrogen-dependent neoplasia. 4. Active deep vein thrombosis, pulmonary embolism or history of these conditions. 5. Active or recent (e.g., within the past year) arterial thromboembolic disease (e.g., stroke, myocardial infarction). 6. Liver dysfunction or disease. 7. Estradiol tablets should not be used in patients with known hypersensitivity to its ingredients. 8. Known or suspected pregnancy.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Minivelle (USA)",
+          "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+          "quote": "MINIVELLE is contraindicated in women with any of the following conditions: […] Protein C, protein S, or antithrombin deficiency, or other known thrombophilic disorders.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_interactions",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "St. John's wort, phenobarbital, carbamazepine and rifampin can lower estrogen levels. Erythromycin, clarithromycin, ketoconazole, itraconazole, ritonavir and grapefruit juice can raise them, says the US label of a patch.",
+        "de": "Johanniskraut, Phenobarbital, Carbamazepin und Rifampicin können den Östrogenspiegel senken. Erythromycin, Clarithromycin, Ketoconazol, Itraconazol, Ritonavir und Grapefruitsaft können ihn erhöhen, so die US-Fachinformation eines Pflasters."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minivelle (USA)",
+          "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+          "quote": "Inducers of CYP3A4 such as St. John’s wort (Hypericum perforatum) preparations, phenobarbital, carbamazepine and rifampin may reduce plasma concentrations of estrogens […] Inhibitors of CYP3A4 such as erythromycin, clarithromycin, ketoconazole, itraconazole, ritonavir, and grapefruit juice may increase plasma concentrations of estrogens",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_levothyroxine",
+      "compounds": [
+        "estradiol"
+      ],
+      "alongside": [
+        "levothyroxine"
+      ],
+      "aspect": "warnings",
+      "label": {
+        "en": "Estradiol and levothyroxine",
+        "de": "Estradiol und Levothyroxin"
+      },
+      "text": {
+        "en": "US labels say that women who take thyroid hormone may need more of it when they also use estrogen.",
+        "de": "US-Fachinformationen schreiben, dass Frauen, die Schilddrüsenhormon nehmen, davon mehr brauchen können, wenn sie auch Östrogen anwenden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Estradiol tablets (USA)",
+          "setId": "9333d92f-2585-4b99-aaea-87c01c95125e",
+          "quote": "Patients on thyroid replacement therapy may require higher doses of thyroid hormone.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Minivelle (USA)",
+          "setId": "6c5c47ab-28ee-11e1-bfc2-0800200c9a66",
+          "quote": "Women dependent on thyroid hormone replacement therapy who are also receiving estrogens may require increased doses of their thyroid replacement therapy.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "hormones_bone_structure",
+      "compounds": [
+        "estradiol",
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Measured once at wrist and shin, 40 trans women on estradiol had a lower bone density than 51 cis men. 41 trans men on testosterone had a higher one than 71 cis women. In trans women, that may date from before hormones or come from too little estradiol, the authors write.",
+        "de": "Einmal an Handgelenk und Schienbein gemessen, hatten 40 trans Frauen mit Estradiol eine geringere Knochendichte als 51 cis Männer. 41 trans Männer mit Testosteron hatten eine höhere als 71 cis Frauen. Bei trans Frauen könne das schon vor den Hormonen so gewesen sein oder an zu wenig Estradiol liegen, schreibt das Team."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "41 trans men, 40 trans women",
+            "de": "41 trans Männer, 40 trans Frauen"
+          },
+          "pmid": "34981566",
+          "doi": "10.1002/jbmr.4497",
+          "quote": "a cross-sectional study of 41 trans men with 71 cis female controls, and 40 trans women with 51 cis male controls. […] Relative to cis women, trans men had 0.63 SD higher total volumetric bone mineral density (vBMD; both p = 0.01). […] Compared with cis men, trans women had 0.68 SD lower total vBMD (p = 0.01). […] Findings at the distal radius were similar. […] Trans women had deteriorated bone microarchitecture either because of deficits in microstructure before treatment or because the estradiol dosage was insufficient to offset reduced aromatizable testosterone.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Pooled over 19 studies, bone density at the hip and lower spine did not differ significantly between trans women and cis men, or between trans men and cis women.",
+            "de": "Über 19 Studien zusammengefasst unterschied sich die Knochendichte an Hüfte und Lendenwirbelsäule nicht signifikant zwischen trans Frauen und cis Männern und auch nicht zwischen trans Männern und cis Frauen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "31020058",
+              "doi": "10.1210/js.2018-00413",
+              "quote": "19 were selected for systematic review. […] In trans men, mean BMD difference compared with natal women was not significant in any site in either cross-sectional or before-after studies. In trans women, mean BMD difference was not significant compared with natal men at the femoral neck, total femur, and lumbar spine in cross-sectional studies",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hormones_bone_change",
+      "compounds": [
+        "estradiol",
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Pooled over 13 studies, the lower spine of trans women had gained bone density after 12 months of hormones, by 0.04 g/cm², and after 24 months, by 0.06 g/cm². In trans men, it did not change significantly. What this means for broken bones is uncertain.",
+        "de": "Über 13 Studien zusammengefasst hatte die Knochendichte an der Lendenwirbelsäule von trans Frauen nach 12 Monaten Hormonen um 0,04 g/cm² zugenommen und nach 24 Monaten um 0,06 g/cm². Bei trans Männern änderte sie sich nicht signifikant. Was das für Knochenbrüche bedeutet, ist unsicher."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "28945851",
+          "doi": "10.1210/jc.2017-01642",
+          "quote": "Thirteen studies evaluating 639 transgender individuals were identified [392 male-to-female (MTF), 247 female-to-male (FTM)]. […] there was no statistically significant difference in the lumbar spine, femoral neck, or total hip bone mineral density (BMD) when assessed at 12 and 24 months. […] there was a statistically significant increase in lumbar spine BMD at 12 months (0.04 g/cm2; 95% CI, 0.03 to 0.06 g/cm2) and 24 months (0.06 g/cm2; 95% CI, 0.04 to 0.08 g/cm2). […] The impact of these BMD changes on patient-important outcomes such as fracture risk is uncertain.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A review of studies that followed trans people for more than 3 years found a lower bone density in trans women on long-term hormones. The studies differed too much to be pooled.",
+            "de": "Eine Übersicht über Studien, die trans Menschen länger als 3 Jahre begleiteten, fand bei trans Frauen mit langjährigen Hormonen eine niedrigere Knochendichte. Zusammenrechnen ließen sich die Studien nicht, dafür waren sie zu verschieden."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "31159456",
+              "doi": "10.3390/jcm8060784",
+              "quote": "with more than a 3 year follow-up reporting the long-term effects of the cross-sex pharmacotherapy on the bones of adult transgender patients. […] The considerable variability between studies did not allow a meta-analysis. […] reduced BMD was observed in transwomen patients receiving long-term cross-sex pharmacotherapy.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estradiol_breast_year",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After one year of hormones, the chest of 229 trans women measured 7.9 cm more over the breasts than below them, on average. In 48.7%, that was less than an AAA cup. Most of the growth came in the first 6 months, and estradiol levels did not predict it.",
+        "de": "Nach einem Jahr Hormonen maß der Brustkorb von 229 trans Frauen über den Brüsten im Mittel 7,9 cm mehr als darunter. Bei 48,7 % war das weniger als ein AAA-Körbchen. Das meiste Wachstum kam in den ersten 6 Monaten, und die Estradiolwerte sagten es nicht voraus."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "229 trans women",
+            "de": "229 trans Frauen"
+          },
+          "pmid": "29165635",
+          "doi": "10.1210/jc.2017-01927",
+          "quote": "Transwomen who completed the first year of CHT (n = 229). […] Mean breast-chest difference increased to 7.9 ± 3.1 cm after 1 year of CHT, mainly resulting in less than an AAA cup size (48.7%). Main breast development occurred in the first 6 months of therapy. Serum estradiol levels did not predict breast development after 1 year of CHT",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_cypionate_half_life",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of estradiol cypionate",
+        "de": "Halbwertszeit von Estradiolcypionat"
+      },
+      "text": {
+        "en": "In 14 women who got estradiol cypionate as a monthly injection into a muscle, together with medroxyprogesterone acetate, estradiol peaked after about 2 days at 247 pg/mL. It then fell with a half-life of about 8 days.",
+        "de": "Bei 14 Frauen, die Estradiolcypionat einmal im Monat in einen Muskel gespritzt bekamen, zusammen mit Medroxyprogesteronacetat, war Estradiol nach etwa 2 Tagen am höchsten, bei 247 pg/mL. Danach fiel es mit einer Halbwertszeit von etwa 8 Tagen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "14 women",
+            "de": "14 Frauen"
+          },
+          "pmid": "10640167",
+          "doi": "10.1016/s0010-7824(99)00086-4",
+          "quote": "These 14 women (13 white, one black) ranged in age from 28 to 43.4 years […] Mean concentrations of E2 peaked at approximately 2 days after the third injection, and the average Cmax was 247 pg/mL. Serum E2 levels declined with a terminal half-life of approximately 8 days",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "16 women",
+            "de": "16 Frauen"
+          },
+          "pmid": "10640165",
+          "doi": "10.1016/s0010-7824(99)00081-5",
+          "quote": "The data described here were obtained simultaneously with pharmacokinetic data presented in another article in this issue. Sixteen surgically sterile women with regular menstrual cycles were studied […] after the third and final monthly intramuscular injection of MPA/E2C",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_levels_us_injection",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In a study of 562 trans people in the US who injected estradiol, most had levels above 200 pg/mL. The level depended on the dose and on the time since the last injection. Muscle or skin, valerate or cypionate made no significant difference to the dose.",
+        "de": "In einer Studie mit 562 trans Menschen in den USA, die Estradiol spritzten, hatten die meisten Werte über 200 pg/mL. Der Wert hing von der Dosis ab und davon, wie lange die letzte Spritze her war. Muskel oder Haut, Valerat oder Cypionat machten bei der Dosis keinen signifikanten Unterschied."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "562 trans people",
+            "de": "562 trans Menschen"
+          },
+          "pmid": "39797602",
+          "doi": "10.1210/clinem/dgaf015",
+          "quote": "TGD adults on same-dose injectable estradiol for more than 75 days […] Data from 562 patients were included. […] Among all patients, the majority reached supraphysiologic estradiol concentrations (>200 pg/mL [>734 pmol/L]) while dose and timing in the injection cycle were significant covariates for the estradiol concentration. There were no significant dosing differences between IM/SC EV/EC.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_injection_testosterone",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Of trans people who injected typically 4 mg of estradiol a week, 82.6% had testosterone below 50 ng/dL. Between those on estradiol alone and those who also took a testosterone blocker or a progestogen, there was no significant difference.",
+        "de": "Von trans Menschen, die typischerweise 4 mg Estradiol pro Woche spritzten, hatten 82,6 % Testosteron unter 50 ng/dL. Zwischen denen mit Estradiol allein und denen, die dazu einen Testosteronblocker oder ein Gestagen nahmen, gab es keinen signifikanten Unterschied."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "357 trans people",
+            "de": "357 trans Menschen"
+          },
+          "pmid": "40639470",
+          "doi": "10.1016/j.eprac.2025.07.002",
+          "quote": "Cross-sectional retrospective multisite study including adult transgender and gender-diverse patients without a history of gonadectomy or concurrent gonadotropin-releasing hormone agonist use prescribed weekly injectable estradiol […] Those who reached guideline-recommended TT suppression (<50 ng/dL) were compared with those who did not. […] Of the 357 patients included, the median estradiol dose, estradiol concentration, and TT concentration were 4 mg (interquartile range [IQR], 3-6 mg) […] There was no significant difference in TT concentration or proportion reaching TT suppression between patients using estradiol monotherapy and estradiol with an antiandrogen(s) and/or a progestogen. […] Injectable estradiol, even as monotherapy, was effective at TT suppression in 82.6% of patients",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

@@ -35,6 +35,224 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "bicalutamide_label",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label names 50 mg of bicalutamide a day for advanced prostate cancer, together with a hormone medicine (LHRH analog); 150 mg a day is not approved. It rules it out for women, in pregnancy, where it can harm the fetus, and with an allergy to it.",
+        "de": "Die US-Fachinformation nennt 50 mg Bicalutamid am Tag für fortgeschrittenen Prostatakrebs, zusammen mit einem Hormonmittel (LHRH-Analogon); 150 mg am Tag sind nicht zugelassen. Sie schließt es aus für Frauen, in der Schwangerschaft, wo es dem Fötus schaden kann, und bei Allergie dagegen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bicalutamide (USA)",
+          "setId": "26e30155-a50b-df14-e063-6394a90a9be4",
+          "quote": "Bicalutamide tablets 50 mg daily is indicated for use in combination therapy with a luteinizing hormone-releasing hormone (LHRH) analog for the treatment of Stage D 2 metastatic carcinoma of the prostate. Bicalutamide tablets 150 mg daily is not approved for use alone or with other treatments",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Bicalutamide (USA)",
+          "setId": "26e30155-a50b-df14-e063-6394a90a9be4",
+          "quote": "contraindicated in any patient who has shown a hypersensitivity reaction to the drug or any of the tablet’s components. […] Bicalutamide tablets have no indication for women, and should not be used in this population. Pregnancy Bicalutamide tablets can cause fetal harm when administered to a pregnant woman",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bicalutamide_missed",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "When bicalutamide is taken",
+        "de": "Wann Bicalutamid genommen wird"
+      },
+      "text": {
+        "en": "The US label has bicalutamide taken at the same time each day, with or without food. A missed dose is skipped, and the next one is not doubled.",
+        "de": "Laut US-Fachinformation wird Bicalutamid jeden Tag zur gleichen Zeit genommen, mit oder ohne Essen. Eine vergessene Dosis fällt aus, und die nächste wird nicht verdoppelt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bicalutamide (USA)",
+          "setId": "26e30155-a50b-df14-e063-6394a90a9be4",
+          "quote": "with or without food. It is recommended that bicalutamide tablets be taken at the same time each day. […] If a dose of bicalutamide tablets is missed, take the next dose at the scheduled time. Do not take the missed dose and do not double the next dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bicalutamide_liver_label",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label warns of severe liver injury, in some cases fatal, mostly within the first 3 to 4 months. In trials, about 1% stopped because of hepatitis or strongly raised liver values. The label has them checked before the start, regularly in the first 4 months and from time to time after that.",
+        "de": "Die US-Fachinformation warnt vor schweren, teils tödlichen Leberschäden, meist in den ersten 3 bis 4 Monaten. In Studien hörte etwa 1 % wegen Hepatitis oder stark erhöhter Leberwerte auf. Laut Fachinformation werden die Werte vor dem Beginn, in den ersten 4 Monaten regelmäßig und danach ab und zu geprüft."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bicalutamide (USA)",
+          "setId": "26e30155-a50b-df14-e063-6394a90a9be4",
+          "quote": "Cases of death or hospitalization due to severe liver injury (hepatic failure) have been reported postmarketing in association with the use of bicalutamide tablets. Hepatotoxicity in these reports generally occurred within the first three to four months of treatment. Hepatitis or marked increases in liver enzymes leading to drug discontinuation occurred in approximately 1% of bicalutamide tablet patients in controlled clinical trials. Serum transaminase levels should be measured prior to starting treatment with bicalutamide tablets, at regular intervals for the first four months of treatment, and periodically thereafter.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bicalutamide_liver_trans",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "Over about one year, liver values did not rise substantially more in young trans women on bicalutamide than on other treatments. The value AST was above normal in 10.7% of them, against 1.5%, but nobody had AST or ALT above 3 times the normal limit.",
+        "de": "Über etwa ein Jahr stiegen die Leberwerte junger trans Frauen mit Bicalutamid nicht wesentlich stärker als mit anderen Mitteln. Der Wert AST lag bei 10,7 % von ihnen über dem Normalwert, sonst bei 1,5 %, aber bei niemandem lag AST oder ALT über dem 3-Fachen der Obergrenze."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Trans teenagers and young adults, 69 of them on other treatments",
+            "de": "Trans Jugendliche und junge Erwachsene, 69 davon mit anderen Mitteln"
+          },
+          "pmid": "41625007",
+          "doi": "10.1080/26895269.2025.2452184",
+          "quote": "were compared to 69 transfeminine AYA (median age 19) taking GnRH agonists, spironolactone or no agent in addition to estradiol. […] there were no clinically significant differences in delta or maximum ALT or AST in bicalutamide and comparison groups. No individuals had AST or ALT levels > 3x ULN though % with AST > ULN was higher for bicalutamide (10.7 v 1.5%, p = 0.02). […] as compared with other anti-androgen regimens over one year.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "One published case describes liver damage from bicalutamide in a trans teenager.",
+            "de": "Ein veröffentlichter Fall beschreibt einen Leberschaden durch Bicalutamid bei einer trans Jugendlichen."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "name": "Case report, Journal of Adolescent Health",
+              "pmid": "37791922",
+              "doi": "10.1016/j.jadohealth.2023.08.024",
+              "quote": "Bicalutamide-Induced Hepatotoxicity in a Transgender Male-to-Female Adolescent",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bicalutamide_testosterone",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In trans women who typically took 25 mg of bicalutamide a day for 6 months, testosterone in the blood was typically 7.7 nmol/L; the middle half had 0.7 to 17.5. Bicalutamide mainly blocks the effect of testosterone, not its production.",
+        "de": "Bei trans Frauen, die typischerweise 25 mg Bicalutamid am Tag über 6 Monate nahmen, lag Testosteron im Blut typischerweise bei 7,7 nmol/L; die mittlere Hälfte hatte 0,7 bis 17,5. Bicalutamid blockiert vor allem die Wirkung von Testosteron, nicht die Bildung."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Trans women, typically 29 years old",
+            "de": "Trans Frauen, typischerweise 29 Jahre alt"
+          },
+          "pmid": "39691186",
+          "doi": "10.1177/20420188241305022",
+          "quote": "The median (interquartile range) age was 29 (24-38) years, bicalutamide dose 25 (25-50) mg daily and bicalutamide duration 6 (4-10) months. The median serum total testosterone concentration was 7.7 (0.7-17.5) nmol/L […] it acts mainly by blocking the effect rather than production of testosterone.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bicalutamide_breast",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "Of 21 trans girls in one clinic who started bicalutamide without estrogen, 90.4% reported at the first check, typically after 7.1 months, that their breasts had grown.",
+        "de": "Von 21 trans Mädchen in einer Klinik, die mit Bicalutamid ohne Östrogen begannen, berichteten 90,4 % bei der ersten Kontrolle, typischerweise nach 7,1 Monaten, dass ihre Brüste gewachsen waren."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "21 trans girls",
+            "de": "21 trans Mädchen"
+          },
+          "pmid": "39055625",
+          "doi": "10.1080/26895269.2023.2294321",
+          "quote": "of whom 21 (53%) were started on bicalutamide alone and 19 were started concurrently on estrogen. In patients on bicalutamide alone, 90.4% reported breast development at their first follow up visit, which occurred at a median of 7.1 months.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bicalutamide_warfarin",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "alongside": [
+        "warfarin"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Bicalutamide and warfarin",
+        "de": "Bicalutamid und Warfarin"
+      },
+      "text": {
+        "en": "With warfarin and similar blood thinners, bicalutamide can make blood clot far more slowly. The US label reports serious bleeding, days to weeks after bicalutamide was added, and has clotting checked closely.",
+        "de": "Mit Warfarin und ähnlichen Gerinnungshemmern kann Bicalutamid das Blut viel langsamer gerinnen lassen. Die US-Fachinformation berichtet von schweren Blutungen, Tage bis Wochen nachdem Bicalutamid dazukam, und lässt die Gerinnung eng prüfen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bicalutamide (USA)",
+          "setId": "26e30155-a50b-df14-e063-6394a90a9be4",
+          "quote": "excessive prolongation of the prothrombin time (PT) and International Normalized Ratio (INR) days to weeks after the introduction of bicalutamide in patients who were previously stable on coumarin anticoagulants. Some patients had serious bleeding […] Closely monitor the PT/INR, and adjust the anticoagulant dose as needed",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

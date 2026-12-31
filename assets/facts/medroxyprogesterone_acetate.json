@@ -1,0 +1,141 @@
+{
+  "title": {
+    "en": "Medroxyprogesterone acetate",
+    "de": "Medroxyprogesteronacetat"
+  },
+  "facts": [
+    {
+      "id": "medroxyprogesterone_boxed_warning",
+      "compounds": [
+        "medroxyprogesterone acetate"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label of the tablets warns: per 10,000 women of 50 to 79 years, 2.5 mg a day plus conjugated estrogens brought 35 blood clots in veins a year against 17 on placebo, 33 strokes against 25, 41 breast cancers against 33 and, not significantly, 41 serious heart events against 34. From 65: 45 probable dementias against 22.",
+        "de": "Die US-Fachinformation der Tabletten warnt: Pro 10.000 Frauen von 50 bis 79 gab es mit 2,5 mg am Tag plus konjugierten Östrogenen im Jahr 35 Venengerinnsel statt 17 mit Placebo, 33 statt 25 Schlaganfälle, 41 statt 33 Brustkrebse und, nicht signifikant, 41 statt 34 Herzereignisse. Ab 65: 45 statt 22 wahrscheinliche Demenzen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Provera (USA)",
+          "setId": "a586be28-96af-4fed-a13f-9b94fd4c7405",
+          "quote": "reported an increased risk of deep vein thrombosis (DVT), pulmonary embolism (PE), stroke and myocardial infarction (MI) in postmenopausal women (50 to 79 years of age) during 5.6 years of treatment with daily oral conjugated estrogens (CE) [0.625 mg] combined with medroxyprogesterone acetate (MPA) [2.5 mg], relative to placebo. […] reported an increased risk of developing probable dementia in postmenopausal women 65 years of age or older during 4 years of treatment […] The WHI estrogen plus progestin substudy demonstrated an increased risk of invasive breast cancer.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Provera (USA)",
+          "setId": "a586be28-96af-4fed-a13f-9b94fd4c7405",
+          "quote": "women 50 to 79 years of age receiving CE (0.625 mg) plus MPA (2.5 mg) compared to women in the same age group receiving placebo (33 versus 25 per 10,000 women-years). […] statistically non-significant increased risk of CHD events reported in women receiving daily CE (0.625 mg) plus MPA (2.5 mg) compared to women receiving placebo (41 versus 34 per 10,000 women-years). […] women receiving daily CE (0.625 mg) plus MPA (2.5 mg) compared to women receiving placebo (35 versus 17 per 10,000 women-years). […] the absolute risk was 41 versus 33 cases per 10,000 women-years, for CE plus MPA compared with placebo. […] The absolute risk of probable dementia for CE plus MPA versus placebo was 45 versus 22 cases per 10,000 women-years.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "medroxyprogesterone_bone",
+      "compounds": [
+        "medroxyprogesterone acetate"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label of the contraceptive injection with medroxyprogesterone warns that women can lose a significant amount of bone density, more the longer it is used, and that this may not fully come back. It does not recommend using it for longer than 2 years unless other methods are inadequate.",
+        "de": "Die US-Fachinformation der Verhütungsspritze mit Medroxyprogesteron warnt, dass Frauen deutlich an Knochendichte verlieren können, je länger, desto mehr, und dass diese womöglich nicht ganz zurückkommt. Länger als 2 Jahre empfiehlt sie die Spritze nicht, außer andere Methoden sind ungeeignet."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Medroxyprogesterone acetate injection (USA)",
+          "setId": "fda1aa8a-5739-482a-b4f6-9741ef4d9977",
+          "quote": "Women who use Medroxyprogesterone acetate Contraceptive Injection may lose significant bone mineral density. Bone loss is greater with increasing duration of use and may not be completely reversible […] is not recommended as a long-term (i.e., longer than 2 years) birth control method unless other options are considered inadequate",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "medroxyprogesterone_tablet_contraindications",
+      "compounds": [
+        "medroxyprogesterone acetate"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules medroxyprogesterone tablets out with unexplained genital bleeding, breast cancer now or before, tumors that depend on estrogen or progesterone, blood clots, stroke or heart attack now or before, liver disease, pregnancy or a severe allergy to them.",
+        "de": "Die US-Fachinformation schließt Medroxyprogesteron-Tabletten aus bei ungeklärter Genitalblutung, Brustkrebs jetzt oder früher, östrogen- oder progesteronabhängigen Tumoren, Blutgerinnseln, Schlaganfall oder Herzinfarkt jetzt oder früher, Leberkrankheit, Schwangerschaft oder schwerer Allergie dagegen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Provera (USA)",
+          "setId": "a586be28-96af-4fed-a13f-9b94fd4c7405",
+          "quote": "PROVERA is contraindicated in women with any of the following conditions: 1. Undiagnosed abnormal genital bleeding. 2. Known, suspected, or history of breast cancer. 3. Known or suspected estrogen- or progesterone-dependent neoplasia. 4. Active DVT, PE, or a history of these conditions 5. Active arterial thromboembolic disease (for example, stroke and MI), or a history of these conditions. 6. Known anaphylactic reaction or angioedema to PROVERA. 7. Known liver impairment or disease. 8. Known or suspected pregnancy.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "medroxyprogesterone_injection_contraindications",
+      "compounds": [
+        "medroxyprogesterone acetate"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label rules the contraceptive injection with medroxyprogesterone out with vein inflammation from a clot, blood clots now or before, disease of the blood vessels of the brain, known or suspected breast cancer, significant liver disease, unexplained vaginal bleeding or an allergy to it.",
+        "de": "Die US-Fachinformation schließt die Verhütungsspritze mit Medroxyprogesteron aus bei Venenentzündung durch ein Gerinnsel, Blutgerinnseln jetzt oder früher, Krankheit der Hirngefäße, bekanntem oder vermutetem Brustkrebs, erheblicher Leberkrankheit, ungeklärter Scheidenblutung oder Allergie dagegen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Medroxyprogesterone acetate injection (USA)",
+          "setId": "fda1aa8a-5739-482a-b4f6-9741ef4d9977",
+          "quote": "Active thrombophlebitis, or current or past history of thromboembolic disorders, or cerebral vascular disease […] Known or suspected malignancy of breast […] Known hypersensitivity to Medroxyprogesterone acetate or any of its other ingredients […] Significant liver disease […] Undiagnosed vaginal bleeding",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "medroxyprogesterone_meningioma",
+      "compounds": [
+        "medroxyprogesterone acetate"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In France, 9 of 18,061 women operated on for a meningioma, a tumor of the membranes around the brain, had used medroxyprogesterone injections, against 11 of 90,305 other women. The higher risk came with use of a year or longer.",
+        "de": "In Frankreich hatten 9 von 18.061 Frauen, die an einem Meningeom operiert wurden, einem Tumor der Hirnhäute, Spritzen mit Medroxyprogesteron bekommen, gegenüber 11 von 90.305 anderen Frauen. Das höhere Risiko kam mit Anwendung ab einem Jahr."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "18,061 women with a meningioma, 90,305 without",
+            "de": "18.061 Frauen mit Meningeom, 90.305 ohne"
+          },
+          "pmid": "38537944",
+          "doi": "10.1136/bmj-2023-078078",
+          "erratum": "38548284",
+          "quote": "18 061 women living in France who had intracranial surgery for meningioma […] (90 305 controls). […] medroxyprogesterone acetate (injectable, 9/18 061 (0.05%) v 11/90 305 (0.01%), 5.55 (2.27 to 13.56)) […] This excess risk was driven by prolonged use (≥one year).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
