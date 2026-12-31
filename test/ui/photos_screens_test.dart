@@ -198,6 +198,15 @@ void main() {
     }
   }
 
+  Future<void> until(WidgetTester tester, bool Function() isDone) async {
+    for (var i = 0; i < 1000 && !isDone(); i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    await flush(tester);
+  }
+
   Finder key(String name) => find.byKey(ValueKey(name));
 
   Future<void> tapKey(WidgetTester tester, String name) async {
@@ -205,6 +214,16 @@ void main() {
     await tester.pump();
     await tester.tap(key(name).first);
     await flush(tester);
+  }
+
+  Future<void> save(WidgetTester tester) async {
+    await tester.ensureVisible(key('savePhoto').first);
+    await tester.pump();
+    await tester.tap(key('savePhoto').first);
+    await until(
+        tester,
+        () =>
+            !tester.any(key('savePhoto')) || tester.any(find.byType(SnackBar)));
   }
 
   Future<void> show(WidgetTester tester, Widget page) async {
@@ -283,7 +302,7 @@ void main() {
         await tapKey(tester, 'addPhoto');
         await tapKey(tester, 'choosePhoto');
         await tester.enterText(key('ownPose'), text);
-        await tapKey(tester, 'savePhoto');
+        await save(tester);
         expect(photos.photos.map((it) => it.pose), contains(pose));
       }
       await tapKey(tester, 'addPhoto');
@@ -298,7 +317,7 @@ void main() {
       await show(tester, const PhotosPage());
       await tapKey(tester, 'addPhoto');
       await tapKey(tester, 'choosePhoto');
-      await tapKey(tester, 'savePhoto');
+      await save(tester);
 
       expect(photos.photos.single.takenOn, Date(year: 2026, month: 6, day: 20));
     });
@@ -310,7 +329,7 @@ void main() {
           _Picker(aPickedPhoto(content: 'text'.codeUnits).path);
       await show(tester, const EditPhotoPage());
       await tapKey(tester, 'choosePhoto');
-      await tapKey(tester, 'savePhoto');
+      await save(tester);
 
       expect(
           find.text("Nikki can't read this file as a photo."), findsOneWidget);
@@ -330,11 +349,12 @@ void main() {
         await tapKey(tester, 'choosePhoto');
         expect(copy.existsSync(), isTrue);
         if (saves) {
-          await tapKey(tester, 'savePhoto');
+          await save(tester);
         } else {
           await tester.tap(find.byType(CloseButton));
           await flush(tester);
         }
+        await until(tester, () => !copy.existsSync());
         expect(copy.existsSync(), isFalse, reason: 'saves $saves');
       }
       expect(photos.photos, hasLength(1));
@@ -368,11 +388,12 @@ void main() {
       await tapKey(tester, 'editPhoto');
       expect(key('choosePhoto'), findsNothing);
       await tapKey(tester, 'pose_back');
-      await tapKey(tester, 'savePhoto');
+      await save(tester);
       expect(find.text('Back, May 14, 2026'), findsOneWidget);
 
       await tapKey(tester, 'deletePhoto');
       await tapKey(tester, 'confirmDeleteConfirmButton');
+      await until(tester, () => !file.existsSync());
 
       expect(photos.photoById(2), isNull);
       expect(file.existsSync(), isFalse);
@@ -419,6 +440,7 @@ void main() {
 
       await tapKey(tester, 'deleteAllPhotos');
       await tapKey(tester, 'confirmDeleteConfirmButton');
+      await until(tester, () => !tester.any(key('deleteAllPhotos')));
 
       expect(photos.photos, isEmpty);
       expect(await tester.runAsync(() => db.query('nikki_files')), isEmpty);

@@ -388,7 +388,7 @@ void main() {
       await chooseFolder();
       photos.fileOf(aPhoto(1, 3))!.deleteSync();
       for (var day = 1; day <= 8; day++) {
-        await open(day);
+        expect((await open(day)).hasFailed, isFalse);
       }
       expect(besideNames(), hasLength(1));
 
@@ -441,6 +441,25 @@ void main() {
       expect(store.folder.listSync(), hasLength(1));
     });
 
+    test('one that cannot be read is missing, the rest comes back', () async {
+      await addPhoto(1);
+      await addPhoto(2);
+      await chooseFolder();
+      await photos.deleteAll();
+      final backup = BackupService.restorableIn(diaries().last);
+      final missing = await backups.missingBesides(backup);
+      File('${besides.path}/${missing.values.first}').deleteSync();
+
+      expect(
+          await backups.restore(backup, besides: {
+            for (final MapEntry(key: file, value: name) in missing.entries)
+              file: '${besides.path}/$name',
+          }),
+          1);
+
+      expect(store.folder.listSync(), hasLength(1));
+    });
+
     test('without the folder the diary comes back alone', () async {
       await addPhoto(1);
       await chooseFolder();
@@ -476,7 +495,8 @@ void main() {
           'files': {
             '1.jpg': '../../x',
             '2.jpg': 5,
-            '3.jpg': besideName('ab', '0' * 64)
+            '3.jpg': besideName('ab', '0' * 64),
+            '4.jpg': '../${besideName('ab', '0' * 64)}',
           },
         },
         'data': <String, Object?>{},
