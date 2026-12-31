@@ -67,7 +67,8 @@
     {
       "id": "spironolactone_testosterone",
       "compounds": [
-        "spironolactone"
+        "spironolactone",
+        "cyproterone acetate"
       ],
       "aspect": "studied",
       "text": {
@@ -121,8 +122,8 @@
         "oral"
       ],
       "text": {
-        "en": "In healthy young women who took spironolactone against acne, 0.72% of the blood tests showed too much potassium. Without the medicine, it was 0.76%.",
-        "de": "Bei gesunden jungen Frauen, die Spironolacton gegen Akne nahmen, zeigten 0,72 % der Blutwerte zu viel Kalium. Ohne das Mittel waren es 0,76 %."
+        "en": "In healthy young women who took spironolactone against acne, 0.72% of the blood tests showed too much potassium. Without the medicine, it was 0.76%. Women with heart disease, kidney failure or certain blood pressure medicines were left out.",
+        "de": "Bei gesunden jungen Frauen, die Spironolacton gegen Akne nahmen, zeigten 0,72 % der Blutwerte zu viel Kalium. Ohne das Mittel waren es 0,76 %. Frauen mit Herzkrankheit, Nierenversagen oder bestimmten Blutdruckmitteln waren nicht dabei."
       },
       "sources": [
         {
@@ -133,7 +134,7 @@
           },
           "pmid": "25796182",
           "doi": "10.1001/jamadermatol.2015.34",
-          "quote": "We analyzed rates of hyperkalemia in 974 healthy young women taking spironolactone for acne. […] yielding a hyperkalemia rate of 0.72%, equivalent to the 0.76% baseline rate of hyperkalemia in this population.",
+          "quote": "We analyzed rates of hyperkalemia in 974 healthy young women taking spironolactone for acne. […] Exclusion criteria were cardiovascular disease, renal failure, and the use of medications that affect the renin-angiotensin-aldosterone system. […] yielding a hyperkalemia rate of 0.72%, equivalent to the 0.76% baseline rate of hyperkalemia in this population.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -149,8 +150,8 @@
         "oral"
       ],
       "text": {
-        "en": "Among women from 45 who took spironolactone for a skin condition, 7.9% of those up to 64 had too much potassium in the blood at some point, and 22.4% of those from 65. It was mostly mild.",
-        "de": "Von Frauen ab 45, die Spironolacton gegen eine Hautkrankheit nahmen, hatten 7,9 % der bis 64-Jährigen irgendwann zu viel Kalium im Blut und 22,4 % der ab 65-Jährigen. Meist war es leicht."
+        "en": "Among women from 45 who took spironolactone for a skin condition, 7.9% of those up to 64 had too much potassium in the blood at some point, and 22.4% of those from 65. It was mostly mild. The study had no group without spironolactone.",
+        "de": "Von Frauen ab 45, die Spironolacton gegen eine Hautkrankheit nahmen, hatten 7,9 % der bis 64-Jährigen irgendwann zu viel Kalium im Blut und 22,4 % der ab 65-Jährigen. Meist war es leicht. Eine Gruppe ohne Spironolacton gab es nicht."
       },
       "sources": [
         {
@@ -161,7 +162,7 @@
           },
           "pmid": "41655839",
           "doi": "10.1016/j.jaad.2026.02.009",
-          "quote": "To determine hyperkalemia incidence in females aged ≥45 taking spironolactone for dermatologic conditions. […] Hyperkalemia incidence was 10.1% (40/398) and more commonly observed in older patients (age ≥65: 22.4% versus ages 45-64: 7.9%) […] Hyperkalemia was generally mild (97.5%)",
+          "quote": "To determine hyperkalemia incidence in females aged ≥45 taking spironolactone for dermatologic conditions. […] Hyperkalemia incidence was 10.1% (40/398) and more commonly observed in older patients (age ≥65: 22.4% versus ages 45-64: 7.9%) […] Hyperkalemia was generally mild (97.5%) […] Limitations include retrospective design and lack of comparator group.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -177,8 +178,8 @@
         "oral"
       ],
       "text": {
-        "en": "Of men with heart failure who took 26 mg of spironolactone a day on average, about 9% grew breasts. The US label says it starts after 1 to 2 months up to more than a year, is more likely with higher doses and usually goes back.",
-        "de": "Von Männern mit Herzschwäche, die im Mittel 26 mg Spironolacton am Tag nahmen, wuchsen etwa 9 % Brüste. Laut US-Fachinformation beginnt das nach 1 bis 2 Monaten bis über einem Jahr, ist mit höherer Dosis wahrscheinlicher und geht meist zurück."
+        "en": "Of men with heart failure who took 26 mg of spironolactone a day on average, about 9% grew breasts. The US label says it starts after 1 to 2 months up to more than a year, is more likely with higher doses and is usually reversible.",
+        "de": "Von Männern mit Herzschwäche, die im Mittel 26 mg Spironolacton am Tag nahmen, wuchsen etwa 9 % Brüste. Laut US-Fachinformation beginnt das nach 1 bis 2 Monaten bis über einem Jahr, ist mit höherer Dosis wahrscheinlicher und meist umkehrbar."
       },
       "sources": [
         {
@@ -225,15 +226,15 @@
         "oral"
       ],
       "text": {
-        "en": "The US label names medicines that can raise potassium dangerously together with spironolactone: ACE inhibitors, angiotensin receptor blockers, NSAID painkillers, heparin and trimethoprim. It also raises the risk of lithium poisoning.",
-        "de": "Die US-Fachinformation nennt Mittel, die zusammen mit Spironolacton das Kalium gefährlich erhöhen können: ACE-Hemmer, Angiotensin-Rezeptorblocker, Schmerzmittel der Gruppe NSAR, Heparin und Trimethoprim. Auch das Risiko einer Lithiumvergiftung steigt."
+        "en": "The US label names what can raise potassium dangerously together with spironolactone: potassium supplements, ACE inhibitors, angiotensin receptor blockers, NSAID painkillers, heparin and trimethoprim. It also raises the risk of lithium poisoning.",
+        "de": "Die US-Fachinformation nennt, was zusammen mit Spironolacton das Kalium gefährlich erhöhen kann: Kaliumpräparate, ACE-Hemmer, Angiotensin-Rezeptorblocker, Schmerzmittel der Gruppe NSAR, Heparin und Trimethoprim. Auch das Risiko einer Lithiumvergiftung steigt."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Spironolactone (USA)",
           "setId": "b68235bb-0940-4810-bbf4-2a7a0881de68",
-          "quote": "drugs that can increase potassium may lead to severe hyperkalemia. […] Examples of drugs that can increase potassium include: ACE inhibitors angiotensin receptor blockers non-steroidal anti-inflammatory drugs (NSAIDs) heparin and low molecular weight heparin trimethoprim 7.2 Lithium Like other diuretics, spironolactone reduces the renal clearance of lithium, thus increasing the risk of lithium toxicity.",
+          "quote": "Concomitant administration of spironolactone with potassium supplementation or drugs that can increase potassium may lead to severe hyperkalemia. […] Examples of drugs that can increase potassium include: ACE inhibitors angiotensin receptor blockers non-steroidal anti-inflammatory drugs (NSAIDs) heparin and low molecular weight heparin trimethoprim 7.2 Lithium Like other diuretics, spironolactone reduces the renal clearance of lithium, thus increasing the risk of lithium toxicity.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -249,15 +250,15 @@
         "oral"
       ],
       "text": {
-        "en": "The US label has spironolactone avoided in pregnancy, or the risk explained: from its mechanism and animal studies, it may disturb the development of the sex organs of a male fetus.",
-        "de": "Laut US-Fachinformation wird Spironolacton in der Schwangerschaft vermieden oder über das Risiko aufgeklärt: Nach Wirkweise und Tierversuchen kann es die Entwicklung der Geschlechtsorgane eines männlichen Fötus stören."
+        "en": "The US label has spironolactone avoided in pregnancy, or the risk explained: from its mechanism and animal studies, it may disturb the development of the sex organs of a male fetus. The few published cases in humans did not show a link with malformations.",
+        "de": "Laut US-Fachinformation soll Spironolacton in der Schwangerschaft vermieden oder das Risiko erklärt werden: Nach Wirkweise und Tierversuchen kann es die Entwicklung der Geschlechtsorgane eines männlichen Fötus stören. Die wenigen veröffentlichten Fälle bei Menschen zeigten keinen Zusammenhang mit Fehlbildungen."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Spironolactone (USA)",
           "setId": "b68235bb-0940-4810-bbf4-2a7a0881de68",
-          "quote": "Based on mechanism of action and findings in animal studies, spironolactone may affect sex differentiation of the male during embryogenesis […] avoid spironolactone in pregnant women or advise a pregnant woman of the potential risk to a male fetus.",
+          "quote": "Based on mechanism of action and findings in animal studies, spironolactone may affect sex differentiation of the male during embryogenesis […] Limited available data from published case reports and case series did not demonstrate an association of major malformations or other adverse pregnancy outcomes with spironolactone […] avoid spironolactone in pregnant women or advise a pregnant woman of the potential risk to a male fetus.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }

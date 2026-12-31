@@ -100,8 +100,8 @@
         "oral"
       ],
       "text": {
-        "en": "In a randomized study, trans women took 4 mg of estradiol valerate a day. After 12 weeks, testosterone was below 50 ng/dL in 90% of those who added 25 mg of cyproterone acetate and in 19% of those who added 100 mg of spironolactone. Many dropped out.",
-        "de": "In einer Studie mit Zufallsgruppen nahmen trans Frauen 4 mg Estradiolvalerat am Tag. Nach 12 Wochen lag Testosteron unter 50 ng/dL bei 90 % derer, die 25 mg Cyproteronacetat dazu nahmen, und bei 19 % derer mit 100 mg Spironolacton. Viele brachen ab."
+        "en": "In a randomized study, trans women took 4 mg of estradiol valerate a day. After 12 weeks, testosterone was below 50 ng/dL in 90% of those with added 25 mg of cyproterone acetate and in 19% with 100 mg of spironolactone. Liver injury occurred on cyproterone acetate. Many dropped out or had taken hormones before.",
+        "de": "In einer Studie mit Zufallsgruppen nahmen trans Frauen 4 mg Estradiolvalerat am Tag. Nach 12 Wochen lag Testosteron unter 50 ng/dL bei 90 % mit 25 mg Cyproteronacetat dazu und bei 19 % mit 100 mg Spironolacton. Mit Cyproteronacetat kam ein Leberschaden vor. Viele brachen ab oder hatten schon Hormone genommen."
       },
       "sources": [
         {
@@ -112,7 +112,7 @@
           },
           "pmid": "34274044",
           "doi": "10.1016/j.jsxm.2021.05.003",
-          "quote": "randomized controlled trial involved 52 transgender women from two transgender health clinics. Each participant received oral estradiol valerate 4 mg/day combined with anti-androgen, spironolactone 100 mg/day or cyproterone acetate 25 mg/day […] After a 12 weeks of feminizing hormone therapy […] a proportion of the participants who achieved the female range testosterone (<50 ng/dL) was significantly higher in cyproterone acetate group (90%) compared to the spironolactone group (19%). […] the study was suffered from the confound feminizing effects from previous hormone therapy and the high drop-out rate.",
+          "quote": "randomized controlled trial involved 52 transgender women from two transgender health clinics. Each participant received oral estradiol valerate 4 mg/day combined with anti-androgen, spironolactone 100 mg/day or cyproterone acetate 25 mg/day […] After a 12 weeks of feminizing hormone therapy […] a proportion of the participants who achieved the female range testosterone (<50 ng/dL) was significantly higher in cyproterone acetate group (90%) compared to the spironolactone group (19%). Serious adverse effects observed in cyproterone acetate users were drug-induced liver injury and asymptomatic hyperprolactinemia. […] the study was suffered from the confound feminizing effects from previous hormone therapy and the high drop-out rate.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -128,8 +128,8 @@
         "oral"
       ],
       "text": {
-        "en": "In trans women on estrogen and 50 mg of cyproterone acetate, prolactin rose from 9.42 to 23.72 µg/L on average. After removal of the testicles, when cyproterone acetate was stopped, it fell to 10.17 µg/L.",
-        "de": "Bei trans Frauen mit Östrogen und 50 mg Cyproteronacetat stieg Prolaktin im Mittel von 9,42 auf 23,72 µg/L. Nach der Entfernung der Hoden, als Cyproteronacetat abgesetzt wurde, fiel es auf 10,17 µg/L."
+        "en": "In trans women on estrogen and 50 mg of cyproterone acetate, prolactin rose from 9.42 to 23.72 µg/L on average. After removal of the testicles, with the same estrogen but without cyproterone acetate, it fell to 10.17 µg/L.",
+        "de": "Bei trans Frauen mit Östrogen und 50 mg Cyproteronacetat stieg Prolaktin im Mittel von 9,42 auf 23,72 µg/L. Nach der Entfernung der Hoden, mit gleich viel Östrogen, aber ohne Cyproteronacetat, fiel es auf 10,17 µg/L."
       },
       "sources": [
         {
@@ -140,7 +140,7 @@
           },
           "pmid": "28880825",
           "doi": "10.1089/lgbt.2016.0190",
-          "quote": "Trans women were treated with oral CPA 50 mg in combination with estrogen substitution. […] with a mean age of 31.5 years. An increase in serum prolactin levels was seen in the group undergoing orchiectomy (23.72 μg/L) and not undergoing orchiectomy (23.05 μg/L) at the preoperative and 12-month visit, compared with baseline (9.42 μg/L, P = 0.002 and 9.94 μg/L, P < 0.001, respectively). After orchiectomy, a decline in prolactin levels (10.17 μg/L, P < 0.001) occurred. […] prolactin levels returning to normal after orchiectomy and CPA discontinuation",
+          "quote": "Trans women were treated with oral CPA 50 mg in combination with estrogen substitution. Postsurgery, estrogen was reinitiated in an unchanged dose. […] with a mean age of 31.5 years. An increase in serum prolactin levels was seen in the group undergoing orchiectomy (23.72 μg/L) and not undergoing orchiectomy (23.05 μg/L) at the preoperative and 12-month visit, compared with baseline (9.42 μg/L, P = 0.002 and 9.94 μg/L, P < 0.001, respectively). After orchiectomy, a decline in prolactin levels (10.17 μg/L, P < 0.001) occurred. […] prolactin levels returning to normal after orchiectomy and CPA discontinuation",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -156,8 +156,8 @@
         "oral"
       ],
       "text": {
-        "en": "In France, among 100,000 girls and women, 23.8 a year had surgery or radiation for a meningioma, a tumor around the brain, if they had got at least 3 g of cyproterone acetate in the first six months, and 4.5 with less. Above 60 g in total, the risk was 21.7 times as high.",
-        "de": "In Frankreich wurden von 100.000 Mädchen und Frauen im Jahr 23,8 wegen eines Meningeoms, eines Tumors der Hirnhäute, operiert oder bestrahlt, wenn sie im ersten halben Jahr mindestens 3 g Cyproteronacetat bekommen hatten, und 4,5 mit weniger. Über 60 g insgesamt war das Risiko 21,7-mal so hoch."
+        "en": "In France, women on high-dose cyproterone acetate were followed for meningiomas, tumors around the brain, treated by surgery or radiation. Per 100,000 a year there were 23.8 with at least 3 g in the first six months and 4.5 with less. Above 60 g in total, the risk was 21.7 times that of the group with less than 3 g.",
+        "de": "In Frankreich wurden bei Frauen mit hoch dosiertem Cyproteronacetat operierte oder bestrahlte Meningeome gezählt, Tumoren der Hirnhäute. Pro 100.000 im Jahr waren es 23,8 mit mindestens 3 g im ersten halben Jahr und 4,5 mit weniger. Über 60 g insgesamt war das Risiko 21,7-mal so hoch wie in der Gruppe mit weniger als 3 g."
       },
       "sources": [
         {
@@ -168,7 +168,7 @@
           },
           "pmid": "33536184",
           "doi": "10.1136/bmj.n37",
-          "quote": "253 777 girls and women aged 7-70 years living in France who started cyproterone acetate between 2007 and 2014. […] a cumulative dose of at least 3 g during the first six months (139 222 participants) and very slightly exposed (control group) when they had received a cumulative dose of less than 3 g (114 555 participants). […] Surgery (resection or decompression) or radiotherapy for one or more intracranial meningiomas. […] The incidence of meningioma in the two groups was 23.8 and 4.5 per 100 000 person years, respectively […] The adjusted hazard ratio for a cumulative dose of cyproterone acetate of more than 60 g was 21.7 (10.8 to 43.5).",
+          "quote": "253 777 girls and women aged 7-70 years living in France who started cyproterone acetate between 2007 and 2014. Participants had at least one reimbursement for high dose cyproterone acetate […] a cumulative dose of at least 3 g during the first six months (139 222 participants) and very slightly exposed (control group) when they had received a cumulative dose of less than 3 g (114 555 participants). […] Surgery (resection or decompression) or radiotherapy for one or more intracranial meningiomas. […] The incidence of meningioma in the two groups was 23.8 and 4.5 per 100 000 person years, respectively […] The adjusted hazard ratio for a cumulative dose of cyproterone acetate of more than 60 g was 21.7 (10.8 to 43.5).",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -184,8 +184,8 @@
         "oral"
       ],
       "text": {
-        "en": "One year after women in France had stopped cyproterone acetate, their risk of a meningioma was still 1.8 times that of women who had got less than 3 g in the first six months. It had fallen noticeably.",
-        "de": "Ein Jahr nachdem Frauen in Frankreich Cyproteronacetat abgesetzt hatten, war ihr Risiko für ein Meningeom noch 1,8-mal so hoch wie bei Frauen, die im ersten halben Jahr weniger als 3 g bekommen hatten. Es war spürbar gesunken."
+        "en": "One year after women in France had stopped cyproterone acetate, their risk of a meningioma was 1.8 times that of women who had got less than 3 g in the first six months. The true value may lie between 1.0, no difference, and 3.2. The risk had fallen noticeably.",
+        "de": "Ein Jahr nachdem Frauen in Frankreich Cyproteronacetat abgesetzt hatten, war ihr Risiko für ein Meningeom 1,8-mal so hoch wie bei Frauen, die im ersten halben Jahr weniger als 3 g bekommen hatten. Der wahre Wert kann zwischen 1,0, also keinem Unterschied, und 3,2 liegen. Das Risiko war spürbar gesunken."
       },
       "sources": [
         {
@@ -212,8 +212,8 @@
         "oral"
       ],
       "text": {
-        "en": "Among 2,555 trans women on hormones in the Netherlands, 8 got a meningioma, 4.1 times as many as expected in women, and 9 a prolactinoma, a benign tumor of the pituitary gland. Most were taking cyproterone acetate at diagnosis.",
-        "de": "Von 2.555 trans Frauen mit Hormonen in den Niederlanden bekamen 8 ein Meningeom, 4,1-mal so viele wie bei Frauen zu erwarten, und 9 ein Prolaktinom, einen gutartigen Tumor der Hirnanhangsdrüse. Die meisten nahmen bei der Diagnose Cyproteronacetat."
+        "en": "Among 2,555 trans women on hormones in the Netherlands, 8 got a meningioma, 4.1 times as many as expected in women and 11.9 times as in men, and 9 a prolactinoma, a benign tumor of the pituitary gland. Most were taking cyproterone acetate at diagnosis. The authors call these tumors quite rare.",
+        "de": "Von 2.555 trans Frauen mit Hormonen in den Niederlanden bekamen 8 ein Meningeom, 4,1-mal so viele wie bei Frauen und 11,9-mal so viele wie bei Männern zu erwarten, und 9 ein Prolaktinom, einen gutartigen Tumor der Hirnanhangsdrüse. Die meisten nahmen dabei Cyproteronacetat. Das Team nennt diese Tumoren recht selten."
       },
       "sources": [
         {
@@ -224,14 +224,14 @@
           },
           "pmid": "29688280",
           "doi": "10.1093/brain/awy108",
-          "quote": "performed at the VU University Medical Centre in the Netherlands and consisted of 2555 transwomen […] eight meningiomas, one non-secretive pituitary adenoma, nine prolactinomas, and two vestibular schwannomas occurred. The incidence of meningiomas was higher in transwomen than in a general European female population (standardized incidence ratio 4.1, 95% confidence interval 1.9-7.7) […] most transwomen had received orchiectomy but still used the progestogenic anti-androgen cyproterone acetate at time of diagnosis.",
+          "quote": "performed at the VU University Medical Centre in the Netherlands and consisted of 2555 transwomen […] eight meningiomas, one non-secretive pituitary adenoma, nine prolactinomas, and two vestibular schwannomas occurred. The incidence of meningiomas was higher in transwomen than in a general European female population (standardized incidence ratio 4.1, 95% confidence interval 1.9-7.7) and male population (11.9, 5.5-22.7). […] most transwomen had received orchiectomy but still used the progestogenic anti-androgen cyproterone acetate at time of diagnosis. […] Because these conditions are quite rare",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "cyproterone_meningioma_low_dose",
+      "id": "cyproterone_meningioma_studies",
       "compounds": [
         "cyproterone acetate"
       ],
@@ -240,17 +240,48 @@
         "oral"
       ],
       "text": {
-        "en": "A meta-analysis found more meningiomas with high doses of cyproterone acetate. When people on high and low doses were counted together, over 4 studies, the increase was not significant.",
-        "de": "Eine Meta-Analyse fand mehr Meningeome mit hohen Dosen Cyproteronacetat. Wurden Menschen mit hohen und niedrigen Dosen zusammengezählt, über 4 Studien, war die Zunahme nicht signifikant."
+        "en": "In France, 4.9% of 18,061 women operated on for a meningioma, a tumor around the brain, had used cyproterone acetate in the year before, against 0.3% of 90,305 other women. A review of 5 studies also finds a higher risk.",
+        "de": "In Frankreich hatten 4,9 % von 18.061 Frauen, die an einem Meningeom operiert wurden, einem Tumor der Hirnhäute, im Jahr davor Cyproteronacetat genommen, gegenüber 0,3 % von 90.305 anderen Frauen. Eine Übersicht über 5 Studien findet ebenfalls ein höheres Risiko."
       },
       "sources": [
         {
-          "kind": "review",
-          "pmid": "35121790",
-          "doi": "10.1038/s41598-022-05773-z",
-          "quote": "Four retrospective observational studies reporting 8,132,348 patients were included in the meta-analysis. […] All studies that analyzed high versus low dose CPA found a significant association between high dose CPA usage and increased risk of meningioma. When high and low dose patients were grouped together, there was no statistically significant increase in risk of meningioma associated with use of CPA",
+          "kind": "study",
+          "who": {
+            "en": "18,061 women with a meningioma, 90,305 without",
+            "de": "18.061 Frauen mit Meningeom, 90.305 ohne"
+          },
+          "pmid": "38537944",
+          "doi": "10.1136/bmj-2023-078078",
+          "erratum": "38548284",
+          "quote": "18 061 women living in France who had intracranial surgery for meningioma […] (90 305 controls). […] use was defined by at least one dispensation within the year before the index date […] A highly increased risk of meningioma was observed for cyproterone acetate (891/18 061 (4.9%) v 256/90 305 (0.3%), odds ratio 19.21 (95% confidence interval 16.61 to 22.22))",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "review",
+          "pmid": "41732194",
+          "doi": "10.1016/j.eclinm.2026.103791",
+          "quote": "Cyproterone acetate (CPA) was associated with increased meningioma risk (5 studies; 1047 exposed; pooled-OR 12.36 (95% CI: 7.47-20.45); I2: 73.8%; GRADE: moderate).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "An older review counted people on high and low doses together, over 4 studies: 3.78 times the risk, not significant. The true value could lie anywhere between 0.31 and 46.39.",
+            "de": "Eine ältere Übersicht zählte Menschen mit hohen und niedrigen Dosen zusammen, über 4 Studien: 3,78-faches Risiko, nicht signifikant. Der wahre Wert konnte irgendwo zwischen 0,31 und 46,39 liegen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "35121790",
+              "doi": "10.1038/s41598-022-05773-z",
+              "quote": "Four retrospective observational studies reporting 8,132,348 patients were included in the meta-analysis. […] When high and low dose patients were grouped together, there was no statistically significant increase in risk of meningioma associated with use of CPA (RR = 3.78 [95% CI 0.31-46.39], p = 0.190).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
         }
       ]
     },

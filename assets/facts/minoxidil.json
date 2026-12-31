@@ -35,6 +35,11 @@
         "minoxidil"
       ],
       "aspect": "warnings",
+      "routes": [
+        "gel",
+        "transdermalSpray",
+        "transdermalDrops"
+      ],
       "text": {
         "en": "The US label of a 5% solution for men rules it out for women, under 18, on a red, sore or infected scalp, and with other medicines on the scalp. It may be harmful in pregnancy or when breastfeeding.",
         "de": "Die US-Packungsbeilage einer Lösung mit 5 % für Männer schließt sie aus für Frauen, unter 18, auf geröteter, schmerzender oder infizierter Kopfhaut und mit anderen Mitteln auf der Kopfhaut. In Schwangerschaft und Stillzeit kann sie schaden."
@@ -56,9 +61,14 @@
         "minoxidil"
       ],
       "aspect": "warnings",
+      "routes": [
+        "gel",
+        "transdermalSpray",
+        "transdermalDrops"
+      ],
       "text": {
-        "en": "The US label of a 5% solution for the scalp says to stop and ask a doctor with chest pain, a racing heart, faintness or dizziness, sudden weight gain, swollen hands or feet, or unwanted hair in the face.",
-        "de": "Die US-Packungsbeilage einer Lösung mit 5 % für die Kopfhaut rät, sie abzusetzen und ärztlichen Rat zu holen bei Brustschmerzen, Herzrasen, Ohnmachtsgefühl oder Schwindel, plötzlicher Gewichtszunahme, geschwollenen Händen oder Füßen oder unerwünschten Haaren im Gesicht."
+        "en": "The US label of a 5% solution for the scalp says to stop and ask a doctor with chest pain, a racing heart, faintness or dizziness, sudden weight gain, swollen hands or feet, an irritated scalp or unwanted hair in the face.",
+        "de": "Die US-Packungsbeilage einer Lösung mit 5 % für die Kopfhaut rät, sie abzusetzen und ärztlichen Rat zu holen bei Brustschmerzen, Herzrasen, Ohnmachtsgefühl oder Schwindel, plötzlicher Gewichtszunahme, geschwollenen Händen oder Füßen, gereizter Kopfhaut oder unerwünschten Haaren im Gesicht."
       },
       "sources": [
         {

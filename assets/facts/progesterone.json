@@ -75,6 +75,28 @@
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Among trans people on estradiol, 23 added 100 mg of progesterone a day. After 3 months, their sleep quality did not differ from that of 19 others.",
+            "de": "Von trans Menschen mit Estradiol nahmen 23 dazu 100 mg Progesteron am Tag. Nach 3 Monaten unterschied sich ihre Schlafqualität nicht von der von 19 anderen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "23 trans people with and 19 without progesterone",
+                "de": "23 trans Menschen mit und 19 ohne Progesteron"
+              },
+              "pmid": "35521814",
+              "doi": "10.1530/EC-22-0170",
+              "quote": "newly commencing 100 mg oral progesterone (n = 23) and controls continuing standard care (n = 19) were assessed over 3 months. […] Compared with controls over 3 months, there was no difference in PSQI (P = 0.35)",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
       ]
     },
     {

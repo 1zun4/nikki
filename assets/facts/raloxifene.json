@@ -64,8 +64,8 @@
         "oral"
       ],
       "text": {
-        "en": "The US label warns in a box of blood clots in legs and lungs. In women after menopause with heart disease or a high risk of it, 1.2% died of a stroke on raloxifene and 0.8% on placebo, over 5.6 years on average.",
-        "de": "Die US-Fachinformation warnt im Kasten vor Blutgerinnseln in Beinen und Lunge. Von Frauen nach der Menopause mit Herzkrankheit oder hohem Risiko dafür starben mit Raloxifen 1,2 % an einem Schlaganfall und mit Placebo 0,8 %, über im Mittel 5,6 Jahre."
+        "en": "The US label warns in a box of blood clots in legs and lungs. In women after menopause with heart disease or a high risk of it, 1.2% died of a stroke on raloxifene and 0.8% on placebo, over 5.6 years on average. Strokes overall were not more frequent.",
+        "de": "Die US-Fachinformation warnt im Kasten vor Blutgerinnseln in Beinen und Lunge. Von Frauen nach der Menopause mit Herzkrankheit oder hohem Risiko dafür starben mit Raloxifen 1,2 % an einem Schlaganfall und mit Placebo 0,8 %, über im Mittel 5,6 Jahre. Schlaganfälle insgesamt waren nicht häufiger."
       },
       "sources": [
         {
@@ -81,6 +81,14 @@
           "name": "Raloxifene (USA)",
           "setId": "e2967d3c-238c-40cf-b3d8-89482a502928",
           "quote": "In a clinical trial of postmenopausal women with documented coronary heart disease or at increased risk for coronary events, an increased risk of death due to stroke was observed after treatment with raloxifene. During an average follow-up of 5.6 years, 59 (1.2%) raloxifene-treated women died due to a stroke compared to 39 (0.8%) placebo-treated women",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Raloxifene (USA)",
+          "setId": "e2967d3c-238c-40cf-b3d8-89482a502928",
+          "quote": "Increased risk of death due to stroke occurred in a trial in postmenopausal women with documented coronary heart disease or at increased risk for major coronary events. No increased risk of stroke was seen in this trial.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -120,8 +128,8 @@
         "oral"
       ],
       "text": {
-        "en": "The US label has raloxifene stopped at least 72 hours before a long time of lying still, for example after surgery, and only started again once the person is fully up and about.",
-        "de": "Laut US-Fachinformation wird Raloxifen mindestens 72 Stunden vor langem Liegen abgesetzt, etwa nach einer Operation, und erst wieder genommen, wenn die Person ganz auf den Beinen ist."
+        "en": "The US label has raloxifene stopped at least 72 hours before and during a long time of lying still, for example after surgery, and only started again once the person is fully up and about.",
+        "de": "Laut US-Fachinformation wird Raloxifen mindestens 72 Stunden vor und während langem Liegen abgesetzt, etwa nach einer Operation, und erst wieder genommen, wenn die Person ganz auf den Beinen ist."
       },
       "sources": [
         {

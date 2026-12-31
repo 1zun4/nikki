@@ -183,7 +183,9 @@
       ],
       "aspect": "taking",
       "routes": [
-        "gel"
+        "gel",
+        "transdermalSpray",
+        "transdermalDrops"
       ],
       "label": {
         "en": "Testosterone on the skin and others",
@@ -296,8 +298,8 @@
         "injection"
       ],
       "text": {
-        "en": "Trans men got 1,000 mg of testosterone undecanoate into a muscle every 12 weeks. Over 24 months, bleeding stopped, lean mass, hemoglobin, hematocrit and the upper blood pressure value rose, and bone density did not change.",
-        "de": "Trans Männer bekamen 1.000 mg Testosteronundecanoat alle 12 Wochen in einen Muskel. Über 24 Monate blieb die Blutung aus, Magermasse, Hämoglobin, Hämatokrit und der obere Blutdruckwert stiegen, und die Knochendichte änderte sich nicht."
+        "en": "Trans men got 1,000 mg of testosterone undecanoate into a muscle every 12 weeks. Over 24 months, bleeding stopped, lean mass, hematocrit, triglycerides and the upper blood pressure value rose, HDL cholesterol fell, and bone density did not change.",
+        "de": "Trans Männer bekamen 1.000 mg Testosteronundecanoat alle 12 Wochen in einen Muskel. Über 24 Monate blieb die Blutung aus, Magermasse, Hämatokrit, Triglyceride und der obere Blutdruckwert stiegen, HDL-Cholesterin sank, und die Knochendichte änderte sich nicht."
       },
       "sources": [
         {
@@ -308,7 +310,7 @@
           },
           "pmid": "20584125",
           "doi": "10.1111/j.1743-6109.2010.01912.x",
-          "quote": "were treated with injections of testosterone undecanoate 1,000 mg intramuscularly every 12 weeks over 24 months. […] There was a significant increase in lean mass in the FtMs during the study period in comparison with baseline values, whereas no change in BMI, fat mass, and bone mineral density was observed. […] We observed a cessation of menstrual bleeding […] There was a significant increase in hemoglobin, hematocrit, glutamic-pyruvic transaminase, gamma-glutamyl transferase, and an increase in systolic blood pressure during the study period.",
+          "quote": "were treated with injections of testosterone undecanoate 1,000 mg intramuscularly every 12 weeks over 24 months. […] There was a significant increase in lean mass in the FtMs during the study period in comparison with baseline values, whereas no change in BMI, fat mass, and bone mineral density was observed. There was a significant decline in gonadotropins, estradiol, dehydroepiandrosterone sulphate, sex hormone-binding globulin, and high-density lipoprotein, while testosterone and triglyceride levels increased significantly after 12 and 24 months. […] We observed a cessation of menstrual bleeding […] There was a significant increase in hemoglobin, hematocrit, glutamic-pyruvic transaminase, gamma-glutamyl transferase, and an increase in systolic blood pressure during the study period.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -324,8 +326,8 @@
         "injection"
       ],
       "text": {
-        "en": "Over 12 weeks, 20 trans men who injected testosterone checked their urine daily. Testosterone mostly suppressed ovulation, but one ovulation was seen in 61 combined months of use.",
-        "de": "Über 12 Wochen prüften 20 trans Männer, die Testosteron spritzten, täglich ihren Urin. Testosteron unterdrückte den Eisprung meist, aber in zusammen 61 Monaten Anwendung wurde ein Eisprung gesehen."
+        "en": "Over 12 weeks, trans men who injected testosterone checked their urine daily. One ovulation was seen in 61 combined months of use, and in 7 people the values suggested disturbed cycles. The authors write that some may ovulate despite long use, which makes contraception a question.",
+        "de": "Über 12 Wochen prüften trans Männer, die Testosteron spritzten, täglich ihren Urin. In zusammen 61 Monaten Anwendung wurde ein Eisprung gesehen, und bei 7 Personen deuteten die Werte auf gestörte Zyklen. Manche könnten trotz langer Anwendung einen Eisprung haben, schreibt das Team, was die Verhütung zur Frage macht."
       },
       "sources": [
         {
@@ -336,7 +338,7 @@
           },
           "pmid": "32044312",
           "doi": "10.1016/j.ajog.2020.01.059",
-          "quote": "Over a 12-week study period, participants collected daily urine samples […] we enrolled 32 individuals; 20 completed the study (14 continuing testosterone users, 6 new users). […] A single ovulation was observed out of a total of 61 combined months of testosterone use",
+          "quote": "Over a 12-week study period, participants collected daily urine samples […] we enrolled 32 individuals; 20 completed the study (14 continuing testosterone users, 6 new users). […] A single ovulation was observed out of a total of 61 combined months of testosterone use; however, several transient rises in pregnanediol-3-glucoronide followed by bleeding episodes were suggestive of 7 dysfunctional ovulatory cycles among 7 individuals. […] some long-term testosterone users break through the hormonal suppression and experience an ovulatory event, thereby raising concerns pertaining to the need for contraception in transmasculine individuals engaged in sexual intercourse with sperm-producing partners.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -352,8 +354,8 @@
         "injection"
       ],
       "text": {
-        "en": "Testosterone undecanoate, 1,000 mg, peaked in the blood after 8.0 days when injected under the skin and after 3.3 days when injected into a muscle. A day later, it hurt more under the skin.",
-        "de": "Testosteronundecanoat, 1.000 mg, erreichte im Blut den Höchstwert unter die Haut gespritzt nach 8,0 Tagen und in einen Muskel gespritzt nach 3,3 Tagen. Einen Tag danach schmerzte es unter der Haut mehr."
+        "en": "Testosterone undecanoate, 1,000 mg, peaked in the blood after 8.0 days when injected under the skin and after 3.3 days when injected into a muscle. The peaks were similarly high. A day later, it hurt more under the skin, but both ways were equally acceptable to the men.",
+        "de": "Testosteronundecanoat, 1.000 mg, erreichte im Blut den Höchstwert unter die Haut gespritzt nach 8,0 Tagen und in einen Muskel gespritzt nach 3,3 Tagen. Die Höchstwerte waren ähnlich hoch. Einen Tag danach schmerzte es unter der Haut mehr, aber beides war für die Männer gleich annehmbar."
       },
       "sources": [
         {
@@ -364,7 +366,7 @@
           },
           "pmid": "31384715",
           "doi": "10.1210/js.2019-00134",
-          "quote": "Twenty men (11 hypogonadal, 9 transgender men) who were long-term users of TU. […] Injection of 1000 mg TU (in 4 mL castor oil vehicle) by SC or IM route. […] Pain was greater after SC compared with IM injection 24 hours (but not immediately) after injection […] a later time of peak testosterone concentration after SC vs IM injection (8.0 vs 3.3 days)",
+          "quote": "Twenty men (11 hypogonadal, 9 transgender men) who were long-term users of TU. […] Injection of 1000 mg TU (in 4 mL castor oil vehicle) by SC or IM route. […] Pain was greater after SC compared with IM injection 24 hours (but not immediately) after injection but both routes were equally acceptable. […] a later time of peak testosterone concentration after SC vs IM injection (8.0 vs 3.3 days) but no significant route differences in model-predicted peak testosterone concentration",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -377,8 +379,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "Compared with women in the general population, trans men on hormones in Amsterdam had heart attacks 4.20 times and strokes 1.55 times as often. Blood clots in veins were about as frequent.",
-        "de": "Verglichen mit Frauen in der Bevölkerung hatten trans Männer mit Hormonen in Amsterdam 4,20-mal so oft Herzinfarkte und 1,55-mal so oft Schlaganfälle. Blutgerinnsel in Venen waren etwa gleich häufig."
+        "en": "Compared with women in the general population, trans men on hormones in Amsterdam had heart attacks 4.20 times as often (possible: 2.72 to 6.01) and strokes 1.55 times (possible: 1.01 to 2.20). Blood clots in veins were about as frequent.",
+        "de": "Verglichen mit Frauen in der Bevölkerung hatten trans Männer mit Hormonen in Amsterdam 4,20-mal so oft Herzinfarkte (möglich: 2,72 bis 6,01) und 1,55-mal so oft Schlaganfälle (möglich: 1,01 bis 2,20). Blutgerinnsel in Venen waren etwa gleich häufig."
       },
       "sources": [
         {
@@ -402,11 +404,12 @@
       ],
       "aspect": "warnings",
       "routes": [
-        "oral"
+        "oral",
+        "injection"
       ],
       "text": {
-        "en": "After 4 months of testosterone undecanoate capsules (Jatenzo), blood pressure in men was 4.9/2.5 mmHg higher on average. The US label does not recommend them with high blood pressure that is not under control.",
-        "de": "Nach 4 Monaten mit Testosteronundecanoat-Kapseln (Jatenzo) war der Blutdruck bei Männern im Mittel 4,9/2,5 mmHg höher. Die US-Fachinformation empfiehlt sie nicht bei Bluthochdruck, der nicht eingestellt ist."
+        "en": "In men, blood pressure was 4.9/2.5 mmHg higher on average after 4 months of testosterone undecanoate capsules (Jatenzo), and 3.9/1.5 mmHg after 12 weeks of testosterone enanthate under the skin (Xyosted). The US labels do not recommend them with high blood pressure that is not under control.",
+        "de": "Bei Männern war der Blutdruck mit Testosteronundecanoat-Kapseln (Jatenzo) im Mittel 4,9/2,5 mmHg höher, nach 4 Monaten, und mit Testosteronenantat unter die Haut (Xyosted) 3,9/1,5 mmHg, nach 12 Wochen. US-Fachinformationen empfehlen sie nicht bei Bluthochdruck, der nicht eingestellt ist."
       },
       "sources": [
         {
@@ -414,6 +417,14 @@
           "name": "Jatenzo (USA)",
           "setId": "ed7b5d41-7475-4c10-99b9-b62b3434ae60",
           "quote": "JATENZO increased systolic /diastolic BP by an average of 4.9/2.5 mm Hg from baseline after 4 months of treatment in a clinical trial […] Monitor blood pressure periodically in men using JATENZO, especially men with hypertension. JATENZO is not recommended for use in patients with uncontrolled hypertension.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Xyosted (USA)",
+          "setId": "8a3d204c-be26-49e0-8599-0ac12a272e81",
+          "quote": "XYOSTED increased systolic/diastolic BP by an average of 3.9/1.5 mm Hg from baseline after 12 weeks of treatment in clinical trials […] XYOSTED is not recommended for use in patients with uncontrolled hypertension.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }

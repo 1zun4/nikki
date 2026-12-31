@@ -46,8 +46,8 @@
         "oral"
       ],
       "text": {
-        "en": "The US label names 50 mg of bicalutamide a day for advanced prostate cancer, together with an LHRH analog; 150 mg a day is not approved. It rules it out for women, in pregnancy, where it can harm the fetus, and with an allergy to it.",
-        "de": "Die US-Fachinformation nennt 50 mg Bicalutamid am Tag für fortgeschrittenen Prostatakrebs, zusammen mit einem LHRH-Analogon; 150 mg am Tag sind nicht zugelassen. Sie schließt es aus für Frauen, in der Schwangerschaft, wo es dem Fötus schaden kann, und bei Allergie dagegen."
+        "en": "The US label names 50 mg of bicalutamide a day for advanced prostate cancer, together with a hormone medicine (LHRH analog); 150 mg a day is not approved. It rules it out for women, in pregnancy, where it can harm the fetus, and with an allergy to it.",
+        "de": "Die US-Fachinformation nennt 50 mg Bicalutamid am Tag für fortgeschrittenen Prostatakrebs, zusammen mit einem Hormonmittel (LHRH-Analogon); 150 mg am Tag sind nicht zugelassen. Sie schließt es aus für Frauen, in der Schwangerschaft, wo es dem Fötus schaden kann, und bei Allergie dagegen."
       },
       "sources": [
         {
@@ -106,8 +106,8 @@
         "oral"
       ],
       "text": {
-        "en": "The US label warns of severe liver injury, in some cases fatal, mostly within the first 3 to 4 months. In trials, about 1% stopped because of hepatitis or strongly raised liver values. The label has liver values checked before and regularly in the first 4 months.",
-        "de": "Die US-Fachinformation warnt vor schweren, teils tödlichen Leberschäden, meist in den ersten 3 bis 4 Monaten. In Studien hörte etwa 1 % wegen Hepatitis oder stark erhöhter Leberwerte auf. Laut Fachinformation werden die Leberwerte vorher und in den ersten 4 Monaten regelmäßig geprüft."
+        "en": "The US label warns of severe liver injury, in some cases fatal, mostly within the first 3 to 4 months. In trials, about 1% stopped because of hepatitis or strongly raised liver values. The label has them checked before the start, regularly in the first 4 months and from time to time after that.",
+        "de": "Die US-Fachinformation warnt vor schweren, teils tödlichen Leberschäden, meist in den ersten 3 bis 4 Monaten. In Studien hörte etwa 1 % wegen Hepatitis oder stark erhöhter Leberwerte auf. Laut Fachinformation werden die Werte vor dem Beginn, in den ersten 4 Monaten regelmäßig und danach ab und zu geprüft."
       },
       "sources": [
         {
@@ -130,8 +130,8 @@
         "oral"
       ],
       "text": {
-        "en": "Over about one year, the liver value AST was above normal in 10.7% of young trans women on bicalutamide and in 1.5% on other treatments. Nobody had AST or ALT above 3 times the normal limit.",
-        "de": "Binnen etwa eines Jahres lag der Leberwert AST bei 10,7 % junger trans Frauen mit Bicalutamid über dem Normalwert und bei 1,5 % mit anderen Mitteln. Bei niemandem lag AST oder ALT über dem 3-Fachen der Obergrenze."
+        "en": "Over about one year, liver values did not rise substantially more in young trans women on bicalutamide than on other treatments. The value AST was above normal in 10.7% of them, against 1.5%, but nobody had AST or ALT above 3 times the normal limit.",
+        "de": "Über etwa ein Jahr stiegen die Leberwerte junger trans Frauen mit Bicalutamid nicht wesentlich stärker als mit anderen Mitteln. Der Wert AST lag bei 10,7 % von ihnen über dem Normalwert, sonst bei 1,5 %, aber bei niemandem lag AST oder ALT über dem 3-Fachen der Obergrenze."
       },
       "sources": [
         {
@@ -142,9 +142,28 @@
           },
           "pmid": "41625007",
           "doi": "10.1080/26895269.2025.2452184",
-          "quote": "were compared to 69 transfeminine AYA (median age 19) taking GnRH agonists, spironolactone or no agent in addition to estradiol. […] No individuals had AST or ALT levels > 3x ULN though % with AST > ULN was higher for bicalutamide (10.7 v 1.5%, p = 0.02). […] as compared with other anti-androgen regimens over one year.",
+          "quote": "were compared to 69 transfeminine AYA (median age 19) taking GnRH agonists, spironolactone or no agent in addition to estradiol. […] there were no clinically significant differences in delta or maximum ALT or AST in bicalutamide and comparison groups. No individuals had AST or ALT levels > 3x ULN though % with AST > ULN was higher for bicalutamide (10.7 v 1.5%, p = 0.02). […] as compared with other anti-androgen regimens over one year.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "One published case describes liver damage from bicalutamide in a trans teenager.",
+            "de": "Ein veröffentlichter Fall beschreibt einen Leberschaden durch Bicalutamid bei einer trans Jugendlichen."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "name": "Case report, Journal of Adolescent Health",
+              "pmid": "37791922",
+              "doi": "10.1016/j.jadohealth.2023.08.024",
+              "quote": "Bicalutamide-Induced Hepatotoxicity in a Transgender Male-to-Female Adolescent",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
         }
       ]
     },
@@ -158,8 +177,8 @@
         "oral"
       ],
       "text": {
-        "en": "In trans women who typically took 25 mg of bicalutamide a day for 6 months, testosterone in the blood varied widely around 7.7 nmol/L. Bicalutamide mainly blocks the effect of testosterone, not its production.",
-        "de": "Bei trans Frauen, die typischerweise 25 mg Bicalutamid am Tag über 6 Monate nahmen, streute Testosteron im Blut weit um 7,7 nmol/L. Bicalutamid blockiert vor allem die Wirkung von Testosteron, nicht die Bildung."
+        "en": "In trans women who typically took 25 mg of bicalutamide a day for 6 months, testosterone in the blood was typically 7.7 nmol/L; the middle half had 0.7 to 17.5. Bicalutamide mainly blocks the effect of testosterone, not its production.",
+        "de": "Bei trans Frauen, die typischerweise 25 mg Bicalutamid am Tag über 6 Monate nahmen, lag Testosteron im Blut typischerweise bei 7,7 nmol/L; die mittlere Hälfte hatte 0,7 bis 17,5. Bicalutamid blockiert vor allem die Wirkung von Testosteron, nicht die Bildung."
       },
       "sources": [
         {
@@ -186,22 +205,10 @@
         "oral"
       ],
       "text": {
-        "en": "In two clinics, trans girls took bicalutamide without estrogen. Breasts had begun to grow in 84.6% of 13 within 6 months on 50 mg a day, and in 90.4% of 21 at a check after typically 7.1 months.",
-        "de": "In zwei Kliniken nahmen trans Mädchen Bicalutamid ohne Östrogen. Brüste wuchsen bei 84,6 % von 13 binnen 6 Monaten mit 50 mg am Tag und bei 90,4 % von 21 bei einer Kontrolle nach typischerweise 7,1 Monaten."
+        "en": "Of 21 trans girls in one clinic who started bicalutamide without estrogen, 90.4% reported at the first check, typically after 7.1 months, that their breasts had grown.",
+        "de": "Von 21 trans Mädchen in einer Klinik, die mit Bicalutamid ohne Östrogen begannen, berichteten 90,4 % bei der ersten Kontrolle, typischerweise nach 7,1 Monaten, dass ihre Brüste gewachsen waren."
       },
       "sources": [
-        {
-          "kind": "study",
-          "who": {
-            "en": "13 trans girls",
-            "de": "13 trans Mädchen"
-          },
-          "pmid": "30612811",
-          "doi": "10.1016/j.jadohealth.2018.10.296",
-          "quote": "23 male-to-female adolescents received bicalutamide 50 mg daily […] Of 13 patients treated exclusively with bicalutamide seen in follow-up, 84.6% had breast development within 6 months",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
         {
           "kind": "study",
           "who": {

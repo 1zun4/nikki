@@ -112,15 +112,23 @@
         "oral"
       ],
       "text": {
-        "en": "In year 1, 8.1% of men with an enlarged prostate had erection problems on finasteride and 3.7% on placebo; in years 2 to 4, it was 5.1% in both groups. The US label also names rare reports of problems that went on after stopping.",
-        "de": "Im 1. Jahr hatten 8,1 % der Männer mit vergrößerter Prostata unter Finasterid Erektionsprobleme und 3,7 % unter Placebo; in den Jahren 2 bis 4 waren es in beiden Gruppen 5,1 %. Die US-Fachinformation nennt auch seltene Berichte über Probleme, die nach dem Absetzen anhielten."
+        "en": "In year 1, 8.1% of men with an enlarged prostate had erection problems on 5 mg of finasteride a day and 3.7% on placebo; in years 2 to 4, it was 5.1% in both groups. Rarely, sexual problems went on after stopping. The US label says it is unknown whether finasteride itself caused them.",
+        "de": "Im 1. Jahr hatten 8,1 % der Männer mit vergrößerter Prostata unter 5 mg Finasterid am Tag Erektionsprobleme und 3,7 % unter Placebo; in den Jahren 2 bis 4 waren es in beiden Gruppen 5,1 %. Selten hielten sexuelle Probleme nach dem Absetzen an. Ob Finasterid selbst sie auslöste, ist laut US-Fachinformation unbekannt."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Finasteride (USA)",
           "setId": "33295dce-1e81-4187-bce1-d9b332ea062e",
-          "quote": "1,524 patients treated with finasteride tablets and 1,516 patients treated with placebo were evaluated for safety over a period of 4 years. […] Drug-Related Adverse Experiences Year 1 (%) Years 2, 3 and 4*(%) Finasteride Placebo Finasteride Placebo Impotence 8.1 3.7 5.1 5.1 […] sexual dysfunction that continued after discontinuation of treatment, including erectile dysfunction, decreased libido and ejaculation disorders (e.g. reduced ejaculate volume). These events were reported rarely in men taking finasteride tablets for the treatment of BPH.",
+          "quote": "1,524 patients treated with finasteride tablets and 1,516 patients treated with placebo were evaluated for safety over a period of 4 years. […] Drug-Related Adverse Experiences Year 1 (%) Years 2, 3 and 4*(%) Finasteride Placebo Finasteride Placebo Impotence 8.1 3.7 5.1 5.1 […] sexual dysfunction that continued after discontinuation of treatment, including erectile dysfunction, decreased libido and ejaculation disorders (e.g. reduced ejaculate volume). These events were reported rarely in men taking finasteride tablets for the treatment of BPH. Most men were older and were taking concomitant medications and/or had co-morbid conditions. The independent role of finasteride tablets in these events is unknown.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Propecia (USA)",
+          "setId": "6f904709-65aa-44ce-b144-b4c8a0416e36",
+          "quote": "3040 patients between the ages of 45 and 78 with symptomatic BPH and an enlarged prostate were evaluated for safety over a period of 4 years (1524 on PROSCAR 5 mg/day and 1516 on placebo).",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -166,8 +174,8 @@
         "oral"
       ],
       "text": {
-        "en": "In Sweden, men aged 50 to 90 who took finasteride or dutasteride were diagnosed with depression more often than other men. Suicide was not significantly more frequent.",
-        "de": "In Schweden bekamen Männer zwischen 50 und 90, die Finasterid oder Dutasterid nahmen, öfter die Diagnose Depression als andere Männer. Suizide waren nicht signifikant häufiger."
+        "en": "In Sweden, men aged 50 to 90 on finasteride were diagnosed with depression 1.61 times as often as other men. In Canada, for men from 66 on finasteride or dutasteride, there were 237 more cases a year per 100,000, and 17 more of self-harm. Suicide was not significantly more frequent in either study.",
+        "de": "In Schweden bekamen Männer zwischen 50 und 90 mit Finasterid 1,61-mal so oft die Diagnose Depression wie andere Männer. In Kanada waren es bei Männern ab 66 mit Finasterid oder Dutasterid im Jahr 237 Fälle mehr pro 100.000, und 17 mehr von Selbstverletzung. Suizide waren in beiden Studien nicht signifikant häufiger."
       },
       "sources": [
         {
@@ -181,9 +189,37 @@
           "quote": "This Swedish register-based cohort study included 2 236 876 men aged 50 to 90 years […] Men taking finasteride or dutasteride were at increased risk of […] depression (finasteride: HR, 1.61 [95% CI, 1.48-1.75]; dutasteride: HR, 1.68 [95% CI, 1.43-1.96]). […] 5-ARIs were not associated with suicide",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "93,197 men from 66 on these medicines, as many without",
+            "de": "93.197 Männer ab 66 mit diesen Mitteln, ebenso viele ohne"
+          },
+          "pmid": "28319231",
+          "doi": "10.1001/jamainternmed.2017.0089",
+          "quote": "93 197 men ages 66 years or older (median [IQR] age, 75 [70-80] years) in Ontario, Canada […] Men who used 5α-reductase inhibitors were not at a significantly increased risk of suicide (HR, 0.88; 95% CI, 0.53-1.45). […] The absolute increases in the event rates for these 2 outcomes were 17 per 100 000 patient-years and 237 per 100 000 patient-years, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
         }
       ],
       "disagreeing": [
+        {
+          "text": {
+            "en": "In a review of 5 studies, men on finasteride or dutasteride had depression more often than men without any such medicine, but less often than men on another kind of prostate medicine: 0.89 times as often. The authors consider the risk minimal and explain higher figures by unsuitable comparison groups.",
+            "de": "In einer Übersicht über 5 Studien hatten Männer mit Finasterid oder Dutasterid öfter eine Depression als Männer ganz ohne Mittel, aber seltener als Männer mit einem anderen Prostatamittel: 0,89-mal so oft. Das Team hält das Risiko für minimal und erklärt höhere Zahlen mit unpassenden Vergleichsgruppen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "41725117",
+              "doi": "10.1080/00325481.2026.2633464",
+              "quote": "Five longitudinal studies (n = 2,517,859 patients, effect size = 8) […] studies using non-drug controls reported a significantly elevated risk (HR 1.61, 95% CI 1.20-2.16, I2 = 94.4%, τ2 = 0.0635, p < 0.0001), while those using alpha-blocker comparators showed decreased risk (HR 0.89, 95% CI 0.86-0.92, I2 = 0%, τ2 = 0, p = 0.9711). […] The risk of depression with 5-ARI use is likely minimal. […] Previous reports of up to 200% increased risk likely stem from inappropriate control group selection that failed to account for disease burden.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
         {
           "text": {
             "en": "In the UK Biobank, depression and suicide were not significantly linked to finasteride.",
