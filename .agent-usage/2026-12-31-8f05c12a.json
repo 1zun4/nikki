@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: facts with sources",
+  "tool": "antigravity",
+  "models": [
+    {
+      "model": "gemini-4-neon",
+      "provider": "google",
+      "tokens": {
+        "input": 328539,
+        "cachedInput": 10830883,
+        "cacheWrite": 0,
+        "output": 86651
+      },
+      "usd": 3.91
+    }
+  ]
+}

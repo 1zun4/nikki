@@ -41,12 +41,15 @@ path = [
   ".agent-usage/**",
   ".github/CONTRIBUTING.md",
   ".github/workflows/ci.yml",
+  ".github/workflows/facts.yml",
   ".github/workflows/pages.yml",
   ".github/workflows/release.yml",
   ".github/workflows/server.yml",
   "AGENTS.md",
   "CLAUDE.md",
+  "assets/facts/**",
   "lib/i18n/nikki/**",
+  "tool/facts/**",
   "tool/i18n/nikki_texts.dart",
 ]
 SPDX-FileCopyrightText = "2026 Izuna Seikatsu <izuna.seikatsu@ccbluex.net>"

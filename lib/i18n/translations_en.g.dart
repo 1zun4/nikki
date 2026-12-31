@@ -1027,6 +1027,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get createAccountDescription =>
       'Have paper or a password manager ready';
 
+  /// en: 'Nikki scales the curve to the blood tests you add.'
+  String get curveCalibration =>
+      'Nikki scales the curve to the blood tests you add.';
+
+  /// en: 'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.'
+  String get curveCalibrationOff =>
+      'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.';
+
+  /// en: 'Estimate. Model by WHSAH, injection values made for Mona'
+  String get curveEstimate =>
+      'Estimate. Model by WHSAH, injection values made for Mona';
+
   /// en: 'Delete account'
   String get deleteAccount => 'Delete account';
 
@@ -1057,6 +1069,21 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get enterWordsToSignIn =>
       'Enter the 24 words you wrote down when you created the account.';
 
+  /// en: 'Facts and sources'
+  String get facts => 'Facts and sources';
+
+  /// en: 'Everything Nikki states, with its source'
+  String get factsDescription => 'Everything Nikki states, with its source';
+
+  /// en: 'No entry matches'
+  String get factsNoMatch => 'No entry matches';
+
+  /// en: 'Other studies found something else'
+  String get factsOtherStudies => 'Other studies found something else';
+
+  /// en: 'Search'
+  String get factsSearch => 'Search';
+
   /// en: 'Invitation'
   String get invitation => 'Invitation';
 
@@ -1070,8 +1097,19 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Last used {time}'
   String lastUsed({required Object time}) => 'Last used ${time}';
 
+  /// en: 'Open {source}'
+  String openSource({required Object source}) => 'Open ${source}';
+
   /// en: 'May do everything'
   String get phoneMayDoEverything => 'May do everything';
+
+  /// en: 'Quote checked by hand, {date}'
+  String quoteCheckedByHand({required Object date}) =>
+      'Quote checked by hand, ${date}';
+
+  /// en: 'Quote compared with {service}, {date}'
+  String quoteCompared({required Object service, required Object date}) =>
+      'Quote compared with ${service}, ${date}';
 
   /// en: 'Unlock to change your account'
   String get screenLockReason => 'Unlock to change your account';
@@ -1161,6 +1199,29 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'The server does not know its session any more, for example because another device signed it out. Your diary is still here.'
   String get signedOutElsewhereExplanation =>
       'The server does not know its session any more, for example because another device signed it out. Your diary is still here.';
+
+  /// en: 'Community model, {name}'
+  String sourceCommunityModel({required Object name}) =>
+      'Community model, ${name}';
+
+  /// en: 'Guideline, {name}'
+  String sourceGuideline({required Object name}) => 'Guideline, ${name}';
+
+  /// en: 'Medicine label, {name}'
+  String sourceMedicineLabel({required Object name}) =>
+      'Medicine label, ${name}';
+
+  /// en: 'Report, {name}'
+  String sourceReport({required Object name}) => 'Report, ${name}';
+
+  /// en: 'Review'
+  String get sourceReview => 'Review';
+
+  /// en: 'Review, {who}'
+  String sourceReviewOf({required Object who}) => 'Review, ${who}';
+
+  /// en: 'Study, {who}'
+  String sourceStudy({required Object who}) => 'Study, ${who}';
 
   /// en: 'This phone'
   String get thisPhone => 'This phone';
@@ -1774,6 +1835,12 @@ extension on Translations {
       'copyWords' => 'Copy',
       'createAccount' => 'Create an account',
       'createAccountDescription' => 'Have paper or a password manager ready',
+      'curveCalibration' =>
+        'Nikki scales the curve to the blood tests you add.',
+      'curveCalibrationOff' =>
+        'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.',
+      'curveEstimate' =>
+        'Estimate. Model by WHSAH, injection values made for Mona',
       'deleteAccount' => 'Delete account',
       'deleteAccountExplanation' =>
         'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.',
@@ -1786,12 +1853,22 @@ extension on Translations {
         'Enter your 24 words again, so that you know they are written down correctly.',
       'enterWordsToSignIn' =>
         'Enter the 24 words you wrote down when you created the account.',
+      'facts' => 'Facts and sources',
+      'factsDescription' => 'Everything Nikki states, with its source',
+      'factsNoMatch' => 'No entry matches',
+      'factsOtherStudies' => 'Other studies found something else',
+      'factsSearch' => 'Search',
       'invitation' => 'Invitation',
       'invitationNeeded' => 'This invitation is unknown or already used',
       'keyUnreadable' =>
         'This phone can\'t read its key any more. Sign in again with the 24 words. Your diary is still here.',
       'lastUsed' => ({required Object time}) => 'Last used ${time}',
+      'openSource' => ({required Object source}) => 'Open ${source}',
       'phoneMayDoEverything' => 'May do everything',
+      'quoteCheckedByHand' => ({required Object date}) =>
+          'Quote checked by hand, ${date}',
+      'quoteCompared' => ({required Object service, required Object date}) =>
+          'Quote compared with ${service}, ${date}',
       'screenLockReason' => 'Unlock to change your account',
       'screenLockTitle' => 'Is it you?',
       'server' => 'Server',
@@ -1827,6 +1904,15 @@ extension on Translations {
       'signedOutElsewhere' => 'This phone is signed out',
       'signedOutElsewhereExplanation' =>
         'The server does not know its session any more, for example because another device signed it out. Your diary is still here.',
+      'sourceCommunityModel' => ({required Object name}) =>
+          'Community model, ${name}',
+      'sourceGuideline' => ({required Object name}) => 'Guideline, ${name}',
+      'sourceMedicineLabel' => ({required Object name}) =>
+          'Medicine label, ${name}',
+      'sourceReport' => ({required Object name}) => 'Report, ${name}',
+      'sourceReview' => 'Review',
+      'sourceReviewOf' => ({required Object who}) => 'Review, ${who}',
+      'sourceStudy' => ({required Object who}) => 'Study, ${who}',
       'thisPhone' => 'This phone',
       'tooManyRequests' => 'Too many tries. Wait a minute.',
       'tooManySessions' =>

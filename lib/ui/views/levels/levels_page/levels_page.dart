@@ -22,6 +22,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
+import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/levels/level_entry_spots.dart';
@@ -32,6 +33,8 @@ import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class LevelsPage extends StatelessWidget {
   const LevelsPage({super.key});
 
@@ -78,7 +81,7 @@ class LevelsPage extends StatelessWidget {
             padding: pagePadding,
             child: Column(
               children: [
-                if (medicationIntakeProvider.plottableIntakes.isNotEmpty)
+                if (medicationIntakeProvider.plottableIntakes.isNotEmpty) ...[
                   M3ESegmentedColumn(
                     padding: const EdgeInsets.only(top: 16),
                     margin: const EdgeInsets.symmetric(vertical: 8),
@@ -92,6 +95,8 @@ class LevelsPage extends StatelessWidget {
                       _GraphTile(),
                     ],
                   ),
+                  const CurveLabel(),
+                ],
                 if (levelRows.isNotEmpty)
                   M3ESegmentedColumn(
                     padding: const EdgeInsets.all(16),

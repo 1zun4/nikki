@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "drug_interactions": [
+        "7 DRUG INTERACTIONS ZEPBOUND delays gastric emptying and has the potential to impact the absorption of concomitantly administered oral medications."
+      ],
+      "set_id": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+      "version": "44",
+      "openfda": {
+        "application_number": [
+          "NDA217806"
+        ],
+        "brand_name": [
+          "Zepbound",
+          "ZEPBOUND",
+          "Zepbound KwikPen"
+        ],
+        "generic_name": [
+          "TIRZEPATIDE"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ]
+      }
+    }
+  ]
+}

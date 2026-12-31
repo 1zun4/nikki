@@ -9,6 +9,8 @@ A text by Nikki that says something about a body, a medicine, a nutrient or a la
 - No fact without a source that was read: a paper on PubMed, a medicine label with an approval number, a guideline, a report of a public research centre, or a collective that documents its method.
 - State only what was measured, in whom, with its numbers. Name studies that disagree. No source, no sentence, also not "no evidence found".
 - Nikki never suggests a dose. It shows what was entered and does arithmetic with it.
+- Facts are entries in `assets/facts/`, and only `FactTile` shows them. The quote carries the statement: every number of the text and of the people studied stands in it, `[…]` marks words left out. `[…]` leaves words out, it never joins two places into something the source doesn't say; only a person can check that.
+- `checkedBy` is `pubMed` for abstracts and `openFda` for FDA labels, which the checker compares. Quotes from full texts, EMA, guidelines, reports and WHSAH are `hand`, with the day somebody read them.
 
 ## Look
 
@@ -48,6 +50,7 @@ dart run build_runner build
 dart format .
 flutter analyze
 TZ=Europe/Paris flutter test
+dart run tool/facts/check.dart
 flutter build apk --debug --flavor standalone
 dart run patrol_cli:main test --flavor standalone --target integration_test/<file>
 ```

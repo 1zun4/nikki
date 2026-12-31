@@ -682,6 +682,15 @@ class TranslationsDe extends Translations
   String get createAccountDescription =>
       'Halte Papier oder einen Passwortmanager bereit';
   @override
+  String get curveCalibration =>
+      'Nikki passt die Kurve an die Blutwerte an, die du einträgst.';
+  @override
+  String get curveCalibrationOff =>
+      'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.';
+  @override
+  String get curveEstimate =>
+      'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt';
+  @override
   String get deleteAccount => 'Konto löschen';
   @override
   String get deleteAccountExplanation =>
@@ -703,6 +712,16 @@ class TranslationsDe extends Translations
   String get enterWordsToSignIn =>
       'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.';
   @override
+  String get facts => 'Fakten und Quellen';
+  @override
+  String get factsDescription => 'Alles, was Nikki behauptet, mit Quelle';
+  @override
+  String get factsNoMatch => 'Kein Eintrag passt';
+  @override
+  String get factsOtherStudies => 'Andere Studien fanden etwas anderes';
+  @override
+  String get factsSearch => 'Suchen';
+  @override
   String get invitation => 'Einladung';
   @override
   String get invitationNeeded =>
@@ -713,7 +732,15 @@ class TranslationsDe extends Translations
   @override
   String lastUsed({required Object time}) => 'Zuletzt benutzt: ${time}';
   @override
+  String openSource({required Object source}) => '${source} öffnen';
+  @override
   String get phoneMayDoEverything => 'Darf alles';
+  @override
+  String quoteCheckedByHand({required Object date}) =>
+      'Zitat von Hand geprüft, ${date}';
+  @override
+  String quoteCompared({required Object service, required Object date}) =>
+      'Zitat mit ${service} verglichen, ${date}';
   @override
   String get screenLockReason => 'Entsperre, um dein Konto zu ändern';
   @override
@@ -778,6 +805,22 @@ class TranslationsDe extends Translations
   @override
   String get signedOutElsewhereExplanation =>
       'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.';
+  @override
+  String sourceCommunityModel({required Object name}) =>
+      'Community-Modell, ${name}';
+  @override
+  String sourceGuideline({required Object name}) => 'Leitlinie, ${name}';
+  @override
+  String sourceMedicineLabel({required Object name}) =>
+      'Fachinformation, ${name}';
+  @override
+  String sourceReport({required Object name}) => 'Bericht, ${name}';
+  @override
+  String get sourceReview => 'Übersichtsarbeit';
+  @override
+  String sourceReviewOf({required Object who}) => 'Übersichtsarbeit, ${who}';
+  @override
+  String sourceStudy({required Object who}) => 'Studie, ${who}';
   @override
   String get thisPhone => 'Dieses Handy';
   @override
@@ -1336,6 +1379,12 @@ extension on TranslationsDe {
       'createAccount' => 'Konto anlegen',
       'createAccountDescription' =>
         'Halte Papier oder einen Passwortmanager bereit',
+      'curveCalibration' =>
+        'Nikki passt die Kurve an die Blutwerte an, die du einträgst.',
+      'curveCalibrationOff' =>
+        'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.',
+      'curveEstimate' =>
+        'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt',
       'deleteAccount' => 'Konto löschen',
       'deleteAccountExplanation' =>
         'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.',
@@ -1348,12 +1397,22 @@ extension on TranslationsDe {
         'Gib deine 24 Wörter noch einmal ein. So weißt du, dass sie richtig aufgeschrieben sind.',
       'enterWordsToSignIn' =>
         'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.',
+      'facts' => 'Fakten und Quellen',
+      'factsDescription' => 'Alles, was Nikki behauptet, mit Quelle',
+      'factsNoMatch' => 'Kein Eintrag passt',
+      'factsOtherStudies' => 'Andere Studien fanden etwas anderes',
+      'factsSearch' => 'Suchen',
       'invitation' => 'Einladung',
       'invitationNeeded' => 'Diese Einladung ist unbekannt oder schon benutzt',
       'keyUnreadable' =>
         'Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.',
       'lastUsed' => ({required Object time}) => 'Zuletzt benutzt: ${time}',
+      'openSource' => ({required Object source}) => '${source} öffnen',
       'phoneMayDoEverything' => 'Darf alles',
+      'quoteCheckedByHand' => ({required Object date}) =>
+          'Zitat von Hand geprüft, ${date}',
+      'quoteCompared' => ({required Object service, required Object date}) =>
+          'Zitat mit ${service} verglichen, ${date}',
       'screenLockReason' => 'Entsperre, um dein Konto zu ändern',
       'screenLockTitle' => 'Bist du es?',
       'server' => 'Server',
@@ -1391,6 +1450,15 @@ extension on TranslationsDe {
       'signedOutElsewhere' => 'Dieses Handy ist abgemeldet',
       'signedOutElsewhereExplanation' =>
         'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.',
+      'sourceCommunityModel' => ({required Object name}) =>
+          'Community-Modell, ${name}',
+      'sourceGuideline' => ({required Object name}) => 'Leitlinie, ${name}',
+      'sourceMedicineLabel' => ({required Object name}) =>
+          'Fachinformation, ${name}',
+      'sourceReport' => ({required Object name}) => 'Bericht, ${name}',
+      'sourceReview' => 'Übersichtsarbeit',
+      'sourceReviewOf' => ({required Object who}) => 'Übersichtsarbeit, ${who}',
+      'sourceStudy' => ({required Object who}) => 'Studie, ${who}',
       'thisPhone' => 'Dieses Handy',
       'tooManyRequests' => 'Zu viele Versuche. Warte eine Minute.',
       'tooManySessions' =>
