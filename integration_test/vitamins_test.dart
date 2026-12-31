@@ -12,6 +12,7 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/reminder_notes.dart';
+import 'package:mona/ui/views/supplies/supply_item_card.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:patrol/patrol.dart';
 
@@ -34,26 +35,32 @@ const _tabletFormSave = ValueKey('tabletFormSave');
 Future<void> _allowNotifications(PatrolIntegrationTester $) async {
   final service = NotificationService();
   await service.initialize();
+  final isAllowed = await service.hasPermission();
+  final isExact = await service.canScheduleExactAlarms();
+  await $.platform.mobile.closeNotifications();
   final request = service.requestNotificationPermission();
-  if (await $.platform.mobile.isPermissionDialogVisible(
-    timeout: const Duration(seconds: 3),
-  )) {
+  if (!isAllowed) {
     await $.platform.mobile.grantPermissionWhenInUse();
   }
-  await $.platform.android.tap(
-    AndroidSelector(text: 'Allow setting alarms and reminders'),
-  );
-  await $.platform.android.pressBack();
+  if (!isExact) {
+    await $.platform.android.tap(
+      AndroidSelector(text: 'Allow setting alarms and reminders'),
+    );
+    await $.platform.android.pressBack();
+  }
   await request;
   await service.cancelAllNotifications();
 }
 
 /// @agent claude-opus-5-6
-Future<void> _tapJustTaken(PatrolIntegrationTester $) async {
+Future<void> _tapJustTaken(PatrolIntegrationTester $, DateTime due) async {
+  while (DateTime.now().isBefore(due)) {
+    await $.pump(const Duration(seconds: 1));
+  }
   await $.platform.mobile.openNotifications();
   await $.platform.android.tap(
     AndroidSelector(text: 'Just taken'),
-    timeout: const Duration(minutes: 4),
+    timeout: const Duration(seconds: 30),
   );
 }
 
@@ -200,6 +207,7 @@ void main() {
         stored = (await db.query(table)).firstOrNull?[column];
       }
       expect(stored, value);
+      await $.pumpAndSettle();
     }
 
     await $.launchApp();
@@ -250,7 +258,7 @@ void main() {
     await expectStored('supply_items', 'dosePerUnit', '0.5');
 
     for (final (typed, mg) in [('250', '0.25'), ('500', '0.5')]) {
-      await $('B12 Box').tap();
+      await $(SupplyItemCard).tap();
       await $(TextField).last.scrollTo().enterText(typed);
       await $(const ValueKey('editItemSave')).tap();
       await expectStored('supply_items', 'dosePerUnit', mg);
@@ -266,13 +274,13 @@ void main() {
     await _scheduleAt(7602, 'Evening D3', due);
     await $.launchApp();
 
-    await _tapJustTaken($);
+    await _tapJustTaken($, due);
     expect(await _waitForDoses($, 1), hasLength(1));
     await $.platform.mobile.closeNotifications();
     await $('Taken').waitUntilVisible();
 
     await $.platform.mobile.pressHome();
-    await _tapJustTaken($);
+    await _tapJustTaken($, due);
     await $.platform.mobile.closeNotifications();
     await $.platform.mobile.openApp();
     final doses = await _waitForDoses($, 2);
@@ -305,7 +313,7 @@ void main() {
       justTakenLabel: 'Just taken',
     );
 
-    await _tapJustTaken($);
+    await _tapJustTaken($, due);
     const store = SharedPreferencesNoteStore();
     for (var i = 0; i < 60 && (await store.readAll()).isEmpty; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 250));
