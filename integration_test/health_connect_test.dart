@@ -41,8 +41,13 @@ void main() {
         .scrollTo()
         .tap(settlePolicy: SettlePolicy.noSettle);
     final android = $.platform.android;
-    await android.tap(AndroidSelector(text: 'Allow all'),
-        timeout: const Duration(seconds: 30));
+    try {
+      await android.tap(AndroidSelector(text: 'Get started'),
+          timeout: const Duration(seconds: 15));
+    } on PatrolActionException {
+      debugPrint('Health Connect asks without a welcome page');
+    }
+    await android.tap(AndroidSelector(text: 'Allow all'));
     await android.tap(AndroidSelector(text: 'Allow'));
     await $(const ValueKey('health_connectSignOut'))
         .waitUntilExists(timeout: const Duration(seconds: 30));
