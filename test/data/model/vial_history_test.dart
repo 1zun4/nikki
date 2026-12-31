@@ -46,7 +46,6 @@ void main() {
         VialHistory(
           aMedicationSupplyItem(
             administrationRoute: AdministrationRoute.injection,
-            administrationRoute: AdministrationRoute.injection,
             id: 1,
             totalDose: amount(total),
             usedDose: Decimal.zero,
@@ -329,7 +328,6 @@ void main() {
   group('order of time', () {
     final item = aMedicationSupplyItem(
       administrationRoute: AdministrationRoute.injection,
-      administrationRoute: AdministrationRoute.injection,
       id: 1,
       totalDose: _d('10'),
       usedDose: Decimal.zero,
@@ -461,7 +459,6 @@ void main() {
           amount: _d(amount),
         );
     final item = aMedicationSupplyItem(
-      administrationRoute: AdministrationRoute.injection,
       administrationRoute: AdministrationRoute.injection,
       totalDose: _d('10'),
       usedDose: _d('0'),

@@ -1478,7 +1478,7 @@ class TranslationsDe extends Translations
   @override
   String get vial => 'Vial';
   @override
-  String get vialHint => 'Gebrauchsfertig oder noch Pulver';
+  String get vialHint => 'Gebrauchs­fertig oder noch Pulver';
   @override
   String get newVial => 'Neues Vial';
   @override
@@ -1520,7 +1520,7 @@ class TranslationsDe extends Translations
   @override
   String get stagePowder => 'Pulver';
   @override
-  String get mixingLiquid => 'Mischflüssigkeit';
+  String get mixingLiquid => 'Misch­flüssigkeit';
   @override
   String get mixingLiquids => 'Mischflüssigkeiten';
   @override
@@ -2780,16 +2780,16 @@ class TranslationsDe extends Translations
   @override
   String get penClicks => 'Klicks im vollen Pen';
   @override
-  String get penAmount => 'Menge im ganzen Pen';
+  String get penAmount => 'Menge im Pen';
   @override
-  String get penVolume => 'Flüssigkeit im ganzen Pen';
+  String get penVolume => 'Flüssigkeit im Pen';
   @override
   String get amountPerDose => 'Menge pro Dosis';
   @override
   String penAmountOptional({required Object unit}) =>
       'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.';
   @override
-  String get nasalSpray => 'Nasenspray';
+  String get nasalSpray => 'Nasen­spray';
   @override
   String get nasalSprayHint => 'Zählt die Sprühstöße in der Flasche';
   @override
@@ -2814,14 +2814,14 @@ class TranslationsDe extends Translations
   @override
   String get amountPerPiece => 'Menge pro Stück';
   @override
-  String get wholeHolds => 'Voll enthält er';
+  String get wholeHolds => 'Voll darin';
   @override
   String enterInstead({required Object unit}) => 'In ${unit} eingeben';
   @override
   String get enterInsteadUnits => 'Einheiten';
   @override
   String penNeedsAmount({required Object unit}) =>
-      'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im ganzen Pen.';
+      'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.';
   @override
   String supplyInOtherUnit({required Object entered, required Object unit}) =>
       'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.';
@@ -3283,7 +3283,7 @@ class TranslationsDe extends Translations
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Sprühstoß',
-        other: 'Sprühstöße',
+        other: 'Sprüh­stöße',
       );
 }
 
@@ -4085,7 +4085,7 @@ extension on TranslationsDe {
             'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.',
           'syringeNone' => 'Nicht gewählt',
           'vial' => 'Vial',
-          'vialHint' => 'Gebrauchsfertig oder noch Pulver',
+          'vialHint' => 'Gebrauchs­fertig oder noch Pulver',
           'newVial' => 'Neues Vial',
           'vialReady' => 'Gebrauchsfertig',
           'vialPowder' => 'Pulver',
@@ -4106,7 +4106,7 @@ extension on TranslationsDe {
           'stageEmpty' => 'Leer',
           'stageDiscarded' => 'Entsorgt',
           'stagePowder' => 'Pulver',
-          'mixingLiquid' => 'Mischflüssigkeit',
+          'mixingLiquid' => 'Misch­flüssigkeit',
           'mixingLiquids' => 'Mischflüssigkeiten',
           'mixingLiquidHint' => 'Zum Beispiel eine Flasche BAC-Wasser',
           'bottleVolume' => 'Flüssigkeit in der vollen Flasche',
@@ -4843,12 +4843,12 @@ extension on TranslationsDe {
           'penByClicksHint' => 'Du stellst die Dosis in Klicks ein.',
           'penDoses' => 'Dosen im vollen Pen',
           'penClicks' => 'Klicks im vollen Pen',
-          'penAmount' => 'Menge im ganzen Pen',
-          'penVolume' => 'Flüssigkeit im ganzen Pen',
+          'penAmount' => 'Menge im Pen',
+          'penVolume' => 'Flüssigkeit im Pen',
           'amountPerDose' => 'Menge pro Dosis',
           'penAmountOptional' => ({required Object unit}) =>
               'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.',
-          'nasalSpray' => 'Nasenspray',
+          'nasalSpray' => 'Nasen­spray',
           'nasalSprayHint' => 'Zählt die Sprühstöße in der Flasche',
           'newNasalSpray' => 'Neues Nasenspray',
           'spraysPerBottle' => 'Sprühstöße in der vollen Flasche',
@@ -4860,11 +4860,11 @@ extension on TranslationsDe {
           'newTablets' => 'Neue Kapseln oder Tabletten',
           'piecesPerPack' => 'Stück in der vollen Packung',
           'amountPerPiece' => 'Menge pro Stück',
-          'wholeHolds' => 'Voll enthält er',
+          'wholeHolds' => 'Voll darin',
           'enterInstead' => ({required Object unit}) => 'In ${unit} eingeben',
           'enterInsteadUnits' => 'Einheiten',
           'penNeedsAmount' => ({required Object unit}) =>
-              'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im ganzen Pen.',
+              'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.',
           'supplyInOtherUnit' => (
                   {required Object entered, required Object unit}) =>
               'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.',
@@ -5258,7 +5258,7 @@ extension on TranslationsDe {
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
                 one: 'Sprühstoß',
-                other: 'Sprühstöße',
+                other: 'Sprüh­stöße',
               ),
           _ => null,
         };

@@ -79,6 +79,11 @@ class VialStore {
 
   Future<void> saveVial(Vial vial) => _save(_db, 'nikki_vials', vial.toMap());
 
+  Future<void> track(MedicationSupplyItem item) => _db.transaction((txn) async {
+        await recordUnexplainedStock(txn, {item.id});
+        await _save(txn, 'nikki_vials', VialHistory(item).startedVial.toMap());
+      });
+
   Future<void> deletePowder(int id) => _db.delete('nikki_vials',
       where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
 

@@ -4024,11 +4024,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Clicks in the full pen'
   String get penClicks => 'Clicks in the full pen';
 
-  /// en: 'Amount in the whole pen'
-  String get penAmount => 'Amount in the whole pen';
+  /// en: 'Amount in the pen'
+  String get penAmount => 'Amount in the pen';
 
-  /// en: 'Liquid in the whole pen'
-  String get penVolume => 'Liquid in the whole pen';
+  /// en: 'Liquid in the pen'
+  String get penVolume => 'Liquid in the pen';
 
   /// en: 'Amount per dose'
   String get amountPerDose => 'Amount per dose';
@@ -4082,9 +4082,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'units'
   String get enterInsteadUnits => 'units';
 
-  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the whole pen.'
+  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
   String penNeedsAmount({required Object unit}) =>
-      'It counts clicks only, your dose is in ${unit}. Add the amount in the whole pen.';
+      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
 
   /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
   String supplyInOtherUnit({required Object entered, required Object unit}) =>
@@ -6156,8 +6156,8 @@ extension on Translations {
           'penByClicksHint' => 'You dial the dose in clicks.',
           'penDoses' => 'Doses in the full pen',
           'penClicks' => 'Clicks in the full pen',
-          'penAmount' => 'Amount in the whole pen',
-          'penVolume' => 'Liquid in the whole pen',
+          'penAmount' => 'Amount in the pen',
+          'penVolume' => 'Liquid in the pen',
           'amountPerDose' => 'Amount per dose',
           'penAmountOptional' => ({required Object unit}) =>
               'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
@@ -6177,7 +6177,7 @@ extension on Translations {
           'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
           'enterInsteadUnits' => 'units',
           'penNeedsAmount' => ({required Object unit}) =>
-              'It counts clicks only, your dose is in ${unit}. Add the amount in the whole pen.',
+              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
           'supplyInOtherUnit' => (
                   {required Object entered, required Object unit}) =>
               'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',

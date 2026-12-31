@@ -10,7 +10,6 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/supplies/blend_parts.dart';
-import 'package:mona/ui/views/supplies/counted_start_page.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
 import 'package:mona/ui/views/supplies/vial_contents_card.dart';
@@ -98,7 +97,6 @@ class _VialStartPageState extends State<VialStartPage>
     final history =
         context.watch<SupplyItemProvider>().historyOf(widget.vialId);
     if (history == null) return const Scaffold();
-    if (history.isCounted) return CountedStartPage(itemId: widget.vialId);
     final molecule = history.item.molecule;
     final contents = _contents;
     final strength = contents?.strength.value;

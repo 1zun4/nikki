@@ -276,7 +276,7 @@ class _EditItemPageState extends State<EditItemPage> {
     if (_isSaving) return;
     setState(() => _isSaving = true);
     await _supplyItemProvider.changeVials((store) async {
-      await store.saveVial(VialHistory(widget.item).startedVial);
+      await store.track(widget.item);
       return null;
     });
     if (!mounted) return;

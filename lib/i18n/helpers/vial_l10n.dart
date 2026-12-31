@@ -16,6 +16,7 @@ import 'package:rational/rational.dart';
 
 const _noBreak = '\u00A0';
 const _noBreakAfterSlash = '\u2060';
+const _breakAfterSlash = '\u200B';
 
 String? get _numberLocale => Intl.verifiedLocale(
       LocaleSettings.currentLocale.languageTag,
@@ -111,7 +112,8 @@ extension VialAmountL10n on Molecule {
     Measure measure = Measure.milliliters,
   }) =>
       '${localizedDisplayUnit(DosingBasis.mass, unit: unit)}'
-      '/$_noBreakAfterSlash${measure.localizedUnit(1)}';
+      '/${measure == Measure.milliliters ? _noBreakAfterSlash : _breakAfterSlash}'
+      '${measure.localizedUnit(1)}';
 
   String localizedStrength(
     Rational strength, {

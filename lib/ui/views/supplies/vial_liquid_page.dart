@@ -13,6 +13,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
+import 'package:mona/ui/views/supplies/counted_start_page.dart';
 import 'package:mona/ui/views/supplies/mix_page.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
@@ -133,7 +134,8 @@ class _VialLiquidPageState extends State<VialLiquidPage>
                 key: const ValueKey('enterSprayVolume'),
                 leading: const Icon(Symbols.edit_rounded),
                 title: t.correctStart,
-                onTap: () => _replaceWith(VialStartPage(vialId: widget.vialId)),
+                onTap: () =>
+                    _replaceWith(CountedStartPage(itemId: widget.vialId)),
               ),
             ],
           ),
@@ -169,6 +171,8 @@ class _VialLiquidPageState extends State<VialLiquidPage>
                       history.liquids.where(history.isAtMixing).firstOrNull) {
                     final mixing? =>
                       VialLiquidPage(vialId: widget.vialId, liquid: mixing),
+                    null when history.isCounted =>
+                      CountedStartPage(itemId: widget.vialId),
                     null => VialStartPage(vialId: widget.vialId),
                   },
                 ),

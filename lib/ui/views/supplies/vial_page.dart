@@ -24,6 +24,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
 import 'package:mona/ui/views/supplies/batch_page.dart';
+import 'package:mona/ui/views/supplies/counted_start_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
@@ -456,14 +457,19 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
   Widget _start(BuildContext context, VialHistory history) => TappableListTile(
         key: const ValueKey('vialStart'),
         leading: const Icon(Symbols.vaccines_rounded),
-        title: '${t.vialFilled}: '
-            '${history.item.molecule.localizedMass(history.item.totalDose)}',
+        title:
+            '${t.vialFilled}: ${history.start.countsOnly(history.item.molecule) ? history.start.localizedVolume : history.item.molecule.localizedMass(history.item.totalDose)}',
         subtitle: [
-          history.start.localizedVolume,
+          if (!history.start.countsOnly(history.item.molecule))
+            history.start.localizedVolume,
           history.start.localizedStrength(history.item.molecule),
         ].join(' • '),
         trailing: const Icon(Symbols.chevron_right_rounded),
-        onTap: () => _open(VialStartPage(vialId: widget.id)),
+        onTap: () => _open(
+          history.isCounted
+              ? CountedStartPage(itemId: widget.id)
+              : VialStartPage(vialId: widget.id),
+        ),
       );
 
   Widget _mixing(BuildContext context, VialLiquid liquid) => TappableListTile(
