@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "feat(facts): semaglutide to dulaglutide",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 108, "cachedInput": 27616764, "cacheWrite": 679488, "output": 84668 },
+      "usd": 12.65
+    }
+  ]
+}
