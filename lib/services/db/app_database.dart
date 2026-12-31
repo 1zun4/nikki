@@ -7,6 +7,8 @@
 import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:mona/services/db/db_tables.dart';
+import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/db/upgrade/db_upgrade.dart';
 import 'package:mona/services/db/upgrade/v10.dart';
 import 'package:mona/services/db/upgrade/v11.dart';
@@ -141,6 +143,8 @@ class AppDatabase {
   }
 
   Future _onOpen(Database db) async {
+    await applyNikkiSteps(db);
+    await forgetOwnersOfDeletedRows(db);
     await db.execute('PRAGMA foreign_keys = ON');
   }
 

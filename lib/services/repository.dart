@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/db/owners.dart';
 import 'package:sqflite/sqflite.dart';
 
 class Repository<T> {
@@ -22,16 +23,20 @@ class Repository<T> {
 
   Future<int> insert(T element) async {
     final db = await _dbFuture;
-    return await db.insert(
-      tableName,
-      toMap(element),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    return await db.transaction((txn) async {
+      final id = await txn.insert(
+        tableName,
+        toMap(element),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await setOwner(txn, tableName, id);
+      return id;
+    });
   }
 
   Future<List<T>> getAll() async {
     final db = await _dbFuture;
-    final result = await db.query(tableName);
+    final result = await db.query(tableName, where: visibleRows(tableName));
     return result.map(fromMap).toList();
   }
 
