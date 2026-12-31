@@ -37,8 +37,6 @@ const _emptyState = 'Add a schedule to get started.';
 // option lists come from shared enum dropdown builders used app-wide, so they
 // are not individually keyed; the dropdowns themselves are opened with a stable
 // typed finder ($(DropdownButtonFormField<Molecule>)).
-const _moleculeField = ValueKey('moleculeField');
-const _moleculeEstradiol = 'Estradiol';
 const _routeOral = 'Oral';
 
 void main() {
@@ -147,8 +145,7 @@ Future<void> _fillMainInfoAndNext(
 }) async {
   await $(_newScheduleName).enterText(name);
 
-  await $(_moleculeField).tap();
-  await $(_moleculeEstradiol).tap();
+  await $.pickCompound('Estradiol');
 
   await $(DropdownButtonFormField<AdministrationRoute>).tap();
   await $(_routeOral).tap();

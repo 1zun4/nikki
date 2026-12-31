@@ -42,8 +42,6 @@ const _editItemDelete = ValueKey('editItemDelete');
 const _emptyState = 'No supplies. Add an item to get started.';
 
 // Dropdown options aren't keyed. They're selected by visible localized text.
-const _moleculeField = ValueKey('moleculeField');
-const _moleculeEstradiol = 'Estradiol';
 const _routeOral = 'Oral';
 const _consumableTypeSyringe = 'Syringes';
 
@@ -119,8 +117,7 @@ Future<void> _createMedicationItem(
   await $(_newItemName).enterText(name);
   await $(_newItemNext).tap(); // -> NewMedicationItemSpecificsPage
 
-  await $(_moleculeField).tap();
-  await $(_moleculeEstradiol).tap();
+  await $.pickCompound('Estradiol');
   await $(DropdownButtonFormField<AdministrationRoute>).tap();
   await $(_routeOral).tap();
 

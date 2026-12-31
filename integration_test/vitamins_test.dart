@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +13,6 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:patrol/patrol.dart';
-import 'package:sqflite/sqflite.dart';
 
 import 'support/helpers.dart';
 
@@ -29,31 +29,66 @@ const _tabletName = ValueKey('tabletName');
 const _tabletFormSave = ValueKey('tabletFormSave');
 
 /// @agent gemini-4-neon
-Future<void> _ensureNotificationPermission(PatrolIntegrationTester $) async {
+/// @agent claude-opus-5-6
+Future<void> _allowNotifications(PatrolIntegrationTester $) async {
   final service = NotificationService();
-  if (!service.isInitialized) {
-    await service.initialize();
-  }
-  final future = service.requestNotificationPermission();
+  await service.initialize();
+  final request = service.requestNotificationPermission();
   if (await $.platform.mobile.isPermissionDialogVisible(
     timeout: const Duration(seconds: 3),
   )) {
     await $.platform.mobile.grantPermissionWhenInUse();
   }
-  await future;
+  await request;
+  await service.cancelAllNotifications();
 }
 
-/// @agent gemini-4-neon
-Future<void> _tapNotificationJustTaken(PatrolIntegrationTester $) async {
+/// @agent claude-opus-5-6
+Future<void> _tapJustTaken(PatrolIntegrationTester $) async {
   await $.platform.mobile.openNotifications();
   await $.platform.android.tap(
     AndroidSelector(text: 'Just taken'),
-    timeout: const Duration(seconds: 10),
+    timeout: const Duration(minutes: 4),
   );
-  await $.platform.mobile.closeNotifications();
+}
+
+/// @agent claude-opus-5-6
+Future<List<Map<String, Object?>>> _waitForDoses(
+  PatrolIntegrationTester $,
+  int count,
+) async {
+  final db = await AppDatabase.getInstance().database;
+  for (var i = 0; i < 60; i++) {
+    final rows = await db.query('medication_intakes', orderBy: 'id');
+    if (rows.length >= count) break;
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+  }
+  return db.query('medication_intakes', orderBy: 'id');
+}
+
+/// @agent claude-opus-5-6
+Future<MedicationSchedule> _scheduleAt(
+  int id,
+  String name,
+  DateTime time,
+) async {
+  final schedule = MedicationSchedule(
+    id: id,
+    name: name,
+    dose: Decimal.parse('0.05'),
+    molecule: const Molecule(name: 'vitamin d3', massUnit: 'mg'),
+    administrationRoute: AdministrationRoute.oral,
+    dosingBasis: DosingBasis.mass,
+    startDate: Date.today(),
+    scheduling: DailySchedule(intakeTimes: [TimeOfDay.fromDateTime(time)]),
+  );
+  final db = await AppDatabase.getInstance().database;
+  await db.insert('medication_schedules', schedule.toMap());
+  return schedule;
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 void main() {
   patrolTest(
       'creates vitamin D3 with a meal, shows its fact and source, logs via trailing button and undoes',
@@ -123,9 +158,7 @@ void main() {
     await $(const ValueKey('settingsSchedulesTile')).scrollTo().tap();
 
     await $(Symbols.add_rounded).tap();
-    await $(_moleculeField).tap();
-    await $(_compoundSearch).enterText('Daily A-Z');
-    await $(ListTile).containing('Daily A-Z').tap();
+    await $.pickCompound('Daily A-Z');
 
     await $(DropdownButtonFormField<AdministrationRoute>).tap();
     await $('Oral').tap();
@@ -153,174 +186,135 @@ void main() {
     await $(find.textContaining('1 piece • Daily A-Z')).waitUntilVisible();
   });
 
-  patrolTest(
-      'tapping Just taken on a real Android reminder works with app open and in background',
-      ($) async {
+  patrolTest('500 µg in every form is 0.5 mg in the database', ($) async {
     final db = await AppDatabase.getInstance().database;
-    final today = Date.today();
-    const openTime = TimeOfDay(hour: 8, minute: 0);
-    const bgTime = TimeOfDay(hour: 14, minute: 0);
-    final openSchedule = MedicationSchedule(
-      id: 7601,
-      name: 'Morning D3',
-      dose: Decimal.parse('0.05'),
-      molecule: const Molecule(name: 'vitamin d3', massUnit: 'mg'),
-      administrationRoute: AdministrationRoute.oral,
-      dosingBasis: DosingBasis.mass,
-      startDate: today,
-      scheduling: DailySchedule(intakeTimes: const [openTime]),
-    );
-    final bgSchedule = MedicationSchedule(
-      id: 7602,
-      name: 'Afternoon B12',
-      dose: Decimal.parse('0.5'),
-      molecule: const Molecule(name: 'vitamin b12', massUnit: 'mg'),
-      administrationRoute: AdministrationRoute.oral,
-      dosingBasis: DosingBasis.mass,
-      startDate: today,
-      scheduling: DailySchedule(intakeTimes: const [bgTime]),
-    );
-    await db.insert(
-      'medication_schedules',
-      openSchedule.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-    await db.insert(
-      'medication_schedules',
-      bgSchedule.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    Future<void> expectStored(String table, String column, String value) async {
+      Object? stored;
+      for (var i = 0; i < 40 && stored != value; i++) {
+        await $.pump(const Duration(milliseconds: 250));
+        stored = (await db.query(table)).firstOrNull?[column];
+      }
+      expect(stored, value);
+    }
 
     await $.launchApp();
-    await _ensureNotificationPermission($);
-    await $('Morning D3').waitUntilVisible();
+    await $.openSchedules();
+    await $(Symbols.add_rounded).tap();
+    await $.pickCompound('Vitamin B12');
+    await $(_newScheduleAmount).enterText('500');
+    await $(_newScheduleNext).tap();
+    await $(_addNotificationTile).tap();
+    await $('OK').tap();
+    await $(_newScheduleSave).tap();
+    await expectStored('medication_schedules', 'dose', '0.5');
 
-    final service = NotificationService();
-    await service.cancelAllNotifications();
-    await service.showNotification(
-      id: 9101,
-      title: 'Time for Morning D3',
-      body: 'Scheduled for 08:00',
-      payload: service.encodePayload(
-        scheduleId: openSchedule.id,
-        scheduledTime: today.toDateTimeAt(openTime),
-        scheduledDate: today,
-        slotTime: openTime,
-        showJustTakenAction: true,
-        justTakenLabel: 'Just taken',
-      ),
-      showJustTakenAction: true,
-      justTakenLabel: 'Just taken',
-    );
-
-    await _tapNotificationJustTaken($);
-    await $('Taken').waitUntilVisible(timeout: const Duration(seconds: 15));
-
-    await service.cancelAllNotifications();
-    await service.showNotification(
-      id: 9102,
-      title: 'Time for Afternoon B12',
-      body: 'Scheduled for 14:00',
-      payload: service.encodePayload(
-        scheduleId: bgSchedule.id,
-        scheduledTime: today.toDateTimeAt(bgTime),
-        scheduledDate: today,
-        slotTime: bgTime,
-        showJustTakenAction: true,
-        justTakenLabel: 'Just taken',
-      ),
-      showJustTakenAction: true,
-      justTakenLabel: 'Just taken',
-    );
-
-    await $.platform.mobile.pressHome();
-    await _tapNotificationJustTaken($);
-    await $.platform.mobile.openApp();
+    for (final (typed, mg) in [('250', '0.25'), ('500', '0.5')]) {
+      await $(ListTile).containing('Vitamin B12').tap();
+      await $(TextField).at(1).enterText(typed);
+      await $(const ValueKey('editScheduleSave')).tap();
+      await expectStored('medication_schedules', 'dose', mg);
+    }
+    await $.tester.pageBack();
+    await $.pumpAndSettle();
+    await $.tester.pageBack();
     await $.pumpAndSettle();
 
-    final deadline = DateTime.now().add(const Duration(seconds: 15));
-    while (DateTime.now().isBefore(deadline)) {
-      final rows = await db.query(
-        'medication_intakes',
-        where: 'scheduleId = ?',
-        whereArgs: [bgSchedule.id],
-      );
-      if (rows.isNotEmpty) break;
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-      await $.pump();
+    await $(find.textContaining('500 µg')).tap();
+    await $(TextField).first.enterText('250');
+    await $(TextField).first.enterText('500');
+    await $(const ValueKey('takeIntakeSubmit')).tap();
+    await expectStored('medication_intakes', 'takenDose', '0.5');
+
+    await $.openIntakes();
+    for (final (typed, mg) in [('250', '0.25'), ('500', '0.5')]) {
+      await $(find.textContaining('µg • Vitamin B12')).tap();
+      await $(TextField).first.enterText(typed);
+      await $(const ValueKey('editIntakeSave')).tap();
+      await expectStored('medication_intakes', 'takenDose', mg);
     }
-    final bgRows = await db.query(
-      'medication_intakes',
-      where: 'scheduleId = ?',
-      whereArgs: [bgSchedule.id],
-    );
-    expect(bgRows, hasLength(1));
+
+    await $.openSupplies();
+    await $(Symbols.add_rounded).tap();
+    await $(const ValueKey('newItemName')).enterText('B12 Box');
+    await $(const ValueKey('newItemNext')).tap();
+    await $.pickCompound('Vitamin B12');
+    await $(const ValueKey('newMedicationItemTotalAmount')).enterText('10');
+    await $(const ValueKey('newMedicationItemConcentration'))
+        .scrollTo()
+        .enterText('500');
+    await $(const ValueKey('newMedicationItemAdd')).tap();
+    await expectStored('supply_items', 'dosePerUnit', '0.5');
+
+    for (final (typed, mg) in [('250', '0.25'), ('500', '0.5')]) {
+      await $('B12 Box').tap();
+      await $(TextField).last.scrollTo().enterText(typed);
+      await $(const ValueKey('editItemSave')).tap();
+      await expectStored('supply_items', 'dosePerUnit', mg);
+    }
   });
 
   patrolTest(
-      'tapping Just taken on a real Android reminder before cold launch drains on startup',
+      'a tap on Just taken in planned reminders logs with the app open and in the background',
       ($) async {
-    final db = await AppDatabase.getInstance().database;
-    final today = Date.today();
-    const slotTime = TimeOfDay(hour: 9, minute: 0);
-    final schedule = MedicationSchedule(
-      id: 7701,
-      name: 'Cold D3',
-      dose: Decimal.parse('0.05'),
-      molecule: const Molecule(name: 'vitamin d3', massUnit: 'mg'),
-      administrationRoute: AdministrationRoute.oral,
-      dosingBasis: DosingBasis.mass,
-      startDate: today,
-      scheduling: DailySchedule(intakeTimes: const [slotTime]),
-    );
-    await db.insert(
-      'medication_schedules',
-      schedule.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await _allowNotifications($);
+    final due = DateTime.now().add(const Duration(seconds: 80));
+    await _scheduleAt(7601, 'Morning D3', due);
+    await _scheduleAt(7602, 'Evening D3', due);
+    await $.launchApp();
 
-    await _ensureNotificationPermission($);
-    final service = NotificationService();
-    await service.cancelAllNotifications();
-    await service.showNotification(
+    await _tapJustTaken($);
+    expect(await _waitForDoses($, 1), hasLength(1));
+    await $.platform.mobile.closeNotifications();
+    await $('Taken').waitUntilVisible();
+
+    await $.platform.mobile.pressHome();
+    await _tapJustTaken($);
+    await $.platform.mobile.closeNotifications();
+    await $.platform.mobile.openApp();
+    final doses = await _waitForDoses($, 2);
+
+    expect(doses.map((dose) => dose['scheduleId']).toSet(), {7601, 7602});
+    for (final dose in doses) {
+      expect(dose['takenDose'], '0.05');
+      expect(DateTime.parse(dose['scheduledDate'] as String),
+          DateTime.utc(due.year, due.month, due.day));
+      expect(dose['scheduledTime'], '${due.hour}:${due.minute}');
+    }
+    expect(await const SharedPreferencesNoteStore().readAll(), isEmpty);
+  });
+
+  patrolTest(
+      'a tap on Just taken before the app has started leaves a note that is taken in at the start',
+      ($) async {
+    await _allowNotifications($);
+    final due = DateTime.now().add(const Duration(seconds: 5));
+    final schedule = await _scheduleAt(7701, 'Cold D3', due);
+    await NotificationService().scheduleNotification(
       id: 9201,
+      scheduleId: schedule.id,
       title: 'Time for Cold D3',
-      body: 'Scheduled for 09:00',
-      payload: service.encodePayload(
-        scheduleId: schedule.id,
-        scheduledTime: today.toDateTimeAt(slotTime),
-        scheduledDate: today,
-        slotTime: slotTime,
-        showJustTakenAction: true,
-        justTakenLabel: 'Just taken',
-      ),
+      body: 'Scheduled for now',
+      scheduledTime: due,
+      scheduledDate: Date.today(),
+      slotTime: TimeOfDay.fromDateTime(due),
       showJustTakenAction: true,
       justTakenLabel: 'Just taken',
     );
 
-    await $.platform.mobile.pressHome();
-    await _tapNotificationJustTaken($);
-
+    await _tapJustTaken($);
     const store = SharedPreferencesNoteStore();
-    final noteDeadline = DateTime.now().add(const Duration(seconds: 10));
-    var notes = <String, String>{};
-    while (DateTime.now().isBefore(noteDeadline)) {
-      notes = await store.readAll();
-      if (notes.isNotEmpty) break;
+    for (var i = 0; i < 60 && (await store.readAll()).isEmpty; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 250));
     }
-    expect(notes, hasLength(1));
+    expect(await store.readAll(), hasLength(1));
+    final db = await AppDatabase.getInstance().database;
     expect(await db.query('medication_intakes'), isEmpty);
+    await $.platform.mobile.closeNotifications();
 
-    await $.platform.mobile.openApp();
     await $.launchApp();
-    await $('Taken').waitUntilVisible(timeout: const Duration(seconds: 15));
+    await $('Taken').waitUntilVisible();
 
-    final rows = await db.query(
-      'medication_intakes',
-      where: 'scheduleId = ?',
-      whereArgs: [schedule.id],
-    );
-    expect(rows, hasLength(1));
+    expect(await _waitForDoses($, 1), hasLength(1));
+    expect(await store.readAll(), isEmpty);
   });
 }
