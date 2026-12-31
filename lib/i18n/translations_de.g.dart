@@ -2745,15 +2745,17 @@ class TranslationsDe extends Translations
   @override
   String lessThan({required Object value}) => 'weniger als ${value}';
   @override
-  String get labMarkerLh => 'LH';
+  String get labMarkerLh => 'LH (luteinisierendes Hormon)';
   @override
-  String get labMarkerFsh => 'FSH';
+  String get labMarkerFsh => 'FSH (follikelstimulierendes Hormon)';
   @override
   String get labMarkerProlactin => 'Prolaktin';
   @override
   String get labMarkerProgesterone => 'Progesteron';
   @override
-  String get labMarkerShbg => 'SHBG';
+  String get labMarkerEstrone => 'Estron (E1)';
+  @override
+  String get labMarkerShbg => 'SHBG (Sexualhormon-bindendes Globulin)';
   @override
   String get labMarkerFreeTestosterone => 'Freies Testosteron';
   @override
@@ -2761,19 +2763,20 @@ class TranslationsDe extends Translations
   @override
   String get labMarkerDheaSulfate => 'DHEA-Sulfat (DHEA-S)';
   @override
-  String get labMarkerIgf1 => 'IGF-I (IGF-1)';
+  String get labMarkerIgf1 =>
+      'IGF-I (insulinähnlicher Wachstumsfaktor 1, IGF-1)';
   @override
   String get labMarkerCortisol => 'Cortisol';
   @override
   String get labMarkerInsulin => 'Insulin';
   @override
-  String get labMarkerTsh => 'TSH';
+  String get labMarkerTsh => 'TSH (Thyreoidea-stimulierendes Hormon)';
   @override
   String get labMarkerFreeT3 => 'Freies T3 (fT3)';
   @override
   String get labMarkerFreeT4 => 'Freies T4 (fT4)';
   @override
-  String get labMarkerHba1c => 'HbA1c';
+  String get labMarkerHba1c => 'HbA1c (glykiertes Hämoglobin)';
   @override
   String get labMarkerGlucose => 'Glukose';
   @override
@@ -2783,17 +2786,23 @@ class TranslationsDe extends Translations
   @override
   String get labMarkerHdlCholesterol => 'HDL-Cholesterin (HDL)';
   @override
-  String get labMarkerTriglycerides => 'Triglyzeride';
+  String get labMarkerTriglycerides => 'Triglyceride';
   @override
   String get labMarkerLipoproteinA => 'Lipoprotein(a)';
   @override
-  String get labMarkerAlt => 'ALT (GPT)';
+  String get labMarkerApolipoproteinB => 'Apolipoprotein B (ApoB)';
   @override
-  String get labMarkerAst => 'AST (GOT)';
+  String get labMarkerAlt => 'ALT (Alanin-Aminotransferase, GPT)';
   @override
-  String get labMarkerGgt => 'GGT (γ-GT)';
+  String get labMarkerAst => 'AST (Aspartat-Aminotransferase, GOT)';
+  @override
+  String get labMarkerGgt => 'Gamma-GT (GGT, γ-GT)';
   @override
   String get labMarkerAlkalinePhosphatase => 'Alkalische Phosphatase (AP)';
+  @override
+  String get labMarkerLipase => 'Lipase';
+  @override
+  String get labMarkerCreatineKinase => 'Kreatinkinase (CK)';
   @override
   String get labMarkerBilirubin => 'Bilirubin';
   @override
@@ -2801,7 +2810,9 @@ class TranslationsDe extends Translations
   @override
   String get labMarkerCreatinine => 'Kreatinin';
   @override
-  String get labMarkerEgfr => 'eGFR';
+  String get labMarkerCystatinC => 'Cystatin C';
+  @override
+  String get labMarkerEgfr => 'eGFR (geschätzte glomeruläre Filtrationsrate)';
   @override
   String get labMarkerUrea => 'Harnstoff';
   @override
@@ -2815,11 +2826,15 @@ class TranslationsDe extends Translations
   @override
   String get labMarkerMagnesium => 'Magnesium';
   @override
+  String get labMarkerPhosphate => 'Phosphat';
+  @override
   String get labMarkerHaemoglobin => 'Hämoglobin (Hb)';
   @override
   String get labMarkerHaematocrit => 'Hämatokrit (Hkt)';
   @override
   String get labMarkerRedCells => 'Erythrozyten';
+  @override
+  String get labMarkerMcv => 'MCV (mittleres Erythrozytenvolumen)';
   @override
   String get labMarkerWhiteCells => 'Leukozyten';
   @override
@@ -2833,13 +2848,19 @@ class TranslationsDe extends Translations
   @override
   String get labMarkerVitaminD => 'Vitamin D (25-OH)';
   @override
+  String get labMarkerParathyroidHormone => 'Parathormon (PTH)';
+  @override
   String get labMarkerVitaminB12 => 'Vitamin B12';
+  @override
+  String get labMarkerHolotranscobalamin => 'Holotranscobalamin (Holo-TC)';
   @override
   String get labMarkerFolate => 'Folsäure';
   @override
   String get labMarkerZinc => 'Zink';
   @override
-  String get labMarkerCrp => 'CRP';
+  String get labMarkerCrp => 'CRP (C-reaktives Protein)';
+  @override
+  String get labMarkerPsa => 'PSA (prostataspezifisches Antigen)';
   @override
   String get labOtherValues => 'Weitere Laborwerte';
   @override
@@ -4858,54 +4879,65 @@ extension on TranslationsDe {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} bis ${to}',
           'lessThan' => ({required Object value}) => 'weniger als ${value}',
-          'labMarkerLh' => 'LH',
-          'labMarkerFsh' => 'FSH',
+          'labMarkerLh' => 'LH (luteinisierendes Hormon)',
+          'labMarkerFsh' => 'FSH (follikelstimulierendes Hormon)',
           'labMarkerProlactin' => 'Prolaktin',
           'labMarkerProgesterone' => 'Progesteron',
-          'labMarkerShbg' => 'SHBG',
+          'labMarkerEstrone' => 'Estron (E1)',
+          'labMarkerShbg' => 'SHBG (Sexualhormon-bindendes Globulin)',
           'labMarkerFreeTestosterone' => 'Freies Testosteron',
           'labMarkerDihydrotestosterone' => 'Dihydrotestosteron (DHT)',
           'labMarkerDheaSulfate' => 'DHEA-Sulfat (DHEA-S)',
-          'labMarkerIgf1' => 'IGF-I (IGF-1)',
+          'labMarkerIgf1' =>
+            'IGF-I (insulinähnlicher Wachstumsfaktor 1, IGF-1)',
           'labMarkerCortisol' => 'Cortisol',
           'labMarkerInsulin' => 'Insulin',
-          'labMarkerTsh' => 'TSH',
+          'labMarkerTsh' => 'TSH (Thyreoidea-stimulierendes Hormon)',
           'labMarkerFreeT3' => 'Freies T3 (fT3)',
           'labMarkerFreeT4' => 'Freies T4 (fT4)',
-          'labMarkerHba1c' => 'HbA1c',
+          'labMarkerHba1c' => 'HbA1c (glykiertes Hämoglobin)',
           'labMarkerGlucose' => 'Glukose',
           'labMarkerTotalCholesterol' => 'Gesamtcholesterin',
           'labMarkerLdlCholesterol' => 'LDL-Cholesterin (LDL)',
           'labMarkerHdlCholesterol' => 'HDL-Cholesterin (HDL)',
-          'labMarkerTriglycerides' => 'Triglyzeride',
+          'labMarkerTriglycerides' => 'Triglyceride',
           'labMarkerLipoproteinA' => 'Lipoprotein(a)',
-          'labMarkerAlt' => 'ALT (GPT)',
-          'labMarkerAst' => 'AST (GOT)',
-          'labMarkerGgt' => 'GGT (γ-GT)',
+          'labMarkerApolipoproteinB' => 'Apolipoprotein B (ApoB)',
+          'labMarkerAlt' => 'ALT (Alanin-Aminotransferase, GPT)',
+          'labMarkerAst' => 'AST (Aspartat-Aminotransferase, GOT)',
+          'labMarkerGgt' => 'Gamma-GT (GGT, γ-GT)',
           'labMarkerAlkalinePhosphatase' => 'Alkalische Phosphatase (AP)',
+          'labMarkerLipase' => 'Lipase',
+          'labMarkerCreatineKinase' => 'Kreatinkinase (CK)',
           'labMarkerBilirubin' => 'Bilirubin',
           'labMarkerAlbumin' => 'Albumin',
           'labMarkerCreatinine' => 'Kreatinin',
-          'labMarkerEgfr' => 'eGFR',
+          'labMarkerCystatinC' => 'Cystatin C',
+          'labMarkerEgfr' => 'eGFR (geschätzte glomeruläre Filtrationsrate)',
           'labMarkerUrea' => 'Harnstoff',
           'labMarkerUricAcid' => 'Harnsäure',
           'labMarkerSodium' => 'Natrium',
           'labMarkerPotassium' => 'Kalium',
           'labMarkerCalcium' => 'Calcium',
           'labMarkerMagnesium' => 'Magnesium',
+          'labMarkerPhosphate' => 'Phosphat',
           'labMarkerHaemoglobin' => 'Hämoglobin (Hb)',
           'labMarkerHaematocrit' => 'Hämatokrit (Hkt)',
           'labMarkerRedCells' => 'Erythrozyten',
+          'labMarkerMcv' => 'MCV (mittleres Erythrozytenvolumen)',
           'labMarkerWhiteCells' => 'Leukozyten',
           'labMarkerPlatelets' => 'Thrombozyten',
           'labMarkerFerritin' => 'Ferritin',
           'labMarkerIron' => 'Eisen',
           'labMarkerTransferrinSaturation' => 'Transferrinsättigung',
           'labMarkerVitaminD' => 'Vitamin D (25-OH)',
+          'labMarkerParathyroidHormone' => 'Parathormon (PTH)',
           'labMarkerVitaminB12' => 'Vitamin B12',
+          'labMarkerHolotranscobalamin' => 'Holotranscobalamin (Holo-TC)',
           'labMarkerFolate' => 'Folsäure',
           'labMarkerZinc' => 'Zink',
-          'labMarkerCrp' => 'CRP',
+          'labMarkerCrp' => 'CRP (C-reaktives Protein)',
+          'labMarkerPsa' => 'PSA (prostataspezifisches Antigen)',
           'labOtherValues' => 'Weitere Laborwerte',
           'labAddValue' => 'Laborwert hinzufügen',
           'labChooseMarker' => 'Laborwert wählen',

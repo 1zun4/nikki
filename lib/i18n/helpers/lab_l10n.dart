@@ -10,6 +10,8 @@ const _noBreak = '\u00A0';
 extension LabMarkerL10n on LabMarker {
   String get localizedName => nameIn(t);
 
+  String get shortName => localizedName.split(' (').first;
+
   Iterable<String> get names => {
         nameIn(t),
         nameIn(AppLocale.en.buildSync()),
@@ -21,6 +23,7 @@ extension LabMarkerL10n on LabMarker {
         LabMarker.fsh => texts.labMarkerFsh,
         LabMarker.prolactin => texts.labMarkerProlactin,
         LabMarker.progesterone => texts.labMarkerProgesterone,
+        LabMarker.estrone => texts.labMarkerEstrone,
         LabMarker.shbg => texts.labMarkerShbg,
         LabMarker.freeTestosterone => texts.labMarkerFreeTestosterone,
         LabMarker.dihydrotestosterone => texts.labMarkerDihydrotestosterone,
@@ -38,13 +41,17 @@ extension LabMarkerL10n on LabMarker {
         LabMarker.hdlCholesterol => texts.labMarkerHdlCholesterol,
         LabMarker.triglycerides => texts.labMarkerTriglycerides,
         LabMarker.lipoproteinA => texts.labMarkerLipoproteinA,
+        LabMarker.apolipoproteinB => texts.labMarkerApolipoproteinB,
         LabMarker.alt => texts.labMarkerAlt,
         LabMarker.ast => texts.labMarkerAst,
         LabMarker.ggt => texts.labMarkerGgt,
         LabMarker.alkalinePhosphatase => texts.labMarkerAlkalinePhosphatase,
+        LabMarker.lipase => texts.labMarkerLipase,
+        LabMarker.creatineKinase => texts.labMarkerCreatineKinase,
         LabMarker.bilirubin => texts.labMarkerBilirubin,
         LabMarker.albumin => texts.labMarkerAlbumin,
         LabMarker.creatinine => texts.labMarkerCreatinine,
+        LabMarker.cystatinC => texts.labMarkerCystatinC,
         LabMarker.egfr => texts.labMarkerEgfr,
         LabMarker.urea => texts.labMarkerUrea,
         LabMarker.uricAcid => texts.labMarkerUricAcid,
@@ -52,19 +59,24 @@ extension LabMarkerL10n on LabMarker {
         LabMarker.potassium => texts.labMarkerPotassium,
         LabMarker.calcium => texts.labMarkerCalcium,
         LabMarker.magnesium => texts.labMarkerMagnesium,
+        LabMarker.phosphate => texts.labMarkerPhosphate,
         LabMarker.haemoglobin => texts.labMarkerHaemoglobin,
         LabMarker.haematocrit => texts.labMarkerHaematocrit,
         LabMarker.redCells => texts.labMarkerRedCells,
+        LabMarker.mcv => texts.labMarkerMcv,
         LabMarker.whiteCells => texts.labMarkerWhiteCells,
         LabMarker.platelets => texts.labMarkerPlatelets,
         LabMarker.ferritin => texts.labMarkerFerritin,
         LabMarker.iron => texts.labMarkerIron,
         LabMarker.transferrinSaturation => texts.labMarkerTransferrinSaturation,
         LabMarker.vitaminD => texts.labMarkerVitaminD,
+        LabMarker.parathyroidHormone => texts.labMarkerParathyroidHormone,
         LabMarker.vitaminB12 => texts.labMarkerVitaminB12,
+        LabMarker.holotranscobalamin => texts.labMarkerHolotranscobalamin,
         LabMarker.folate => texts.labMarkerFolate,
         LabMarker.zinc => texts.labMarkerZinc,
         LabMarker.crp => texts.labMarkerCrp,
+        LabMarker.psa => texts.labMarkerPsa,
       };
 }
 
@@ -81,6 +93,8 @@ extension LabBoundL10n on LabBound {
 extension LabResultL10n on LabResult {
   String get localizedMarker => knownMarker?.localizedName ?? marker;
 
+  String get shortMarker => knownMarker?.shortName ?? marker;
+
   String get localizedNumber => value.replaceAll('.', decimalSeparator);
 
   String get localizedNumberWithBound => bound == LabBound.exact
@@ -89,6 +103,7 @@ extension LabResultL10n on LabResult {
 
   String get localizedValue =>
       [localizedNumberWithBound, if (unit.isNotEmpty) unit].join(_noBreak);
+}
 
   String? get localizedReferenceRange => switch (referenceRange) {
         final range? => [range, if (unit.isNotEmpty) unit].join(_noBreak),
@@ -113,7 +128,7 @@ String labMarkerFrom(String typed) {
                 for (final name in marker.names) ...[
                   name,
                   if (marker != LabMarker.lipoproteinA)
-                    ...name.split(RegExp('[()]')),
+                    ...name.split(RegExp('[(),]')),
                 ],
               }.map(_comparable).contains(text))
           ?.name ??

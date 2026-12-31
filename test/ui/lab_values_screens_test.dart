@@ -649,6 +649,9 @@ void main() {
                   bound: LabBound.below, referenceRange: '< 5.0'),
               _result(3, 'igf1', '118', 'ng/mL', referenceRange: '96 - 228'),
               _result(4, 'alkalinePhosphatase', '61', 'U/L'),
+              _result(10, 'alt', '22', 'U/L'),
+              _result(11, 'shbg', '61', 'nmol/L'),
+              _result(12, 'lh', '0.3', 'IU/L'),
               _result(5, 'transferrinSaturation', '24', '%'),
             ]);
             await addTest(

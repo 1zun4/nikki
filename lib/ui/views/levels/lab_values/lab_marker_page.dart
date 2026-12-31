@@ -30,7 +30,7 @@ class LabMarkerPage extends StatelessWidget {
     final units = groupBy(entries, (entry) => entry.result.unitKey);
 
     return Scaffold(
-      appBar: AppBar(title: Text(entries.first.result.localizedMarker)),
+      appBar: AppBar(title: Text(entries.first.result.shortMarker)),
       body: SafeArea(
         child: ListView(
           padding: pagePadding,

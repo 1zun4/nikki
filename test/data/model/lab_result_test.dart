@@ -104,6 +104,10 @@ void main() {
       expect(labMarkerFrom('gpt'), 'alt');
       expect(labMarkerFrom('Natrium'), 'sodium');
       expect(labMarkerFrom('IGF-1'), 'igf1');
+      expect(labMarkerFrom('Gamma-GT'), 'ggt');
+      expect(labMarkerFrom('Alanin-Aminotransferase'), 'alt');
+      expect(labMarkerFrom('Triglyceride'), 'triglycerides');
+      expect(labMarkerFrom('PSA'), 'psa');
       expect(
           labMarkerFrom(' Anti-Müllerian hormone '), 'Anti-Müllerian hormone');
     }

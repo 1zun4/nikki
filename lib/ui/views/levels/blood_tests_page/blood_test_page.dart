@@ -81,7 +81,7 @@ class BloodTestPage extends StatelessWidget {
         if (bloodtest.testosteroneLevels case final l?)
           '${t.testosterone} : ${l.displayValue} ${l.unit.localizedName}',
         for (final result in results.take(3))
-          '${result.localizedMarker} : ${result.localizedValue}',
+          '${result.shortMarker} : ${result.localizedValue}',
         if (results.length > 3) t.labMoreValues(count: results.length - 3),
       ].join('\n'),
       onTap: () {

@@ -3971,11 +3971,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
-  /// en: 'LH'
-  String get labMarkerLh => 'LH';
+  /// en: 'LH (luteinizing hormone)'
+  String get labMarkerLh => 'LH (luteinizing hormone)';
 
-  /// en: 'FSH'
-  String get labMarkerFsh => 'FSH';
+  /// en: 'FSH (follicle-stimulating hormone)'
+  String get labMarkerFsh => 'FSH (follicle-stimulating hormone)';
 
   /// en: 'Prolactin'
   String get labMarkerProlactin => 'Prolactin';
@@ -3983,8 +3983,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Progesterone'
   String get labMarkerProgesterone => 'Progesterone';
 
-  /// en: 'SHBG'
-  String get labMarkerShbg => 'SHBG';
+  /// en: 'Estrone (E1)'
+  String get labMarkerEstrone => 'Estrone (E1)';
+
+  /// en: 'SHBG (sex hormone-binding globulin)'
+  String get labMarkerShbg => 'SHBG (sex hormone-binding globulin)';
 
   /// en: 'Free testosterone'
   String get labMarkerFreeTestosterone => 'Free testosterone';
@@ -3995,8 +3998,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'DHEA sulfate (DHEA-S)'
   String get labMarkerDheaSulfate => 'DHEA sulfate (DHEA-S)';
 
-  /// en: 'IGF-I (IGF-1)'
-  String get labMarkerIgf1 => 'IGF-I (IGF-1)';
+  /// en: 'IGF-I (insulin-like growth factor 1, IGF-1)'
+  String get labMarkerIgf1 => 'IGF-I (insulin-like growth factor 1, IGF-1)';
 
   /// en: 'Cortisol'
   String get labMarkerCortisol => 'Cortisol';
@@ -4004,8 +4007,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Insulin'
   String get labMarkerInsulin => 'Insulin';
 
-  /// en: 'TSH'
-  String get labMarkerTsh => 'TSH';
+  /// en: 'TSH (thyroid-stimulating hormone)'
+  String get labMarkerTsh => 'TSH (thyroid-stimulating hormone)';
 
   /// en: 'Free T3 (fT3)'
   String get labMarkerFreeT3 => 'Free T3 (fT3)';
@@ -4013,8 +4016,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Free T4 (fT4)'
   String get labMarkerFreeT4 => 'Free T4 (fT4)';
 
-  /// en: 'HbA1c'
-  String get labMarkerHba1c => 'HbA1c';
+  /// en: 'HbA1c (glycated haemoglobin)'
+  String get labMarkerHba1c => 'HbA1c (glycated haemoglobin)';
 
   /// en: 'Glucose'
   String get labMarkerGlucose => 'Glucose';
@@ -4034,17 +4037,26 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Lipoprotein(a)'
   String get labMarkerLipoproteinA => 'Lipoprotein(a)';
 
-  /// en: 'ALT (GPT)'
-  String get labMarkerAlt => 'ALT (GPT)';
+  /// en: 'Apolipoprotein B (ApoB)'
+  String get labMarkerApolipoproteinB => 'Apolipoprotein B (ApoB)';
 
-  /// en: 'AST (GOT)'
-  String get labMarkerAst => 'AST (GOT)';
+  /// en: 'ALT (alanine aminotransferase, GPT)'
+  String get labMarkerAlt => 'ALT (alanine aminotransferase, GPT)';
 
-  /// en: 'GGT (γ-GT)'
-  String get labMarkerGgt => 'GGT (γ-GT)';
+  /// en: 'AST (aspartate aminotransferase, GOT)'
+  String get labMarkerAst => 'AST (aspartate aminotransferase, GOT)';
+
+  /// en: 'GGT (gamma-glutamyl transferase, γ-GT)'
+  String get labMarkerGgt => 'GGT (gamma-glutamyl transferase, γ-GT)';
 
   /// en: 'Alkaline phosphatase (ALP)'
   String get labMarkerAlkalinePhosphatase => 'Alkaline phosphatase (ALP)';
+
+  /// en: 'Lipase'
+  String get labMarkerLipase => 'Lipase';
+
+  /// en: 'Creatine kinase (CK)'
+  String get labMarkerCreatineKinase => 'Creatine kinase (CK)';
 
   /// en: 'Bilirubin'
   String get labMarkerBilirubin => 'Bilirubin';
@@ -4055,8 +4067,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Creatinine'
   String get labMarkerCreatinine => 'Creatinine';
 
-  /// en: 'eGFR'
-  String get labMarkerEgfr => 'eGFR';
+  /// en: 'Cystatin C'
+  String get labMarkerCystatinC => 'Cystatin C';
+
+  /// en: 'eGFR (estimated glomerular filtration rate)'
+  String get labMarkerEgfr => 'eGFR (estimated glomerular filtration rate)';
 
   /// en: 'Urea'
   String get labMarkerUrea => 'Urea';
@@ -4076,6 +4091,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Magnesium'
   String get labMarkerMagnesium => 'Magnesium';
 
+  /// en: 'Phosphate'
+  String get labMarkerPhosphate => 'Phosphate';
+
   /// en: 'Haemoglobin (Hb)'
   String get labMarkerHaemoglobin => 'Haemoglobin (Hb)';
 
@@ -4084,6 +4102,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Red blood cells (RBC)'
   String get labMarkerRedCells => 'Red blood cells (RBC)';
+
+  /// en: 'MCV (mean corpuscular volume)'
+  String get labMarkerMcv => 'MCV (mean corpuscular volume)';
 
   /// en: 'White blood cells (WBC)'
   String get labMarkerWhiteCells => 'White blood cells (WBC)';
@@ -4103,8 +4124,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Vitamin D (25-OH)'
   String get labMarkerVitaminD => 'Vitamin D (25-OH)';
 
+  /// en: 'Parathyroid hormone (PTH)'
+  String get labMarkerParathyroidHormone => 'Parathyroid hormone (PTH)';
+
   /// en: 'Vitamin B12'
   String get labMarkerVitaminB12 => 'Vitamin B12';
+
+  /// en: 'Holotranscobalamin (Holo-TC)'
+  String get labMarkerHolotranscobalamin => 'Holotranscobalamin (Holo-TC)';
 
   /// en: 'Folate'
   String get labMarkerFolate => 'Folate';
@@ -4112,8 +4139,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Zinc'
   String get labMarkerZinc => 'Zinc';
 
-  /// en: 'CRP'
-  String get labMarkerCrp => 'CRP';
+  /// en: 'CRP (C-reactive protein)'
+  String get labMarkerCrp => 'CRP (C-reactive protein)';
+
+  /// en: 'PSA (prostate-specific antigen)'
+  String get labMarkerPsa => 'PSA (prostate-specific antigen)';
 
   /// en: 'Other lab values'
   String get labOtherValues => 'Other lab values';
@@ -6196,54 +6226,64 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
-          'labMarkerLh' => 'LH',
-          'labMarkerFsh' => 'FSH',
+          'labMarkerLh' => 'LH (luteinizing hormone)',
+          'labMarkerFsh' => 'FSH (follicle-stimulating hormone)',
           'labMarkerProlactin' => 'Prolactin',
           'labMarkerProgesterone' => 'Progesterone',
-          'labMarkerShbg' => 'SHBG',
+          'labMarkerEstrone' => 'Estrone (E1)',
+          'labMarkerShbg' => 'SHBG (sex hormone-binding globulin)',
           'labMarkerFreeTestosterone' => 'Free testosterone',
           'labMarkerDihydrotestosterone' => 'Dihydrotestosterone (DHT)',
           'labMarkerDheaSulfate' => 'DHEA sulfate (DHEA-S)',
-          'labMarkerIgf1' => 'IGF-I (IGF-1)',
+          'labMarkerIgf1' => 'IGF-I (insulin-like growth factor 1, IGF-1)',
           'labMarkerCortisol' => 'Cortisol',
           'labMarkerInsulin' => 'Insulin',
-          'labMarkerTsh' => 'TSH',
+          'labMarkerTsh' => 'TSH (thyroid-stimulating hormone)',
           'labMarkerFreeT3' => 'Free T3 (fT3)',
           'labMarkerFreeT4' => 'Free T4 (fT4)',
-          'labMarkerHba1c' => 'HbA1c',
+          'labMarkerHba1c' => 'HbA1c (glycated haemoglobin)',
           'labMarkerGlucose' => 'Glucose',
           'labMarkerTotalCholesterol' => 'Total cholesterol',
           'labMarkerLdlCholesterol' => 'LDL cholesterol (LDL)',
           'labMarkerHdlCholesterol' => 'HDL cholesterol (HDL)',
           'labMarkerTriglycerides' => 'Triglycerides',
           'labMarkerLipoproteinA' => 'Lipoprotein(a)',
-          'labMarkerAlt' => 'ALT (GPT)',
-          'labMarkerAst' => 'AST (GOT)',
-          'labMarkerGgt' => 'GGT (γ-GT)',
+          'labMarkerApolipoproteinB' => 'Apolipoprotein B (ApoB)',
+          'labMarkerAlt' => 'ALT (alanine aminotransferase, GPT)',
+          'labMarkerAst' => 'AST (aspartate aminotransferase, GOT)',
+          'labMarkerGgt' => 'GGT (gamma-glutamyl transferase, γ-GT)',
           'labMarkerAlkalinePhosphatase' => 'Alkaline phosphatase (ALP)',
+          'labMarkerLipase' => 'Lipase',
+          'labMarkerCreatineKinase' => 'Creatine kinase (CK)',
           'labMarkerBilirubin' => 'Bilirubin',
           'labMarkerAlbumin' => 'Albumin',
           'labMarkerCreatinine' => 'Creatinine',
-          'labMarkerEgfr' => 'eGFR',
+          'labMarkerCystatinC' => 'Cystatin C',
+          'labMarkerEgfr' => 'eGFR (estimated glomerular filtration rate)',
           'labMarkerUrea' => 'Urea',
           'labMarkerUricAcid' => 'Uric acid',
           'labMarkerSodium' => 'Sodium',
           'labMarkerPotassium' => 'Potassium',
           'labMarkerCalcium' => 'Calcium',
           'labMarkerMagnesium' => 'Magnesium',
+          'labMarkerPhosphate' => 'Phosphate',
           'labMarkerHaemoglobin' => 'Haemoglobin (Hb)',
           'labMarkerHaematocrit' => 'Haematocrit (Hct)',
           'labMarkerRedCells' => 'Red blood cells (RBC)',
+          'labMarkerMcv' => 'MCV (mean corpuscular volume)',
           'labMarkerWhiteCells' => 'White blood cells (WBC)',
           'labMarkerPlatelets' => 'Platelets (PLT)',
           'labMarkerFerritin' => 'Ferritin',
           'labMarkerIron' => 'Iron',
           'labMarkerTransferrinSaturation' => 'Transferrin saturation',
           'labMarkerVitaminD' => 'Vitamin D (25-OH)',
+          'labMarkerParathyroidHormone' => 'Parathyroid hormone (PTH)',
           'labMarkerVitaminB12' => 'Vitamin B12',
+          'labMarkerHolotranscobalamin' => 'Holotranscobalamin (Holo-TC)',
           'labMarkerFolate' => 'Folate',
           'labMarkerZinc' => 'Zinc',
-          'labMarkerCrp' => 'CRP',
+          'labMarkerCrp' => 'CRP (C-reactive protein)',
+          'labMarkerPsa' => 'PSA (prostate-specific antigen)',
           'labOtherValues' => 'Other lab values',
           'labAddValue' => 'Add a lab value',
           'labChooseMarker' => 'Choose a lab value',
