@@ -64,6 +64,7 @@ bool _isEstradiol(Molecule molecule) =>
 bool hasCompoundCurve(MedicationIntake intake) =>
     intake.isTaken &&
     intake.dosingBasis == DosingBasis.mass &&
+    intake.administrationRoute != AdministrationRoute.patch &&
     intake.takenDose > Decimal.zero &&
     !_isEstradiol(intake.molecule);
 
@@ -127,7 +128,7 @@ List<CompoundCurve> compoundCurves({
 
   return [
     for (final MapEntry(:key, value: (molecule, doses)) in taken.entries)
-      if (_halfLifeOf(molecule, compoundFor, facts)
+      if (_halfLifeOf(molecule, key.route, compoundFor, facts)
           case (final halfLife, final source))
         CompoundCurve(
           molecule: molecule,
@@ -142,20 +143,25 @@ List<CompoundCurve> compoundCurves({
 
 (HalfLife?, Fact?) _halfLifeOf(
   Molecule molecule,
+  AdministrationRoute route,
   Compound? Function(Molecule molecule) compoundFor,
   Iterable<Fact> facts,
 ) {
   if (compoundFor(molecule)?.typedHalfLife case final typed?) {
     return (typed, null);
   }
-  final source = sourcedHalfLife(molecule, facts);
+  final source = sourcedHalfLife(molecule, route, facts);
   return (source?.halfLife, source);
 }
 
 /// @agent claude-opus-5-6
-Fact? sourcedHalfLife(Molecule molecule, Iterable<Fact> facts) =>
+Fact? sourcedHalfLife(
+  Molecule molecule,
+  AdministrationRoute route,
+  Iterable<Fact> facts,
+) =>
     facts.firstWhereOrNull((fact) =>
-        fact.halfLife != null &&
+        fact.routes.contains(route) &&
         fact.compounds.contains(molecule.normalizedName));
 
 Map<int, List<(VialHistory, Decimal)>> _blendsOfDoses(

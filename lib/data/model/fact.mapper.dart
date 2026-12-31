@@ -301,6 +301,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       FactAspectMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
       HalfLifeMapper.ensureInitialized();
+      AdministrationRouteMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
       StatementMapper.ensureInitialized();
     }
@@ -344,6 +345,13 @@ class FactMapper extends ClassMapperBase<Fact> {
     _$halfLife,
     opt: true,
   );
+  static List<AdministrationRoute> _$routes(Fact v) => v.routes;
+  static const Field<Fact, List<AdministrationRoute>> _f$routes = Field(
+    'routes',
+    _$routes,
+    opt: true,
+    def: const [],
+  );
   static LocalizedText _$text(Fact v) => v.text;
   static const Field<Fact, LocalizedText> _f$text = Field('text', _$text);
   static List<FactSource> _$sources(Fact v) => v.sources;
@@ -367,6 +375,7 @@ class FactMapper extends ClassMapperBase<Fact> {
     #aspect: _f$aspect,
     #label: _f$label,
     #halfLife: _f$halfLife,
+    #routes: _f$routes,
     #text: _f$text,
     #sources: _f$sources,
     #disagreeing: _f$disagreeing,
@@ -380,6 +389,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       aspect: data.dec(_f$aspect),
       label: data.dec(_f$label),
       halfLife: data.dec(_f$halfLife),
+      routes: data.dec(_f$routes),
       text: data.dec(_f$text),
       sources: data.dec(_f$sources),
       disagreeing: data.dec(_f$disagreeing),

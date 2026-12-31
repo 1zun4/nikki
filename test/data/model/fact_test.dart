@@ -225,6 +225,7 @@ void main() {
                 'alongside',
                 'aspect',
                 'halfLife',
+                'routes',
                 'label',
                 'text',
                 'sources',
@@ -254,17 +255,21 @@ void main() {
       expect(ids, unorderedEquals(ids.toSet()));
     });
 
-    test('a sourced half-life in hours', () {
+    test('a sourced half-life in hours, for its routes', () {
       expect({
         for (final fact in facts)
           if (fact.halfLife case final halfLife?)
             for (final compound in fact.compounds)
-              compound: (halfLife.shortestHours, halfLife.longestHours),
+              compound: (
+                halfLife.shortestHours,
+                halfLife.longestHours,
+                fact.routes.map((it) => it.name).join(' '),
+              ),
       }, {
-        'dulaglutide': (120, 120),
-        'liraglutide': (13, 13),
-        'semaglutide': (168, 168),
-        'tirzepatide': (120, 144),
+        'dulaglutide': (120, 120, 'injection'),
+        'liraglutide': (13, 13, 'injection'),
+        'semaglutide': (168, 168, 'injection oral'),
+        'tirzepatide': (120, 144, 'injection'),
       });
     });
 

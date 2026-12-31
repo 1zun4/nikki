@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/half_life.dart';
 
@@ -37,15 +38,17 @@ void main() {
   });
 
   Fact fact({
+    List<AdministrationRoute> routes = const [AdministrationRoute.injection],
     FactAspect aspect = FactAspect.halfLife,
     List<String> compounds = const ['liraglutide'],
-    required HalfLife halfLife,
+    HalfLife? halfLife,
   }) =>
       Fact(
         id: 'fact',
         aspect: aspect,
         compounds: compounds,
         halfLife: halfLife,
+        routes: routes,
         text: LocalizedText(en: 'Text', de: 'Text'),
         sources: [
           FactSource(
@@ -66,5 +69,8 @@ void main() {
         throwsArgumentError);
     expect(() => fact(halfLife: HalfLife(from: 13), compounds: const []),
         throwsArgumentError);
+    expect(() => fact(halfLife: HalfLife(from: 13), routes: const []),
+        throwsArgumentError);
+    expect(() => fact(), throwsArgumentError);
   });
 }

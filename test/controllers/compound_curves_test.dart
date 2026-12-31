@@ -180,11 +180,16 @@ void main() {
 
   DateTime june(int day, [int hour = 8]) => DateTime(2026, 6, day, hour);
 
-  Fact fact(List<String> compounds) => Fact(
+  Fact fact(
+    List<String> compounds, {
+    List<AdministrationRoute> routes = const [_injection],
+  }) =>
+      Fact(
         id: 'half_life',
         aspect: FactAspect.halfLife,
         compounds: compounds,
         halfLife: HalfLife(from: 5, to: 6, unit: TimeUnit.days),
+        routes: routes,
         text: LocalizedText(en: 'Text', de: 'Text'),
         sources: [
           FactSource(
@@ -284,6 +289,7 @@ void main() {
         intake(1, june(10), '5', molecule: KnownMolecules.estradiol),
         intake(2, june(10), '50', basis: DosingBasis.releaseRate),
         intake(3, june(10), '0'),
+        intake(5, june(10), '5', route: AdministrationRoute.patch),
         MedicationIntake(
           id: 4,
           takenDose: mg('1'),
@@ -344,6 +350,23 @@ void main() {
           fact(['liraglutide'])
         ]).single.halfLife,
         isNull);
+  });
+
+  test('a half-life from a fact counts only for the routes it names', () {
+    final doses = [
+      intake(1, june(10), '1'),
+      intake(2, june(11), '14', route: _oral),
+    ];
+    Map<AdministrationRoute, bool> sourced(List<AdministrationRoute> routes) =>
+        {
+          for (final curve in curvesOf(doses, facts: [
+            fact(['semaglutide'], routes: routes)
+          ]))
+            curve.route: curve.halfLife != null,
+        };
+
+    expect(sourced([_injection]), {_injection: true, _oral: false});
+    expect(sourced([_injection, _oral]), {_injection: true, _oral: true});
   });
 
   test('a half-life too small for a number counts as none', () {

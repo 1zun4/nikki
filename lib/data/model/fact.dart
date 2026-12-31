@@ -1,4 +1,5 @@
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/half_life.dart';
 
 part 'fact.mapper.dart';
@@ -36,6 +37,7 @@ class Fact extends Statement with FactMappable {
   final FactAspect? aspect;
   final LocalizedText? label;
   final HalfLife? halfLife;
+  final List<AdministrationRoute> routes;
   final List<Statement> disagreeing;
 
   Fact({
@@ -45,6 +47,7 @@ class Fact extends Statement with FactMappable {
     this.aspect,
     this.label,
     this.halfLife,
+    this.routes = const [],
     required super.text,
     required super.sources,
     this.disagreeing = const [],
@@ -57,6 +60,9 @@ class Fact extends Statement with FactMappable {
     }
     if (compounds.isEmpty && alongside.isNotEmpty) {
       throw ArgumentError('$id is alongside nothing');
+    }
+    if ((halfLife == null) != routes.isEmpty) {
+      throw ArgumentError('$id needs a half-life and its routes');
     }
     if (halfLife case final halfLife?) {
       if (aspect != FactAspect.halfLife || compounds.isEmpty) {

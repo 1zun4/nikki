@@ -264,6 +264,10 @@
         "from": 1,
         "unit": "weeks"
       },
+      "routes": [
+        "injection",
+        "oral"
+      ],
       "text": {
         "en": "The half-life is about 1 week. After the last dose, semaglutide stays in the blood for about 5 to 7 weeks.",
         "de": "Die Halbwertszeit beträgt etwa 1 Woche. Nach der letzten Dosis bleibt Semaglutid etwa 5 bis 7 Wochen im Blut."
