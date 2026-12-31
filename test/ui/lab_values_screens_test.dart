@@ -455,6 +455,29 @@ void main() {
     });
   });
 
+  test('a triangle points down for "<" and up for ">"', () {
+    void Function(Canvas) drawing(LabBound bound) =>
+        (canvas) => LabBoundPainter(bound: bound, color: Colors.teal, size: 12)
+            .draw(canvas, FlSpot.zero, const Offset(10, 10));
+
+    expect(
+      drawing(LabBound.below),
+      paints
+        ..path(
+          includes: const [Offset(10, 14.5), Offset(6, 5)],
+          excludes: const [Offset(6, 14.5)],
+        ),
+    );
+    expect(
+      drawing(LabBound.above),
+      paints
+        ..path(
+          includes: const [Offset(10, 5.5), Offset(6, 15)],
+          excludes: const [Offset(6, 5.5)],
+        ),
+    );
+  });
+
   testWidgets('an exact value alone has no legend', (tester) async {
     sized(tester);
     await run(() async {

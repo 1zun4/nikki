@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: batches and low stock",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 115, "cachedInput": 14969257, "cacheWrite": 405713, "output": 85894 },
+      "usd": 7.96
+    }
+  ]
+}

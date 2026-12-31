@@ -287,6 +287,20 @@ void main() {
       expect(await diary.db.query('nikki_files'), isEmpty);
     });
 
+    test('is kept without the place where the photo was taken', () async {
+      await addThree();
+      final part = members().first;
+      const xmp = '<a exif:GPSLatitude="52,22N">';
+      final source = File('${folder.parent.path}/picked')
+        ..writeAsBytesSync([0xFF, 0xD8, 0xFF, ...xmp.codeUnits]);
+      final file = (await diary.supplies
+          .addFile(part.holder, part.id, path: source.path, name: 'a.jpg'))!;
+
+      final kept = String.fromCharCodes(
+          diary.supplies.contentOf(file)!.readAsBytesSync());
+      expect(kept, contains('exif:GPSLatitude="      "'));
+    });
+
     test('is deleted alone', () async {
       await addThree();
       final part = members().first;

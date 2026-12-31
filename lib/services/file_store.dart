@@ -1,9 +1,11 @@
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/util/ids.dart';
+import 'package:mona/util/photo_location.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqlite_api.dart';
@@ -49,7 +51,7 @@ class FileStore {
     try {
       await _db.transaction((txn) async {
         await folder.create(recursive: true);
-        await source.copy(copy.path);
+        await _copy(path, copy.path, type);
         await txn.insert('nikki_files', file.toMap());
       });
     } catch (_) {
@@ -58,6 +60,17 @@ class FileStore {
     }
     return file;
   }
+
+  static Future<void> _copy(String from, String to, StoredFileType type) =>
+      Isolate.run(() {
+        if (!type.isPhoto) {
+          File(from).copySync(to);
+          return;
+        }
+        final photo = File(from).readAsBytesSync();
+        eraseLocation(photo);
+        File(to).writeAsBytesSync(photo, flush: true);
+      });
 
   Future<void> write(StoredFile file, Uint8List content) async {
     await folder.create(recursive: true);

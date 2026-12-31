@@ -566,6 +566,129 @@ void main() {
       await nothingAt(DateTime(2026, 3, 17, 9));
     });
 
+    test('stay said when a skipped dose moves the day a little', () async {
+      await plannedAt(DateTime(2026, 3, 1, 12));
+      notices = [
+        StockNotice(part, runsOutOn: Date(year: 2026, month: 3, day: 14)),
+      ];
+      expect(await plannedAt(DateTime(2026, 3, 6, 9)), hasLength(1));
+
+      notices = [
+        StockNotice(part, runsOutOn: Date(year: 2026, month: 4, day: 14)),
+      ];
+      expect((await plannedAt(DateTime(2026, 3, 6, 9))).last.$3, '7.4. 10');
+    });
+
+    test('stay said after switching off and on', () async {
+      notices = [StockNotice(part)];
+      await plannedAt(DateTime(2026, 3, 1, 12));
+      final later = DateTime(2026, 3, 14, 12);
+
+      when(preferences.stockLimits)
+          .thenReturn(const StockLimits(daysBefore: null));
+      await nothingAt(later);
+      when(preferences.stockLimits).thenReturn(const StockLimits());
+      await nothingAt(later);
+      when(preferences.notificationsEnabled).thenReturn(false);
+      await nothingAt(later);
+      when(preferences.notificationsEnabled).thenReturn(true);
+      await nothingAt(later);
+    });
+
+    test('come after all when they were switched off before their time',
+        () async {
+      notices = [StockNotice(part)];
+      await plannedAt(DateTime(2026, 3, 1, 12));
+      when(preferences.notificationsEnabled).thenReturn(false);
+      await nothingAt(DateTime(2026, 3, 2, 12));
+      when(preferences.notificationsEnabled).thenReturn(true);
+
+      expect(
+          (await plannedAt(DateTime(2026, 3, 14, 12))).single.$3, '15.3. 10');
+    });
+
+    test('stay said after a flight to the west', () async {
+      notices = [StockNotice(part)];
+      final shown = DateTime(2026, 3, 13, 10);
+      await plannedAt(DateTime(2026, 3, 1, 12));
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('stock_reminders'),
+          contains(shown.toUtc().toIso8601String()));
+    });
+
+    test('say once what holds for a whole pack', () async {
+      notices = [
+        for (var id = 1; id <= 50; id++)
+          StockNotice(StockedItem(
+            aMedicationSupplyItem(id: id, name: 'Vial'),
+            vial: part.vial,
+            stage: VialStage.reserve,
+          )),
+      ];
+      expect(await plannedAt(DateTime(2026, 3, 1, 12)), hasLength(1));
+      notices.removeAt(0);
+      await nothingAt(DateTime(2026, 3, 14, 12));
+    });
+
+    test('take a quarter of the places, the doses the rest', () async {
+      notices = [
+        for (var id = 1; id <= 80; id++)
+          StockNotice(StockedItem(
+            aMedicationSupplyItem(id: id, name: 'Vial $id'),
+            vial: part.vial,
+          )),
+      ];
+      expect(await plannedAt(DateTime(2026, 3, 1, 12)), hasLength(50));
+      verify(planner.planNotifications(maxScheduled: 150)).called(1);
+      expect(await plannedAt(DateTime(2026, 3, 14, 12)), hasLength(30));
+    });
+
+    test('are planned anew in another time zone', () async {
+      notices = [StockNotice(part)];
+      final now = DateTime(2026, 3, 1, 12);
+      final sut = NotificationScheduler(planner, preferences,
+          stockNotices: () => notices);
+      PendingNotificationRequest pending(int offset) {
+        final [id, title, body, payload] = verify(plugin.zonedSchedule(
+          id: captureAnyNamed('id'),
+          title: captureAnyNamed('title'),
+          body: captureAnyNamed('body'),
+          scheduledDate: anyNamed('scheduledDate'),
+          notificationDetails: anyNamed('notificationDetails'),
+          androidScheduleMode: anyNamed('androidScheduleMode'),
+          matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+          payload: captureAnyNamed('payload'),
+        )).captured;
+        final content = jsonDecode(payload as String) as Map<String, Object?>;
+        content['utcOffset'] = (content['utcOffset']! as int) + offset;
+        return PendingNotificationRequest(
+            id as int, title as String, body as String, jsonEncode(content));
+      }
+
+      await withClock(Clock.fixed(now), () async {
+        clearInteractions(plugin);
+        await sut.regenerateAll('en');
+        final moved = pending(540);
+        when(plugin.pendingNotificationRequests())
+            .thenAnswer((_) async => [moved]);
+        await sut.regenerateAll('en');
+        final same = pending(0);
+        when(plugin.pendingNotificationRequests())
+            .thenAnswer((_) async => [same]);
+        await sut.regenerateAll('en');
+      });
+      verifyNever(plugin.zonedSchedule(
+        id: anyNamed('id'),
+        title: anyNamed('title'),
+        body: anyNamed('body'),
+        scheduledDate: anyNamed('scheduledDate'),
+        notificationDetails: anyNamed('notificationDetails'),
+        androidScheduleMode: anyNamed('androidScheduleMode'),
+        matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+        payload: anyNamed('payload'),
+      ));
+    });
+
     test('move with the day it runs out', () async {
       final now = DateTime(2026, 3, 1, 12);
       await plannedAt(now);

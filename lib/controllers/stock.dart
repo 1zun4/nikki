@@ -10,6 +10,7 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/stocked.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:rational/rational.dart';
@@ -43,7 +44,7 @@ class StockNotice {
   Map<String, Date> get reminders => {
         if (runsOutOn case final date?) runOutKey: date,
         if (dueOn case final date?)
-          '${part.holder.name}/${part.id}/$date': date,
+          'due/${part.holder == FileHolder.bottle}/${part.name}/$date': date,
       };
 
   bool isUrgent(StockLimits limits) =>

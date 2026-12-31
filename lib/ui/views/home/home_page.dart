@@ -7,7 +7,6 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/slots_builder.dart';
-import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/regimen.dart';
@@ -18,7 +17,6 @@ import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
-import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -66,14 +64,11 @@ class HomePage extends StatelessWidget {
         : null;
 
     final limits = preferences.stockLimits;
-    final notices = context.watchOrNull<SupplyItemProvider>() == null
-        ? const <StockNotice>[]
-        : [
-            for (final notice in context.supplyNotices())
-              if (notice.part.stage == VialStage.inUse &&
-                  notice.isUrgent(limits))
-                notice,
-          ];
+    final notices = [
+      for (final notice in context.watchSupplyNotices())
+        if (notice.part.stage == VialStage.inUse && notice.isUrgent(limits))
+          notice,
+    ];
 
     final cards = <Widget>[
       if (daily.hasFailed) const DailyBackupNotice(),
