@@ -3,7 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
-import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -212,10 +211,9 @@ class SchedulePage extends StatelessWidget {
             TappableListTile(
               leading: const Icon(Symbols.inventory_2_rounded),
               title: item.name,
-              subtitle:
-                  item.administrationRoute == AdministrationRoute.injection
-                      ? supplies.localizedVial(item)
-                      : item.localizedConcentrationAndRemaining,
+              subtitle: supplies.historyOf(item.id) != null
+                  ? supplies.localizedVial(item)
+                  : item.localizedConcentrationAndRemaining,
             ),
         ]),
       ],

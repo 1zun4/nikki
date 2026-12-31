@@ -43,6 +43,11 @@ const Map<String, List<String>> nikkiSteps = {
   ],
   'files': [_createFiles],
   'symptoms': [_createSymptomChecks, _createSymptoms],
+  'pens': [
+    'ALTER TABLE nikki_vials ADD COLUMN pen TEXT',
+    'ALTER TABLE nikki_vials ADD COLUMN sprayVolume TEXT',
+    'ALTER TABLE nikki_intake_supplies ADD COLUMN measure TEXT',
+  ],
 };
 
 const _createPeople = '''

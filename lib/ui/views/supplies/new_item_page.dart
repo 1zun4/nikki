@@ -5,10 +5,12 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/new_consumable_item_specifics_page.dart';
+import 'package:mona/ui/views/supplies/new_counted_item_page.dart';
 import 'package:mona/ui/views/supplies/new_medication_item_specifics_page.dart';
 import 'package:mona/ui/views/supplies/new_vial_page.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -96,6 +98,31 @@ class _NewItemPageState extends State<NewItemPage> {
               trailing: const Icon(Symbols.chevron_right_rounded),
               onTap: () => _open(NewVialPage(name: _nameController.text)),
             ),
+            for (final (key, route, title, hint) in [
+              ('newItemPen', AdministrationRoute.injection, t.pen, t.penHint),
+              (
+                'newItemNasalSpray',
+                AdministrationRoute.intranasal,
+                t.nasalSpray,
+                t.nasalSprayHint
+              ),
+              (
+                'newItemTablets',
+                AdministrationRoute.oral,
+                t.tablets,
+                t.tabletsHint
+              ),
+            ])
+              TappableListTile(
+                key: ValueKey(key),
+                leading: Icon(route.icon),
+                title: title,
+                subtitle: hint,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () => _open(
+                  NewCountedItemPage(name: _nameController.text, route: route),
+                ),
+              ),
             TappableListTile(
               key: const ValueKey('newItemMixingLiquid'),
               leading: const Icon(Symbols.water_drop_rounded),

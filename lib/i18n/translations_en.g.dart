@@ -2301,8 +2301,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Remove this liquid'
   String get removeBottle => 'Remove this liquid';
 
-  /// en: 'In the vial afterwards'
-  String get mixedResult => 'In the vial afterwards';
+  /// en: 'In it afterwards'
+  String get mixedResult => 'In it afterwards';
 
   /// en: 'Add liquid'
   String get addLiquid => 'Add liquid';
@@ -2328,8 +2328,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'What changes'
   String get strengthChanges => 'What changes';
 
-  /// en: 'Left in the vial'
-  String get amountStays => 'Left in the vial';
+  /// en: 'What is left'
+  String get amountStays => 'What is left';
 
   /// en: 'Check this one yourself'
   String get checkYourself => 'Check this one yourself';
@@ -2348,12 +2348,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Which one is right?'
   String get doseQuestions => 'Which one is right?';
 
-  /// en: '{date}: entered with {typed}, but the vial had {real}.'
+  /// en: '{date}: entered with {typed}, but it was {real}.'
   String doseQuestion(
           {required Object date,
           required Object typed,
           required Object real}) =>
-      '${date}: entered with ${typed}, but the vial had ${real}.';
+      '${date}: entered with ${typed}, but it was ${real}.';
 
   /// en: '{draw} drawn, that was {dose}'
   String keepDrawnAnswer({required Object draw, required Object dose}) =>
@@ -2366,9 +2366,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Which strength did it have?'
   String get doseHasQuestion => 'Which strength did it have?';
 
-  /// en: 'The vial had another strength at that time. Answer it on the vial's page.'
+  /// en: 'The strength was another one at that time. Answer it on the supply's page.'
   String get doseHasQuestionHint =>
-      'The vial had another strength at that time. Answer it on the vial\'s page.';
+      'The strength was another one at that time. Answer it on the supply\'s page.';
 
   /// en: 'Adjust what is left'
   String get adjustVial => 'Adjust what is left';
@@ -2376,8 +2376,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Something was spilled, or you counted'
   String get adjustVialHint => 'Something was spilled, or you counted';
 
-  /// en: 'Left in the vial now'
-  String get leftInVialNow => 'Left in the vial now';
+  /// en: 'Left in it now'
+  String get leftInVialNow => 'Left in it now';
 
   /// en: 'Reason'
   String get adjustmentReason => 'Reason';
@@ -2464,11 +2464,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'In this draw'
   String get inThisDraw => 'In this draw';
 
-  /// en: 'Take the rest from another vial'
-  String get takeRestFrom => 'Take the rest from another vial';
+  /// en: 'Take the rest from another one'
+  String get takeRestFrom => 'Take the rest from another one';
 
-  /// en: 'Only from one vial'
-  String get onlyOneVial => 'Only from one vial';
+  /// en: 'Only from one'
+  String get onlyOneVial => 'Only from one';
 
   /// en: '1. {name}'
   String firstVial({required Object name}) => '1. ${name}';
@@ -2476,14 +2476,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: '2. {name}'
   String secondVial({required Object name}) => '2. ${name}';
 
-  /// en: 'Taken from two vials'
-  String get splitVials => 'Taken from two vials';
+  /// en: 'Taken from two'
+  String get splitVials => 'Taken from two';
 
   /// en: 'Deleted vial'
   String get deletedVial => 'Deleted vial';
 
-  /// en: 'Smaller than what came from the other vial'
-  String get splitTooSmall => 'Smaller than what came from the other vial';
+  /// en: 'Smaller than what came from the other one'
+  String get splitTooSmall => 'Smaller than what came from the other one';
 
   /// en: 'What happened to the strength?'
   String get strengthWrongTitle => 'What happened to the strength?';
@@ -2537,12 +2537,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'The amount is missing'
   String get problemNoDose => 'The amount is missing';
 
-  /// en: 'The vial was empty when the liquid came in'
+  /// en: 'It was empty when the liquid came in'
   String get problemEmptyWhenLiquidCame =>
-      'The vial was empty when the liquid came in';
+      'It was empty when the liquid came in';
 
-  /// en: 'Nothing is left in the vial'
-  String get problemEmpty => 'Nothing is left in the vial';
+  /// en: 'Nothing is left in it'
+  String get problemEmpty => 'Nothing is left in it';
 
   /// en: 'Enter a number above 0'
   String get problemNotPositive => 'Enter a number above 0';
@@ -2557,11 +2557,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'The bottle does not hold that much'
   String get problemBottleTooEmpty => 'The bottle does not hold that much';
 
-  /// en: 'The vial does not hold that much'
-  String get problemVialTooEmpty => 'The vial does not hold that much';
+  /// en: 'It does not hold that much'
+  String get problemVialTooEmpty => 'It does not hold that much';
 
-  /// en: 'More than the vial ever held'
-  String get problemMoreThanItHeld => 'More than the vial ever held';
+  /// en: 'More than it ever held'
+  String get problemMoreThanItHeld => 'More than it ever held';
 
   /// en: 'Does not fit into this syringe'
   String get problemSyringeTooSmall => 'Does not fit into this syringe';
@@ -2586,8 +2586,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Syringe'
   String get syringeSize => 'Syringe';
 
-  /// en: 'In the vial afterwards'
-  String get volumeAfterwards => 'In the vial afterwards';
+  /// en: 'In it afterwards'
+  String get volumeAfterwards => 'In it afterwards';
 
   /// en: 'Strength afterwards'
   String get strengthAfterwards => 'Strength afterwards';
@@ -3971,6 +3971,155 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
+  /// en: 'Nasal'
+  String get intranasal => 'Nasal';
+
+  /// en: 'Other'
+  String get otherRoute => 'Other';
+
+  /// en: 'Intravenous'
+  String get intravenous => 'Intravenous';
+
+  /// en: 'that is {count}'
+  String thatIs({required Object count}) => 'that is ${count}';
+
+  /// en: 'To take'
+  String get takeTitle => 'To take';
+
+  /// en: 'Pen'
+  String get pen => 'Pen';
+
+  /// en: 'By volume, set doses or clicks'
+  String get penHint => 'By volume, set doses or clicks';
+
+  /// en: 'New pen'
+  String get newPen => 'New pen';
+
+  /// en: 'How the pen counts'
+  String get penKind => 'How the pen counts';
+
+  /// en: 'By volume'
+  String get penByVolume => 'By volume';
+
+  /// en: 'Set doses'
+  String get penByDoses => 'Set doses';
+
+  /// en: 'Clicks'
+  String get penByClicks => 'Clicks';
+
+  /// en: 'You know the amount and the liquid in the whole pen.'
+  String get penByVolumeHint =>
+      'You know the amount and the liquid in the whole pen.';
+
+  /// en: 'It gives the same dose a fixed number of times.'
+  String get penByDosesHint =>
+      'It gives the same dose a fixed number of times.';
+
+  /// en: 'You dial the dose in clicks.'
+  String get penByClicksHint => 'You dial the dose in clicks.';
+
+  /// en: 'Doses in the full pen'
+  String get penDoses => 'Doses in the full pen';
+
+  /// en: 'Clicks in the full pen'
+  String get penClicks => 'Clicks in the full pen';
+
+  /// en: 'Amount in the whole pen'
+  String get penAmount => 'Amount in the whole pen';
+
+  /// en: 'Liquid in the whole pen'
+  String get penVolume => 'Liquid in the whole pen';
+
+  /// en: 'Amount per dose'
+  String get amountPerDose => 'Amount per dose';
+
+  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
+  String penAmountOptional({required Object unit}) =>
+      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
+
+  /// en: 'Nasal spray'
+  String get nasalSpray => 'Nasal spray';
+
+  /// en: 'Counts the sprays in the bottle'
+  String get nasalSprayHint => 'Counts the sprays in the bottle';
+
+  /// en: 'New nasal spray'
+  String get newNasalSpray => 'New nasal spray';
+
+  /// en: 'Sprays in the full bottle'
+  String get spraysPerBottle => 'Sprays in the full bottle';
+
+  /// en: 'Amount per spray'
+  String get amountPerSpray => 'Amount per spray';
+
+  /// en: 'Liquid per spray'
+  String get sprayVolume => 'Liquid per spray';
+
+  /// en: 'Only needed if you add liquid later.'
+  String get sprayVolumeHint => 'Only needed if you add liquid later.';
+
+  /// en: 'Capsules or tablets'
+  String get tablets => 'Capsules or tablets';
+
+  /// en: 'By piece, with batch and expiry'
+  String get tabletsHint => 'By piece, with batch and expiry';
+
+  /// en: 'New capsules or tablets'
+  String get newTablets => 'New capsules or tablets';
+
+  /// en: 'Pieces in the full pack'
+  String get piecesPerPack => 'Pieces in the full pack';
+
+  /// en: 'Amount per piece'
+  String get amountPerPiece => 'Amount per piece';
+
+  /// en: 'Full it holds'
+  String get wholeHolds => 'Full it holds';
+
+  /// en: 'Enter in {unit}'
+  String enterInstead({required Object unit}) => 'Enter in ${unit}';
+
+  /// en: 'units'
+  String get enterInsteadUnits => 'units';
+
+  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the whole pen.'
+  String penNeedsAmount({required Object unit}) =>
+      'It counts clicks only, your dose is in ${unit}. Add the amount in the whole pen.';
+
+  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
+
+  /// en: 'Correct the contents at "{start}" on its page.'
+  String contentsInStart({required Object start}) =>
+      'Correct the contents at "${start}" on its page.';
+
+  /// en: 'Each spray then holds less.'
+  String get addSprayLiquidHint => 'Each spray then holds less.';
+
+  /// en: 'Stage, batch and expiry'
+  String get trackDetails => 'Stage, batch and expiry';
+
+  /// en: 'Opens a page with the history of this supply'
+  String get trackDetailsHint => 'Opens a page with the history of this supply';
+
+  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
+  String get problemNoSprayVolume =>
+      'The liquid per spray is missing. Enter it at the start of this bottle.';
+
+  /// en: 'No liquid can be added to this'
+  String get problemTakesNoLiquid => 'No liquid can be added to this';
+
+  /// en: 'This is not a whole number'
+  String get problemNotWhole => 'This is not a whole number';
+
+  /// en: 'The two count differently. See each below.'
+  String get problemDifferentMeasures =>
+      'The two count differently. See each below.';
+
+  /// en: 'Counts {unit} only'
+  String countsOnly({required Object unit}) => 'Counts ${unit} only';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4444,6 +4593,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'week',
         other: 'weeks',
+      );
+
+  /// en: '(one) {dose} (other) {doses}'
+  String unitDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'dose',
+        other: 'doses',
+      );
+
+  /// en: '(one) {click} (other) {clicks}'
+  String unitClicks({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'click',
+        other: 'clicks',
+      );
+
+  /// en: '(one) {spray} (other) {sprays}'
+  String unitSprays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'spray',
+        other: 'sprays',
       );
 }
 
@@ -5285,7 +5458,7 @@ extension on Translations {
           'mixingLiquidAdded' => 'Liquid added',
           'anotherBottle' => 'From another bottle too',
           'removeBottle' => 'Remove this liquid',
-          'mixedResult' => 'In the vial afterwards',
+          'mixedResult' => 'In it afterwards',
           'addLiquid' => 'Add liquid',
           'addLiquidHint' => 'The vial gets weaker, the draw bigger.',
           'changeLiquid' => 'Change liquid',
@@ -5294,7 +5467,7 @@ extension on Translations {
           'before' => 'Before',
           'after' => 'After',
           'strengthChanges' => 'What changes',
-          'amountStays' => 'Left in the vial',
+          'amountStays' => 'What is left',
           'checkYourself' => 'Check this one yourself',
           'checkYourselfHint' => ({required Object draw}) =>
               'You typed its draw: ${draw}',
@@ -5306,17 +5479,17 @@ extension on Translations {
                   {required Object date,
                   required Object typed,
                   required Object real}) =>
-              '${date}: entered with ${typed}, but the vial had ${real}.',
+              '${date}: entered with ${typed}, but it was ${real}.',
           'keepDrawnAnswer' => ({required Object draw, required Object dose}) =>
               '${draw} drawn, that was ${dose}',
           'keepDoseAnswer' => ({required Object dose, required Object draw}) =>
               '${dose} taken, that was ${draw}',
           'doseHasQuestion' => 'Which strength did it have?',
           'doseHasQuestionHint' =>
-            'The vial had another strength at that time. Answer it on the vial\'s page.',
+            'The strength was another one at that time. Answer it on the supply\'s page.',
           'adjustVial' => 'Adjust what is left',
           'adjustVialHint' => 'Something was spilled, or you counted',
-          'leftInVialNow' => 'Left in the vial now',
+          'leftInVialNow' => 'Left in it now',
           'adjustmentReason' => 'Reason',
           'reasonSpilled' => 'Spilled',
           'reasonCounted' => 'Measured again',
@@ -5348,13 +5521,13 @@ extension on Translations {
           'drawOnSyringe' => ({required Object draw, required Object size}) =>
               '${draw} on a syringe with ${size}',
           'inThisDraw' => 'In this draw',
-          'takeRestFrom' => 'Take the rest from another vial',
-          'onlyOneVial' => 'Only from one vial',
+          'takeRestFrom' => 'Take the rest from another one',
+          'onlyOneVial' => 'Only from one',
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
-          'splitVials' => 'Taken from two vials',
+          'splitVials' => 'Taken from two',
           'deletedVial' => 'Deleted vial',
-          'splitTooSmall' => 'Smaller than what came from the other vial',
+          'splitTooSmall' => 'Smaller than what came from the other one',
           'strengthWrongTitle' => 'What happened to the strength?',
           'strengthWrongFromStart' => 'It was wrong from the start',
           'strengthWrongFromStartHint' =>
@@ -5376,15 +5549,15 @@ extension on Translations {
           'problemNoStrength' => 'The strength is missing',
           'problemNoDose' => 'The amount is missing',
           'problemEmptyWhenLiquidCame' =>
-            'The vial was empty when the liquid came in',
-          'problemEmpty' => 'Nothing is left in the vial',
+            'It was empty when the liquid came in',
+          'problemEmpty' => 'Nothing is left in it',
           'problemNotPositive' => 'Enter a number above 0',
           'problemTakesLiquidAway' =>
             'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.',
           'problemBeforeMixing' => 'This is not after the vial was mixed',
           'problemBottleTooEmpty' => 'The bottle does not hold that much',
-          'problemVialTooEmpty' => 'The vial does not hold that much',
-          'problemMoreThanItHeld' => 'More than the vial ever held',
+          'problemVialTooEmpty' => 'It does not hold that much',
+          'problemMoreThanItHeld' => 'More than it ever held',
           'problemSyringeTooSmall' => 'Does not fit into this syringe',
           'problemDifferentUnits' => 'The compounds have different units',
           'problemDosesToAnswer' =>
@@ -5394,7 +5567,7 @@ extension on Translations {
             'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.',
           'time' => 'Time',
           'syringeSize' => 'Syringe',
-          'volumeAfterwards' => 'In the vial afterwards',
+          'volumeAfterwards' => 'In it afterwards',
           'strengthAfterwards' => 'Strength afterwards',
           'compoundOptional' => 'Compound (optional)',
           'signIn' => 'Sign in',
@@ -5965,6 +6138,61 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Other',
+          'intravenous' => 'Intravenous',
+          'thatIs' => ({required Object count}) => 'that is ${count}',
+          'takeTitle' => 'To take',
+          'pen' => 'Pen',
+          'penHint' => 'By volume, set doses or clicks',
+          'newPen' => 'New pen',
+          'penKind' => 'How the pen counts',
+          'penByVolume' => 'By volume',
+          'penByDoses' => 'Set doses',
+          'penByClicks' => 'Clicks',
+          'penByVolumeHint' =>
+            'You know the amount and the liquid in the whole pen.',
+          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
+          'penByClicksHint' => 'You dial the dose in clicks.',
+          'penDoses' => 'Doses in the full pen',
+          'penClicks' => 'Clicks in the full pen',
+          'penAmount' => 'Amount in the whole pen',
+          'penVolume' => 'Liquid in the whole pen',
+          'amountPerDose' => 'Amount per dose',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
+          'nasalSpray' => 'Nasal spray',
+          'nasalSprayHint' => 'Counts the sprays in the bottle',
+          'newNasalSpray' => 'New nasal spray',
+          'spraysPerBottle' => 'Sprays in the full bottle',
+          'amountPerSpray' => 'Amount per spray',
+          'sprayVolume' => 'Liquid per spray',
+          'sprayVolumeHint' => 'Only needed if you add liquid later.',
+          'tablets' => 'Capsules or tablets',
+          'tabletsHint' => 'By piece, with batch and expiry',
+          'newTablets' => 'New capsules or tablets',
+          'piecesPerPack' => 'Pieces in the full pack',
+          'amountPerPiece' => 'Amount per piece',
+          'wholeHolds' => 'Full it holds',
+          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
+          'enterInsteadUnits' => 'units',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'It counts clicks only, your dose is in ${unit}. Add the amount in the whole pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
+          'contentsInStart' => ({required Object start}) =>
+              'Correct the contents at "${start}" on its page.',
+          'addSprayLiquidHint' => 'Each spray then holds less.',
+          'trackDetails' => 'Stage, batch and expiry',
+          'trackDetailsHint' => 'Opens a page with the history of this supply',
+          'problemNoSprayVolume' =>
+            'The liquid per spray is missing. Enter it at the start of this bottle.',
+          'problemTakesNoLiquid' => 'No liquid can be added to this',
+          'problemNotWhole' => 'This is not a whole number',
+          'problemDifferentMeasures' =>
+            'The two count differently. See each below.',
+          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6323,6 +6551,24 @@ extension on Translations {
                 count,
                 one: 'week',
                 other: 'weeks',
+              ),
+          'unitDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'dose',
+                other: 'doses',
+              ),
+          'unitClicks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'click',
+                other: 'clicks',
+              ),
+          'unitSprays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'spray',
+                other: 'sprays',
               ),
           _ => null,
         };

@@ -170,7 +170,7 @@ class SupplyItemProvider extends ChangeNotifier {
   VialStage stageOf(MedicationSupplyItem item) {
     final stage = historyOf(item.id)?.vial?.stage ?? VialStage.inUse;
     return stage != VialStage.discarded &&
-            item.administrationRoute == AdministrationRoute.injection &&
+            historyOf(item.id) != null &&
             item.remainingDose <= Decimal.zero
         ? VialStage.empty
         : stage;
@@ -216,15 +216,15 @@ class SupplyItemProvider extends ChangeNotifier {
         (bottle, await store.leftIn(bottle)),
     ];
     final partsOfDeletedVials = await store.partsOfDeletedVials();
-    final injected = {
+    final contained = {
       for (final item in items.whereType<MedicationSupplyItem>())
-        if (item.administrationRoute == AdministrationRoute.injection) item.id,
+        if (item.administrationRoute.usesContainers) item.id,
       for (final vial in vials)
         if (vial.supplyItemId case final id?) id,
     };
-    final histories = injected.isEmpty
+    final histories = contained.isEmpty
         ? const <int, VialHistory>{}
-        : await readVialHistories(db, injected);
+        : await readVialHistories(db, contained);
     _items = items;
     _powders = [
       for (final vial in vials)
@@ -342,6 +342,19 @@ class SupplyItemProvider extends ChangeNotifier {
         )
         .toList();
   }
+
+  List<MedicationSupplyItem> getItemsInOtherUnit(Molecule molecule,
+          AdministrationRoute administrationRoute, Ester? ester) =>
+      [
+        for (final item in medicationItemsOrderedByRatio)
+          if (item.molecule.normalizedName == molecule.normalizedName &&
+              item.molecule.massUnit != molecule.massUnit &&
+              item.administrationRoute == administrationRoute &&
+              item.ester == ester &&
+              historyOf(item.id) != null &&
+              !isUsedUp(item))
+            item,
+      ];
 
   Future<void> deleteItem(SupplyItem item) async {
     await repository.delete(item.id);

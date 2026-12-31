@@ -779,6 +779,25 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i14.MedicationSupplyItem>);
 
   @override
+  List<_i14.MedicationSupplyItem> getItemsInOtherUnit(
+    _i25.Molecule? molecule,
+    _i26.AdministrationRoute? administrationRoute,
+    _i27.Ester? ester,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #getItemsInOtherUnit,
+          [
+            molecule,
+            administrationRoute,
+            ester,
+          ],
+        ),
+        returnValue: <_i14.MedicationSupplyItem>[],
+        returnValueForMissingStub: <_i14.MedicationSupplyItem>[],
+      ) as List<_i14.MedicationSupplyItem>);
+
+  @override
   _i10.Future<void> deleteItem(_i4.SupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #deleteItem,

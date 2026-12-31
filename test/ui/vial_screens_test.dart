@@ -558,7 +558,7 @@ void main() {
       });
     }, () async {
       await show(tester, TakeMedicationPage(schedule));
-      expect(find.text('The vial does not hold that much'), findsOneWidget);
+      expect(find.text('It does not hold that much'), findsOneWidget);
       await tapKey(tester, 'takeRestFrom');
       await tapKey(tester, 'secondVial_${vialNamed('New').id}');
       expect(find.text('30\u00A0units'), findsOneWidget);
@@ -594,7 +594,7 @@ void main() {
   testWidgets('a dose larger than the rest is announced and can be saved',
       (tester) async {
     await run(tester, () => addVial(aVial(amount: '3')), () async {
-      const warning = 'The vial does not hold that much';
+      const warning = 'It does not hold that much';
       await show(tester, TakeMedicationPage(schedule));
       expect(find.text(warning), findsNothing);
       await tester.enterText(find.widgetWithText(TextField, '2'), '3.5');
@@ -640,7 +640,7 @@ void main() {
       expect(find.text('2. New • 1\u00A0mg'), findsOneWidget);
       await tester.enterText(find.byType(TextField).at(2), '0.5');
       await tester.pumpAndSettle();
-      expect(find.text('Smaller than what came from the other vial'),
+      expect(find.text('Smaller than what came from the other one'),
           findsOneWidget);
       await tester.enterText(find.byType(TextField).at(2), '3');
       await tester.pumpAndSettle();
@@ -672,7 +672,7 @@ void main() {
       await show(tester, EditIntakePage(intakes.takenIntakes.single));
       await tester.enterText(find.byType(TextField).at(2), '0.5');
       await tester.pumpAndSettle();
-      expect(find.text('Smaller than what came from the other vial'),
+      expect(find.text('Smaller than what came from the other one'),
           findsOneWidget);
       await tapKey(tester, 'onlyOneVial');
       await tapKey(tester, 'editIntakeSave');

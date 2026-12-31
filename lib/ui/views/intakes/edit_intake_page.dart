@@ -36,6 +36,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
+import 'package:mona/ui/widgets/count_entry_tile.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/draw_card.dart';
@@ -71,7 +72,8 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late TextEditingController _takenDoseController;
   late final DoseUnit? _displayUnit;
   late Decimal _takenDose;
-  late Decimal _wastedAmount; // in mL
+  late Decimal _wastedAmount;
+  Measure _wastedIn = Measure.milliliters;
   DeadSpace? _deadSpace;
   List<Placement> _selectedPlacements = [];
   bool _hasInitializedSide = false;
@@ -86,21 +88,48 @@ class _EditIntakePageState extends State<EditIntakePage> {
   SyringeSize? _syringe;
   bool _hasChosenSyringe = false;
 
-  Decimal get _lost =>
-      _wastedAmount +
-      (_deadSpace?.value ?? Decimal.zero) * microlitersToMilliliters;
+  VialHistory? _mainIn(SupplyItemProvider supplies) =>
+      switch (_selectedSupplyItem) {
+        MedicationSupplyItem(:final id) => supplies.historyOf(id),
+        _ => null,
+      };
+
+  Measure _measureIn(SupplyItemProvider supplies) =>
+      _mainIn(supplies)?.measure ??
+      supplies
+          .deletedVialsOfDose(widget.intake.id)
+          .firstWhereOrNull((part) => part.isMain)
+          ?.measure ??
+      Measure.milliliters;
+
+  bool _hasSyringe(SupplyItemProvider supplies) =>
+      _isInjection &&
+      _measureIn(supplies) == Measure.milliliters &&
+      _mainIn(supplies)?.pen == null;
+
+  Decimal _wasted(SupplyItemProvider supplies) =>
+      _wastedIn == _measureIn(supplies) ? _wastedAmount : Decimal.zero;
+
+  Decimal _lost(SupplyItemProvider supplies) =>
+      _wasted(supplies) +
+      (_hasSyringe(supplies)
+              ? _deadSpace?.value ?? Decimal.zero
+              : Decimal.zero) *
+          microlitersToMilliliters;
 
   DateTime get _takenAt => _takenDateChanged
       ? _takenDate
       : widget.intake.takenDateTime ?? _takenDate;
 
   SyringeSize? _syringeOf(SupplyItemProvider supplies, int vialId) =>
-      _hasChosenSyringe
-          ? _syringe
-          : context
-                  .readOrNull<ScheduleStateProvider>()
-                  ?.syringeOf(widget.intake.id) ??
-              supplies.historyOf(vialId)?.vial?.syringe;
+      !_hasSyringe(supplies)
+          ? null
+          : _hasChosenSyringe
+              ? _syringe
+              : context
+                      .readOrNull<ScheduleStateProvider>()
+                      ?.syringeOf(widget.intake.id) ??
+                  supplies.historyOf(vialId)?.vial?.syringe;
 
   List<(MedicationSupplyItem, VialDose)> _otherVials(
           SupplyItemProvider supplies) =>
@@ -148,7 +177,8 @@ class _EditIntakePageState extends State<EditIntakePage> {
         );
     return {
       if (_selectedSupplyItem case MedicationSupplyItem(:final id))
-        id: dose(id, widget.intake.id, _fromMain(supplies), lost: _lost),
+        id: dose(id, widget.intake.id, _fromMain(supplies),
+            lost: _lost(supplies)),
       for (final (item, part) in _otherVials(supplies))
         item.id: dose(item.id, part.id, part.amount),
     };
@@ -186,7 +216,8 @@ class _EditIntakePageState extends State<EditIntakePage> {
         (
           t.deletedVial,
           VialContents.ofStrength(
-              part.amount, part.strength?.toRational() ?? Rational.zero),
+              part.amount, part.strength?.toRational() ?? Rational.zero,
+              count: (measure: part.measure, volume: null)),
         ),
     ];
     final fromMain = _fromMain(supplies);
@@ -196,17 +227,19 @@ class _EditIntakePageState extends State<EditIntakePage> {
       molecule: vial.molecule,
       unit: _displayUnit,
       draw: switch (others) {
-        [] => contents.draw(_takenDose, lost: _lost, syringe: syringe),
+        [] =>
+          contents.draw(_takenDose, lost: _lost(supplies), syringe: syringe),
         [(_, final first)] when fromMain > Decimal.zero => SplitDraw(
             _takenDose,
             first: first,
             second: contents,
-            lost: _lost,
+            lost: _lost(supplies),
             syringe: syringe,
           ).draw,
         _ => null,
       },
       syringe: syringe,
+      hasSyringe: _hasSyringe(supplies),
       onSyringeChanged: (size) => setState(() {
         _syringe = size;
         _hasChosenSyringe = true;
@@ -223,7 +256,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
             (
               name: vial.name,
               amount: fromMain,
-              draw: contents.draw(fromMain, lost: _lost),
+              draw: contents.draw(fromMain, lost: _lost(supplies)),
             ),
         ],
       ],
@@ -244,7 +277,10 @@ class _EditIntakePageState extends State<EditIntakePage> {
             leading: const Icon(Symbols.close_rounded),
             title: t.onlyOneVial,
             onTap: () => setState(() => _endsSplit = true),
-          ),
+          )
+        else if (contents.strength.value != null &&
+            !contents.countsOnly(vial.molecule))
+          CountEntryTile(contents: contents, onEntered: _onCountEntered),
       ],
     );
   }
@@ -312,10 +348,11 @@ class _EditIntakePageState extends State<EditIntakePage> {
         .editIntake(
       intake,
       takenDose: _takenDose,
-      wastedAmount: intake.wastedAmount == null && _wastedAmount == Decimal.zero
+      wastedAmount: intake.wastedAmount == null &&
+              _wasted(supplyItemProvider) == Decimal.zero
           ? null
-          : _wastedAmount,
-      deadSpace: _deadSpace,
+          : _wasted(supplyItemProvider),
+      deadSpace: _hasSyringe(supplyItemProvider) ? _deadSpace : null,
       takenDateTime: _takenDate.toUtc(),
       takenTimeZone: timezoneIdentifier,
       placements: _selectedPlacements,
@@ -385,9 +422,17 @@ class _EditIntakePageState extends State<EditIntakePage> {
     }
   }
 
+  void _onCountEntered(Decimal dose) => setState(() {
+        _takenDose = dose;
+        _takenDoseController.text = widget.intake.molecule
+            .localizedAmountNumber(dose, widget.intake.dosingBasis,
+                unit: _displayUnit);
+      });
+
   void _onWastedAmountChanged(Decimal wastedAmount) {
     setState(() {
       _wastedAmount = wastedAmount;
+      _wastedIn = _measureIn(context.read<SupplyItemProvider>());
     });
   }
 
@@ -464,6 +509,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
               .getItemsByIds(widget.intake.consumableSupplyItemIds)
               .whereType<ConsumableSupplyItem>()
               .toList();
+          _wastedIn = _measureIn(supplyItemProvider);
           _hasInitializedSupplyItem = true;
         }
 
@@ -558,7 +604,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 ],
               ),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem
-                when _isInjection)
+                when _isInjection || _mainIn(supplyItemProvider) != null)
               _drawCard(supplyItemProvider, supplyItem)
             else if (_selectedSupplyItem
                 case final MedicationSupplyItem supplyItem)
@@ -588,6 +634,12 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 consumables: _selectedConsumables,
                 medicationOptions: supplyItemOptions,
                 consumableOptions: supplyItemProvider.consumableItems,
+                molecule: widget.intake.molecule,
+                inOtherUnit: supplyItemProvider.getItemsInOtherUnit(
+                  widget.intake.molecule,
+                  widget.intake.administrationRoute,
+                  widget.intake.ester,
+                ),
                 onRemoveMedication: () =>
                     setState(() => _selectedSupplyItem = null),
                 onRemoveConsumableAt: (index) => _onConsumablesChanged(
@@ -598,18 +650,21 @@ class _EditIntakePageState extends State<EditIntakePage> {
                     [..._selectedConsumables, consumable]),
               ),
             FormSpacer(),
-            if (_isInjection && _isMeasured) ...[
+            if ((_isInjection || _mainIn(supplyItemProvider) != null) &&
+                _isMeasured) ...[
               M3ESegmentedColumn(
                 padding: EdgeInsets.zero,
                 margin: EdgeInsets.symmetric(vertical: 8),
                 children: [
-                  DeadSpacePicker(
-                    deadSpace: _deadSpace,
-                    consumables: _selectedConsumables,
-                    onChanged: _onDeadSpaceChanged,
-                  ),
+                  if (_hasSyringe(supplyItemProvider))
+                    DeadSpacePicker(
+                      deadSpace: _deadSpace,
+                      consumables: _selectedConsumables,
+                      onChanged: _onDeadSpaceChanged,
+                    ),
                   WastedAmountTile(
-                    value: _wastedAmount,
+                    value: _wasted(supplyItemProvider),
+                    measure: _measureIn(supplyItemProvider),
                     onChanged: _onWastedAmountChanged,
                   ),
                 ],

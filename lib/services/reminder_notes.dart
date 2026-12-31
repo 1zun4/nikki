@@ -22,6 +22,7 @@ import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -480,7 +481,15 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     for (final row in supplyRows)
       SupplyItemMapper.fromMap(Map<String, dynamic>.from(row)),
   ];
-  final options = (isMeasured ? supplies : const <SupplyItem>[])
+  final setAside = {
+    for (final row in await db.query(
+      'nikki_vials',
+      where: 'supplyItemId IS NOT NULL AND stage != ?',
+      whereArgs: [VialStage.inUse.name],
+    ))
+      row['supplyItemId'],
+  };
+  final suitable = (isMeasured ? supplies : const <SupplyItem>[])
       .whereType<MedicationSupplyItem>()
       .where(
         (item) =>
@@ -490,6 +499,13 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
       )
       .toList()
     ..sort((a, b) => a.getRatio().compareTo(b.getRatio()));
+  final options = [
+    for (final item in suitable)
+      if (!setAside.contains(item.id)) item,
+  ];
+  if (options.isEmpty && suitable.isNotEmpty) {
+    return _OtherOwnerOutcome.keepForOwner;
+  }
 
   final lastIntake = taken.firstOrNull;
   MedicationSupplyItem? suggested;

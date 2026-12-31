@@ -1568,7 +1568,7 @@ class TranslationsDe extends Translations
   @override
   String get removeBottle => 'Diese Flüssigkeit entfernen';
   @override
-  String get mixedResult => 'Danach im Vial';
+  String get mixedResult => 'Danach darin';
   @override
   String get addLiquid => 'Flüssigkeit zugeben';
   @override
@@ -1587,7 +1587,7 @@ class TranslationsDe extends Translations
   @override
   String get strengthChanges => 'Was sich ändert';
   @override
-  String get amountStays => 'Übrig im Vial';
+  String get amountStays => 'Was übrig ist';
   @override
   String get checkYourself => 'Prüf das selbst';
   @override
@@ -1605,7 +1605,7 @@ class TranslationsDe extends Translations
           {required Object date,
           required Object typed,
           required Object real}) =>
-      '${date}: eingetragen mit ${typed}, das Vial hatte aber ${real}.';
+      '${date}: eingetragen mit ${typed}, es waren aber ${real}.';
   @override
   String keepDrawnAnswer({required Object draw, required Object dose}) =>
       '${draw} aufgezogen, das waren ${dose}';
@@ -1616,13 +1616,13 @@ class TranslationsDe extends Translations
   String get doseHasQuestion => 'Welche Stärke war es?';
   @override
   String get doseHasQuestionHint =>
-      'Das Vial hatte da eine andere Stärke. Beantworte es auf der Seite des Vials.';
+      'Die Stärke war da eine andere. Beantworte es auf der Seite des Vorrats.';
   @override
   String get adjustVial => 'Rest anpassen';
   @override
   String get adjustVialHint => 'Etwas ging daneben, oder du hast nachgemessen';
   @override
-  String get leftInVialNow => 'Jetzt übrig im Vial';
+  String get leftInVialNow => 'Jetzt noch darin';
   @override
   String get adjustmentReason => 'Grund';
   @override
@@ -1682,19 +1682,19 @@ class TranslationsDe extends Translations
   @override
   String get inThisDraw => 'Darin enthalten';
   @override
-  String get takeRestFrom => 'Den Rest aus einem anderen Vial nehmen';
+  String get takeRestFrom => 'Den Rest aus einem anderen nehmen';
   @override
-  String get onlyOneVial => 'Nur aus einem Vial';
+  String get onlyOneVial => 'Nur aus einem';
   @override
   String firstVial({required Object name}) => '1. ${name}';
   @override
   String secondVial({required Object name}) => '2. ${name}';
   @override
-  String get splitVials => 'Aus zwei Vials genommen';
+  String get splitVials => 'Aus zweien genommen';
   @override
   String get deletedVial => 'Gelöschtes Vial';
   @override
-  String get splitTooSmall => 'Kleiner als das, was aus dem anderen Vial kam';
+  String get splitTooSmall => 'Kleiner als das, was aus dem anderen kam';
   @override
   String get strengthWrongTitle => 'Was ist mit der Stärke?';
   @override
@@ -1733,9 +1733,9 @@ class TranslationsDe extends Translations
   String get problemNoDose => 'Die Menge fehlt';
   @override
   String get problemEmptyWhenLiquidCame =>
-      'Das Vial war leer, als die Flüssigkeit hineinkam';
+      'Es war leer, als die Flüssigkeit hineinkam';
   @override
-  String get problemEmpty => 'Im Vial ist nichts mehr';
+  String get problemEmpty => 'Es ist nichts mehr darin';
   @override
   String get problemNotPositive => 'Gib eine Zahl über 0 ein';
   @override
@@ -1746,9 +1746,9 @@ class TranslationsDe extends Translations
   @override
   String get problemBottleTooEmpty => 'So viel ist nicht in der Flasche';
   @override
-  String get problemVialTooEmpty => 'So viel ist nicht im Vial';
+  String get problemVialTooEmpty => 'So viel ist nicht darin';
   @override
-  String get problemMoreThanItHeld => 'Mehr, als je im Vial war';
+  String get problemMoreThanItHeld => 'Mehr, als je darin war';
   @override
   String get problemSyringeTooSmall => 'Passt nicht in diese Spritze';
   @override
@@ -1767,7 +1767,7 @@ class TranslationsDe extends Translations
   @override
   String get syringeSize => 'Spritze';
   @override
-  String get volumeAfterwards => 'Danach im Vial';
+  String get volumeAfterwards => 'Danach darin';
   @override
   String get strengthAfterwards => 'Stärke danach';
   @override
@@ -2745,6 +2745,110 @@ class TranslationsDe extends Translations
   @override
   String lessThan({required Object value}) => 'weniger als ${value}';
   @override
+  String get intranasal => 'Nasal';
+  @override
+  String get otherRoute => 'Andere';
+  @override
+  String get intravenous => 'Intravenös';
+  @override
+  String thatIs({required Object count}) => 'das sind ${count}';
+  @override
+  String get takeTitle => 'Zu nehmen';
+  @override
+  String get pen => 'Pen';
+  @override
+  String get penHint => 'Nach Volumen, festen Dosen oder Klicks';
+  @override
+  String get newPen => 'Neuer Pen';
+  @override
+  String get penKind => 'Wie der Pen zählt';
+  @override
+  String get penByVolume => 'Nach Volumen';
+  @override
+  String get penByDoses => 'Feste Dosen';
+  @override
+  String get penByClicks => 'Klicks';
+  @override
+  String get penByVolumeHint =>
+      'Du kennst Menge und Flüssigkeit im ganzen Pen.';
+  @override
+  String get penByDosesHint => 'Er gibt eine feste Zahl gleicher Dosen ab.';
+  @override
+  String get penByClicksHint => 'Du stellst die Dosis in Klicks ein.';
+  @override
+  String get penDoses => 'Dosen im vollen Pen';
+  @override
+  String get penClicks => 'Klicks im vollen Pen';
+  @override
+  String get penAmount => 'Menge im ganzen Pen';
+  @override
+  String get penVolume => 'Flüssigkeit im ganzen Pen';
+  @override
+  String get amountPerDose => 'Menge pro Dosis';
+  @override
+  String penAmountOptional({required Object unit}) =>
+      'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.';
+  @override
+  String get nasalSpray => 'Nasenspray';
+  @override
+  String get nasalSprayHint => 'Zählt die Sprühstöße in der Flasche';
+  @override
+  String get newNasalSpray => 'Neues Nasenspray';
+  @override
+  String get spraysPerBottle => 'Sprühstöße in der vollen Flasche';
+  @override
+  String get amountPerSpray => 'Menge pro Sprühstoß';
+  @override
+  String get sprayVolume => 'Flüssigkeit pro Sprühstoß';
+  @override
+  String get sprayVolumeHint =>
+      'Nur nötig, wenn du später Flüssigkeit zugibst.';
+  @override
+  String get tablets => 'Kapseln oder Tabletten';
+  @override
+  String get tabletsHint => 'Stückweise, mit Charge und Ablaufdatum';
+  @override
+  String get newTablets => 'Neue Kapseln oder Tabletten';
+  @override
+  String get piecesPerPack => 'Stück in der vollen Packung';
+  @override
+  String get amountPerPiece => 'Menge pro Stück';
+  @override
+  String get wholeHolds => 'Voll enthält er';
+  @override
+  String enterInstead({required Object unit}) => 'In ${unit} eingeben';
+  @override
+  String get enterInsteadUnits => 'Einheiten';
+  @override
+  String penNeedsAmount({required Object unit}) =>
+      'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im ganzen Pen.';
+  @override
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.';
+  @override
+  String contentsInStart({required Object start}) =>
+      'Berichtige den Inhalt unter „${start}“ auf seiner Seite.';
+  @override
+  String get addSprayLiquidHint => 'Jeder Sprühstoß enthält dann weniger.';
+  @override
+  String get trackDetails => 'Status, Charge und Ablaufdatum';
+  @override
+  String get trackDetailsHint =>
+      'Öffnet eine Seite mit dem Verlauf dieses Vorrats';
+  @override
+  String get problemNoSprayVolume =>
+      'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.';
+  @override
+  String get problemTakesNoLiquid =>
+      'Hier lässt sich keine Flüssigkeit zugeben';
+  @override
+  String get problemNotWhole => 'Das ist keine ganze Zahl';
+  @override
+  String get problemDifferentMeasures =>
+      'Die beiden zählen verschieden. Sieh unten bei jedem nach.';
+  @override
+  String countsOnly({required Object unit}) => 'Zählt nur ${unit}';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3159,6 +3263,27 @@ class TranslationsDe extends Translations
         count,
         one: 'Woche',
         other: 'Wochen',
+      );
+  @override
+  String unitDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Dosis',
+        other: 'Dosen',
+      );
+  @override
+  String unitClicks({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Klick',
+        other: 'Klicks',
+      );
+  @override
+  String unitSprays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Sprühstoß',
+        other: 'Sprühstöße',
       );
 }
 
@@ -4005,7 +4130,7 @@ extension on TranslationsDe {
           'mixingLiquidAdded' => 'Zugegebene Flüssigkeit',
           'anotherBottle' => 'Auch aus einer anderen Flasche',
           'removeBottle' => 'Diese Flüssigkeit entfernen',
-          'mixedResult' => 'Danach im Vial',
+          'mixedResult' => 'Danach darin',
           'addLiquid' => 'Flüssigkeit zugeben',
           'addLiquidHint' => 'Das Vial wird schwächer, du ziehst mehr auf.',
           'changeLiquid' => 'Flüssigkeit ändern',
@@ -4015,7 +4140,7 @@ extension on TranslationsDe {
           'before' => 'Vorher',
           'after' => 'Nachher',
           'strengthChanges' => 'Was sich ändert',
-          'amountStays' => 'Übrig im Vial',
+          'amountStays' => 'Was übrig ist',
           'checkYourself' => 'Prüf das selbst',
           'checkYourselfHint' => ({required Object draw}) =>
               'Die Aufziehmenge hast du eingetippt: ${draw}',
@@ -4027,17 +4152,17 @@ extension on TranslationsDe {
                   {required Object date,
                   required Object typed,
                   required Object real}) =>
-              '${date}: eingetragen mit ${typed}, das Vial hatte aber ${real}.',
+              '${date}: eingetragen mit ${typed}, es waren aber ${real}.',
           'keepDrawnAnswer' => ({required Object draw, required Object dose}) =>
               '${draw} aufgezogen, das waren ${dose}',
           'keepDoseAnswer' => ({required Object dose, required Object draw}) =>
               '${dose} genommen, das waren ${draw}',
           'doseHasQuestion' => 'Welche Stärke war es?',
           'doseHasQuestionHint' =>
-            'Das Vial hatte da eine andere Stärke. Beantworte es auf der Seite des Vials.',
+            'Die Stärke war da eine andere. Beantworte es auf der Seite des Vorrats.',
           'adjustVial' => 'Rest anpassen',
           'adjustVialHint' => 'Etwas ging daneben, oder du hast nachgemessen',
-          'leftInVialNow' => 'Jetzt übrig im Vial',
+          'leftInVialNow' => 'Jetzt noch darin',
           'adjustmentReason' => 'Grund',
           'reasonSpilled' => 'Verschüttet',
           'reasonCounted' => 'Nachgemessen',
@@ -4071,13 +4196,13 @@ extension on TranslationsDe {
           'drawOnSyringe' => ({required Object draw, required Object size}) =>
               '${draw} auf einer Spritze mit ${size}',
           'inThisDraw' => 'Darin enthalten',
-          'takeRestFrom' => 'Den Rest aus einem anderen Vial nehmen',
-          'onlyOneVial' => 'Nur aus einem Vial',
+          'takeRestFrom' => 'Den Rest aus einem anderen nehmen',
+          'onlyOneVial' => 'Nur aus einem',
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
-          'splitVials' => 'Aus zwei Vials genommen',
+          'splitVials' => 'Aus zweien genommen',
           'deletedVial' => 'Gelöschtes Vial',
-          'splitTooSmall' => 'Kleiner als das, was aus dem anderen Vial kam',
+          'splitTooSmall' => 'Kleiner als das, was aus dem anderen kam',
           'strengthWrongTitle' => 'Was ist mit der Stärke?',
           'strengthWrongFromStart' => 'Sie war von Anfang an falsch',
           'strengthWrongFromStartHint' =>
@@ -4099,15 +4224,15 @@ extension on TranslationsDe {
           'problemNoStrength' => 'Die Stärke fehlt',
           'problemNoDose' => 'Die Menge fehlt',
           'problemEmptyWhenLiquidCame' =>
-            'Das Vial war leer, als die Flüssigkeit hineinkam',
-          'problemEmpty' => 'Im Vial ist nichts mehr',
+            'Es war leer, als die Flüssigkeit hineinkam',
+          'problemEmpty' => 'Es ist nichts mehr darin',
           'problemNotPositive' => 'Gib eine Zahl über 0 ein',
           'problemTakesLiquidAway' =>
             'Das nimmt Flüssigkeit weg. Fehlt etwas, passe den Rest an. War die Stärke von Anfang an falsch, berichtige sie dort.',
           'problemBeforeMixing' => 'Das liegt nicht nach dem Mischen',
           'problemBottleTooEmpty' => 'So viel ist nicht in der Flasche',
-          'problemVialTooEmpty' => 'So viel ist nicht im Vial',
-          'problemMoreThanItHeld' => 'Mehr, als je im Vial war',
+          'problemVialTooEmpty' => 'So viel ist nicht darin',
+          'problemMoreThanItHeld' => 'Mehr, als je darin war',
           'problemSyringeTooSmall' => 'Passt nicht in diese Spritze',
           'problemDifferentUnits' =>
             'Die Wirkstoffe haben verschiedene Einheiten',
@@ -4119,7 +4244,7 @@ extension on TranslationsDe {
             'Die Flüssigkeit kommt zurück in ihre Flasche. Hast du das Vial benutzt, markiere es lieber als entsorgt: Dann bleibt sein Verlauf.',
           'time' => 'Zeit',
           'syringeSize' => 'Spritze',
-          'volumeAfterwards' => 'Danach im Vial',
+          'volumeAfterwards' => 'Danach darin',
           'strengthAfterwards' => 'Stärke danach',
           'compoundOptional' => 'Wirkstoff (optional)',
           'signIn' => 'Anmelden',
@@ -4701,6 +4826,61 @@ extension on TranslationsDe {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} bis ${to}',
           'lessThan' => ({required Object value}) => 'weniger als ${value}',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Andere',
+          'intravenous' => 'Intravenös',
+          'thatIs' => ({required Object count}) => 'das sind ${count}',
+          'takeTitle' => 'Zu nehmen',
+          'pen' => 'Pen',
+          'penHint' => 'Nach Volumen, festen Dosen oder Klicks',
+          'newPen' => 'Neuer Pen',
+          'penKind' => 'Wie der Pen zählt',
+          'penByVolume' => 'Nach Volumen',
+          'penByDoses' => 'Feste Dosen',
+          'penByClicks' => 'Klicks',
+          'penByVolumeHint' => 'Du kennst Menge und Flüssigkeit im ganzen Pen.',
+          'penByDosesHint' => 'Er gibt eine feste Zahl gleicher Dosen ab.',
+          'penByClicksHint' => 'Du stellst die Dosis in Klicks ein.',
+          'penDoses' => 'Dosen im vollen Pen',
+          'penClicks' => 'Klicks im vollen Pen',
+          'penAmount' => 'Menge im ganzen Pen',
+          'penVolume' => 'Flüssigkeit im ganzen Pen',
+          'amountPerDose' => 'Menge pro Dosis',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.',
+          'nasalSpray' => 'Nasenspray',
+          'nasalSprayHint' => 'Zählt die Sprühstöße in der Flasche',
+          'newNasalSpray' => 'Neues Nasenspray',
+          'spraysPerBottle' => 'Sprühstöße in der vollen Flasche',
+          'amountPerSpray' => 'Menge pro Sprühstoß',
+          'sprayVolume' => 'Flüssigkeit pro Sprühstoß',
+          'sprayVolumeHint' => 'Nur nötig, wenn du später Flüssigkeit zugibst.',
+          'tablets' => 'Kapseln oder Tabletten',
+          'tabletsHint' => 'Stückweise, mit Charge und Ablaufdatum',
+          'newTablets' => 'Neue Kapseln oder Tabletten',
+          'piecesPerPack' => 'Stück in der vollen Packung',
+          'amountPerPiece' => 'Menge pro Stück',
+          'wholeHolds' => 'Voll enthält er',
+          'enterInstead' => ({required Object unit}) => 'In ${unit} eingeben',
+          'enterInsteadUnits' => 'Einheiten',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im ganzen Pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.',
+          'contentsInStart' => ({required Object start}) =>
+              'Berichtige den Inhalt unter „${start}“ auf seiner Seite.',
+          'addSprayLiquidHint' => 'Jeder Sprühstoß enthält dann weniger.',
+          'trackDetails' => 'Status, Charge und Ablaufdatum',
+          'trackDetailsHint' =>
+            'Öffnet eine Seite mit dem Verlauf dieses Vorrats',
+          'problemNoSprayVolume' =>
+            'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.',
+          'problemTakesNoLiquid' => 'Hier lässt sich keine Flüssigkeit zugeben',
+          'problemNotWhole' => 'Das ist keine ganze Zahl',
+          'problemDifferentMeasures' =>
+            'Die beiden zählen verschieden. Sieh unten bei jedem nach.',
+          'countsOnly' => ({required Object unit}) => 'Zählt nur ${unit}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5061,6 +5241,24 @@ extension on TranslationsDe {
                 count,
                 one: 'Woche',
                 other: 'Wochen',
+              ),
+          'unitDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Dosis',
+                other: 'Dosen',
+              ),
+          'unitClicks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Klick',
+                other: 'Klicks',
+              ),
+          'unitSprays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Sprühstoß',
+                other: 'Sprühstöße',
               ),
           _ => null,
         };

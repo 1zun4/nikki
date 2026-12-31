@@ -306,7 +306,7 @@ class NotificationScheduler {
       if (schedule.scheduling is DatedSchedule && plan.dose != Decimal.zero)
         schedule.molecule.localizedAmount(plan.dose!, schedule.dosingBasis),
       if (drawOf?.call(schedule, plan.dose ?? schedule.dose) case final draw?)
-        t.drawAmount(draw: draw.localized()),
+        draw.localizedHint,
       if (mealTiming != null) mealTiming.localizedName,
     ].join(' • ');
   }

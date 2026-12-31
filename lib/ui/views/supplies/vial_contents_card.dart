@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -36,9 +37,9 @@ class VialContentsCard extends StatelessWidget {
               children: [
                 if (showsStrength)
                   switch (contents.strength) {
-                    (value: final strength?, problem: _) => LargeValue(
+                    (value: _?, problem: _) => LargeValue(
                         label: t.vialStrength,
-                        value: molecule.localizedStrength(strength, unit: unit),
+                        value: contents.localizedStrength(molecule, unit: unit),
                         color: Theme.of(context).colorScheme.tertiary,
                       ),
                     (value: _, problem: final problem) =>
@@ -48,16 +49,20 @@ class VialContentsCard extends StatelessWidget {
                   spacing: 24,
                   runSpacing: 12,
                   children: [
-                    LargeValue(
-                      label: t.vialAmount,
-                      value:
-                          molecule.localizedMass(contents.amount, unit: unit),
-                    ),
-                    if (contents.volume.value case final volume?
-                        when showsStrength)
+                    if (!contents.countsOnly(molecule))
                       LargeValue(
-                        label: t.vialVolume,
-                        value: volume.localizedVolume,
+                        label: contents.measure == Measure.milliliters
+                            ? t.vialAmount
+                            : t.wholeHolds,
+                        value:
+                            molecule.localizedMass(contents.amount, unit: unit),
+                      ),
+                    if (contents.volume.value != null && showsStrength)
+                      LargeValue(
+                        label: contents.measure == Measure.milliliters
+                            ? t.vialVolume
+                            : t.wholeHolds,
+                        value: contents.localizedVolume,
                       ),
                   ],
                 ),

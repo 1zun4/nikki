@@ -40,6 +40,8 @@ import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:provider/provider.dart';
 import 'package:rational/rational.dart';
 
+const _sharedPenFactId = 'glp_1_never_share_pen';
+
 /// @agent claude-opus-5-6
 class VialPage extends StatefulWidget {
   final int id;
@@ -179,6 +181,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                 fact.aspect == FactAspect.storage) &&
             fact.alongside.isEmpty &&
             fact.holdsFor(history.item.administrationRoute.name) &&
+            (fact.id != _sharedPenFactId || history.pen != null) &&
             fact.compounds.any(compounds.contains))
           fact,
     ];
@@ -204,7 +207,16 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                     color: colors.primary,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: VialDrawing(ratio: history.item.getRatio(), size: 88),
+                  child: history.isCounted
+                      ? Icon(
+                          history.item.administrationRoute.icon,
+                          size: 88,
+                          color: colors.onPrimary,
+                        )
+                      : VialDrawing(
+                          ratio: history.item.getRatio(),
+                          size: 88,
+                        ),
                 ),
               ),
               Column(
@@ -215,15 +227,16 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                   Chip(label: Text(stage.localizedName)),
                   LargeValue(
                     label: t.left,
-                    value: now.volume.localizedBy((it) => it.localizedVolume),
+                    value: now.localizedVolume,
                     color: colors.tertiary,
                   ),
-                  LargeValue(
-                    label: t.leftOfTotal(
-                      total: molecule.localizedMass(history.item.totalDose),
+                  if (!now.countsOnly(molecule))
+                    LargeValue(
+                      label: t.leftOfTotal(
+                        total: molecule.localizedMass(history.item.totalDose),
+                      ),
+                      value: molecule.localizedMass(now.amount),
                     ),
-                    value: molecule.localizedMass(now.amount),
-                  ),
                 ],
               ),
             ],
@@ -233,10 +246,9 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
           padding: const EdgeInsets.all(16),
           child: LargeValue(
             key: const ValueKey('strengthNow'),
-            label: '${t.vialStrength} • '
+            label: '${history.pen == null ? t.vialStrength : t.pen} • '
                 '${molecule.localizedNameWithEster(history.item.ester)}',
-            value: now.strength
-                .localizedBy((it) => molecule.localizedStrength(it)),
+            value: now.localizedStrength(molecule),
           ),
         ),
       ],
@@ -300,8 +312,13 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                           t.doseQuestion(
                             date: _dateOf(context, step.time),
                             typed: molecule.localizedStrength(
-                                step.dose!.strength!.toRational()),
-                            real: molecule.localizedStrength(real),
+                              step.dose!.strength!.toRational(),
+                              measure: history.measure,
+                            ),
+                            real: molecule.localizedStrength(
+                              real,
+                              measure: history.measure,
+                            ),
                           ),
                         ),
                       ),
@@ -313,7 +330,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                         isSaving ? null : () => _answer(step, keepsDraw: true),
                     child: Text(
                       t.keepDrawnAnswer(
-                        draw: _drawText(drawn),
+                        draw: _drawText(drawn, history.measure),
                         dose: molecule.localizedMass(doseOfDrawn),
                       ),
                     ),
@@ -324,7 +341,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                         isSaving ? null : () => _answer(step, keepsDraw: false),
                     child: Text(
                       t.keepDoseAnswer(
-                        draw: _drawText(volumeOfDose),
+                        draw: _drawText(volumeOfDose, history.measure),
                         dose: molecule.localizedMass(step.dose!.amount),
                       ),
                     ),
@@ -341,12 +358,13 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
     final isUsable = stage == VialStage.inUse || stage == VialStage.reserve;
     return TitledCard(
       children: [
-        if (isUsable)
+        if (isUsable && history.takesLiquid)
           TappableListTile(
             key: const ValueKey('addLiquid'),
             leading: const Icon(Symbols.water_drop_rounded),
             title: t.addLiquid,
-            subtitle: t.addLiquidHint,
+            subtitle:
+                history.isCounted ? t.addSprayLiquidHint : t.addLiquidHint,
             onTap: () => _open(VialLiquidPage(vialId: widget.id)),
           ),
         if (stage != VialStage.discarded)
@@ -400,6 +418,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                   stage: VialStage.inUse,
                 ),
             name: history.item.name,
+            hasSyringe: !history.isCounted,
           )),
         ),
       ],
@@ -440,9 +459,8 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
         title: '${t.vialFilled}: '
             '${history.item.molecule.localizedMass(history.item.totalDose)}',
         subtitle: [
-          history.start.volume.localizedBy((it) => it.localizedVolume),
-          history.start.strength
-              .localizedBy((it) => history.item.molecule.localizedStrength(it)),
+          history.start.localizedVolume,
+          history.start.localizedStrength(history.item.molecule),
         ].join(' • '),
         trailing: const Icon(Symbols.chevron_right_rounded),
         onTap: () => _open(VialStartPage(vialId: widget.id)),
@@ -476,14 +494,17 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
     final molecule = history.item.molecule;
     final date = _dateOf(context, step.time);
     final left = [
-      step.after.volume.localizedBy((it) => it.localizedVolume),
-      molecule.localizedMass(step.after.amount),
+      step.after.localizedVolume,
+      if (!step.after.countsOnly(molecule))
+        molecule.localizedMass(step.after.amount),
     ].join(', ');
     final rest = [
       t.historyLeft(left: left),
       if (step.after.strength.value case final strength?
           when before.strength.value != strength)
-        t.historyNewStrength(strength: molecule.localizedStrength(strength)),
+        t.historyNewStrength(
+          strength: step.after.localizedStrength(molecule),
+        ),
     ].join('\n');
     if (step.liquid case final liquid?) {
       return TappableListTile(
@@ -530,15 +551,18 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
         key: ValueKey('dose_${dose.intakeId}'),
         leading: Icon(step.hasOtherStrength
             ? Symbols.help_rounded
-            : Symbols.syringe_rounded),
+            : history.item.administrationRoute.icon),
         title: FittingText([
-          molecule.localizedMass(dose.amount),
-          if (volume != null) _drawText(volume),
+          if (volume == null || !step.after.countsOnly(molecule))
+            molecule.localizedMass(dose.amount),
+          if (volume != null) _drawText(volume, history.measure),
         ].join(' • ')),
         subtitle: Text([
           date,
           if (dose.lost > Decimal.zero)
-            t.historyWaste(amount: dose.lost.toRational().localizedVolume),
+            t.historyWaste(
+              amount: dose.lost.toRational().localizedIn(history.measure),
+            ),
           if (context
                   .read<SupplyItemProvider>()
                   .vialsOfDose(dose.intakeId)
@@ -554,10 +578,13 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
     );
   }
 
-  String _drawText(Rational volume) => t.drawPair(
-        units: unitsIn(volume).localizedUnits,
-        volume: volume.localizedVolume,
-      );
+  String _drawText(Rational volume, Measure measure) =>
+      measure == Measure.milliliters
+          ? t.drawPair(
+              units: unitsIn(volume).localizedUnits,
+              volume: volume.localizedVolume,
+            )
+          : volume.localizedIn(measure);
 
   String _dateOf(BuildContext context, DateTime? time) {
     if (time == null) return t.undated;

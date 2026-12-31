@@ -65,8 +65,7 @@ class _AdjustVialPageState extends State<AdjustVialPage>
               padding: const EdgeInsets.all(16),
               child: LargeValue(
                 label: t.left,
-                value: contents.volume
-                    .localizedBy((volume) => volume.localizedVolume),
+                value: contents.localizedVolume,
               ),
             ),
           ],
@@ -75,7 +74,7 @@ class _AdjustVialPageState extends State<AdjustVialPage>
           controller: _volume,
           label: t.leftInVialNow,
           fieldKey: const ValueKey('adjustVialVolume'),
-          suffixText: t.milliliters,
+          suffixText: contents.measure.localizedUnit(2),
           inputType: const TextInputType.numberWithOptions(decimal: true),
           regexFormatter: RegexPatterns.floatNumber,
           errorText: isTooMuch ? t.problemMoreThanItHeld : error,

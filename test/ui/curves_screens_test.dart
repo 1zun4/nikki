@@ -59,6 +59,7 @@ CurveKey _keyOf(Molecule molecule) => (
       compound: molecule.normalizedName,
       unit: 'mg',
       route: AdministrationRoute.injection,
+      isIntravenous: false,
     );
 
 /// @agent claude-opus-5-6
@@ -419,6 +420,7 @@ void main() {
         compound: 'semaglutide',
         unit: 'mg',
         route: AdministrationRoute.oral,
+        isIntravenous: false,
       ))));
       await flush(tester);
       expect(find.textContaining('also what never gets into the blood'),
@@ -508,6 +510,7 @@ void main() {
           compound: 'somatropin',
           unit: 'IU',
           route: AdministrationRoute.injection,
+          isIntravenous: false,
         )),
       ]) {
         await tester.pumpWidget(const SizedBox());

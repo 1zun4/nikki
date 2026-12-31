@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -27,6 +28,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
+import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
@@ -65,6 +67,7 @@ class _EditItemPageState extends State<EditItemPage> {
   late Decimal _storedDosePerUnit;
   bool _dosePerUnitEdited = false;
   bool _isSaving = false;
+  late final List<Object?> _enteredBefore;
   late AdministrationRoute _administrationRoute;
   late Ester? _ester;
   late DeliveryForm? _deliveryForm;
@@ -138,7 +141,7 @@ class _EditItemPageState extends State<EditItemPage> {
           _dosingBasis = DosingBasis.mass;
         }
 
-        if (!_hasAddedLiquid &&
+        if (!_keepsContents &&
             unitBefore !=
                 molecule.localizedDisplayUnit(
                   _dosingBasis,
@@ -148,7 +151,7 @@ class _EditItemPageState extends State<EditItemPage> {
           _dosePerUnitEdited = true;
         }
       });
-      if (!_hasAddedLiquid &&
+      if (!_keepsContents &&
           (molecule.massUnit != massUnitBefore ||
               _dosingBasis != basisBefore)) {
         _onDosePerUnitChanged();
@@ -234,16 +237,53 @@ class _EditItemPageState extends State<EditItemPage> {
 
   VialHistory? get _history => _supplyItemProvider.historyOf(widget.item.id);
 
+  bool get _isCounted => _history?.isCounted ?? false;
+
   bool get _isVial =>
       _history != null &&
-      widget.item.administrationRoute == AdministrationRoute.injection &&
-      _administrationRoute == AdministrationRoute.injection;
+      _administrationRoute == widget.item.administrationRoute;
 
   bool get _hasAddedLiquid => _isVial && _history!.hasAddedLiquid;
 
+  bool get _keepsContents => _isCounted || _hasAddedLiquid;
+
   bool get _changesUnit =>
-      (_history?.steps.isNotEmpty ?? false) &&
+      (_isCounted || (_history?.steps.isNotEmpty ?? false)) &&
       _molecule.massUnit != widget.item.molecule.massUnit;
+
+  List<Object?> get _entered => [
+        _nameController.text,
+        _totalAmountController.text,
+        _usedAmountController.text,
+        _dosePerUnitController.text,
+        _molecule,
+        _administrationRoute,
+        _ester,
+        _deliveryForm,
+        _dosingBasis,
+      ];
+
+  bool get _canBeTracked =>
+      _history == null &&
+      widget.item.dosingBasis == DosingBasis.mass &&
+      switch (widget.item.administrationRoute) {
+        AdministrationRoute.gel || AdministrationRoute.patch => false,
+        _ => true,
+      } &&
+      const ListEquality<Object?>().equals(_entered, _enteredBefore);
+
+  Future<void> _trackDetails() async {
+    if (_isSaving) return;
+    setState(() => _isSaving = true);
+    await _supplyItemProvider.changeVials((store) async {
+      await store.saveVial(VialHistory(widget.item).startedVial);
+      return null;
+    });
+    if (!mounted) return;
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => VialPage(id: widget.item.id)),
+    );
+  }
 
   Future<bool> _askAboutStrength() async {
     final wasWrong = await showDialog<bool>(
@@ -434,6 +474,7 @@ class _EditItemPageState extends State<EditItemPage> {
       ),
     );
     _nameController = TextEditingController(text: widget.item.name);
+    _enteredBefore = _entered;
     _supplyItemProvider =
         Provider.of<SupplyItemProvider>(context, listen: false);
     _preferencesService =
@@ -480,12 +521,13 @@ class _EditItemPageState extends State<EditItemPage> {
             padding: const EdgeInsets.all(contentInset),
             child: ProblemText(t.unitWouldChange),
           ),
-        FormDropdownField<AdministrationRoute>(
-          value: _administrationRoute,
-          items: administrationRouteDropdownMenuItems(),
-          onChanged: _onAdministrationRouteChanged,
-          label: t.adminRoute,
-        ),
+        if (!_keepsContents)
+          FormDropdownField<AdministrationRoute>(
+            value: _administrationRoute,
+            items: administrationRouteDropdownMenuItems(),
+            onChanged: _onAdministrationRouteChanged,
+            label: t.adminRoute,
+          ),
         if (_administrationRoute == AdministrationRoute.gel)
           FormDropdownField<DeliveryForm>(
             value: _deliveryForm,
@@ -501,8 +543,13 @@ class _EditItemPageState extends State<EditItemPage> {
             label: t.ester,
           ),
         FormSpacer(),
-        if (_hasAddedLiquid) FormInfoText(infoText: ' ${t.strengthInEntries}'),
-        if (!_hasAddedLiquid) ...[
+        if (_keepsContents)
+          FormInfoText(
+            infoText: _isCounted
+                ? ' ${t.contentsInStart(start: t.correctStart)}'
+                : ' ${t.strengthInEntries}',
+          )
+        else ...[
           FormTextField(
               controller: _totalAmountController,
               label: t.totalAmount,
@@ -547,6 +594,19 @@ class _EditItemPageState extends State<EditItemPage> {
           value: _dosingBasis,
           onChanged: _onDosingBasisChanged,
         ),
+        if (_canBeTracked)
+          TitledCard(
+            children: [
+              TappableListTile(
+                key: const ValueKey('trackDetails'),
+                leading: const Icon(Symbols.event_note_rounded),
+                title: t.trackDetails,
+                subtitle: t.trackDetailsHint,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: _trackDetails,
+              ),
+            ],
+          ),
         if (!_isVial)
           FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
       ],

@@ -2,6 +2,7 @@ import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/util/fractions.dart';
@@ -129,18 +130,52 @@ class VialHistory {
   VialHistory withStart({
     required Decimal totalDose,
     required Rational strength,
-  }) =>
-      copyWith(
-        item: item.copyWith(
-          totalDose: totalDose,
-          dosePerUnit: keepsStrengths ? item.dosePerUnit : strength.stored,
-        ),
-        vial: startedVial.withStartStrength(strength),
-        adjustments: [
-          ...adjustments,
-          if (_correctionFor(strength) case final correction?) correction,
-        ],
-      );
+    Molecule? molecule,
+    PenKind? pen,
+    Rational? sprayVolume,
+  }) {
+    final changesUnit =
+        molecule != null && molecule.massUnit != item.molecule.massUnit;
+    return copyWith(
+      item: item.copyWith(
+        totalDose: totalDose,
+        dosePerUnit: keepsStrengths ? item.dosePerUnit : strength.stored,
+        molecule: molecule ?? item.molecule,
+      ),
+      vial: startedVial.withStartStrength(strength).withColumns({
+        if (pen != null) 'pen': pen.name,
+        if (sprayVolume != null) 'sprayVolume': '$sprayVolume',
+      }),
+      adjustments: changesUnit
+          ? _adjustmentsAt(strength)
+          : [
+              ...adjustments,
+              if (_correctionFor(strength) case final correction?) correction,
+            ],
+    );
+  }
+
+  List<SupplyAdjustment> _adjustmentsAt(Rational strength) => [
+        for (final it in adjustments)
+          if (startStrength case final before? when before > Rational.zero)
+            SupplyAdjustment(
+              id: it.id,
+              supplyItemId: it.supplyItemId,
+              change: (it.change.toRational() * strength / before).stored,
+              reason: it.reason,
+              dateTime: it.dateTime,
+            ),
+      ];
+
+  PenKind? get pen => vial?.pen;
+
+  Measure get measure => start.measure;
+
+  bool get takesLiquid =>
+      pen == null &&
+      (measure == Measure.milliliters || measure == Measure.sprays);
+
+  bool get isCounted => pen != null || measure != Measure.milliliters;
 
   SupplyAdjustment? _correctionFor(Rational strength) {
     final before = startStrength;
@@ -223,8 +258,10 @@ class VialHistory {
       .fold(Rational.zero, (sum, liquid) => sum + liquid.volume);
 
   late final VialContents start = switch (startStrength) {
-    final strength? => VialContents.ofStrength(item.totalDose, strength),
-    null => VialContents.unknown(item.totalDose, VialProblem.noStrength),
+    final strength? => VialContents.ofStrength(item.totalDose, strength,
+        count: item.countIn(vial)),
+    null => VialContents.unknown(item.totalDose, VialProblem.noStrength,
+        count: item.countIn(vial)),
   };
 
   VialContents get now => steps.lastOrNull?.after ?? start;

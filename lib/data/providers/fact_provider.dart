@@ -70,6 +70,7 @@ Set<String> scheduleCompoundsOf(
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 List<Fact> factsForSchedule({
   required Iterable<Fact> allFacts,
   required Set<String> scheduleCompounds,
@@ -78,6 +79,7 @@ List<Fact> factsForSchedule({
   bool countsAsMultivitamin = false,
   String? compoundKey,
   AdministrationRoute? route,
+  bool isIntravenous = false,
 }) {
   final singleTargets = isTablet
       ? {
@@ -85,9 +87,10 @@ List<Fact> factsForSchedule({
           if (countsAsMultivitamin) 'multivitamin',
         }
       : scheduleCompounds;
+  final routeName = route?.nameInFacts(isIntravenous: isIntravenous);
   final matched = <Fact>[];
   for (final fact in allFacts) {
-    if (fact.compounds.isEmpty || !fact.holdsFor(route?.name)) continue;
+    if (fact.compounds.isEmpty || !fact.holdsFor(routeName)) continue;
     if (fact.alongside.isEmpty) {
       final isTimingAspect =
           fact.aspect == null || fact.aspect == FactAspect.taking;
