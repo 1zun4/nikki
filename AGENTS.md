@@ -35,6 +35,7 @@ Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focu
 - A new kind of schedule is a `DatedSchedule` and a case in `test/schedule_table.dart`, which runs through the rule, Home and the reminders.
 - The button in a reminder runs in a second Flutter engine that must never open the database: sqflite would roll back what the app is writing. It leaves a note (`services/reminder_notes.dart`), and the app takes it in.
 - Whatever replaces rows under the providers runs inside `reloadDiary(after: …)`, so no note is taken in while the lists are old.
+- Only `DoseHistory` (`data/model/dose_history.dart`) says what happened to a dose: taken, skipped, missed, open, planned or extra. An unanswered dose is open for seven days and until the next one is due, then missed without a row.
 - `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
 - Real health data never enters the repository, screenshots or logs. Fixtures are invented.
 

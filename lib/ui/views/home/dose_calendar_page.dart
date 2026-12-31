@@ -63,7 +63,10 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
           context.historyOf(schedule),
     ];
     final today = Date.today();
-    final horizon = Date.today().addMonths(2);
+    final inTwoMonths = today.addMonths(2);
+    final lastDay =
+        _firstOf(today).addMonths(3).subtract(const Duration(days: 1));
+    final horizon = inTwoMonths.isAfter(lastDay) ? lastDay : inTwoMonths;
     final nextMonth = _month.addMonths(1);
     final end = nextMonth.subtract(const Duration(days: 1));
     final all = [
