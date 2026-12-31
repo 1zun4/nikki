@@ -501,6 +501,26 @@ void main() {
     });
   });
 
+  test('update_test SQL files fit the tables of 0.4.0', () async {
+    final db = await emptyDatabase();
+    await applyNikkiSteps(db,
+        only: nikkiSteps.keys.takeWhile((step) => step != 'batches').toList());
+    final tables = await db.query('sqlite_master',
+        columns: ['name'], where: "type = 'table'");
+
+    var read = 0;
+    for (final {'name': table} in tables) {
+      final file = File('scripts/update_test/$table.sql');
+      if (!file.existsSync()) continue;
+      read++;
+      for (final line in file.readAsLinesSync()) {
+        if (line.trim().isNotEmpty) await db.execute(line);
+      }
+    }
+
+    expect(read, greaterThan(15));
+  });
+
   test('update_test SQL files seed every column and parse cleanly', () async {
     final db = await emptyDatabase();
     await applyNikkiSteps(db);
@@ -515,12 +535,12 @@ void main() {
       'scripts/update_test/medication_intakes.sql',
       'scripts/update_test/nikki_skipped_doses.sql',
       'scripts/update_test/nikki_intake_details.sql',
-      'scripts/update_test/nikki_batches.sql',
       'scripts/update_test/nikki_site_groups.sql',
       'scripts/update_test/nikki_vials.sql',
       'scripts/update_test/nikki_mixing_liquids.sql',
       'scripts/update_test/nikki_vial_liquids.sql',
       'scripts/update_test/nikki_intake_supplies.sql',
+      'scripts/update_test/nikki_batches.sql',
       'scripts/update_test/nikki_files.sql',
       'scripts/update_test/nikki_symptom_checks.sql',
       'scripts/update_test/nikki_symptoms.sql',
