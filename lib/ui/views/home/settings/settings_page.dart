@@ -4,6 +4,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -268,26 +269,8 @@ class _SettingsPageState extends State<SettingsPage>
                   );
                 },
               ),
-              Builder(
-                builder: (context) {
-                  final accountProvider = context.watch<AccountProvider>();
-                  return TappableListTile(
-                    key: const ValueKey('settingsAccountTile'),
-                    title: t.account,
-                    subtitle: accountProvider.isUnreadable
-                        ? t.accountUnreadable
-                        : accountProvider.account?.server.authority ??
-                            t.accountOff,
-                    trailing: const Icon(Symbols.chevron_right_rounded),
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                            builder: (context) => const AccountPage()),
-                      );
-                    },
-                  );
-                },
-              ),
+              if (kDebugMode || context.watch<AccountProvider>().hasAccount)
+                const _AccountTile(),
               TappableListTile(
                 title: t.HrtCounter,
                 subtitle: t.HrtCounterDescription,
@@ -372,6 +355,29 @@ class _SettingsPageState extends State<SettingsPage>
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+class _AccountTile extends StatelessWidget {
+  const _AccountTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<AccountProvider>();
+
+    return TappableListTile(
+      key: const ValueKey('settingsAccountTile'),
+      title: t.account,
+      subtitle: provider.isUnreadable
+          ? t.accountUnreadable
+          : provider.account?.server.authority ?? t.accountOff,
+      trailing: const Icon(Symbols.chevron_right_rounded),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (context) => const AccountPage()),
       ),
     );
   }
