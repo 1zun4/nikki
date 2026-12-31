@@ -32,6 +32,10 @@ class AccountSecret {
 
   static bool isWord(String word) => Language.english.isValid(word);
 
+  static bool isWordStart(String prefix) =>
+      prefix.isNotEmpty &&
+      Language.english.list.any((word) => word.startsWith(prefix));
+
   List<String> get words => Mnemonic(bytes, Language.english).words;
 
   SigningKey signingKey(Sodium sodium) {

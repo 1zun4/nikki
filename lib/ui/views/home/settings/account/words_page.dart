@@ -71,7 +71,7 @@ class _WordsPageState extends State<WordsPage> {
         LayoutBuilder(
           builder: (context, constraints) {
             final scale = MediaQuery.textScalerOf(context).scale(1);
-            if (constraints.maxWidth / scale < 320) {
+            if (constraints.maxWidth / scale < 360) {
               return M3ESegmentedColumn(
                 padding: EdgeInsets.zero,
                 children: [

@@ -858,6 +858,9 @@ class TranslationsDe extends Translations
   String get serverAddressNoUmlauts =>
       'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt';
   @override
+  String serverBusy({required Object server}) =>
+      '${server} ist ausgelastet. Versuch es später noch einmal.';
+  @override
   String serverFailed({required Object server}) =>
       '${server} konnte das nicht tun. Versuch es später noch einmal.';
   @override
@@ -1597,6 +1600,8 @@ extension on TranslationsDe {
       'serverAddressInvalid' => 'Gib eine Adresse wie nikki.example.org ein',
       'serverAddressNoUmlauts' =>
         'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt',
+      'serverBusy' => ({required Object server}) =>
+          '${server} ist ausgelastet. Versuch es später noch einmal.',
       'serverFailed' => ({required Object server}) =>
           '${server} konnte das nicht tun. Versuch es später noch einmal.',
       'serverIsNotNikki' => ({required Object server}) =>

@@ -11,8 +11,12 @@ import 'package:mona/data/model/session.dart';
 import 'package:mona/services/server.dart';
 import 'package:sodium/sodium.dart';
 
+const _account1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const _session1 = '11111111-1111-4111-8111-111111111111';
 const _session2 = '22222222-2222-4222-8222-222222222222';
+const _nonce = 'AbC-_1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+const _token =
+    't0123456789abcdefABCDEF_-0123456789abcdefABCDEF_-0123456789abcd0';
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -81,15 +85,17 @@ void main() {
     final server = answering((request) {
       requests.add(request);
       return request.url.path == '/nonces'
-          ? http.Response('{"nonce": "AbC-_1"}', 201)
+          ? http.Response('{"nonce": "$_nonce"}', 201)
           : http.Response(
-              '{"account": "a", "session": "$_session1", "token": "t"}', 201);
+              '{"account": "$_account1", "session": "$_session1", '
+              '"token": "$_token"}',
+              201);
     });
 
     final signedIn =
         await server.createAccount(key, deviceName: 'Händi', invitation: 'X');
 
-    expect(signedIn, (account: 'a', session: _session1, token: 't'));
+    expect(signedIn, (account: _account1, session: _session1, token: _token));
     final request = requests.last;
     expect(request.method, 'POST');
     expect(jsonDecode(request.body), {'name': 'Händi', 'invitation': 'X'});
@@ -97,17 +103,68 @@ void main() {
     final [scheme, fields] = request.headers['authorization']!.split(' ');
     final [publicKey, nonce, signature] = fields.split('.');
     expect(scheme, 'Signature');
-    expect(nonce, 'AbC-_1');
+    expect(nonce, _nonce);
     expect(decoded(publicKey), key.publicKey);
     expect(
       sodium.crypto.sign.verifyDetached(
         message: utf8.encode('nikki.example.org:8443\n'
-            'POST /accounts\nAbC-_1\n${request.body}'),
+            'POST /accounts\n$_nonce\n${request.body}'),
         signature: decoded(signature),
         publicKey: key.publicKey,
       ),
       isTrue,
     );
+  });
+
+  test('invalid nonce, account, session or token is refused as not nikki',
+      () async {
+    for (final badNonce in [
+      '',
+      'AAAA',
+      'A' * 42,
+      'A' * 44,
+      'AAAA\n${'A' * 38}',
+      '${'A' * 42}=',
+      '${'A' * 42}+',
+    ]) {
+      final paths = <String>[];
+      final server = answering((request) {
+        paths.add(request.url.path);
+        return http.Response(jsonEncode({'nonce': badNonce}), 201);
+      });
+      await expectLater(
+        server.createAccount(key, deviceName: 'Phone'),
+        throwsA(ServerProblem.notNikki),
+      );
+      expect(paths, ['/nonces']);
+    }
+
+    for (final badBody in [
+      {'account': '', 'session': _session1, 'token': _token},
+      {'account': 'a', 'session': _session1, 'token': _token},
+      {'account': _account1, 'session': '../account', 'token': _token},
+      {'account': _account1, 'session': '', 'token': _token},
+      {'account': _account1, 'session': _session1, 'token': 't' * 63},
+      {'account': _account1, 'session': _session1, 'token': 't' * 65},
+      {
+        'account': _account1,
+        'session': _session1,
+        'token': 'tok\r\nX-Evil: 1${'a' * 50}',
+      },
+      {'account': _account1, 'session': _session1, 'token': '${'t' * 63}='},
+    ]) {
+      final server = answering((request) => request.url.path == '/nonces'
+          ? http.Response(jsonEncode({'nonce': _nonce}), 201)
+          : http.Response(jsonEncode(badBody), 201));
+      await expectLater(
+        server.createAccount(key, deviceName: 'Phone'),
+        throwsA(ServerProblem.notNikki),
+      );
+      await expectLater(
+        server.startSession(key, deviceName: 'Phone'),
+        throwsA(ServerProblem.notNikki),
+      );
+    }
   });
 
   test('sessions are read as the server sends them', () async {
@@ -205,10 +262,16 @@ void main() {
       ),
       (429, '{"error": "slow down"}', ServerProblem.tooManyRequests),
       (429, '', ServerProblem.tooManyRequests),
+      (408, '', ServerProblem.unreachable),
+      (408, '<html>Timeout</html>', ServerProblem.unreachable),
       (418, '{"code": "something_new"}', ServerProblem.failed),
       (500, '{"code": "database"}', ServerProblem.failed),
       (500, '[]', ServerProblem.failed),
       (502, '<html>Bad gateway</html>', ServerProblem.unreachable),
+      (503, '', ServerProblem.unreachable),
+      (503, '<html>Service Unavailable</html>', ServerProblem.unreachable),
+      (503, '{"error": "maintenance"}', ServerProblem.unreachable),
+      (503, '{"code": "server_busy"}', ServerProblem.serverBusy),
       (404, '', ServerProblem.notNikki),
       (301, '', ServerProblem.notNikki),
       (200, '<html>Hotel WLAN</html>', ServerProblem.notNikki),

@@ -90,15 +90,19 @@ class _FailingDeleteStorage extends _LostKeystore {
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 void main() {
+  const accountId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
   const sessionId = '11111111-1111-4111-8111-111111111111';
   const otherId = '22222222-2222-4222-8222-222222222222';
+  final nonce = 'A' * 43;
+  final token = 't' * 64;
+  final newToken = 'n' * 64;
 
   late PreferencesService preferences;
   late _Lock lock;
   late List<String> asked;
   late Map<String, (int, Object?)> answers;
 
-  final signedIn = {'account': 'a', 'session': sessionId, 'token': 't'};
+  final signedIn = {'account': accountId, 'session': sessionId, 'token': token};
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -107,7 +111,7 @@ void main() {
     lock = _Lock();
     asked = [];
     answers = {
-      'POST /nonces': (201, {'nonce': 'AAAA'}),
+      'POST /nonces': (201, {'nonce': nonce}),
       'POST /accounts': (201, signedIn),
       'POST /sessions': (201, signedIn),
       'DELETE /account': (204, null),
@@ -167,7 +171,8 @@ void main() {
     final account = (await provider()).account!;
 
     expect(account.secret.bytes, secret.bytes);
-    expect((account.id, account.session, account.token), ('a', sessionId, 't'));
+    expect((account.id, account.session, account.token),
+        (accountId, sessionId, token));
     expect(account.deviceName, 'Phone');
     expect((await secureStorage.readAll()).keys, ['account']);
     expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
@@ -196,6 +201,27 @@ void main() {
         throwsA(ServerProblem.unknownAccount));
 
     expect(refused.account, isNull);
+    expect(await secureStorage.readAll(), isEmpty);
+  });
+
+  test('a lying sign-in answer stores nothing', () async {
+    final lying = await provider();
+    final secret = await lying.newSecret();
+    answers['POST /accounts'] = (
+      201,
+      {'account': '', 'session': sessionId, 'token': 'bad\r\nheader'},
+    );
+    answers['POST /sessions'] = (
+      201,
+      {'account': accountId, 'session': '../account', 'token': token},
+    );
+
+    await expectLater(lying.create(secret, deviceName: 'Phone'),
+        throwsA(ServerProblem.notNikki));
+    await expectLater(lying.signIn(secret, deviceName: 'Phone'),
+        throwsA(ServerProblem.notNikki));
+
+    expect(lying.account, isNull);
     expect(await secureStorage.readAll(), isEmpty);
   });
 
@@ -238,10 +264,10 @@ void main() {
     expect(ended.isSignedOut, isTrue);
 
     lock.opens = true;
-    answers['POST /sessions'] = (201, {...signedIn, 'token': 'new'});
+    answers['POST /sessions'] = (201, {...signedIn, 'token': newToken});
     expect(await ended.signInAgain(), isTrue);
     expect(ended.isSignedOut, isFalse);
-    expect(ended.account!.token, 'new');
+    expect(ended.account!.token, newToken);
     expect(ended.account!.deviceName, 'Phone');
     expect(ended.account!.secret.bytes, secret.bytes);
   });

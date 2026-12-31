@@ -55,9 +55,11 @@ class _EnterWordsPageState extends State<EnterWordsPage> {
     final endsWithLetter =
         RegExp(r'\p{L}$', unicode: true).hasMatch(_wordsController.text);
     final isTyping = endsWithLetter &&
-        (words.length < AccountSecret.wordCount ||
-            words.length == AccountSecret.wordCount &&
-                !AccountSecret.isWord(words.last));
+        words.isNotEmpty &&
+        words.length <= AccountSecret.wordCount &&
+        AccountSecret.isWordStart(words.last) &&
+        !(words.length == AccountSecret.wordCount &&
+            AccountSecret.isWord(words.last));
     final finished = isTyping ? words.take(words.length - 1) : words;
     final unknown =
         finished.firstWhereOrNull((word) => !AccountSecret.isWord(word));

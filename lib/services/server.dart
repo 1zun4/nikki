@@ -19,6 +19,7 @@ enum ServerProblem implements Exception {
   unauthorized('unauthorized'),
   tooManyRequests('too_many_requests'),
   tooManySessions('too_many_sessions'),
+  serverBusy('server_busy'),
   failed(null),
   notNikki(null),
   unreachable(null);
@@ -37,6 +38,8 @@ class Server {
   static final _nonAscii = RegExp(r'[^\x00-\x7F]');
   static final _dnsLabel = RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$');
   static final _hasLetter = RegExp(r'[a-z]');
+  static final _nonce = RegExp(r'^[A-Za-z0-9_-]{43}$');
+  static final _token = RegExp(r'^[A-Za-z0-9_-]{64}$');
 
   final Uri address;
   final http.Client _client;
@@ -131,7 +134,9 @@ class Server {
           'session': final String session,
           'token': final String token,
         }
-            when Session.isUuid(session) =>
+            when Session.isUuid(account) &&
+                Session.isUuid(session) &&
+                _token.hasMatch(token) =>
           (account: account, session: session, token: token),
         _ => throw ServerProblem.notNikki,
       };
@@ -139,7 +144,7 @@ class Server {
   Future<Object?> _signed(SigningKey key, String method, String path,
       [Map<String, Object>? body]) async {
     final nonce = switch (await _send('POST', '/nonces')) {
-      {'nonce': final String nonce} => nonce,
+      {'nonce': final String nonce} when _nonce.hasMatch(nonce) => nonce,
       _ => throw ServerProblem.notNikki,
     };
     final text = body == null ? '' : jsonEncode(body);
@@ -178,6 +183,7 @@ class Server {
   Object? _answer(http.Response response) {
     if (response.statusCode == 204) return null;
     if (response.statusCode == 429) throw ServerProblem.tooManyRequests;
+    if (response.statusCode == 408) throw ServerProblem.unreachable;
     final Object? answer;
     try {
       answer = jsonDecode(utf8.decode(response.bodyBytes));
@@ -190,7 +196,9 @@ class Server {
     final code = answer is Map ? answer['code'] : null;
     throw ServerProblem.values.firstWhere(
       (problem) => problem.code != null && problem.code == code,
-      orElse: () => ServerProblem.failed,
+      orElse: () => response.statusCode == 503
+          ? ServerProblem.unreachable
+          : ServerProblem.failed,
     );
   }
 

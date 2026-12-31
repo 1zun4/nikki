@@ -7,16 +7,19 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mona/data/model/account_secret.dart';
 import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/i18n/helpers/server_problem_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/device_privacy.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/screen_lock.dart';
+import 'package:mona/services/server.dart';
 import 'package:mona/ui/views/home/settings/account/account_page.dart';
 import 'package:mona/ui/views/home/settings/account/server_address_dialog.dart';
 import 'package:mona/ui/views/home/settings/account/words_page.dart';
@@ -28,9 +31,13 @@ import 'package:sodium/sodium.dart';
 
 import '../../../../../mocks/mocks.mocks.dart';
 
+const _accountId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const _phoneId = '11111111-1111-4111-8111-111111111111';
 const _browserId = '22222222-2222-4222-8222-222222222222';
 const _otherPhoneId = '33333333-3333-4333-8333-333333333333';
+const _nonce = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+const _token =
+    'tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt';
 
 /// @agent claude-opus-5-6
 class _OpenLock extends ScreenLock {
@@ -52,10 +59,14 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     LocaleSettings.setLocaleSync(AppLocale.en);
     requests = [];
-    final signedIn = {'account': 'a', 'session': _phoneId, 'token': 't'};
+    final signedIn = {
+      'account': _accountId,
+      'session': _phoneId,
+      'token': _token,
+    };
     answers = {
       '/server': (200, {'signUp': 'invite'}),
-      '/nonces': (201, {'nonce': 'AAAA'}),
+      '/nonces': (201, {'nonce': _nonce}),
       '/accounts': (201, signedIn),
       '/sessions': (
         200,
@@ -235,9 +246,9 @@ void main() {
       FlutterSecureStorage.setMockInitialValues({
         'account': jsonEncode({
           'server': 'https://nikki.example.org',
-          'id': 'a',
+          'id': _accountId,
           'session': _phoneId,
-          'token': 't',
+          'token': _token,
           'deviceName': 'Pixel 8',
           'secret': base64.encode(Uint8List(32)),
         }),
@@ -315,13 +326,18 @@ void main() {
             lock: _OpenLock(),
             client: MockClient((request) async {
               requests.add(request);
-              final (
-                status,
-                body
-              ) = request.method == 'POST' && request.url.path == '/sessions'
-                  ? (201, {'account': 'a', 'session': _phoneId, 'token': 't'})
-                  : answers[request.url.path] ??
-                      (throw http.ClientException('offline'));
+              final (status, body) =
+                  request.method == 'POST' && request.url.path == '/sessions'
+                      ? (
+                          201,
+                          {
+                            'account': _accountId,
+                            'session': _phoneId,
+                            'token': _token,
+                          }
+                        )
+                      : answers[request.url.path] ??
+                          (throw http.ClientException('offline'));
               return http.Response(
                   body == null ? '' : jsonEncode(body), status);
             }),
@@ -396,10 +412,13 @@ void main() {
     await enter(tester, 'wordsField', '${words.take(23).join(' ')} u');
     expect(find.text(t.wordUnknown(word: 'u')), findsNothing);
 
+    await enter(tester, 'wordsField', '${words.take(23).join(' ')} unawre');
+    expect(find.text(t.wordUnknown(word: 'unawre')), findsOneWidget);
+
     await enter(tester, 'wordsField', '${words.take(23).join(' ')} u ');
     expect(find.text(t.wordUnknown(word: 'u')), findsOneWidget);
 
-    await enter(tester, 'wordsField', 'ähead ');
+    await enter(tester, 'wordsField', 'ähead');
     expect(find.text(t.wordUnknown(word: 'ähead')), findsOneWidget);
   });
 
@@ -437,30 +456,73 @@ void main() {
     ].join(' ');
     await tap(tester, 'wordsNext');
     await enter(tester, 'wordsField', words);
+    expect(find.byIcon(Symbols.close_rounded), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('enterWordsSubmit')));
     await tester.pump();
     await tester.pump();
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byIcon(Symbols.close_rounded), findsNothing);
     await tester.pageBack();
+    await tester.pump(const Duration(seconds: 1));
     await tester.pump();
     expect(find.text(t.enterWords), findsOneWidget);
+    expect(find.text(t.yourWords), findsNothing);
 
     completer.complete(http.Response(
-        jsonEncode({'account': 'a', 'session': _phoneId, 'token': 't'}), 201));
+        jsonEncode({
+          'account': _accountId,
+          'session': _phoneId,
+          'token': _token,
+        }),
+        201));
     await tester.pumpAndSettle();
     expect(find.text(t.accountCreated), findsOneWidget);
   });
 
   testWidgets('narrow words page uses one column and dialog scrolls',
       (tester) async {
-    tester.view.physicalSize = const Size(320, 568);
+    tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     final secret = AccountSecret(
         Uint8List.fromList([for (var byte = 0; byte < 32; byte++) byte]));
 
+    await tester.pumpWidget(MaterialApp(
+      home: MediaQuery(
+        data: const MediaQueryData(
+          size: Size(360, 640),
+          textScaler: TextScaler.linear(1.0),
+        ),
+        child: WordsPage(secret: secret, deviceName: 'Phone'),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byKey(const ValueKey('word_1'))).width,
+        greaterThan(200));
+    expect(tester.getSize(find.byKey(const ValueKey('word_24'))).height,
+        lessThan(30));
+
+    tester.view.physicalSize = const Size(411, 800);
+    await tester.pumpWidget(MaterialApp(
+      home: MediaQuery(
+        data: const MediaQueryData(
+          size: Size(411, 800),
+          textScaler: TextScaler.linear(1.0),
+        ),
+        child: WordsPage(secret: secret, deviceName: 'Phone'),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.byKey(const ValueKey('word_1'))).dy,
+      tester.getTopLeft(find.byKey(const ValueKey('word_13'))).dy,
+    );
+
+    tester.view.physicalSize = const Size(320, 568);
     await tester.pumpWidget(MaterialApp(
       home: MediaQuery(
         data: const MediaQueryData(
@@ -494,6 +556,11 @@ void main() {
 
     await enter(tester, 'serverAddressField', 'bücher.example.org');
     expect(find.text(t.serverAddressNoUmlauts), findsOneWidget);
+    expect(
+      ServerProblem.serverBusy
+          .localizedText(Uri.parse('https://nikki.example.org')),
+      t.serverBusy(server: 'nikki.example.org'),
+    );
   });
 
   testWidgets(
@@ -521,9 +588,9 @@ void main() {
       FlutterSecureStorage.setMockInitialValues({
         'account': jsonEncode({
           'server': 'https://nikki.example.org',
-          'id': 'a',
+          'id': _accountId,
           'session': _phoneId,
-          'token': 't',
+          'token': _token,
           'deviceName': 'Android phone',
           'secret': base64.encode(Uint8List(32)),
         }),

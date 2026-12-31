@@ -1263,6 +1263,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get serverAddressNoUmlauts =>
       'Addresses with umlauts or special letters are not supported';
 
+  /// en: '{server} is busy. Try again later.'
+  String serverBusy({required Object server}) =>
+      '${server} is busy. Try again later.';
+
   /// en: '{server} could not do that. Try again later.'
   String serverFailed({required Object server}) =>
       '${server} could not do that. Try again later.';
@@ -2082,6 +2086,8 @@ extension on Translations {
       'serverAddressInvalid' => 'Enter an address like nikki.example.org',
       'serverAddressNoUmlauts' =>
         'Addresses with umlauts or special letters are not supported',
+      'serverBusy' => ({required Object server}) =>
+          '${server} is busy. Try again later.',
       'serverFailed' => ({required Object server}) =>
           '${server} could not do that. Try again later.',
       'serverIsNotNikki' => ({required Object server}) =>

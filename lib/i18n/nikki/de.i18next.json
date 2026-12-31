@@ -86,6 +86,7 @@
   "serverAddress": "Adresse des Servers",
   "serverAddressInvalid": "Gib eine Adresse wie nikki.example.org ein",
   "serverAddressNoUmlauts": "Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt",
+  "serverBusy": "{{server}} ist ausgelastet. Versuch es später noch einmal.",
   "serverFailed": "{{server}} konnte das nicht tun. Versuch es später noch einmal.",
   "serverIsNotNikki": "{{server}} ist kein Nikki-Server",
   "serverLearns": "Deine IP-Adresse, wann du dein Konto benutzt und welche Namen du deinen Geräten gibst",

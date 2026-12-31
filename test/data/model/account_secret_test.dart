@@ -78,6 +78,11 @@ void main() {
     expect(AccountSecret.wordsIn('ähead'), ['ähead']);
     expect(AccountSecret.wordsIn('öpen straße'), ['öpen', 'straße']);
     expect(AccountSecret.isWord('ähead'), isFalse);
+    expect(AccountSecret.isWordStart('u'), isTrue);
+    expect(AccountSecret.isWordStart('unaw'), isTrue);
+    expect(AccountSecret.isWordStart('unawre'), isFalse);
+    expect(AccountSecret.isWordStart('ähead'), isFalse);
+    expect(AccountSecret.isWordStart(''), isFalse);
   });
 
   test('wrong words are refused', () {

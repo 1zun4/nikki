@@ -442,12 +442,14 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
     const accountId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
     const sessionId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
-    const token = 'secret-session-token-never-in-backup';
+    const nonce = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+    const token =
+        'secret_session_token_never_in_backup_0123456789abcdefABCDEF_-012';
     final accountProvider = AccountProvider(
       preferences,
       client: MockClient((request) async {
         if (request.url.path == '/nonces') {
-          return http.Response(jsonEncode({'nonce': 'AAAA'}), 201);
+          return http.Response(jsonEncode({'nonce': nonce}), 201);
         }
         return http.Response(
           jsonEncode({
