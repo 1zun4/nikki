@@ -1,0 +1,165 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/notification_service.dart';
+import 'package:mona/ui/views/home/intake_tile.dart';
+import 'package:patrol/patrol.dart';
+
+import 'support/helpers.dart';
+
+/// @agent claude-opus-5-6
+extension on PatrolIntegrationTester {
+  Future<void> tapKey(String key) => this(ValueKey(key)).scrollTo().tap();
+
+  Future<void> type(String key, String text) =>
+      this(ValueKey(key)).scrollTo().enterText(text);
+
+  Future<void> addTime([String key = 'addDoseTile']) async {
+    await tapKey(key);
+    await this('OK').last.tap();
+  }
+
+  Future<void> startSchedule(
+    String name, {
+    String? amount,
+    String? type,
+  }) async {
+    await this(Symbols.add_rounded).tap();
+    await this(const ValueKey('newScheduleName')).enterText(name);
+    await pickCompound('Estradiol');
+    await this(DropdownButtonFormField<AdministrationRoute>).tap();
+    await this('Oral').tap();
+    if (amount == null) {
+      await tapKey('reminderOnlySwitch');
+    } else {
+      await this.type('newScheduleAmount', amount);
+    }
+    await tapKey('newScheduleNext');
+    if (type != null) {
+      await tapKey('schedulingTypePicker');
+      await tapKey(type);
+    }
+  }
+
+  Future<void> save(String name) async {
+    await tapKey('newScheduleSave');
+    await this(ListTile).containing(name).waitUntilVisible();
+  }
+
+  Future<void> goHome() async {
+    await tester.pageBack();
+    await pumpAndSettle();
+    await tester.pageBack();
+    await pumpAndSettle();
+    await this(Symbols.settings_rounded).waitUntilVisible();
+  }
+
+  PatrolFinder tileOf(String name, String text) =>
+      this(IntakeTile).containing(name).containing(find.textContaining(text));
+}
+
+/// @agent claude-opus-5-6
+void main() {
+  patrolTest('each type shows its dose of today on Home', ($) async {
+    await $.launchApp();
+    await $.openSchedules();
+
+    await $.startSchedule('Cycle', amount: '2', type: 'scheduleTypeCycle');
+    await $.type('cycleDaysOn', '5');
+    await $.type('cycleDaysOff', '2');
+    await $.addTime();
+    await $(find.byIcon(AdministrationRoute.oral.icon)).last.scrollTo().tap();
+    await $(const ValueKey('doseAmount')).enterText('0.5');
+    await $(const ValueKey('doseDialogOk')).tap();
+    await $.save('Cycle');
+
+    await $.startSchedule('Blocks', amount: '3', type: 'scheduleTypeBlocks');
+    await $.tapKey('addBlock');
+    await $(FilterChip)
+        .containing(DateFormat.E('en').format(Date.today().toDateTime()))
+        .tap();
+    await $.addTime();
+    await $.tapKey('blockSave');
+    await $.save('Blocks');
+
+    await $.startSchedule('Steps', amount: '4', type: 'scheduleTypeTitration');
+    await $.tapKey('addStep');
+    await $.addTime('addNotificationTile');
+    await $.tapKey('stepSave');
+    await $.tapKey('addStep');
+    await $.type('stepWeek', '5');
+    await $.type('stepAmount', '8');
+    await $.tapKey('stepSave');
+    await $.tapKey('breaksSwitch');
+    await $.type('weeksOn', '12');
+    await $.type('weeksOff', '4');
+    await $.save('Steps');
+
+    await $.startSchedule('Check');
+    await $.addTime('addNotificationTile');
+    await $.save('Check');
+
+    await $.goHome();
+    await $.tileOf('Cycle', '0.5 mg').waitUntilVisible();
+    await $.tileOf('Blocks', '3 mg').scrollTo();
+    await $.tileOf('Steps', '4 mg').scrollTo();
+    await $(IntakeTile).containing('Check').scrollTo();
+    expect($.tileOf('Check', 'mg'), findsNothing);
+
+    await $(find.byTooltip('Enter Cycle as taken')).scrollTo().tap();
+    await $('Undo').waitUntilVisible();
+    final db = await AppDatabase.getInstance().database;
+    final doses = await db.query('medication_intakes');
+    expect(doses.single['takenDose'], '0.5');
+    expect(doses.single['scheduledTime'], isNotNull);
+  });
+
+  patrolTest('a paused schedule leaves Home and the reminders, then returns',
+      ($) async {
+    await $.launchApp();
+    await $.openSchedules();
+    await $.startSchedule('Cycle', amount: '2', type: 'scheduleTypeCycle');
+    await $.type('cycleDaysOn', '3');
+    await $.type('cycleDaysOff', '1');
+    await $.addTime();
+    await $.save('Cycle');
+
+    Future<void> waitForReminders({required bool any}) async {
+      for (var i = 0; i < 40; i++) {
+        final pending = await NotificationService().pendingNotifications();
+        if (pending.isNotEmpty == any) return;
+        await $.pump(const Duration(milliseconds: 250));
+      }
+      fail('reminders: expected any = $any');
+    }
+
+    await waitForReminders(any: true);
+
+    await $(ListTile).containing('Cycle').tap();
+    await $.tapKey('regimen_pause');
+    await $(const ValueKey('changeReason')).enterText('Travel');
+    await $(const ValueKey('confirmChange')).tap();
+    await $(find.textContaining('Paused since')).waitUntilVisible();
+    await $('Travel').scrollTo();
+    await waitForReminders(any: false);
+    await $.tester.pageBack();
+    await $.pumpAndSettle();
+    await $(find.textContaining('Paused since')).waitUntilVisible();
+    await $.goHome();
+    expect($(IntakeTile), findsNothing);
+
+    await $.openSchedules();
+    await $(ListTile).containing('Cycle').tap();
+    await $.tapKey('regimen_resume');
+    await $(const ValueKey('confirmChange')).tap();
+    await $.tester.pageBack();
+    await $.pumpAndSettle();
+    await $.goHome();
+    await $.tileOf('Cycle', '2 mg').waitUntilVisible();
+    await waitForReminders(any: true);
+  });
+}
