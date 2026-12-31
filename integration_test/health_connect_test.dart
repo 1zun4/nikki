@@ -76,6 +76,7 @@ void main() {
     await $.tester.pageBack();
     await $.pumpAndSettle();
 
+    await $(Symbols.home_rounded).tap();
     await $.openLinkedApps();
     await $(const ValueKey('health_connectSync')).scrollTo().tap();
     await $(RegExp('^Last sync')).waitUntilVisible();
