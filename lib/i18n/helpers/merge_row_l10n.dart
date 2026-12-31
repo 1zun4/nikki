@@ -116,10 +116,11 @@ final List<MergeTableDisplay> mergeTables = [
     },
     columnLabels: _mealLabels,
     formatValue: (column, row, format) => switch ((column, row[column])) {
-      ('nutrients', _) => null,
-      (_, final num value) =>
+      ('name' || 'amount', null) => t.none,
+      ('amount', final num value) =>
         formatTrimmedDecimal(value.toDouble(), format.locale),
-      (_, final value) => value == null ? t.none : '$value',
+      ('name', final value) => '$value',
+      _ => null,
     },
   ),
 ];
@@ -318,6 +319,16 @@ final _mealLabels = <String, String Function()>{
   'name': () => t.name,
   'amount': () => t.amount,
   'nutrients': () => t.nutrients,
+  for (final column in [
+    'time',
+    'daytime',
+    'food',
+    'producer',
+    'unit',
+    'serving',
+    'servingQuantity',
+  ])
+    column: () => t.meal,
 };
 
 final _monaLabels = <String, String Function()>{

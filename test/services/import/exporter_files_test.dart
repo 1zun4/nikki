@@ -4,7 +4,11 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/i18n/helpers/merge_row_l10n.dart';
+import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/import/exporter_files.dart';
 import 'package:mona/services/import/measurements_csv.dart';
@@ -134,6 +138,46 @@ void main() {
     ]);
   });
 
+  test('two exports in one zip store what they share once', () async {
+    const untold = '2026-06-03,2026-06-03 08:00:00,snack,,,Apple,,product,1,'
+        'piece,1,,50,\n';
+    final files = {
+      'readings.csv': _readings,
+      'daily_summary.csv': _totals,
+      'nutrition_log.csv': '$_log$untold$untold',
+      'meal_summary.csv': _meals,
+    };
+    final once = await read(zip(files));
+    final twice = await read(zip({
+      for (final month in ['may', 'june'])
+        for (final MapEntry(:key, :value) in files.entries)
+          '$month/$key': key == 'nutrition_log.csv' ? _log : value,
+      'nutrition_log.csv': files['nutrition_log.csv']!,
+    }));
+    expect([for (final row in twice!.rows) (row.table, row.key)],
+        unorderedEquals([for (final row in once!.rows) (row.table, row.key)]));
+    expect(once.rows.where((it) => it.values['name'] == 'Apple'), hasLength(2));
+  });
+
+  test('a file that unpacks to more than 50 MiB is refused', () async {
+    final file = zip({'readings.csv': ' ' * (50 * 1024 * 1024 + 1)});
+    await expectLater(read(file), throwsFormatException);
+  });
+
+  test('a changed meal names no raw columns', () async {
+    await initializeDateFormatting('en');
+    await import(bytes(_log));
+    final incoming = (await read(bytes(_log
+        .replaceFirst('08:00:00,breakfast', '09:00:00,lunch')
+        .replaceFirst(
+            'Mill,product,50,gram,50', 'Other,product,60,slice,2'))))!;
+    final merge = await Merge.prepare(db, source.id, incoming.rows,
+        onlyMissingDays: true);
+    final row = merge.rows.singleWhere((it) => it.state == MergeState.changed);
+    expect(row.localizedChange(DateFormat.yMMMd('en')).split('\n'),
+        unorderedEquals([t.meal, '${t.amount}: 50 → 60']));
+  });
+
   test('single files work, in any order, and twice changes nothing', () async {
     for (final file in [_totals, _log, _readings, _meals]) {
       await import(bytes(file));
@@ -175,6 +219,25 @@ void main() {
     final again = await import(bytes(_readings));
     expect(again.rows, isEmpty);
     expect(await measured(), hasLength(2));
+  });
+
+  test('a weigh-in corrected after the import stays corrected', () async {
+    final fake = await FakeApps.start();
+    addTearDown(fake.stop);
+    await import(bytes(_readings.replaceFirst('74.1', '174.1')));
+    final wrong =
+        (await db.measurements()).values.firstWhere((m) => m.value == 174.1);
+    await db.measurementRepository
+        .update(wrong.copyWith(value: 74.1, source: 'manual'), wrong.id);
+    fake.weighIns = [weighIn(DateTime.utc(2026, 6, 3, 5), 174.1)];
+    final miFit =
+        MiFit(account: fake.address, login: fake.address, data: fake.address);
+    final tokens = Tokens((await miFit.signIn('me', fake.password,
+        askCode: (_, {required again}) async => null))!);
+    await withClock(Clock.fixed(DateTime(2026, 6, 4)),
+        () => miFit.sync(tokens, FetchedDays(db, 'scale')));
+    expect((await measured()).where((it) => it.$1.startsWith('2026-06-03')),
+        [('2026-06-03 07:00', 'weight', 74.1, 'manual')]);
   });
 
   test('reads what a spreadsheet saved with decimal commas', () async {

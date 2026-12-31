@@ -174,7 +174,8 @@ class _Reading {
         in _scaleColumns.entries) {
       if (sieve.positive(_number(cells[column]), max: max) case final value?) {
         _addMeasurement(time, kind, value, unit,
-            source: 'scale', key: '${cells['time']}/${kind.dbName}');
+            source: 'scale',
+            key: '${time.millisecondsSinceEpoch ~/ 1000}/${kind.dbName}');
       }
     }
     _note(cells, {'time', ..._scaleColumns.keys});
@@ -216,6 +217,10 @@ class _Reading {
       _loggedDays.add(day);
     }
     final daytime = cells['meal'] ?? '';
+    final id = isSummary ? daytime : cells['entry_id'];
+    final key = '$day/${id ?? daytime}';
+    final number = _timesRead('nikki_meals', key);
+    if (id != null && number > 1) return;
     final isRecipe = cells['type'] == 'recipe_portion';
     final meal = Meal(
       day: day,
@@ -237,8 +242,7 @@ class _Reading {
             column: value,
       },
       source: 'yazio',
-      key: _unique('nikki_meals',
-          '$day/${isSummary ? daytime : cells['entry_id'] ?? daytime}'),
+      key: number == 1 ? key : '$key#$number',
     );
     rows.add(
         IncomingRow(table: 'nikki_meals', key: meal.key, values: meal.toMap()));
@@ -262,7 +266,7 @@ class _Reading {
   void _addMeasurement(
       DateTime time, MeasurementKind kind, double value, String unit,
       {required String source, required String key}) {
-    final unique = _unique('nikki_measurements', key);
+    if (_timesRead('nikki_measurements', key) > 1) return;
     final row = Measurement(
       id: 0,
       time: time,
@@ -270,20 +274,17 @@ class _Reading {
       value: value,
       unit: unit,
       source: source,
-      key: unique,
+      key: key,
     ).toMap()
       ..remove('id');
-    rows.add(
-        IncomingRow(table: 'nikki_measurements', key: unique, values: row));
+    rows.add(IncomingRow(table: 'nikki_measurements', key: key, values: row));
   }
 
   Object? _number(String? cell) =>
       cell == null ? null : decimalNumber(cell) ?? cell;
 
-  String _unique(String table, String key) {
-    final count = _keys.update((table, key), (it) => it + 1, ifAbsent: () => 1);
-    return count == 1 ? key : '$key#$count';
-  }
+  int _timesRead(String table, String key) =>
+      _keys.update((table, key), (it) => it + 1, ifAbsent: () => 1);
 
   void _note(Map<String, String> cells, Set<String> known) {
     for (final column in cells.keys) {
