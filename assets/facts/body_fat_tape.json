@@ -7,31 +7,19 @@
     {
       "id": "navy_body_fat_men",
       "text": {
-        "en": "The US Navy men's formula uses height, neck and waist at the navel in cm to estimate body density (-0.19077 × log10(waist - neck) + 0.15456 × log10(height) + 1.0324), then converts it to body fat via Siri's formula 100 × (4.95 / density - 4.50). It was built on 602 male US Navy personnel aged 18 to 56 against underwater weighing, with a standard error of 3.52 percentage points (2.70 in 100 other Navy men). A later US military reformulation in inches predicts body fat directly with a standard error of 3.52 percentage points in 594 of those men.",
-        "de": "Die US-Navy-Formel für Männer berechnet aus Körpergröße, Halsumfang und Bauchumfang auf Bauchnabelhöhe in cm die Körperdichte (-0,19077 × log10(Bauch - Hals) + 0,15456 × log10(Größe) + 1,0324) und rechnet sie mit Siris Formel 100 × (4,95 / Dichte - 4,50) in Körperfett um. Sie entstand an 602 männlichen US-Navy-Angehörigen zwischen 18 und 56 Jahren gegen Unterwasserwiegen mit einem Standardfehler von 3,52 Prozentpunkten (2,70 bei 100 weiteren Navy-Männern). Eine spätere Umformung des US-Militärs in Zoll schätzt das Körperfett direkt mit einem Standardfehler von 3,52 Prozentpunkten bei 594 dieser Männer."
+        "en": "The US Navy's tape formula for men uses height, neck and waist at the navel. In the men it was made with, its standard error was 3.52 percentage points, compared with weighing under water.",
+        "de": "Die Maßband-Formel der US-Marine für Männer nutzt Größe, Hals und Bauch auf Höhe des Nabels. Bei den Männern, mit denen sie entstand, lag der Standardfehler bei 3,52 Prozentpunkten, verglichen mit Wiegen unter Wasser."
       },
       "sources": [
         {
           "kind": "report",
           "name": "NHRC 84-11 (Hodgdon & Beckett)",
           "who": {
-            "en": "602 male US Navy personnel aged 18 to 56; cross-checked in 100 Navy men",
-            "de": "602 männliche US-Navy-Angehörige zwischen 18 und 56 Jahren; gegengeprüft an 100 Navy-Männern"
+            "en": "602 men of the US Navy",
+            "de": "602 Männer der US-Marine"
           },
           "url": "https://archive.org/details/DTIC_ADA143890",
-          "quote": "The subjects in this study were 602 male naval personnel, aged 18 to 56 years. […] Abdomen II: At the level of the umbilicus […] The best model determined from multiple regression involving body circumferences and height measured in cm is: BODY DENSITY = -[0.19077 X LOG10(ABDOMEN II CIRC. - NECK CIRC.)] + [0.15456 X LOG10(HEIGHT)] + 1.0324 […] The multiple correlation coefficient between BD predicted from this equation and from BD based upon underwater weighing was 0.90. The standard error of measurement was 0.00791 g/cc, equivalent to a standard error of 3.52% fat units. […] Sample size 100 […] Std. err. of meas. 2.70 […] %BF = 100[(4.95/Body Density)-4.50]; Siri, 1961.",
-          "checkedBy": "hand",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "report",
-          "name": "NHRC 99-2B (Hodgdon & Friedl)",
-          "who": {
-            "en": "594 men from the original Navy sample",
-            "de": "594 Männer aus der ursprünglichen Navy-Stichprobe"
-          },
-          "url": "https://archive.org/details/DTIC_ADA370158",
-          "quote": "Prior to inclusion in the DoDI, it was requested that the form of the Navy equations be changed from prediction of body density (the form that was originally developed) to prediction of percent body fat. Additionally, it was requested that the equations be expressed in English, rather than metric units (inches rather than centimeters). […] Males: (n = 594 vs. 602 in the original development) % body fat = 86.010 x log10(abdomen II - neck) - 70.041 x log10(height) + 36.76 (R = 0.903, SEE = 3.52 % fat)",
+          "quote": "The subjects in this study were 602 male naval personnel […] Abdomen II: At the level of the umbilicus […] BODY DENSITY = -[.19077 X LOG10(ABDOMEN II CIRC. - NECK CIRC.)] + [.15456 X LOG10(HEIGHT)] + 1.0324 […] between BD predicted from this equation and from BD based upon underwater weighing was 0.90. The standard error of measurement was 0.00791 g/cc, equivalent to a standard error of 3.52% fat units.",
           "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
@@ -40,31 +28,19 @@
     {
       "id": "navy_body_fat_women",
       "text": {
-        "en": "The US Navy women's formula uses height, neck, hip and the narrowest waist circumference in cm to estimate body density (-0.35004 × log10(waist + hip - neck) + 0.22100 × log10(height) + 1.29579), converted with Siri's formula 100 × (4.95 / density - 4.50). It was built on 214 female US Navy personnel aged 18 to 44 against underwater weighing, with a standard error of 3.72 percentage points (4.04 in 80 other Navy women and 4.36 in 66 Canadian Forces women). The later inch reformulation directly predicts body fat with a standard error of 3.61 percentage points in 202 of those women.",
-        "de": "Die US-Navy-Formel für Frauen berechnet aus Körpergröße, Hals-, Hüft- und schmalstem Taillenumfang in cm die Körperdichte (-0,35004 × log10(Taille + Hüfte - Hals) + 0,22100 × log10(Größe) + 1,29579) und rechnet sie mit Siris Formel 100 × (4,95 / Dichte - 4,50) in Körperfett um. Sie entstand an 214 weiblichen US-Navy-Angehörigen zwischen 18 und 44 Jahren gegen Unterwasserwiegen mit einem Standardfehler von 3,72 Prozentpunkten (4,04 bei 80 weiteren Navy-Frauen und 4,36 bei 66 Soldatinnen der kanadischen Streitkräfte). Die spätere Umformung in Zoll schätzt das Körperfett direkt mit einem Standardfehler von 3,61 Prozentpunkten bei 202 dieser Frauen."
+        "en": "The US Navy's tape formula for women uses height, neck, hips and the narrowest part of the waist. In the women it was made with, its standard error was 3.72 percentage points, compared with weighing under water.",
+        "de": "Die Maßband-Formel der US-Marine für Frauen nutzt Größe, Hals, Hüfte und die schmalste Stelle der Taille. Bei den Frauen, mit denen sie entstand, lag der Standardfehler bei 3,72 Prozentpunkten, verglichen mit Wiegen unter Wasser."
       },
       "sources": [
         {
           "kind": "report",
           "name": "NHRC 84-29 (Hodgdon & Beckett)",
           "who": {
-            "en": "214 female US Navy personnel aged 18 to 44; cross-checked in 80 Navy and 66 Canadian Forces women",
-            "de": "214 weibliche US-Navy-Angehörige zwischen 18 und 44 Jahren; gegengeprüft an 80 Navy-Frauen und 66 Soldatinnen aus Kanada"
+            "en": "214 women of the US Navy",
+            "de": "214 Frauen der US-Marine"
           },
           "url": "https://archive.org/details/DTIC_ADA146456",
-          "quote": "The subjects in this study were 214 female naval personnel, aged 18 to 44 years (mean 26.5). […] Abdomen I: At the level of minimal abdominal width […] The best model determined from multiple regression involving body circumferences and height measured in cm is: BODY DENSITY = -[0.35004 X LOG10(ABDOMEN I + HIP - NECK)] + [0.22100 X LOG10(HEIGHT)] + 1.29579 […] The multiple correlation coefficient between BD predicted from this equation and from BD based upon underwater weighing was 0.85. The standard error of measurement was 0.00796 g/cc, equivalent to a standard error of 3.72 %BF units. […] Sample size 66 80 […] Std. err. of meas. 4.36 4.04 […] %BF = 100[(4.95/Body Density)-4.50]",
-          "checkedBy": "hand",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "report",
-          "name": "NHRC 99-2B (Hodgdon & Friedl)",
-          "who": {
-            "en": "202 women from the original Navy sample",
-            "de": "202 Frauen aus der ursprünglichen Navy-Stichprobe"
-          },
-          "url": "https://archive.org/details/DTIC_ADA370158",
-          "quote": "Females: (n = 202 vs. 206 in the original development) % body fat = 163.205 x log10(abdomen I + hip - neck) - 97.684 x log10(height) - 78.387 (R = 0.856, SEE = 3.61 % fat)",
+          "quote": "The subjects in this study were 214 female naval personnel […] Abdomen I: At the level of minimal abdominal width […] BODY DENSITY = -[.35004 X LOG10(ABDOMEN I + HIP - NECK)] + [.22100 X LOG10(HEIGHT)] + 1.29579 […] between BD predicted from this equation and from BD based upon underwater weighing was 0.85. The standard error of measurement was 0.00796 g/cc, equivalent to a standard error of 3.72 %BF units.",
           "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
@@ -73,57 +49,43 @@
     {
       "id": "navy_body_fat_later_studies",
       "text": {
-        "en": "In later studies against DXA, the tape formula differed more from measured body fat than in the original Navy samples. In 1,904 US Army soldiers it averaged 5.88 percentage points off in men and 4.39 in women; in 430 male and 179 female US Marines it underestimated men by 2.6 (up to age 30) and 2.5 percentage points (over 30) and overestimated women by 2.3 and 1.3 percentage points, overestimating lean people and underestimating higher body fat. In 62 military clinic adults, individual errors in women spanned -14.24 to 10.8 percentage points, and in 31 college men total error against a three-compartment model was 5.2 percentage points.",
-        "de": "In neueren Vergleichen mit DXA wich die Maßbandformel stärker vom gemessenen Körperfett ab als in den ursprünglichen Navy-Stichproben. Bei 1.904 US-Soldatinnen und -Soldaten lag sie im Mittel um 5,88 Prozentpunkte bei Männern und 4,39 bei Frauen daneben; bei 430 männlichen und 179 weiblichen US-Marines unterschätzte sie Männer um 2,6 (bis 30 Jahre) und 2,5 Prozentpunkte (über 30) und überschätzte Frauen um 2,3 und 1,3 Prozentpunkte, wobei sie schlanke Menschen über- und höhere Fettanteile unterschätzte. Bei 62 Erwachsenen in einer Militärklinik reichten einzelne Abweichungen bei Frauen von -14,24 bis 10,8 Prozentpunkten, und bei 31 Studenten lag der Gesamtfehler gegen ein Drei-Kompartiment-Modell bei 5,2 Prozentpunkten."
+        "en": "Compared with a DXA scan, the tape formula put male US soldiers 4.79 percentage points too low on average, and female soldiers 1.69.",
+        "de": "Verglichen mit einem DXA-Scan lag die Maßband-Formel bei US-Soldaten im Mittel 4,79 Prozentpunkte zu niedrig, bei Soldatinnen 1,69."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "1,904 active-duty US Army soldiers, including 643 women",
-            "de": "1.904 aktive US-Soldatinnen und -Soldaten, davon 643 Frauen"
+            "en": "1,904 US soldiers",
+            "de": "1.904 US-Soldatinnen und -Soldaten"
           },
           "pmid": "40016560",
           "doi": "10.1038/s41366-024-01701-5",
-          "quote": "Participants were 1904 active-duty Soldiers (643 F) representing Army demographics sex, race/ethnicity (R/E), and age. […] BF was determined by dual-energy x-ray absorptiometry (%BFDXA), bioelectrical impedance analysis (%BFBIA), and CBE using 3-site (Hodgdon, %BFHE) and 1-site (Taylor-McClung, %BFTM) equations. […] Mean differences from %BFDXA by sex (M;F) were lower when measured by %BFTM (4.38; 4.59) compared to %BFHE (5.88; 4.39).",
-          "checkedBy": "pubMed",
+          "quote": "Participants were 1904 active-duty Soldiers (643 F) […] BF was determined by dual-energy x-ray absorptiometry (%BFDXA) […] and CBE using 3-site (Hodgdon, %BFHE) […] the average measurement error in %BF or bias (95% CI) varied by sex for %BFHE with females experiencing on average −1.69% (95% CI: −9.69, 6.25%) error and males experiencing −4.79% (95% CI: −11.50, 1.89%) error",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
-        },
+        }
+      ],
+      "disagreeing": [
         {
-          "kind": "study",
-          "who": {
-            "en": "430 male and 179 female US Marines aged 18 to 57",
-            "de": "430 männliche und 179 weibliche US-Marines zwischen 18 und 57 Jahren"
+          "text": {
+            "en": "It put men 2.5 to 2.6 points too low, but women 1.3 to 2.3 points too high. Lean people came out too high, people with more fat too low.",
+            "de": "Sie lag bei Männern 2,5 bis 2,6 Punkte zu niedrig, bei Frauen aber 1,3 bis 2,3 Punkte zu hoch. Schlanke kamen zu hoch heraus, Menschen mit mehr Fett zu niedrig."
           },
-          "pmid": "35432005",
-          "doi": "10.3389/fphys.2022.868627",
-          "quote": "Fit healthy US Marines (430 men, 179 women; 18-57 years) were assessed for body composition by DXA (iDXA, GE Lunar), anthropometry, and BIA (Quantum IV, RJL Systems). Results: Compared to DXA %BF, male AC %BF underestimated for both ≤30 and >30 years age groups (bias, -2.6 ± 3.7 and -2.5 ± 3.7%); while female AC %BF overestimated for both ≤30 and >30 years age groups (2.3 ± 4.3 and 1.3 ± 4.8%). On an individual basis, lean men and women were overestimated and higher %BF individuals were underestimated.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "62 adults (25 men, 37 women)",
-            "de": "62 Erwachsene (25 Männer, 37 Frauen)"
-          },
-          "pmid": "39292528",
-          "doi": "10.1093/milmed/usae439",
-          "quote": "A total of 62 participants from the military healthcare system (n = 25 males, 38.8 ± 11.4 years, n = 37 females 43.7 ± 15.95 years) were measured in an outpatient clinic setting. […] Bland-Altman analysis confirmed an overall mean bias of -1.72% CM vs. DEXA in females, indicating the tendency of CM to underestimate BF% compared to DEXA limits of agreement from -14.24 to 10.8.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "31 college-age white men",
-            "de": "31 weiße Männer im Studentenalter"
-          },
-          "pmid": "18426582",
-          "doi": "10.1186/1476-5918-7-7",
-          "quote": "Thirty-one Caucasian men (22.5 +/- 2.7 yrs; 175.6 +/- 6.3 cm; 76.4 +/- 10.3 kg) had their %fat estimated by […] four circumference-based military equations [Marine Corps (MC), Navy and Air Force (NAF), Army (A), and Friedl] […] All circumference-based military equations (MC = 4.7% fat, NAF = 5.2% fat, A = 4.7% fat, Friedl = 4.7% fat) along with NIR (NIR = 5.1% fat) produced an unacceptable total error (TE).",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "430 men and 179 women of the US Marines",
+                "de": "430 Männer und 179 Frauen der US-Marines"
+              },
+              "pmid": "35432005",
+              "doi": "10.3389/fphys.2022.868627",
+              "quote": "Fit healthy US Marines (430 men, 179 women; 18-57 years) were assessed for body composition by DXA (iDXA, GE Lunar), anthropometry […] Compared to DXA %BF, male AC %BF underestimated for both ≤30 and >30 years age groups (bias, -2.6 ± 3.7 and -2.5 ± 3.7%); while female AC %BF overestimated for both ≤30 and >30 years age groups (2.3 ± 4.3 and 1.3 ± 4.8%). On an individual basis, lean men and women were overestimated and higher %BF individuals were underestimated.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
         }
       ]
     }

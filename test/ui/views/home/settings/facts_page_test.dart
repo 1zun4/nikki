@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 void main() {
   tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
   Future<void> show(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 80000);
+    tester.view.physicalSize = const Size(1080, 9000);
     addTearDown(tester.view.reset);
     addTearDown(rootBundle.clear);
     await tester.pumpWidget(ChangeNotifierProvider(
@@ -37,6 +37,20 @@ void main() {
 
     final provider =
         tester.element(find.byType(FactsPage)).read<FactProvider>();
+    final listFinder = find.byType(ListView);
+    final list = tester.widget<ListView>(listFinder);
+    final delegate = list.childrenDelegate as SliverChildBuilderDelegate;
+    final context = tester.element(listFinder);
+    final items = [
+      for (var i = 0; i < delegate.estimatedChildCount!; i++)
+        delegate.builder(context, i)!,
+    ];
+
+    await tester.pumpWidget(MaterialApp(
+      home:
+          Scaffold(body: SingleChildScrollView(child: Column(children: items))),
+    ));
+
     expect(
       facts(tester),
       unorderedEquals([
@@ -44,8 +58,15 @@ void main() {
           for (final fact in topic.facts) fact.id,
       ]),
     );
-    expect(tester.getTopLeft(find.text('Biotin and blood tests')).dy,
-        lessThan(tester.getTopLeft(find.text('Vitamin D3')).dy));
+    final expectedTitles = [
+      for (final topic in provider.topics) topic.title.en,
+    ]..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    for (var i = 1; i < expectedTitles.length; i++) {
+      expect(
+        tester.getTopLeft(find.text(expectedTitles[i - 1])).dy,
+        lessThan(tester.getTopLeft(find.text(expectedTitles[i])).dy),
+      );
+    }
   });
 
   testWidgets('finds facts by words, topic and source', (tester) async {
@@ -73,8 +94,14 @@ void main() {
     await search(tester, '23427007');
     expect(facts(tester), ['vitamin_d3_fat_peak', 'vitamin_d3_fat_25_oh_d']);
 
+    await search(tester, 'BMI');
+    expect(facts(tester),
+        containsAll(['bmi_who_classes', 'bmi_body_fat_accuracy']));
+
     await search(tester, '');
-    expect(facts(tester).length, greaterThan(10));
+    final list = tester.widget<ListView>(find.byType(ListView));
+    final delegate = list.childrenDelegate as SliverChildBuilderDelegate;
+    expect(delegate.estimatedChildCount, greaterThan(5));
   });
 
   testWidgets('finds English terms when the app speaks German', (tester) async {

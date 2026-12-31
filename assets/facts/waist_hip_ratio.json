@@ -7,68 +7,48 @@
     {
       "id": "whr_measurement",
       "text": {
-        "en": "In the WHO STEPS protocol, waist circumference is measured directly on the skin at the midpoint between the lowest palpable rib and the top of the hip bone, at the end of a normal breath out, with feet together and arms relaxed. Hip circumference is measured at the widest point over the buttocks, with the tape level and snug without pressing into the skin.",
-        "de": "Nach dem WHO-STEPS-Protokoll misst du den Taillenumfang direkt auf der Haut in der Mitte zwischen der untersten tastbaren Rippe und dem oberen Rand des Hüftknochens, am Ende eines normalen Ausatmens, mit geschlossenen Füßen und lockeren Armen. Den Hüftumfang misst du an der breitesten Stelle über dem Gesäß, mit waagerechtem, anliegendem Band ohne die Haut einzudrücken."
+        "en": "The WHO measures the waist halfway between the lowest rib and the top of the hip bone, after breathing out, and the hips at the widest point of the buttocks.",
+        "de": "Die WHO misst die Taille in der Mitte zwischen der untersten Rippe und dem oberen Rand des Hüftknochens, nach dem Ausatmen, und die Hüfte an der breitesten Stelle des Gesäßes."
       },
       "sources": [
         {
           "kind": "guideline",
           "name": "WHO STEPS",
           "url": "https://cdn.who.int/media/docs/default-source/ncds/ncd-surveillance/steps/part3-section5.pdf",
-          "quote": "This measurement should be taken without clothing, that is, directly over the skin. […] at the end of a normal expiration; with the arms relaxed at the sides; at the midpoint between the lower margin of the last palpable rib and the top of the iliac crest (hip bone). […] stand with their feet together with weight evenly distributed across both feet […] making sure to keep the measuring tape snug but not tight enough to cause compression of the skin. […] Position the measuring tape around the maximum circumference of the buttocks. […] Check that the tape position is horizontal all around the body and snug without constricting.",
+          "quote": "This measurement should be taken: at the end of a normal expiration; […] at the midpoint between the lower margin of the last palpable rib and the top of the iliac crest (hip bone). […] at the maximum circumference over the buttocks.",
           "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "whr_who_cutoffs_origin",
+      "id": "whr_who_definition",
       "text": {
-        "en": "WHO's report cites cut-offs for abdominal fat accumulation at a waist-to-hip ratio above 1.0 in men and above 0.85 in women, and waist levels from 94 and 102 cm in men and 80 and 88 cm in women. Those waist levels came from a random Dutch sample of 2,183 men and 2,698 women aged 20 to 59, where they matched a BMI of at least 25 and a ratio of at least 0.95 in men or 0.80 in women. A WHO expert review notes that current cut-offs come mainly from European-derived populations.",
-        "de": "Der WHO-Bericht nennt Grenzwerte für bauchbetonte Fettverteilung bei einem Taille-Hüft-Verhältnis über 1,0 bei Männern und über 0,85 bei Frauen sowie Taillenwerte ab 94 und 102 cm bei Männern und 80 und 88 cm bei Frauen. Diese Taillenwerte stammen aus einer niederländischen Zufallsstichprobe von 2.183 Männern und 2.698 Frauen zwischen 20 und 59 Jahren, in der sie einem BMI ab 25 und einem Verhältnis ab 0,95 bei Männern oder 0,80 bei Frauen entsprachen. Eine WHO-Übersichtsarbeit hält fest, dass gängige Grenzwerte vorwiegend aus europäischstämmigen Bevölkerungsgruppen stammen."
+        "en": "A WHO report of 1999 counts a ratio above 0.90 in men and above 0.85 in women as abdominal obesity. WHO experts wrote later that a higher ratio goes along with more disease, and that most of the data come from people of European descent.",
+        "de": "Ein WHO-Bericht von 1999 zählt ein Verhältnis über 0,90 bei Männern und über 0,85 bei Frauen als bauchbetonte Adipositas. WHO-Fachleute schrieben später, dass ein höheres Verhältnis mit mehr Krankheiten einhergeht und die meisten Daten von Menschen europäischer Herkunft stammen."
       },
       "sources": [
         {
           "kind": "report",
-          "name": "WHO (TRS 894)",
-          "pmid": "11234459",
-          "quote": "a high WHR (WHR >1.0 in men and >0.85 in women) indicates abdominal fat accumulation […] Increased ≥94 ≥80 […] Substantially increased ≥102 ≥88 […] The sex-specific waist circumferences given in Table 2.2 denote enhanced relative risk for a random sample from the Netherlands of 2183 men and 2698 women aged 20-59 years",
+          "name": "WHO (2008 consultation)",
+          "url": "https://www.who.int/publications/i/item/9789241501491",
+          "quote": "An increase in both of these indices is associated with increased disease risk, and this association is evident in diverse populations, although most of the data were derived from populations of European descent. […] Recommendations about abdominal obesity and waist circumference have been made as one of the components of metabolic syndrome in a report on diabetes mellitus (WHO, 1999) […] Abdominal obesity is further defined as waist–hip ratio above 0.90 for males and above 0.85 for females",
           "checkedBy": "hand",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "2,183 men and 2,698 women aged 20 to 59 in the Netherlands",
-            "de": "2.183 Männer und 2.698 Frauen zwischen 20 und 59 Jahren in den Niederlanden"
-          },
-          "pmid": "8520275",
-          "doi": "10.1136/bmj.311.7017.1401",
-          "quote": "2183 men and 2698 women aged 20-59 years selected at random from the civil registry of Amsterdam and Maastricht. […] A waist circumference exceeding 94 cm in men and 80 cm in women correctly identified subjects with body mass index of > or = 25 and waist to hip ratios > or = 0.95 in men and > or = 0.80 in women with a sensitivity and specificity of > or = 96%.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "review",
-          "pmid": "19672278",
-          "doi": "10.1038/ejcn.2009.70",
-          "quote": "Current waist circumference (WC) and waist-to-hip ratio (WHR) cutoffs have been identified from studies of predominantly European-derived populations. However, these cutoffs may not be appropriate for other ethnic groups.",
-          "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
       ],
       "disagreeing": [
         {
           "text": {
-            "en": "Across 28 studies in adults aged 18 to 74, optimal waist-to-hip cut-offs for diabetes differed by group: 0.95 in White men and 0.83 to 0.85 in White women outside the US and UK, against 0.90 in Asian men and 0.79 to 0.85 in Asian women. The authors conclude that no single cut-off fits worldwide.",
-            "de": "Über 28 Studien mit Erwachsenen zwischen 18 und 74 Jahren unterschieden sich die günstigsten Grenzwerte für Diabetes je nach Gruppe: 0,95 bei weißen Männern und 0,83 bis 0,85 bei weißen Frauen außerhalb der USA und des Vereinigten Königreichs, gegenüber 0,90 bei asiatischen Männern und 0,79 bis 0,85 bei asiatischen Frauen. Die Autorinnen und Autoren folgern, dass kein einzelner Grenzwert weltweit passt."
+            "en": "A review of 28 studies found different best limits in different groups. It says that no single one fits the whole world.",
+            "de": "Eine Übersicht über 28 Studien fand in verschiedenen Gruppen verschiedene beste Grenzen. Sie sagt, dass keine einzelne für die ganze Welt passt."
           },
           "sources": [
             {
               "kind": "review",
               "who": {
-                "en": "28 studies, adults aged 18 to 74",
-                "de": "28 Studien, Erwachsene zwischen 18 und 74 Jahren"
+                "en": "28 studies",
+                "de": "28 Studien"
               },
               "pmid": "19690576",
               "doi": "10.1038/ejcn.2009.92",

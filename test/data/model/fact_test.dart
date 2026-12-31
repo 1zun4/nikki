@@ -210,6 +210,21 @@ void main() {
       }
     });
 
+    test('no English text is longer than 330 characters', () {
+      for (final Statement(:text) in statements) {
+        expect(text.en.length, lessThanOrEqualTo(330), reason: text.en);
+        expect(text.de.length, lessThanOrEqualTo(360), reason: text.de);
+      }
+    });
+
+    test('matches number words without matching bare "one" or adjacent numbers',
+        () {
+      expect(_quotedNumbers('one of three meal groups'), isNot(contains(1)));
+      expect(_quotedNumbers('after one year'), contains(1));
+      expect(_quotedNumbers('in 2020 100 adults'), [2020, 100]);
+      expect(_quotedNumbers('31 968 patients'), [31968]);
+    });
+
     test('every number stands in a quote', () {
       for (final Statement(:text, :sources) in statements) {
         final quoted = {
@@ -267,13 +282,10 @@ void _expectOnlyKeys(
 }
 
 const _words = {
-  'one hundred and thirty': 130,
   'seventy-three': 73,
   'sixty-two': 62,
   'thirty-seven': 37,
-  'thirty-one': 31,
   'twenty-eight': 28,
-  'twenty-four': 24,
   'fifteen': 15,
   'fourteen': 14,
   'eight': 8,
@@ -282,7 +294,7 @@ const _words = {
   'four': 4,
   'three': 3,
   'two': 2,
-  'one': 1,
+  'one year': 1,
 };
 
 /// @agent claude-opus-5-6
@@ -292,7 +304,7 @@ List<num> _quotedNumbers(String quote) => _numbers(quote
     .replaceAllMapped(RegExp('\\b(${_words.keys.join('|')})\\b'),
         (match) => '${_words[match[0]]}')
     .replaceAll('·', '.')
-    .replaceAllMapped(RegExp(r'(?<=\d) (?=\d{3}\b)'), (_) => '')
+    .replaceAllMapped(RegExp(r'(?<=\b\d{1,3}) (?=\d{3}\b)'), (_) => '')
     .replaceAll('₃', '3'));
 
 /// @agent claude-opus-5-6

@@ -93,8 +93,8 @@
     {
       "id": "hormones_waist_hip",
       "text": {
-        "en": "After 1 year of hormone therapy in a multicentre study, hip circumference increased by 3.2 cm and waist-to-hip ratio fell by 0.03 in trans women. In trans men, hip circumference fell by 1.9 cm and waist-to-hip ratio rose by 0.01.",
-        "de": "Nach 1 Jahr Hormontherapie nahm in einer multizentrischen Studie bei trans Frauen der Hüftumfang um 3,2 cm zu und das Taille-Hüft-Verhältnis um 0,03 ab. Bei trans Männern nahm der Hüftumfang um 1,9 cm ab und das Taille-Hüft-Verhältnis um 0,01 zu."
+        "en": "After 1 year of hormone therapy, the hips of trans women measured 3.2 cm more, and their ratio of waist to hips was 0.03 lower. The hips of trans men measured 1.9 cm less, and their ratio was 0.01 higher.",
+        "de": "Nach 1 Jahr Hormontherapie maßen die Hüften von trans Frauen 3,2 cm mehr, und ihr Verhältnis von Taille zu Hüfte war 0,03 niedriger. Die Hüften von trans Männern maßen 1,9 cm weniger, und ihr Verhältnis war 0,01 höher."
       },
       "sources": [
         {
@@ -109,35 +109,13 @@
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
-      ],
-      "disagreeing": [
-        {
-          "text": {
-            "en": "Across 28 pooled studies, no statistically significant change in waist circumference alone was found in either group; the certainty of evidence was rated low to very low.",
-            "de": "Über 28 zusammengefasste Studien fand sich beim Taillenumfang allein in keiner Gruppe eine statistisch signifikante Veränderung; die Vertrauenswürdigkeit wurde als niedrig bis sehr niedrig eingestuft."
-          },
-          "sources": [
-            {
-              "kind": "review",
-              "who": {
-                "en": "28 studies in all, with trans women and trans men",
-                "de": "insgesamt 28 Studien, mit trans Frauen und trans Männern"
-              },
-              "pmid": "40569560",
-              "doi": "10.1007/s11154-025-09985-2",
-              "quote": "28 were included in the meta-analysis. […] No significant changes in WC were observed in either group. According to the GRADE assessment, the certainty of evidence was moderate for BMI and low to very low for changes in waist circumference, lean mass, and fat mass.",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
-        }
       ]
     },
     {
-      "id": "hormones_muscle_strength_volume",
+      "id": "hormones_grip_strength",
       "text": {
-        "en": "After 1 year of hormone therapy in 249 trans women and 278 trans men, grip strength fell by 1.8 kg in trans women and rose by 6.1 kg in trans men. In a smaller 12-month MRI study of 11 trans women and 12 trans men, thigh muscle volume changed by -5% in trans women (knee strength mostly unchanged) and +15% in trans men (strength increased).",
-        "de": "Nach 1 Jahr Hormontherapie bei 249 trans Frauen und 278 trans Männern nahm die Griffkraft bei trans Frauen um 1,8 kg ab und bei trans Männern um 6,1 kg zu. In einer kleineren 12-Monats-MRT-Studie mit 11 trans Frauen und 12 trans Männern veränderte sich das Oberschenkel-Muskelvolumen um -5 % bei trans Frauen (Kniekraft weitgehend unverändert) und um +15 % bei trans Männern (Kraft nahm zu)."
+        "en": "After 1 year of hormone therapy, grip strength was 1.8 kg lower in trans women and 6.1 kg higher in trans men.",
+        "de": "Nach 1 Jahr Hormontherapie war die Griffkraft bei trans Frauen 1,8 kg niedriger und bei trans Männern 6,1 kg höher."
       },
       "sources": [
         {
@@ -151,40 +129,49 @@
           "quote": "A multicenter, prospective study was performed, including 249 transwomen and 278 transmen. […] After 1 year of HT, grip strength decreased with -1.8 kg (95% CI -2.6; -1.0) in transwomen and increased with +6.1 kg (95% CI +5.5; +6.7) in transmen.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "11 trans women and 12 trans men",
-            "de": "11 trans Frauen und 12 trans Männer"
-          },
-          "pmid": "31794605",
-          "doi": "10.1210/clinem/dgz247",
-          "quote": "untrained transgender women (TW, n = 11) and transgender men (TM, n = 12) […] at baseline and 12 months after treatment initiation. […] Thigh muscle volume increased (15%) in TM […] In TW, the corresponding parameters decreased by -5% (muscle volume) and -4% (CSA), while density remained unaltered. The TM increased strength over the assessment period, while the TW generally maintained their strength levels.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
         }
       ],
       "disagreeing": [
         {
           "text": {
-            "en": "A systematic review of 15 studies (1,206 trans adults) rated bias as moderate to high: among prospective studies, strength fell in 3 of 6 and stayed unchanged in 3 of 6 under feminizing therapy, and rose in 4 of 6 and stayed unchanged in 2 of 6 under masculinizing therapy.",
-            "de": "Eine Übersichtsarbeit aus 15 Studien (1.206 trans Erwachsene) stuft das Verzerrungsrisiko als mittel bis hoch ein: In Verlaufsstudien nahm die Kraft unter feminisierender Therapie in 3 von 6 ab und blieb in 3 von 6 unverändert, unter maskulinisierender Therapie nahm sie in 4 von 6 zu und blieb in 2 von 6 unverändert."
+            "en": "In a review, strength fell in 3 of 6 studies with trans women and did not change in the other 3. In trans men it rose in 4 of 6.",
+            "de": "In einer Übersicht sank die Kraft in 3 von 6 Studien mit trans Frauen und änderte sich in den anderen 3 nicht. Bei trans Männern stieg sie in 4 von 6."
           },
           "sources": [
             {
               "kind": "review",
               "who": {
-                "en": "15 studies, 1,206 trans adults",
-                "de": "15 Studien, 1.206 trans Erwachsene"
+                "en": "1,206 trans adults in 15 studies",
+                "de": "1.206 trans Erwachsene in 15 Studien"
               },
               "pmid": "40377542",
               "doi": "10.1111/andr.70058",
-              "quote": "Fifteen studies with data on 1206 transgender persons […] Bias rating was moderate to high. […] Masculinizing gender-affirming hormone therapy resulted in increased (four out of six studies) or unchanged (two out of six studies) muscle strength, while feminizing gender-affirming hormone therapy resulted in decreased (three out of six studies) or unchanged (three out of six studies) muscle strength.",
+              "quote": "Fifteen studies with data on 1206 transgender persons […] Masculinizing gender-affirming hormone therapy resulted in increased (four out of six studies) or unchanged (two out of six studies) muscle strength, while feminizing gender-affirming hormone therapy resulted in decreased (three out of six studies) or unchanged (three out of six studies) muscle strength.",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "hormones_muscle_volume",
+      "text": {
+        "en": "After 12 months of treatment, the thigh muscles of trans women had 5% less volume and those of trans men 15% more.",
+        "de": "Nach 12 Monaten Behandlung hatten die Oberschenkelmuskeln von trans Frauen 5 % weniger Volumen und die von trans Männern 15 % mehr."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "11 trans women and 12 trans men, untrained",
+            "de": "11 trans Frauen und 12 trans Männer, untrainiert"
+          },
+          "pmid": "31794605",
+          "doi": "10.1210/clinem/dgz247",
+          "quote": "untrained transgender women (TW, n = 11) and transgender men (TM, n = 12) […] at baseline and 12 months after treatment initiation. […] Thigh muscle volume increased (15%) in TM […] In TW, the corresponding parameters decreased by -5% (muscle volume)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
         }
       ]
     }
