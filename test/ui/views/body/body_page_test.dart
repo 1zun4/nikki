@@ -3,13 +3,11 @@ import 'dart:typed_data';
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
-import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
@@ -703,7 +701,6 @@ void main() {
     late MedicationScheduleProvider schedules;
     late DailyBackup daily;
     await tester.runAsync(() async {
-      FlutterSecureStorage.setMockInitialValues({});
       schedules = (await db.providers(prefs)).schedules;
       daily = DailyBackup(BackupService(prefs));
     });
@@ -714,7 +711,6 @@ void main() {
         ChangeNotifierProvider<MedicationScheduleProvider>.value(
             value: schedules),
         ChangeNotifierProvider<DailyBackup>.value(value: daily),
-        ChangeNotifierProvider(create: (_) => AccountProvider(prefs)),
       ],
       child: const MaterialApp(home: SettingsPage()),
     ));

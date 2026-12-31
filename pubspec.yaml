@@ -87,11 +87,6 @@ dependencies:
   slang: ^4.16.0
   slang_flutter: ^4.16.0
   home_widget: ^0.9.3
-  sodium: ^4.1.2
-  flutter_secure_storage: ^10.3.4
-  bip39_mnemonic: ^4.1.0
-  local_auth: ^3.0.4
-  local_auth_android: ^2.4.0
 
 dev_dependencies:
   flutter_test:
