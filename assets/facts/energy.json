@@ -133,6 +133,214 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "activity_energy_by_weight",
+      "text": {
+        "en": "In this model of the human metabolism, the energy for typical physical activities is proportional to body weight.",
+        "de": "In diesem Modell des menschlichen Stoffwechsels ist die Energie für übliche körperliche Aktivität proportional zum Körpergewicht."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "19934407",
+          "doi": "10.1152/ajpendo.00559.2009",
+          "quote": "The energy expended for typical physical activities is proportional to the body weight of the individual.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "digestion_energy_macros",
+      "text": {
+        "en": "For digestion this model counts 0.025 of the energy from fat, 0.075 of the energy from carbohydrates and 0.25 of the energy from protein.",
+        "de": "Für die Verdauung rechnet dieses Modell mit 0,025 der Energie aus Fett, 0,075 der Energie aus Kohlenhydraten und 0,25 der Energie aus Eiweiß."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "19934407",
+          "doi": "10.1152/ajpendo.00559.2009",
+          "quote": "where αF = 0.025, αP = 0.25, and αC = 0.075 defined the short-term thermic effect of fat, protein, and carbohydrate feeding.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "digestion_energy_mixed",
+      "text": {
+        "en": "In healthy people who eat a mixed diet, digestion takes about 10% of the energy eaten in 24 hours.",
+        "de": "Bei gesunden Menschen mit gemischter Kost verbraucht die Verdauung etwa 10 % der Energie, die in 24 Stunden gegessen wird."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "15507147",
+          "doi": "10.1186/1743-7075-1-5",
+          "quote": "In healthy subjects with a mixed diet, DIT represents about 10% of the total amount of energy ingested over 24 h.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "energy_need_uncertainty",
+      "text": {
+        "en": "How much energy a person needs in everyday life cannot be measured more precisely than to about 5%. More typically the uncertainty is much greater, unless the doubly-labelled water method is used.",
+        "de": "Wie viel Energie ein Mensch im Alltag braucht, lässt sich nicht genauer als auf etwa 5 % messen. Meist ist die Unsicherheit viel größer, außer mit der Methode mit doppelt markiertem Wasser."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "21872751",
+          "doi": "10.1016/S0140-6736(11)60812-X",
+          "quote": "we cannot measure the initial energy requirements of a free-living individual with a precision better than about 5%. […] More typically, the initial uncertainty will be much greater than 5% unless the specialised and expensive doubly-labelled water method is used to measure energy expenditure before the intervention.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glycogen_and_water",
+      "text": {
+        "en": "The body stores carbohydrates as glycogen, bound to three to four parts of water. This makes the weight go up and down during a diet.",
+        "de": "Der Körper speichert Kohlenhydrate als Glykogen, gebunden an drei bis vier Teile Wasser. Das lässt das Gewicht während einer Diät schwanken."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "11 people on a diet with very few calories",
+            "de": "11 Menschen mit einer Diät mit sehr wenig Kalorien"
+          },
+          "pmid": "1615908",
+          "doi": "10.1093/ajcn/56.1.292S",
+          "quote": "Glycogen is stored in the liver, muscles, and fat cells in hydrated form (three to four parts water) […] TBK changes due to glycogen mobilization were measured in 11 subjects after 4 d dieting with a VLCD. The influence of water-laden glycogen on weight fluctuations during the dieting process",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "weight_loss_adaptation",
+      "text": {
+        "en": "A review with 2528 adults looked at energy use after weight loss. In most of its studies it fell by more than the lost weight explains. Well-designed studies found lower or non-significant values.",
+        "de": "Eine Übersicht mit 2528 Erwachsenen betrachtet den Energieverbrauch nach dem Abnehmen. In den meisten Studien sank er stärker, als das verlorene Gewicht erklärt. Gut geplante Studien fanden kleinere oder nicht signifikante Werte."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "who": {
+            "en": "2528 adults",
+            "de": "2528 Erwachsene"
+          },
+          "pmid": "33762040",
+          "doi": "10.1017/S0007114521001094",
+          "quote": "A total of thirty-three studies comprising 2528 participants were included. AT was observed in twenty-seven studies. […] Well-designed studies reported lower or non-significant values for AT.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In 171 overweight women who had lost 12 kg on average, resting energy use was 54 kcal a day lower than predicted, with large differences between them (± 105).",
+            "de": "Bei 171 übergewichtigen Frauen, die im Mittel 12 kg verloren hatten, lag der Ruheverbrauch 54 kcal am Tag unter der Vorhersage, mit großen Unterschieden zwischen ihnen (± 105)."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "171 overweight women",
+                "de": "171 übergewichtige Frauen"
+              },
+              "pmid": "32386226",
+              "doi": "10.1093/ajcn/nqaa086",
+              "quote": "A total of 171 overweight women […] Participants lost, on average, 12 ± 2.6 kg […] Metabolic adaptation was found after weight loss (-54 ± 105 kcal/d; P < 0.001)",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "activity_compensation",
+      "text": {
+        "en": "Extra activity raises the energy used in a day by less than it costs. Across 1754 adults in everyday life, 28% was made up for elsewhere and 72% remained.",
+        "de": "Zusätzliche Aktivität erhöht den Tagesverbrauch um weniger, als sie kostet. Bei 1754 Erwachsenen im Alltag wurden 28 % an anderer Stelle eingespart, 72 % blieben übrig."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1754 adults",
+            "de": "1754 Erwachsene"
+          },
+          "pmid": "34453886",
+          "doi": "10.1016/j.cub.2021.08.016",
+          "quote": "(n = 1,754) of people living normal lives to find that energy compensation by a typical human averages 28% due to reduced BEE; this suggests that only 72% of the extra calories we burn from additional activity translates into extra calories burned that day.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A review of 61 studies with 928 people found 18% on average, with very large differences (± 93%). In studies of about 80 weeks it was close to 84%.",
+            "de": "Eine Übersicht von 61 Studien mit 928 Menschen fand im Mittel 18 %, mit sehr großen Unterschieden (± 93 %). In Studien von etwa 80 Wochen waren es fast 84 %."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "who": {
+                "en": "61 studies with 928 people",
+                "de": "61 Studien mit 928 Menschen"
+              },
+              "pmid": "25988763",
+              "doi": "10.3390/nu7053677",
+              "quote": "Of 4745 studies found, 61 were included in this systematic review with a total of 928 subjects. The overall mean energy compensation was 18% ± 93%. […] For studies of longer duration (about 80 weeks), the energy compensation approached 84%.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In studies of aerobic exercise, the energy used in a day rose by only about 30% of what was expected.",
+            "de": "In Studien mit Ausdauertraining stieg der Tagesverbrauch nur um etwa 30 % dessen, was erwartet wurde."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "41653928",
+              "doi": "10.1016/j.cub.2026.01.025",
+              "quote": "In human aerobic exercise interventions, total daily energy expenditure increased by only ∼30% of the change expected from additive models.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy_of_weight_gain",
+      "text": {
+        "en": "Building tissue takes energy too: this model counts 0.18 kcal for each gram of fat and 0.86 kcal for each gram of protein.",
+        "de": "Auch das Aufbauen von Gewebe braucht Energie: Dieses Modell rechnet mit 0,18 kcal je Gramm Fett und 0,86 kcal je Gramm Eiweiß."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "19934407",
+          "doi": "10.1152/ajpendo.00559.2009",
+          "quote": "ηF 0.18 kcal/g F synthesis cost […] ηP 0.86 kcal/g P synthesis cost",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }
