@@ -4,9 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/levels/curve_note.dart';
@@ -60,6 +64,13 @@ void main() {
         ChangeNotifierProvider(
             create: (_) => BloodTestProvider(
                 repository: GenericRepositoryMock<BloodTest>())),
+        ChangeNotifierProvider(
+            create: (_) => MedicationScheduleProvider(
+                preferences: preferences,
+                repository: GenericRepositoryMock<MedicationSchedule>())),
+        ChangeNotifierProvider(
+            create: (_) => SupplyItemProvider(
+                repository: GenericRepositoryMock<SupplyItem>())),
         ChangeNotifierProvider.value(value: preferences),
       ],
       child: MaterialApp(home: home),
