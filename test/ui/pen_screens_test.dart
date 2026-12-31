@@ -56,12 +56,7 @@ import '../vials.dart';
 const _tirzepatide = Molecule(name: 'Tirzepatide', massUnit: 'mg');
 const _clicks = Molecule(name: 'Tirzepatide', massUnit: 'pieces');
 const _daily = DailySchedule(intakeTimes: [TimeOfDay(hour: 8, minute: 0)]);
-const _brokenBefore = {
-  'Angepasst:',
-  'Nachgemessen',
-  'zugegeben:',
-  'Regelmäßigkeit'
-};
+const _brokenBefore = {'Regelmäßigkeit'};
 const _nbsp = '\u00A0';
 
 /// @agent claude-opus-5-6
@@ -295,7 +290,7 @@ void main() {
 
       await show(tester, TakeMedicationPage(injected));
       expect(find.text('To take'), findsOneWidget);
-      expect(find.text('48${_nbsp}clicks'), findsOneWidget);
+      expect(find.text('48 clicks'), findsOneWidget);
       expect(find.byKey(const ValueKey('syringeSize')), findsNothing);
       await tapKey(tester, 'enterCount');
       await tester.enterText(find.byType(TextField).last, '50');
@@ -303,7 +298,7 @@ void main() {
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();
       expect(textOf(tester, 'takenAmount'), '2.5');
-      expect(find.text('50${_nbsp}clicks'), findsOneWidget);
+      expect(find.text('50 clicks'), findsOneWidget);
       await tapKey(tester, 'takeIntakeSubmit');
       await tester.pump(const Duration(seconds: 2));
       await flush(tester);
@@ -385,7 +380,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Bare pen').last);
       await tester.pumpAndSettle();
-      expect(find.text('48${_nbsp}clicks'), findsOneWidget);
+      expect(find.text('48 clicks'), findsOneWidget);
     });
   });
 
@@ -449,7 +444,7 @@ void main() {
     }, () async {
       await show(tester, TakeMedicationPage(injected));
       expect(find.text('Set dead space'), findsNothing);
-      final isClicks = find.text('48${_nbsp}clicks').evaluate().isNotEmpty;
+      final isClicks = find.text('48 clicks').evaluate().isNotEmpty;
       await tester.ensureVisible(find.text('Add wasted amount'));
       await tester.tap(find.text('Add wasted amount'));
       await tester.pumpAndSettle();
@@ -496,7 +491,7 @@ void main() {
     }, () async {
       final id = named('Spray').id;
       await show(tester, VialPage(id: id));
-      expect(find.text('120${_nbsp}sprays'), findsOneWidget);
+      expect(find.text('120 sprays'), findsOneWidget);
       await tapKey(tester, 'addLiquid');
       expect(find.byKey(const ValueKey('liquid_added')), findsNothing);
       await tapKey(tester, 'enterSprayVolume');
@@ -553,7 +548,7 @@ void main() {
       await type(tester, 'editItemName', 'Old tablets');
       await tapKey(tester, 'trackDetails');
       expect(find.byType(VialPage), findsOneWidget);
-      expect(find.text('8${_nbsp}pieces'), findsOneWidget);
+      expect(find.text('8 pieces'), findsOneWidget);
       expect(named('Old tablets').remainingDose, mg('80'));
     });
   });

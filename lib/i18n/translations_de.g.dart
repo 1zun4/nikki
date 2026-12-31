@@ -1628,7 +1628,7 @@ class TranslationsDe extends Translations
   @override
   String get reasonSpilled => 'Verschüttet';
   @override
-  String get reasonCounted => 'Nachgemessen';
+  String get reasonCounted => 'Neu gemessen';
   @override
   String get reasonOther => 'Anderes';
   @override
@@ -1657,11 +1657,11 @@ class TranslationsDe extends Translations
   @override
   String get vialMixed => 'Gemischt';
   @override
-  String historyWaste({required Object amount}) => 'mit ${amount} Verlust';
+  String historyWaste({required Object amount}) => '${amount} verworfen';
   @override
-  String get historyAdjustment => 'Angepasst';
+  String get historyAdjustment => 'Geändert';
   @override
-  String get historyLiquid => 'Flüssigkeit zugegeben';
+  String get historyLiquid => 'Flüssigkeit';
   @override
   String historyLeft({required Object left}) => 'danach ${left}';
   @override
@@ -2815,7 +2815,7 @@ class TranslationsDe extends Translations
   @override
   String get wholeHolds => 'Voll darin';
   @override
-  String enterInstead({required Object unit}) => 'In ${unit} eingeben';
+  String enterInstead({required Object unit}) => '${unit} eingeben';
   @override
   String get enterInsteadUnits => 'Einheiten';
   @override
@@ -3289,7 +3289,7 @@ class TranslationsDe extends Translations
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Sprühstoß',
-        other: 'Sprüh­stöße',
+        other: 'Sprühstöße',
       );
 }
 
@@ -4171,7 +4171,7 @@ extension on TranslationsDe {
           'leftInVialNow' => 'Jetzt noch darin',
           'adjustmentReason' => 'Grund',
           'reasonSpilled' => 'Verschüttet',
-          'reasonCounted' => 'Nachgemessen',
+          'reasonCounted' => 'Neu gemessen',
           'reasonOther' => 'Anderes',
           'reasonEdited' => 'Geändert',
           'reasonImport' => 'Import',
@@ -4186,10 +4186,9 @@ extension on TranslationsDe {
           'unitWouldChange' =>
             'Mit einer anderen Einheit würden frühere Mengen zu anderen',
           'vialMixed' => 'Gemischt',
-          'historyWaste' => ({required Object amount}) =>
-              'mit ${amount} Verlust',
-          'historyAdjustment' => 'Angepasst',
-          'historyLiquid' => 'Flüssigkeit zugegeben',
+          'historyWaste' => ({required Object amount}) => '${amount} verworfen',
+          'historyAdjustment' => 'Geändert',
+          'historyLiquid' => 'Flüssigkeit',
           'historyLeft' => ({required Object left}) => 'danach ${left}',
           'historyNewStrength' => ({required Object strength}) =>
               'neue Stärke ${strength}',
@@ -4866,7 +4865,7 @@ extension on TranslationsDe {
           'piecesPerPack' => 'Stück in der vollen Packung',
           'amountPerPiece' => 'Menge pro Stück',
           'wholeHolds' => 'Voll darin',
-          'enterInstead' => ({required Object unit}) => 'In ${unit} eingeben',
+          'enterInstead' => ({required Object unit}) => '${unit} eingeben',
           'enterInsteadUnits' => 'Einheiten',
           'penNeedsAmount' => ({required Object unit}) =>
               'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.',
@@ -5269,7 +5268,7 @@ extension on TranslationsDe {
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
                 one: 'Sprühstoß',
-                other: 'Sprüh­stöße',
+                other: 'Sprühstöße',
               ),
           _ => null,
         };

@@ -93,10 +93,10 @@ void main() {
     await $.leavePage();
 
     await $.openDose('Weekly shot');
-    await $('48\u00A0clicks').scrollTo();
+    await $('48 clicks').scrollTo();
     await $.take();
     await $.openSupply('Click pen');
-    await $('252\u00A0clicks').waitUntilVisible();
+    await $('252 clicks').waitUntilVisible();
     await $('12.6\u00A0mg').waitUntilVisible();
   });
 
@@ -106,7 +106,7 @@ void main() {
     await $.addCounted('newItemNasalSpray', 'Spray', '100', amount: '0.1');
 
     await $.openDose('Daily spray');
-    await $('2\u00A0sprays').scrollTo();
+    await $('2 sprays').scrollTo();
     await $.leavePage();
     await $.openSupply('Spray');
     await $.tapKey('addLiquid');
@@ -116,10 +116,10 @@ void main() {
     await $.tapKey('addLiquid');
     await $.type('liquid_added', '10');
     await $.tapKey('vialLiquidSave');
-    await $('200\u00A0sprays').waitUntilVisible();
+    await $('200 sprays').waitUntilVisible();
     await $('0.05\u00A0mg/\u200Bspray').waitUntilVisible();
     await $.leavePage();
     await $.openDose('Daily spray');
-    await $('4\u00A0sprays').scrollTo();
+    await $('4 sprays').scrollTo();
   });
 }

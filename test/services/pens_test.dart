@@ -398,11 +398,11 @@ void main() {
 
   test('a count close to a whole one is not shown as whole', () {
     String shown(String count) => count.toFraction.localizedIn(Measure.clicks);
-    expect(shown('48'), '48\u00A0clicks');
-    expect(shown('48.2'), '48.2\u00A0clicks');
-    expect(shown('48.001'), '48.001\u00A0clicks');
-    expect(shown('48.0000000001'), '48\u00A0clicks');
-    expect(shown('1/3'), '0.33\u00A0clicks');
+    expect(shown('48'), '48 clicks');
+    expect(shown('48.2'), '48.2 clicks');
+    expect(shown('48.001'), '48.001 clicks');
+    expect(shown('48.0000000001'), '48 clicks');
+    expect(shown('1/3'), '0.33 clicks');
   });
 
   test('a dose edited to another pen keeps what each one counts', () async {

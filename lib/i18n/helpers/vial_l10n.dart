@@ -63,7 +63,7 @@ extension FractionL10n on Rational {
       digits++;
     }
     final count = localized(digits: digits);
-    return '$count$_noBreak${measure.localizedUnit(count == '1' ? 1 : 2)}';
+    return '$count ${measure.localizedUnit(count == '1' ? 1 : 2)}';
   }
 }
 
