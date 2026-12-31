@@ -50,7 +50,7 @@ void main() {
     await $(find.textContaining('particularly patch models'))
         .waitUntilVisible();
 
-    await $.tester.pageBack();
+    Navigator.of($.tester.element(find.text(_model))).pop();
     await $.pumpAndSettle();
 
     await $(_estradiolLevels).scrollTo(scrollDirection: AxisDirection.up).tap();
