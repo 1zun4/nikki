@@ -7,6 +7,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class BabyMainChartGraph extends StatelessWidget {
   final List<FlSpot> spots;
   final List<FlSpot> rawSpots;
@@ -46,6 +47,10 @@ class BabyMainChartGraph extends StatelessWidget {
     final effectiveMinY =
         minY ?? spots.map((e) => e.y).reduce((a, b) => a < b ? a : b) * 0.75;
 
+    final area = BarAreaData(
+      show: true,
+      color: theme.colorScheme.primary.withValues(alpha: 0.3),
+    );
     final chart = LineChart(
       LineChartData(
         minY: effectiveMinY,
@@ -74,15 +79,20 @@ class BabyMainChartGraph extends StatelessWidget {
           LineChartBarData(
             spots: spots,
             isCurved: true,
-            preventCurveOverShooting: true,
+            preventCurveOverShooting: rawSpots.isNotEmpty,
             color: theme.colorScheme.primary,
             barWidth: 2,
             dotData: const FlDotData(show: false),
-            belowBarData: BarAreaData(
-              show: true,
-              color: theme.colorScheme.primary.withValues(alpha: 0.3),
-            ),
+            belowBarData: area,
           ),
+          if (maxX case final end? when end > spots.last.x)
+            LineChartBarData(
+              spots: [spots.last, FlSpot(end, spots.last.y)],
+              color: Colors.transparent,
+              barWidth: 0,
+              dotData: const FlDotData(show: false),
+              belowBarData: area,
+            ),
           if (nowX != null) _nowDotBar(theme),
         ],
       ),

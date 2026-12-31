@@ -166,11 +166,11 @@ void main() {
     final incoming = await source.read(bytesOf(csv), dayStart: 240);
     expect(incoming, isNotNull);
     expect(incoming!.rows, hasLength(3));
-    expect(incoming.rows[0].key, '2026-06-15T23:30:00+02:00/weight');
+    expect(incoming.rows[0].key, '2026-06-15T23:30:00+02:00/weight/kg');
     expect(incoming.rows[0].values['time'], '2026-06-15T23:30:00.000');
-    expect(incoming.rows[1].key, '2026-06-16T00:30:00-05:00/weight');
+    expect(incoming.rows[1].key, '2026-06-16T00:30:00-05:00/weight/kg');
     expect(incoming.rows[1].values['time'], '2026-06-16T00:30:00.000');
-    expect(incoming.rows[2].key, '2026-06-17T08:00:00Z/weight');
+    expect(incoming.rows[2].key, '2026-06-17T08:00:00Z/weight/kg');
 
     final m1 = await Merge.prepare(db, source.id, incoming.rows);
     await m1.apply(const {}, preferences);
@@ -178,14 +178,14 @@ void main() {
     final simulatedTravel = [
       IncomingRow(
         table: 'nikki_measurements',
-        key: '2026-06-17T08:00:00Z/weight',
+        key: '2026-06-17T08:00:00Z/weight/kg',
         values: {
           'time': '2026-06-17T04:00:00.000',
           'kind': 'weight',
           'value': 73.8,
           'unit': 'kg',
           'source': 'csv',
-          'key': '2026-06-17T08:00:00Z/weight',
+          'key': '2026-06-17T08:00:00Z/weight/kg',
         },
       ),
     ];
@@ -335,6 +335,65 @@ void main() {
       deFormat,
     );
     expect(t1, isNot(t2));
+  });
+
+  test('finds each value of its own export again, whatever shares its time',
+      () async {
+    final time = DateTime(2026, 6, 1, 8, 15, 12, 123, 456);
+    for (final (kind, value, unit, source) in [
+      (MeasurementKind.weight, 75.0, 'kg', 'scale'),
+      (MeasurementKind.weight, 74.0, 'kg', 'manual'),
+      (MeasurementKind.weight, 165.4, 'lb', 'manual'),
+      (MeasurementKind.muscle, 71.0, '%', 'scale'),
+      (MeasurementKind.muscle, 53.0, 'kg', 'scale'),
+    ]) {
+      await db.measurementRepository.insert(Measurement(
+        time: time,
+        kind: kind,
+        value: value,
+        unit: unit,
+        source: source,
+      ));
+    }
+    const source = MeasurementsCsv();
+    final exported =
+        formatMeasurementsCsv((await db.measurements()).values.toList());
+
+    for (var i = 0; i < 2; i++) {
+      final incoming = await source.read(bytesOf(exported), dayStart: 240);
+      final merge = await Merge.prepare(db, source.id, incoming!.rows);
+      expect(merge.rows, hasLength(5));
+      for (final row in merge.rows) {
+        expect(row.state, MergeState.present);
+        expect((row.current!['value'], row.current!['unit']),
+            (row.values['value'], row.values['unit']));
+      }
+      await merge.apply(const {}, preferences);
+      expect(await db.query('nikki_measurements'), hasLength(5));
+    }
+  });
+
+  test('keeps a value and a time that were corrected in Nikki', () async {
+    const source = MeasurementsCsv();
+    final file = bytesOf('date,weight_kg\n2026-06-03,73.9\n');
+    final first = await source.read(file, dayStart: 240);
+    await (await Merge.prepare(db, source.id, first!.rows))
+        .apply(const {}, preferences);
+    await db.update('nikki_measurements',
+        {'value': 73.4, 'time': '2026-06-03T07:30:00.000'});
+
+    final again = await source.read(file, dayStart: 240);
+    final merge = await Merge.prepare(db, source.id, again!.rows);
+    expect(merge.rows.single.state, MergeState.present);
+  });
+
+  test('reads a file that begins with empty lines', () async {
+    final incoming = await const MeasurementsCsv().read(
+      bytesOf('\n\ndate;weight_kg\n2026-06-03;73,9\nx;74\n'),
+      dayStart: 240,
+    );
+    expect(incoming!.rows.single.values['value'], 73.9);
+    expect(incoming.skippedLines, [5]);
   });
 
   test('returns null for JSON or unrecognized files', () async {

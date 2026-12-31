@@ -53,32 +53,32 @@ class _NewWeightPageState extends State<NewWeightPage> {
     _dateTime = existing?.time ?? clock.now();
     _weightController = TextEditingController(
       text: existing?.kind == MeasurementKind.weight
-          ? _formatInput(existing!.value)
+          ? inputText(existing!.value)
           : '',
     );
     _fatPctController = TextEditingController(
       text: existing?.kind == MeasurementKind.fatPct
-          ? _formatInput(existing!.value)
+          ? inputText(existing!.value)
           : '',
     );
     _muscleController = TextEditingController(
       text: existing?.kind == MeasurementKind.muscle
-          ? _formatInput(existing!.value)
+          ? inputText(existing!.value)
           : '',
     );
     _waterPctController = TextEditingController(
       text: existing?.kind == MeasurementKind.waterPct
-          ? _formatInput(existing!.value)
+          ? inputText(existing!.value)
           : '',
     );
     _visceralFatController = TextEditingController(
       text: existing?.kind == MeasurementKind.visceralFat
-          ? _formatInput(existing!.value)
+          ? inputText(existing!.value)
           : '',
     );
     _boneController = TextEditingController(
       text: existing?.kind == MeasurementKind.bone
-          ? _formatInput(existing!.value)
+          ? inputText(existing!.value)
           : '',
     );
   }
@@ -92,12 +92,6 @@ class _NewWeightPageState extends State<NewWeightPage> {
     _visceralFatController.dispose();
     _boneController.dispose();
     super.dispose();
-  }
-
-  String _formatInput(double value) {
-    final rounded = value.roundToDouble();
-    if ((value - rounded).abs() < 1e-9) return rounded.toInt().toString();
-    return value.toString();
   }
 
   String? _fieldError(

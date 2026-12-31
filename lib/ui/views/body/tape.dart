@@ -16,6 +16,7 @@ import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class BodyTapeSection extends StatelessWidget {
   final BodyReport report;
   final List<Measurement> measurements;
@@ -116,6 +117,7 @@ class BodyTapeSection extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.baseline,
                         textBaseline: TextBaseline.alphabetic,
                         children: [

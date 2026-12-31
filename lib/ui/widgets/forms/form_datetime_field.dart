@@ -9,7 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 
-/// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class FormDateTimeField extends StatelessWidget {
   final DateTime datetime;
   final ValueChanged<DateTime> onChanged;
@@ -35,7 +35,6 @@ class FormDateTimeField extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
-            flex: 3,
             child: TextField(
               controller: TextEditingController(
                   text: DateFormat.yMMMd(locale).format(datetime)),
@@ -54,8 +53,9 @@ class FormDateTimeField extends StatelessWidget {
             ),
           ),
           SizedBox(width: borderPadding),
-          Flexible(
-            flex: 2,
+          ConstrainedBox(
+            constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.45),
             child: IntrinsicWidth(
               child: TextField(
                 controller:

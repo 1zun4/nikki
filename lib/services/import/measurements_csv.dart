@@ -101,8 +101,8 @@ class MeasurementsCsv implements Source {
       return null;
     }
 
-    final delimiter = _detectDelimiter(text);
-    final records = _parseCsvWithLines(text, delimiter);
+    final records = _parseCsvWithLines(text, _detectDelimiter(trimmed))
+      ..removeWhere((record) => record.cells.every((c) => c.trim().isEmpty));
     if (records.length < 2) return null;
 
     final rawHeaders = records.first.cells;
@@ -136,7 +136,6 @@ class MeasurementsCsv implements Source {
 
     for (var r = 1; r < records.length; r++) {
       final (:line, :cells) = records[r];
-      if (cells.every((cell) => cell.trim().isEmpty)) continue;
       if (dateCol >= cells.length) {
         skippedLines.add(line);
         continue;
@@ -166,7 +165,7 @@ class MeasurementsCsv implements Source {
           hadBadValue = true;
           continue;
         }
-        final baseKey = '$rawTime/${kind.dbName}';
+        final baseKey = '$rawTime/${kind.dbName}/$unit';
         final count = (seenCounts[baseKey] ?? 0) + 1;
         seenCounts[baseKey] = count;
         final key = count == 1 ? baseKey : '$baseKey#$count';
@@ -364,14 +363,13 @@ DateTime? _parseTime(String raw) {
     final min = iso.group(5) == null ? 0 : int.parse(iso.group(5)!);
     final sec = iso.group(6) == null ? 0 : int.parse(iso.group(6)!);
     final frac = iso.group(7);
-    final ms =
-        frac == null ? 0 : int.parse(frac.padRight(3, '0').substring(0, 3));
+    final micros = frac == null ? 0 : int.parse(frac.padRight(6, '0'));
     final zone = iso.group(8);
     if (!_validCalendar(y, m, d, h, min, sec)) return null;
     if (zone == 'Z' || zone == 'z') {
-      return DateTime.utc(y, m, d, h, min, sec, ms).toLocal();
+      return DateTime.utc(y, m, d, h, min, sec, 0, micros).toLocal();
     }
-    return DateTime(y, m, d, h, min, sec, ms);
+    return DateTime(y, m, d, h, min, sec, 0, micros);
   }
 
   final de = _deDateTimePattern.firstMatch(raw);

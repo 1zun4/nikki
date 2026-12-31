@@ -5,6 +5,10 @@ import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/i18n/translations.g.dart';
 
+/// @agent claude-opus-5-6
+String inputText(double value, {int decimals = 2}) =>
+    value.toStringAsFixed(decimals).replaceFirst(RegExp(r'\.?0+$'), '');
+
 /// @agent gemini-4-neon
 String formatDecimal(
   double value,

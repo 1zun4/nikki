@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:math' as math;
 
+import 'package:collection/collection.dart';
 import 'package:mona/controllers/body_formulas.dart';
 import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/body_units.dart';
@@ -417,6 +418,7 @@ double? _computePace8w(List<BodyWeek> weeks) {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 GoalProgress? _buildGoalProgress({
   required double? goalWeightKg,
   required double? goalStartKg,
@@ -436,16 +438,12 @@ GoalProgress? _buildGoalProgress({
   }
   final curKg = latestWeightDay.trendWeightKg ?? latestWeightDay.weightKg!;
   final anchorKg = goalStartKg ?? firstWeightDay.weightKg!;
-  final bool isGaining;
-  if ((goalWeightKg - anchorKg).abs() > 1e-9) {
-    isGaining = goalWeightKg > anchorKg;
-  } else {
-    isGaining = goalWeightKg > curKg;
-  }
+  final holds = (goalWeightKg - anchorKg).abs() < 1e-9;
+  final isGaining = goalWeightKg > (holds ? curKg : anchorKg);
   final bmiAtGoal = computeBmi(goalWeightKg, heightCm);
 
   if (isGaining) {
-    final startKg = lowestDay.weightKg!;
+    final startKg = holds ? anchorKg : lowestDay.weightKg!;
     final total = goalWeightKg - startKg;
     final remaining = math.max(0.0, goalWeightKg - curKg);
     final done = math.max(0.0, curKg - startKg);
@@ -463,7 +461,7 @@ GoalProgress? _buildGoalProgress({
     );
   }
 
-  final startKg = peakDay.weightKg!;
+  final startKg = holds ? anchorKg : peakDay.weightKg!;
   final total = startKg - goalWeightKg;
   final remaining = math.max(0.0, curKg - goalWeightKg);
   final done = math.max(0.0, startKg - curKg);
@@ -482,6 +480,7 @@ GoalProgress? _buildGoalProgress({
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 List<BodyMilestone> _buildMilestones({
   required List<BodyDay> days,
   required BodyDay? peakDay,
@@ -494,124 +493,58 @@ List<BodyMilestone> _buildMilestones({
   if (peakDay == null || lowestDay == null || latestWeightDay == null) {
     return const [];
   }
-  final curW = latestWeightDay.weightKg!;
-  final rawTargets = <(double targetKg, MilestoneKind kind, double? stepVal)>[];
+  final currentKg = latestWeightDay.weightKg!;
+  final isGaining = goalProgress?.isGaining ?? false;
+  final start = isGaining ? lowestDay : peakDay;
+  final startKg = start.weightKg!;
+  final weighed = [
+    for (final day in days)
+      if (day.weightKg != null && !day.date.isBefore(start.date)) day,
+  ];
+  final endKg = goalProgress?.goalKg ??
+      weighed.map((day) => day.weightKg!).reduce(math.min);
+  if (goalProgress == null && endKg >= startKg - 1.0) return const [];
 
-  if (goalProgress == null) {
-    final peakW = peakDay.weightKg!;
-    double? minAfterPeak;
-    for (final day in days) {
-      if (day.date.isBefore(peakDay.date)) continue;
-      final w = day.weightKg;
-      if (w != null && (minAfterPeak == null || w < minAfterPeak)) {
-        minAfterPeak = w;
-      }
-    }
-    if (minAfterPeak == null || minAfterPeak >= peakW - 1.0) {
-      return const [];
-    }
+  final targets = <(double targetKg, MilestoneKind kind, double? stepVal)>[
+    if (goalProgress != null) (endKg, MilestoneKind.goal, null),
+  ];
+  if (isGaining) {
+    _addUpwardSteps(
+      targets,
+      startKg: startKg,
+      ceilingKg: endKg,
+      weightUnit: weightUnit,
+    );
+  } else {
     _addDownwardSteps(
-      rawTargets,
-      startKg: peakW,
-      floorKg: minAfterPeak,
+      targets,
+      startKg: startKg,
+      floorKg: endKg,
       weightUnit: weightUnit,
     );
     final bmi25 = weightForBmi(25.0, heightCm);
-    if (bmi25 != null && bmi25 < peakW - 1.0 && bmi25 >= minAfterPeak - 1e-9) {
-      rawTargets.add((bmi25, MilestoneKind.bmi25, null));
+    if (bmi25 != null && bmi25 < startKg - 1.0 && bmi25 >= endKg - 1e-9) {
+      targets.add((bmi25, MilestoneKind.bmi25, null));
     }
-    final deduped = _sortAndDedupe(rawTargets, ascending: false);
-    final out = <BodyMilestone>[];
-    for (final (targetKg, kind, stepVal) in deduped) {
-      Date? reachedDate;
-      for (final day in days) {
-        if (day.date.isBefore(peakDay.date)) continue;
-        if (day.weightKg != null && day.weightKg! <= targetKg) {
-          reachedDate = day.date;
-          break;
-        }
-      }
-      if (reachedDate == null) continue;
-      out.add(BodyMilestone(
-        kind: kind,
-        targetKg: targetKg,
-        stepValueInUnit: stepVal,
-        reached: true,
-        reachedDate: reachedDate,
-        remainingKg: 0.0,
-      ));
-    }
-    return out;
   }
 
-  final goalKg = goalProgress.goalKg;
-  if (goalProgress.isGaining) {
-    final startKg = lowestDay.weightKg!;
-    _addUpwardSteps(
-      rawTargets,
-      startKg: startKg,
-      ceilingKg: goalKg,
-      weightUnit: weightUnit,
-    );
-    rawTargets.add((goalKg, MilestoneKind.goal, null));
-    final deduped = _sortAndDedupe(rawTargets, ascending: true);
-    return [
-      for (final (targetKg, kind, stepVal) in deduped)
-        () {
-          Date? reachedDate;
-          for (final day in days) {
-            if (day.date.isBefore(lowestDay.date)) continue;
-            if (day.weightKg != null && day.weightKg! >= targetKg) {
-              reachedDate = day.date;
-              break;
-            }
-          }
-          return BodyMilestone(
-            kind: kind,
-            targetKg: targetKg,
-            stepValueInUnit: stepVal,
-            reached: reachedDate != null,
-            reachedDate: reachedDate,
-            remainingKg: math.max(0.0, targetKg - curW),
-          );
-        }(),
-    ];
+  final milestones = <BodyMilestone>[];
+  for (final (targetKg, kind, stepVal)
+      in _sortAndDedupe(targets, ascending: isGaining)) {
+    final reached = weighed.firstWhereOrNull((day) =>
+        isGaining ? day.weightKg! >= targetKg : day.weightKg! <= targetKg);
+    if (goalProgress == null && reached == null) continue;
+    milestones.add(BodyMilestone(
+      kind: kind,
+      targetKg: targetKg,
+      stepValueInUnit: stepVal,
+      reached: reached != null,
+      reachedDate: reached?.date,
+      remainingKg: math.max(
+          0.0, isGaining ? targetKg - currentKg : currentKg - targetKg),
+    ));
   }
-
-  final startKg = peakDay.weightKg!;
-  _addDownwardSteps(
-    rawTargets,
-    startKg: startKg,
-    floorKg: goalKg,
-    weightUnit: weightUnit,
-  );
-  final bmi25 = weightForBmi(25.0, heightCm);
-  if (bmi25 != null && bmi25 < startKg - 1.0 && bmi25 >= goalKg - 1e-9) {
-    rawTargets.add((bmi25, MilestoneKind.bmi25, null));
-  }
-  rawTargets.add((goalKg, MilestoneKind.goal, null));
-  final deduped = _sortAndDedupe(rawTargets, ascending: false);
-  return [
-    for (final (targetKg, kind, stepVal) in deduped)
-      () {
-        Date? reachedDate;
-        for (final day in days) {
-          if (day.date.isBefore(peakDay.date)) continue;
-          if (day.weightKg != null && day.weightKg! <= targetKg) {
-            reachedDate = day.date;
-            break;
-          }
-        }
-        return BodyMilestone(
-          kind: kind,
-          targetKg: targetKg,
-          stepValueInUnit: stepVal,
-          reached: reachedDate != null,
-          reachedDate: reachedDate,
-          remainingKg: math.max(0.0, curW - targetKg),
-        );
-      }(),
-  ];
+  return milestones;
 }
 
 /// @agent gemini-4-neon

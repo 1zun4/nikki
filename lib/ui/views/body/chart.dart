@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
-import 'package:mona/ui/views/levels/levels_page/baby_bar_chart_graph.dart';
 import 'package:mona/ui/views/levels/levels_page/baby_main_chart_graph.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_range_selector.dart';
 
@@ -454,27 +453,6 @@ class BodySparkline extends StatelessWidget {
       showNowLine: false,
       nowDotRadius: 5,
       semanticsLabel: semanticsLabel,
-    );
-  }
-}
-
-/// @agent gemini-4-neon
-class BodyMiniBarChart extends StatelessWidget {
-  final List<FlSpot> spots;
-  final String semanticsLabel;
-
-  const BodyMiniBarChart({
-    super.key,
-    required this.spots,
-    required this.semanticsLabel,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: semanticsLabel,
-      excludeSemantics: true,
-      child: BabyBarChartGraph(spots: spots),
     );
   }
 }

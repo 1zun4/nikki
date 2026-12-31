@@ -76,7 +76,7 @@ class _NewTapePageState extends State<NewTapePage> {
           kind: m.kind,
           original: m,
           controller: TextEditingController(
-            text: _formatInput(m.lengthIn(_lengthUnit)),
+            text: inputText(m.lengthIn(_lengthUnit)),
           ),
         ),
       ];
@@ -93,7 +93,7 @@ class _NewTapePageState extends State<NewTapePage> {
                 kind: kind,
                 original: m,
                 controller: TextEditingController(
-                  text: _formatInput(m.lengthIn(_lengthUnit)),
+                  text: inputText(m.lengthIn(_lengthUnit)),
                 ),
               )
           else
@@ -112,17 +112,6 @@ class _NewTapePageState extends State<NewTapePage> {
       e.controller.dispose();
     }
     super.dispose();
-  }
-
-  String _formatInput(double value) {
-    final rounded = (value * 100).round() / 100;
-    if ((rounded - rounded.roundToDouble()).abs() < 1e-9) {
-      return rounded.round().toString();
-    }
-    if (((rounded * 10) - (rounded * 10).roundToDouble()).abs() < 1e-9) {
-      return rounded.toStringAsFixed(1);
-    }
-    return rounded.toString();
   }
 
   String? _error(_TapeFieldEntry entry) =>

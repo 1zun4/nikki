@@ -5,18 +5,19 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/body_units.dart';
-import 'package:mona/data/model/date.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/body/body_settings_page.dart';
 import 'package:mona/ui/views/body/chart.dart';
 import 'package:mona/ui/views/body/composition_page.dart';
+import 'package:mona/ui/views/body/scale_values.dart';
 import 'package:mona/ui/views/body/weight_chart_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class BodyOverviewSection extends StatelessWidget {
   final BodyReport report;
   final WeightUnit weightUnit;
@@ -37,7 +38,6 @@ class BodyOverviewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final locale = context.intlLanguageTag;
-    final scaleRows = _scaleRows(report, weightUnit, locale);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -74,28 +74,16 @@ class BodyOverviewSection extends StatelessWidget {
               factIds: ['bmi_who_classes', 'bmi_body_fat_accuracy'],
             ),
         ],
-        if (scaleRows.isNotEmpty) ...[
-          M3ESegmentedColumn(
-            padding: const EdgeInsets.all(16),
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            color: colorScheme.surface,
-            onTap: (_) => Navigator.of(context).push(
+        if (report.latestScaleDay != null) ...[
+          ScaleValues(
+            report: report,
+            unit: weightUnit,
+            locale: locale,
+            onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const CompositionPage(),
               ),
             ),
-            children: [
-              for (final row in scaleRows)
-                _BodyMetricTile(
-                  icon: row.icon,
-                  label: row.label,
-                  value: row.value,
-                  unit: row.unit,
-                  dateLabel: row.date.format(DateFormat.MMMd(locale)),
-                  spots: row.spots,
-                  semanticsLabel: row.semanticsLabel,
-                ),
-            ],
           ),
           const FactsCard(
             factIds: ['bia_single_person', 'bia_over_time'],
@@ -120,115 +108,6 @@ class BodyOverviewSection extends StatelessWidget {
         const SizedBox(height: 88),
       ],
     );
-  }
-
-  List<
-      ({
-        IconData icon,
-        String label,
-        String value,
-        String unit,
-        Date date,
-        List<FlSpot> spots,
-        String semanticsLabel,
-      })> _scaleRows(BodyReport report, WeightUnit weightUnit, String locale) {
-    final rows = <({
-      IconData icon,
-      String label,
-      String value,
-      String unit,
-      Date date,
-      List<FlSpot> spots,
-      String semanticsLabel,
-    })>[];
-
-    void addRow({
-      required IconData icon,
-      required String label,
-      required String unitLabel,
-      required double? Function(BodyDay) pick,
-      int decimals = 1,
-    }) {
-      final matching = [
-        for (final d in report.days)
-          if (pick(d) case final v?) (d.date, v),
-      ];
-      if (matching.isEmpty) return;
-      final tail = matching.length > 5
-          ? matching.sublist(matching.length - 5)
-          : matching;
-      final spots = [
-        for (var i = 0; i < tail.length; i++) FlSpot(i.toDouble(), tail[i].$2),
-      ];
-      final suffix = unitLabel.isEmpty ? '' : ' $unitLabel';
-      final firstStr =
-          '${formatDecimal(tail.first.$2, locale, decimals: decimals)}$suffix';
-      final lastStr =
-          '${formatDecimal(tail.last.$2, locale, decimals: decimals)}$suffix';
-      rows.add((
-        icon: icon,
-        label: label,
-        value: formatDecimal(matching.last.$2, locale, decimals: decimals),
-        unit: unitLabel,
-        date: matching.last.$1,
-        spots: spots,
-        semanticsLabel: chartSummaryText(
-          title: label,
-          start: tail.first.$1,
-          end: tail.last.$1,
-          firstValue: firstStr,
-          lastValue: lastStr,
-          locale: locale,
-        ),
-      ));
-    }
-
-    addRow(
-      icon: Symbols.percent_rounded,
-      label: t.bodyFatPct,
-      unitLabel: '%',
-      pick: (d) => d.fatPct,
-    );
-    addRow(
-      icon: Symbols.fitness_center_rounded,
-      label: t.bodyLeanMass,
-      unitLabel: weightUnit.localizedName,
-      pick: (d) =>
-          d.leanMassKg != null ? weightUnit.fromKg(d.leanMassKg!) : null,
-    );
-    addRow(
-      icon: Symbols.accessibility_new_rounded,
-      label: t.bodyMuscle,
-      unitLabel: weightUnit.localizedName,
-      pick: (d) => d.muscleIn(weightUnit),
-    );
-    addRow(
-      icon: Symbols.accessibility_new_rounded,
-      label: t.bodyMuscle,
-      unitLabel: '%',
-      pick: (d) => d.musclePct,
-    );
-    addRow(
-      icon: Symbols.water_drop_rounded,
-      label: t.bodyWaterPct,
-      unitLabel: '%',
-      pick: (d) => d.waterPct,
-    );
-    addRow(
-      icon: Symbols.vital_signs_rounded,
-      label: t.bodyVisceralFat,
-      unitLabel: '',
-      pick: (d) => d.visceralFat,
-      decimals: 0,
-    );
-    addRow(
-      icon: Symbols.skeleton_rounded,
-      label: t.bodyBone,
-      unitLabel: weightUnit.localizedName,
-      pick: (d) => d.boneKg != null ? weightUnit.fromKg(d.boneKg!) : null,
-    );
-
-    return rows;
   }
 }
 
@@ -499,89 +378,6 @@ class _BmiCard extends StatelessWidget {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const BodySettingsPage()),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-/// @agent gemini-4-neon
-class _BodyMetricTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-  final String unit;
-  final String dateLabel;
-  final List<FlSpot> spots;
-  final String semanticsLabel;
-
-  const _BodyMetricTile({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.unit,
-    required this.dateLabel,
-    required this.spots,
-    required this.semanticsLabel,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Icon(icon, color: colorScheme.onSurface),
-            const SizedBox(width: 8),
-            Expanded(child: Text(label, style: theme.textTheme.titleMedium)),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(
-                dateLabel,
-                textAlign: TextAlign.end,
-                style: theme.textTheme.bodyMedium,
-              ),
-            ),
-            const SizedBox(width: 4),
-            Icon(Symbols.chevron_right_rounded, color: colorScheme.onSurface),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text.rich(
-                  TextSpan(
-                    text: value,
-                    style: theme.textTheme.headlineSmall,
-                    children: [
-                      if (unit.isNotEmpty)
-                        TextSpan(
-                          text: ' $unit',
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            SizedBox(
-              width: 96,
-              height: 48,
-              child: BodyMiniBarChart(
-                spots: spots,
-                semanticsLabel: semanticsLabel,
-              ),
-            ),
-          ],
         ),
       ],
     );

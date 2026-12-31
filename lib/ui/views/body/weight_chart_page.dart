@@ -128,12 +128,14 @@ class _WeightChartPageState extends State<WeightChartPage> {
                           isTrendMode ? t.bodyTrendWeight : t.bodyWeeksMode,
                           style: theme.textTheme.titleMedium,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          t.bodyTrendSubtitle,
-                          style: theme.textTheme.bodySmall
-                              ?.copyWith(color: colorScheme.onSurfaceVariant),
-                        ),
+                        if (isTrendMode) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            t.bodyTrendSubtitle,
+                            style: theme.textTheme.bodySmall
+                                ?.copyWith(color: colorScheme.onSurfaceVariant),
+                          ),
+                        ],
                         if (chartData.legend.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           BodyChartLegend(items: chartData.legend),

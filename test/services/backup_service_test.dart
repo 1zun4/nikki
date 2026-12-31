@@ -453,7 +453,7 @@ void main() {
       value: 74.6,
       unit: 'kg',
       source: 'csv',
-      key: '2026-10-12T07:15:00.000/weight',
+      key: '2026-10-12T07:15:00.000/weight/kg',
     ));
     await db.measurementRepository.insert(Measurement(
       id: 902,

@@ -48,12 +48,12 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
     _heightController = TextEditingController(
       text: _heightCm == null
           ? ''
-          : _formatNumber(_lengthUnit.fromCm(_heightCm!)),
+          : inputText(_lengthUnit.fromCm(_heightCm!), decimals: 1),
     );
     _goalController = TextEditingController(
       text: _goalWeightKg == null
           ? ''
-          : _formatNumber(_weightUnit.fromKg(_goalWeightKg!)),
+          : inputText(_weightUnit.fromKg(_goalWeightKg!), decimals: 1),
     );
   }
 
@@ -62,14 +62,6 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
     _heightController.dispose();
     _goalController.dispose();
     super.dispose();
-  }
-
-  String _formatNumber(double value) {
-    final rounded = (value * 10).round() / 10;
-    if ((rounded - rounded.roundToDouble()).abs() < 1e-9) {
-      return rounded.round().toString();
-    }
-    return rounded.toStringAsFixed(1);
   }
 
   String? _errorFor(TextEditingController c) => strictlyPositiveDecimal(c.text);
@@ -96,7 +88,8 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
   void _changeWeightUnit(WeightUnit next) {
     if (next == _weightUnit) return;
     if (_goalWeightKg != null) {
-      _goalController.text = _formatNumber(next.fromKg(_goalWeightKg!));
+      _goalController.text =
+          inputText(next.fromKg(_goalWeightKg!), decimals: 1);
     }
     setState(() => _weightUnit = next);
   }
@@ -104,7 +97,7 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
   void _changeLengthUnit(LengthUnit next) {
     if (next == _lengthUnit) return;
     if (_heightCm != null) {
-      _heightController.text = _formatNumber(next.fromCm(_heightCm!));
+      _heightController.text = inputText(next.fromCm(_heightCm!), decimals: 1);
     }
     setState(() => _lengthUnit = next);
   }

@@ -107,25 +107,12 @@ class Merge {
         ),
     };
 
-    final measurementMatches = <String, List<int>>{};
-    if (diary['nikki_measurements'] case final mDiary?) {
-      for (final entry in mDiary.rows.entries) {
-        if (!mDiary.visible.contains(entry.key)) continue;
-        final kind = entry.value['kind'];
-        final time = entry.value['time'];
-        if (kind is String && time is String) {
-          (measurementMatches['$kind\u0000$time'] ??= []).add(entry.key);
-        }
-      }
-      for (final ids in measurementMatches.values) {
-        ids.sort();
-      }
-    }
-    final claimedIds = <int>{
-      for (final row in incoming)
-        if (row.table == 'nikki_measurements')
-          if (imported[row.link] case final known?) known['rowId'] as int,
-    };
+    final sameMeasurements = _sameMeasurements(
+      incoming,
+      diary['nikki_measurements']?.rows ?? const {},
+      diary['nikki_measurements']?.visible ?? const {},
+      imported,
+    );
 
     var processed = 0;
     for (final row in incoming) {
@@ -135,24 +122,8 @@ class Merge {
       final (:rows, :visible, :notNull) = diary[row.table]!;
       final requiredParents = merge._requiredParents(row, notNull);
       final known = imported[row.link];
-      int? matchedId;
-      if (known == null && row.table == 'nikki_measurements') {
-        final kind = row.values['kind'];
-        final time = row.values['time'];
-        if (kind is String && time is String) {
-          final candidates = measurementMatches['$kind\u0000$time'];
-          if (candidates != null) {
-            for (final candidateId in candidates) {
-              if (claimedIds.add(candidateId)) {
-                matchedId = candidateId;
-                break;
-              }
-            }
-          }
-        }
-      }
       final id = known?['rowId'] as int? ??
-          matchedId ??
+          sameMeasurements[row.link] ??
           merge._newId(row, rows, visible);
       final current = rows[id];
       var fullValues = merge._values(row, id, (_) => true);
@@ -517,6 +488,51 @@ class Merge {
 
   int _adjustmentId(int supplyItemId) => idFor(
       'nikki_supply_adjustments', '$_source/$selectedPerson/$supplyItemId');
+}
+
+/// @agent claude-opus-5-6
+Map<RowLink, int> _sameMeasurements(
+  List<IncomingRow> incoming,
+  Map<int, Map<String, Object?>> rows,
+  Set<Object?> visible,
+  Map<RowLink, Map<String, Object?>> imported,
+) {
+  final incomingRows = [
+    for (final row in incoming)
+      if (row.table == 'nikki_measurements') row,
+  ];
+  if (incomingRows.isEmpty) return const {};
+  final linked = {
+    for (final row in incomingRows) imported[row.link]?['rowId'],
+  };
+  final free = {
+    for (final id in rows.keys.toList()..sort())
+      if (visible.contains(id) && !linked.contains(id)) id: rows[id]!,
+  };
+  final matches = <RowLink, int>{};
+  for (final sameness in <Object? Function(Map<String, Object?>)>[
+    (values) => (values['unit'], values['value']),
+    (values) => values['unit'],
+    (values) => values['unit'] == '%',
+  ]) {
+    Object keyOf(Map<String, Object?> values) =>
+        (values['kind'], values['time'], sameness(values));
+    final ids = <Object, List<int>>{};
+    for (final MapEntry(key: id, value: values) in free.entries) {
+      (ids[keyOf(values)] ??= []).add(id);
+    }
+    for (final row in incomingRows) {
+      if (imported.containsKey(row.link) || matches.containsKey(row.link)) {
+        continue;
+      }
+      final candidates = ids[keyOf(row.values)];
+      if (candidates == null || candidates.isEmpty) continue;
+      final id = candidates.removeAt(0);
+      matches[row.link] = id;
+      free.remove(id);
+    }
+  }
+  return matches;
 }
 
 /// @agent gemini-4-neon

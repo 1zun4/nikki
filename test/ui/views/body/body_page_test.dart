@@ -303,10 +303,7 @@ void main() {
       find.bySemanticsLabel(RegExp('Weight from .* to .*: from .* to .* kg')),
       findsOneWidget,
     );
-    expect(
-      find.bySemanticsLabel(RegExp('Body fat from .* to .*')),
-      findsOneWidget,
-    );
+    expect(find.widgetWithText(ListTile, 'Body fat'), findsOneWidget);
     semanticsHandle.dispose();
   });
 

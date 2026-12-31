@@ -38,16 +38,6 @@ enum MeasurementKind {
         _ => false,
       };
 
-  bool get isScaleValue => switch (this) {
-        MeasurementKind.fatPct ||
-        MeasurementKind.muscle ||
-        MeasurementKind.waterPct ||
-        MeasurementKind.visceralFat ||
-        MeasurementKind.bone =>
-          true,
-        _ => false,
-      };
-
   bool get isMass =>
       this == MeasurementKind.weight || this == MeasurementKind.bone;
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/services/repository.dart';
 
@@ -51,16 +50,6 @@ class MeasurementProvider extends ChangeNotifier {
       deleteIds: deleteIds,
     );
     await fetchMeasurements();
-  }
-
-  Future<void> deleteByDayAndKinds(
-      Date day, Iterable<MeasurementKind> kinds) async {
-    final kindSet = kinds.toSet();
-    final ids = [
-      for (final m in _measurements)
-        if (m.calendarDay == day && kindSet.contains(m.kind)) m.id,
-    ];
-    await saveChanges(deleteIds: ids);
   }
 
   Future<void> fetchMeasurements() async {

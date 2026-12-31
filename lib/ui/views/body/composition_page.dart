@@ -1,6 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/body_calculator.dart';
 import 'package:mona/data/model/body_report.dart';
@@ -13,9 +12,9 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/chart.dart';
+import 'package:mona/ui/views/body/scale_values.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
-import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
@@ -27,6 +26,7 @@ class CompositionPage extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _CompositionPageState extends State<CompositionPage> {
   int _tabIndex = 0;
   BodyChartRange _range = BodyChartRange.sixMonths;
@@ -43,7 +43,6 @@ class _CompositionPageState extends State<CompositionPage> {
           (p.heightCm, p.goalWeightKg, p.goalStartKg, p.weightUnit),
     );
     final locale = context.intlLanguageTag;
-    final fullDate = DateFormat.yMMMd(locale);
     final report = cachedBodyReport(
       measurements,
       heightCm: heightCm,
@@ -62,16 +61,6 @@ class _CompositionPageState extends State<CompositionPage> {
       unit: unit,
       locale: locale,
       colorScheme: colorScheme,
-    );
-
-    final newestDate = report.latestScaleDay?.date;
-    final summaryTiles = _summaryTiles(
-      days: report.days,
-      newestDate: newestDate,
-      unit: unit,
-      locale: locale,
-      fullDate: fullDate,
-      theme: theme,
     );
 
     return LiquidGlassBottomClamp(
@@ -150,13 +139,8 @@ class _CompositionPageState extends State<CompositionPage> {
                     ),
                   ],
                 ),
-              if (summaryTiles.isNotEmpty)
-                M3ESegmentedColumn(
-                  padding: EdgeInsets.zero,
-                  margin: const EdgeInsets.symmetric(vertical: 8),
-                  color: colorScheme.surface,
-                  children: summaryTiles,
-                ),
+              if (report.latestScaleDay != null)
+                ScaleValues(report: report, unit: unit, locale: locale),
               const FactsCard(
                 factIds: [
                   'body_composition_trans_women',
@@ -174,104 +158,6 @@ class _CompositionPageState extends State<CompositionPage> {
         ),
       ),
     );
-  }
-
-  List<Widget> _summaryTiles({
-    required List<BodyDay> days,
-    required Date? newestDate,
-    required WeightUnit unit,
-    required String locale,
-    required DateFormat fullDate,
-    required ThemeData theme,
-  }) {
-    BodyDay? latestWhere(bool Function(BodyDay) test) {
-      for (final d in days.reversed) {
-        if (test(d)) return d;
-      }
-      return null;
-    }
-
-    String? olderDate(Date date) =>
-        newestDate != null && date != newestDate ? date.format(fullDate) : null;
-
-    final tiles = <Widget>[];
-
-    if (latestWhere((d) => d.fatPct != null) case final day?) {
-      final parts = <String>[
-        if (day.fatMassKg != null) unit.format(day.fatMassKg!, locale),
-        if (olderDate(day.date) case final dt?) dt,
-      ];
-      tiles.add(TappableListTile(
-        title: t.bodyFatPct,
-        subtitle: parts.isEmpty ? null : parts.join(' · '),
-        trailing: Text(
-          '${formatDecimal(day.fatPct!, locale)} %',
-          style: theme.textTheme.titleMedium,
-        ),
-      ));
-    }
-    if (latestWhere((d) => d.leanMassKg != null) case final day?) {
-      tiles.add(TappableListTile(
-        title: t.bodyLeanMass,
-        subtitle: olderDate(day.date),
-        trailing: Text(
-          unit.format(day.leanMassKg!, locale),
-          style: theme.textTheme.titleMedium,
-        ),
-      ));
-    }
-    if (latestWhere((d) => d.muscleKg != null) case final day?) {
-      tiles.add(TappableListTile(
-        title: t.bodyMuscle,
-        subtitle: olderDate(day.date),
-        trailing: Text(
-          unit.format(day.muscleKg!, locale),
-          style: theme.textTheme.titleMedium,
-        ),
-      ));
-    }
-    if (latestWhere((d) => d.musclePct != null) case final day?) {
-      tiles.add(TappableListTile(
-        title: t.bodyMuscle,
-        subtitle: olderDate(day.date),
-        trailing: Text(
-          '${formatDecimal(day.musclePct!, locale)} %',
-          style: theme.textTheme.titleMedium,
-        ),
-      ));
-    }
-    if (latestWhere((d) => d.waterPct != null) case final day?) {
-      tiles.add(TappableListTile(
-        title: t.bodyWaterPct,
-        subtitle: olderDate(day.date),
-        trailing: Text(
-          '${formatDecimal(day.waterPct!, locale)} %',
-          style: theme.textTheme.titleMedium,
-        ),
-      ));
-    }
-    if (latestWhere((d) => d.visceralFat != null) case final day?) {
-      tiles.add(TappableListTile(
-        title: t.bodyVisceralFat,
-        subtitle: olderDate(day.date),
-        trailing: Text(
-          formatDecimal(day.visceralFat!, locale, decimals: 0),
-          style: theme.textTheme.titleMedium,
-        ),
-      ));
-    }
-    if (latestWhere((d) => d.boneKg != null) case final day?) {
-      tiles.add(TappableListTile(
-        title: t.bodyBone,
-        subtitle: olderDate(day.date),
-        trailing: Text(
-          unit.format(day.boneKg!, locale),
-          style: theme.textTheme.titleMedium,
-        ),
-      ));
-    }
-
-    return tiles;
   }
 
   ({

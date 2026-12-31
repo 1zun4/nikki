@@ -238,6 +238,7 @@ class _PhasesCard extends StatelessWidget {
                 series: series,
                 locale: locale,
                 semanticsLabel: summary,
+                clampMinZero: true,
                 weekDateOf: (barIndex, week) {
                   final list = barIndex == 0
                       ? current.series
