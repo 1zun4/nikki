@@ -406,6 +406,46 @@ void main() {
     });
   });
 
+  testWidgets('estradiol and testosterone are read as strictly',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      Finder field(String label) => find.widgetWithText(TextField, label);
+      await show(tester, NewBloodTestPage());
+      await tester.enterText(field(t.testosteroneLevelLabel), '12-15');
+      await tester.pumpAndSettle();
+      expect(find.text(t.labOnlyNumber), findsOneWidget);
+      await tester.tap(find.text(t.add));
+      await flush(tester);
+      expect(bloodTests.bloodTestsSortedDesc, isEmpty);
+
+      await tester.enterText(field(t.testosteroneLevelLabel), '');
+      await tester.enterText(field(t.estradiolLevelLabel), '< 5');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.add));
+      await flush(tester);
+      final low = bloodTests.bloodTestsSortedDesc.single.estradiolLevels!;
+      expect((low.value, low.comparison),
+          (Decimal.fromInt(5), ValueComparison.below));
+    });
+  });
+
+  testWidgets('a German level is the same after opening and saving',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      LocaleSettings.setLocaleRawSync('de');
+      await addTest(tester, 1, now, const [], estradiol: '1.234');
+      await show(tester,
+          EditBloodTestPage(bloodtest: bloodTests.bloodTestsSortedDesc.single));
+      expect(find.widgetWithText(TextField, '1,234'), findsOneWidget);
+      await tester.tap(find.text(t.save));
+      await flush(tester);
+      expect(bloodTests.bloodTestsSortedDesc.single.estradiolLevels!.value,
+          Decimal.parse('1.234'));
+    });
+  });
+
   testWidgets('values of any size are drawn', (tester) async {
     sized(tester, const Size(320, 3200));
     await run(() async {

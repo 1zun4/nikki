@@ -72,9 +72,11 @@ class _NewBloodTestPageState extends State<NewBloodTestPage> {
   Future<BloodTest> _addBloodTest() async {
     final bloodTestProvider =
         Provider.of<BloodTestProvider>(context, listen: false);
-    final estradiolLevels = _estradiolLevelsController.text.toDecimalOrNull;
+    final estradiolLevels =
+        LabResult.valueFrom(_estradiolLevelsController.text)?.toDecimalOrNull;
     final testosteroneLevels =
-        _testosteroneLevelsController.text.toDecimalOrNull;
+        LabResult.valueFrom(_testosteroneLevelsController.text)
+            ?.toDecimalOrNull;
     final timezone = await FlutterTimezone.getLocalTimezone();
     final tzName = timezone.identifier;
     final notes = _notesController.text.isEmpty ? null : _notesController.text;

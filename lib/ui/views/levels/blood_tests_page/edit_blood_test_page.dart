@@ -12,6 +12,7 @@ import 'package:mona/data/model/lab_result.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/i18n/helpers/half_life_l10n.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -79,11 +80,13 @@ class _EditBloodTestPageState extends State<EditBloodTestPage> {
     final timezone =
         _dateTimeChanged ? await FlutterTimezone.getLocalTimezone() : null;
 
-    final estradiolLevels = _estradiolLevelsController.text.toDecimalOrNull;
+    final estradiolLevels =
+        LabResult.valueFrom(_estradiolLevelsController.text)?.toDecimalOrNull;
     final estradiolUnit = widget.bloodtest.estradiolLevels?.unit ??
         _preferencesService.estradiolUnit;
     final testosteroneLevels =
-        _testosteroneLevelsController.text.toDecimalOrNull;
+        LabResult.valueFrom(_testosteroneLevelsController.text)
+            ?.toDecimalOrNull;
     final testosteroneUnit = widget.bloodtest.testosteroneLevels?.unit ??
         _preferencesService.testosteroneUnit;
     final notes = _notesController.text.isEmpty ? null : _notesController.text;
@@ -115,9 +118,13 @@ class _EditBloodTestPageState extends State<EditBloodTestPage> {
     _bloodTestProvider = Provider.of<BloodTestProvider>(context, listen: false);
     _preferencesService = Provider.of(context, listen: false);
     _estradiolLevelsController = TextEditingController(
-        text: widget.bloodtest.estradiolLevels?.value.toString());
+        text: widget.bloodtest.estradiolLevels?.value
+            .toString()
+            .replaceAll('.', decimalSeparator));
     _testosteroneLevelsController = TextEditingController(
-        text: widget.bloodtest.testosteroneLevels?.value.toString());
+        text: widget.bloodtest.testosteroneLevels?.value
+            .toString()
+            .replaceAll('.', decimalSeparator));
     _estradiolComparison =
         widget.bloodtest.estradiolLevels?.comparison ?? ValueComparison.equal;
     _testosteroneComparison = widget.bloodtest.testosteroneLevels?.comparison ??
