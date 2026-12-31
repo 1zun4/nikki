@@ -3,6 +3,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/stock_limits.dart';
@@ -208,7 +209,9 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                     color: colors.primary,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: history.isCounted
+                  child: history.isCounted ||
+                          history.item.administrationRoute !=
+                              AdministrationRoute.injection
                       ? Icon(
                           history.item.administrationRoute.icon,
                           size: 88,
@@ -329,10 +332,15 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                     onPressed:
                         isSaving ? null : () => _answer(step, keepsDraw: true),
                     child: Text(
-                      t.keepDrawnAnswer(
-                        draw: _drawText(drawn, history.measure),
-                        dose: molecule.localizedMass(doseOfDrawn),
-                      ),
+                      history.measure == Measure.milliliters
+                          ? t.keepDrawnAnswer(
+                              draw: _drawText(drawn, history.measure),
+                              dose: molecule.localizedMass(doseOfDrawn),
+                            )
+                          : t.keepCountAnswer(
+                              count: _drawText(drawn, history.measure),
+                              dose: molecule.localizedMass(doseOfDrawn),
+                            ),
                     ),
                   ),
                   OutlinedButton(

@@ -2183,11 +2183,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Strength'
   String get vialByStrength => 'Strength';
 
-  /// en: 'Amount in the whole vial'
-  String get vialAmount => 'Amount in the whole vial';
+  /// en: 'Amount in total'
+  String get vialAmount => 'Amount in total';
 
-  /// en: 'Liquid in the whole vial'
-  String get vialVolume => 'Liquid in the whole vial';
+  /// en: 'Liquid in total'
+  String get vialVolume => 'Liquid in total';
 
   /// en: 'Strength'
   String get vialStrength => 'Strength';
@@ -2247,8 +2247,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'No bottle'
   String get bottleNone => 'No bottle';
 
-  /// en: 'Used for vials'
-  String get bottleUsed => 'Used for vials';
+  /// en: 'Used so far'
+  String get bottleUsed => 'Used so far';
 
   /// en: 'Brand'
   String get brand => 'Brand';
@@ -2307,8 +2307,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Add liquid'
   String get addLiquid => 'Add liquid';
 
-  /// en: 'The vial gets weaker, the draw bigger.'
-  String get addLiquidHint => 'The vial gets weaker, the draw bigger.';
+  /// en: 'It gets weaker, the draw bigger.'
+  String get addLiquidHint => 'It gets weaker, the draw bigger.';
 
   /// en: 'Change liquid'
   String get changeLiquid => 'Change liquid';
@@ -2479,8 +2479,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Taken from two'
   String get splitVials => 'Taken from two';
 
-  /// en: 'Deleted vial'
-  String get deletedVial => 'Deleted vial';
+  /// en: 'Deleted supply'
+  String get deletedVial => 'Deleted supply';
 
   /// en: 'Smaller than what came from the other one'
   String get splitTooSmall => 'Smaller than what came from the other one';
@@ -2498,13 +2498,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'I added liquid'
   String get strengthLiquidAdded => 'I added liquid';
 
-  /// en: 'The amount stays, the vial gets weaker.'
-  String get strengthLiquidAddedHint =>
-      'The amount stays, the vial gets weaker.';
+  /// en: 'The amount stays, it gets weaker.'
+  String get strengthLiquidAddedHint => 'The amount stays, it gets weaker.';
 
-  /// en: 'Liquid went into this vial. Correct volume and strength in the entries on its page.'
+  /// en: 'Liquid was added to this. Correct volume and strength in the entries on its page.'
   String get strengthInEntries =>
-      'Liquid went into this vial. Correct volume and strength in the entries on its page.';
+      'Liquid was added to this. Correct volume and strength in the entries on its page.';
 
   /// en: 'Mixing calculator'
   String get mixingCalculator => 'Mixing calculator';
@@ -2551,8 +2550,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get problemTakesLiquidAway =>
       'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.';
 
-  /// en: 'This is not after the vial was mixed'
-  String get problemBeforeMixing => 'This is not after the vial was mixed';
+  /// en: 'This is not after the mixing'
+  String get problemBeforeMixing => 'This is not after the mixing';
 
   /// en: 'The bottle does not hold that much'
   String get problemBottleTooEmpty => 'The bottle does not hold that much';
@@ -2863,8 +2862,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'An empty field switches it off.'
   String get stockLimitsHint => 'An empty field switches it off.';
 
-  /// en: 'Vials'
-  String get limitVials => 'Vials';
+  /// en: 'Vials, pens and the like'
+  String get limitVials => 'Vials, pens and the like';
 
   /// en: 'Mixing liquids'
   String get limitBottles => 'Mixing liquids';
@@ -4110,8 +4109,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'No liquid can be added to this'
   String get problemTakesNoLiquid => 'No liquid can be added to this';
 
-  /// en: 'This is not a whole number'
-  String get problemNotWhole => 'This is not a whole number';
+  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
+  String get problemNotWhole =>
+      'This is not a whole number. Exactly this much is taken off what is left.';
 
   /// en: 'The two count differently. See each below.'
   String get problemDifferentMeasures =>
@@ -4119,6 +4119,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Counts {unit} only'
   String countsOnly({required Object unit}) => 'Counts ${unit} only';
+
+  /// en: '{count} taken, that was {dose}'
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} taken, that was ${dose}';
+
+  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
+  String get unitStaysAfterDoses =>
+      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -5419,8 +5427,8 @@ extension on Translations {
           'vialPowder' => 'Powder',
           'vialByTotal' => 'Total amount',
           'vialByStrength' => 'Strength',
-          'vialAmount' => 'Amount in the whole vial',
-          'vialVolume' => 'Liquid in the whole vial',
+          'vialAmount' => 'Amount in total',
+          'vialVolume' => 'Liquid in total',
           'vialStrength' => 'Strength',
           'vialCount' => 'How many of these',
           'vialReserveSwitch' => 'Keep in reserve',
@@ -5440,7 +5448,7 @@ extension on Translations {
           'bottleVolume' => 'Liquid in the full bottle',
           'bottle' => 'Bottle',
           'bottleNone' => 'No bottle',
-          'bottleUsed' => 'Used for vials',
+          'bottleUsed' => 'Used so far',
           'brand' => 'Brand',
           'lotNumber' => 'Lot number',
           'pharmacy' => 'Pharmacy',
@@ -5460,7 +5468,7 @@ extension on Translations {
           'removeBottle' => 'Remove this liquid',
           'mixedResult' => 'In it afterwards',
           'addLiquid' => 'Add liquid',
-          'addLiquidHint' => 'The vial gets weaker, the draw bigger.',
+          'addLiquidHint' => 'It gets weaker, the draw bigger.',
           'changeLiquid' => 'Change liquid',
           'liquidExplanation' => 'Fill in one. Nikki works out the other two.',
           'liquidAdded' => 'Liquid added',
@@ -5526,17 +5534,16 @@ extension on Translations {
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
           'splitVials' => 'Taken from two',
-          'deletedVial' => 'Deleted vial',
+          'deletedVial' => 'Deleted supply',
           'splitTooSmall' => 'Smaller than what came from the other one',
           'strengthWrongTitle' => 'What happened to the strength?',
           'strengthWrongFromStart' => 'It was wrong from the start',
           'strengthWrongFromStartHint' =>
             'The liquid stays, the amount is worked out anew.',
           'strengthLiquidAdded' => 'I added liquid',
-          'strengthLiquidAddedHint' =>
-            'The amount stays, the vial gets weaker.',
+          'strengthLiquidAddedHint' => 'The amount stays, it gets weaker.',
           'strengthInEntries' =>
-            'Liquid went into this vial. Correct volume and strength in the entries on its page.',
+            'Liquid was added to this. Correct volume and strength in the entries on its page.',
           'mixingCalculator' => 'Mixing calculator',
           'calculatorNewVial' => 'New vial',
           'calculatorInUse' => 'Vial in use',
@@ -5554,7 +5561,7 @@ extension on Translations {
           'problemNotPositive' => 'Enter a number above 0',
           'problemTakesLiquidAway' =>
             'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.',
-          'problemBeforeMixing' => 'This is not after the vial was mixed',
+          'problemBeforeMixing' => 'This is not after the mixing',
           'problemBottleTooEmpty' => 'The bottle does not hold that much',
           'problemVialTooEmpty' => 'It does not hold that much',
           'problemMoreThanItHeld' => 'More than it ever held',
@@ -5675,7 +5682,7 @@ extension on Translations {
           'stockLimits' => 'Low stock',
           'stockLimitsDescription' => 'From when Nikki points it out',
           'stockLimitsHint' => 'An empty field switches it off.',
-          'limitVials' => 'Vials',
+          'limitVials' => 'Vials, pens and the like',
           'limitBottles' => 'Mixing liquids',
           'limitPieces' => 'Tablets, patches, needles and the like',
           'limitDays' => 'Before it runs out, expires or is to be discarded',
@@ -6189,10 +6196,16 @@ extension on Translations {
           'problemNoSprayVolume' =>
             'The liquid per spray is missing. Enter it at the start of this bottle.',
           'problemTakesNoLiquid' => 'No liquid can be added to this',
-          'problemNotWhole' => 'This is not a whole number',
+          'problemNotWhole' =>
+            'This is not a whole number. Exactly this much is taken off what is left.',
           'problemDifferentMeasures' =>
             'The two count differently. See each below.',
           'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} taken, that was ${dose}',
+          'unitStaysAfterDoses' =>
+            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

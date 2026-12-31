@@ -91,7 +91,7 @@ class _CountedStartPageState extends State<CountedStartPage>
         if (isRefused)
           Padding(
             padding: const EdgeInsets.all(contentInset),
-            child: ProblemText(t.unitWouldChange),
+            child: ProblemText(t.unitStaysAfterDoses),
           ),
         if (contents != null)
           VialContentsCard(

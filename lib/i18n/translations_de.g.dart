@@ -1490,9 +1490,9 @@ class TranslationsDe extends Translations
   @override
   String get vialByStrength => 'Stärke';
   @override
-  String get vialAmount => 'Menge im ganzen Vial';
+  String get vialAmount => 'Menge insgesamt';
   @override
-  String get vialVolume => 'Flüssigkeit im ganzen Vial';
+  String get vialVolume => 'Flüssigkeit insgesamt';
   @override
   String get vialStrength => 'Stärke';
   @override
@@ -1532,7 +1532,7 @@ class TranslationsDe extends Translations
   @override
   String get bottleNone => 'Keine Flasche';
   @override
-  String get bottleUsed => 'Für Vials verwendet';
+  String get bottleUsed => 'Bisher verwendet';
   @override
   String get brand => 'Marke';
   @override
@@ -1572,7 +1572,7 @@ class TranslationsDe extends Translations
   @override
   String get addLiquid => 'Flüssigkeit zugeben';
   @override
-  String get addLiquidHint => 'Das Vial wird schwächer, du ziehst mehr auf.';
+  String get addLiquidHint => 'Es wird schwächer, du ziehst mehr auf.';
   @override
   String get changeLiquid => 'Flüssigkeit ändern';
   @override
@@ -1692,7 +1692,7 @@ class TranslationsDe extends Translations
   @override
   String get splitVials => 'Aus zweien genommen';
   @override
-  String get deletedVial => 'Gelöschtes Vial';
+  String get deletedVial => 'Gelöschter Vorrat';
   @override
   String get splitTooSmall => 'Kleiner als das, was aus dem anderen kam';
   @override
@@ -1705,11 +1705,10 @@ class TranslationsDe extends Translations
   @override
   String get strengthLiquidAdded => 'Ich habe Flüssigkeit zugegeben';
   @override
-  String get strengthLiquidAddedHint =>
-      'Die Menge bleibt, das Vial wird schwächer.';
+  String get strengthLiquidAddedHint => 'Die Menge bleibt, es wird schwächer.';
   @override
   String get strengthInEntries =>
-      'In dieses Vial kam Flüssigkeit. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.';
+      'Hier kam Flüssigkeit dazu. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.';
   @override
   String get mixingCalculator => 'Mischrechner';
   @override
@@ -1961,7 +1960,7 @@ class TranslationsDe extends Translations
   @override
   String get stockLimitsHint => 'Ein leeres Feld schaltet es ab.';
   @override
-  String get limitVials => 'Vials';
+  String get limitVials => 'Vials, Pens und Ähnliches';
   @override
   String get limitBottles => 'Mischflüssigkeiten';
   @override
@@ -2842,12 +2841,19 @@ class TranslationsDe extends Translations
   String get problemTakesNoLiquid =>
       'Hier lässt sich keine Flüssigkeit zugeben';
   @override
-  String get problemNotWhole => 'Das ist keine ganze Zahl';
+  String get problemNotWhole =>
+      'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.';
   @override
   String get problemDifferentMeasures =>
       'Die beiden zählen verschieden. Sieh unten bei jedem nach.';
   @override
   String countsOnly({required Object unit}) => 'Zählt nur ${unit}';
+  @override
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} genommen, das waren ${dose}';
+  @override
+  String get unitStaysAfterDoses =>
+      'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -4091,8 +4097,8 @@ extension on TranslationsDe {
           'vialPowder' => 'Pulver',
           'vialByTotal' => 'Gesamtmenge',
           'vialByStrength' => 'Stärke',
-          'vialAmount' => 'Menge im ganzen Vial',
-          'vialVolume' => 'Flüssigkeit im ganzen Vial',
+          'vialAmount' => 'Menge insgesamt',
+          'vialVolume' => 'Flüssigkeit insgesamt',
           'vialStrength' => 'Stärke',
           'vialCount' => 'Wie viele davon',
           'vialReserveSwitch' => 'In Reserve behalten',
@@ -4112,7 +4118,7 @@ extension on TranslationsDe {
           'bottleVolume' => 'Flüssigkeit in der vollen Flasche',
           'bottle' => 'Flasche',
           'bottleNone' => 'Keine Flasche',
-          'bottleUsed' => 'Für Vials verwendet',
+          'bottleUsed' => 'Bisher verwendet',
           'brand' => 'Marke',
           'lotNumber' => 'Chargennummer',
           'pharmacy' => 'Apotheke',
@@ -4132,7 +4138,7 @@ extension on TranslationsDe {
           'removeBottle' => 'Diese Flüssigkeit entfernen',
           'mixedResult' => 'Danach darin',
           'addLiquid' => 'Flüssigkeit zugeben',
-          'addLiquidHint' => 'Das Vial wird schwächer, du ziehst mehr auf.',
+          'addLiquidHint' => 'Es wird schwächer, du ziehst mehr auf.',
           'changeLiquid' => 'Flüssigkeit ändern',
           'liquidExplanation' =>
             'Fülle eins aus. Nikki rechnet die anderen zwei aus.',
@@ -4201,17 +4207,16 @@ extension on TranslationsDe {
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
           'splitVials' => 'Aus zweien genommen',
-          'deletedVial' => 'Gelöschtes Vial',
+          'deletedVial' => 'Gelöschter Vorrat',
           'splitTooSmall' => 'Kleiner als das, was aus dem anderen kam',
           'strengthWrongTitle' => 'Was ist mit der Stärke?',
           'strengthWrongFromStart' => 'Sie war von Anfang an falsch',
           'strengthWrongFromStartHint' =>
             'Die Flüssigkeit bleibt, die Menge wird neu ausgerechnet.',
           'strengthLiquidAdded' => 'Ich habe Flüssigkeit zugegeben',
-          'strengthLiquidAddedHint' =>
-            'Die Menge bleibt, das Vial wird schwächer.',
+          'strengthLiquidAddedHint' => 'Die Menge bleibt, es wird schwächer.',
           'strengthInEntries' =>
-            'In dieses Vial kam Flüssigkeit. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.',
+            'Hier kam Flüssigkeit dazu. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.',
           'mixingCalculator' => 'Mischrechner',
           'calculatorNewVial' => 'Neues Vial',
           'calculatorInUse' => 'Vial in Gebrauch',
@@ -4355,7 +4360,7 @@ extension on TranslationsDe {
           'stockLimits' => 'Niedriger Vorrat',
           'stockLimitsDescription' => 'Ab wann Nikki darauf hinweist',
           'stockLimitsHint' => 'Ein leeres Feld schaltet es ab.',
-          'limitVials' => 'Vials',
+          'limitVials' => 'Vials, Pens und Ähnliches',
           'limitBottles' => 'Mischflüssigkeiten',
           'limitPieces' => 'Tabletten, Pflaster, Nadeln und Ähnliches',
           'limitDays' =>
@@ -4877,10 +4882,16 @@ extension on TranslationsDe {
           'problemNoSprayVolume' =>
             'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.',
           'problemTakesNoLiquid' => 'Hier lässt sich keine Flüssigkeit zugeben',
-          'problemNotWhole' => 'Das ist keine ganze Zahl',
+          'problemNotWhole' =>
+            'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.',
           'problemDifferentMeasures' =>
             'Die beiden zählen verschieden. Sieh unten bei jedem nach.',
           'countsOnly' => ({required Object unit}) => 'Zählt nur ${unit}',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} genommen, das waren ${dose}',
+          'unitStaysAfterDoses' =>
+            'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
