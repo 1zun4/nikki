@@ -88,27 +88,6 @@
       ]
     },
     {
-      "id": "iron_calcium_rolls",
-      "text": {
-        "en": "300 to 600 mg of calcium, added to wheat rolls as calcium chloride, lowered the absorption of iron by 50 to 60%.",
-        "de": "300 bis 600 mg Calcium, als Calciumchlorid in Weizenbrötchen gegeben, senkten die Aufnahme von Eisen um 50 bis 60 %."
-      },
-      "sources": [
-        {
-          "kind": "study",
-          "who": {
-            "en": "126 people",
-            "de": "126 Personen"
-          },
-          "pmid": "1984335",
-          "doi": "10.1093/ajcn/53.1.112",
-          "quote": "We investigated the effect of calcium on iron absorption in 126 human subjects. Addition of calcium chloride to wheat rolls significantly reduced iron absorption. […] Iron absorption was reduced by 50-60% at doses of 300-600 mg Ca.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        }
-      ]
-    },
-    {
       "id": "iron_calcium_daily",
       "text": {
         "en": "1,200 mg of calcium a day, as carbonate with meals, lowered the absorption of non-heme iron from food from 15.8% to 4.7%. After 6 months, ferritin had not changed in adults who had enough iron.",
@@ -150,31 +129,19 @@
     {
       "id": "iron_alternate_day",
       "text": {
-        "en": "With 60 mg of iron, total absorption was 21.8% (175.3 mg) when taken every second day against 16.3% (131.0 mg) on consecutive days. Splitting 120 mg into two doses of 60 mg did not differ significantly from one dose of 120 mg (13.1% against 11.8%).",
-        "de": "Bei 60 mg Eisen lag die Gesamtaufnahme bei 21,8 % (175,3 mg) an jedem zweiten Tag gegenüber 16,3 % (131,0 mg) an aufeinanderfolgenden Tagen. 120 mg auf zwei Dosen zu je 60 mg aufzuteilen unterschied sich nicht signifikant von einer Dosis mit 120 mg (13,1 % gegenüber 11,8 %)."
+        "en": "Of 14 doses of 60 mg of iron, women with low iron stores absorbed 21.8% when they took one every other day, and 16.3% when they took one every day.",
+        "de": "Von 14 Dosen mit 60 mg Eisen nahmen Frauen mit niedrigen Eisenspeichern 21,8 % auf, wenn sie jeden zweiten Tag eine nahmen, und 16,3 %, wenn sie jeden Tag eine nahmen."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "40 women with low iron stores for alternate days, 20 for splitting",
-            "de": "40 Frauen mit niedrigen Eisenspeichern für jeden zweiten Tag, 20 fürs Aufteilen"
+            "en": "40 women with low iron stores",
+            "de": "40 Frauen mit niedrigen Eisenspeichern"
           },
           "pmid": "29032957",
           "doi": "10.1016/S2352-3026(17)30182-5",
-          "quote": "One group was given 60 mg iron at 0800 h (±1 h) on consecutive days for 14 days, and the other group was given the same doses on alternate days for 28 days. […] One group was given 120 mg iron at 0800 h (±1 h) and the other was given the dose split into two divided doses of 60 mg at 0800 h (±1 h) and 1700 h (±1 h) for three consecutive days. […] For study 1, 40 women were enrolled […] cumulative fractional iron absorptions were 16·3% (9·3, 28·8) in the consecutive-day group versus 21·8% (13·7, 34·6) in the alternate-day group (p=0·0013), and cumulative total iron absorption was 131·0 mg (71·4, 240·5) versus 175·3 mg (110·3, 278·5; p=0·0010). […] In study 2, 20 women were enrolled […] No significant differences were seen in fractional (day 1-3 geometric mean: 11·8% [7·1, 19·4] once daily vs 13·1% [8·2, 20·7] twice daily; p=0·33)",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "19 women with iron deficiency anemia",
-            "de": "19 Frauen mit Eisenmangelanämie"
-          },
-          "pmid": "31413088",
-          "doi": "10.3324/haematol.2019.220830",
-          "quote": "iron absorption study in women with IDA (n=19 […] who received either 100 or 200 mg iron as ferrous sulfate […] for both doses, fractional iron absorption (FIA) on days 2 and 5 was 40-50% higher than on day 3 (P<0.001)",
+          "quote": "iron-depleted (serum ferritin ≤25 μg/L) women […] One group was given 60 mg iron at 0800 h (±1 h) on consecutive days for 14 days, and the other group was given the same doses on alternate days for 28 days. […] For study 1, 40 women were enrolled […] cumulative fractional iron absorptions were 16·3% (9·3, 28·8) in the consecutive-day group versus 21·8% (13·7, 34·6) in the alternate-day group (p=0·0013)",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -182,15 +149,39 @@
       "disagreeing": [
         {
           "text": {
-            "en": "A review of 11 trials with 1,014 participants found no significant difference between daily and alternate-day iron in hemoglobin, ferritin or overall side effects, with very low certainty of evidence. A metallic taste was reported more often with daily dosing.",
-            "de": "Eine Übersichtsarbeit aus 11 Studien mit 1.014 Teilnehmenden fand keinen signifikanten Unterschied zwischen täglicher Einnahme und jedem zweiten Tag bei Hämoglobin, Ferritin oder Nebenwirkungen insgesamt, bei sehr niedriger Aussagesicherheit. Metallischer Geschmack trat bei täglicher Einnahme häufiger auf."
+            "en": "With the same total amount, 100 mg every day for 90 days or every other day for 180 days, ferritin did not differ in the end. On days with iron, stomach and bowel complaints were more frequent with the daily doses.",
+            "de": "Bei gleicher Gesamtmenge, 100 mg jeden Tag über 90 Tage oder jeden zweiten Tag über 180 Tage, unterschied sich Ferritin am Ende nicht. An Tagen mit Eisen waren Magen-Darm-Beschwerden bei täglicher Einnahme häufiger."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "150 women with low iron stores",
+                "de": "150 Frauen mit niedrigen Eisenspeichern"
+              },
+              "pmid": "38021373",
+              "doi": "10.1016/j.eclinm.2023.102286",
+              "quote": "young Swiss women (n = 150; serum ferritin ≤30 μg/L) were assigned to: daily 100 mg iron for 90 d, followed by daily placebo for another 90 d (consecutive-day group) or the same daily dose of iron and placebo on alternate days for 180 d (alternate-day group). […] At equal total iron doses, comparing consecutive-day and alternate-day groups, median serum ferritin was 43.8 μg/L (31.7-58.2) versus 44.8 μg/L (33.8-53.6) (P = 0.98), the LPR for gastrointestinal side effects on days of iron intake was 1.56 (95% CI: 1.38, 1.77; P < 0.0001)",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A review found no significant difference in hemoglobin and ferritin between every day and every other day. It rates the certainty as very low.",
+            "de": "Eine Übersichtsarbeit fand bei Hämoglobin und Ferritin keinen signifikanten Unterschied zwischen täglich und jedem zweiten Tag. Sie stuft die Vertrauenswürdigkeit als sehr niedrig ein."
           },
           "sources": [
             {
               "kind": "review",
+              "who": {
+                "en": "1,014 people in 11 trials",
+                "de": "1.014 Menschen in 11 Studien"
+              },
               "pmid": "40841680",
               "doi": "10.1186/s40360-025-00984-2",
-              "quote": "included 11 RCTs involving 1014 participants. The pooled analysis found a small, statistically non-significant increase in hemoglobin with daily dosing over alternate-day (MD: 0.28, 95% CI: -0.01 to 0.56, p = 0.06, z = 1.91). Secondary outcomes revealed no significant differences among groups for serum iron, ferritin, transferrin saturation, TIBC, and MCV. Adverse effects were similar between groups (RR: 1.07, 95% CI: 0.86 to 1.34), though metallic taste was more frequent with daily dosing. […] Certainty of evidence was rated very low for most outcomes due to heterogeneity and imprecision.",
+              "quote": "included 11 RCTs involving 1014 participants. The pooled analysis found a small, statistically non-significant increase in hemoglobin with daily dosing over alternate-day (MD: 0.28, 95% CI: -0.01 to 0.56, p = 0.06, z = 1.91). Secondary outcomes revealed no significant differences among groups for serum iron, ferritin […] Certainty of evidence was rated very low for most outcomes due to heterogeneity and imprecision.",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }
@@ -201,8 +192,8 @@
     {
       "id": "iron_vitamin_c",
       "text": {
-        "en": "With a 100 mg iron dose in water in the morning, 80 mg of vitamin C raised fractional absorption by 30%, while 500 mg did not raise it further. In the afternoon, fractional absorption was 37% lower than in the morning (not statistically significant).",
-        "de": "Bei einer Dosis von 100 mg Eisen mit Wasser am Morgen erhöhten 80 mg Vitamin C die prozentuale Aufnahme um 30 %, während 500 mg sie nicht weiter steigerten. Am Nachmittag war die prozentuale Aufnahme um 37 % niedriger als am Morgen (statistisch nicht signifikant)."
+        "en": "With 100 mg of iron in the morning, 80 mg of vitamin C raised the absorption by 30%. 500 mg did not raise it further.",
+        "de": "Zu 100 mg Eisen am Morgen steigerten 80 mg Vitamin C die Aufnahme um 30 %. 500 mg steigerten sie nicht weiter."
       },
       "sources": [
         {
@@ -213,7 +204,7 @@
           },
           "pmid": "37357807",
           "doi": "10.1002/ajh.26987",
-          "quote": "In iron-depleted women (n = 34; median serum ferritin 19.4 μg/L), we administered 100 mg iron doses […] Compared to the reference: 80 mg AA increased FIA by 30% (p < .001) but 500 mg AA did not further increase FIA (p = .226) […] Serum hepcidin was higher (p < .001) and FIA was 37% lower (p = .059) in the afternoon compared to the morning.",
+          "quote": "with ascorbic acid (AA) to increase iron absorption. […] In iron-depleted women (n = 34; median serum ferritin 19.4 μg/L), we administered 100 mg iron doses […] water (reference) in the morning […] Compared to the reference: 80 mg AA increased FIA by 30% (p < .001) but 500 mg AA did not further increase FIA (p = .226)",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -221,39 +212,19 @@
       "disagreeing": [
         {
           "text": {
-            "en": "In a trial with 100 mg of iron every 8 hours, adding 200 mg of vitamin C gave an equivalent hemoglobin rise after 2 weeks (2.00 against 1.84 g/dL) and ferritin rise after 8 weeks (35.75 against 34.48 ng/mL).",
-            "de": "In einer Studie mit 100 mg Eisen alle 8 Stunden ergaben zusätzliche 200 mg Vitamin C einen gleichwertigen Hämoglobinanstieg nach 2 Wochen (2,00 gegenüber 1,84 g/dL) und Ferritinanstieg nach 8 Wochen (35,75 gegenüber 34,48 ng/mL)."
+            "en": "In 2 weeks, iron tablets alone raised hemoglobin as much as the same tablets with 200 mg of vitamin C.",
+            "de": "Innerhalb von 2 Wochen ließen Eisentabletten allein das Hämoglobin genauso steigen wie dieselben Tabletten mit 200 mg Vitamin C."
           },
           "sources": [
             {
               "kind": "study",
               "who": {
-                "en": "440 adults with iron deficiency anemia",
-                "de": "440 Erwachsene mit Eisenmangelanämie"
+                "en": "440 people with iron deficiency anemia",
+                "de": "440 Menschen mit Eisenmangelanämie"
               },
               "pmid": "33136134",
               "doi": "10.1001/jamanetworkopen.2020.23644",
-              "quote": "receive a 100-mg oral iron tablet plus 200 mg of vitamin C or a 100-mg iron tablet alone every 8 hours daily for 3 months. […] Among the 440 randomized patients […] From baseline to the 2-week follow-up, the mean (SD) change in hemoglobin level was 2.00 (1.08) g/dL in the oral iron supplements plus vitamin C group and 1.84 (0.97) g/dL in the oral iron supplements-only group […] thus meeting the criteria for equivalence. The mean (SD) change in serum ferritin level from baseline to 8-week follow-up was 35.75 (11.52) ng/mL in the vitamin C plus iron group and 34.48 (9.50) ng/mL in the iron-only group",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
-        },
-        {
-          "text": {
-            "en": "Taking 500 mg of vitamin C three times a day with meals for 5 weeks did not change apparent iron absorption from whole diets.",
-            "de": "Dreimal täglich 500 mg Vitamin C zu den Mahlzeiten über 5 Wochen veränderte die scheinbare Eisenaufnahme aus der Gesamtkost nicht."
-          },
-          "sources": [
-            {
-              "kind": "study",
-              "who": {
-                "en": "25 women with low iron stores",
-                "de": "25 Frauen mit niedrigen Eisenspeichern"
-              },
-              "pmid": "8198064",
-              "doi": "10.1093/ajcn/59.6.1381",
-              "quote": "For 10 wk, 25 healthy nonpregnant women, aged 20-45 y with low serum ferritin […] Meals were supplemented with ascorbic acid (500 mg, three times a day) for 5 of the 10 wk, in a double-blind, crossover design. Ascorbic acid did not affect most biochemical indexes of iron status, the biological half-life of 59Fe, or apparent iron absorption (diet-feces) from either diet",
+              "quote": "receive a 100-mg oral iron tablet plus 200 mg of vitamin C or a 100-mg iron tablet alone […] Among the 440 randomized patients […] From baseline to the 2-week follow-up, the mean (SD) change in hemoglobin level was 2.00 (1.08) g/dL in the oral iron supplements plus vitamin C group and 1.84 (0.97) g/dL in the oral iron supplements-only group […] thus meeting the criteria for equivalence.",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }
@@ -264,43 +235,21 @@
     {
       "id": "iron_tea_timing",
       "text": {
-        "en": "From a porridge meal with 4 mg of iron, fractional absorption was 5.7% with water, 3.6% with tea during the meal and 5.7% when tea was drunk 1 hour after the meal.",
-        "de": "Aus einem Porridge mit 4 mg Eisen lag die prozentuale Aufnahme bei 5,7 % mit Wasser, 3,6 % mit Tee zur Mahlzeit und 5,7 %, wenn der Tee 1 Stunde nach der Mahlzeit getrunken wurde."
+        "en": "Tea with a porridge that contained 4 mg of iron lowered the absorption by 37.2% compared with water. Tea 1 hour after it lowered it by 18.1%.",
+        "de": "Tee zu einem Brei mit 4 mg Eisen senkte die Aufnahme gegenüber Wasser um 37,2 %. Tee 1 Stunde danach senkte sie um 18,1 %."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "12 women",
-            "de": "12 Frauen"
+            "en": "12 women with enough iron",
+            "de": "12 Frauen mit genug Eisen"
           },
           "pmid": "29046302",
           "doi": "10.3945/ajcn.117.161364",
-          "quote": "Twelve women (mean ± SD age: 24.8 ± 6.9 y) were administered a standardized porridge meal extrinsically labeled with 4 mg 57Fe as FeSO4 on 3 separate occasions […] The TM was administered with water (TM-1), with tea administered simultaneously (TM-2), and with tea administered 1 h postmeal (TM-3). […] Iron absorption was 5.7% ± 8.5% (TM-1), 3.6% ± 4.2% (TM-2), and 5.7% ± 5.4% (TM-3). Mean fractional iron absorption was found to be significantly higher (2.2%) when tea was administered 1 h postmeal (TM-3) than when tea was administered simultaneously with the meal (TM-2) (P = 0.046).",
+          "quote": "iron-replete, nonanemic female subjects […] Twelve women (mean ± SD age: 24.8 ± 6.9 y) were administered a standardized porridge meal extrinsically labeled with 4 mg 57Fe as FeSO4 […] with water (TM-1), with tea administered simultaneously (TM-2), and with tea administered 1 h postmeal (TM-3). […] An ∼50% reduction in the inhibitory effect of tea (relative to water) was observed, from 37.2% (TM-2) to 18.1% (TM-3).",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
-        }
-      ],
-      "disagreeing": [
-        {
-          "text": {
-            "en": "Over 10 weeks on whole diets with different amounts of meat, vitamin C and tea, non-heme iron absorption partially adapted, cutting the difference between diets from 8-fold to 4-fold without changing serum ferritin.",
-            "de": "Über 10 Wochen mit ganztägigen Diäten unterschiedlicher Mengen an Fleisch, Vitamin C und Tee passte sich die Aufnahme von Nicht-Häm-Eisen teilweise an und verringerte den Unterschied vom 8-Fachen auf das 4-Fache, ohne das Serumferritin zu verändern."
-          },
-          "sources": [
-            {
-              "kind": "study",
-              "who": {
-                "en": "31 healthy men",
-                "de": "31 gesunde Männer"
-              },
-              "pmid": "10617952",
-              "doi": "10.1093/ajcn/71.1.94",
-              "quote": "Heme- and nonheme-iron absorption from whole diets were measured in 31 healthy men at 0 and 10 wk […] had different contents of meat, ascorbic acid, whole grains, legumes, and tea. […] Adaptation occurred with nonheme- but not with heme-iron absorption. […] This partial adaptation reduced the difference in iron bioavailability between the diets from 8- to 4-fold. Serum ferritin was insensitive to diet",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
         }
       ]
     }

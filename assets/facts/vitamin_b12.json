@@ -7,8 +7,8 @@
     {
       "id": "vitamin_b12_dose_limit",
       "text": {
-        "en": "Intrinsic-factor absorption of vitamin B12 saturates at about 1.5 to 2.0 µg per meal, so the absorbed fraction drops as the dose grows. Across 16 weeks of daily doses of 2.5, 100, 250, 500 and 1,000 µg, plasma methylmalonic acid fell by 16%, 16%, 23%, 33% and 33%.",
-        "de": "Die Aufnahme von Vitamin B12 über den Intrinsic Factor ist bei etwa 1,5 bis 2,0 µg pro Mahlzeit gesättigt, sodass der aufgenommene Anteil mit steigender Dosis sinkt. Über 16 Wochen mit täglichen Dosen von 2,5, 100, 250, 500 und 1.000 µg sank Methylmalonsäure im Plasma um 16 %, 16 %, 23 %, 33 % und 33 %."
+        "en": "The usual way the body absorbs vitamin B12 is full at about 1.5 to 2 µg per meal. Of larger amounts, a smaller share is absorbed.",
+        "de": "Der übliche Weg, auf dem der Körper Vitamin B12 aufnimmt, ist bei etwa 1,5 bis 2 µg pro Mahlzeit gesättigt. Von größeren Mengen wird ein kleinerer Anteil aufgenommen."
       },
       "sources": [
         {
@@ -18,80 +18,25 @@
           "quote": "As the intrinsic factor-mediated intestinal absorption system is estimated to be saturated at about 1.5-2.0 microg per meal under physiologic conditions, vitamin B(12) bioavailability significantly decreases with increasing intake of vitamin B(12) per meal.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "120 older adults with mild vitamin B12 deficiency",
-            "de": "120 ältere Erwachsene mit leichtem Vitamin-B12-Mangel"
-          },
-          "pmid": "15911731",
-          "doi": "10.1001/archinte.165.10.1167",
-          "quote": "daily oral doses of 2.5, 100, 250, 500, and 1000 mug of cyanocobalamin administered for 16 weeks on biochemical markers of vitamin B(12) deficiency in 120 people. […] Supplementation with cyanocobalamin in daily oral doses of 2.5, 100, 250, 500, and 1000 mug was associated with mean reductions in plasma methylmalonic acid concentrations of 16%, 16%, 23%, 33%, and 33%, respectively.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
         }
       ]
     },
     {
       "id": "vitamin_b12_metformin",
       "text": {
-        "en": "Taking 850 mg of metformin three times a day for 4.3 years lowered vitamin B12 by 19% compared with placebo and raised deficiency (below 150 pmol/L) by 7.2 percentage points. The US prescribing label notes that metformin may lower vitamin B12 levels and lists monitoring every 2 to 3 years.",
-        "de": "Dreimal täglich 850 mg Metformin über 4,3 Jahre senkten Vitamin B12 um 19 % gegenüber Placebo und erhöhten einen Mangel (unter 150 pmol/L) um 7,2 Prozentpunkte. Die US-Fachinformation vermerkt, dass Metformin Vitamin-B12-Spiegel senken kann, und nennt Kontrollen alle 2 bis 3 Jahre."
+        "en": "After 4.3 years with 850 mg of metformin three times a day, vitamin B12 in the blood was 19% lower than with placebo.",
+        "de": "Nach 4,3 Jahren mit dreimal täglich 850 mg Metformin war Vitamin B12 im Blut 19 % niedriger als mit Placebo."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "390 adults with type 2 diabetes",
-            "de": "390 Erwachsene mit Typ-2-Diabetes"
+            "en": "390 people with type 2 diabetes who also took insulin",
+            "de": "390 Menschen mit Typ-2-Diabetes, die auch Insulin nahmen"
           },
           "pmid": "20488910",
           "doi": "10.1136/bmj.c2181",
-          "quote": "390 patients with type 2 diabetes receiving treatment with insulin. […] 850 mg metformin or placebo three times a day for 4.3 years. […] Compared with placebo, metformin treatment was associated with a mean decrease in vitamin B-12 concentration of -19% […] The absolute risk of vitamin B-12 deficiency (<150 pmol/l) at study end was 7.2 percentage points higher in the metformin group than in the placebo group",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "medicineLabel",
-          "name": "Metformin Hydrochloride",
-          "setId": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
-          "quote": "Metformin may lower vitamin B12 levels. Measure hematological parameters annually and vitamin B12 at 2 to 3 year intervals and manage any abnormalities.",
-          "checkedBy": "openFda",
-          "checkedOn": "2026-12-31"
-        }
-      ],
-      "disagreeing": [
-        {
-          "text": {
-            "en": "In a review of 5 studies in children and adolescents, the drop in vitamin B12 after 6 and 12 months of metformin was not statistically significant.",
-            "de": "In einer Übersichtsarbeit aus 5 Studien bei Kindern und Jugendlichen war der Rückgang von Vitamin B12 nach 6 und 12 Monaten Metformin statistisch nicht signifikant."
-          },
-          "sources": [
-            {
-              "kind": "review",
-              "pmid": "42144864",
-              "doi": "10.1002/edm2.70232",
-              "quote": "A total of five articles were included in this systematic review and meta-analysis. […] Vitamin B12 levels decreased after 6 and 12 months of using metformin; however, it was neither statistically nor clinically significant (p > 0.05).",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "vitamin_b12_ppi",
-      "text": {
-        "en": "Across 25 studies with 2,852 proton pump inhibitor users and 28,070 non-users, the odds ratio for vitamin B12 deficiency was 1.42. Most of the included studies found no difference in serum vitamin B12 levels between users and non-users.",
-        "de": "In 25 Studien mit 2.852 Personen unter Protonenpumpenhemmern und 28.070 ohne Einnahme lag die Odds Ratio für einen Vitamin-B12-Mangel bei 1,42. Die meisten eingeschlossenen Studien fanden keinen Unterschied bei den Serumspiegeln von Vitamin B12."
-      },
-      "sources": [
-        {
-          "kind": "review",
-          "pmid": "37060552",
-          "doi": "10.1080/17474124.2023.2204229",
-          "quote": "Twenty-five studies were included. The pooled OR of vitamin B12 deficiency among PPI users (2852 participants) was higher than non-users (28070 participants) (OR 1.42, 95% CI: 1.16-1.73; I2 = 54%). […] Most studies found no difference between serum vitamin B12 levels among PPI users compared to non-users.",
+          "quote": "390 patients with type 2 diabetes receiving treatment with insulin. […] 850 mg metformin or placebo three times a day for 4.3 years. […] Compared with placebo, metformin treatment was associated with a mean decrease in vitamin B-12 concentration of -19%",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }

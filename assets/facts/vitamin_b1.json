@@ -7,8 +7,8 @@
     {
       "id": "vitamin_b1_dose_limit",
       "text": {
-        "en": "Thiamine absorption efficiency declines at intakes above 5 mg a day, and absorbed excess is actively excreted in urine.",
-        "de": "Die Aufnahmequote von Thiamin sinkt bei einer Zufuhr über 5 mg am Tag, und aufgenommenes überschüssiges Thiamin wird aktiv über den Urin ausgeschieden."
+        "en": "Above 5 mg a day, a smaller share of vitamin B1 is absorbed, and absorbed vitamin B1 is excreted in the urine.",
+        "de": "Über 5 mg am Tag wird ein kleinerer Anteil von Vitamin B1 aufgenommen, und aufgenommenes Vitamin B1 wird über den Urin ausgeschieden."
       },
       "sources": [
         {
@@ -16,52 +16,9 @@
           "name": "EFSA NDA Panel (2016)",
           "pmid": "42006014",
           "doi": "10.2903/j.efsa.2016.4653",
-          "quote": "The SCF also noted that thiamin absorption declines for an intake higher than 5 mg/day and absorbed thiamin is actively excreted in the urine. […] The efficiency of thiamin absorption is reduced upon consumption of thiamin above 5 mg/day",
+          "quote": "derived dietary reference values (DRVs) for thiamin (vitamin B1). […] The SCF also noted that thiamin absorption declines for an intake higher than 5 mg/day and absorbed thiamin is actively excreted in the urine.",
           "checkedBy": "hand",
           "checkedOn": "2026-12-31"
-        }
-      ]
-    },
-    {
-      "id": "vitamin_b1_tea",
-      "text": {
-        "en": "Drinking 8 g of instant black tea a day for 14 days lowered blood thiamine diphosphate and urinary thiamine excretion on a constant diet.",
-        "de": "Täglich 8 g löslicher Schwarztee über 14 Tage senkten bei gleichbleibender Kost das Thiamindiphosphat im Blut und die Thiaminausscheidung im Urin."
-      },
-      "sources": [
-        {
-          "kind": "study",
-          "who": {
-            "en": "10 adult women",
-            "de": "10 erwachsene Frauen"
-          },
-          "pmid": "1796091",
-          "doi": "10.1007/BF02310628",
-          "quote": "During two randomly arranged experimental periods of 14 days each, 10 adult female human subjects were fed a constant (same foods each day), measured, laboratory-controlled diet. […] A dehydrated black tea infusion product (instant tea, 8 g/subject/day/dry weight basis) was used […] Urinary thiamin losses were depressed with the use of tea […] Blood serum concentrations of thiamin diphosphate also were depressed during the tea drinking period as compared to values during the non-tea period.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        }
-      ],
-      "disagreeing": [
-        {
-          "text": {
-            "en": "In a cross-sectional population study, whole-blood thiamine correlated positively with tea intake rather than negatively.",
-            "de": "In einer Querschnittsstudie in der Bevölkerung hing Thiamin im Vollblut positiv statt negativ mit dem Teekonsum zusammen."
-          },
-          "sources": [
-            {
-              "kind": "study",
-              "who": {
-                "en": "206 adults",
-                "de": "206 Erwachsene"
-              },
-              "pmid": "9616410",
-              "doi": "10.1136/jech.52.4.237",
-              "quote": "A subsample of 206 subjects aged 25-64 years from the population of Seychelles. […] Blood thiamin was associated positively with meat, vegetable, salad, and tea intake and negatively with alcohol and fish intake.",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
         }
       ]
     }

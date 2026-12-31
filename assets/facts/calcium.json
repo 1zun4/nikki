@@ -7,8 +7,8 @@
     {
       "id": "calcium_dose_limit",
       "text": {
-        "en": "With a light breakfast, mean calcium absorption was 36.0% from a 300 mg dose and 28.4% from a 1,000 mg dose. Across oral loads of 0.5, 1.0 and 2.0 g, the post-load rise in urinary calcium rose steeply up to 0.5 g with only slight increases from 0.5 to 2.0 g.",
-        "de": "Zu einem leichten Frühstück lag die mittlere Calciumaufnahme bei 36,0 % aus einer Dosis von 300 mg und bei 28,4 % aus 1.000 mg. Bei oralen Gaben von 0,5, 1,0 und 2,0 g stieg das Urincalcium bis 0,5 g steil an und von 0,5 bis 2,0 g nur noch leicht."
+        "en": "With a light breakfast, 36% of 300 mg of calcium was absorbed, and 28.4% of 1,000 mg.",
+        "de": "Mit einem leichten Frühstück wurden 36 % von 300 mg Calcium aufgenommen und 28,4 % von 1.000 mg."
       },
       "sources": [
         {
@@ -22,49 +22,25 @@
           "quote": "Absorbability of calcium from the carbonate and citrate salts was compared at 300 mg and 1000 mg calcium loads, ingested as part of a light breakfast meal. […] Subjects were 37 healthy adult men and women […] Mean tracer absorption (+/- SD) for both salts combined was 36.0% at the 300 mg load and 28.4% at the 1000 mg load.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "21 healthy adults",
-            "de": "21 gesunde Erwachsene"
-          },
-          "pmid": "3213620",
-          "doi": "10.1002/jbmr.5650030303",
-          "quote": "measured the calcium absorption from three different calcium doses (0.5, 1.0, and 2.0 g) of both calcium carbonate and calcium citrate administered to 21 normal subjects […] increment in urinary calcium post-load, reflective of intestinal calcium absorption, rose rapidly from 0 to 0.5 g calcium loads with only slight subsequent increases from the 0.5 g to 2.0 g calcium doses.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
         }
       ]
     },
     {
       "id": "calcium_carbonate_citrate_meal",
       "text": {
-        "en": "Fasting with 0.25 g of calcium, fractional absorption in adults without stomach acid (achlorhydria) was 0.042 for calcium carbonate against 0.452 for calcium citrate, but carbonate returned to normal with breakfast. In healthy fasting adults (0.225 against 0.243) and in postmenopausal women, carbonate and citrate did not differ significantly.",
-        "de": "Nüchtern mit 0,25 g Calcium lag der aufgenommene Anteil bei Erwachsenen ohne Magensäure (Achlorhydrie) bei 0,042 für Calciumcarbonat gegenüber 0,452 für Calciumcitrat, normalisierte sich bei Carbonat mit einem Frühstück aber wieder. Bei gesunden nüchternen Erwachsenen (0,225 gegenüber 0,243) und Frauen nach den Wechseljahren unterschieden sich Carbonat und Citrat nicht signifikant."
+        "en": "On an empty stomach, people without stomach acid absorbed 4.2% of the calcium from carbonate and 45.2% from citrate. With breakfast, they absorbed it from carbonate normally. In healthy people the two did not differ significantly.",
+        "de": "Nüchtern nahmen Menschen ohne Magensäure aus Carbonat 4,2 % des Calciums auf und aus Citrat 45,2 %. Mit Frühstück nahmen sie es auch aus Carbonat normal auf. Bei Gesunden unterschieden sich beide nicht signifikant."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "11 fasting adults with achlorhydria and 9 fasting healthy adults",
-            "de": "11 nüchterne Erwachsene mit Achlorhydrie und 9 gesunde nüchterne Erwachsene"
+            "en": "11 adults without stomach acid and 9 healthy adults",
+            "de": "11 Erwachsene ohne Magensäure und 9 gesunde Erwachsene"
           },
           "pmid": "4000241",
           "doi": "10.1056/NEJM198507113130202",
-          "quote": "group of 11 fasting patients with achlorhydria and in 9 fasting normal subjects. Fractional calcium absorption was measured by a modified double-isotope procedure with 0.25 g of calcium used as the carrier. Mean calcium absorption (+/- S.D.) in the patients with achlorhydria was 0.452 +/- 0.125 for citrate and 0.042 +/- 0.021 for carbonate (P less than 0.0001). Fractional calcium absorption in the normal subjects was 0.243 +/- 0.049 for citrate and 0.225 +/- 0.108 for carbonate (not significant). […] Administration of calcium carbonate as part of a normal breakfast resulted in completely normal absorption in the achlorhydric subjects.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "24 postmenopausal women",
-            "de": "24 Frauen nach den Wechseljahren"
-          },
-          "pmid": "11444420",
-          "doi": "10.1080/07315724.2001.10719038",
-          "quote": "24 postmenopausal women […] All three calcium sources (marketed calcium carbonate, encapsulated calcium carbonate and marketed calcium citrate) produced identical 24-hour time courses for the increment in total serum calcium.",
+          "quote": "group of 11 fasting patients with achlorhydria and in 9 fasting normal subjects. […] Mean calcium absorption (+/- S.D.) in the patients with achlorhydria was 0.452 +/- 0.125 for citrate and 0.042 +/- 0.021 for carbonate (P less than 0.0001). Fractional calcium absorption in the normal subjects was 0.243 +/- 0.049 for citrate and 0.225 +/- 0.108 for carbonate (not significant). […] Administration of calcium carbonate as part of a normal breakfast resulted in completely normal absorption in the achlorhydric subjects.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -72,15 +48,19 @@
       "disagreeing": [
         {
           "text": {
-            "en": "A meta-analysis of 15 studies with 184 participants found calcium citrate absorption 27.2% higher on an empty stomach (71 participants) and 21.6% higher with meals (65 participants) than calcium carbonate.",
-            "de": "Eine Metaanalyse aus 15 Studien mit 184 Teilnehmenden fand für Calciumcitrat eine um 27,2 % höhere Aufnahme auf nüchternen Magen (71 Teilnehmende) und um 21,6 % höher zu Mahlzeiten (65 Teilnehmende) als für Calciumcarbonat."
+            "en": "A meta-analysis found that 20% more calcium was absorbed from citrate than from carbonate.",
+            "de": "Eine Metaanalyse fand, dass aus Citrat 20 % mehr Calcium aufgenommen wurde als aus Carbonat."
           },
           "sources": [
             {
               "kind": "review",
+              "who": {
+                "en": "184 people in 15 studies",
+                "de": "184 Menschen in 15 Studien"
+              },
               "pmid": "11329115",
               "doi": "10.1097/00045391-199911000-00005",
-              "quote": "whole set was comprised of 15 studies involving 184 subjects […] Category B was comprised of five studies (from Category A) involving 71 subjects who took calcium supplements on an empty stomach. Category C was comprised of six studies (from Category A) involving 65 subjects who took calcium preparations with meals. […] Calcium absorption from calcium citrate was consistently significantly higher than that from calcium carbonate by 20.0% in the whole set, by 24.0% in Category A, by 27.2% on an empty stomach, and by 21.6% with meals.",
+              "quote": "whole set was comprised of 15 studies involving 184 subjects […] Calcium absorption from calcium citrate was consistently significantly higher than that from calcium carbonate by 20.0% in the whole set",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }
@@ -91,70 +71,55 @@
     {
       "id": "calcium_magnesium",
       "text": {
-        "en": "Adding 1,000 mg of calcium a day for 14 days did not change magnesium absorption (55% against 50%) or balance. Conversely, raising magnesium intake to 826 mg a day did not change intestinal calcium absorption at 241 or 812 mg of calcium a day.",
-        "de": "Zusätzliche 1.000 mg Calcium am Tag über 14 Tage veränderten weder die Magnesiumaufnahme (55 % gegenüber 50 %) noch die Bilanz. Umgekehrt veränderte eine Magnesiumzufuhr von 826 mg am Tag die Calciumaufnahme im Darm weder bei 241 noch bei 812 mg Calcium am Tag."
+        "en": "1,000 mg of extra calcium a day did not change how much magnesium girls absorbed. 826 mg of magnesium a day did not change how much calcium men absorbed.",
+        "de": "1.000 mg zusätzliches Calcium am Tag änderten nicht, wie viel Magnesium Mädchen aufnahmen. 826 mg Magnesium am Tag änderten nicht, wie viel Calcium Männer aufnahmen."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "26 adolescent girls",
-            "de": "26 jugendliche Mädchen"
+            "en": "26 girls",
+            "de": "26 Mädchen"
           },
           "pmid": "8644692",
           "doi": "10.1093/ajcn/63.6.950",
-          "quote": "effect of calcium intake on magnesium balance in 26 adolescent girls (mean age 11.3 y) during a 14-d period. […] randomly assigned in a double-blind fashion to consume 1000 mg elemental Ca/d as calcium citrate malate or a placebo. Magnesium use did not differ between the low-calcium and high-calcium groups as measured by absorption (50% compared with 55%)",
+          "quote": "effect of calcium intake on magnesium balance in 26 adolescent girls […] consume 1000 mg elemental Ca/d as calcium citrate malate or a placebo. Magnesium use did not differ between the low-calcium and high-calcium groups as measured by absorption",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         },
         {
           "kind": "study",
           "who": {
-            "en": "5 adult men",
-            "de": "5 erwachsene Männer"
+            "en": "5 men",
+            "de": "5 Männer"
           },
           "pmid": "7836628",
           "doi": "10.1080/07315724.1994.10718439",
-          "quote": "determined in five adult males under strictly controlled dietary conditions […] The increased Mg intake of 826 mg did not affect intestinal Ca absorption determined with tracer doses of 47Ca during Ca intakes of 241 and 812 mg/day.",
+          "quote": "determined in five adult males […] The increased Mg intake of 826 mg did not affect intestinal Ca absorption",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
-      ]
-    },
-    {
-      "id": "calcium_levothyroxine_antibiotics",
-      "text": {
-        "en": "Calcium carbonate and ferrous sulfate can bind levothyroxine; the Synthroid label specifies at least 4 hours apart. In women on levothyroxine, taking 600 to 1,000 mg of calcium within 2 hours raised TSH to 3.33 mU/L against 1.93 before and 2.16 at 6 to 8 hours apart; calcium also impairs absorption of tetracycline antibiotics.",
-        "de": "Calciumcarbonat und Eisensulfat können Levothyroxin binden; die Synthroid-Fachinformation nennt mindestens 4 Stunden Abstand. Bei Frauen unter Levothyroxin erhöhte Calcium mit 600 bis 1.000 mg innerhalb von 2 Stunden den TSH-Wert auf 3,33 mU/L gegenüber 1,93 vorher und 2,16 bei 6 bis 8 Stunden Abstand; Calcium verringert zudem die Aufnahme von Tetrazyklin-Antibiotika."
-      },
-      "sources": [
+      ],
+      "disagreeing": [
         {
-          "kind": "medicineLabel",
-          "name": "Synthroid (levothyroxine)",
-          "setId": "1e11ad30-1041-4520-10b0-8f9d30d30fcc",
-          "quote": "Phosphate Binders (e.g., calcium carbonate, ferrous sulfate, sevelamer, lanthanum) Phosphate binders may bind to levothyroxine. Administer SYNTHROID at least 4 hours apart from these agents.",
-          "checkedBy": "openFda",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "50 postmenopausal women on levothyroxine",
-            "de": "50 Frauen nach den Wechseljahren unter Levothyroxin"
+          "text": {
+            "en": "After weeks with 1,900 mg of calcium a day, less magnesium was absorbed in the lower part of the small intestine than after weeks with 200 mg.",
+            "de": "Nach Wochen mit 1.900 mg Calcium am Tag wurde im unteren Dünndarm weniger Magnesium aufgenommen als nach Wochen mit 200 mg."
           },
-          "pmid": "30368654",
-          "doi": "10.1007/s12020-018-1798-7",
-          "quote": "Fifty postmenopausal hypothyroid L-thyroxine-treated women (age 71.7 ± 5.1 years) who added calcium supplementation (600-1000 mg/day) were considered. […] they took calcium supplemaentation within 2 h after L-thyroxine taking (setting 2) […] postponing calcium intake 6-8 h after L-thyroxine (setting 3). […] TSH levels were 3.33 ± 1.93 mU/L versus 1.93 ± 0.51 or 2.16 ± 0.54 comparing setting 2 with setting 1 or 3 (P < 0.001, both).",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "medicineLabel",
-          "name": "Acticlate (doxycycline)",
-          "setId": "5e96d473-63dd-4446-88cf-eef2cd3339f0",
-          "quote": "Absorption of tetracyclines, including ACTICLATE and ACTICLATE CAP is impaired by antacids containing aluminum, calcium, or magnesium, bismuth subsalicylate, and iron-containing preparations.",
-          "checkedBy": "openFda",
-          "checkedOn": "2026-12-31"
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "13 healthy adults",
+                "de": "13 gesunde Erwachsene"
+              },
+              "pmid": "7240409",
+              "doi": "10.1172/jci110194",
+              "quote": "after 4 or 8 wk of a high (1,900 mg/d) or a low (200 mg/d) calcium diet. […] 13 normal healthy volunteers […] ileal magnesium absorption was significantly less after 4 wk of a high calcium diet than after 4 wk of a low calcium diet (P < 0.05)",
+              "checkedBy": "hand",
+              "checkedOn": "2026-12-31"
+            }
+          ]
         }
       ]
     }

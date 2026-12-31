@@ -7,8 +7,8 @@
     {
       "id": "selenium_selenite_vitamin_c",
       "text": {
-        "en": "Mixing 1 mg of selenium as sodium selenite with 1 g of vitamin C 2 hours before a meal reduced selenium availability almost to zero. A light breakfast had little effect, and 200 mL of orange juice (60 mg vitamin C) with breakfast did not reduce it.",
-        "de": "Wurde 1 mg Selen als Natriumselenit mit 1 g Vitamin C gemischt 2 Stunden vor einer Mahlzeit eingenommen, sank die Verfügbarkeit von Selen fast auf null. Ein leichtes Frühstück hatte kaum Einfluss, und 200 mL Orangensaft (60 mg Vitamin C) zum Frühstück verringerten sie nicht."
+        "en": "Taken together with 1 g of vitamin C 2 hours before a meal, almost no selenium from 1 mg as sodium selenite was available. With a light breakfast and orange juice (60 mg of vitamin C) this did not happen.",
+        "de": "Zusammen mit 1 g Vitamin C 2 Stunden vor einer Mahlzeit war aus 1 mg Selen als Natriumselenit fast kein Selen verfügbar. Mit einem leichten Frühstück und Orangensaft (60 mg Vitamin C) geschah das nicht."
       },
       "sources": [
         {
@@ -26,19 +26,19 @@
       "disagreeing": [
         {
           "text": {
-            "en": "After 2 combined tablets providing 2 mg of sodium selenite alongside vitamin C and E (from a daily regimen with 6 mg selenite and 2 g vitamin C), blood selenium still rose by 24% during the first 3 hours.",
-            "de": "Nach 2 Kombitabletten mit 2 mg Natriumselenit zusammen mit Vitamin C und E (aus einer Tagesgabe von 6 mg Selenit und 2 g Vitamin C) stieg Selen im Blut dennoch um 24 % in den ersten 3 Stunden."
+            "en": "After tablets with sodium selenite, vitamin C and vitamin E, selenium in the blood rose by 24% within 3 hours.",
+            "de": "Nach Tabletten mit Natriumselenit, Vitamin C und Vitamin E stieg Selen im Blut um 24 % innerhalb von 3 Stunden."
           },
           "sources": [
             {
               "kind": "study",
               "who": {
-                "en": "10 patients with multiple sclerosis",
-                "de": "10 Patientinnen und Patienten mit Multipler Sklerose"
+                "en": "10 people with multiple sclerosis",
+                "de": "10 Menschen mit Multipler Sklerose"
               },
               "pmid": "1702664",
               "doi": "10.1007/BF02917200",
-              "quote": "equivalent to 6 mg sodium selenite, 2 g vitamin C, and 480 mg vitamin E a day for five wk. […] Ten MS patients were subjected to a 24-h selenium absorption study after ingestion of 2 active tablets, equivalent to 2 mg sodium selenite. Selenium, which was low initially, increased 24% during the first 3 h and then stabilized.",
+              "quote": "equivalent to 6 mg sodium selenite, 2 g vitamin C, and 480 mg vitamin E a day […] Ten MS patients were subjected to a 24-h selenium absorption study after ingestion of 2 active tablets, equivalent to 2 mg sodium selenite. Selenium, which was low initially, increased 24% during the first 3 h",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }

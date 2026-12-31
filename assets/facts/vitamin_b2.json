@@ -7,8 +7,8 @@
     {
       "id": "vitamin_b2_dose_limit",
       "text": {
-        "en": "Across single oral doses of 20, 40 and 60 mg of riboflavin, the maximum absorbed from one dose was 27 mg per adult.",
-        "de": "Bei oralen Einzeldosen von 20, 40 und 60 mg Riboflavin betrug die maximale Aufnahme aus einer Dosis 27 mg pro erwachsener Person."
+        "en": "After single doses of 20, 40 and 60 mg of vitamin B2, at most 27 mg were absorbed from one dose.",
+        "de": "Nach Einzeldosen von 20, 40 und 60 mg Vitamin B2 wurden aus einer Dosis höchstens 27 mg aufgenommen."
       },
       "sources": [
         {
@@ -19,7 +19,7 @@
           },
           "pmid": "8604671",
           "doi": "10.1093/ajcn/63.1.54",
-          "quote": "plasma and urine of four males and five females (control period), each of these subjects received three different oral riboflavin doses (20, 40, and 60 mg) […] The maximal amount of riboflavin that can be absorbed from a single dose was 27 mg per adult.",
+          "quote": "plasma and urine of four males and five females (control period), each of these subjects received three different oral riboflavin doses (20, 40, and 60 mg) […] with 2 wk between each administration. […] The maximal amount of riboflavin that can be absorbed from a single dose was 27 mg per adult.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }

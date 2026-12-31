@@ -7,25 +7,25 @@
     {
       "id": "vitamin_a_units",
       "text": {
-        "en": "1 IU of vitamin A equals 0.30 µg RAE for retinol and for purified supplemental beta-carotene in oil (2 µg equal 1 µg RAE). For beta-carotene from food, 1 IU equals 0.05 µg RAE (12 µg equal 1 µg RAE), and for dietary alpha-carotene or beta-cryptoxanthin 0.025 µg RAE (24 µg).",
-        "de": "1 IE Vitamin A entspricht 0,30 µg RAE für Retinol und für gereinigtes Beta-Carotin in Öl als Präparat (2 µg entsprechen 1 µg RAE). Für Beta-Carotin aus Lebensmitteln entspricht 1 IE 0,05 µg RAE (12 µg entsprechen 1 µg RAE) und für Alpha-Carotin oder Beta-Cryptoxanthin aus der Nahrung 0,025 µg RAE (24 µg)."
+        "en": "1 IU of vitamin A is 0.3 µg of retinol activity equivalents (RAE), as retinol or as beta-carotene in a supplement. As beta-carotene from food it is 0.05 µg.",
+        "de": "1 IE Vitamin A sind 0,3 µg Retinol-Aktivitätsäquivalente (RAE), als Retinol oder als Beta-Carotin aus einem Präparat. Als Beta-Carotin aus Lebensmitteln sind es 0,05 µg."
       },
       "sources": [
         {
           "kind": "report",
           "name": "FDA (2019)",
           "url": "https://www.fda.gov/media/129863/download",
-          "quote": "1 mcg RAE = 1 mcg pre-formed vitamin A (retinol) 2 mcg supplemental β-carotene 12 mcg dietary β-carotene 24 mcg of other dietary provitamin A carotenoids (α-carotene or β-cryptoxanthin) […] The conversion factors for the supplemental form should be applied only to those supplements containing purified provitamin A carotenoids in oil. […] Table 3. Conversion factors from vitamin A (IU) to Vitamin A (mcg RAE) […] Pre-formed vitamin A (retinol) 0.30 Supplemental β-carotene1 0.30 Vitamin A (IU) Dietary β-carotene 0.05 Dietary provitamin A carotenoids2: α-carotene or β-cryptoxanthin 0.025",
+          "quote": "1 mcg RAE = 1 mcg pre-formed vitamin A (retinol) 2 mcg supplemental β-carotene 12 mcg dietary β-carotene […] Table 3. Conversion factors from vitamin A (IU) to Vitamin A (mcg RAE) […] Pre-formed vitamin A (retinol) 0.30 Supplemental β-carotene1 0.30 Vitamin A (IU) Dietary β-carotene 0.05 […] Retinol Activity Equivalents (mcg RAE)",
           "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "vitamin_a_fat",
+      "id": "beta_carotene_fat",
       "text": {
-        "en": "From vegetable salads, beta-carotene absorption rose across 0 to 8 g of soybean oil and retinyl palmitate across 0 to 32 g, both peaking at 32 g. After 120 mg of beta-carotene with 40 g of fat, the 6-hour response was 301.4 nmol/(L·h) with long-chain fat against 68.1 with medium-chain fat.",
-        "de": "Aus Gemüsesalaten stieg die Aufnahme von Beta-Carotin über 0 bis 8 g Sojaöl und die von Retinylpalmitat über 0 bis 32 g an, beide mit dem Höchstwert bei 32 g. Nach 120 mg Beta-Carotin mit 40 g Fett lag der 6-Stunden-Wert mit langkettigem Fett bei 301,4 nmol/(L·h) gegenüber 68,1 mit mittelkettigem Fett."
+        "en": "From vegetable salads, more beta-carotene was absorbed with more oil, from 0 to 8 g, and the most with 32 g. In some people it made hardly any difference.",
+        "de": "Aus Gemüsesalaten wurde mit mehr Öl mehr Beta-Carotin aufgenommen, von 0 bis 8 g, und am meisten mit 32 g. Bei einzelnen machte es kaum einen Unterschied."
       },
       "sources": [
         {
@@ -36,19 +36,7 @@
           },
           "pmid": "28814399",
           "doi": "10.3945/ajcn.117.153635",
-          "quote": "Women (n = 12) each consumed 5 vegetable salads with salad dressings containing 0, 2, 4, 8, or 32 g soybean oil. […] Across the entire 0-32-g range, soybean oil was linearly related to the chylomicron AUC and Cmax values for α-carotene, lycopene, phylloquinone, and retinyl palmitate. Across 0-8 g of soybean oil, there was a linear increase in the chylomicron AUC and Cmax values for β-carotene. […] Absorption of all carotenoids and fat-soluble vitamins was highest with 32 g oil (P < 0.002).",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "study",
-          "who": {
-            "en": "16 healthy young men",
-            "de": "16 gesunde junge Männer"
-          },
-          "pmid": "9687557",
-          "doi": "10.1093/jn/128.8.1361",
-          "quote": "Sixteen healthy young men ingested, on two different days, a test meal containing 120 mg beta-carotene incorporated into 40 g LCT (LCT meal) or 40 g MCT (MCT meal). […] The chylomicron beta-carotene and retinyl palmitate responses to the MCT meal (0-6 h area under the curves, AUC) were significantly (P < 0.05) lower [AUC = 68.1 +/- 26.8 and 43. 4 +/- 10.4 nmol/(L.h), for beta-carotene and retinyl palmitate, respectively] than those obtained after the LCT meal [301.4 +/- 64.0 and 166.0 +/- 29.0 nmol/(L.h), respectively].",
+          "quote": "Women (n = 12) each consumed 5 vegetable salads with salad dressings containing 0, 2, 4, 8, or 32 g soybean oil. […] Across 0-8 g of soybean oil, there was a linear increase in the chylomicron AUC and Cmax values for β-carotene. […] Absorption of all carotenoids and fat-soluble vitamins was highest with 32 g oil (P < 0.002). […] However, the effect varied widely, and some individuals showed a negligible response.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -56,15 +44,15 @@
       "disagreeing": [
         {
           "text": {
-            "en": "With cassava porridge providing 2 mg of beta-carotene, adding oil to raise meal fat from 6 g to 20 g gave a similar conversion to vitamin A (4.2 against 4.5 µg beta-carotene per 1 µg retinol).",
-            "de": "Bei Maniokbrei mit 2 mg Beta-Carotin ergab zusätzliches Öl, das den Fettgehalt der Mahlzeit von 6 g auf 20 g erhöhte, eine ähnliche Umwandlung zu Vitamin A (4,2 gegenüber 4,5 µg Beta-Carotin je 1 µg Retinol)."
+            "en": "From a cassava porridge with 2 mg of beta-carotene, the body made about as much vitamin A with 6 g of fat as with 20 g.",
+            "de": "Aus einem Maniokbrei mit 2 mg Beta-Carotin bildete der Körper mit 6 g Fett etwa so viel Vitamin A wie mit 20 g."
           },
           "sources": [
             {
               "kind": "study",
               "who": {
-                "en": "10 healthy adult women",
-                "de": "10 gesunde erwachsene Frauen"
+                "en": "10 women",
+                "de": "10 Frauen"
               },
               "pmid": "23332040",
               "doi": "10.1017/S0007114512005004",
@@ -73,6 +61,23 @@
               "checkedOn": "2026-12-31"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "vitamin_a_isotretinoin",
+      "text": {
+        "en": "The acne medicine isotretinoin is related to vitamin A. Its US label warns that supplements with vitamin A can add to its toxic effects.",
+        "de": "Das Akne-Medikament Isotretinoin ist mit Vitamin A verwandt. Die US-Fachinformation warnt, dass Präparate mit Vitamin A seine giftigen Wirkungen verstärken können."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Isotretinoin (USA)",
+          "setId": "0114567b-3bac-490d-b9eb-03a6c5d90935",
+          "quote": "Because of the relationship of isotretinoin capsules to vitamin A, patients should be advised against taking vitamin supplements containing vitamin A to avoid additive toxic effects.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
         }
       ]
     }

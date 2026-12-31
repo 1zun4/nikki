@@ -7,8 +7,8 @@
     {
       "id": "multivitamin_meal_b12_folate",
       "text": {
-        "en": "From two prenatal multivitamins, fasting vitamin B12 absorption was 30% and 33% higher (371 against 285 pmol, and 315 against 236 pmol) than after a test meal. Fasting folate absorption was 117% and 57% higher (163 against 75 nmol, and 207 against 132 nmol).",
-        "de": "Aus zwei Schwangerschafts-Multivitaminen war die nüchterne Aufnahme von Vitamin B12 um 30 % und 33 % höher (371 gegenüber 285 pmol und 315 gegenüber 236 pmol) als nach einer Testmahlzeit. Die nüchterne Folataufnahme war um 117 % und 57 % höher (163 gegenüber 75 nmol und 207 gegenüber 132 nmol)."
+        "en": "From two multivitamins for pregnancy, 30% and 33% more vitamin B12 was absorbed on an empty stomach than after a meal, and 117% and 57% more folate.",
+        "de": "Aus zwei Multivitaminpräparaten für die Schwangerschaft wurden nüchtern 30 % und 33 % mehr Vitamin B12 aufgenommen als nach einer Mahlzeit, und 117 % und 57 % mehr Folat."
       },
       "sources": [
         {
@@ -22,28 +22,6 @@
           "quote": "bioavailability of B12 and folate, fasting and postprandially, was measured in 30 pregnant women for two prenatal multivitamin/multimineral supplements […] There was 30% greater B12 absorption for Stuartnatal Plus (371 +/- 56 vs. 285 +/- 34 pmol) and 33% for Materna (315 +/- 34 vs. 236 +/- 4 pmol, p < or = 0.05). Similarly, there was 117% greater folate absorption fasting for Stuartnatal Plus (163 +/- 15 vs. 75 +/- 15 nmol, p < or = 0.001) and 57% greater absorption for Materna (207 +/- 21 vs. 132 +/- 13 nmol, p < or = 0.01).",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
-        }
-      ],
-      "disagreeing": [
-        {
-          "text": {
-            "en": "In children with celiac disease on a gluten-free diet and with normal intestinal biopsies, fractional vitamin B12 absorption did not differ between fasting and after a B12-free meal.",
-            "de": "Bei Kindern mit Zöliakie unter glutenfreier Kost und normaler Darmbiopsie unterschied sich die prozentuale Vitamin-B12-Aufnahme nüchtern nicht von der nach einer B12-freien Mahlzeit."
-          },
-          "sources": [
-            {
-              "kind": "study",
-              "who": {
-                "en": "8 children with celiac disease on a gluten-free diet",
-                "de": "8 Kinder mit Zöliakie unter glutenfreier Kost"
-              },
-              "pmid": "1919949",
-              "doi": "10.1097/00005176-199107000-00005",
-              "quote": "The fractional absorption of vitamin B12 (FAB12) was measured […] in eight gluten-free celiac children with normal biopsies, no difference was found between fasting and meal-stimulated FAB12 values.",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
         }
       ]
     }

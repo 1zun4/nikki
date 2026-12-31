@@ -30,42 +30,10 @@ class _FactsPageState extends State<FactsPage> {
     super.dispose();
   }
 
-  List<FactTopic> _matches(List<FactTopic> topics) {
-    final words = _normalize(_search.text)
-        .split(RegExp(r'\s+'))
-        .where((word) => word.isNotEmpty)
-        .toList();
-    return [
-      for (final FactTopic(:title, :facts) in topics)
-        if ([
-          for (final fact in facts)
-            if (words.every(_searchable(title, fact).contains)) fact,
-        ]
-            case final matched when matched.isNotEmpty)
-          FactTopic(title: title, facts: matched),
-    ].sortedBy((topic) => topic.title.localized.toLowerCase());
-  }
-
-  String _searchable(LocalizedText title, Fact fact) => _normalize([
-        title.en,
-        title.de,
-        for (final Statement(:text, :sources) in fact.statements) ...[
-          text.en,
-          text.de,
-          for (final source in sources) ...[
-            source.localizedKind,
-            if (source.who case final who?) ...[who.en, who.de],
-            if (source.name case final name?) name,
-            source.reference,
-            source.quote,
-          ],
-        ],
-      ].join(' '));
-
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<FactProvider>();
-    final topics = _matches(provider.topics);
+    final topics = matchingFactTopics(provider.topics, _search.text);
 
     return Scaffold(
       appBar: AppBar(title: Text(t.facts)),
@@ -131,6 +99,42 @@ class _TopicView extends StatelessWidget {
     );
   }
 }
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+@visibleForTesting
+List<FactTopic> matchingFactTopics(List<FactTopic> topics, String query) {
+  final words = _normalize(query)
+      .split(RegExp(r'\s+'))
+      .where((word) => word.isNotEmpty)
+      .toList();
+  return [
+    for (final FactTopic(:title, :facts) in topics)
+      if ([
+        for (final fact in facts)
+          if (words.every(_searchable(title, fact).contains)) fact,
+      ]
+          case final matched when matched.isNotEmpty)
+        FactTopic(title: title, facts: matched),
+  ].sortedBy((topic) => topic.title.localized.toLowerCase());
+}
+
+/// @agent claude-opus-5-6
+String _searchable(LocalizedText title, Fact fact) => _normalize([
+      title.en,
+      title.de,
+      for (final Statement(:text, :sources) in fact.statements) ...[
+        text.en,
+        text.de,
+        for (final source in sources) ...[
+          source.localizedKind,
+          if (source.who case final who?) ...[who.en, who.de],
+          if (source.name case final name?) name,
+          source.reference,
+          source.quote,
+        ],
+      ],
+    ].join(' '));
 
 /// @agent gemini-4-neon
 String _normalize(String text) => text.toLowerCase().replaceAll('μ', 'µ');

@@ -24,7 +24,8 @@ void main() {
     await $.launchApp();
     await $(Symbols.settings_rounded).tap();
     await $(_settingsFactsTile).scrollTo().tap();
-    await $(_iron).scrollTo(view: find.byType(ListView));
+    await $(_iron)
+        .scrollTo(view: find.byType(ListView), step: 400, maxScrolls: 30);
 
     await $(_factsSearch).enterText('coffee');
     await $(_coffeeStudy).waitUntilVisible();

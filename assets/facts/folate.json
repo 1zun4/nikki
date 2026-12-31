@@ -5,20 +5,12 @@
   },
   "facts": [
     {
-      "id": "folate_food_and_dfe",
+      "id": "folate_empty_stomach",
       "text": {
-        "en": "Folic acid is about 85% bioavailable compared with about 50% for natural food folate, a factor of 1.7. Under US labeling definitions, 1 µg DFE equals 1 µg of food folate, 0.6 µg of folic acid with food, or 0.5 µg of folic acid on an empty stomach.",
-        "de": "Folsäure hat eine Bioverfügbarkeit von etwa 85 % gegenüber etwa 50 % bei natürlichem Nahrungsfolat, ein Faktor von 1,7. Nach den US-Kennzeichnungsdefinitionen entspricht 1 µg DFE 1 µg Nahrungsfolat, 0,6 µg Folsäure mit Essen oder 0,5 µg Folsäure auf nüchternen Magen."
+        "en": "The US Institute of Medicine counts 0.5 µg of folic acid on an empty stomach as much as 0.6 µg with food. Both are worth 1 µg of folate from food.",
+        "de": "Das US-amerikanische Institute of Medicine rechnet 0,5 µg Folsäure auf nüchternen Magen wie 0,6 µg mit Essen. Beides ist so viel wert wie 1 µg Folat aus Lebensmitteln."
       },
       "sources": [
-        {
-          "kind": "report",
-          "name": "FDA (2019)",
-          "url": "https://www.fda.gov/media/129863/download",
-          "quote": "Because folic acid is 85 percent bioavailable, but naturally occurring folate is only about 50 percent bioavailable, folic acid is 1.7 (85 ÷ 50) times more bioavailable.",
-          "checkedBy": "hand",
-          "checkedOn": "2026-12-31"
-        },
         {
           "kind": "report",
           "name": "FDA (2016, 81 FR 33742)",
@@ -26,6 +18,28 @@
           "quote": "The IOM defined DFE as follows: 1 mcg DFE = 1 mcg food folate; 1 mcg DFE = 0.6 mcg folic acid from fortified foods or dietary supplements consumed with foods; 1 mcg DFE = 0.5 mcg folic acid from dietary supplements taken on an empty stomach.",
           "checkedBy": "hand",
           "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a trial, folic acid after a light breakfast was absorbed slightly less than without food. The difference was not significant.",
+            "de": "In einem Versuch wurde Folsäure nach einem leichten Frühstück etwas weniger aufgenommen als ohne Essen. Der Unterschied war nicht signifikant."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "14 adults",
+                "de": "14 Erwachsene"
+              },
+              "pmid": "9394691",
+              "doi": "10.1093/ajcn/66.6.1388",
+              "quote": "14 adults received a single oral dose of [13C5]folic acid […] In two additional trials, subjects received oral [13C5]folic acid with or without a light breakfast meal. […] Consuming [13C5]folic acid after a light breakfast meal led to a small reduction in absorption relative to the control without food (P < 0.085).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
         }
       ]
     }
