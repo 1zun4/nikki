@@ -334,6 +334,14 @@ class PreferencesService extends ChangeNotifier {
     await write;
   }
 
+  /// @agent claude-opus-5-6
+  static Future<List<Placement>> storedPlacements(Database db) async {
+    final settings = PersonSettings(db);
+    await settings.load();
+    final json = settings.getString(_placementsListKey);
+    return json == null ? defaultPlacementsList : placementsFromJson(json);
+  }
+
   bool get hasOwnPlacements => _settings.containsKey(_placementsListKey);
 
   /// @agent claude-opus-5-6

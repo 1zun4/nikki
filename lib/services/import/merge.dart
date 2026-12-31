@@ -74,6 +74,7 @@ class Merge {
   final String _source;
   final Map<RowLink, MergeRow> _rows = {};
   final Map<int, Decimal> _unexplainedStock = {};
+  final Map<Placement, Placement> _renamedPlacements = {};
 
   Merge._(this._db, this._source);
 
@@ -170,6 +171,7 @@ class Merge {
       );
       if (++processed % 500 == 0) await Future<void>.delayed(Duration.zero);
     }
+    await merge._keepRenamedPlacements(diary['medication_intakes']);
     await merge._compareStock();
     return merge;
   }
@@ -205,12 +207,12 @@ class Merge {
       for (final row in rows) {
         if (written.contains(row)) {
           final values = restored.isNotEmpty && _hasDeletedTarget(row._incoming)
-              ? _values(
+              ? _withRenamedPlacements(_values(
                   row._incoming,
                   row.id,
                   (target) =>
                       target.current != null || written.contains(target),
-                )
+                ))
               : row.values;
           if (row.current == null) {
             batch.insert(row.table, values);
@@ -324,6 +326,59 @@ class Merge {
               restored.contains(value) &&
               row.current![column] == null)
             column: _rows[value]!.id,
+      };
+
+  Future<void> _keepRenamedPlacements(
+      ({
+        Map<int, Map<String, Object?>> rows,
+        Set<Object?> visible,
+        Set<String> notNull,
+      })? intakes) async {
+    if (intakes == null) return;
+    final listed = await PreferencesService.storedPlacements(_db);
+    final inUse = {
+      ...listed,
+      for (final id in intakes.visible)
+        ...placementsFromJson(intakes.rows[id]!['placements'] as String),
+    };
+    final names = <Placement, Set<Placement>>{};
+    for (final row in rows) {
+      if (row.table != 'medication_intakes' || row._isNews) continue;
+      if ((row._fullValues['placements'], row.current?['placements'])
+          case (final String incoming, final String current)) {
+        final before = placementsFromJson(incoming);
+        final after = placementsFromJson(current);
+        if (before.length != after.length) continue;
+        for (final (index, it) in before.indexed) {
+          (names[it] ??= {}).add(after[index]);
+        }
+      }
+    }
+    _renamedPlacements.addAll({
+      for (final MapEntry(key: before, value: after) in names.entries)
+        if (after.length == 1 && !inUse.contains(before)) before: after.single,
+    });
+    if (_renamedPlacements.isEmpty) return;
+
+    for (final row in rows) {
+      if (row.table != 'medication_intakes') continue;
+      row.values = _withRenamedPlacements(row.values);
+      if (row.state == MergeState.changed && row.differences.isEmpty) {
+        row.state = MergeState.present;
+      }
+    }
+  }
+
+  Map<String, Object?> _withRenamedPlacements(Map<String, Object?> values) =>
+      switch (values['placements']) {
+        final String raw when _renamedPlacements.isNotEmpty => {
+            ...values,
+            'placements': placementsToJson({
+              for (final it in placementsFromJson(raw))
+                _renamedPlacements[it] ?? it,
+            }),
+          },
+        _ => values,
       };
 
   int _newId(IncomingRow row, Map<int, Map<String, Object?>> diary,
