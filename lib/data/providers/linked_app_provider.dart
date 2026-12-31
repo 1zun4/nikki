@@ -24,6 +24,7 @@ class AppLink {
   AppReport? _report;
   ({int done, int total})? _progress;
   bool _isUnreadable = false;
+  bool _isSigningOut = false;
   Future<void>? _running;
   FetchedDays? _days;
 
@@ -36,6 +37,8 @@ class AppLink {
   bool get isUnreadable => _isUnreadable;
 
   bool get isRunning => _running != null;
+
+  bool get isSigningOut => _isSigningOut;
 
   DateTime? get lastSync => _lastSync;
 
@@ -58,6 +61,7 @@ class AppLink {
     _user = saved['user'] as String;
     _lastSync = DateTime.tryParse('${saved['lastSync']}');
     _lastTry = DateTime.tryParse('${saved['lastTry']}');
+    _problem = AppProblem.values.asNameMap()[saved['problem']];
   }
 
   void _clear() {
@@ -71,6 +75,7 @@ class AppLink {
         'tokens': _tokens,
         'lastSync': _lastSync?.toIso8601String(),
         'lastTry': _lastTry?.toIso8601String(),
+        'problem': _problem?.name,
       });
 }
 
@@ -117,7 +122,7 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> sync(AppLink link) {
-    if (!link.isSignedIn) return Future.value();
+    if (!link.isSignedIn || link._isSigningOut) return Future.value();
     return link._running ??= _sync(link).whenComplete(() {
       link._running = null;
       _notify();
@@ -125,9 +130,9 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<bool> signIn(AppLink link, String user, String password,
-      {required AskCode askCode}) async {
+      {required AskCode askCode, bool Function()? isWanted}) async {
     final tokens = await link.app.signIn(user, password, askCode: askCode);
-    if (tokens == null) return false;
+    if (tokens == null || isWanted?.call() == false) return false;
     final days = await _daysOf(link);
     if (link._user != user) await days.forget(withData: false);
     final wasUnreadable = link._isUnreadable;
@@ -150,13 +155,19 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> signOut(AppLink link, {required bool withData}) async {
+    link._isSigningOut = true;
     link._days?.stop();
-    await link._running;
-    await _storage.delete(key: link.app.id);
-    await (await _daysOf(link)).forget(withData: withData);
-    link._clear();
-    await _onStored();
     _notify();
+    try {
+      await link._running;
+      await _storage.delete(key: link.app.id);
+      await (await _daysOf(link)).forget(withData: withData);
+      link._clear();
+      await _onStored();
+    } finally {
+      link._isSigningOut = false;
+      _notify();
+    }
   }
 
   Future<void> _load() async {
@@ -176,10 +187,12 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> _sync(AppLink link) async {
-    link._problem = link._report = null;
+    link._report = null;
     _notify();
+    AppProblem? problem;
     try {
       final days = link._days = await _daysOf(link);
+      if (link._isSigningOut) days.stop();
       final tokens = Tokens(link._tokens!, save: (renewed) async {
         link._tokens = renewed;
         await _save(link);
@@ -190,20 +203,20 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
         _notify();
       });
       link._lastSync = clock.now();
-    } on AppProblem catch (problem) {
-      link._problem = problem;
+    } on AppProblem catch (caught) {
+      problem = caught;
     } on Object {
-      link._problem = AppProblem.failed;
+      problem = AppProblem.failed;
     }
     link._progress = null;
-    if (link._problem != AppProblem.unreachable &&
-        link._problem != AppProblem.signedOut) {
+    if (problem != AppProblem.unreachable && problem != AppProblem.signedOut) {
       link._lastTry = clock.now();
     }
+    link._problem = problem;
     try {
       await _save(link);
-    } on AppProblem catch (problem) {
-      link._problem ??= problem;
+    } on AppProblem catch (caught) {
+      link._problem ??= caught;
     }
     if (!_isDisposed) await _onStored();
   }

@@ -182,6 +182,53 @@ void main() {
         {'energy': 1700, 'steps': 5000, 'active_energy': 200});
   });
 
+  test('a day YAZIO does not list keeps its totals while it has meals',
+      () async {
+    final tokens = await signedIn();
+    await sync(tokens);
+    final (first, second) =
+        (await measured('2026-06-01'), await measured('2026-06-02'));
+    final (eaten, moved) = (fake.eaten, fake.moved);
+    fake
+      ..eaten = [eaten[0]]
+      ..moved = [moved[1]]
+      ..weights = [];
+    await sync(tokens, now: DateTime(2026, 6, 1, 20));
+    expect(await measured('2026-06-02'), second, reason: 'clock set back');
+    expect(await meals('2026-06-02'), hasLength(3));
+
+    fake.eaten = [eaten[1]];
+    await sync(tokens);
+    expect(await measured('2026-06-01'), first);
+    expect(await measured('2026-06-02'), second);
+    expect(await meals('2026-06-01'), hasLength(1));
+  });
+
+  test('a weight deleted by hand stays away when the steps go on', () async {
+    fake
+      ..weights = [
+        {'date': '2026-06-03 07:00:00', 'value': 74.4},
+        {'date': '2026-06-03 07:00:00', 'value': 74.4},
+      ]
+      ..moved = [
+        {'date': '2026-06-03', 'steps': 100, 'energy': 5},
+      ];
+    final tokens = await signedIn();
+    await sync(tokens);
+    final weight = (await db.measurements())
+        .values
+        .singleWhere((m) => m.kind.dbName == 'weight');
+    await db.measurementRepository.delete(weight.id);
+    for (final steps in [100, 4000, 5000]) {
+      fake.moved = [
+        {'date': '2026-06-03', 'steps': steps, 'energy': 5},
+      ];
+      await sync(tokens);
+      expect(
+          await measured('2026-06-03'), {'steps': steps, 'active_energy': 5});
+    }
+  });
+
   test('a new goal replaces the old one on a day without food', () async {
     final tokens = await signedIn();
     fake.eaten = [
@@ -256,6 +303,29 @@ void main() {
     fake.broken.clear();
     expect((await sync(tokens)).skippedDays, 0);
     expect((await measured('2026-06-02'))['energy'], 1900);
+  });
+
+  test('three unreadable days in a row end the sync', () async {
+    fake
+      ..eaten.addAll([
+        eatenDay('2026-05-30', 1500),
+        eatenDay('2026-05-31', 1500),
+      ])
+      ..breakWith('consumed-items?', '{"error":true}');
+    await expectLater(sync(await signedIn()), throwsA(AppProblem.nonsense));
+    expect(fake.count('consumed-items?'), 3);
+  });
+
+  test('an answer that is no food is not kept as one', () async {
+    final tokens = await signedIn();
+    fake.breakWith('/products/oats', '{"error":"maintenance"}');
+    expect((await sync(tokens)).skippedDays, 2);
+    fake.broken.clear();
+    expect((await sync(tokens)).skippedDays, 0);
+    final oats = (await meals('2026-06-01')).single;
+    expect(oats['name'], 'Oats');
+    expect(jsonDecode(oats['nutrients'] as String),
+        containsPair('energy_kcal', 185.0));
   });
 
   test('leaves out and counts what makes no sense', () async {

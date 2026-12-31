@@ -43,6 +43,8 @@ class FetchedDays {
 
   FetchedDays(this._db, this._source);
 
+  bool get isStopped => _isStopped;
+
   void stop() => _isStopped = true;
 
   Future<Map<String, String>> measured() => _contents(_measurements);
@@ -72,6 +74,16 @@ class FetchedDays {
     if (_isStopped) throw AppProblem.signedOut;
     try {
       await _db.transaction((txn) async {
+        final corrected = {
+          for (final row in await txn.query(
+            _measurements,
+            columns: ['key'],
+            where: "source = 'manual' AND key IS NOT NULL "
+                'AND ${_yours(_measurements)}',
+          ))
+            row['key'],
+        };
+        final remembered = await _remembered(txn, _measurements);
         final batch = txn.batch();
         for (final food in foods) {
           batch.insert('nikki_foods', food.toMap(),
@@ -79,6 +91,19 @@ class FetchedDays {
         }
         for (final day in days) {
           if (day.measured case final content?) {
+            final earlier = remembered[day.day]?.ids ?? const <int>[];
+            final kinds = {
+              for (final row in earlier.isEmpty
+                  ? const <Map<String, Object?>>[]
+                  : await txn.query(_measurements,
+                      columns: ['id', 'kind'],
+                      where: 'id IN (${earlier.join(', ')})'))
+                row['id']: MeasurementKind.fromDbName(row['kind'] as String),
+            };
+            final deleted = {
+              for (final id in earlier)
+                if (!kinds.containsKey(id)) id,
+            };
             batch.delete(
               _measurements,
               where: 'kind IN (${[for (final _ in day.kinds) '?'].join(', ')}) '
@@ -92,9 +117,18 @@ class FetchedDays {
               ],
             );
             for (final it in day.measurements) {
+              if (corrected.contains(it.key) ||
+                  deleted.contains(_idOf(_measurements, it.key!))) {
+                continue;
+              }
               _insert(batch, _measurements, it.key!, it.toMap());
             }
-            _remember(batch, _measurements, day.day, content);
+            _remember(batch, _measurements, day.day, content, {
+              ...deleted,
+              for (final MapEntry(key: id, value: kind) in kinds.entries)
+                if (!day.kinds.contains(kind)) id as int,
+              for (final it in day.measurements) _idOf(_measurements, it.key!),
+            });
           }
           if (day.eaten case final content?) {
             batch.delete(
@@ -130,27 +164,42 @@ class FetchedDays {
             whereArgs: [_source]);
       });
 
-  Future<Map<String, String>> _contents(String table) async => {
-        for (final row in await _db.query(
+  Future<Map<String, String>> _contents(String table) async =>
+      (await _remembered(_db, table))
+          .map((day, it) => MapEntry(day, it.content));
+
+  Future<Map<String, ({String content, List<int> ids})>> _remembered(
+          DatabaseExecutor db, String table) async =>
+      {
+        for (final row in await db.query(
           'nikki_imported_rows',
           columns: ['key', 'contentHash'],
           where: 'source = ? AND person = ? AND tableName = ?',
           whereArgs: [_source, yourself, table],
         ))
-          row['key'] as String: row['contentHash'] as String,
+          if ((row['contentHash'] as String).split(' ')
+              case [final content, ...final ids])
+            row['key'] as String: (
+              content: content,
+              ids: [...ids.map(int.parse)],
+            ),
       };
 
   String _yours(String table) => visibleRows(table, person: yourself);
+
+  int _idOf(String table, String key) =>
+      idFor('$_source/$yourself/$table', key);
 
   void _insert(
           Batch batch, String table, String key, Map<String, Object?> row) =>
       batch.insert(
         table,
-        {...row, 'id': idFor('$_source/$yourself/$table', key)},
+        {...row, 'id': _idOf(table, key)},
         conflictAlgorithm: ConflictAlgorithm.ignore,
       );
 
-  void _remember(Batch batch, String table, String day, String content) {
+  void _remember(Batch batch, String table, String day, String content,
+      [Set<int> ids = const {}]) {
     final id = idFor('nikki_imported_rows', '$_source/$yourself/$table/$day');
     batch.insert(
       'nikki_imported_rows',
@@ -161,7 +210,7 @@ class FetchedDays {
         'tableName': table,
         'key': day,
         'rowId': id,
-        'contentHash': content,
+        'contentHash': [content, ...ids].join(' '),
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
+
 /// @agent claude-opus-5-6
 class FakeApps {
   final HttpServer _server;
@@ -22,7 +24,10 @@ class FakeApps {
   };
 
   List<Object?> weighIns = [];
+  String redirect =
+      'https://api-mifit-cn.huami.com/huami.health.loginview.do?code=oauth-code';
   int pageSize = 200;
+  int Function(int until)? next;
   List<Object?> eaten = [];
   List<Object?> moved = [];
   List<Object?> weights = [];
@@ -98,7 +103,7 @@ class FakeApps {
       case '/pass/serviceLoginAuth2':
         final form = Uri.splitQueryString(body);
         say(
-          form['hash'] != _md5OfPassword
+          form['hash'] != '${md5.convert(utf8.encode(password))}'.toUpperCase()
               ? {'code': 70016, 'desc': 'wrong'}
               : wantsPuzzle
                   ? {'code': 87001, 'captchaUrl': '/pass/getCode'}
@@ -132,8 +137,7 @@ class FakeApps {
               'passToken=pass-token-secret; Expires=Thu, 01 Jan 2099 00:00:00 GMT')
           ..add('set-cookie', 'userId=77; Path=/');
         refuse(302);
-        response.headers.add('location',
-            'https://api-mifit-cn.huami.com/huami.health.loginview.do?code=oauth-code');
+        response.headers.add('location', redirect);
       case '/v2/client/login':
         say({
           'token_info': {'app_token': appToken, 'user_id': '4711'},
@@ -155,7 +159,8 @@ class FakeApps {
         final page = older.take(pageSize).toList();
         say({
           'items': page,
-          'next': older.length > pageSize ? _seconds(page.last! as Map) : 0,
+          'next': next?.call(until) ??
+              (older.length > pageSize ? _seconds(page.last! as Map) : 0),
         });
       case '/v9/oauth/token':
         final grant = jsonDecode(body) as Map;
@@ -202,8 +207,6 @@ class FakeApps {
         }
     }
   }
-
-  static const _md5OfPassword = '3CB4E732631F47E6EB961F34554B7CDE';
 
   static num? _seconds(Map<Object?, Object?> item) =>
       num.tryParse('${item['generatedTime']}');

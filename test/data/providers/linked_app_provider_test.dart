@@ -268,6 +268,91 @@ void main() {
           }));
 
   test(
+      'signing out does not wait for the pages Mi Fit still has',
+      () => at(() async {
+            final provider = await signedIn();
+            final miFit = provider.links.first;
+            fake
+              ..pageSize = 1
+              ..weighIns = [
+                for (var day = 9; day > 0; day--)
+                  weighIn(DateTime(2026, 5, day), 70 + day),
+              ]
+              ..asked.clear();
+            final reached = Completer<void>();
+            final goOn = Completer<void>();
+            fake.onRequest = (_) async {
+              if (!reached.isCompleted) reached.complete();
+              await goOn.future;
+            };
+            final running = provider.sync(miFit);
+            await reached.future;
+            final signedOut = provider.signOut(miFit, withData: true);
+            expect(miFit.isSigningOut, isTrue);
+            goOn.complete();
+            await Future.wait([running, signedOut]);
+            expect(fake.count('weightRecords'), 1);
+            expect((miFit.isSigningOut, miFit.isSignedIn), (false, false));
+          }));
+
+  test(
+      'a sync started while signing out stores nothing',
+      () => at(() async {
+            final provider = await signedIn();
+            final miFit = provider.links.first;
+            fake.weighIns.insert(0, weighIn(DateTime(2026, 6, 3, 7), 74));
+            final signedOut = provider.signOut(miFit, withData: true);
+            await Future.microtask(() {});
+            await provider.sync(miFit);
+            await signedOut;
+            expect(
+                (await db.measurements())
+                    .values
+                    .where((m) => m.source == 'scale'),
+                isEmpty);
+            expect(await secureStorage.read(key: 'mi_fit'), isNull);
+            final again = open();
+            await again.syncIfDue();
+            expect(again.links.first.needsSignIn, isFalse);
+          }));
+
+  test(
+      'a sign-in nobody waits for any more is not kept',
+      () => at(() async {
+            final provider = open();
+            final link = provider.links.last;
+            expect(
+                await provider.signIn(link, 'me@example.org', fake.password,
+                    askCode: (_, {required again}) async => null,
+                    isWanted: () => false),
+                isFalse);
+            expect(link.isSignedIn, isFalse);
+            expect(await secureStorage.readAll(), isEmpty);
+          }));
+
+  test(
+      'a problem stays until a sync worked, also after closing the app',
+      () => at(() async {
+            var provider = await signedIn();
+            fake.breakWith('weightRecords', '<html>');
+            await provider.sync(provider.links.first);
+
+            fake.asked.clear();
+            provider = open();
+            await provider.syncIfDue();
+            final miFit = provider.links.first;
+            expect(fake.asked, isEmpty);
+            expect(miFit.problem, AppProblem.nonsense);
+
+            fake.broken.clear();
+            final seen = <AppProblem?>[];
+            provider.addListener(() => seen.add(miFit.problem));
+            await provider.sync(miFit);
+            expect(seen.first, AppProblem.nonsense);
+            expect(miFit.problem, isNull);
+          }));
+
+  test(
       'another account replaces only the days it has',
       () => at(() async {
             final provider = await signedIn();

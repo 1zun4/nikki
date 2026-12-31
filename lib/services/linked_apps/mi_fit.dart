@@ -40,19 +40,16 @@ class MiFit implements LinkedApp {
   final Uri _account;
   final Uri _login;
   final Uri? _data;
-  final String _country;
 
   MiFit({
     http.Client? client,
     Uri? account,
     Uri? login,
     Uri? data,
-    String country = 'DE',
   })  : _client = client ?? http.Client(),
         _account = account ?? Uri.https('account.xiaomi.com'),
         _login = login ?? Uri.https('account.zepp.com'),
-        _data = data,
-        _country = country;
+        _data = data;
 
   @override
   String get id => 'mi_fit';
@@ -112,7 +109,7 @@ class MiFit implements LinkedApp {
   @override
   Future<AppReport> sync(Tokens tokens, FetchedDays days,
       {void Function(int done, int total)? onProgress}) async {
-    final (:weighIns, :leftOut) = await this.weighIns(tokens);
+    final (:weighIns, :leftOut) = await this.weighIns(tokens, days);
     final times = await days.weighInTimes();
     final byDay = SplayTreeMap<String, List<Measurement>>();
     for (final weighIn in weighIns) {
@@ -133,11 +130,13 @@ class MiFit implements LinkedApp {
 
     final known = await days.measured();
     final oldest = byDay.firstKey();
+    final today = dayOf(clock.now());
     final changed = [
       for (final day in {
         ...byDay.keys,
         if (oldest != null)
-          ...known.keys.where((day) => day.compareTo(oldest) > 0),
+          ...known.keys.where(
+              (day) => day.compareTo(oldest) > 0 && day.compareTo(today) <= 0),
       })
         if (byDay[day] ?? const <Measurement>[] case final measurements)
           if (contentOf([
@@ -154,12 +153,13 @@ class MiFit implements LinkedApp {
   }
 
   Future<({List<WeighIn> weighIns, int leftOut})> weighIns(
-      Tokens tokens) async {
+      Tokens tokens, FetchedDays days) async {
     final sieve = Sieve();
     final weighIns = <int, WeighIn>{};
     var until = clock.now().millisecondsSinceEpoch ~/ 1000;
     for (var page = 0; until > 0; page++) {
       if (page == _mostPages) throw AppProblem.nonsense;
+      if (days.isStopped) throw AppProblem.signedOut;
       final answer = mapIn(await _records(tokens, until));
       for (final item in listIn(answer['items'])) {
         if (_isOfOtherType(item)) continue;
@@ -171,7 +171,7 @@ class MiFit implements LinkedApp {
           weighIns[weighIn.seconds] = weighIn;
         }
       }
-      final next = sieve.number(answer['next'], max: 1e11)?.toInt() ?? 0;
+      final next = num.tryParse('${answer['next']}')?.toInt() ?? 0;
       if (next >= until) break;
       until = next;
     }
@@ -349,7 +349,7 @@ class MiFit implements LinkedApp {
         'app_name': 'com.xiaomi.hm.health',
         'app_version': '6.14.0',
         'code': code,
-        'country_code': _country,
+        'country_code': 'DE',
         'device_id': _uuid(),
         'device_model': 'phone',
         'dn': _defaultHost,

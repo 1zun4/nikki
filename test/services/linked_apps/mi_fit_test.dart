@@ -117,6 +117,30 @@ void main() {
     });
   });
 
+  test('a password with umlauts is hashed as UTF-8', () async {
+    fake.password = 'Süßkram für Zoë';
+    expect(await signedIn(), isNotNull);
+  });
+
+  test('cookies stay with Xiaomi when it sends the phone elsewhere', () async {
+    final cookies = <String?>[];
+    final other = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => other.close(force: true));
+    other.listen((request) {
+      cookies.add(request.headers.value('cookie'));
+      request.response
+        ..statusCode = 302
+        ..headers.add('set-cookie', 'passToken=planted')
+        ..headers.add('location',
+            'https://api-mifit-cn.huami.com/huami.health.loginview.do?code=c')
+        ..close();
+    });
+    fake.redirect = 'http://localhost:${other.port}/elsewhere';
+    final tokens = await signedIn();
+    expect(cookies, [null]);
+    expect(tokens['xiaomiPass'], 'pass-token-secret');
+  });
+
   test('stores every page of weigh-ins on its local day', () async {
     fake
       ..pageSize = 2
@@ -157,6 +181,34 @@ void main() {
     fake.breakWith('weightRecords', jsonEncode({'items': items}));
     expect((await sync(await signedIn())).leftOut, 9);
     expect(await stored(), [('2026-06-02 07:00', 'weight', 74.4)]);
+  });
+
+  test('stops where the pages end, and when they never do', () async {
+    fake.weighIns = [weighIn(DateTime(2026, 6, 2, 7), 74.4)];
+    final tokens = await signedIn();
+    for (final next in [(int until) => -1, (int until) => until]) {
+      fake
+        ..asked.clear()
+        ..next = next;
+      expect((await sync(tokens)).leftOut, 0);
+      expect(fake.count('weightRecords'), 1);
+    }
+    fake
+      ..asked.clear()
+      ..next = (until) => until - 1;
+    await expectLater(sync(tokens), throwsA(AppProblem.nonsense));
+    expect(fake.count('weightRecords'), 500);
+  });
+
+  test('a clock set back deletes nothing', () async {
+    fake.weighIns = [
+      weighIn(DateTime(2026, 6, 2, 7), 74.4),
+      weighIn(DateTime(2026, 4, 2, 7), 76),
+    ];
+    final tokens = await signedIn();
+    await sync(tokens);
+    await sync(tokens, now: DateTime(2026, 4, 20));
+    expect(await stored(), hasLength(2));
   });
 
   test('twice in a row and at the same time doubles nothing', () async {
@@ -217,6 +269,14 @@ void main() {
     expect(await stored(), [
       ('2026-06-02 07:00', 'weight', 74.4),
       ('2026-06-02 09:00', 'weight', 74.3),
+    ]);
+    for (final hour in [8, 9]) {
+      fake.weighIns.insert(2, weighIn(DateTime(2026, 6, 1, hour), 74.6));
+      await sync(tokens);
+    }
+    expect((await stored()).where((it) => it.$1.startsWith('2026-06-01')), [
+      ('2026-06-01 08:00', 'weight', 74.6),
+      ('2026-06-01 09:00', 'weight', 74.6),
     ]);
   });
 

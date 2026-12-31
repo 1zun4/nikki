@@ -83,7 +83,7 @@ class Yazio implements LinkedApp {
         value: weight,
         unit: 'kg',
         source: source,
-        key: '${dayOf(time)}/weight/${sameDay.length}',
+        key: '${time.toIso8601String()}/weight',
       ));
     }
     final answered = {
@@ -104,9 +104,11 @@ class Yazio implements LinkedApp {
           ...answered,
           if (diary != null) MeasurementKind.water,
         }.difference({
-          if (diary == null && totals[MeasurementKind.energy] == null)
+          if ((diary == null || diary.meals.isNotEmpty) &&
+              totals[MeasurementKind.energy] == null)
             for (final kind in _eatenKinds)
               if (totals[kind] == null) kind,
+          if (!moved.containsKey(day)) ..._movedKinds,
         }),
         measurements: [
           ...weighed,
@@ -141,7 +143,9 @@ class Yazio implements LinkedApp {
         ...eaten.keys,
         ...moved.keys,
         ...weights.keys,
-        if (eaten.isNotEmpty) ...[...knownMeasured.keys, ...knownEaten.keys],
+        if (eaten.isNotEmpty)
+          for (final day in [...knownMeasured.keys, ...knownEaten.keys])
+            if (day.compareTo(today) <= 0) day,
       ])) {
       final totals = eaten[day];
       final known = knownEaten[day];
@@ -314,10 +318,12 @@ class Yazio implements LinkedApp {
         : await _get(tokens, '/products/$id', optional: true);
     if (answer == null) return null;
     final food = mapIn(answer);
+    final name = textIn(food['name']);
+    if (name == null && food['nutrients'] is! Map) throw AppProblem.nonsense;
     return Food(
       source: _source,
       key: key,
-      name: textIn(food['name']),
+      name: name,
       producer: textIn(food['producer']),
       unit: isRecipe ? 'portion' : textIn(food['base_unit']),
       nutrients: nutrientsIn(food['nutrients'], sieve),
