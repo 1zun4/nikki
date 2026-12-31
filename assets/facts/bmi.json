@@ -24,20 +24,20 @@
     {
       "id": "bmi_body_fat_accuracy",
       "text": {
-        "en": "The BMI limits for obesity find about half of the people who have a high share of body fat: 51.4% of the women and 49.6% of the men. Of those who don't, they class 95.4% and 97.3% correctly.",
-        "de": "Die BMI-Grenzen für Adipositas finden rund die Hälfte der Menschen mit einem hohen Anteil an Körperfett: 51,4 % der Frauen und 49,6 % der Männer. Von denen ohne ordnen sie 95,4 % und 97,3 % richtig ein."
+        "en": "The BMI limits for obesity, 25 to 30 depending on the study, find about half of the people who have a high share of body fat: 51.4% of the women and 49.6% of the men. Of those who don't, they class 95.4% and 97.3% correctly.",
+        "de": "Die BMI-Grenzen für Adipositas, je nach Studie 25 bis 30, finden rund die Hälfte der Menschen mit einem hohen Anteil an Körperfett: 51,4 % der Frauen und 49,6 % der Männer. Von denen ohne ordnen sie 95,4 % und 97,3 % richtig ein."
       },
       "sources": [
         {
           "kind": "review",
           "who": {
-            "en": "32 studies",
-            "de": "32 Studien"
+            "en": "14,008 women in 16 studies and 11,320 men in 12 studies",
+            "de": "14.008 Frauen in 16 Studien und 11.320 Männer in 12 Studien"
           },
           "pmid": "32728050",
           "doi": "10.1038/s41598-020-69498-7",
-          "quote": "Our review included 32 studies. To detect obesity with body mass index (BMI), the meta-analyses rendered a sensitivity of 51.4% (95% CI 38.5-64.2%) and a specificity of 95.4% (95% CI 90.7-97.8%) in women, and 49.6% (95% CI 34.8-64.5%) and 97.3% (95% CI 92.1-99.1%), respectively, in men.",
-          "checkedBy": "pubMed",
+          "quote": "meta-analysis of 16 studies with data on 14,008 women […] the combined sensitivity of BMI (with thresholds from 25 to 30 kg/m2) to detect obesity was 51.4% (95% CI 38.5–64.2%), with a corresponding specificity of 95.4% […] a meta-analysis including 12 studies with data on 11,320 men […] show a combined sensitivity of 49.6% (95% CI 34.8–64.5%) and a specificity of 97.3%",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
