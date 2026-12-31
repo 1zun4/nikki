@@ -267,12 +267,22 @@ void _expectOnlyKeys(
 }
 
 const _words = {
-  'two': 2,
-  'three': 3,
-  'four': 4,
-  'five': 5,
-  'eight': 8,
+  'one hundred and thirty': 130,
+  'seventy-three': 73,
   'sixty-two': 62,
+  'thirty-seven': 37,
+  'thirty-one': 31,
+  'twenty-eight': 28,
+  'twenty-four': 24,
+  'fifteen': 15,
+  'fourteen': 14,
+  'eight': 8,
+  'six': 6,
+  'five': 5,
+  'four': 4,
+  'three': 3,
+  'two': 2,
+  'one': 1,
 };
 
 /// @agent claude-opus-5-6
@@ -281,6 +291,8 @@ List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
     .replaceAllMapped(RegExp('\\b(${_words.keys.join('|')})\\b'),
         (match) => '${_words[match[0]]}')
+    .replaceAll('·', '.')
+    .replaceAllMapped(RegExp(r'(?<=\d) (?=\d{3}\b)'), (_) => '')
     .replaceAll('₃', '3'));
 
 /// @agent claude-opus-5-6

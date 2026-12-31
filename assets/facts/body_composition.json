@@ -46,6 +46,147 @@
           ]
         }
       ]
+    },
+    {
+      "id": "body_composition_trans_men",
+      "text": {
+        "en": "Pooled over 5 studies, after 12 months of hormone therapy trans men had 1.7 kg more body weight, 2.6 kg less body fat, and 3.9 kg more lean mass. The studies had no control groups.",
+        "de": "Über 5 Studien zusammengefasst hatten trans Männer nach 12 Monaten Hormontherapie 1,7 kg mehr Körpergewicht, 2,6 kg weniger Körperfett und 3,9 kg mehr Magermasse. Die Studien hatten keine Kontrollgruppen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "who": {
+            "en": "211 trans men for weight, 181 for fat and lean mass",
+            "de": "211 trans Männer für Gewicht, 181 für Fett und Magermasse"
+          },
+          "pmid": "27572683",
+          "doi": "10.1111/and.12660",
+          "quote": "In the female-to-male group, body weight changed with +1.7 kg (0.7;2.7), body fat with -2.6 kg (-3.9; -1.4) and lean body mass with +3.9 kg (3.2;4.5). […] The analyses of pooled data to calculate the effect sizes were performed with a random-effects model and only included studies performed after 12 months of therapy. […] Three studies in MtFs (N = 155) and five studies in FtMs (N = 211) were available for the analyses of effects of CSHT on total body weight. […] The same three studies in MtFs (N = 155) and five studies in FtMs (N = 181) were included for the analyses of the effects of CSHT on total body fat. […] Two studies in MtFs (N = 137) and five studies in FtMs (N = 181) were used for the analyses of the effects of CSHT on lean body mass. […] A limitation of our meta-analysis is that all included studies have an observational design and did not include control groups.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A newer analysis found 4.98 kg more lean mass and 2.13 kg less body fat in trans men. Its summary names no duration, and rates the certainty of both as low to very low.",
+            "de": "Eine neuere Auswertung fand bei trans Männern 4,98 kg mehr Magermasse und 2,13 kg weniger Körperfett. Ihre Zusammenfassung nennt keine Dauer und stuft die Vertrauenswürdigkeit beider Werte als niedrig bis sehr niedrig ein."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "who": {
+                "en": "28 studies in all, with trans women and trans men",
+                "de": "insgesamt 28 Studien, mit trans Frauen und trans Männern"
+              },
+              "pmid": "40569560",
+              "doi": "10.1007/s11154-025-09985-2",
+              "quote": "body composition in transgender individuals. […] Among the 1,896 identified studies, 29 were included in the systematic review, and 28 were included in the meta-analysis. […] whereas the AFAB individuals presented an increase in LM (4.98 kg, 95% CI: 4.06-5.91) and a decrease in BF (-2.13 kg, 95% CI: -3.52, -0.75). […] the certainty of evidence was moderate for BMI and low to very low for changes in waist circumference, lean mass, and fat mass.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hormones_waist_hip",
+      "text": {
+        "en": "After 1 year of hormone therapy in a multicentre study, hip circumference increased by 3.2 cm and waist-to-hip ratio fell by 0.03 in trans women. In trans men, hip circumference fell by 1.9 cm and waist-to-hip ratio rose by 0.01.",
+        "de": "Nach 1 Jahr Hormontherapie nahm in einer multizentrischen Studie bei trans Frauen der Hüftumfang um 3,2 cm zu und das Taille-Hüft-Verhältnis um 0,03 ab. Bei trans Männern nahm der Hüftumfang um 1,9 cm ab und das Taille-Hüft-Verhältnis um 0,01 zu."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "179 trans women and 162 trans men",
+            "de": "179 trans Frauen und 162 trans Männer"
+          },
+          "pmid": "29183889",
+          "doi": "10.1530/EJE-17-0496",
+          "quote": "179 male-to-female gender dysphoric persons, referred to as transwomen, and 162 female-to-male gender dysphoric persons, referred to as transmen, were included. All underwent whole-body dual-energy X-ray absorptiometry and anthropometric measurements before and after one year of CHT. […] Waist-to-hip ratio (WHR) decreased in transwomen (-0.03, 95% CI: -0.04;-0.02) mainly due to an increase in hip circumference (+3.2 cm, 95% CI: 2.3;4.0). Transmen have a decrease in hip circumference (-1.9 cm, 95% CI: -3.1;-0.7) resulting in an increase in WHR (+0.01, 95% CI: 0.00;0.02).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Across 28 pooled studies, no statistically significant change in waist circumference alone was found in either group; the certainty of evidence was rated low to very low.",
+            "de": "Über 28 zusammengefasste Studien fand sich beim Taillenumfang allein in keiner Gruppe eine statistisch signifikante Veränderung; die Vertrauenswürdigkeit wurde als niedrig bis sehr niedrig eingestuft."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "who": {
+                "en": "28 studies in all, with trans women and trans men",
+                "de": "insgesamt 28 Studien, mit trans Frauen und trans Männern"
+              },
+              "pmid": "40569560",
+              "doi": "10.1007/s11154-025-09985-2",
+              "quote": "28 were included in the meta-analysis. […] No significant changes in WC were observed in either group. According to the GRADE assessment, the certainty of evidence was moderate for BMI and low to very low for changes in waist circumference, lean mass, and fat mass.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hormones_muscle_strength_volume",
+      "text": {
+        "en": "After 1 year of hormone therapy in 249 trans women and 278 trans men, grip strength fell by 1.8 kg in trans women and rose by 6.1 kg in trans men. In a smaller 12-month MRI study of 11 trans women and 12 trans men, thigh muscle volume changed by -5% in trans women (knee strength mostly unchanged) and +15% in trans men (strength increased).",
+        "de": "Nach 1 Jahr Hormontherapie bei 249 trans Frauen und 278 trans Männern nahm die Griffkraft bei trans Frauen um 1,8 kg ab und bei trans Männern um 6,1 kg zu. In einer kleineren 12-Monats-MRT-Studie mit 11 trans Frauen und 12 trans Männern veränderte sich das Oberschenkel-Muskelvolumen um -5 % bei trans Frauen (Kniekraft weitgehend unverändert) und um +15 % bei trans Männern (Kraft nahm zu)."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "249 trans women and 278 trans men",
+            "de": "249 trans Frauen und 278 trans Männer"
+          },
+          "pmid": "31247588",
+          "doi": "10.1530/EC-19-0196",
+          "quote": "A multicenter, prospective study was performed, including 249 transwomen and 278 transmen. […] After 1 year of HT, grip strength decreased with -1.8 kg (95% CI -2.6; -1.0) in transwomen and increased with +6.1 kg (95% CI +5.5; +6.7) in transmen.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "11 trans women and 12 trans men",
+            "de": "11 trans Frauen und 12 trans Männer"
+          },
+          "pmid": "31794605",
+          "doi": "10.1210/clinem/dgz247",
+          "quote": "untrained transgender women (TW, n = 11) and transgender men (TM, n = 12) […] at baseline and 12 months after treatment initiation. […] Thigh muscle volume increased (15%) in TM […] In TW, the corresponding parameters decreased by -5% (muscle volume) and -4% (CSA), while density remained unaltered. The TM increased strength over the assessment period, while the TW generally maintained their strength levels.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A systematic review of 15 studies (1,206 trans adults) rated bias as moderate to high: among prospective studies, strength fell in 3 of 6 and stayed unchanged in 3 of 6 under feminizing therapy, and rose in 4 of 6 and stayed unchanged in 2 of 6 under masculinizing therapy.",
+            "de": "Eine Übersichtsarbeit aus 15 Studien (1.206 trans Erwachsene) stuft das Verzerrungsrisiko als mittel bis hoch ein: In Verlaufsstudien nahm die Kraft unter feminisierender Therapie in 3 von 6 ab und blieb in 3 von 6 unverändert, unter maskulinisierender Therapie nahm sie in 4 von 6 zu und blieb in 2 von 6 unverändert."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "who": {
+                "en": "15 studies, 1,206 trans adults",
+                "de": "15 Studien, 1.206 trans Erwachsene"
+              },
+              "pmid": "40377542",
+              "doi": "10.1111/andr.70058",
+              "quote": "Fifteen studies with data on 1206 transgender persons […] Bias rating was moderate to high. […] Masculinizing gender-affirming hormone therapy resulted in increased (four out of six studies) or unchanged (two out of six studies) muscle strength, while feminizing gender-affirming hormone therapy resulted in decreased (three out of six studies) or unchanged (three out of six studies) muscle strength.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

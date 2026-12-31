@@ -1,0 +1,129 @@
+{
+  "title": {
+    "en": "Daily weight",
+    "de": "Gewicht von Tag zu Tag"
+  },
+  "facts": [
+    {
+      "id": "weight_within_day",
+      "text": {
+        "en": "In 8 people weighed both in the morning before breakfast and in the evening before bed (each time with an empty bladder), mean evening weight was 1.1 to 2.5 lb higher than morning weight and varied more from day to day.",
+        "de": "Bei 8 Menschen, die morgens vor dem Frühstück und abends vor dem Schlafengehen gewogen wurden (jeweils mit leerer Blase), lag das mittlere Abendgewicht um 1,1 bis 2,5 lb über dem Morgengewicht und schwankte von Tag zu Tag stärker."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "8 people in 2 families",
+            "de": "8 Menschen aus 2 Familien"
+          },
+          "pmid": "14154249",
+          "doi": "10.1079/bjn19640022",
+          "quote": "before breakfast and after emptying the bladder between 7 am and 9 am. […] In two families weighings were also made in the evening, with the bladder empty immediately before retiring to bed. […] Table 2. Morning and evening body-weights of the subjects […] Difference (lb) 2.1, 1.4, 1.4, 1.5, 1.2, 1.1, 2.5, 1.6 […] Mean body-weights and their variation for eight subjects who were weighed in the morning and the evening are shown in Table 2. The weight was greater in the evening and also more variable.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "weight_day_to_day",
+      "text": {
+        "en": "Across 2,087 daily weighings in 140 young soldiers, 32% of day-to-day changes were at least 0.5 kg and 6.2% were at least 1.0 kg. In 65 active men weighed first thing in the morning over 4 to 15 days, daily variation averaged 0.51 ± 0.20 kg (0.66% of body weight).",
+        "de": "Über 2.087 tägliche Wiegungen bei 140 jungen Soldaten betrugen 32 % der Veränderungen von einem Tag zum nächsten mindestens 0,5 kg und 6,2 % mindestens 1,0 kg. Bei 65 aktiven Männern, die über 4 bis 15 Tage morgens gewogen wurden, lag die tägliche Schwankung im Mittel bei 0,51 ± 0,20 kg (0,66 % des Körpergewichts)."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "140 young soldiers",
+            "de": "140 junge Soldaten"
+          },
+          "pmid": "16431548",
+          "doi": "10.1080/03014467400000011",
+          "quote": "Body weight changes from day-to-day have been recorded in 140 young soldiers. A total of 2087 weight changes were examined, and 32% of these represented changes of 0.5 kg or more; on 6.2% of all occasions the change was 1.0 kg or more.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "65 active men",
+            "de": "65 aktive Männer"
+          },
+          "pmid": "15673099",
+          "doi": "10.1123/ijsnem.14.5.532",
+          "quote": "The purpose of this study was to quantify the variability and stability of 1st morning body mass (BM) fluctuations during daily exercise in the heat […] Data from 65 men were examined retrospectively. BM fluctuations were monitored over 4 to 15 consecutive days. Group daily variation in BM was 0.51+/-0.20 kg. Group coefficient of variation was 0.66+/-0.24%",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In 28 young women weighed daily over 68 days (1,459 day-to-day changes), average daily change was smaller at 0.279 kg (0.46% of initial weight), with 86.6% within ±0.5 kg and 98.2% within ±1.0 kg, though individual single-day swings still reached 0.59 to 2.07 kg.",
+            "de": "Bei 28 jungen Frauen, die über 68 Tage täglich gewogen wurden (1.459 Tagesveränderungen), war die mittlere Änderung mit 0,279 kg kleiner (0,46 % des Ausgangsgewichts), wobei 86,6 % innerhalb von ±0,5 kg und 98,2 % innerhalb von ±1,0 kg lagen; einzelne Tagessprünge erreichten dennoch 0,59 bis 2,07 kg."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "28 young women over 68 days",
+                "de": "28 junge Frauen über 68 Tage"
+              },
+              "pmid": "14290861",
+              "doi": "10.1079/bjn19650022",
+              "quote": "the 68-day period of observation. […] results for a total of 1459 fluctuations in the twenty-eight subjects […] Most of the fluctuations (86.6%) lay within the range ± 0.5 kg and almost all (98.2%) within ± 1.0 kg. […] The maximum daily body-weight changes for each of the twenty-eight subjects varied from 0.59 to 2.07 kg. […] The mean size of the day-to-day fluctuations was 0.279 kg (SD 0.240 kg), equivalent to 0.46% of the initial body-weight (SD 0.08%).",
+              "checkedBy": "hand",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weight_weekly_rhythm",
+      "text": {
+        "en": "In 1,421 European adults maintaining weight loss, weight fluctuated by 0.35% within a week, rising over weekends and falling on weekdays. In 80 adults over 4,657 weigh-ins, weight peaked on Sunday and Monday and decreased from Tuesday, a pattern strongest in people losing or maintaining weight. In two cohorts of 24 and 22 adults over 2 weeks, short-term shifts of 1 to 3 kg were 84% fat-free mass and tracked total body water.",
+        "de": "Bei 1.421 europäischen Erwachsenen nach einer Gewichtsabnahme schwankte das Gewicht innerhalb einer Woche um 0,35 %, mit Anstieg am Wochenende und Rückgang an Werktagen. Bei 80 Erwachsenen über 4.657 Wiegungen lag das Gewicht sonntags und montags am höchsten und sank ab Dienstag, am deutlichsten bei Menschen, die abnahmen oder ihr Gewicht hielten. In zwei Gruppen mit 24 und 22 Erwachsenen über 2 Wochen bestanden kurzfristige Schwankungen von 1 bis 3 kg zu 84 % aus fettfreier Masse und hingen mit dem Körperwasser zusammen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,421 European adults in a weight-loss maintenance trial",
+            "de": "1.421 europäische Erwachsene in einer Studie zur Gewichtserhaltung"
+          },
+          "pmid": "32353079",
+          "doi": "10.1371/journal.pone.0232152",
+          "quote": "The NoHoW Project which was a pan-European weight loss maintenance trial. Three eligible groups were defined for weekly, holiday and seasonal analyses, resulting in inclusion of 1,421, 1,062 and 1,242 participants, respectively. […] Within-week fluctuations of 0.35% were observed, characterised by weekend weight gain and weekday reduction which differed between all groups.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "80 adults aged 25 to 62, 4,657 weigh-ins",
+            "de": "80 Erwachsene zwischen 25 und 62 Jahren, 4.657 Wiegungen"
+          },
+          "pmid": "24504358",
+          "doi": "10.1159/000356147",
+          "quote": "The daily weight in 80 adults (BMI 20.0-33.5 kg/m(2); age, 25-62 years) was recorded and analysed […] a retrospective study of 4,657 measurements during 15-330 monitoring days. […] with higher weight early in the week (Sunday and Monday) and decreasing weight during the week. Increases begin on Saturday and decreases begin on Tuesday. This compensation pattern was strongest for those who lost or maintained weight and weakest for those who slowly gained weight.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "24 and 22 adults in two cohorts",
+            "de": "24 und 22 Erwachsene in zwei Gruppen"
+          },
+          "pmid": "28676555",
+          "doi": "10.14814/phy2.13336",
+          "quote": "changes in body weight during 2-week free-living conditions were analyzed in adults from two cohorts: cohort 1 (n = 24) […] cohort 2 (n = 22) […] Average change in body weight was associated with the change in TBW (P < 0.0001) in cohort 1 and the change in FFM (P = 0.0002) in cohort 2. A unit change in body weight was composed of 84% change in FFM in the combined dataset […] The energy density of 1-3 kg short-term changes in body weight averaged 2380 kcal/kg.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

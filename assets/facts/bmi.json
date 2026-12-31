@@ -1,0 +1,58 @@
+{
+  "title": {
+    "en": "Body mass index",
+    "de": "Body-Mass-Index"
+  },
+  "facts": [
+    {
+      "id": "bmi_who_classes",
+      "text": {
+        "en": "BMI is weight in kilograms divided by height in metres squared (kg/m²). For adults, the WHO classifies under 18.50 as underweight, 18.50 to 24.99 as normal range, 25.00 to 29.99 as pre-obese, and 30.00 or above as obesity in three classes (30.00 to 34.99, 35.00 to 39.99, and 40.00 or above). BMI does not distinguish muscle from fat, and the same BMI can mean different body fat percentages across ages, sexes and populations.",
+        "de": "Der BMI ist das Gewicht in Kilogramm geteilt durch die Körpergröße in Metern zum Quadrat (kg/m²). Bei Erwachsenen stuft die WHO unter 18,50 als Untergewicht ein, 18,50 bis 24,99 als Normalbereich, 25,00 bis 29,99 als Präadipositas und ab 30,00 als Adipositas in drei Klassen (30,00 bis 34,99, 35,00 bis 39,99 und ab 40,00). Der BMI unterscheidet nicht zwischen Muskel und Fett, und derselbe Wert kann je nach Alter, Geschlecht und Bevölkerungsgruppe unterschiedliche Körperfettanteile bedeuten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WHO (TRS 894)",
+          "pmid": "11234459",
+          "quote": "It is defined as the weight in kilograms divided by the square of the height in metres (kg/m²). […] Obesity is classified as a BMI ≥30.0. […] Underweight <18.50 […] Normal range 18.50-24.99 […] Preobese 25.00-29.99 […] Obese class I 30.00-34.99 […] Obese class II 35.00-39.99 […] Obese class III ≥40.00 […] BMI does not distinguish between weight associated with muscle and weight associated with fat. […] a given BMI may not correspond to the same degree of fatness across populations. […] the percentage of body fat mass increases with age up to 60-65 years in both sexes, and is higher in women than in men of equivalent BMI.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bmi_body_fat_accuracy",
+      "text": {
+        "en": "Across 32 studies in the general population, BMI detected high body fat with a sensitivity of 51.4% in women and 49.6% in men, and a specificity of 95.4% in women and 97.3% in men. That means BMI misses about half of people with high body fat, while rarely flagging people without it.",
+        "de": "Über 32 Studien in der Allgemeinbevölkerung erkannte der BMI einen hohen Körperfettanteil mit einer Sensitivität von 51,4 % bei Frauen und 49,6 % bei Männern sowie einer Spezifität von 95,4 % bei Frauen und 97,3 % bei Männern. Damit übersieht der BMI rund die Hälfte der Menschen mit hohem Körperfett, stuft aber selten jemanden ohne hohes Körperfett falsch ein."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "who": {
+            "en": "32 studies in the general population",
+            "de": "32 Studien in der Allgemeinbevölkerung"
+          },
+          "pmid": "32728050",
+          "doi": "10.1038/s41598-020-69498-7",
+          "quote": "The aim of this systematic review was to assess the performance of anthropometric tools to determine obesity in the general population (CRD42018086888). Our review included 32 studies. To detect obesity with body mass index (BMI), the meta-analyses rendered a sensitivity of 51.4% (95% CI 38.5-64.2%) and a specificity of 95.4% (95% CI 90.7-97.8%) in women, and 49.6% (95% CI 34.8-64.5%) and 97.3% (95% CI 92.1-99.1%), respectively, in men.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "review",
+          "who": {
+            "en": "25 studies, 31,968 people",
+            "de": "25 Studien, 31.968 Menschen"
+          },
+          "pmid": "20125098",
+          "doi": "10.1038/ijo.2010.5",
+          "quote": "25 articles met our predefined inclusion criteria. These studies evaluated 32 different samples totaling 31 968 patients. Commonly used BMI cutoffs to diagnose obesity showed a pooled sensitivity to detect high adiposity of 0.50 (95% confidence interval (CI): 0.43-0.57) and a pooled specificity of 0.90 (CI: 0.86-0.94). […] Commonly used BMI cutoff values to diagnose obesity have high specificity, but low sensitivity to identify adiposity, as they fail to identify half of the people with excess BF%.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

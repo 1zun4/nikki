@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 void main() {
   tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
   Future<void> show(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 24000);
+    tester.view.physicalSize = const Size(1080, 80000);
     addTearDown(tester.view.reset);
     addTearDown(rootBundle.clear);
     await tester.pumpWidget(ChangeNotifierProvider(

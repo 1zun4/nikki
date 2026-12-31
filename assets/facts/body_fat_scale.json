@@ -1,0 +1,118 @@
+{
+  "title": {
+    "en": "Body fat from a scale",
+    "de": "Körperfett von einer Waage"
+  },
+  "facts": [
+    {
+      "id": "bia_single_person",
+      "text": {
+        "en": "Across 14 consumer bioimpedance devices and 1 research model tested against a four-compartment lab model in 73 adults, mean bias ranged from -3.5 to 11.7 percentage points and standard error from 3.1 to 7.5 percentage points. Even with two clinical eight-electrode devices in 226 adults against DXA, 95% of individual readings fell between -8.9 and 2.6 percentage points on one device and -7.6 to 7.1 percentage points on the other.",
+        "de": "Bei 14 handelsüblichen Bioimpedanz-Geräten und 1 Forschungsgerät gegen ein Vier-Kompartiment-Labormodell an 73 Erwachsenen reichte die mittlere Abweichung von -3,5 bis 11,7 Prozentpunkten und der Standardfehler von 3,1 bis 7,5 Prozentpunkten. Selbst bei zwei klinischen Acht-Elektroden-Geräten an 226 Erwachsenen gegen DXA lagen 95 % der Einzelwerte auf einem Gerät zwischen -8,9 und 2,6 Prozentpunkten und auf dem anderen zwischen -7,6 und 7,1 Prozentpunkten."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "73 healthy adults aged 19 to 50",
+            "de": "73 gesunde Erwachsene zwischen 19 und 50 Jahren"
+          },
+          "pmid": "36404739",
+          "doi": "10.1017/S0007114522003749",
+          "quote": "Seventy-three healthy participants aged 19-50 years were assessed by each of fifteen BIA devices, with resulting body fat percentage estimates compared with a 4C model […] The sample of devices included fourteen consumer-grade and one research-grade model […] Cross-sectional validity varied, with constant error relative to the 4C model ranging from -3·5 (sd 4·1) % to 11·7 (sd 4·7) %, standard error of the estimate values of 3·1-7·5 % and Lin's concordance correlation coefficients (CCC) of 0·48-0·94.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "226 adults aged 18 to 80, BMI 18 to 56",
+            "de": "226 Erwachsene zwischen 18 und 80 Jahren, BMI 18 bis 56"
+          },
+          "pmid": "33483630",
+          "doi": "10.1038/s41430-020-00839-5",
+          "quote": "Body composition for 226 participants (51% men, aged 18-80 years, BMI 18-56 kg/m²) was assessed by two commercial multifrequency BIA devices requiring standing position and using eight-contact electrodes, InBody 770 and SECA mBCA 515, and compared to results from dual-energy X-ray absorptiometry (DXA). […] with 95% limits of agreements between 2.6 and -8.9, and 7.1 and -7.6, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In 130 Hispanic adults, a multi-frequency eight-electrode device (InBody 570) came closer to a four-compartment model, with a standard error of 2.1 to 2.7 percentage points and 95% limits of agreement of ±4.9 to 5.2 percentage points.",
+            "de": "Bei 130 hispanischen Erwachsenen kam ein Mehrfrequenz-Gerät mit acht Elektroden (InBody 570) einem Vier-Kompartiment-Modell näher, mit einem Standardfehler von 2,1 bis 2,7 Prozentpunkten und 95-%-Übereinstimmungsgrenzen von ±4,9 bis 5,2 Prozentpunkten."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "130 Hispanic adults (60 men, 70 women)",
+                "de": "130 hispanische Erwachsene (60 Männer, 70 Frauen)"
+              },
+              "pmid": "37414360",
+              "doi": "10.1016/j.tjnut.2023.06.041",
+              "quote": "One hundred and thirty participants (n = 60 male; n = 70 female) of Hispanic descent were included in the present analysis. […] stand-alone DXA (GE Lunar Prodigy) and MFBIA (InBody 570) assessments were compared against the criterion 4C model. […] The standard error of the estimates ranged from 1.3 to 2.0 kg, 1.6 to 2.2 kg, and 2.1 to 2.7% for FM, FFM, and %BF, respectively. The 95% limits of agreement ranged from ±3.0 to 4.2 kg, ±3.1 to 4.2 kg, and ±4.9 to 5.2% for FM, FFM, and %BF, respectively.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bia_over_time",
+      "text": {
+        "en": "When 37 adults were re-measured 12 to 16 weeks later on 15 bioimpedance devices against a four-compartment model, mean error in body-fat change was smaller (-0.4 to 1.3 percentage points), with a standard error of 1.7 to 2.6 percentage points. In 105 women losing 5.7 kg over 10 weeks, group averages matched DXA, but individual fat-mass change differed by up to ±3.7 to 4.6 kg.",
+        "de": "Als 37 Erwachsene nach 12 bis 16 Wochen auf 15 Bioimpedanz-Geräten erneut gegen ein Vier-Kompartiment-Modell gemessen wurden, war der mittlere Fehler bei der Veränderung kleiner (-0,4 bis 1,3 Prozentpunkte), mit einem Standardfehler von 1,7 bis 2,6 Prozentpunkten. Bei 105 Frauen, die 5,7 kg in 10 Wochen abnahmen, stimmten die Gruppenmittel mit DXA überein, aber einzelne Abweichungen bei der Fettmasse reichten bis ±3,7 bis 4,6 kg."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "37 healthy adults re-tested after 12 to 16 weeks",
+            "de": "37 gesunde Erwachsene, nach 12 bis 16 Wochen erneut gemessen"
+          },
+          "pmid": "36404739",
+          "doi": "10.1017/S0007114522003749",
+          "quote": "assessed by each of fifteen BIA devices, with resulting body fat percentage estimates compared with a 4C model […] A subset of thirty-seven participants returned for a second visit 12-16 weeks later and were included in an analysis of longitudinal validity. […] For longitudinal validity, constant error ranged from -0·4 (sd 2·1) % to 1·3 (sd 2·7) %, with standard error of the estimate values of 1·7-2·6 % and Lin's CCC of 0·37-0·78.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "105 women with obesity over 10 weeks",
+            "de": "105 Frauen mit Adipositas über 10 Wochen"
+          },
+          "pmid": "21236715",
+          "doi": "10.1016/j.diabet.2010.10.007",
+          "quote": "during a 10-week standardized weight-loss intervention. In obese women (age: 20-50 years, mean BMI: 33.8 kg/m(2)) […] at week 10 (n=105) after a mean weight loss of -5.7 kg. […] For body-composition changes, although biases were generally non-significant, the limits of agreement were also wide (mean ± 3.7-4.6 kg).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In 24 overweight or obese young women over 10 weeks, both a multi-frequency device and a single-frequency scale tracked body-fat change closely on average, differing from DXA by 0.22 ± 3.40 and 0.25 ± 3.40 percentage points.",
+            "de": "Bei 24 jungen Frauen mit Übergewicht oder Adipositas über 10 Wochen bildeten sowohl ein Mehrfrequenz-Gerät als auch eine Einfrequenz-Waage die mittlere Körperfettveränderung eng ab und wichen um 0,22 ± 3,40 beziehungsweise 0,25 ± 3,40 Prozentpunkte von DXA ab."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "24 young women with overweight or obesity",
+                "de": "24 junge Frauen mit Übergewicht oder Adipositas"
+              },
+              "pmid": "17936443",
+              "doi": "10.1016/j.clnu.2007.08.003",
+              "quote": "Twenty-four overweight or obese females (age 29.5+/-6.1 years, BMI 36.4+/-4.3 kg/m(2)) had body composition assessed using single-frequency (Tanita Ultimate Scale; SF-BIA) and multi-frequency (Impedimed SFB7; MF-BIA) BIA and DXA before and after a 10-week weight loss intervention. […] MF-BIA: FFM -0.01+/-3.74 kg, FM 0.01+/-3.74 kg, BF% 0.22+/-3.40%; SF-BIA: FFM 0.40+/-3.92 kg, FM -0.40+/-3.92 kg, BF% 0.25+/-3.40%",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
