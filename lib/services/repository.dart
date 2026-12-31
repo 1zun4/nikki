@@ -14,6 +14,8 @@ class Repository<T> {
   final Map<String, Object?> Function(T) toMap;
   final T Function(Map<String, Object?>) fromMap;
 
+  Future<Database> get database => _dbFuture;
+
   Repository({
     Database? db,
     required this.tableName,

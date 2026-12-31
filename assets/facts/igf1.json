@@ -9,6 +9,11 @@
       "compounds": [
         "estradiol"
       ],
+      "aspect": "labs",
+      "label": {
+        "en": "IGF-I and oral estrogen",
+        "de": "IGF-I und orales Östrogen"
+      },
       "text": {
         "en": "Estrogen by mouth lowered IGF-I after menopause: 20 µg of ethinyl estradiol a day from 0.70 to 0.47 U/mL within 2 months of cyclical therapy, 1 mg of estradiol every 12 hours from 165 to 109 µg/L within 2 weeks.",
         "de": "Estrogen zum Schlucken senkte IGF-I nach den Wechseljahren: 20 µg Ethinylestradiol am Tag von 0,70 auf 0,47 U/mL innerhalb von 2 Monaten zyklischer Therapie, 1 mg Estradiol alle 12 Stunden von 165 auf 109 µg/L innerhalb von 2 Wochen."
@@ -45,6 +50,11 @@
       "compounds": [
         "estradiol"
       ],
+      "aspect": "labs",
+      "label": {
+        "en": "IGF-I and estrogen",
+        "de": "IGF-I und Östrogen"
+      },
       "text": {
         "en": "In trans women, IGF-I had fallen after 1 year of estrogen together with an antiandrogen. The summary does not say whether the estrogen was swallowed or came through the skin.",
         "de": "Bei trans Frauen war IGF-I nach 1 Jahr mit Estrogen und einem Antiandrogen gesunken. Die Zusammenfassung sagt nicht, ob das Estrogen geschluckt wurde oder über die Haut kam."
@@ -69,6 +79,11 @@
       "compounds": [
         "estradiol"
       ],
+      "aspect": "labs",
+      "label": {
+        "en": "IGF-I and estrogen patches",
+        "de": "IGF-I und Östrogenpflaster"
+      },
       "text": {
         "en": "After 12 months with 50 µg of transdermal estradiol a day, together with medroxyprogesterone, IGF-I had not changed. Part of the group also took fenretinide.",
         "de": "Nach 12 Monaten mit 50 µg Estradiol am Tag über die Haut, zusammen mit Medroxyprogesteron, hatte sich IGF-I nicht verändert. Ein Teil der Gruppe nahm außerdem Fenretinid."

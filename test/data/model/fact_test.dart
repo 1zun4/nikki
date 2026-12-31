@@ -224,6 +224,7 @@ void main() {
                 'compounds',
                 'alongside',
                 'aspect',
+                'label',
                 'text',
                 'sources',
                 'disagreeing',
@@ -305,7 +306,9 @@ void main() {
     test('every fact in a library file names its compounds and aspect', () {
       final library = {
         for (final fact in facts)
-          if (fact.aspect != null) ...fact.compounds,
+          if (!const {null, FactAspect.units, FactAspect.labs}
+              .contains(fact.aspect))
+            ...fact.compounds,
       };
       expect(
         library,

@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
-import 'package:mona/data/model/molecule.dart';
 import 'package:patrol/patrol.dart';
 
 import 'support/helpers.dart';
@@ -38,7 +37,6 @@ const _emptyState = 'Add a schedule to get started.';
 // option lists come from shared enum dropdown builders used app-wide, so they
 // are not individually keyed; the dropdowns themselves are opened with a stable
 // typed finder ($(DropdownButtonFormField<Molecule>)).
-const _moleculeEstradiol = 'Estradiol';
 const _routeOral = 'Oral';
 
 void main() {
@@ -147,8 +145,7 @@ Future<void> _fillMainInfoAndNext(
 }) async {
   await $(_newScheduleName).enterText(name);
 
-  await $(DropdownButtonFormField<Molecule>).tap();
-  await $(_moleculeEstradiol).tap();
+  await $.pickCompound('Estradiol');
 
   await $(DropdownButtonFormField<AdministrationRoute>).tap();
   await $(_routeOral).tap();

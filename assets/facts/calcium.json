@@ -9,6 +9,10 @@
       "compounds": [
         "calcium"
       ],
+      "label": {
+        "en": "Calcium single dose",
+        "de": "Calcium Einzeldosis"
+      },
       "text": {
         "en": "With a light breakfast, 36% of 300 mg of calcium was absorbed, and 28.4% of 1,000 mg.",
         "de": "Mit einem leichten Frühstück wurden 36 % von 300 mg Calcium aufgenommen und 28,4 % von 1.000 mg."
@@ -33,6 +37,10 @@
       "compounds": [
         "calcium"
       ],
+      "label": {
+        "en": "Calcium forms and meals",
+        "de": "Calciumformen und Mahlzeiten"
+      },
       "text": {
         "en": "On an empty stomach, people without stomach acid absorbed 4.2% of the calcium from carbonate and 45.2% from citrate. With breakfast, they absorbed it from carbonate normally. In healthy people the two did not differ significantly.",
         "de": "Nüchtern nahmen Menschen ohne Magensäure aus Carbonat 4,2 % des Calciums auf und aus Citrat 45,2 %. Mit Frühstück nahmen sie es auch aus Carbonat normal auf. Bei Gesunden unterschieden sich beide nicht signifikant."
@@ -82,6 +90,10 @@
       "alongside": [
         "magnesium"
       ],
+      "label": {
+        "en": "Calcium and magnesium",
+        "de": "Calcium und Magnesium"
+      },
       "text": {
         "en": "1,000 mg of extra calcium a day did not change how much magnesium girls absorbed. 826 mg of magnesium a day did not change how much calcium men absorbed.",
         "de": "1.000 mg zusätzliches Calcium am Tag änderten nicht, wie viel Magnesium Mädchen aufnahmen. 826 mg Magnesium am Tag änderten nicht, wie viel Calcium Männer aufnahmen."

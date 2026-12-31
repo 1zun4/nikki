@@ -17,6 +17,10 @@ class FakeFlutterLocalNotificationsPlugin
     implements FlutterLocalNotificationsPlugin {
   final List<Map<String, dynamic>> scheduled = [];
   final List<Map<String, dynamic>> shown = [];
+  final List<int> cancelledIds = [];
+  int zonedScheduleCalls = 0;
+  int cancelCalls = 0;
+  int cancelAllPendingCalls = 0;
   void Function(NotificationResponse)? capturedOnTap;
   NotificationAppLaunchDetails? launchDetails;
 
@@ -38,7 +42,13 @@ class FakeFlutterLocalNotificationsPlugin
       String? body,
       NotificationDetails? notificationDetails,
       String? payload}) async {
-    shown.add({'id': id, 'title': title, 'body': body, 'payload': payload});
+    shown.add({
+      'id': id,
+      'title': title,
+      'body': body,
+      'payload': payload,
+      'notificationDetails': notificationDetails,
+    });
   }
 
   @override
@@ -51,12 +61,15 @@ class FakeFlutterLocalNotificationsPlugin
       required AndroidScheduleMode androidScheduleMode,
       DateTimeComponents? matchDateTimeComponents,
       String? payload}) async {
+    zonedScheduleCalls++;
+    scheduled.removeWhere((n) => n['id'] == id);
     scheduled.add({
       'id': id,
       'title': title,
       'body': body,
       'date': scheduledDate,
       'payload': payload,
+      'notificationDetails': notificationDetails,
       'matchDateTimeComponents': matchDateTimeComponents,
     });
   }
@@ -74,6 +87,8 @@ class FakeFlutterLocalNotificationsPlugin
 
   @override
   Future<void> cancel({required int id, String? tag}) async {
+    cancelCalls++;
+    cancelledIds.add(id);
     scheduled.removeWhere((n) => n['id'] == id);
   }
 
@@ -84,6 +99,7 @@ class FakeFlutterLocalNotificationsPlugin
 
   @override
   Future<void> cancelAllPendingNotifications() async {
+    cancelAllPendingCalls++;
     scheduled.clear();
   }
 
@@ -165,8 +181,31 @@ void main() {
     expect(n['id'], 1);
     expect(n['title'], 'Test');
     expect(n['body'], 'Body');
-    expect((n['date'] as tz.TZDateTime).hour, 10);
-    expect((n['date'] as tz.TZDateTime).minute, 30);
+    expect(
+      (n['date'] as tz.TZDateTime)
+          .isAtSameMomentAs(DateTime(2026, 2, 8, 10, 30)),
+      isTrue,
+    );
+  });
+
+  test('a reminder keeps its moment after the phone changed its time zone',
+      () async {
+    final known = tz.local;
+    addTearDown(() => tz.setLocalLocation(known));
+    tz.setLocalLocation(tz.getLocation('Asia/Tokyo'));
+
+    await service.scheduleNotification(
+      id: 1,
+      scheduleId: 1,
+      title: 'Test',
+      body: 'Body',
+      scheduledTime: DateTime(2026, 2, 8, 10, 30),
+    );
+
+    expect(
+      (fakePlugin.scheduled.single['date'] as tz.TZDateTime).toUtc(),
+      DateTime(2026, 2, 8, 10, 30).toUtc(),
+    );
   });
 
   test('scheduleNotification writes the schedule id into the payload',
@@ -267,6 +306,8 @@ void main() {
       expect(capturedPayload, (
         scheduleId: 5,
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
+        scheduledDate: null,
+        slotTime: null,
         notificationId: 99,
       ));
     });
@@ -294,6 +335,8 @@ void main() {
       expect(payload, (
         scheduleId: 3,
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
+        scheduledDate: null,
+        slotTime: null,
         notificationId: 7,
       ));
     });

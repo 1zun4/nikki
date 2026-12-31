@@ -2,31 +2,38 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_scheduling_page.dart';
+import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
+import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/dosing_basis_field.dart';
 import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
-import 'package:mona/ui/widgets/dropdowns/molecule_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/schedule_facts_card.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -46,6 +53,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
   late Molecule _molecule;
+  late DoseUnit _displayUnit;
+  late Decimal _storedDose;
+  bool _doseEdited = false;
   late AdministrationRoute _administrationRoute;
   late Ester? _ester;
   late DosingBasis _dosingBasis;
@@ -84,10 +94,14 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       supportsReleaseRate(_molecule, _administrationRoute);
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final unitBefore =
+          _molecule.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
       setState(() {
+        _displayUnit = molecule.unitFor(
+          typed: _doseController.text.isEmpty ? null : _displayUnit,
+        );
         _molecule = molecule;
-
         if (!_useEsterField) {
           _ester = null;
         }
@@ -95,8 +109,52 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         if (!_supportsReleaseRate) {
           _dosingBasis = DosingBasis.mass;
         }
+
+        if (unitBefore !=
+            molecule.localizedDisplayUnit(
+              _dosingBasis,
+              unit: _displayUnit,
+            )) {
+          _doseController.clear();
+        }
+        _doseEdited = true;
+        final entered = _doseController.text.toDecimalOrNull;
+        if (entered != null) {
+          _storedDose = molecule.toStoredAmount(
+            entered,
+            _dosingBasis,
+            unit: _displayUnit,
+          );
+        }
       });
     }
+  }
+
+  void _onUnitChanged(DoseUnit next) {
+    if (next == _displayUnit) return;
+    setState(() {
+      _displayUnit = next;
+      if (_doseController.text.isEmpty) return;
+      _doseController.text = _molecule.localizedAmountNumber(
+        _storedDose,
+        _dosingBasis,
+        unit: next,
+      );
+    });
+  }
+
+  void _onDoseChanged() {
+    final entered = _doseController.text.toDecimalOrNull;
+    setState(() {
+      if (entered != null) {
+        _doseEdited = true;
+        _storedDose = _molecule.toStoredAmount(
+          entered,
+          _dosingBasis,
+          unit: _displayUnit,
+        );
+      }
+    });
   }
 
   void _onAdministrationRouteChanged(AdministrationRoute? administrationRoute) {
@@ -112,6 +170,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           _dosingBasis = DosingBasis.mass;
         }
       });
+      _onDoseChanged();
     }
   }
 
@@ -125,15 +184,14 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
     if (dosingBasis != null) {
-      setState(() {
-        _dosingBasis = dosingBasis;
-      });
+      _dosingBasis = dosingBasis;
+      _onDoseChanged();
     }
   }
 
   void _refresh() => setState(() {});
 
-  void _saveSchedule() {
+  Future<void> _saveSchedule() async {
     if (!_isFormValid) return;
     if (!mounted) return;
 
@@ -141,9 +199,23 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         _medicationScheduleProvider.getScheduleById(widget.schedule.id) ??
             widget.schedule;
     final dosingBasis = _supportsReleaseRate ? _dosingBasis : DosingBasis.mass;
+    if (dosingBasis == DosingBasis.mass && _molecule.isConvertibleMass) {
+      await _preferencesService.setCompoundDisplayUnit(
+        _molecule,
+        _displayUnit,
+      );
+    }
+    if (!mounted) return;
+    final storedDose = _doseEdited
+        ? _molecule.toStoredAmount(
+            _doseController.text.toDecimal,
+            dosingBasis,
+            unit: _displayUnit,
+          )
+        : _storedDose;
     final updatedSchedule = originalSchedule.copyWith(
       name: _nameController.text,
-      dose: _doseController.text.toDecimal,
+      dose: storedDose,
       molecule: _molecule,
       administrationRoute: _administrationRoute,
       ester: _useEsterField ? _ester : null,
@@ -174,14 +246,21 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         Provider.of<MedicationScheduleProvider>(context, listen: false);
     _preferencesService =
         Provider.of<PreferencesService>(context, listen: false);
-    _nameController = TextEditingController(text: widget.schedule.name);
-    _doseController =
-        TextEditingController(text: widget.schedule.dose.toString());
     _molecule = widget.schedule.molecule;
+    _displayUnit = _molecule.displayDoseUnit() ?? DoseUnit.mg;
+    _storedDose = widget.schedule.dose;
     _administrationRoute = widget.schedule.administrationRoute;
     _ester = widget.schedule.ester;
     _dosingBasis = widget.schedule.dosingBasis;
     _startDate = widget.schedule.startDate;
+    _nameController = TextEditingController(text: widget.schedule.name);
+    _doseController = TextEditingController(
+      text: _molecule.localizedAmountNumber(
+        _storedDose,
+        _dosingBasis,
+        unit: _displayUnit,
+      ),
+    );
   }
 
   @override
@@ -193,10 +272,12 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   @override
   Widget build(BuildContext context) {
-    final currentSchedule = context
-            .watch<MedicationScheduleProvider>()
-            .getScheduleById(widget.schedule.id) ??
-        widget.schedule;
+    final scheduleProvider = context.watch<MedicationScheduleProvider>();
+    final currentSchedule =
+        scheduleProvider.getScheduleById(widget.schedule.id) ?? widget.schedule;
+    final mealTiming = context
+        .watchOrNull<ScheduleStateProvider>()
+        ?.mealTimingOf(currentSchedule.id);
 
     return ModelForm(
       title: t.editSchedule,
@@ -216,9 +297,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           errorText: _nameError,
         ),
         FormSpacer(),
-        FormDropdownField<Molecule>(
+        CompoundPickerField(
           value: _molecule,
-          items: moleculeDropdownMenuItems(_preferencesService.allMolecules),
           onChanged: _onMoleculeChanged,
           label: t.molecule,
         ),
@@ -235,12 +315,21 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
+        DoseUnitPicker(
+          molecule: _molecule,
+          dosingBasis: _dosingBasis,
+          selectedUnit: _displayUnit,
+          onUnitChanged: _onUnitChanged,
+        ),
         FormTextField(
           controller: _doseController,
           label: t.amount,
-          onChanged: _refresh,
+          onChanged: _onDoseChanged,
           inputType: TextInputType.numberWithOptions(decimal: true),
-          suffixText: _molecule.localizedUnit(_dosingBasis),
+          suffixText: _molecule.localizedDisplayUnit(
+            _dosingBasis,
+            unit: _displayUnit,
+          ),
           errorText: _doseError,
           regexFormatter: RegexPatterns.floatNumber,
         ),
@@ -265,7 +354,10 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             TappableListTile(
               key: const ValueKey('editScheduleSchedulingTile'),
               title: t.scheduling,
-              subtitle: currentSchedule.localizedFrequency,
+              subtitle: [
+                currentSchedule.localizedFrequency,
+                if (mealTiming != null) mealTiming.localizedName,
+              ].join(' • '),
               leading: Icon(Symbols.event_repeat_rounded),
               trailing: Icon(Symbols.chevron_right_rounded),
               onTap: () {
@@ -277,6 +369,11 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
               },
             ),
           ],
+        ),
+        ScheduleFactsCard(
+          molecule: _molecule,
+          route: _administrationRoute,
+          excludeScheduleId: currentSchedule.id,
         ),
       ],
     );

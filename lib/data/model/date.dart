@@ -88,9 +88,7 @@ class Date {
 
   DateTime toDateTimeAt(TimeOfDay time) {
     final int difference = _logicalDayDifference(time.hour, time.minute);
-    Duration dayDifference = Duration(days: difference);
-    return DateTime(year, month, day, time.hour, time.minute)
-        .add(dayDifference);
+    return DateTime(year, month, day + difference, time.hour, time.minute);
   }
 
   String format(DateFormat formatter) => formatter.format(value);

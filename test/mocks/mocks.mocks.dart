@@ -316,6 +316,12 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as List<_i14.MedicationIntake>);
 
   @override
+  List<_i14.MedicationIntake> get hrtTakenIntakes => (super.noSuchMethod(
+        Invocation.getter(#hrtTakenIntakes),
+        returnValue: <_i14.MedicationIntake>[],
+      ) as List<_i14.MedicationIntake>);
+
+  @override
   List<_i14.MedicationIntake> get takenIntakes => (super.noSuchMethod(
         Invocation.getter(#takenIntakes),
         returnValue: <_i14.MedicationIntake>[],
@@ -775,6 +781,15 @@ class MockLocaleProvider extends _i1.Mock implements _i20.LocaleProvider {
         returnValue: _i9.Future<void>.value(),
         returnValueForMissingStub: _i9.Future<void>.value(),
       ) as _i9.Future<void>);
+
+  @override
+  void reload() => super.noSuchMethod(
+        Invocation.method(
+          #reload,
+          [],
+        ),
+        returnValueForMissingStub: null,
+      );
 
   @override
   void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(

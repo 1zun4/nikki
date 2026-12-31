@@ -424,6 +424,10 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Semaglutide tablets differ by brand",
+        "de": "Semaglutid-Tabletten sind verschieden"
+      },
       "text": {
         "en": "Rybelsus tablets with 3, 7 and 14 mg and the newer tablets with 1.5, 4 and 9 mg do not replace each other milligram for milligram, the US label says.",
         "de": "Rybelsus-Tabletten mit 3, 7 und 14 mg und die neueren Tabletten mit 1,5, 4 und 9 mg ersetzen einander nicht Milligramm für Milligramm, sagt die US-Fachinformation."
@@ -445,6 +449,10 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "How to inject semaglutide",
+        "de": "Semaglutid spritzen"
+      },
       "text": {
         "en": "The US labels of Ozempic and Wegovy injections say: once a week on the same day, at any time, with or without a meal, under the skin of belly, thigh or upper arm.",
         "de": "Die US-Fachinformationen von Ozempic- und Wegovy-Spritzen sagen: einmal pro Woche am selben Tag, zu jeder Uhrzeit, mit oder ohne Mahlzeit, unter die Haut von Bauch, Oberschenkel oder Oberarm."
@@ -474,6 +482,10 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Missed injection (Ozempic)",
+        "de": "Spritze vergessen (Ozempic)"
+      },
       "text": {
         "en": "After a missed Ozempic injection, the US label says to inject within 5 days, otherwise to skip it.",
         "de": "Nach einer vergessenen Ozempic-Spritze sagt die US-Fachinformation: innerhalb von 5 Tagen spritzen, sonst auslassen."
@@ -495,6 +507,10 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Missed injection (Wegovy)",
+        "de": "Spritze vergessen (Wegovy)"
+      },
       "text": {
         "en": "After a missed Wegovy injection, the US label says to inject if the next dose is more than 2 days away, otherwise to skip it, and after 2 missed doses in a row to restart at a lower dose.",
         "de": "Nach einer vergessenen Wegovy-Spritze sagt die US-Fachinformation: spritzen, wenn bis zur nächsten mehr als 2 Tage sind, sonst auslassen, und nach 2 verpassten Dosen in Folge mit einer niedrigeren Dosis neu beginnen."
@@ -516,6 +532,10 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Missed semaglutide tablet",
+        "de": "Semaglutid-Tablette vergessen"
+      },
       "text": {
         "en": "After a missed semaglutide tablet, the labels say to skip it and take the next dose the following day.",
         "de": "Nach einer vergessenen Semaglutid-Tablette sagen die Fachinformationen: auslassen und die nächste Dosis am folgenden Tag nehmen."
@@ -546,6 +566,10 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Taking semaglutide tablets (EU)",
+        "de": "Semaglutid-Tabletten einnehmen (EU)"
+      },
       "text": {
         "en": "In the EU, the labels of Rybelsus and Wegovy tablets say: whole, on an empty stomach after at least 8 hours of fasting, with at most 120 mL of water, then at least 30 minutes without food, drink or other oral medicines.",
         "de": "In der EU sagen die Fachinformationen von Rybelsus und Wegovy-Tabletten: im Ganzen, nüchtern nach mindestens 8 Stunden Fasten, mit höchstens 120 ml Wasser, danach mindestens 30 Minuten ohne Essen, Trinken und andere geschluckte Medikamente."
@@ -577,6 +601,10 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Taking semaglutide tablets (US)",
+        "de": "Semaglutid-Tabletten einnehmen (USA)"
+      },
       "text": {
         "en": "In the US, the labels of Wegovy and Ozempic tablets say: whole, on an empty stomach in the morning with up to 4 ounces of water (about half a glass), then at least 30 minutes without food, drink or other oral medicines.",
         "de": "In den USA sagen die Fachinformationen von Wegovy- und Ozempic-Tabletten: im Ganzen, morgens nüchtern mit höchstens 4 Unzen Wasser (etwa ein halbes Glas), danach mindestens 30 Minuten ohne Essen, Trinken und andere geschluckte Medikamente."
@@ -861,6 +889,10 @@
         "levonorgestrel"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Semaglutide and the pill",
+        "de": "Semaglutid und die Pille"
+      },
       "text": {
         "en": "Neither 1 mg weekly injections nor semaglutide tablets lowered how much ethinyl estradiol and levonorgestrel from a contraceptive pill reached the blood.",
         "de": "Weder 1-mg-Wochenspritzen noch Semaglutid-Tabletten senkten, wie viel Ethinylestradiol und Levonorgestrel aus einer Verhütungspille ins Blut gelangte."
@@ -901,6 +933,10 @@
         "levothyroxine"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Semaglutide and levothyroxine",
+        "de": "Semaglutid und Levothyroxin"
+      },
       "text": {
         "en": "In a single-dose study with semaglutide tablets, 33% more levothyroxine reached the blood overall while its peak did not change. The US label advises closer lab checks.",
         "de": "In einer Einzeldosis-Studie mit Semaglutid-Tabletten gelangten insgesamt 33 % mehr Levothyroxin ins Blut, während der Höchstwert gleich blieb. Die US-Fachinformation rät zu engeren Laborkontrollen."

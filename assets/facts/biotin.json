@@ -9,6 +9,11 @@
       "compounds": [
         "biotin"
       ],
+      "aspect": "labs",
+      "label": {
+        "en": "Biotin and lab tests",
+        "de": "Biotin und Labortests"
+      },
       "text": {
         "en": "After a week with 10 mg of biotin a day, 9 of 23 lab tests that work with biotin gave wrong results. Estradiol was not among the values tested.",
         "de": "Nach einer Woche mit 10 mg Biotin am Tag lieferten 9 von 23 Labortests, die mit Biotin arbeiten, falsche Ergebnisse. Estradiol war nicht unter den getesteten Werten."
@@ -34,6 +39,11 @@
       "compounds": [
         "biotin"
       ],
+      "aspect": "labs",
+      "label": {
+        "en": "Biotin, estradiol and testosterone",
+        "de": "Biotin, Estradiol und Testosteron"
+      },
       "text": {
         "en": "Biotin supplements can distort the lab values of estradiol and testosterone. Whether that happens depends on the lab's test system. Manufacturers have made tests less sensitive to it.",
         "de": "Biotin-Präparate können die Laborwerte von Estradiol und Testosteron verfälschen. Ob das geschieht, hängt vom Testsystem des Labors ab. Hersteller haben Tests weniger anfällig dafür gemacht."

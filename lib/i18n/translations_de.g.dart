@@ -972,6 +972,181 @@ class TranslationsDe extends Translations
   String get yourWordsIntroduction =>
       'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.';
   @override
+  String allFactsOn({required Object name}) => 'Alle Fakten zu ${name}';
+  @override
+  String get allFactsOnIngredients => 'Alle Fakten zu den Bestandteilen';
+  @override
+  String get unitMicrogram => 'µg';
+  @override
+  String get unitIu => 'IE';
+  @override
+  String get mealTiming => 'Zu Mahlzeiten';
+  @override
+  String get mealBefore => 'Vor dem Essen';
+  @override
+  String get mealWith => 'Zum Essen';
+  @override
+  String get mealAfter => 'Nach dem Essen';
+  @override
+  String get mealIndependent => 'Unabhängig vom Essen';
+  @override
+  String get justTaken => 'Eben genommen';
+  @override
+  String enterAsTaken({required Object name}) =>
+      '${name} als genommen eintragen';
+  @override
+  String existingIntakeNotice({required Object time}) =>
+      'Du hast schon eine um ${time} eingetragen';
+  @override
+  String takenAt({required Object name, required Object time}) =>
+      '${name} um ${time} genommen';
+  @override
+  String get undo => 'Rückgängig';
+  @override
+  String get filterAll => 'Alle';
+  @override
+  String get compounds => 'Wirkstoffe';
+  @override
+  String get compoundsDescription => 'Eigene Wirkstoffe und Kombi-Tabletten';
+  @override
+  String get chooseCompound => 'Wirkstoff wählen';
+  @override
+  String get searchCompounds => 'Wirkstoffe suchen';
+  @override
+  String get addCompound => 'Wirkstoff hinzufügen';
+  @override
+  String get newCompound => 'Neuer Wirkstoff';
+  @override
+  String get editCompound => 'Wirkstoff bearbeiten';
+  @override
+  String get newMultiNutrientTablet => 'Neue Kombi-Tablette';
+  @override
+  String get editMultiNutrientTablet => 'Kombi-Tablette bearbeiten';
+  @override
+  String get addAnotherIngredient => 'Weiteren Bestandteil hinzufügen';
+  @override
+  String get extraIngredients => 'Weitere Bestandteile';
+  @override
+  String deleteCompound({required Object name}) => '${name} löschen?';
+  @override
+  String get compoundInUse =>
+      'Wird in einem Plan, einer Einnahme, einem Vorrat oder einer Tablette genutzt';
+  @override
+  String get compoundDuplicate =>
+      'Ein Wirkstoff mit diesem Namen existiert schon';
+  @override
+  String get compoundCategoryHormones => 'Hormone';
+  @override
+  String get compoundCategoryVitamins => 'Vitamine';
+  @override
+  String get compoundCategoryMedicines => 'Medikamente';
+  @override
+  String get compoundCategoryLibrary => 'Peptide & mehr';
+  @override
+  String get compoundCategoryCustom => 'Eigene';
+  @override
+  String get compoundSynonyms => 'Synonyme';
+  @override
+  String get compoundSynonymsHint => 'mit Komma getrennt';
+  @override
+  String get compoundUnit => 'Einheit';
+  @override
+  String get halfLife => 'Halbwertszeit';
+  @override
+  String get unitHours => 'Std.';
+  @override
+  String get noOwnCompounds => 'Noch keine eigenen Wirkstoffe.';
+  @override
+  String addByName({required Object name}) => '„${name}“ hinzufügen';
+  @override
+  String get compoundVitaminD3 => 'Vitamin D3';
+  @override
+  String get compoundVitaminA => 'Vitamin A';
+  @override
+  String get compoundBetaCarotene => 'Beta-Carotin';
+  @override
+  String get compoundVitaminB1 => 'Vitamin B1';
+  @override
+  String get compoundVitaminB2 => 'Vitamin B2';
+  @override
+  String get compoundVitaminB3 => 'Vitamin B3';
+  @override
+  String get compoundVitaminB6 => 'Vitamin B6';
+  @override
+  String get compoundBiotin => 'Biotin';
+  @override
+  String get compoundFolate => 'Folat';
+  @override
+  String get compoundVitaminB12 => 'Vitamin B12';
+  @override
+  String get compoundPantothenicAcid => 'Pantothensäure';
+  @override
+  String get compoundVitaminC => 'Vitamin C';
+  @override
+  String get compoundVitaminE => 'Vitamin E';
+  @override
+  String get compoundVitaminK1 => 'Vitamin K1';
+  @override
+  String get compoundVitaminK2 => 'Vitamin K2';
+  @override
+  String get compoundIron => 'Eisen';
+  @override
+  String get compoundCalcium => 'Calcium';
+  @override
+  String get compoundMagnesium => 'Magnesium';
+  @override
+  String get compoundZinc => 'Zink';
+  @override
+  String get compoundCopper => 'Kupfer';
+  @override
+  String get compoundSelenium => 'Selen';
+  @override
+  String get compoundPotassium => 'Kalium';
+  @override
+  String get compoundChloride => 'Chlorid';
+  @override
+  String get compoundPhosphorus => 'Phosphor';
+  @override
+  String get compoundManganese => 'Mangan';
+  @override
+  String get compoundFluoride => 'Fluorid';
+  @override
+  String get compoundChromium => 'Chrom';
+  @override
+  String get compoundMolybdenum => 'Molybdän';
+  @override
+  String get compoundIodine => 'Jod';
+  @override
+  String get compoundOmega3 => 'Omega-3';
+  @override
+  String get compoundMultivitamin => 'Multivitamin (A–Z)';
+  @override
+  String get compoundIsotretinoin => 'Isotretinoin';
+  @override
+  String get compoundWarfarin => 'Warfarin';
+  @override
+  String get compoundMetformin => 'Metformin';
+  @override
+  String get compoundLevothyroxine => 'Levothyroxin';
+  @override
+  String get compoundCiprofloxacin => 'Ciprofloxacin';
+  @override
+  String get compoundDoxycycline => 'Doxycyclin';
+  @override
+  String get compoundEthinylEstradiol => 'Ethinylestradiol';
+  @override
+  String get compoundLevonorgestrel => 'Levonorgestrel';
+  @override
+  String get compoundNorgestimate => 'Norgestimat';
+  @override
+  String get compoundGlimepiride => 'Glimepirid';
+  @override
+  String get compoundGlipizide => 'Glipizid';
+  @override
+  String get compoundGliclazide => 'Gliclazid';
+  @override
+  String get compoundGlibenclamide => 'Glibenclamid';
+  @override
   String get nav_body => 'Körper';
   @override
   String get bodyOverview => 'Übersicht';
@@ -1722,6 +1897,20 @@ class TranslationsDe extends Translations
         other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
       );
   @override
+  String moreFacts({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} weiterer Fakt',
+        other: '${count} weitere Fakten',
+      );
+  @override
+  String unitPieces({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Stück',
+        other: 'Stück',
+      );
+  @override
   String appLeftOut({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -2317,6 +2506,96 @@ extension on TranslationsDe {
           'yourWords' => 'Deine 24 Wörter',
           'yourWordsIntroduction' =>
             'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.',
+          'allFactsOn' => ({required Object name}) => 'Alle Fakten zu ${name}',
+          'allFactsOnIngredients' => 'Alle Fakten zu den Bestandteilen',
+          'unitMicrogram' => 'µg',
+          'unitIu' => 'IE',
+          'mealTiming' => 'Zu Mahlzeiten',
+          'mealBefore' => 'Vor dem Essen',
+          'mealWith' => 'Zum Essen',
+          'mealAfter' => 'Nach dem Essen',
+          'mealIndependent' => 'Unabhängig vom Essen',
+          'justTaken' => 'Eben genommen',
+          'enterAsTaken' => ({required Object name}) =>
+              '${name} als genommen eintragen',
+          'existingIntakeNotice' => ({required Object time}) =>
+              'Du hast schon eine um ${time} eingetragen',
+          'takenAt' => ({required Object name, required Object time}) =>
+              '${name} um ${time} genommen',
+          'undo' => 'Rückgängig',
+          'filterAll' => 'Alle',
+          'compounds' => 'Wirkstoffe',
+          'compoundsDescription' => 'Eigene Wirkstoffe und Kombi-Tabletten',
+          'chooseCompound' => 'Wirkstoff wählen',
+          'searchCompounds' => 'Wirkstoffe suchen',
+          'addCompound' => 'Wirkstoff hinzufügen',
+          'newCompound' => 'Neuer Wirkstoff',
+          'editCompound' => 'Wirkstoff bearbeiten',
+          'newMultiNutrientTablet' => 'Neue Kombi-Tablette',
+          'editMultiNutrientTablet' => 'Kombi-Tablette bearbeiten',
+          'addAnotherIngredient' => 'Weiteren Bestandteil hinzufügen',
+          'extraIngredients' => 'Weitere Bestandteile',
+          'deleteCompound' => ({required Object name}) => '${name} löschen?',
+          'compoundInUse' =>
+            'Wird in einem Plan, einer Einnahme, einem Vorrat oder einer Tablette genutzt',
+          'compoundDuplicate' =>
+            'Ein Wirkstoff mit diesem Namen existiert schon',
+          'compoundCategoryHormones' => 'Hormone',
+          'compoundCategoryVitamins' => 'Vitamine',
+          'compoundCategoryMedicines' => 'Medikamente',
+          'compoundCategoryLibrary' => 'Peptide & mehr',
+          'compoundCategoryCustom' => 'Eigene',
+          'compoundSynonyms' => 'Synonyme',
+          'compoundSynonymsHint' => 'mit Komma getrennt',
+          'compoundUnit' => 'Einheit',
+          'halfLife' => 'Halbwertszeit',
+          'unitHours' => 'Std.',
+          'noOwnCompounds' => 'Noch keine eigenen Wirkstoffe.',
+          'addByName' => ({required Object name}) => '„${name}“ hinzufügen',
+          'compoundVitaminD3' => 'Vitamin D3',
+          'compoundVitaminA' => 'Vitamin A',
+          'compoundBetaCarotene' => 'Beta-Carotin',
+          'compoundVitaminB1' => 'Vitamin B1',
+          'compoundVitaminB2' => 'Vitamin B2',
+          'compoundVitaminB3' => 'Vitamin B3',
+          'compoundVitaminB6' => 'Vitamin B6',
+          'compoundBiotin' => 'Biotin',
+          'compoundFolate' => 'Folat',
+          'compoundVitaminB12' => 'Vitamin B12',
+          'compoundPantothenicAcid' => 'Pantothensäure',
+          'compoundVitaminC' => 'Vitamin C',
+          'compoundVitaminE' => 'Vitamin E',
+          'compoundVitaminK1' => 'Vitamin K1',
+          'compoundVitaminK2' => 'Vitamin K2',
+          'compoundIron' => 'Eisen',
+          'compoundCalcium' => 'Calcium',
+          'compoundMagnesium' => 'Magnesium',
+          'compoundZinc' => 'Zink',
+          'compoundCopper' => 'Kupfer',
+          'compoundSelenium' => 'Selen',
+          'compoundPotassium' => 'Kalium',
+          'compoundChloride' => 'Chlorid',
+          'compoundPhosphorus' => 'Phosphor',
+          'compoundManganese' => 'Mangan',
+          'compoundFluoride' => 'Fluorid',
+          'compoundChromium' => 'Chrom',
+          'compoundMolybdenum' => 'Molybdän',
+          'compoundIodine' => 'Jod',
+          'compoundOmega3' => 'Omega-3',
+          'compoundMultivitamin' => 'Multivitamin (A–Z)',
+          'compoundIsotretinoin' => 'Isotretinoin',
+          'compoundWarfarin' => 'Warfarin',
+          'compoundMetformin' => 'Metformin',
+          'compoundLevothyroxine' => 'Levothyroxin',
+          'compoundCiprofloxacin' => 'Ciprofloxacin',
+          'compoundDoxycycline' => 'Doxycyclin',
+          'compoundEthinylEstradiol' => 'Ethinylestradiol',
+          'compoundLevonorgestrel' => 'Levonorgestrel',
+          'compoundNorgestimate' => 'Norgestimat',
+          'compoundGlimepiride' => 'Glimepirid',
+          'compoundGlipizide' => 'Glipizid',
+          'compoundGliclazide' => 'Gliclazid',
+          'compoundGlibenclamide' => 'Glibenclamid',
           'nav_body' => 'Körper',
           'bodyOverview' => 'Übersicht',
           'bodyTape' => 'Maßband',
@@ -2338,6 +2617,9 @@ extension on TranslationsDe {
             'Über etwa 10 Tage geglättet, damit sich das tägliche Auf und Ab ausgleicht',
           'bodyLastWeighed' => ({required Object value}) =>
               'Zuletzt gewogen: ${value}',
+          _ => null,
+        } ??
+        switch (path) {
           'bodyBelowPeak' => ({required Object diff}) =>
               '${diff} unter dem höchsten Gewicht',
           'bodyDiffToTrend' => 'Abstand zum Trend',
@@ -2454,9 +2736,6 @@ extension on TranslationsDe {
           'bodyUnitLb' => 'lb',
           'bodyUnitCm' => 'cm',
           'bodyUnitIn' => 'in',
-          _ => null,
-        } ??
-        switch (path) {
           'bodyMaxPercent' => 'Gib eine Zahl bis 100 ein',
           'bodyDeleteMeasurement' => 'Messwert löschen?',
           'bodyDeleteMeasurementConfirm' =>
@@ -2814,6 +3093,18 @@ extension on TranslationsDe {
                 count,
                 one: '1 Zeile konnte nicht gelesen werden: ${lines}',
                 other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
+              ),
+          'moreFacts' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} weiterer Fakt',
+                other: '${count} weitere Fakten',
+              ),
+          'unitPieces' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Stück',
+                other: 'Stück',
               ),
           'appLeftOut' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

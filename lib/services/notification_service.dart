@@ -6,9 +6,12 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -16,9 +19,12 @@ import 'package:timezone/timezone.dart' as tz;
 typedef NotificationPayload = ({
   int scheduleId,
   DateTime scheduledTime,
+  Date? scheduledDate,
+  TimeOfDay? slotTime,
   int? notificationId,
 });
 
+/// @agent gemini-4-neon
 class NotificationService {
   @visibleForTesting
   static FlutterLocalNotificationsPlugin Function()? createPlugin =
@@ -74,6 +80,8 @@ class NotificationService {
             _decodePayload(response.payload, notificationId: response.id);
         if (payload != null) onTap?.call(payload);
       },
+      onDidReceiveBackgroundNotificationResponse:
+          onBackgroundNotificationResponse,
     );
 
     _initialized = true;
@@ -92,21 +100,44 @@ class NotificationService {
 
   static const _scheduleIdKey = 'scheduleId';
   static const _scheduledTimeKey = 'scheduledTime';
+  static const _scheduledDateKey = 'scheduledDate';
+  static const _slotTimeKey = 'slotTime';
+  static const _showJustTakenKey = 'showJustTaken';
+  static const _justTakenLabelKey = 'justTakenLabel';
+  static const _scheduleModeKey = 'scheduleMode';
   static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
-  String _encodePayload({
+  String encodePayload({
     required int scheduleId,
     required DateTime scheduledTime,
+    Date? scheduledDate,
+    TimeOfDay? slotTime,
+    bool showJustTakenAction = false,
+    String? justTakenLabel,
+    AndroidScheduleMode? androidScheduleMode,
   }) =>
       jsonEncode({
         _scheduleIdKey: scheduleId,
         _scheduledTimeKey: scheduledTime.toIso8601String(),
+        if (scheduledDate != null)
+          _scheduledDateKey: formatSlotDate(scheduledDate),
+        if (slotTime != null) _slotTimeKey: formatSlotTime(slotTime),
+        if (showJustTakenAction) _showJustTakenKey: true,
+        if (showJustTakenAction && justTakenLabel != null)
+          _justTakenLabelKey: justTakenLabel,
+        if (androidScheduleMode != null)
+          _scheduleModeKey: androidScheduleMode.name,
       });
 
   NotificationPayload? _decodePayload(String? raw, {int? notificationId}) {
     if (raw == null || raw.isEmpty) return null;
 
-    final decoded = jsonDecode(raw);
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } catch (_) {
+      return null;
+    }
     if (decoded is! Map) return null;
     final scheduleId = decoded[_scheduleIdKey];
     final scheduledTime =
@@ -116,20 +147,43 @@ class NotificationService {
     return (
       scheduleId: scheduleId,
       scheduledTime: scheduledTime,
+      scheduledDate: parseSlotDate(decoded[_scheduledDateKey] as String?),
+      slotTime: parseSlotTime(decoded[_slotTimeKey] as String?),
       notificationId: notificationId,
     );
   }
 
   Future<void> cancel(int id) => _notificationsPlugin.cancel(id: id);
 
-  NotificationDetails _notificationDetails() {
-    return const NotificationDetails(
+  Future<List<PendingNotificationRequest>> pendingNotifications() =>
+      _notificationsPlugin.pendingNotificationRequests();
+
+  Future<void> cancelAllPendingNotifications() =>
+      _notificationsPlugin.cancelAllPendingNotifications();
+
+  NotificationDetails _notificationDetails({
+    bool showJustTakenAction = false,
+    String? justTakenLabel,
+  }) {
+    return NotificationDetails(
       android: AndroidNotificationDetails(
-          'medication_intakes', 'Medication Intakes',
-          channelDescription: 'Notifications for medication intakes',
-          importance: Importance.max,
-          priority: Priority.max),
-      iOS: DarwinNotificationDetails(
+        'medication_intakes',
+        'Medication Intakes',
+        channelDescription: 'Notifications for medication intakes',
+        importance: Importance.max,
+        priority: Priority.max,
+        actions: showJustTakenAction
+            ? [
+                AndroidNotificationAction(
+                  justTakenActionId,
+                  justTakenLabel ?? 'Just taken',
+                  cancelNotification: true,
+                  showsUserInterface: false,
+                ),
+              ]
+            : null,
+      ),
+      iOS: const DarwinNotificationDetails(
         interruptionLevel: InterruptionLevel.timeSensitive,
         presentAlert: true,
         presentBadge: true,
@@ -184,6 +238,8 @@ class NotificationService {
     String? title,
     String? body,
     String? payload,
+    bool showJustTakenAction = false,
+    String? justTakenLabel,
   }) async {
     id ??= Random().nextInt(1 << 31);
 
@@ -197,7 +253,10 @@ class NotificationService {
       id: id,
       title: title,
       body: body,
-      notificationDetails: _notificationDetails(),
+      notificationDetails: _notificationDetails(
+        showJustTakenAction: showJustTakenAction,
+        justTakenLabel: justTakenLabel,
+      ),
       payload: payload,
     );
   }
@@ -208,26 +267,31 @@ class NotificationService {
     required String title,
     required String body,
     required DateTime scheduledTime,
+    Date? scheduledDate,
+    TimeOfDay? slotTime,
+    bool showJustTakenAction = false,
+    String? justTakenLabel,
+    AndroidScheduleMode? androidScheduleMode,
   }) async {
-    final payload = _encodePayload(
+    final payload = encodePayload(
       scheduleId: scheduleId,
       scheduledTime: scheduledTime,
+      scheduledDate: scheduledDate,
+      slotTime: slotTime,
+      showJustTakenAction: showJustTakenAction,
+      justTakenLabel: justTakenLabel,
+      androidScheduleMode: androidScheduleMode,
     );
-    final dateTime = tz.TZDateTime(
-        tz.local,
-        scheduledTime.year,
-        scheduledTime.month,
-        scheduledTime.day,
-        scheduledTime.hour,
-        scheduledTime.minute);
-
     await _notificationsPlugin.zonedSchedule(
       id: id,
       title: title,
       body: body,
-      scheduledDate: dateTime,
-      notificationDetails: _notificationDetails(),
-      androidScheduleMode: await scheduleMode(),
+      scheduledDate: tz.TZDateTime.from(scheduledTime, tz.local),
+      notificationDetails: _notificationDetails(
+        showJustTakenAction: showJustTakenAction,
+        justTakenLabel: justTakenLabel,
+      ),
+      androidScheduleMode: androidScheduleMode ?? await scheduleMode(),
       payload: payload,
     );
   }
@@ -250,7 +314,13 @@ class NotificationService {
         await _notificationsPlugin.pendingNotificationRequests();
 
     return pendingNotifications.where((notification) {
-      final payload = jsonDecode(notification.payload ?? '{}');
+      final Object? payload;
+      try {
+        payload = jsonDecode(notification.payload ?? '{}');
+      } catch (_) {
+        return false;
+      }
+      if (payload is! Map) return false;
       if (payload[_isRepeatingKey] == true) return false; // TODO: remove
       final scheduledTime =
           (payload[_scheduledTimeKey] as String?)?.toDateTimeOrNull;
@@ -262,10 +332,22 @@ class NotificationService {
   Future<void> triggerPastPendingNotifications() async {
     final pastPendingNotifications = await _pastPendingNotifications;
     for (final notification in pastPendingNotifications) {
+      var showJustTaken = false;
+      String? justTakenLabel;
+      try {
+        final decoded = jsonDecode(notification.payload ?? '{}');
+        if (decoded is Map) {
+          showJustTaken = decoded[_showJustTakenKey] == true;
+          final rawLabel = decoded[_justTakenLabelKey];
+          if (rawLabel is String) justTakenLabel = rawLabel;
+        }
+      } catch (_) {}
       await showNotification(
         title: notification.title,
         body: notification.body,
         payload: notification.payload,
+        showJustTakenAction: showJustTaken,
+        justTakenLabel: justTakenLabel,
       );
     }
   }
