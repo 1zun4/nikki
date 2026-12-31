@@ -189,6 +189,7 @@ class _ImportPageState extends State<ImportPage> {
     final added = preview.added;
     final changed = preview.changed;
     final unknownParts = content.incoming.unknownParts;
+    final skippedLines = content.incoming.skippedLines;
     final asksForSettings = content.source.usesDayStart;
     final hasAnswers = asksForSettings &&
         (_hrtStart != _preferences.hrtStartDate ||
@@ -332,14 +333,25 @@ class _ImportPageState extends State<ImportPage> {
                     ),
                   ),
                 ),
-              if (unknownParts.isNotEmpty)
+              if (unknownParts.isNotEmpty || skippedLines.isNotEmpty)
                 SliverPadding(
                   padding: pagePadding,
                   sliver: SliverToBoxAdapter(
                     child: _Section(
                       title: t.importUnknown,
-                      hint: t.importUnknownHint,
+                      hint:
+                          unknownParts.isNotEmpty ? t.importUnknownHint : null,
                       children: [
+                        if (skippedLines.isNotEmpty)
+                          TappableListTile(
+                            leading: const Icon(Symbols.warning_rounded),
+                            title: t.importSkippedLines(
+                              count: skippedLines.length,
+                              lines: skippedLines.length <= 10
+                                  ? skippedLines.join(', ')
+                                  : '${skippedLines.take(10).join(', ')}…',
+                            ),
+                          ),
                         for (final MapEntry(key: name, value: count)
                             in unknownParts.entries)
                           TappableListTile(

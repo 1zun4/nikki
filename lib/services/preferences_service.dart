@@ -40,6 +40,7 @@ class PreferencesService extends ChangeNotifier {
   static const _lengthUnitKey = 'length_unit';
   static const _heightCmKey = 'height_cm';
   static const _goalWeightKgKey = 'goal_weight_kg';
+  static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
 
   static const bool defaultNotificationsEnabled = false;
@@ -75,6 +76,7 @@ class PreferencesService extends ChangeNotifier {
     _lengthUnitKey,
     _heightCmKey,
     _goalWeightKgKey,
+    _goalStartKgKey,
     _navyFormulaKey,
   };
 
@@ -465,11 +467,25 @@ class PreferencesService extends ChangeNotifier {
   }
 
   /// @agent gemini-4-neon
-  Future<void> setGoalWeightKg(double? kg) async {
+  double? get goalStartKg {
+    final raw = _settings.getString(_goalStartKgKey);
+    if (raw == null) return null;
+    final value = double.tryParse(raw);
+    return value != null && value.isFinite && value > 0 ? value : null;
+  }
+
+  /// @agent gemini-4-neon
+  Future<void> setGoalWeightKg(double? kg, {double? startKg}) async {
     if (kg == null) {
       await _settings.remove(_goalWeightKgKey);
+      await _settings.remove(_goalStartKgKey);
     } else {
       await _settings.setString(_goalWeightKgKey, kg.toString());
+      if (startKg != null && startKg.isFinite && startKg > 0) {
+        await _settings.setString(_goalStartKgKey, startKg.toString());
+      } else {
+        await _settings.remove(_goalStartKgKey);
+      }
     }
     notifyListeners();
   }

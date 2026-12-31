@@ -59,4 +59,32 @@ class Repository<T> {
       whereArgs: [id],
     );
   }
+
+  /// @agent gemini-4-neon
+  Future<void> saveChanges({
+    Iterable<T> insert = const [],
+    Iterable<(int, T)> update = const [],
+    Iterable<int> deleteIds = const [],
+  }) async {
+    final db = await _dbFuture;
+    await db.transaction((txn) async {
+      final batch = txn.batch();
+      for (final id in deleteIds) {
+        batch.delete(tableName, where: 'id = ?', whereArgs: [id]);
+      }
+      for (final (id, element) in update) {
+        batch.update(tableName, toMap(element),
+            where: 'id = ?', whereArgs: [id]);
+      }
+      for (final element in insert) {
+        final map = toMap(element);
+        batch.insert(tableName, map,
+            conflictAlgorithm: ConflictAlgorithm.replace);
+        if (map['id'] case final int id) {
+          batchSetOwner(batch, tableName, id);
+        }
+      }
+      await batch.commit(noResult: true);
+    });
+  }
 }

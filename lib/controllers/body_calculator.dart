@@ -1,372 +1,54 @@
 import 'dart:collection';
 import 'dart:math' as math;
 
+import 'package:mona/controllers/body_formulas.dart';
+import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
 
-/// @agent gemini-4-neon
-class BodyDay {
-  final Date date;
-  final double? weightKg;
-  final double? trendWeightKg;
-  final double? fatPct;
-  final double? fatMassKg;
-  final double? leanMassKg;
-  final double? muscle;
-  final String? muscleUnit;
-  final double? waterPct;
-  final double? visceralFat;
-  final double? boneKg;
-  final Map<MeasurementKind, double> tapeCm;
-  final int weighInCount;
-
-  const BodyDay({
-    required this.date,
-    this.weightKg,
-    this.trendWeightKg,
-    this.fatPct,
-    this.fatMassKg,
-    this.leanMassKg,
-    this.muscle,
-    this.muscleUnit,
-    this.waterPct,
-    this.visceralFat,
-    this.boneKg,
-    this.tapeCm = const {},
-    this.weighInCount = 0,
-  });
-
-  bool get hasScaleValues =>
-      fatPct != null ||
-      muscle != null ||
-      waterPct != null ||
-      visceralFat != null ||
-      boneKg != null;
-
-  bool get hasTapeValues => tapeCm.isNotEmpty;
-}
+({
+  List<Measurement> measurements,
+  double? heightCm,
+  double? goalWeightKg,
+  double? goalStartKg,
+  WeightUnit weightUnit,
+  BodyReport report,
+})? _reportCache;
 
 /// @agent gemini-4-neon
-class BodyWeek {
-  final Date monday;
-  final double? weightKg;
-  final double? trendWeightKg;
-  final double? fatPct;
-  final double? fatMassKg;
-  final double? leanMassKg;
-  final double? muscle;
-  final double? waterPct;
-  final double? visceralFat;
-  final double? boneKg;
-  final int weighInDays;
-
-  const BodyWeek({
-    required this.monday,
-    this.weightKg,
-    this.trendWeightKg,
-    this.fatPct,
-    this.fatMassKg,
-    this.leanMassKg,
-    this.muscle,
-    this.waterPct,
-    this.visceralFat,
-    this.boneKg,
-    this.weighInDays = 0,
-  });
-}
-
-/// @agent gemini-4-neon
-class TrendSummary {
-  final Date date;
-  final double trendKg;
-  final double rawKg;
-  final double diffRawKg;
-  final double? delta7dKg;
-  final double? delta30dKg;
-
-  const TrendSummary({
-    required this.date,
-    required this.trendKg,
-    required this.rawKg,
-    required this.diffRawKg,
-    this.delta7dKg,
-    this.delta30dKg,
-  });
-}
-
-/// @agent gemini-4-neon
-class GoalProgress {
-  final double goalKg;
-  final double startKg;
-  final double currentKg;
-  final double remainingKg;
-  final double pctDone;
-  final double? bmiAtGoal;
-
-  const GoalProgress({
-    required this.goalKg,
-    required this.startKg,
-    required this.currentKg,
-    required this.remainingKg,
-    required this.pctDone,
-    this.bmiAtGoal,
-  });
-}
-
-/// @agent gemini-4-neon
-class PhasePoint {
-  final int week;
-  final Date date;
-  final double lossKg;
-
-  const PhasePoint({
-    required this.week,
-    required this.date,
-    required this.lossKg,
-  });
-}
-
-/// @agent gemini-4-neon
-class LossPhase {
-  final Date start;
-  final Date end;
-  final int weeks;
-  final double lossKg;
-  final List<PhasePoint> series;
-
-  const LossPhase({
-    required this.start,
-    required this.end,
-    required this.weeks,
-    required this.lossKg,
-    required this.series,
-  });
-}
-
-/// @agent gemini-4-neon
-class LossPhases {
-  final LossPhase current;
-  final LossPhase? previous;
-
-  const LossPhases({required this.current, this.previous});
-}
-
-/// @agent gemini-4-neon
-enum MilestoneKind { step, bmi25, goal }
-
-/// @agent gemini-4-neon
-class BodyMilestone {
-  final MilestoneKind kind;
-  final double targetKg;
-  final double? stepValueInUnit;
-  final bool reached;
-  final Date? reachedDate;
-  final double remainingKg;
-
-  const BodyMilestone({
-    required this.kind,
-    required this.targetKg,
-    this.stepValueInUnit,
-    required this.reached,
-    this.reachedDate,
-    required this.remainingKg,
-  });
-}
-
-/// @agent gemini-4-neon
-class YearlyCoverage {
-  final int year;
-  final int weightDays;
-  final int scaleDays;
-  final int tapeDays;
-
-  const YearlyCoverage({
-    required this.year,
-    required this.weightDays,
-    required this.scaleDays,
-    required this.tapeDays,
-  });
-}
-
-/// @agent gemini-4-neon
-enum NavyStatus { valid, inputError, missingInputs }
-
-/// @agent gemini-4-neon
-class NavyEstimate {
-  final NavyStatus status;
-  final double? bodyFatPct;
-  final List<MeasurementKind> missingKinds;
-  final bool missingHeight;
-
-  const NavyEstimate({
-    required this.status,
-    this.bodyFatPct,
-    this.missingKinds = const [],
-    this.missingHeight = false,
-  });
-}
-
-/// @agent gemini-4-neon
-class NavySummary {
-  final Date date;
-  final NavyEstimate men;
-  final NavyEstimate women;
-
-  const NavySummary({
-    required this.date,
-    required this.men,
-    required this.women,
-  });
-}
-
-/// @agent gemini-4-neon
-class TapeSession {
-  final Date date;
-  final Map<MeasurementKind, double> valuesCm;
-
-  const TapeSession({required this.date, required this.valuesCm});
-}
-
-/// @agent gemini-4-neon
-class TapeAnalytics {
-  final List<TapeSession> sessions;
-  final Map<MeasurementKind, double> deltasCm;
-  final double? whr;
-  final Date? whrDate;
-  final NavySummary? navy;
-
-  const TapeAnalytics({
-    required this.sessions,
-    required this.deltasCm,
-    this.whr,
-    this.whrDate,
-    this.navy,
-  });
-
-  TapeSession? get latest => sessions.isEmpty ? null : sessions.last;
-}
-
-/// @agent gemini-4-neon
-class BodyReport {
-  final List<BodyDay> days;
-  final List<BodyWeek> weeks;
-  final BodyDay? latestWeightDay;
-  final BodyDay? latestScaleDay;
-  final BodyDay? peakDay;
-  final TrendSummary? trend;
-  final double? changeFromPeakKg;
-  final double? pace8wKgPerWeek;
-  final double? bmi;
-  final double? bmi25Kg;
-  final GoalProgress? goalProgress;
-  final LossPhases? phases;
-  final List<BodyMilestone> milestones;
-  final List<YearlyCoverage> yearlyCoverage;
-  final TapeAnalytics tape;
-
-  const BodyReport({
-    required this.days,
-    required this.weeks,
-    this.latestWeightDay,
-    this.latestScaleDay,
-    this.peakDay,
-    this.trend,
-    this.changeFromPeakKg,
-    this.pace8wKgPerWeek,
-    this.bmi,
-    this.bmi25Kg,
-    this.goalProgress,
-    this.phases,
-    required this.milestones,
-    required this.yearlyCoverage,
-    required this.tape,
-  });
-}
-
-/// @agent gemini-4-neon
-double? computeBmi(double? weightKg, double? heightCm) {
-  if (weightKg == null || heightCm == null) return null;
-  if (!weightKg.isFinite || !heightCm.isFinite) return null;
-  if (weightKg <= 0 || heightCm <= 0) return null;
-  final heightM = heightCm / 100.0;
-  return weightKg / (heightM * heightM);
-}
-
-/// @agent gemini-4-neon
-double? computeWhr({required double? waistWhoCm, required double? hipCm}) {
-  if (waistWhoCm == null || hipCm == null) return null;
-  if (!waistWhoCm.isFinite || !hipCm.isFinite) return null;
-  if (waistWhoCm <= 0 || hipCm <= 0) return null;
-  return waistWhoCm / hipCm;
-}
-
-/// @agent gemini-4-neon
-NavyEstimate computeNavyMen({
-  required double? heightCm,
-  required double? neckCm,
-  required double? waistNavelCm,
+BodyReport cachedBodyReport(
+  List<Measurement> measurements, {
+  double? heightCm,
+  double? goalWeightKg,
+  double? goalStartKg,
+  WeightUnit weightUnit = WeightUnit.kg,
 }) {
-  final missing = <MeasurementKind>[
-    if (neckCm == null) MeasurementKind.neck,
-    if (waistNavelCm == null) MeasurementKind.waistNavel,
-  ];
-  final missingHeight = heightCm == null || !heightCm.isFinite || heightCm <= 0;
-  if (missingHeight || missing.isNotEmpty) {
-    return NavyEstimate(
-      status: NavyStatus.missingInputs,
-      missingKinds: missing,
-      missingHeight: missingHeight,
-    );
+  final cached = _reportCache;
+  if (cached != null &&
+      identical(cached.measurements, measurements) &&
+      cached.heightCm == heightCm &&
+      cached.goalWeightKg == goalWeightKg &&
+      cached.goalStartKg == goalStartKg &&
+      cached.weightUnit == weightUnit) {
+    return cached.report;
   }
-  final diff = waistNavelCm! - neckCm!;
-  if (!diff.isFinite || diff <= 0) {
-    return const NavyEstimate(status: NavyStatus.inputError);
-  }
-  final bd = -0.19077 * _log10(diff) + 0.15456 * _log10(heightCm) + 1.0324;
-  if (!bd.isFinite || bd <= 0) {
-    return const NavyEstimate(status: NavyStatus.inputError);
-  }
-  final bf = 100.0 * (4.95 / bd - 4.50);
-  if (!bf.isFinite || bf < 0.0 || bf > 100.0) {
-    return const NavyEstimate(status: NavyStatus.inputError);
-  }
-  return NavyEstimate(status: NavyStatus.valid, bodyFatPct: bf);
-}
-
-/// @agent gemini-4-neon
-NavyEstimate computeNavyWomen({
-  required double? heightCm,
-  required double? neckCm,
-  required double? waistNarrowestCm,
-  required double? hipCm,
-}) {
-  final missing = <MeasurementKind>[
-    if (neckCm == null) MeasurementKind.neck,
-    if (waistNarrowestCm == null) MeasurementKind.waistNarrowest,
-    if (hipCm == null) MeasurementKind.hip,
-  ];
-  final missingHeight = heightCm == null || !heightCm.isFinite || heightCm <= 0;
-  if (missingHeight || missing.isNotEmpty) {
-    return NavyEstimate(
-      status: NavyStatus.missingInputs,
-      missingKinds: missing,
-      missingHeight: missingHeight,
-    );
-  }
-  final sum = waistNarrowestCm! + hipCm! - neckCm!;
-  if (!sum.isFinite || sum <= 0) {
-    return const NavyEstimate(status: NavyStatus.inputError);
-  }
-  final bd = -0.35004 * _log10(sum) + 0.22100 * _log10(heightCm) + 1.29579;
-  if (!bd.isFinite || bd <= 0) {
-    return const NavyEstimate(status: NavyStatus.inputError);
-  }
-  final bf = 100.0 * (4.95 / bd - 4.50);
-  if (!bf.isFinite || bf < 0.0 || bf > 100.0) {
-    return const NavyEstimate(status: NavyStatus.inputError);
-  }
-  return NavyEstimate(status: NavyStatus.valid, bodyFatPct: bf);
+  final report = buildBodyReport(
+    measurements,
+    heightCm: heightCm,
+    goalWeightKg: goalWeightKg,
+    goalStartKg: goalStartKg,
+    weightUnit: weightUnit,
+  );
+  _reportCache = (
+    measurements: measurements,
+    heightCm: heightCm,
+    goalWeightKg: goalWeightKg,
+    goalStartKg: goalStartKg,
+    weightUnit: weightUnit,
+    report: report,
+  );
+  return report;
 }
 
 /// @agent gemini-4-neon
@@ -398,6 +80,7 @@ BodyReport buildBodyReport(
   List<Measurement> measurements, {
   double? heightCm,
   double? goalWeightKg,
+  double? goalStartKg,
   WeightUnit weightUnit = WeightUnit.kg,
 }) {
   final byDay = SplayTreeMap<Date, List<Measurement>>(
@@ -414,8 +97,8 @@ BodyReport buildBodyReport(
 
     final weights = <double>[];
     final fats = <double>[];
-    final muscles = <double>[];
-    String? muscleUnit;
+    final muscleMass = <double>[];
+    final musclePercent = <double>[];
     final waters = <double>[];
     final viscerals = <double>[];
     final bones = <double>[];
@@ -429,11 +112,9 @@ BodyReport buildBodyReport(
           fats.add(m.value);
         case MeasurementKind.muscle:
           if (WeightUnit.parse(m.unit) != null) {
-            muscles.add(m.valueInKg);
-            muscleUnit ??= 'kg';
+            muscleMass.add(m.valueInKg);
           } else {
-            muscles.add(m.value);
-            muscleUnit ??= m.unit;
+            musclePercent.add(m.value);
           }
         case MeasurementKind.waterPct:
           waters.add(m.value);
@@ -461,8 +142,8 @@ BodyReport buildBodyReport(
       fatPct: fatPct,
       fatMassKg: fatMassKg,
       leanMassKg: leanMassKg,
-      muscle: _mean(muscles),
-      muscleUnit: muscleUnit,
+      muscleKg: _mean(muscleMass),
+      musclePct: _mean(musclePercent),
       waterPct: _mean(waters),
       visceralFat: _mean(viscerals),
       boneKg: _mean(bones),
@@ -483,8 +164,8 @@ BodyReport buildBodyReport(
         fatPct: d.fatPct,
         fatMassKg: d.fatMassKg,
         leanMassKg: d.leanMassKg,
-        muscle: d.muscle,
-        muscleUnit: d.muscleUnit,
+        muscleKg: d.muscleKg,
+        musclePct: d.musclePct,
         waterPct: d.waterPct,
         visceralFat: d.visceralFat,
         boneKg: d.boneKg,
@@ -498,13 +179,17 @@ BodyReport buildBodyReport(
   BodyDay? latestWeightDay;
   BodyDay? latestScaleDay;
   BodyDay? peakDay;
+  BodyDay? lowestDay;
   BodyDay? firstWeightDay;
   for (final d in days) {
     if (d.weightKg != null) {
       firstWeightDay ??= d;
       latestWeightDay = d;
-      if (peakDay == null || d.weightKg! > peakDay.weightKg!) {
+      if (peakDay == null || d.weightKg! >= peakDay.weightKg!) {
         peakDay = d;
+      }
+      if (lowestDay == null || d.weightKg! <= lowestDay.weightKg!) {
+        lowestDay = d;
       }
     }
     if (d.hasScaleValues) {
@@ -518,12 +203,12 @@ BodyReport buildBodyReport(
       : null;
   final pace8w = _computePace8w(weeks);
   final bmi = computeBmi(latestWeightDay?.weightKg, heightCm);
-  final bmi25Kg = heightCm != null && heightCm > 0
-      ? 25.0 * (heightCm / 100.0) * (heightCm / 100.0)
-      : null;
+  final bmi25Kg = weightForBmi(25.0, heightCm);
   final goalProgress = _buildGoalProgress(
     goalWeightKg: goalWeightKg,
+    goalStartKg: goalStartKg,
     peakDay: peakDay,
+    lowestDay: lowestDay,
     firstWeightDay: firstWeightDay,
     latestWeightDay: latestWeightDay,
     heightCm: heightCm,
@@ -532,9 +217,10 @@ BodyReport buildBodyReport(
   final milestones = _buildMilestones(
     days: days,
     peakDay: peakDay,
+    lowestDay: lowestDay,
     latestWeightDay: latestWeightDay,
     heightCm: heightCm,
-    goalWeightKg: goalWeightKg,
+    goalProgress: goalProgress,
     weightUnit: weightUnit,
   );
   final yearlyCoverage = _buildYearlyCoverage(days);
@@ -546,6 +232,7 @@ BodyReport buildBodyReport(
     latestWeightDay: latestWeightDay,
     latestScaleDay: latestScaleDay,
     peakDay: peakDay,
+    lowestDay: lowestDay,
     trend: trend,
     changeFromPeakKg: changeFromPeakKg,
     pace8wKgPerWeek: pace8w,
@@ -560,7 +247,8 @@ BodyReport buildBodyReport(
 }
 
 /// @agent gemini-4-neon
-LossPhases? buildLossPhases(List<BodyWeek> weeks) {
+({LossPhase current, LossPhase? previous})? buildLossPhases(
+    List<BodyWeek> weeks) {
   final weighted = [
     for (final w in weeks)
       if (w.weightKg != null) w,
@@ -586,7 +274,7 @@ LossPhases? buildLossPhases(List<BodyWeek> weeks) {
     lossKg: curStartW - curEndW,
     series: [
       for (var i = 0; i < cur.length; i++)
-        PhasePoint(
+        (
           week: i,
           date: cur[i].monday,
           lossKg: curStartW - cur[i].weightKg!,
@@ -619,7 +307,7 @@ LossPhases? buildLossPhases(List<BodyWeek> weeks) {
         lossKg: prevStartW - prevEndW,
         series: [
           for (var i = 0; i < slice.length; i++)
-            PhasePoint(
+            (
               week: i,
               date: slice[i].monday,
               lossKg: prevStartW - slice[i].weightKg!,
@@ -629,7 +317,7 @@ LossPhases? buildLossPhases(List<BodyWeek> weeks) {
     }
   }
 
-  return LossPhases(current: curPhase, previous: prevPhase);
+  return (current: curPhase, previous: prevPhase);
 }
 
 /// @agent gemini-4-neon
@@ -668,7 +356,8 @@ BodyWeek _buildWeek(Date monday, List<BodyDay> list) {
     fatPct: fatPct,
     fatMassKg: fatMassKg,
     leanMassKg: leanMassKg,
-    muscle: avg((d) => d.muscle),
+    muscleKg: avg((d) => d.muscleKg),
+    musclePct: avg((d) => d.musclePct),
     waterPct: avg((d) => d.waterPct),
     visceralFat: avg((d) => d.visceralFat),
     boneKg: avg((d) => d.boneKg),
@@ -677,8 +366,14 @@ BodyWeek _buildWeek(Date monday, List<BodyDay> list) {
 }
 
 /// @agent gemini-4-neon
-TrendSummary? _buildTrendSummary(
-    BodyDay? latestWeightDay, Map<Date, double> trends) {
+({
+  Date date,
+  double trendKg,
+  double rawKg,
+  double diffRawKg,
+  double? delta7dKg,
+  double? delta30dKg,
+})? _buildTrendSummary(BodyDay? latestWeightDay, Map<Date, double> trends) {
   if (latestWeightDay == null || latestWeightDay.weightKg == null) return null;
   final curTrend = trends[latestWeightDay.date];
   if (curTrend == null) return null;
@@ -697,7 +392,7 @@ TrendSummary? _buildTrendSummary(
   final t30 =
       trendOnOrBefore(latestWeightDay.date.subtract(const Duration(days: 30)));
 
-  return TrendSummary(
+  return (
     date: latestWeightDay.date,
     trendKg: curTrend,
     rawKg: latestWeightDay.weightKg!,
@@ -724,7 +419,9 @@ double? _computePace8w(List<BodyWeek> weeks) {
 /// @agent gemini-4-neon
 GoalProgress? _buildGoalProgress({
   required double? goalWeightKg,
+  required double? goalStartKg,
   required BodyDay? peakDay,
+  required BodyDay? lowestDay,
   required BodyDay? firstWeightDay,
   required BodyDay? latestWeightDay,
   required double? heightCm,
@@ -732,48 +429,54 @@ GoalProgress? _buildGoalProgress({
   if (goalWeightKg == null ||
       goalWeightKg <= 0 ||
       latestWeightDay == null ||
-      peakDay == null) {
+      peakDay == null ||
+      lowestDay == null ||
+      firstWeightDay == null) {
     return null;
   }
   final curKg = latestWeightDay.trendWeightKg ?? latestWeightDay.weightKg!;
-  final peakKg = peakDay.weightKg!;
+  final anchorKg = goalStartKg ?? firstWeightDay.weightKg!;
+  final bool isGaining;
+  if ((goalWeightKg - anchorKg).abs() > 1e-9) {
+    isGaining = goalWeightKg > anchorKg;
+  } else {
+    isGaining = goalWeightKg > curKg;
+  }
   final bmiAtGoal = computeBmi(goalWeightKg, heightCm);
 
-  if (peakKg > goalWeightKg) {
-    final total = peakKg - goalWeightKg;
-    final done = math.max(0.0, peakKg - curKg);
-    final pct = (100.0 * done / total).clamp(0.0, 100.0);
-    return GoalProgress(
-      goalKg: goalWeightKg,
-      startKg: peakKg,
-      currentKg: curKg,
-      remainingKg: math.max(0.0, curKg - goalWeightKg),
-      pctDone: pct,
-      bmiAtGoal: bmiAtGoal,
-    );
-  }
-
-  final startKg = firstWeightDay?.weightKg ?? curKg;
-  if (goalWeightKg > startKg) {
+  if (isGaining) {
+    final startKg = lowestDay.weightKg!;
     final total = goalWeightKg - startKg;
+    final remaining = math.max(0.0, goalWeightKg - curKg);
     final done = math.max(0.0, curKg - startKg);
-    final pct = (100.0 * done / total).clamp(0.0, 100.0);
+    final pct = total > 0
+        ? (100.0 * done / total).clamp(0.0, 100.0)
+        : (remaining <= 0 ? 100.0 : 0.0);
     return GoalProgress(
+      isGaining: true,
       goalKg: goalWeightKg,
       startKg: startKg,
       currentKg: curKg,
-      remainingKg: math.max(0.0, goalWeightKg - curKg),
+      remainingKg: remaining,
       pctDone: pct,
       bmiAtGoal: bmiAtGoal,
     );
   }
 
+  final startKg = peakDay.weightKg!;
+  final total = startKg - goalWeightKg;
+  final remaining = math.max(0.0, curKg - goalWeightKg);
+  final done = math.max(0.0, startKg - curKg);
+  final pct = total > 0
+      ? (100.0 * done / total).clamp(0.0, 100.0)
+      : (remaining <= 0 ? 100.0 : 0.0);
   return GoalProgress(
+    isGaining: false,
     goalKg: goalWeightKg,
     startKg: startKg,
     currentKg: curKg,
-    remainingKg: 0.0,
-    pctDone: 100.0,
+    remainingKg: remaining,
+    pctDone: pct,
     bmiAtGoal: bmiAtGoal,
   );
 }
@@ -782,95 +485,236 @@ GoalProgress? _buildGoalProgress({
 List<BodyMilestone> _buildMilestones({
   required List<BodyDay> days,
   required BodyDay? peakDay,
+  required BodyDay? lowestDay,
   required BodyDay? latestWeightDay,
   required double? heightCm,
-  required double? goalWeightKg,
+  required GoalProgress? goalProgress,
   required WeightUnit weightUnit,
 }) {
-  if (peakDay == null || latestWeightDay == null) return const [];
-  final peakW = peakDay.weightKg!;
+  if (peakDay == null || lowestDay == null || latestWeightDay == null) {
+    return const [];
+  }
   final curW = latestWeightDay.weightKg!;
-
   final rawTargets = <(double targetKg, MilestoneKind kind, double? stepVal)>[];
 
-  if (weightUnit == WeightUnit.kg) {
-    final floorTarget = math.max(
-      50.0,
-      math.min(goalWeightKg ?? 70.0, curW - 2.0),
+  if (goalProgress == null) {
+    final peakW = peakDay.weightKg!;
+    double? minAfterPeak;
+    for (final day in days) {
+      if (day.date.isBefore(peakDay.date)) continue;
+      final w = day.weightKg;
+      if (w != null && (minAfterPeak == null || w < minAfterPeak)) {
+        minAfterPeak = w;
+      }
+    }
+    if (minAfterPeak == null || minAfterPeak >= peakW - 1.0) {
+      return const [];
+    }
+    _addDownwardSteps(
+      rawTargets,
+      startKg: peakW,
+      floorKg: minAfterPeak,
+      weightUnit: weightUnit,
     );
-    var step = (peakW / 10.0).floor() * 10;
-    while (step >= floorTarget - 0.1) {
+    final bmi25 = weightForBmi(25.0, heightCm);
+    if (bmi25 != null && bmi25 < peakW - 1.0 && bmi25 >= minAfterPeak - 1e-9) {
+      rawTargets.add((bmi25, MilestoneKind.bmi25, null));
+    }
+    final deduped = _sortAndDedupe(rawTargets, ascending: false);
+    final out = <BodyMilestone>[];
+    for (final (targetKg, kind, stepVal) in deduped) {
+      Date? reachedDate;
+      for (final day in days) {
+        if (day.date.isBefore(peakDay.date)) continue;
+        if (day.weightKg != null && day.weightKg! <= targetKg) {
+          reachedDate = day.date;
+          break;
+        }
+      }
+      if (reachedDate == null) continue;
+      out.add(BodyMilestone(
+        kind: kind,
+        targetKg: targetKg,
+        stepValueInUnit: stepVal,
+        reached: true,
+        reachedDate: reachedDate,
+        remainingKg: 0.0,
+      ));
+    }
+    return out;
+  }
+
+  final goalKg = goalProgress.goalKg;
+  if (goalProgress.isGaining) {
+    final startKg = lowestDay.weightKg!;
+    _addUpwardSteps(
+      rawTargets,
+      startKg: startKg,
+      ceilingKg: goalKg,
+      weightUnit: weightUnit,
+    );
+    rawTargets.add((goalKg, MilestoneKind.goal, null));
+    final deduped = _sortAndDedupe(rawTargets, ascending: true);
+    return [
+      for (final (targetKg, kind, stepVal) in deduped)
+        () {
+          Date? reachedDate;
+          for (final day in days) {
+            if (day.date.isBefore(lowestDay.date)) continue;
+            if (day.weightKg != null && day.weightKg! >= targetKg) {
+              reachedDate = day.date;
+              break;
+            }
+          }
+          return BodyMilestone(
+            kind: kind,
+            targetKg: targetKg,
+            stepValueInUnit: stepVal,
+            reached: reachedDate != null,
+            reachedDate: reachedDate,
+            remainingKg: math.max(0.0, targetKg - curW),
+          );
+        }(),
+    ];
+  }
+
+  final startKg = peakDay.weightKg!;
+  _addDownwardSteps(
+    rawTargets,
+    startKg: startKg,
+    floorKg: goalKg,
+    weightUnit: weightUnit,
+  );
+  final bmi25 = weightForBmi(25.0, heightCm);
+  if (bmi25 != null && bmi25 < startKg - 1.0 && bmi25 >= goalKg - 1e-9) {
+    rawTargets.add((bmi25, MilestoneKind.bmi25, null));
+  }
+  rawTargets.add((goalKg, MilestoneKind.goal, null));
+  final deduped = _sortAndDedupe(rawTargets, ascending: false);
+  return [
+    for (final (targetKg, kind, stepVal) in deduped)
+      () {
+        Date? reachedDate;
+        for (final day in days) {
+          if (day.date.isBefore(peakDay.date)) continue;
+          if (day.weightKg != null && day.weightKg! <= targetKg) {
+            reachedDate = day.date;
+            break;
+          }
+        }
+        return BodyMilestone(
+          kind: kind,
+          targetKg: targetKg,
+          stepValueInUnit: stepVal,
+          reached: reachedDate != null,
+          reachedDate: reachedDate,
+          remainingKg: math.max(0.0, curW - targetKg),
+        );
+      }(),
+  ];
+}
+
+/// @agent gemini-4-neon
+void _addDownwardSteps(
+  List<(double, MilestoneKind, double?)> out, {
+  required double startKg,
+  required double floorKg,
+  required WeightUnit weightUnit,
+}) {
+  if (floorKg >= startKg) return;
+  if (weightUnit == WeightUnit.kg) {
+    final initSize = startKg <= 80.0 ? 5 : 10;
+    var step = (startKg / initSize).floor() * initSize;
+    while (step >= floorKg - 1e-9 && step > 0) {
       final t = step.toDouble();
-      if (t < peakW - 1.5) {
-        rawTargets.add((t, MilestoneKind.step, t));
+      if (t < startKg - 1.5 && t >= floorKg - 1e-9) {
+        out.add((t, MilestoneKind.step, t));
       }
       step -= step <= 80 ? 5 : 10;
     }
   } else {
-    final peakLb = WeightUnit.lb.fromKg(peakW);
-    final curLb = WeightUnit.lb.fromKg(curW);
-    final goalLb =
-        goalWeightKg != null ? WeightUnit.lb.fromKg(goalWeightKg) : 150.0;
-    final floorLb = math.max(110.0, math.min(goalLb, curLb - 5.0));
-    var step = (peakLb / 20.0).floor() * 20;
-    while (step >= floorLb - 0.1) {
+    final startLb = WeightUnit.lb.fromKg(startKg);
+    final floorLb = WeightUnit.lb.fromKg(floorKg);
+    final initSize = startLb <= 180.0 ? 10 : 20;
+    var step = (startLb / initSize).floor() * initSize;
+    while (step >= floorLb - 1e-9 && step > 0) {
       final tLb = step.toDouble();
       final tKg = WeightUnit.lb.toKg(tLb);
-      if (tKg < peakW - 1.5) {
-        rawTargets.add((tKg, MilestoneKind.step, tLb));
+      if (tKg < startKg - 1.5 && tKg >= floorKg - 1e-9) {
+        out.add((tKg, MilestoneKind.step, tLb));
       }
       step -= step <= 180 ? 10 : 20;
     }
   }
+}
 
-  if (heightCm != null && heightCm > 0) {
-    final bmi25 = 25.0 * (heightCm / 100.0) * (heightCm / 100.0);
-    if (bmi25 < peakW - 1.0) {
-      rawTargets.add((bmi25, MilestoneKind.bmi25, null));
+/// @agent gemini-4-neon
+void _addUpwardSteps(
+  List<(double, MilestoneKind, double?)> out, {
+  required double startKg,
+  required double ceilingKg,
+  required WeightUnit weightUnit,
+}) {
+  if (ceilingKg <= startKg) return;
+  if (weightUnit == WeightUnit.kg) {
+    final initSize = startKg < 80.0 ? 5 : 10;
+    var step = (startKg / initSize).ceil() * initSize;
+    while (step <= ceilingKg + 1e-9) {
+      final t = step.toDouble();
+      if (t > startKg + 1.5 && t <= ceilingKg + 1e-9) {
+        out.add((t, MilestoneKind.step, t));
+      }
+      step += step < 80 ? 5 : 10;
+    }
+  } else {
+    final startLb = WeightUnit.lb.fromKg(startKg);
+    final ceilLb = WeightUnit.lb.fromKg(ceilingKg);
+    final initSize = startLb < 180.0 ? 10 : 20;
+    var step = (startLb / initSize).ceil() * initSize;
+    while (step <= ceilLb + 1e-9) {
+      final tLb = step.toDouble();
+      final tKg = WeightUnit.lb.toKg(tLb);
+      if (tKg > startKg + 1.5 && tKg <= ceilingKg + 1e-9) {
+        out.add((tKg, MilestoneKind.step, tLb));
+      }
+      step += step < 180 ? 10 : 20;
     }
   }
-  if (goalWeightKg != null && goalWeightKg > 0 && goalWeightKg < peakW) {
-    rawTargets.add((goalWeightKg, MilestoneKind.goal, null));
-  }
+}
 
-  rawTargets.sort((a, b) => b.$1.compareTo(a.$1));
+/// @agent gemini-4-neon
+List<(double, MilestoneKind, double?)> _sortAndDedupe(
+  List<(double, MilestoneKind, double?)> rawTargets, {
+  required bool ascending,
+}) {
+  int priority(MilestoneKind k) => switch (k) {
+        MilestoneKind.goal => 2,
+        MilestoneKind.bmi25 => 1,
+        MilestoneKind.step => 0,
+      };
+
+  rawTargets.sort((a, b) {
+    final cmp = ascending ? a.$1.compareTo(b.$1) : b.$1.compareTo(a.$1);
+    if (cmp != 0) return cmp;
+    return priority(b.$2).compareTo(priority(a.$2));
+  });
 
   final deduped = <(double, MilestoneKind, double?)>[];
   for (final item in rawTargets) {
     if (deduped.isNotEmpty && (deduped.last.$1 - item.$1).abs() <= 0.6) {
-      if (item.$2 != MilestoneKind.step &&
-          deduped.last.$2 == MilestoneKind.step) {
+      if (priority(item.$2) > priority(deduped.last.$2)) {
         deduped[deduped.length - 1] = item;
       }
       continue;
     }
     deduped.add(item);
   }
-
-  final out = <BodyMilestone>[];
-  for (final (targetKg, kind, stepVal) in deduped) {
-    Date? reachedDate;
-    for (final day in days) {
-      if (day.date.isBefore(peakDay.date)) continue;
-      if (day.weightKg != null && day.weightKg! <= targetKg) {
-        reachedDate = day.date;
-        break;
-      }
-    }
-    out.add(BodyMilestone(
-      kind: kind,
-      targetKg: targetKg,
-      stepValueInUnit: stepVal,
-      reached: reachedDate != null,
-      reachedDate: reachedDate,
-      remainingKg: math.max(0.0, curW - targetKg),
-    ));
-  }
-  return out;
+  return deduped;
 }
 
 /// @agent gemini-4-neon
-List<YearlyCoverage> _buildYearlyCoverage(List<BodyDay> days) {
+List<({int year, int weightDays, int scaleDays, int tapeDays})>
+    _buildYearlyCoverage(List<BodyDay> days) {
   final byYear = SplayTreeMap<int, ({int weight, int scale, int tape})>();
   for (final day in days) {
     final year = day.date.year;
@@ -883,7 +727,7 @@ List<YearlyCoverage> _buildYearlyCoverage(List<BodyDay> days) {
   }
   return [
     for (final entry in byYear.entries.toList().reversed)
-      YearlyCoverage(
+      (
         year: entry.key,
         weightDays: entry.value.weight,
         scaleDays: entry.value.scale,
@@ -893,10 +737,16 @@ List<YearlyCoverage> _buildYearlyCoverage(List<BodyDay> days) {
 }
 
 /// @agent gemini-4-neon
-TapeAnalytics _buildTapeAnalytics(List<BodyDay> days, double? heightCm) {
+({
+  List<({Date date, Map<MeasurementKind, double> valuesCm})> sessions,
+  Map<MeasurementKind, double> deltasCm,
+  double? whr,
+  Date? whrDate,
+  ({Date date, NavyEstimate men, NavyEstimate women})? navy,
+}) _buildTapeAnalytics(List<BodyDay> days, double? heightCm) {
   final sessions = [
     for (final d in days)
-      if (d.hasTapeValues) TapeSession(date: d.date, valuesCm: d.tapeCm),
+      if (d.hasTapeValues) (date: d.date, valuesCm: d.tapeCm),
   ];
 
   final deltas = <MeasurementKind, double>{};
@@ -931,8 +781,8 @@ TapeAnalytics _buildTapeAnalytics(List<BodyDay> days, double? heightCm) {
     }
   }
 
-  NavySummary? navy;
-  NavySummary? fallbackNavy;
+  ({Date date, NavyEstimate men, NavyEstimate women})? navy;
+  ({Date date, NavyEstimate men, NavyEstimate women})? fallbackNavy;
   for (final session in sessions.reversed) {
     final values = session.valuesCm;
     final hasAnyNavySite = values.containsKey(MeasurementKind.neck) ||
@@ -940,7 +790,7 @@ TapeAnalytics _buildTapeAnalytics(List<BodyDay> days, double? heightCm) {
         values.containsKey(MeasurementKind.waistNarrowest) ||
         values.containsKey(MeasurementKind.hip);
     if (!hasAnyNavySite) continue;
-    final candidate = NavySummary(
+    final candidate = (
       date: session.date,
       men: computeNavyMen(
         heightCm: heightCm,
@@ -963,7 +813,7 @@ TapeAnalytics _buildTapeAnalytics(List<BodyDay> days, double? heightCm) {
   }
   navy ??= fallbackNavy;
 
-  return TapeAnalytics(
+  return (
     sessions: sessions,
     deltasCm: deltas,
     whr: whr,
@@ -981,6 +831,3 @@ double? _mean(List<double> values) {
   }
   return sum / values.length;
 }
-
-/// @agent gemini-4-neon
-double _log10(double x) => math.log(x) / math.ln10;

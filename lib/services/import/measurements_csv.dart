@@ -96,21 +96,16 @@ class MeasurementsCsv implements Source {
     } on FormatException {
       return null;
     }
-    final cleaned = text.startsWith('\uFEFF') ? text.substring(1) : text;
-    final trimmed = cleaned.trimLeft();
+    final trimmed = text.trimLeft();
     if (trimmed.isEmpty || trimmed.startsWith('{') || trimmed.startsWith('[')) {
       return null;
     }
 
-    final firstLineEnd = cleaned.indexOf('\n');
-    final firstLine =
-        firstLineEnd == -1 ? cleaned : cleaned.substring(0, firstLineEnd);
-    final delimiter =
-        !firstLine.contains(',') && firstLine.contains(';') ? ';' : ',';
-    final records = _parseCsv(cleaned, delimiter);
+    final delimiter = _detectDelimiter(text);
+    final records = _parseCsvWithLines(text, delimiter);
     if (records.length < 2) return null;
 
-    final rawHeaders = records.first;
+    final rawHeaders = records.first.cells;
     final headers = [for (final h in rawHeaders) _normalizeHeader(h)];
 
     int? dateCol;
@@ -136,29 +131,42 @@ class MeasurementsCsv implements Source {
 
     final rows = <IncomingRow>[];
     final unknownParts = <String, int>{};
+    final skippedLines = <int>[];
     final seenCounts = <String, int>{};
 
     for (var r = 1; r < records.length; r++) {
-      final record = records[r];
-      if (record.every((cell) => cell.trim().isEmpty)) continue;
-      if (dateCol >= record.length) continue;
-      final parsedTime = _parseTime(record[dateCol].trim());
-      if (parsedTime == null) continue;
+      final (:line, :cells) = records[r];
+      if (cells.every((cell) => cell.trim().isEmpty)) continue;
+      if (dateCol >= cells.length) {
+        skippedLines.add(line);
+        continue;
+      }
+      final rawTime = cells[dateCol].trim();
+      final parsedTime = _parseTime(rawTime);
+      if (parsedTime == null) {
+        skippedLines.add(line);
+        continue;
+      }
       final timeIso = parsedTime.toIso8601String();
       final rowSource = sourceCol != null &&
-              sourceCol < record.length &&
-              record[sourceCol].trim().isNotEmpty
-          ? record[sourceCol].trim()
+              sourceCol < cells.length &&
+              cells[sourceCol].trim().isNotEmpty
+          ? cells[sourceCol].trim()
           : 'csv';
 
+      var hadBadValue = false;
       for (final entry in kindCols.entries) {
-        if (entry.key >= record.length) continue;
-        final rawVal = record[entry.key].trim();
+        if (entry.key >= cells.length) continue;
+        final rawVal = cells[entry.key].trim();
         if (rawVal.isEmpty) continue;
-        final parsed = _parsePositiveDouble(rawVal);
-        if (parsed == null) continue;
         final (kind, unit) = entry.value;
-        final baseKey = '$timeIso/${kind.dbName}';
+        final parsed = _parsePositiveDouble(rawVal);
+        final isPercent = kind.isPercentage || unit == '%';
+        if (parsed == null || (isPercent && parsed > 100.0)) {
+          hadBadValue = true;
+          continue;
+        }
+        final baseKey = '$rawTime/${kind.dbName}';
         final count = (seenCounts[baseKey] ?? 0) + 1;
         seenCounts[baseKey] = count;
         final key = count == 1 ? baseKey : '$baseKey#$count';
@@ -176,14 +184,26 @@ class MeasurementsCsv implements Source {
         ));
       }
 
+      for (var c = rawHeaders.length; c < cells.length; c++) {
+        if (cells[c].trim().isNotEmpty) {
+          hadBadValue = true;
+          break;
+        }
+      }
+      if (hadBadValue) skippedLines.add(line);
+
       for (final entry in unknownCols.entries) {
-        if (entry.key >= record.length) continue;
-        if (record[entry.key].trim().isEmpty) continue;
+        if (entry.key >= cells.length) continue;
+        if (cells[entry.key].trim().isEmpty) continue;
         unknownParts[entry.value] = (unknownParts[entry.value] ?? 0) + 1;
       }
     }
 
-    return Incoming(rows: rows, unknownParts: unknownParts);
+    return Incoming(
+      rows: rows,
+      unknownParts: unknownParts,
+      skippedLines: skippedLines,
+    );
   }
 }
 
@@ -192,6 +212,8 @@ String formatMeasurementsCsv(List<Measurement> measurements) {
   final ordered = [...measurements]..sort((a, b) {
       final cmp = a.time.compareTo(b.time);
       if (cmp != 0) return cmp;
+      final srcCmp = a.source.compareTo(b.source);
+      if (srcCmp != 0) return srcCmp;
       return a.kind.index.compareTo(b.kind.index);
     });
 
@@ -208,19 +230,26 @@ String formatMeasurementsCsv(List<Measurement> measurements) {
     }
   }
 
-  final byTime = SplayTreeMap<String, List<Measurement>>();
+  final byTimeSource = SplayTreeMap<(String, String), List<Measurement>>(
+    (a, b) {
+      final cmp = a.$1.compareTo(b.$1);
+      return cmp != 0 ? cmp : a.$2.compareTo(b.$2);
+    },
+  );
   for (final m in ordered) {
-    (byTime[m.time.toIso8601String()] ??= []).add(m);
+    (byTimeSource[(m.time.toIso8601String(), m.source)] ??= []).add(m);
   }
 
   final buffer = StringBuffer();
   final header = [
     'time',
+    'source',
     for (final col in columns) _exportColumnName(col.$1, col.$2)
   ];
   buffer.writeln(header.map(_csvEscape).join(','));
 
-  for (final entry in byTime.entries) {
+  for (final entry in byTimeSource.entries) {
+    final (timeIso, source) = entry.key;
     final buckets = <(MeasurementKind, String), List<double>>{};
     var maxRows = 1;
     for (final m in entry.value) {
@@ -228,7 +257,7 @@ String formatMeasurementsCsv(List<Measurement> measurements) {
       if (list.length > maxRows) maxRows = list.length;
     }
     for (var i = 0; i < maxRows; i++) {
-      final cells = <String>[entry.key];
+      final cells = <String>[timeIso, source];
       for (final col in columns) {
         final list = buckets[col];
         final value = list != null && i < list.length ? list[i] : null;
@@ -261,6 +290,34 @@ Future<bool> shareMeasurementsCsv(
 }
 
 /// @agent gemini-4-neon
+String _detectDelimiter(String input) {
+  var commas = 0;
+  var semis = 0;
+  var inQuotes = false;
+  for (var i = 0; i < input.length; i++) {
+    final ch = input[i];
+    if (inQuotes) {
+      if (ch == '"') {
+        if (i + 1 < input.length && input[i + 1] == '"') {
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      }
+    } else if (ch == '"') {
+      inQuotes = true;
+    } else if (ch == '\r' || ch == '\n') {
+      break;
+    } else if (ch == ',') {
+      commas++;
+    } else if (ch == ';') {
+      semis++;
+    }
+  }
+  return semis > commas ? ';' : ',';
+}
+
+/// @agent gemini-4-neon
 String _exportColumnName(MeasurementKind kind, String unit) =>
     switch ((kind, unit.trim().toLowerCase())) {
       (MeasurementKind.weight, 'lb') => 'weight_lb',
@@ -281,35 +338,85 @@ String _exportColumnName(MeasurementKind kind, String unit) =>
 String _normalizeHeader(String raw) => raw
     .trim()
     .toLowerCase()
-    .replaceAll(RegExp(r'[\(\)\[\]]'), ' ')
+    .replaceAll(RegExp(r'[\(\)\[\],]'), ' ')
     .replaceAll('%', ' pct ')
     .trim()
     .replaceAll(RegExp(r'[\s\-/]+'), '_');
 
+final _isoDateTimePattern = RegExp(
+  r'^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?(Z|z|[+-]\d{2}:?\d{2})?)?$',
+);
+
+final _deDateTimePattern = RegExp(
+  r'^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$',
+);
+
 /// @agent gemini-4-neon
 DateTime? _parseTime(String raw) {
   if (raw.isEmpty) return null;
-  final dateOnly = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(raw);
-  if (dateOnly != null) {
-    final y = int.parse(dateOnly.group(1)!);
-    final m = int.parse(dateOnly.group(2)!);
-    final d = int.parse(dateOnly.group(3)!);
-    final dt = DateTime(y, m, d);
-    if (dt.year == y && dt.month == m && dt.day == d) return dt;
-    return null;
+
+  final iso = _isoDateTimePattern.firstMatch(raw);
+  if (iso != null) {
+    final y = int.parse(iso.group(1)!);
+    final m = int.parse(iso.group(2)!);
+    final d = int.parse(iso.group(3)!);
+    final h = iso.group(4) == null ? 0 : int.parse(iso.group(4)!);
+    final min = iso.group(5) == null ? 0 : int.parse(iso.group(5)!);
+    final sec = iso.group(6) == null ? 0 : int.parse(iso.group(6)!);
+    final frac = iso.group(7);
+    final ms =
+        frac == null ? 0 : int.parse(frac.padRight(3, '0').substring(0, 3));
+    final zone = iso.group(8);
+    if (!_validCalendar(y, m, d, h, min, sec)) return null;
+    if (zone == 'Z' || zone == 'z') {
+      return DateTime.utc(y, m, d, h, min, sec, ms).toLocal();
+    }
+    return DateTime(y, m, d, h, min, sec, ms);
   }
-  final normalized = raw.contains(' ') && !raw.contains('T')
-      ? raw.replaceFirst(' ', 'T')
-      : raw;
-  final parsed = DateTime.tryParse(normalized);
-  if (parsed == null) return null;
-  return parsed.isUtc ? parsed.toLocal() : parsed;
+
+  final de = _deDateTimePattern.firstMatch(raw);
+  if (de != null) {
+    final d = int.parse(de.group(1)!);
+    final m = int.parse(de.group(2)!);
+    final y = int.parse(de.group(3)!);
+    final h = de.group(4) == null ? 0 : int.parse(de.group(4)!);
+    final min = de.group(5) == null ? 0 : int.parse(de.group(5)!);
+    final sec = de.group(6) == null ? 0 : int.parse(de.group(6)!);
+    if (!_validCalendar(y, m, d, h, min, sec)) return null;
+    return DateTime(y, m, d, h, min, sec);
+  }
+
+  return null;
+}
+
+/// @agent gemini-4-neon
+bool _validCalendar(int y, int m, int d, int h, int min, int sec) {
+  if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+  if (h < 0 || h > 23 || min < 0 || min > 59 || sec < 0 || sec > 59) {
+    return false;
+  }
+  final check = DateTime.utc(y, m, d);
+  return check.year == y && check.month == m && check.day == d;
 }
 
 /// @agent gemini-4-neon
 double? _parsePositiveDouble(String raw) {
-  final normalized = raw.replaceAll(',', '.');
-  final value = double.tryParse(normalized);
+  var s = raw.trim();
+  if (s.isEmpty) return null;
+  final hasDot = s.contains('.');
+  final hasComma = s.contains(',');
+  if (hasDot && hasComma) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+      if (!RegExp(r'^\d{1,3}(\.\d{3})+(,\d+)?$').hasMatch(s)) return null;
+      s = s.replaceAll('.', '').replaceAll(',', '.');
+    } else {
+      if (!RegExp(r'^\d{1,3}(,\d{3})+(\.\d+)?$').hasMatch(s)) return null;
+      s = s.replaceAll(',', '');
+    }
+  } else if (hasComma) {
+    s = s.replaceAll(',', '.');
+  }
+  final value = double.tryParse(s);
   if (value == null || !value.isFinite || value <= 0) return null;
   return value;
 }
@@ -333,11 +440,16 @@ String _csvEscape(String value) {
 }
 
 /// @agent gemini-4-neon
-List<List<String>> _parseCsv(String input, String delimiter) {
-  final rows = <List<String>>[];
+List<({int line, List<String> cells})> _parseCsvWithLines(
+  String input,
+  String delimiter,
+) {
+  final rows = <({int line, List<String> cells})>[];
   var row = <String>[];
   final cell = StringBuffer();
   var inQuotes = false;
+  var currentLine = 1;
+  var rowStartLine = 1;
 
   for (var i = 0; i < input.length; i++) {
     final ch = input[i];
@@ -350,9 +462,19 @@ List<List<String>> _parseCsv(String input, String delimiter) {
           inQuotes = false;
         }
       } else {
+        if (ch == '\r') {
+          currentLine++;
+          if (i + 1 < input.length && input[i + 1] == '\n') {
+            cell.write('\r\n');
+            i++;
+            continue;
+          }
+        } else if (ch == '\n') {
+          currentLine++;
+        }
         cell.write(ch);
       }
-    } else if (ch == '"') {
+    } else if (ch == '"' && cell.isEmpty) {
       inQuotes = true;
     } else if (ch == delimiter) {
       row.add(cell.toString());
@@ -360,21 +482,25 @@ List<List<String>> _parseCsv(String input, String delimiter) {
     } else if (ch == '\r') {
       row.add(cell.toString());
       cell.clear();
-      rows.add(row);
+      rows.add((line: rowStartLine, cells: row));
       row = <String>[];
+      currentLine++;
       if (i + 1 < input.length && input[i + 1] == '\n') i++;
+      rowStartLine = currentLine;
     } else if (ch == '\n') {
       row.add(cell.toString());
       cell.clear();
-      rows.add(row);
+      rows.add((line: rowStartLine, cells: row));
       row = <String>[];
+      currentLine++;
+      rowStartLine = currentLine;
     } else {
       cell.write(ch);
     }
   }
   if (cell.isNotEmpty || row.isNotEmpty) {
     row.add(cell.toString());
-    rows.add(row);
+    rows.add((line: rowStartLine, cells: row));
   }
   return rows;
 }

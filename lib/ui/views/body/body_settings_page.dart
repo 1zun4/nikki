@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/body_calculator.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
-import 'package:mona/services/import/measurements_csv.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/body/measurements_page.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/util/regex_patterns.dart';
+import 'package:mona/util/string_parsing.dart';
+import 'package:mona/util/validators.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
@@ -28,6 +32,10 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
   late final TextEditingController _goalController;
   late WeightUnit _weightUnit;
   late LengthUnit _lengthUnit;
+  double? _heightCm;
+  double? _goalWeightKg;
+  bool _heightEdited = false;
+  bool _goalEdited = false;
 
   @override
   void initState() {
@@ -35,15 +43,17 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
     final prefs = context.read<PreferencesService>();
     _weightUnit = prefs.weightUnit;
     _lengthUnit = prefs.lengthUnit;
+    _heightCm = prefs.heightCm;
+    _goalWeightKg = prefs.goalWeightKg;
     _heightController = TextEditingController(
-      text: prefs.heightCm == null
+      text: _heightCm == null
           ? ''
-          : _formatNumber(_lengthUnit.fromCm(prefs.heightCm!)),
+          : _formatNumber(_lengthUnit.fromCm(_heightCm!)),
     );
     _goalController = TextEditingController(
-      text: prefs.goalWeightKg == null
+      text: _goalWeightKg == null
           ? ''
-          : _formatNumber(_weightUnit.fromKg(prefs.goalWeightKg!)),
+          : _formatNumber(_weightUnit.fromKg(_goalWeightKg!)),
     );
   }
 
@@ -62,79 +72,78 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
     return rounded.toStringAsFixed(1);
   }
 
-  double? _parseOptional(TextEditingController c) {
-    final raw = c.text.trim().replaceAll(',', '.');
-    if (raw.isEmpty) return null;
-    final v = double.tryParse(raw);
-    if (v == null || !v.isFinite || v <= 0) return double.nan;
-    return v;
-  }
-
-  String? _errorFor(TextEditingController c) {
-    final v = _parseOptional(c);
-    if (v != null && v.isNaN) return t.bodyInvalidNumber;
-    return null;
-  }
+  String? _errorFor(TextEditingController c) => strictlyPositiveDecimal(c.text);
 
   bool get _isValid =>
       _errorFor(_heightController) == null &&
       _errorFor(_goalController) == null;
 
+  void _onHeightChanged() {
+    _heightEdited = true;
+    final parsed = _heightController.text.toDecimalOrNull?.toDouble();
+    _heightCm = parsed != null && parsed > 0 ? _lengthUnit.toCm(parsed) : null;
+    setState(() {});
+  }
+
+  void _onGoalChanged() {
+    _goalEdited = true;
+    final parsed = _goalController.text.toDecimalOrNull?.toDouble();
+    _goalWeightKg =
+        parsed != null && parsed > 0 ? _weightUnit.toKg(parsed) : null;
+    setState(() {});
+  }
+
   void _changeWeightUnit(WeightUnit next) {
     if (next == _weightUnit) return;
-    final current = _parseOptional(_goalController);
-    if (current != null && !current.isNaN) {
-      final kg = _weightUnit.toKg(current);
-      _goalController.text = _formatNumber(next.fromKg(kg));
+    if (_goalWeightKg != null) {
+      _goalController.text = _formatNumber(next.fromKg(_goalWeightKg!));
     }
     setState(() => _weightUnit = next);
   }
 
   void _changeLengthUnit(LengthUnit next) {
     if (next == _lengthUnit) return;
-    final current = _parseOptional(_heightController);
-    if (current != null && !current.isNaN) {
-      final cm = _lengthUnit.toCm(current);
-      _heightController.text = _formatNumber(next.fromCm(cm));
+    if (_heightCm != null) {
+      _heightController.text = _formatNumber(next.fromCm(_heightCm!));
     }
     setState(() => _lengthUnit = next);
   }
 
   Future<void> _save() async {
     final prefs = context.read<PreferencesService>();
-    final heightVal = _parseOptional(_heightController);
-    final goalVal = _parseOptional(_goalController);
+    final measurements = context.read<MeasurementProvider>().measurements;
     await prefs.setWeightUnit(_weightUnit);
     await prefs.setLengthUnit(_lengthUnit);
-    await prefs.setHeightCm(heightVal == null || heightVal.isNaN
-        ? null
-        : _lengthUnit.toCm(heightVal));
-    await prefs.setGoalWeightKg(
-        goalVal == null || goalVal.isNaN ? null : _weightUnit.toKg(goalVal));
+    if (_heightEdited) {
+      await prefs.setHeightCm(_heightCm);
+    }
+    if (_goalEdited) {
+      final previous = prefs.goalWeightKg;
+      final changed = previous == null ||
+          _goalWeightKg == null ||
+          (previous - _goalWeightKg!).abs() > 1e-9;
+      if (changed) {
+        final report = cachedBodyReport(
+          measurements,
+          heightCm: _heightCm,
+          goalWeightKg: _goalWeightKg,
+          weightUnit: _weightUnit,
+        );
+        await prefs.setGoalWeightKg(
+          _goalWeightKg,
+          startKg: report.trend?.trendKg,
+        );
+      }
+    }
     if (!mounted) return;
     Navigator.pop(context);
   }
 
-  Future<void> _exportCsv() async {
-    final messenger = ScaffoldMessenger.of(context);
-    final items = context.read<MeasurementProvider>().measurements;
-    if (items.isEmpty) {
-      messenger
-          .showSnackBar(SnackBar(content: Text(t.exportMeasurementsCsvEmpty)));
-      return;
-    }
-    final box = context.findRenderObject() as RenderBox?;
-    final origin =
-        box != null ? box.localToGlobal(Offset.zero) & box.size : null;
-    if (await shareMeasurementsCsv(items, sharePositionOrigin: origin) &&
-        mounted) {
-      messenger
-          .showSnackBar(SnackBar(content: Text(t.exportMeasurementsCsvDone)));
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    final lengthLabel = _lengthUnit.localizedName;
+    final weightLabel = _weightUnit.localizedName;
+
     return ModelForm(
       title: t.bodySettings,
       submitButtonLabel: t.save,
@@ -146,18 +155,20 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
           fieldKey: const ValueKey('bodyHeightField'),
           controller: _heightController,
           inputType: const TextInputType.numberWithOptions(decimal: true),
-          onChanged: () => setState(() {}),
-          label: t.bodyHeight,
-          suffixText: _lengthUnit.localizedName,
+          regexFormatter: RegexPatterns.floatNumber,
+          onChanged: _onHeightChanged,
+          label: '${t.bodyHeight} ($lengthLabel)',
+          suffixText: lengthLabel,
           errorText: _errorFor(_heightController),
         ),
         FormTextField(
           fieldKey: const ValueKey('bodyGoalWeightField'),
           controller: _goalController,
           inputType: const TextInputType.numberWithOptions(decimal: true),
-          onChanged: () => setState(() {}),
-          label: t.bodyGoalWeight,
-          suffixText: _weightUnit.localizedName,
+          regexFormatter: RegexPatterns.floatNumber,
+          onChanged: _onGoalChanged,
+          label: '${t.bodyGoalWeight} ($weightLabel)',
+          suffixText: weightLabel,
           errorText: _errorFor(_goalController),
         ),
         const FormSpacer(),
@@ -205,7 +216,7 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
               title: t.exportMeasurementsCsv,
               subtitle: t.exportMeasurementsCsvDescription,
               trailing: const Icon(Symbols.table_view_rounded),
-              onTap: _exportCsv,
+              onTap: () => exportMeasurementsCsv(context),
             ),
           ],
         ),

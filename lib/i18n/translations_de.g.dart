@@ -805,7 +805,7 @@ class TranslationsDe extends Translations
   @override
   String get bodyTape => 'Maßband';
   @override
-  String get bodyProgress => 'Verlauf';
+  String get bodyProgress => 'Fortschritt';
   @override
   String get bodyEmpty =>
       'Noch keine Körperwerte. Tippe auf +, um Gewicht oder Maßband einzutragen.';
@@ -820,13 +820,11 @@ class TranslationsDe extends Translations
   @override
   String get bodyAddTapeSubtitle => 'Körperumfänge';
   @override
-  String get bodyEditWeight => 'Gewicht bearbeiten';
-  @override
   String get bodyEditTape => 'Maßband bearbeiten';
   @override
   String get bodySettings => 'Körpereinstellungen';
   @override
-  String get bodyHistory => 'Messwerte-Verlauf';
+  String get bodyHistory => 'Einträge';
   @override
   String get bodyHistoryEmpty => 'Noch keine Messwerte eingetragen.';
   @override
@@ -835,21 +833,24 @@ class TranslationsDe extends Translations
   String get bodyTrendWeight => 'Trend-Gewicht';
   @override
   String get bodyTrendSubtitle =>
-      'Exponentiell geglätteter Durchschnitt (10 Tage)';
+      'Über etwa 10 Tage geglättet, damit sich das tägliche Auf und Ab ausgleicht';
   @override
-  String bodyScaleRaw({required Object value}) => 'Waage ${value}';
+  String bodyLastWeighed({required Object value}) =>
+      'Zuletzt gewogen: ${value}';
   @override
-  String bodyVsTrend({required Object diff}) => '${diff} zum Trend';
+  String bodyBelowPeak({required Object diff}) =>
+      '${diff} unter dem höchsten Gewicht';
   @override
-  String get bodySincePeak => 'Seit Höchstwert';
+  String get bodyDiffToTrend => 'Abstand zum Trend';
   @override
-  String bodyPeakValue({required Object value}) => 'Höchstwert ${value}';
+  String get bodyChange7d => 'Änderung in 7 Tagen';
   @override
-  String bodyLast7Days({required Object diff}) => '7 T ${diff}';
+  String get bodyChange30d => 'Änderung in 30 Tagen';
   @override
-  String bodyLast30Days({required Object diff}) => '30 T ${diff}';
+  String bodyAvgLast8Weeks({required Object rate}) =>
+      'Schnitt der letzten 8 Wochen: ${rate} pro Woche';
   @override
-  String bodyPace8w({required Object rate}) => '8 Wo ${rate}/Wo';
+  String get bodyHighestWeight => 'Höchstes Gewicht';
   @override
   String get bodyWeeksMode => 'Wochen';
   @override
@@ -863,9 +864,9 @@ class TranslationsDe extends Translations
   @override
   String get bodyRange1y => '1 J';
   @override
-  String get bodyRangeAll => 'Alle';
-  @override
   String get bodyGoalWeight => 'Zielgewicht';
+  @override
+  String bodyGoalLegend({required Object value}) => 'Ziel ${value}';
   @override
   String bodyGoalProgress({required Object pct, required Object remaining}) =>
       '${pct} % geschafft, noch ${remaining}';
@@ -876,8 +877,6 @@ class TranslationsDe extends Translations
   @override
   String bodyGoalTarget({required Object value}) => 'Ziel ${value}';
   @override
-  String get bodyGoalNotSet => 'Nicht gesetzt';
-  @override
   String get bodyHeight => 'Körpergröße';
   @override
   String get bodyHeightMissing =>
@@ -887,13 +886,15 @@ class TranslationsDe extends Translations
   @override
   String get bodyBmi25 => 'BMI 25';
   @override
+  String bodyBmi25Legend({required Object value}) => 'BMI 25 = ${value}';
+  @override
   String get bodyScaleValues => 'Waagenwerte';
   @override
   String get bodyComposition => 'Körperzusammensetzung';
   @override
   String get bodyCompositionMass => 'Masse';
   @override
-  String get bodyCompositionRates => 'Anteile';
+  String get bodyCompositionPercent => 'Prozent';
   @override
   String get bodyFatPct => 'Körperfett';
   @override
@@ -962,11 +963,10 @@ class TranslationsDe extends Translations
   String get bodyNavyInputError =>
       'Werte außerhalb des gültigen Bereichs (0–100 %). Prüfe deine Maße.';
   @override
-  String bodyNavyMissing({required Object fields}) => 'Benötigt ${fields}.';
+  String bodyNavyMissing({required Object fields}) =>
+      'Dafür fehlt noch: ${fields}';
   @override
   String get bodyTapeEmpty => 'Noch keine Maßband-Einträge.';
-  @override
-  String get bodyTapeDelta => 'Änderung seit erstem Eintrag';
   @override
   String get bodyPhases => 'Abnehmphasen';
   @override
@@ -985,8 +985,7 @@ class TranslationsDe extends Translations
           required Object end}) =>
       '${weeks} Wo · ${start} – ${end}';
   @override
-  String get bodyPhasesEmpty =>
-      'Mindestens 16 Wochen mit Gewicht nötig, um Phasen zu vergleichen.';
+  String bodyWeekTick({required Object week}) => 'Wo ${week}';
   @override
   String get bodyMilestones => 'Meilensteine';
   @override
@@ -994,9 +993,6 @@ class TranslationsDe extends Translations
   @override
   String bodyMilestoneRemaining({required Object remaining}) =>
       'noch ${remaining}';
-  @override
-  String get bodyMilestonesEmpty =>
-      'Trag Gewichtsdaten ein, um Meilensteine zu sehen.';
   @override
   String get bodyCoverage => 'Tage mit Daten pro Jahr';
   @override
@@ -1010,6 +1006,24 @@ class TranslationsDe extends Translations
   @override
   String get bodySingleMetric => 'Einzelwert';
   @override
+  String bodyChartSummary(
+          {required Object title,
+          required Object start,
+          required Object end,
+          required Object first,
+          required Object last}) =>
+      '${title} von ${start} bis ${end}: von ${first} auf ${last}';
+  @override
+  String bodyChartSingleSummary(
+          {required Object title,
+          required Object date,
+          required Object value}) =>
+      '${title} am ${date}: ${value}';
+  @override
+  String bodyPhasesChartSummary(
+          {required Object weeks, required Object loss}) =>
+      'Abnehmphasen über ${weeks} Wochen: ${loss}';
+  @override
   String get bodyWeightUnit => 'Gewichtseinheit';
   @override
   String get bodyLengthUnit => 'Längeneinheit';
@@ -1022,9 +1036,7 @@ class TranslationsDe extends Translations
   @override
   String get bodyUnitIn => 'in';
   @override
-  String get bodyAtLeastOneValue => 'Gib mindestens einen Wert ein';
-  @override
-  String get bodyInvalidNumber => 'Gib eine positive Zahl ein';
+  String get bodyMaxPercent => 'Gib eine Zahl bis 100 ein';
   @override
   String get bodyDeleteMeasurement => 'Messwert löschen?';
   @override
@@ -1235,6 +1247,13 @@ class TranslationsDe extends Translations
         count,
         one: '${count} Eintrag ist schon in Nikki',
         other: '${count} Einträge sind schon in Nikki',
+      );
+  @override
+  String importSkippedLines({required num count, required Object lines}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '1 Zeile konnte nicht gelesen werden: ${lines}',
+        other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
       );
   @override
   String importDone({required num count}) =>
@@ -1655,7 +1674,7 @@ extension on TranslationsDe {
       'nav_body' => 'Körper',
       'bodyOverview' => 'Übersicht',
       'bodyTape' => 'Maßband',
-      'bodyProgress' => 'Verlauf',
+      'bodyProgress' => 'Fortschritt',
       'bodyEmpty' =>
         'Noch keine Körperwerte. Tippe auf +, um Gewicht oder Maßband einzutragen.',
       'bodyAddTitle' => 'Messwert eintragen',
@@ -1663,45 +1682,48 @@ extension on TranslationsDe {
       'bodyAddWeightSubtitle' => 'Gewicht und optionale Waagenwerte',
       'bodyAddTape' => 'Maßband',
       'bodyAddTapeSubtitle' => 'Körperumfänge',
-      'bodyEditWeight' => 'Gewicht bearbeiten',
       'bodyEditTape' => 'Maßband bearbeiten',
       'bodySettings' => 'Körpereinstellungen',
-      'bodyHistory' => 'Messwerte-Verlauf',
+      'bodyHistory' => 'Einträge',
       'bodyHistoryEmpty' => 'Noch keine Messwerte eingetragen.',
       'bodyWeight' => 'Gewicht',
       'bodyTrendWeight' => 'Trend-Gewicht',
-      'bodyTrendSubtitle' => 'Exponentiell geglätteter Durchschnitt (10 Tage)',
-      'bodyScaleRaw' => ({required Object value}) => 'Waage ${value}',
-      'bodyVsTrend' => ({required Object diff}) => '${diff} zum Trend',
-      'bodySincePeak' => 'Seit Höchstwert',
-      'bodyPeakValue' => ({required Object value}) => 'Höchstwert ${value}',
-      'bodyLast7Days' => ({required Object diff}) => '7 T ${diff}',
-      'bodyLast30Days' => ({required Object diff}) => '30 T ${diff}',
-      'bodyPace8w' => ({required Object rate}) => '8 Wo ${rate}/Wo',
+      'bodyTrendSubtitle' =>
+        'Über etwa 10 Tage geglättet, damit sich das tägliche Auf und Ab ausgleicht',
+      'bodyLastWeighed' => ({required Object value}) =>
+          'Zuletzt gewogen: ${value}',
+      'bodyBelowPeak' => ({required Object diff}) =>
+          '${diff} unter dem höchsten Gewicht',
+      'bodyDiffToTrend' => 'Abstand zum Trend',
+      'bodyChange7d' => 'Änderung in 7 Tagen',
+      'bodyChange30d' => 'Änderung in 30 Tagen',
+      'bodyAvgLast8Weeks' => ({required Object rate}) =>
+          'Schnitt der letzten 8 Wochen: ${rate} pro Woche',
+      'bodyHighestWeight' => 'Höchstes Gewicht',
       'bodyWeeksMode' => 'Wochen',
       'bodyTrendMode' => 'Trend',
       'bodyRange4w' => '4 W',
       'bodyRange12w' => '12 W',
       'bodyRange6m' => '6 M',
       'bodyRange1y' => '1 J',
-      'bodyRangeAll' => 'Alle',
       'bodyGoalWeight' => 'Zielgewicht',
+      'bodyGoalLegend' => ({required Object value}) => 'Ziel ${value}',
       'bodyGoalProgress' => (
               {required Object pct, required Object remaining}) =>
           '${pct} % geschafft, noch ${remaining}',
       'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
       'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
       'bodyGoalTarget' => ({required Object value}) => 'Ziel ${value}',
-      'bodyGoalNotSet' => 'Nicht gesetzt',
       'bodyHeight' => 'Körpergröße',
       'bodyHeightMissing' =>
         'Trag deine Größe in den Körpereinstellungen ein, um BMI und Maßband-Körperfett zu berechnen.',
       'bodyBmi' => 'BMI',
       'bodyBmi25' => 'BMI 25',
+      'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
       'bodyScaleValues' => 'Waagenwerte',
       'bodyComposition' => 'Körperzusammensetzung',
       'bodyCompositionMass' => 'Masse',
-      'bodyCompositionRates' => 'Anteile',
+      'bodyCompositionPercent' => 'Prozent',
       'bodyFatPct' => 'Körperfett',
       'bodyFatMass' => 'Fettmasse',
       'bodyLeanMass' => 'Magermasse',
@@ -1738,9 +1760,9 @@ extension on TranslationsDe {
           '${low}–${high} %',
       'bodyNavyInputError' =>
         'Werte außerhalb des gültigen Bereichs (0–100 %). Prüfe deine Maße.',
-      'bodyNavyMissing' => ({required Object fields}) => 'Benötigt ${fields}.',
+      'bodyNavyMissing' => ({required Object fields}) =>
+          'Dafür fehlt noch: ${fields}',
       'bodyTapeEmpty' => 'Noch keine Maßband-Einträge.',
-      'bodyTapeDelta' => 'Änderung seit erstem Eintrag',
       'bodyPhases' => 'Abnehmphasen',
       'bodyPhasesHint' => 'Verlust ab dem jeweiligen Höchstwert',
       'bodyPhaseCurrent' => 'Aktuelle Phase',
@@ -1752,29 +1774,40 @@ extension on TranslationsDe {
               required Object start,
               required Object end}) =>
           '${weeks} Wo · ${start} – ${end}',
-      'bodyPhasesEmpty' =>
-        'Mindestens 16 Wochen mit Gewicht nötig, um Phasen zu vergleichen.',
+      'bodyWeekTick' => ({required Object week}) => 'Wo ${week}',
       'bodyMilestones' => 'Meilensteine',
       'bodyMilestoneReached' => ({required Object date}) =>
           'Erreicht am ${date}',
       'bodyMilestoneRemaining' => ({required Object remaining}) =>
           'noch ${remaining}',
-      'bodyMilestonesEmpty' =>
-        'Trag Gewichtsdaten ein, um Meilensteine zu sehen.',
       'bodyCoverage' => 'Tage mit Daten pro Jahr',
       'bodyCoverageYear' => 'Jahr',
       'bodyCoverageWeight' => 'Gewicht',
       'bodyCoverageScale' => 'Waage',
       'bodyCoverageTape' => 'Maßband',
       'bodySingleMetric' => 'Einzelwert',
+      'bodyChartSummary' => (
+              {required Object title,
+              required Object start,
+              required Object end,
+              required Object first,
+              required Object last}) =>
+          '${title} von ${start} bis ${end}: von ${first} auf ${last}',
+      'bodyChartSingleSummary' => (
+              {required Object title,
+              required Object date,
+              required Object value}) =>
+          '${title} am ${date}: ${value}',
+      'bodyPhasesChartSummary' => (
+              {required Object weeks, required Object loss}) =>
+          'Abnehmphasen über ${weeks} Wochen: ${loss}',
       'bodyWeightUnit' => 'Gewichtseinheit',
       'bodyLengthUnit' => 'Längeneinheit',
       'bodyUnitKg' => 'kg',
       'bodyUnitLb' => 'lb',
       'bodyUnitCm' => 'cm',
       'bodyUnitIn' => 'in',
-      'bodyAtLeastOneValue' => 'Gib mindestens einen Wert ein',
-      'bodyInvalidNumber' => 'Gib eine positive Zahl ein',
+      'bodyMaxPercent' => 'Gib eine Zahl bis 100 ein',
       'bodyDeleteMeasurement' => 'Messwert löschen?',
       'bodyDeleteMeasurementConfirm' =>
         'Dieser Eintrag wird aus deinem Tagebuch entfernt.',
@@ -1946,6 +1979,12 @@ extension on TranslationsDe {
             count,
             one: '${count} Eintrag ist schon in Nikki',
             other: '${count} Einträge sind schon in Nikki',
+          ),
+      'importSkippedLines' => ({required num count, required Object lines}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+            count,
+            one: '1 Zeile konnte nicht gelesen werden: ${lines}',
+            other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
           ),
       'importDone' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

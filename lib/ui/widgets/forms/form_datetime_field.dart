@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 
+/// @agent gemini-4-neon
 class FormDateTimeField extends StatelessWidget {
   final DateTime datetime;
   final ValueChanged<DateTime> onChanged;
@@ -34,6 +35,7 @@ class FormDateTimeField extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
+            flex: 3,
             child: TextField(
               controller: TextEditingController(
                   text: DateFormat.yMMMd(locale).format(datetime)),
@@ -52,21 +54,24 @@ class FormDateTimeField extends StatelessWidget {
             ),
           ),
           SizedBox(width: borderPadding),
-          IntrinsicWidth(
-            child: TextField(
-              controller:
-                  TextEditingController(text: timeFormat.format(datetime)),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(24)),
+          Flexible(
+            flex: 2,
+            child: IntrinsicWidth(
+              child: TextField(
+                controller:
+                    TextEditingController(text: timeFormat.format(datetime)),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(24)),
+                  ),
+                  errorText: errorText,
+                  suffixIcon: errorText != null
+                      ? Icon(Symbols.error_rounded)
+                      : Icon(Symbols.access_time_rounded),
                 ),
-                errorText: errorText,
-                suffixIcon: errorText != null
-                    ? Icon(Symbols.error_rounded)
-                    : Icon(Symbols.access_time_rounded),
+                readOnly: true,
+                onTap: () => _selectTime(context),
               ),
-              readOnly: true,
-              onTap: () => _selectTime(context),
             ),
           ),
         ],

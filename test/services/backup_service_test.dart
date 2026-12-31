@@ -4,7 +4,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart' show Locale, TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -133,8 +135,13 @@ void main() {
     await restore(content);
 
     expect(selectedPerson, yourself);
-    final (:intakes, schedules: _, supplies: _, bloodTests: _) =
-        await db.providers(preferences);
+    final (
+      :intakes,
+      schedules: _,
+      supplies: _,
+      bloodTests: _,
+      measurements: _
+    ) = await db.providers(preferences);
     expect({for (final it in intakes.intakes) it.id}, {firstDose, lateDose});
   });
 
@@ -430,5 +437,72 @@ void main() {
     expect(data['medication_intakes'],
         hasLength(before['medication_intakes']!.length));
     expect((await db.dump())['medication_intakes'], isEmpty);
+  });
+
+  test('measurements and per-person body settings round-trip through backup',
+      () async {
+    await db.measurementRepository.insert(Measurement(
+      id: 901,
+      time: DateTime(2026, 10, 12, 7, 15),
+      kind: MeasurementKind.weight,
+      value: 74.6,
+      unit: 'kg',
+      source: 'csv',
+      key: '2026-10-12T07:15:00.000/weight',
+    ));
+    await db.measurementRepository.insert(Measurement(
+      id: 902,
+      time: DateTime(2026, 10, 12, 7, 15),
+      kind: MeasurementKind.waistWho,
+      value: 80.5,
+      unit: 'cm',
+      source: 'manual',
+    ));
+    await preferences.setHeightCm(172.0);
+    await preferences.setGoalWeightKg(68.0, startKg: 74.6);
+    await preferences.setWeightUnit(WeightUnit.lb);
+    await preferences.setLengthUnit(LengthUnit.inch);
+    await preferences.setNavyFormula(NavyFormulaChoice.women);
+
+    final before = await db.dump();
+    final content = await backup();
+
+    await db.delete('nikki_measurements');
+    await preferences.setHeightCm(null);
+    await preferences.setGoalWeightKg(null);
+    await preferences.setWeightUnit(WeightUnit.kg);
+    await preferences.setLengthUnit(LengthUnit.cm);
+    await preferences.setNavyFormula(NavyFormulaChoice.both);
+
+    await restore(content);
+
+    expect(await db.dump(), before);
+    expect(preferences.heightCm, 172.0);
+    expect(preferences.goalWeightKg, 68.0);
+    expect(preferences.goalStartKg, 74.6);
+    expect(preferences.weightUnit, WeightUnit.lb);
+    expect(preferences.lengthUnit, LengthUnit.inch);
+    expect(preferences.navyFormula, NavyFormulaChoice.women);
+  });
+
+  test('restores a v0.2.0 backup without measurements and rejects bad kind',
+      () async {
+    final content = await backup();
+    (content['metadata']['nikki_schema'] as List).remove('measurements');
+    (content['data'] as Map).remove('nikki_measurements');
+
+    await restore(content);
+    expect(await db.query('nikki_measurements'), isEmpty);
+
+    await db.measurementRepository.insert(Measurement(
+      id: 903,
+      time: DateTime(2026, 10, 12, 7, 15),
+      kind: MeasurementKind.weight,
+      value: 74.6,
+      unit: 'kg',
+    ));
+    final bad = await backup();
+    ((bad['data'] as Map)['nikki_measurements'] as List)[0]['kind'] = 'bogus';
+    await expectLater(restore(bad), throwsA(isA<FormatException>()));
   });
 }

@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+/// @agent gemini-4-neon
 class FormDropdownField<T> extends StatelessWidget {
   final T? value;
   final List<DropdownMenuItem<T>> items;
@@ -23,6 +24,7 @@ class FormDropdownField<T> extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: 8, bottom: 6),
       child: DropdownButtonFormField<T>(
+        isExpanded: true,
         initialValue: value,
         decoration: InputDecoration(
           labelText: label,

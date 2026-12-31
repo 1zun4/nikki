@@ -25,9 +25,7 @@ class MeasurementProvider extends ChangeNotifier {
   }
 
   Future<void> addAll(Iterable<Measurement> items) async {
-    for (final item in items) {
-      await repository.insert(item);
-    }
+    await repository.saveChanges(insert: items);
     await fetchMeasurements();
   }
 
@@ -41,6 +39,20 @@ class MeasurementProvider extends ChangeNotifier {
     await fetchMeasurements();
   }
 
+  Future<void> saveChanges({
+    Iterable<Measurement> insert = const [],
+    Iterable<Measurement> update = const [],
+    Iterable<int> deleteIds = const [],
+  }) async {
+    if (insert.isEmpty && update.isEmpty && deleteIds.isEmpty) return;
+    await repository.saveChanges(
+      insert: insert,
+      update: [for (final m in update) (m.id, m)],
+      deleteIds: deleteIds,
+    );
+    await fetchMeasurements();
+  }
+
   Future<void> deleteByDayAndKinds(
       Date day, Iterable<MeasurementKind> kinds) async {
     final kindSet = kinds.toSet();
@@ -48,19 +60,7 @@ class MeasurementProvider extends ChangeNotifier {
       for (final m in _measurements)
         if (m.calendarDay == day && kindSet.contains(m.kind)) m.id,
     ];
-    for (final id in ids) {
-      await repository.delete(id);
-    }
-    await fetchMeasurements();
-  }
-
-  Future<void> replaceTapeForDay(
-      Date day, List<Measurement> replacements) async {
-    await deleteByDayAndKinds(day, MeasurementKind.tapeKinds);
-    for (final item in replacements) {
-      await repository.insert(item);
-    }
-    await fetchMeasurements();
+    await saveChanges(deleteIds: ids);
   }
 
   Future<void> fetchMeasurements() async {

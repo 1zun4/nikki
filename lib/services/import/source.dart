@@ -11,15 +11,18 @@ abstract interface class Source {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class Incoming {
   final List<IncomingRow> rows;
   final Map<String, int> unknownParts;
+  final List<int> skippedLines;
   final String? appVersion;
   final DateTime? savedAt;
 
   const Incoming({
     required this.rows,
     this.unknownParts = const {},
+    this.skippedLines = const [],
     this.appVersion,
     this.savedAt,
   });

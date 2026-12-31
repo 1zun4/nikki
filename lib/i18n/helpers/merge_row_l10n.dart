@@ -155,8 +155,9 @@ String _measurementTitle(Map<String, Object?> values, DateFormat format) {
       MeasurementKind.fromDbName(kindRaw)?.localizedName ?? kindRaw;
   final val = (values['value'] as num).toDouble();
   final unit = (values['unit'] as String?) ?? '';
-  final formattedVal =
-      unit.isEmpty ? _trimNumber(val) : '${_trimNumber(val)} $unit';
+  final formattedVal = unit.isEmpty
+      ? formatTrimmedDecimal(val, format.locale)
+      : '${formatTrimmedDecimal(val, format.locale)} $unit';
   return '${format.format(local)}\n$kindLabel: $formattedVal';
 }
 
@@ -252,7 +253,11 @@ String? _measurementPlain(
   final value = row[column];
   if (value == null) return t.none;
   return switch (column) {
-    'value' => _formatMeasurementValue(value, row['unit'] as String?),
+    'value' => _formatMeasurementValue(
+        value,
+        row['unit'] as String?,
+        format.locale,
+      ),
     'kind' => MeasurementKind.fromDbName('$value')?.localizedName ?? '$value',
     'time' => _formatLocalTime('$value', format),
     'unit' || 'source' => value == '' ? '""' : '$value',
@@ -261,8 +266,10 @@ String? _measurementPlain(
 }
 
 /// @agent gemini-4-neon
-String _formatMeasurementValue(Object value, String? unit) {
-  final numText = value is num ? _trimNumber(value.toDouble()) : '$value';
+String _formatMeasurementValue(Object value, String? unit, String localeTag) {
+  final numText = value is num
+      ? formatTrimmedDecimal(value.toDouble(), localeTag)
+      : '$value';
   if (unit == null || unit.isEmpty) return numText;
   return '$numText $unit';
 }
@@ -270,14 +277,8 @@ String _formatMeasurementValue(Object value, String? unit) {
 /// @agent gemini-4-neon
 String _formatLocalTime(String raw, DateFormat format) {
   final dt = DateTime.parse(raw);
-  return format.format(dt.isUtc ? dt.toLocal() : dt);
-}
-
-/// @agent gemini-4-neon
-String _trimNumber(double value) {
-  final rounded = value.roundToDouble();
-  if ((value - rounded).abs() < 1e-9) return rounded.toInt().toString();
-  return value.toString();
+  final local = dt.isUtc ? dt.toLocal() : dt;
+  return DateFormat.yMMMd(format.locale).add_Hm().format(local);
 }
 
 const _doses = {'dose', 'takenDose', 'totalDose', 'usedDose'};

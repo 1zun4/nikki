@@ -7,11 +7,15 @@ import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/util/regex_patterns.dart';
+import 'package:mona/util/string_parsing.dart';
+import 'package:mona/util/validators.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
@@ -34,6 +38,7 @@ class _NewWeightPageState extends State<NewWeightPage> {
   late final TextEditingController _boneController;
   late DateTime _dateTime;
   late final WeightUnit _weightUnit;
+  bool _valueEdited = false;
 
   bool get _isEditingSingle => widget.existing != null;
 
@@ -95,19 +100,15 @@ class _NewWeightPageState extends State<NewWeightPage> {
     return value.toString();
   }
 
-  double? _parseField(TextEditingController controller) {
-    final raw = controller.text.trim().replaceAll(',', '.');
-    if (raw.isEmpty) return null;
-    final parsed = double.tryParse(raw);
-    if (parsed == null || !parsed.isFinite || parsed <= 0) return double.nan;
-    return parsed;
-  }
-
-  String? _fieldError(TextEditingController controller, {double? maxValue}) {
-    final v = _parseField(controller);
-    if (v == null) return null;
-    if (v.isNaN || (maxValue != null && v > maxValue)) {
-      return t.bodyInvalidNumber;
+  String? _fieldError(
+    TextEditingController controller, {
+    bool isPercent = false,
+  }) {
+    final positiveErr = strictlyPositiveDecimal(controller.text);
+    if (positiveErr != null) return positiveErr;
+    if (isPercent) {
+      final parsed = controller.text.toDecimalOrNull?.toDouble();
+      if (parsed != null && parsed > 100.0) return t.bodyMaxPercent;
     }
     return null;
   }
@@ -126,16 +127,22 @@ class _NewWeightPageState extends State<NewWeightPage> {
     return false;
   }
 
+  bool get _muscleIsPercent =>
+      _isEditingSingle && widget.existing!.unit.trim() == '%';
+
   bool get _isValid =>
       _hasAnyInput &&
       _fieldError(_weightController) == null &&
-      _fieldError(_fatPctController, maxValue: 100) == null &&
-      _fieldError(_muscleController) == null &&
-      _fieldError(_waterPctController, maxValue: 100) == null &&
+      _fieldError(_fatPctController, isPercent: true) == null &&
+      _fieldError(_muscleController, isPercent: _muscleIsPercent) == null &&
+      _fieldError(_waterPctController, isPercent: true) == null &&
       _fieldError(_visceralFatController) == null &&
       _fieldError(_boneController) == null;
 
-  void _refresh() => setState(() {});
+  void _onValueChanged() {
+    _valueEdited = true;
+    setState(() {});
+  }
 
   Future<void> _save() async {
     final provider = context.read<MeasurementProvider>();
@@ -150,9 +157,16 @@ class _NewWeightPageState extends State<NewWeightPage> {
         MeasurementKind.bone => _boneController,
         _ => _weightController,
       };
-      final value = _parseField(controller);
-      if (value == null || value.isNaN) return;
-      await provider.update(existing.copyWith(time: _dateTime, value: value));
+      final nextValue = _valueEdited
+          ? controller.text.toDecimalOrNull?.toDouble()
+          : existing.value;
+      if (nextValue == null || nextValue <= 0) return;
+      if (!_valueEdited && _dateTime == existing.time) {
+        if (mounted) Navigator.pop(context);
+        return;
+      }
+      await provider
+          .update(existing.copyWith(time: _dateTime, value: nextValue));
       if (!mounted) return;
       Navigator.pop(context);
       return;
@@ -160,8 +174,8 @@ class _NewWeightPageState extends State<NewWeightPage> {
 
     final items = <Measurement>[];
     void addIfSet(TextEditingController c, MeasurementKind kind, String unit) {
-      final val = _parseField(c);
-      if (val != null && !val.isNaN) {
+      final val = c.text.toDecimalOrNull?.toDouble();
+      if (val != null && val > 0) {
         items.add(Measurement(
           time: _dateTime,
           kind: kind,
@@ -200,11 +214,20 @@ class _NewWeightPageState extends State<NewWeightPage> {
   bool _showField(MeasurementKind kind) =>
       !_isEditingSingle || widget.existing!.kind == kind;
 
+  String _labelWithUnit(String base, String? unit) =>
+      unit == null || unit.isEmpty ? base : '$base ($unit)';
+
   @override
   Widget build(BuildContext context) {
     final weightLabel = _weightUnit.localizedName;
+    final muscleSuffix = _isEditingSingle
+        ? (widget.existing!.unit.isEmpty ? null : widget.existing!.unit)
+        : weightLabel;
+
     return ModelForm(
-      title: _isEditingSingle ? t.bodyEditWeight : t.bodyAddWeight,
+      title: _isEditingSingle
+          ? widget.existing!.kind.localizedName
+          : t.bodyAddWeight,
       avatar: Symbols.monitor_weight_rounded,
       submitButtonLabel: _isEditingSingle ? t.save : t.add,
       submitButtonKey: const ValueKey('saveWeightButton'),
@@ -218,8 +241,9 @@ class _NewWeightPageState extends State<NewWeightPage> {
             fieldKey: const ValueKey('weightField'),
             controller: _weightController,
             inputType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: _refresh,
-            label: t.bodyWeight,
+            regexFormatter: RegexPatterns.floatNumber,
+            onChanged: _onValueChanged,
+            label: _labelWithUnit(t.bodyWeight, weightLabel),
             suffixText: weightLabel,
             errorText: _fieldError(_weightController),
           ),
@@ -231,7 +255,10 @@ class _NewWeightPageState extends State<NewWeightPage> {
         if (!_isEditingSingle) ...[
           const FormSpacer(),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: contentInset,
+              vertical: 4,
+            ),
             child: Text(
               t.bodyScaleValues,
               style: Theme.of(context).textTheme.titleSmall,
@@ -243,39 +270,44 @@ class _NewWeightPageState extends State<NewWeightPage> {
             fieldKey: const ValueKey('fatPctField'),
             controller: _fatPctController,
             inputType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: _refresh,
-            label: t.bodyFatPct,
+            regexFormatter: RegexPatterns.floatNumber,
+            onChanged: _onValueChanged,
+            label: _labelWithUnit(t.bodyFatPct, '%'),
             suffixText: '%',
-            errorText: _fieldError(_fatPctController, maxValue: 100),
+            errorText: _fieldError(_fatPctController, isPercent: true),
           ),
         if (_showField(MeasurementKind.muscle))
           FormTextField(
             fieldKey: const ValueKey('muscleField'),
             controller: _muscleController,
             inputType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: _refresh,
-            label: t.bodyMuscle,
-            suffixText: _isEditingSingle
-                ? (widget.existing!.unit.isEmpty ? null : widget.existing!.unit)
-                : weightLabel,
-            errorText: _fieldError(_muscleController),
+            regexFormatter: RegexPatterns.floatNumber,
+            onChanged: _onValueChanged,
+            label: _labelWithUnit(t.bodyMuscle, muscleSuffix),
+            suffixText: muscleSuffix,
+            errorText: _fieldError(
+              _muscleController,
+              isPercent: _muscleIsPercent,
+            ),
           ),
         if (_showField(MeasurementKind.waterPct))
           FormTextField(
             fieldKey: const ValueKey('waterPctField'),
             controller: _waterPctController,
             inputType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: _refresh,
-            label: t.bodyWaterPct,
+            regexFormatter: RegexPatterns.floatNumber,
+            onChanged: _onValueChanged,
+            label: _labelWithUnit(t.bodyWaterPct, '%'),
             suffixText: '%',
-            errorText: _fieldError(_waterPctController, maxValue: 100),
+            errorText: _fieldError(_waterPctController, isPercent: true),
           ),
         if (_showField(MeasurementKind.visceralFat))
           FormTextField(
             fieldKey: const ValueKey('visceralFatField'),
             controller: _visceralFatController,
             inputType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: _refresh,
+            regexFormatter: RegexPatterns.floatNumber,
+            onChanged: _onValueChanged,
             label: t.bodyVisceralFat,
             errorText: _fieldError(_visceralFatController),
           ),
@@ -284,8 +316,9 @@ class _NewWeightPageState extends State<NewWeightPage> {
             fieldKey: const ValueKey('boneField'),
             controller: _boneController,
             inputType: const TextInputType.numberWithOptions(decimal: true),
-            onChanged: _refresh,
-            label: t.bodyBone,
+            regexFormatter: RegexPatterns.floatNumber,
+            onChanged: _onValueChanged,
+            label: _labelWithUnit(t.bodyBone, weightLabel),
             suffixText: weightLabel,
             errorText: _fieldError(_boneController),
           ),

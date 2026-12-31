@@ -9,19 +9,11 @@ import 'package:provider/provider.dart';
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 extension Diary on BuildContext {
-  Future<void> reloadDiary() {
-    MeasurementProvider? measurements;
-    try {
-      measurements = read<MeasurementProvider>();
-    } on ProviderNotFoundException {
-      measurements = null;
-    }
-    return Future.wait([
-      read<SupplyItemProvider>().fetchItems(),
-      read<BloodTestProvider>().fetchBloodTests(),
-      read<MedicationScheduleProvider>().fetchSchedules(),
-      read<MedicationIntakeProvider>().fetchIntakes(),
-      if (measurements != null) measurements.fetchMeasurements(),
-    ]);
-  }
+  Future<void> reloadDiary() => Future.wait([
+        read<SupplyItemProvider>().fetchItems(),
+        read<BloodTestProvider>().fetchBloodTests(),
+        read<MedicationScheduleProvider>().fetchSchedules(),
+        read<MedicationIntakeProvider>().fetchIntakes(),
+        read<MeasurementProvider>().fetchMeasurements(),
+      ]);
 }

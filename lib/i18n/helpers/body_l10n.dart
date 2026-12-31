@@ -1,6 +1,35 @@
+import 'dart:math' as math;
+
+import 'package:intl/intl.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/i18n/translations.g.dart';
+
+/// @agent gemini-4-neon
+String formatDecimal(
+  double value,
+  String localeTag, {
+  int decimals = 1,
+  bool signed = false,
+}) {
+  final threshold = 0.5 * math.pow(10, -decimals);
+  final clamped = value.abs() < threshold ? 0.0 : value;
+  final formatted = NumberFormat.decimalPatternDigits(
+    locale: localeTag,
+    decimalDigits: decimals,
+  ).format(clamped);
+  if (signed && clamped > 0) return '+$formatted';
+  return formatted;
+}
+
+/// @agent gemini-4-neon
+String formatTrimmedDecimal(double value, String localeTag) {
+  final rounded = value.roundToDouble();
+  if ((value - rounded).abs() < 1e-9) {
+    return NumberFormat.decimalPattern(localeTag).format(rounded.round());
+  }
+  return NumberFormat.decimalPattern(localeTag).format(value);
+}
 
 /// @agent gemini-4-neon
 extension WeightUnitL10n on WeightUnit {
@@ -8,6 +37,12 @@ extension WeightUnitL10n on WeightUnit {
         WeightUnit.kg => t.bodyUnitKg,
         WeightUnit.lb => t.bodyUnitLb,
       };
+
+  String format(double kg, String localeTag, {int decimals = 1}) =>
+      '${formatDecimal(fromKg(kg), localeTag, decimals: decimals)} $localizedName';
+
+  String formatSigned(double deltaKg, String localeTag, {int decimals = 1}) =>
+      '${formatDecimal(fromKg(deltaKg), localeTag, decimals: decimals, signed: true)} $localizedName';
 }
 
 /// @agent gemini-4-neon
@@ -16,6 +51,12 @@ extension LengthUnitL10n on LengthUnit {
         LengthUnit.cm => t.bodyUnitCm,
         LengthUnit.inch => t.bodyUnitIn,
       };
+
+  String format(double cm, String localeTag, {int decimals = 1}) =>
+      '${formatDecimal(fromCm(cm), localeTag, decimals: decimals)} $localizedName';
+
+  String formatSigned(double deltaCm, String localeTag, {int decimals = 1}) =>
+      '${formatDecimal(fromCm(deltaCm), localeTag, decimals: decimals, signed: true)} $localizedName';
 }
 
 /// @agent gemini-4-neon

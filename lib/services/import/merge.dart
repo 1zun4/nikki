@@ -18,6 +18,7 @@ import 'package:mona/util/ids.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 const _stockColumns = {'usedDose', 'amount'};
+const _measurementIgnoredColumns = {'key', 'source', 'time'};
 const _moleculeTables = {
   'medication_schedules',
   'supply_items',
@@ -60,7 +61,8 @@ class MergeRow {
 
   bool get _isNews => _hash != _importedHash;
 
-  List<String> get differences => _differences(values, current ?? const {});
+  List<String> get differences =>
+      _differences(values, current ?? const {}, ignore: _ignoreFor(table));
 }
 
 /// @agent claude-opus-5-6
@@ -106,6 +108,26 @@ class Merge {
         ),
     };
 
+    final measurementMatches = <String, List<int>>{};
+    if (diary['nikki_measurements'] case final mDiary?) {
+      for (final entry in mDiary.rows.entries) {
+        if (!mDiary.visible.contains(entry.key)) continue;
+        final kind = entry.value['kind'];
+        final time = entry.value['time'];
+        if (kind is String && time is String) {
+          (measurementMatches['$kind\u0000$time'] ??= []).add(entry.key);
+        }
+      }
+      for (final ids in measurementMatches.values) {
+        ids.sort();
+      }
+    }
+    final claimedIds = <int>{
+      for (final row in incoming)
+        if (row.table == 'nikki_measurements')
+          if (imported[row.link] case final known?) known['rowId'] as int,
+    };
+
     var processed = 0;
     for (final row in incoming) {
       if (merge._rows.containsKey(row.link)) {
@@ -114,14 +136,40 @@ class Merge {
       final (:rows, :visible, :notNull) = diary[row.table]!;
       final requiredParents = merge._requiredParents(row, notNull);
       final known = imported[row.link];
-      final id = known?['rowId'] as int? ?? merge._newId(row, rows, visible);
-      final fullValues = merge._values(row, id, (_) => true);
+      int? matchedId;
+      if (known == null && row.table == 'nikki_measurements') {
+        final kind = row.values['kind'];
+        final time = row.values['time'];
+        if (kind is String && time is String) {
+          final candidates = measurementMatches['$kind\u0000$time'];
+          if (candidates != null) {
+            for (final candidateId in candidates) {
+              if (claimedIds.add(candidateId)) {
+                matchedId = candidateId;
+                break;
+              }
+            }
+          }
+        }
+      }
+      final id = known?['rowId'] as int? ??
+          matchedId ??
+          merge._newId(row, rows, visible);
+      final current = rows[id];
+      var fullValues = merge._values(row, id, (_) => true);
+      if (row.table == 'nikki_measurements' && current != null) {
+        fullValues = {
+          ...fullValues,
+          'time': current['time'],
+          'source': current['source'],
+          'key': current['key'],
+        };
+      }
       final values = merge._hasDeletedTarget(row)
           ? merge._values(
               row, id, (target) => target.state != MergeState.deletedHere)
           : fullValues;
       final hash = _contentHash(row.table, fullValues);
-      final current = rows[id];
       final importedHash = known?['contentHash'] as String?;
       final state = switch (current) {
         null when known == null => MergeState.added,
@@ -473,8 +521,11 @@ class Merge {
 }
 
 /// @agent gemini-4-neon
-Set<String> _ignoreFor(String table) =>
-    table == 'supply_items' ? _stockColumns : const {};
+Set<String> _ignoreFor(String table) => switch (table) {
+      'supply_items' => _stockColumns,
+      'nikki_measurements' => _measurementIgnoredColumns,
+      _ => const {},
+    };
 
 /// @agent gemini-4-neon
 Iterable<RowLink> _linksOf(Object? value) sync* {

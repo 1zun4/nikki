@@ -123,7 +123,7 @@ void main() {
     await $('Days with data per year').scrollTo();
 
     await $(_bodyHistoryButton).tap();
-    await $('Measurement history').waitUntilVisible();
+    await $('Entries').waitUntilVisible();
     await $.tester.pageBack();
     await $.pumpAndSettle();
 

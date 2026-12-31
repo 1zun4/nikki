@@ -1215,17 +1215,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Body circumferences'
   String get bodyAddTapeSubtitle => 'Body circumferences';
 
-  /// en: 'Edit weight'
-  String get bodyEditWeight => 'Edit weight';
-
   /// en: 'Edit tape'
   String get bodyEditTape => 'Edit tape';
 
   /// en: 'Body settings'
   String get bodySettings => 'Body settings';
 
-  /// en: 'Measurement history'
-  String get bodyHistory => 'Measurement history';
+  /// en: 'Entries'
+  String get bodyHistory => 'Entries';
 
   /// en: 'No measurements recorded yet.'
   String get bodyHistoryEmpty => 'No measurements recorded yet.';
@@ -1236,29 +1233,32 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Trend weight'
   String get bodyTrendWeight => 'Trend weight';
 
-  /// en: '10-day exponential moving average'
-  String get bodyTrendSubtitle => '10-day exponential moving average';
+  /// en: 'Smoothed over about 10 days, so that daily ups and downs even out'
+  String get bodyTrendSubtitle =>
+      'Smoothed over about 10 days, so that daily ups and downs even out';
 
-  /// en: 'Scale {value}'
-  String bodyScaleRaw({required Object value}) => 'Scale ${value}';
+  /// en: 'Last weighed: {value}'
+  String bodyLastWeighed({required Object value}) => 'Last weighed: ${value}';
 
-  /// en: '{diff} vs trend'
-  String bodyVsTrend({required Object diff}) => '${diff} vs trend';
+  /// en: '{diff} below the highest weight'
+  String bodyBelowPeak({required Object diff}) =>
+      '${diff} below the highest weight';
 
-  /// en: 'Since peak'
-  String get bodySincePeak => 'Since peak';
+  /// en: 'Difference to the trend'
+  String get bodyDiffToTrend => 'Difference to the trend';
 
-  /// en: 'Peak {value}'
-  String bodyPeakValue({required Object value}) => 'Peak ${value}';
+  /// en: 'Change in 7 days'
+  String get bodyChange7d => 'Change in 7 days';
 
-  /// en: '7d {diff}'
-  String bodyLast7Days({required Object diff}) => '7d ${diff}';
+  /// en: 'Change in 30 days'
+  String get bodyChange30d => 'Change in 30 days';
 
-  /// en: '30d {diff}'
-  String bodyLast30Days({required Object diff}) => '30d ${diff}';
+  /// en: 'Average of the last 8 weeks: {rate} per week'
+  String bodyAvgLast8Weeks({required Object rate}) =>
+      'Average of the last 8 weeks: ${rate} per week';
 
-  /// en: '8w {rate}/wk'
-  String bodyPace8w({required Object rate}) => '8w ${rate}/wk';
+  /// en: 'Highest weight'
+  String get bodyHighestWeight => 'Highest weight';
 
   /// en: 'Weeks'
   String get bodyWeeksMode => 'Weeks';
@@ -1278,11 +1278,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: '1Y'
   String get bodyRange1y => '1Y';
 
-  /// en: 'All'
-  String get bodyRangeAll => 'All';
-
   /// en: 'Goal weight'
   String get bodyGoalWeight => 'Goal weight';
+
+  /// en: 'Goal {value}'
+  String bodyGoalLegend({required Object value}) => 'Goal ${value}';
 
   /// en: '{pct}% reached, {remaining} left'
   String bodyGoalProgress({required Object pct, required Object remaining}) =>
@@ -1297,9 +1297,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Goal {value}'
   String bodyGoalTarget({required Object value}) => 'Goal ${value}';
 
-  /// en: 'Not set'
-  String get bodyGoalNotSet => 'Not set';
-
   /// en: 'Height'
   String get bodyHeight => 'Height';
 
@@ -1313,6 +1310,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'BMI 25'
   String get bodyBmi25 => 'BMI 25';
 
+  /// en: 'BMI 25 = {value}'
+  String bodyBmi25Legend({required Object value}) => 'BMI 25 = ${value}';
+
   /// en: 'Scale values'
   String get bodyScaleValues => 'Scale values';
 
@@ -1322,8 +1322,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Mass'
   String get bodyCompositionMass => 'Mass';
 
-  /// en: 'Rates'
-  String get bodyCompositionRates => 'Rates';
+  /// en: 'Percent'
+  String get bodyCompositionPercent => 'Percent';
 
   /// en: 'Body fat'
   String get bodyFatPct => 'Body fat';
@@ -1423,14 +1423,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get bodyNavyInputError =>
       'Values are outside the valid range (0–100%). Check your measurements.';
 
-  /// en: 'Needs {fields}.'
-  String bodyNavyMissing({required Object fields}) => 'Needs ${fields}.';
+  /// en: 'Still needed: {fields}'
+  String bodyNavyMissing({required Object fields}) => 'Still needed: ${fields}';
 
   /// en: 'No tape measurements yet.'
   String get bodyTapeEmpty => 'No tape measurements yet.';
-
-  /// en: 'Change since first'
-  String get bodyTapeDelta => 'Change since first';
 
   /// en: 'Phases of loss'
   String get bodyPhases => 'Phases of loss';
@@ -1455,9 +1452,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
           required Object end}) =>
       '${weeks} wk · ${start} – ${end}';
 
-  /// en: 'Needs at least 16 weeks with weight data to compare phases.'
-  String get bodyPhasesEmpty =>
-      'Needs at least 16 weeks with weight data to compare phases.';
+  /// en: 'W{week}'
+  String bodyWeekTick({required Object week}) => 'W${week}';
 
   /// en: 'Milestones'
   String get bodyMilestones => 'Milestones';
@@ -1468,10 +1464,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: '{remaining} left'
   String bodyMilestoneRemaining({required Object remaining}) =>
       '${remaining} left';
-
-  /// en: 'Add weight measurements to track milestones.'
-  String get bodyMilestonesEmpty =>
-      'Add weight measurements to track milestones.';
 
   /// en: 'Days with data per year'
   String get bodyCoverage => 'Days with data per year';
@@ -1491,6 +1483,27 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Single metric'
   String get bodySingleMetric => 'Single metric';
 
+  /// en: '{title} from {start} to {end}: from {first} to {last}'
+  String bodyChartSummary(
+          {required Object title,
+          required Object start,
+          required Object end,
+          required Object first,
+          required Object last}) =>
+      '${title} from ${start} to ${end}: from ${first} to ${last}';
+
+  /// en: '{title} on {date}: {value}'
+  String bodyChartSingleSummary(
+          {required Object title,
+          required Object date,
+          required Object value}) =>
+      '${title} on ${date}: ${value}';
+
+  /// en: 'Phases of loss over {weeks} weeks: {loss}'
+  String bodyPhasesChartSummary(
+          {required Object weeks, required Object loss}) =>
+      'Phases of loss over ${weeks} weeks: ${loss}';
+
   /// en: 'Weight unit'
   String get bodyWeightUnit => 'Weight unit';
 
@@ -1509,11 +1522,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'in'
   String get bodyUnitIn => 'in';
 
-  /// en: 'Enter at least one value'
-  String get bodyAtLeastOneValue => 'Enter at least one value';
-
-  /// en: 'Enter a positive number'
-  String get bodyInvalidNumber => 'Enter a positive number';
+  /// en: 'Enter a number up to 100'
+  String get bodyMaxPercent => 'Enter a number up to 100';
 
   /// en: 'Delete measurement?'
   String get bodyDeleteMeasurement => 'Delete measurement?';
@@ -1763,6 +1773,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} entry is already in Nikki',
         other: '${count} entries are already in Nikki',
+      );
+
+  /// en: '(one) {1 line could not be read: {lines}} (other) {{count} lines could not be read: {lines}}'
+  String importSkippedLines({required num count, required Object lines}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '1 line could not be read: ${lines}',
+        other: '${count} lines could not be read: ${lines}',
       );
 
   /// en: '(one) {{count} entry imported} (other) {{count} entries imported}'
@@ -2204,45 +2222,48 @@ extension on Translations {
       'bodyAddWeightSubtitle' => 'Weight and optional scale values',
       'bodyAddTape' => 'Tape measurements',
       'bodyAddTapeSubtitle' => 'Body circumferences',
-      'bodyEditWeight' => 'Edit weight',
       'bodyEditTape' => 'Edit tape',
       'bodySettings' => 'Body settings',
-      'bodyHistory' => 'Measurement history',
+      'bodyHistory' => 'Entries',
       'bodyHistoryEmpty' => 'No measurements recorded yet.',
       'bodyWeight' => 'Weight',
       'bodyTrendWeight' => 'Trend weight',
-      'bodyTrendSubtitle' => '10-day exponential moving average',
-      'bodyScaleRaw' => ({required Object value}) => 'Scale ${value}',
-      'bodyVsTrend' => ({required Object diff}) => '${diff} vs trend',
-      'bodySincePeak' => 'Since peak',
-      'bodyPeakValue' => ({required Object value}) => 'Peak ${value}',
-      'bodyLast7Days' => ({required Object diff}) => '7d ${diff}',
-      'bodyLast30Days' => ({required Object diff}) => '30d ${diff}',
-      'bodyPace8w' => ({required Object rate}) => '8w ${rate}/wk',
+      'bodyTrendSubtitle' =>
+        'Smoothed over about 10 days, so that daily ups and downs even out',
+      'bodyLastWeighed' => ({required Object value}) =>
+          'Last weighed: ${value}',
+      'bodyBelowPeak' => ({required Object diff}) =>
+          '${diff} below the highest weight',
+      'bodyDiffToTrend' => 'Difference to the trend',
+      'bodyChange7d' => 'Change in 7 days',
+      'bodyChange30d' => 'Change in 30 days',
+      'bodyAvgLast8Weeks' => ({required Object rate}) =>
+          'Average of the last 8 weeks: ${rate} per week',
+      'bodyHighestWeight' => 'Highest weight',
       'bodyWeeksMode' => 'Weeks',
       'bodyTrendMode' => 'Trend',
       'bodyRange4w' => '4W',
       'bodyRange12w' => '12W',
       'bodyRange6m' => '6M',
       'bodyRange1y' => '1Y',
-      'bodyRangeAll' => 'All',
       'bodyGoalWeight' => 'Goal weight',
+      'bodyGoalLegend' => ({required Object value}) => 'Goal ${value}',
       'bodyGoalProgress' => (
               {required Object pct, required Object remaining}) =>
           '${pct}% reached, ${remaining} left',
       'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
       'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
       'bodyGoalTarget' => ({required Object value}) => 'Goal ${value}',
-      'bodyGoalNotSet' => 'Not set',
       'bodyHeight' => 'Height',
       'bodyHeightMissing' =>
         'Add your height in Body settings to calculate BMI and tape body fat.',
       'bodyBmi' => 'BMI',
       'bodyBmi25' => 'BMI 25',
+      'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
       'bodyScaleValues' => 'Scale values',
       'bodyComposition' => 'Body composition',
       'bodyCompositionMass' => 'Mass',
-      'bodyCompositionRates' => 'Rates',
+      'bodyCompositionPercent' => 'Percent',
       'bodyFatPct' => 'Body fat',
       'bodyFatMass' => 'Fat mass',
       'bodyLeanMass' => 'Lean mass',
@@ -2279,9 +2300,9 @@ extension on Translations {
           '${low}–${high} %',
       'bodyNavyInputError' =>
         'Values are outside the valid range (0–100%). Check your measurements.',
-      'bodyNavyMissing' => ({required Object fields}) => 'Needs ${fields}.',
+      'bodyNavyMissing' => ({required Object fields}) =>
+          'Still needed: ${fields}',
       'bodyTapeEmpty' => 'No tape measurements yet.',
-      'bodyTapeDelta' => 'Change since first',
       'bodyPhases' => 'Phases of loss',
       'bodyPhasesHint' => 'Loss since each phase\'s peak weight',
       'bodyPhaseCurrent' => 'Current phase',
@@ -2293,27 +2314,39 @@ extension on Translations {
               required Object start,
               required Object end}) =>
           '${weeks} wk · ${start} – ${end}',
-      'bodyPhasesEmpty' =>
-        'Needs at least 16 weeks with weight data to compare phases.',
+      'bodyWeekTick' => ({required Object week}) => 'W${week}',
       'bodyMilestones' => 'Milestones',
       'bodyMilestoneReached' => ({required Object date}) => 'Reached ${date}',
       'bodyMilestoneRemaining' => ({required Object remaining}) =>
           '${remaining} left',
-      'bodyMilestonesEmpty' => 'Add weight measurements to track milestones.',
       'bodyCoverage' => 'Days with data per year',
       'bodyCoverageYear' => 'Year',
       'bodyCoverageWeight' => 'Weight',
       'bodyCoverageScale' => 'Scale',
       'bodyCoverageTape' => 'Tape',
       'bodySingleMetric' => 'Single metric',
+      'bodyChartSummary' => (
+              {required Object title,
+              required Object start,
+              required Object end,
+              required Object first,
+              required Object last}) =>
+          '${title} from ${start} to ${end}: from ${first} to ${last}',
+      'bodyChartSingleSummary' => (
+              {required Object title,
+              required Object date,
+              required Object value}) =>
+          '${title} on ${date}: ${value}',
+      'bodyPhasesChartSummary' => (
+              {required Object weeks, required Object loss}) =>
+          'Phases of loss over ${weeks} weeks: ${loss}',
       'bodyWeightUnit' => 'Weight unit',
       'bodyLengthUnit' => 'Length unit',
       'bodyUnitKg' => 'kg',
       'bodyUnitLb' => 'lb',
       'bodyUnitCm' => 'cm',
       'bodyUnitIn' => 'in',
-      'bodyAtLeastOneValue' => 'Enter at least one value',
-      'bodyInvalidNumber' => 'Enter a positive number',
+      'bodyMaxPercent' => 'Enter a number up to 100',
       'bodyDeleteMeasurement' => 'Delete measurement?',
       'bodyDeleteMeasurementConfirm' =>
         'This entry will be removed from your diary.',
@@ -2485,6 +2518,12 @@ extension on Translations {
             count,
             one: '${count} entry is already in Nikki',
             other: '${count} entries are already in Nikki',
+          ),
+      'importSkippedLines' => ({required num count, required Object lines}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+            count,
+            one: '1 line could not be read: ${lines}',
+            other: '${count} lines could not be read: ${lines}',
           ),
       'importDone' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

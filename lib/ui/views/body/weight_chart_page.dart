@@ -1,9 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/body_calculator.dart';
+import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
@@ -12,7 +12,9 @@ import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/views/body/body_formatting.dart';
+import 'package:mona/ui/views/body/chart.dart';
+import 'package:mona/ui/widgets/fact_tile.dart';
+import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
@@ -33,14 +35,20 @@ class _WeightChartPageState extends State<WeightChartPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final measurements = context.watch<MeasurementProvider>().measurements;
-    final prefs = context.watch<PreferencesService>();
-    final unit = prefs.weightUnit;
+    final measurements = context.select(
+      (MeasurementProvider p) => p.measurements,
+    );
+    final (heightCm, goalWeightKg, goalStartKg, unit) = context.select(
+      (PreferencesService p) =>
+          (p.heightCm, p.goalWeightKg, p.goalStartKg, p.weightUnit),
+    );
     final locale = context.intlLanguageTag;
-    final report = buildBodyReport(
+    final fullDate = DateFormat.yMMMd(locale);
+    final report = cachedBodyReport(
       measurements,
-      heightCm: prefs.heightCm,
-      goalWeightKg: prefs.goalWeightKg,
+      heightCm: heightCm,
+      goalWeightKg: goalWeightKg,
+      goalStartKg: goalStartKg,
       weightUnit: unit,
     );
 
@@ -53,156 +61,181 @@ class _WeightChartPageState extends State<WeightChartPage> {
         if (w.weightKg != null) w,
     ];
 
-    final filteredDays = _filterByRange(weighedDays, (d) => d.date);
-    final filteredWeeks = _filterByRange(weighedWeeks, (w) => w.monday);
+    final filteredDays = filterByBodyRange(weighedDays, _range, (d) => d.date);
+    final filteredWeeks =
+        filterByBodyRange(weighedWeeks, _range, (w) => w.monday);
 
     final isTrendMode = _modeIndex == 1;
     final trend = report.trend;
 
-    return Scaffold(
-      backgroundColor: colorScheme.surfaceContainer,
-      appBar: AppBar(
-        title: Text(t.bodyWeight),
+    final chartData = _prepareChart(
+      isTrendMode: isTrendMode,
+      days: filteredDays,
+      weeks: filteredWeeks,
+      unit: unit,
+      goalKg: goalWeightKg,
+      bmi25Kg: report.bmi25Kg,
+      locale: locale,
+      colorScheme: colorScheme,
+    );
+
+    return LiquidGlassBottomClamp(
+      child: Scaffold(
         backgroundColor: colorScheme.surfaceContainer,
-      ),
-      body: SafeArea(
-        child: ListView(
-          padding: pagePadding,
-          children: [
-            const SizedBox(height: 8),
-            M3EToggleButtonGroup(
-              key: const ValueKey('weightChartModeToggle'),
-              type: M3EButtonGroupType.connected,
-              size: M3EButtonSize.xs,
-              selectedIndex: _modeIndex,
-              onSelectedIndexChanged: (i) {
-                if (i != null) setState(() => _modeIndex = i);
-              },
-              actions: [
-                M3EToggleButtonGroupAction(label: Text(t.bodyWeeksMode)),
-                M3EToggleButtonGroupAction(label: Text(t.bodyTrendMode)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            BodyRangeSelector(
-              selected: _range,
-              onChanged: (r) => setState(() => _range = r),
-            ),
-            const SizedBox(height: 12),
-            M3ESegmentedColumn(
-              padding: const EdgeInsets.all(16),
-              margin: const EdgeInsets.symmetric(vertical: 8),
-              color: colorScheme.surface,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+        appBar: AppBar(
+          title: Text(t.bodyWeight),
+          backgroundColor: colorScheme.surfaceContainer,
+        ),
+        body: SafeArea(
+          child: ListView(
+            padding: pagePadding,
+            children: [
+              const SizedBox(height: 8),
+              Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: M3EToggleButtonGroup(
+                    key: const ValueKey('weightChartModeToggle'),
+                    type: M3EButtonGroupType.connected,
+                    size: M3EButtonSize.xs,
+                    selectedIndex: _modeIndex,
+                    onSelectedIndexChanged: (i) {
+                      if (i != null) setState(() => _modeIndex = i);
+                    },
+                    actions: [
+                      M3EToggleButtonGroupAction(label: Text(t.bodyWeeksMode)),
+                      M3EToggleButtonGroupAction(label: Text(t.bodyTrendMode)),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              BodyRangeSelector(
+                selected: _range,
+                onChanged: (r) => setState(() => _range = r),
+              ),
+              const SizedBox(height: 12),
+              if (chartData != null)
+                M3ESegmentedColumn(
+                  padding: const EdgeInsets.all(16),
+                  margin: const EdgeInsets.symmetric(vertical: 8),
+                  color: colorScheme.surface,
                   children: [
-                    Text(
-                      isTrendMode ? t.bodyTrendWeight : t.bodyWeeksMode,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      t.bodyTrendSubtitle,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(color: colorScheme.onSurfaceVariant),
-                    ),
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      height: 240,
-                      child: _buildChart(
-                        context: context,
-                        isTrendMode: isTrendMode,
-                        days: filteredDays,
-                        weeks: filteredWeeks,
-                        unit: unit,
-                        goalKg: prefs.goalWeightKg,
-                        bmi25Kg: report.bmi25Kg,
-                        locale: locale,
-                      ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          isTrendMode ? t.bodyTrendWeight : t.bodyWeeksMode,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          t.bodyTrendSubtitle,
+                          style: theme.textTheme.bodySmall
+                              ?.copyWith(color: colorScheme.onSurfaceVariant),
+                        ),
+                        if (chartData.legend.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          BodyChartLegend(items: chartData.legend),
+                        ],
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          height: 240,
+                          child: BodyLineChart(
+                            series: chartData.series,
+                            referenceLines: chartData.references,
+                            origin: chartData.origin,
+                            locale: locale,
+                            semanticsLabel: chartData.summary,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
-            if (trend != null)
-              M3ESegmentedColumn(
-                padding: EdgeInsets.zero,
-                margin: const EdgeInsets.symmetric(vertical: 8),
-                color: colorScheme.surface,
-                children: [
-                  TappableListTile(
-                    title: t.bodyTrendWeight,
-                    subtitle: t.bodyScaleRaw(
-                      value: formatWeight(trend.rawKg, unit),
-                    ),
-                    trailing: Text(
-                      formatWeight(trend.trendKg, unit),
-                      style: theme.textTheme.titleMedium
-                          ?.copyWith(color: colorScheme.tertiary),
-                    ),
-                  ),
-                  TappableListTile(
-                    title: t.bodyVsTrend(
-                      diff: formatSignedWeight(trend.diffRawKg, unit),
-                    ),
-                    subtitle: [
-                      if (trend.delta7dKg != null)
-                        t.bodyLast7Days(
-                          diff: formatSignedWeight(trend.delta7dKg!, unit),
-                        ),
-                      if (trend.delta30dKg != null)
-                        t.bodyLast30Days(
-                          diff: formatSignedWeight(trend.delta30dKg!, unit),
-                        ),
-                      if (report.pace8wKgPerWeek != null)
-                        t.bodyPace8w(
-                          rate: formatSignedWeight(
-                            report.pace8wKgPerWeek!,
-                            unit,
-                            decimals: 2,
-                          ),
-                        ),
-                    ].join(' · '),
-                  ),
-                  if (report.peakDay != null && report.changeFromPeakKg != null)
+              if (trend != null)
+                M3ESegmentedColumn(
+                  padding: EdgeInsets.zero,
+                  margin: const EdgeInsets.symmetric(vertical: 8),
+                  color: colorScheme.surface,
+                  children: [
                     TappableListTile(
-                      title: t.bodySincePeak,
-                      subtitle:
-                          '${t.bodyPeakValue(value: formatWeight(report.peakDay!.weightKg!, unit))} · ${formatFullDate(report.peakDay!.date, locale)}',
+                      title: t.bodyTrendWeight,
+                      subtitle: t.bodyLastWeighed(
+                        value: unit.format(trend.rawKg, locale),
+                      ),
                       trailing: Text(
-                        formatSignedWeight(report.changeFromPeakKg!, unit),
+                        unit.format(trend.trendKg, locale),
+                        style: theme.textTheme.titleMedium
+                            ?.copyWith(color: colorScheme.tertiary),
+                      ),
+                    ),
+                    TappableListTile(
+                      title: t.bodyDiffToTrend,
+                      trailing: Text(
+                        unit.formatSigned(trend.diffRawKg, locale),
                         style: theme.textTheme.titleMedium,
                       ),
                     ),
+                    if (trend.delta7dKg != null)
+                      TappableListTile(
+                        title: t.bodyChange7d,
+                        trailing: Text(
+                          unit.formatSigned(trend.delta7dKg!, locale),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                    if (trend.delta30dKg != null)
+                      TappableListTile(
+                        title: t.bodyChange30d,
+                        trailing: Text(
+                          unit.formatSigned(trend.delta30dKg!, locale),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                    if (report.pace8wKgPerWeek != null)
+                      TappableListTile(
+                        title: t.bodyAvgLast8Weeks(
+                          rate: unit.formatSigned(
+                            report.pace8wKgPerWeek!,
+                            locale,
+                            decimals: 2,
+                          ),
+                        ),
+                      ),
+                    if (report.peakDay != null)
+                      TappableListTile(
+                        title: t.bodyHighestWeight,
+                        subtitle: report.peakDay!.date.format(fullDate),
+                        trailing: Text(
+                          unit.format(report.peakDay!.weightKg!, locale),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                  ],
+                ),
+              const FactsCard(
+                factIds: [
+                  'weight_day_to_day',
+                  'weight_weekly_rhythm',
+                  'weight_short_term_fat_free',
                 ],
               ),
-            const BodyFactsCard(
-              factIds: [
-                'weight_day_to_day',
-                'weight_weekly_rhythm',
-                'weight_short_term_fat_free',
-              ],
-            ),
-            const SizedBox(height: 24),
-          ],
+              const SizedBox(height: 24),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  List<T> _filterByRange<T>(List<T> items, Date Function(T) dateOf) {
-    final days = _range.days;
-    if (days == null || items.isEmpty) return items;
-    final cutoff = dateOf(items.last).subtract(Duration(days: days));
-    return [
-      for (final item in items)
-        if (!dateOf(item).isBefore(cutoff)) item,
-    ];
-  }
-
-  Widget _buildChart({
-    required BuildContext context,
+  ({
+    Date origin,
+    List<BodyChartSeries> series,
+    List<({double y, Color color, ChartLineStyle style})> references,
+    List<({String label, Color color, ChartLineStyle style})> legend,
+    String summary,
+  })? _prepareChart({
     required bool isTrendMode,
     required List<BodyDay> days,
     required List<BodyWeek> weeks,
@@ -210,177 +243,112 @@ class _WeightChartPageState extends State<WeightChartPage> {
     required double? goalKg,
     required double? bmi25Kg,
     required String locale,
+    required ColorScheme colorScheme,
   }) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final dates = <Date>[];
-    final primarySpots = <FlSpot>[];
-    final dotSpots = <FlSpot>[];
+    final series = <BodyChartSeries>[];
+    final Date origin;
+    final Date endDate;
+    final double firstValKg;
+    final double lastValKg;
 
     if (isTrendMode) {
-      if (days.isEmpty) return const SizedBox.shrink();
-      final origin = days.first.date;
+      if (days.isEmpty) return null;
+      origin = days.first.date;
+      endDate = days.last.date;
+      final dotSpots = <FlSpot>[];
+      final trendSpots = <FlSpot>[];
       for (final d in days) {
         final x = d.date.differenceInDays(origin).toDouble();
-        dates.add(d.date);
         dotSpots.add(FlSpot(x, unit.fromKg(d.weightKg!)));
         if (d.trendWeightKg != null) {
-          primarySpots.add(FlSpot(x, unit.fromKg(d.trendWeightKg!)));
+          trendSpots.add(FlSpot(x, unit.fromKg(d.trendWeightKg!)));
         }
       }
+      if (trendSpots.isEmpty) return null;
+      firstValKg = days.first.trendWeightKg ?? days.first.weightKg!;
+      lastValKg = days.last.trendWeightKg ?? days.last.weightKg!;
+      series.add(BodyChartSeries(
+        label: t.bodyWeight,
+        spots: dotSpots,
+        color: colorScheme.tertiary,
+        unit: unit.localizedName,
+        style: ChartLineStyle.dots,
+      ));
+      series.add(BodyChartSeries(
+        label: t.bodyTrendWeight,
+        spots: trendSpots,
+        color: colorScheme.primary,
+        unit: unit.localizedName,
+        style: ChartLineStyle.solid,
+      ));
     } else {
-      if (weeks.isEmpty) return const SizedBox.shrink();
-      final origin = weeks.first.monday;
-      for (final w in weeks) {
-        final x = w.monday.differenceInDays(origin).toDouble();
-        dates.add(w.monday);
-        primarySpots.add(FlSpot(x, unit.fromKg(w.weightKg!)));
-      }
+      if (weeks.isEmpty) return null;
+      origin = weeks.first.monday;
+      endDate = weeks.last.monday;
+      final weekSpots = [
+        for (final w in weeks)
+          FlSpot(
+            w.monday.differenceInDays(origin).toDouble(),
+            unit.fromKg(w.weightKg!),
+          ),
+      ];
+      firstValKg = weeks.first.weightKg!;
+      lastValKg = weeks.last.weightKg!;
+      series.add(BodyChartSeries(
+        label: t.bodyWeeksMode,
+        spots: weekSpots,
+        color: colorScheme.primary,
+        unit: unit.localizedName,
+        style: ChartLineStyle.solid,
+        fillArea: true,
+      ));
     }
 
-    if (primarySpots.isEmpty) return const SizedBox.shrink();
-    final origin = dates.first;
-    final goalY = goalKg != null ? unit.fromKg(goalKg) : null;
-    final bmi25Y = bmi25Kg != null ? unit.fromKg(bmi25Kg) : null;
-
-    final allY = [
-      for (final s in primarySpots) s.y,
-      for (final s in dotSpots) s.y,
-      if (goalY != null) goalY,
-      if (bmi25Y != null) bmi25Y,
+    final references = <({double y, Color color, ChartLineStyle style})>[
+      if (bmi25Kg != null)
+        (
+          y: unit.fromKg(bmi25Kg),
+          color: colorScheme.secondary,
+          style: ChartLineStyle.dashed,
+        ),
+      if (goalKg != null)
+        (
+          y: unit.fromKg(goalKg),
+          color: colorScheme.tertiary,
+          style: ChartLineStyle.dotted,
+        ),
     ];
-    final minY = (allY.reduce(math.min) - 1.0).floorToDouble();
-    final maxY = (allY.reduce(math.max) + 1.0).ceilToDouble();
-    final maxX = math.max(1.0, primarySpots.last.x);
 
-    return LineChart(
-      LineChartData(
-        minX: 0,
-        maxX: maxX,
-        minY: minY,
-        maxY: maxY,
-        clipData: const FlClipData.all(),
-        gridData: FlGridData(
-          show: true,
-          drawVerticalLine: false,
-          getDrawingHorizontalLine: (_) => FlLine(
-            color: colorScheme.outlineVariant,
-            strokeWidth: 0.5,
-            dashArray: const [6, 4],
-          ),
+    final legend = <({String label, Color color, ChartLineStyle style})>[
+      if (series.length >= 2 || references.isNotEmpty)
+        for (final s in series)
+          (label: s.label, color: s.color, style: s.style),
+      if (bmi25Kg != null)
+        (
+          label: t.bodyBmi25Legend(value: unit.format(bmi25Kg, locale)),
+          color: colorScheme.secondary,
+          style: ChartLineStyle.dashed,
         ),
-        borderData: FlBorderData(
-          show: true,
-          border: Border.all(color: colorScheme.outlineVariant),
+      if (goalKg != null)
+        (
+          label: t.bodyGoalLegend(value: unit.format(goalKg, locale)),
+          color: colorScheme.tertiary,
+          style: ChartLineStyle.dotted,
         ),
-        titlesData: FlTitlesData(
-          topTitles:
-              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles:
-              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          leftTitles: AxisTitles(
-            sideTitles: SideTitles(
-              showTitles: true,
-              reservedSize: 42,
-              getTitlesWidget: (v, _) => Text(
-                v.toStringAsFixed(0),
-                style: theme.textTheme.labelSmall,
-              ),
-            ),
-          ),
-          bottomTitles: AxisTitles(
-            sideTitles: SideTitles(
-              showTitles: true,
-              reservedSize: 28,
-              interval: math.max(1, maxX / 4),
-              getTitlesWidget: (v, meta) {
-                final d = origin.add(Duration(days: v.round()));
-                return SideTitleWidget(
-                  meta: meta,
-                  child: Text(
-                    formatShortDate(d, locale),
-                    style: theme.textTheme.labelSmall,
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-        extraLinesData: ExtraLinesData(
-          horizontalLines: [
-            if (bmi25Y != null)
-              HorizontalLine(
-                y: bmi25Y,
-                color: colorScheme.secondary.withValues(alpha: 0.7),
-                strokeWidth: 1.5,
-                dashArray: const [6, 4],
-                label: HorizontalLineLabel(
-                  show: true,
-                  alignment: Alignment.topRight,
-                  labelResolver: (_) => t.bodyBmi25,
-                  style: theme.textTheme.labelSmall
-                      ?.copyWith(color: colorScheme.secondary),
-                ),
-              ),
-            if (goalY != null)
-              HorizontalLine(
-                y: goalY,
-                color: colorScheme.tertiary.withValues(alpha: 0.7),
-                strokeWidth: 1.5,
-                dashArray: const [3, 3],
-                label: HorizontalLineLabel(
-                  show: true,
-                  alignment: Alignment.bottomRight,
-                  labelResolver: (_) => t.bodyGoalWeight,
-                  style: theme.textTheme.labelSmall
-                      ?.copyWith(color: colorScheme.tertiary),
-                ),
-              ),
-          ],
-        ),
-        lineBarsData: [
-          if (isTrendMode && dotSpots.isNotEmpty)
-            LineChartBarData(
-              spots: dotSpots,
-              barWidth: 0,
-              color: colorScheme.tertiary,
-              dotData: FlDotData(
-                show: true,
-                getDotPainter: (_, __, ___, ____) => FlDotCirclePainter(
-                  radius: 3,
-                  color: colorScheme.tertiary.withValues(alpha: 0.55),
-                  strokeWidth: 0,
-                ),
-              ),
-            ),
-          LineChartBarData(
-            spots: primarySpots,
-            isCurved: primarySpots.length > 2,
-            preventCurveOverShooting: true,
-            color: colorScheme.primary,
-            barWidth: 2.5,
-            dotData: FlDotData(show: primarySpots.length <= 1),
-            belowBarData: BarAreaData(
-              show: !isTrendMode,
-              color: colorScheme.primary.withValues(alpha: 0.2),
-            ),
-          ),
-        ],
-        lineTouchData: LineTouchData(
-          touchTooltipData: LineTouchTooltipData(
-            getTooltipColor: (_) => colorScheme.tertiaryContainer,
-            getTooltipItems: (spots) => [
-              for (final spot in spots)
-                LineTooltipItem(
-                  '${formatShortDate(origin.add(Duration(days: spot.x.round())), locale)}: ${spot.y.toStringAsFixed(1)} ${unit.localizedName}',
-                  theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onTertiaryContainer,
-                      ) ??
-                      const TextStyle(),
-                ),
-            ],
-          ),
-        ),
+    ];
+
+    return (
+      origin: origin,
+      series: series,
+      references: references,
+      legend: legend,
+      summary: chartSummaryText(
+        title: t.bodyWeight,
+        start: origin,
+        end: endDate,
+        firstValue: unit.format(firstValKg, locale),
+        lastValue: unit.format(lastValKg, locale),
+        locale: locale,
       ),
     );
   }
