@@ -46,6 +46,7 @@ dependencies:
   path: ^1.9.0
   clock: ^1.1.1
   decimal: ^3.2.4
+  rational: ^2.2.3
   flutter_svg: ^2.2.3
   graph_calculator: ^0.0.4
   fl_chart: ^1.1.1
