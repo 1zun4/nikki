@@ -28,15 +28,7 @@ IconData iconOf(MeasurementKind kind) => switch (kind) {
 
 /// @agent claude-opus-5-6
 class BodyValuesSection extends StatefulWidget {
-  const BodyValuesSection({super.key});
-
-  @override
-  State<BodyValuesSection> createState() => _BodyValuesSectionState();
-}
-
-/// @agent claude-opus-5-6
-class _BodyValuesSectionState extends State<BodyValuesSection> {
-  static const _charts = [
+  static const charts = [
     [MeasurementKind.sleep],
     [MeasurementKind.heartRate],
     [MeasurementKind.restingHeartRate],
@@ -47,13 +39,21 @@ class _BodyValuesSectionState extends State<BodyValuesSection> {
     [MeasurementKind.water],
   ];
 
+  const BodyValuesSection({super.key});
+
+  @override
+  State<BodyValuesSection> createState() => _BodyValuesSectionState();
+}
+
+/// @agent claude-opus-5-6
+class _BodyValuesSectionState extends State<BodyValuesSection> {
   BodyChartRange _range = BodyChartRange.twelveWeeks;
 
   @override
   Widget build(BuildContext context) {
     final report = context.watchFoodReport();
     final cards = [
-      for (final kinds in _charts)
+      for (final kinds in BodyValuesSection.charts)
         if ([
           for (final day in report.days)
             if (!day.date.isAfter(report.today) &&
@@ -106,16 +106,17 @@ class _ValueCard extends StatelessWidget {
   });
 
   String _valueOf(FoodDay day, String locale) {
+    if (kinds.length == 1) {
+      return kinds.single.formatTotal(day[kinds.single]!, locale);
+    }
     final values = [
       for (final kind in kinds)
-        if (day[kind] case final value?) (kind, value),
+        if (day[kind] case final value?)
+          formatDecimal(value, locale, decimals: 0)
+        else
+          '–',
     ];
-    final (kind, value) = values.last;
-    return [
-      for (final (_, value) in values.take(values.length - 1))
-        '${formatDecimal(value, locale, decimals: 0)}/',
-      kind.formatTotal(value, locale),
-    ].join();
+    return '${values.join('/')} ${kinds.first.dayTotalUnit}';
   }
 
   @override

@@ -754,5 +754,11 @@
   "sleepMinutes": "Sleep, minutes",
   "valueTooHigh": "At most {{highest}}",
   "lastOn": "Last on {{date}}",
-  "healthConnectReasons": "Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect."
+  "healthConnectReasons": "Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect.",
+  "appNeedsRestart": "{{app}} only takes the permissions back once Nikki was closed. Close Nikki completely, open it again and then connect.",
+  "valueFromMeals": "This comes from your meals. Type another value instead.",
+  "deleteDayValues": "Delete these values?",
+  "deleteDayValuesHint": "They disappear from this day, no matter where they came from. Later syncs do not bring them back.",
+  "typedByHand": "typed by you",
+  "importedValue": "imported"
 }

@@ -10,6 +10,7 @@ import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -58,6 +59,7 @@ class _NewDayValuesPageState extends State<NewDayValuesPage> {
   late final _filled = {
     for (final field in [_hours, _minutes, ..._fields.values]) field: '',
   };
+  var _fromMeals = <MeasurementKind>{};
   late Date _date;
 
   @override
@@ -77,11 +79,18 @@ class _NewDayValuesPageState extends State<NewDayValuesPage> {
   }
 
   void _fill() {
-    final totals = foodDays(_rows(), [
+    final rows = _rows();
+    final totals = foodDays(rows, [
           for (final meal in context.read<MealProvider>().meals)
             if (meal.date == _date) meal,
         ]).firstOrNull?.totals ??
         const {};
+    final withoutMeals =
+        foodDays(rows, const []).firstOrNull?.totals ?? const {};
+    _fromMeals = {
+      for (final MapEntry(key: kind, :value) in totals.entries)
+        if (withoutMeals[kind] != value) kind,
+    };
     final sleep = totals[MeasurementKind.sleep]?.round();
     final texts = {
       _hours: sleep == null ? '' : '${sleep ~/ 60}',
@@ -124,6 +133,9 @@ class _NewDayValuesPageState extends State<NewDayValuesPage> {
 
   String? _errorOf(MeasurementKind kind) {
     final text = _fields[kind]!.text;
+    if (text.trim().isEmpty && _fromMeals.contains(kind)) {
+      return t.valueFromMeals;
+    }
     return (_zeroAllowed.contains(kind)
             ? positiveDecimal(text)
             : strictlyPositiveDecimal(text)) ??
@@ -139,13 +151,10 @@ class _NewDayValuesPageState extends State<NewDayValuesPage> {
     final rows = _rows();
     final best = bestSourceOf(rows);
     final insert = <Measurement>[];
-    final deleteIds = <int>[];
+    final cleared = <Measurement>[];
     void set(MeasurementKind kind, double? value) {
       if (value == null) {
-        deleteIds.addAll([
-          for (final row in rows)
-            if (row.kind == kind) row.id
-        ]);
+        cleared.addAll(rows.where((row) => row.kind == kind));
         return;
       }
       final corrected = best.firstWhereOrNull((row) => row.kind == kind);
@@ -166,10 +175,35 @@ class _NewDayValuesPageState extends State<NewDayValuesPage> {
         set(kind, field.text.toDecimalOrNull?.toDouble());
       }
     }
-    await context
-        .read<MeasurementProvider>()
-        .saveChanges(insert: insert, deleteIds: deleteIds);
+    if (cleared.isNotEmpty && !await _mayDelete(cleared)) return;
+    if (!mounted) return;
+    await context.read<MeasurementProvider>().saveChanges(
+        insert: insert, deleteIds: [for (final row in cleared) row.id]);
     if (mounted) Navigator.pop(context);
+  }
+
+  Future<bool> _mayDelete(List<Measurement> cleared) async {
+    cleared.sort((a, b) => a.sourceRank.compareTo(b.sourceRank));
+    final sources = {
+      for (final kind in {for (final row in cleared) row.kind})
+        kind: {
+          for (final row in cleared)
+            if (row.kind == kind)
+              row.linkedApp ??
+                  (row.source == 'manual' ? t.typedByHand : t.importedValue),
+        },
+    };
+    return await Dialogs.confirmDeleteDialog(
+          context: context,
+          title: t.deleteDayValues,
+          content: [
+            for (final MapEntry(key: kind, value: names) in sources.entries)
+              '${kind.localizedName}: ${names.join(', ')}',
+            '',
+            t.deleteDayValuesHint,
+          ].join('\n'),
+        ) ??
+        false;
   }
 
   Widget _field(

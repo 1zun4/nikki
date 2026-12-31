@@ -3251,6 +3251,27 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get healthConnectReasons =>
       'Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect.';
 
+  /// en: '{app} only takes the permissions back once Nikki was closed. Close Nikki completely, open it again and then connect.'
+  String appNeedsRestart({required Object app}) =>
+      '${app} only takes the permissions back once Nikki was closed. Close Nikki completely, open it again and then connect.';
+
+  /// en: 'This comes from your meals. Type another value instead.'
+  String get valueFromMeals =>
+      'This comes from your meals. Type another value instead.';
+
+  /// en: 'Delete these values?'
+  String get deleteDayValues => 'Delete these values?';
+
+  /// en: 'They disappear from this day, no matter where they came from. Later syncs do not bring them back.'
+  String get deleteDayValuesHint =>
+      'They disappear from this day, no matter where they came from. Later syncs do not bring them back.';
+
+  /// en: 'typed by you'
+  String get typedByHand => 'typed by you';
+
+  /// en: 'imported'
+  String get importedValue => 'imported';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4897,6 +4918,15 @@ extension on Translations {
           'lastOn' => ({required Object date}) => 'Last on ${date}',
           'healthConnectReasons' =>
             'Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect.',
+          'appNeedsRestart' => ({required Object app}) =>
+              '${app} only takes the permissions back once Nikki was closed. Close Nikki completely, open it again and then connect.',
+          'valueFromMeals' =>
+            'This comes from your meals. Type another value instead.',
+          'deleteDayValues' => 'Delete these values?',
+          'deleteDayValuesHint' =>
+            'They disappear from this day, no matter where they came from. Later syncs do not bring them back.',
+          'typedByHand' => 'typed by you',
+          'importedValue' => 'imported',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -4994,6 +5024,9 @@ extension on Translations {
                 one: '1 bandage remaining',
                 other: '${count} bandages remaining',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'administrationRouteUnitMl' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -5030,9 +5063,6 @@ extension on Translations {
                 one: 'gram',
                 other: 'grams',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'administrationRouteUnitImplant' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

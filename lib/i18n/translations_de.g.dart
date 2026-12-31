@@ -2239,6 +2239,21 @@ class TranslationsDe extends Translations
   String get healthConnectReasons =>
       'Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect.';
   @override
+  String appNeedsRestart({required Object app}) =>
+      '${app} nimmt die Erlaubnis erst zurück, wenn Nikki geschlossen war. Schließ Nikki ganz, öffne es wieder und verbinde dann.';
+  @override
+  String get valueFromMeals =>
+      'Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.';
+  @override
+  String get deleteDayValues => 'Diese Werte löschen?';
+  @override
+  String get deleteDayValuesHint =>
+      'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.';
+  @override
+  String get typedByHand => 'von dir eingetragen';
+  @override
+  String get importedValue => 'importiert';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3850,6 +3865,15 @@ extension on TranslationsDe {
           'lastOn' => ({required Object date}) => 'Zuletzt am ${date}',
           'healthConnectReasons' =>
             'Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect.',
+          'appNeedsRestart' => ({required Object app}) =>
+              '${app} nimmt die Erlaubnis erst zurück, wenn Nikki geschlossen war. Schließ Nikki ganz, öffne es wieder und verbinde dann.',
+          'valueFromMeals' =>
+            'Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.',
+          'deleteDayValues' => 'Diese Werte löschen?',
+          'deleteDayValuesHint' =>
+            'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.',
+          'typedByHand' => 'von dir eingetragen',
+          'importedValue' => 'importiert',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -4077,6 +4101,9 @@ extension on TranslationsDe {
                 one: '${count} Dosis durchgehen',
                 other: '${count} Dosen durchgehen',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'overdueLeft' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -4115,9 +4142,6 @@ extension on TranslationsDe {
                 one: '${count} Dosis',
                 other: '${count} Dosen',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'portions' => ({required num count, required Object amount}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

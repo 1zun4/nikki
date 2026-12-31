@@ -757,5 +757,11 @@
   "sleepMinutes": "Schlaf, Minuten",
   "valueTooHigh": "Höchstens {{highest}}",
   "lastOn": "Zuletzt am {{date}}",
-  "healthConnectReasons": "Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect."
+  "healthConnectReasons": "Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect.",
+  "appNeedsRestart": "{{app}} nimmt die Erlaubnis erst zurück, wenn Nikki geschlossen war. Schließ Nikki ganz, öffne es wieder und verbinde dann.",
+  "valueFromMeals": "Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.",
+  "deleteDayValues": "Diese Werte löschen?",
+  "deleteDayValuesHint": "Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.",
+  "typedByHand": "von dir eingetragen",
+  "importedValue": "importiert"
 }
