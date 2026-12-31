@@ -9,6 +9,7 @@ const _settingsFactsTile = ValueKey('settingsFactsTile');
 const _factsSearch = ValueKey('factsSearch');
 const _navTabLevels = ValueKey('navTabLevels');
 
+const _antibiotics = 'Antibiotics';
 const _iron = 'Iron';
 const _vitaminD3 = 'Vitamin D3';
 const _coffeeStudy = 'Study, 34 women with low iron stores';
@@ -24,11 +25,11 @@ void main() {
     await $.launchApp();
     await $(Symbols.settings_rounded).tap();
     await $(_settingsFactsTile).scrollTo().tap();
-    await $(_iron)
-        .scrollTo(view: find.byType(ListView), step: 400, maxScrolls: 30);
+    await $(_antibiotics).waitUntilVisible();
 
     await $(_factsSearch).enterText('coffee');
     await $(_coffeeStudy).waitUntilVisible();
+    expect($(_iron), findsOneWidget);
     expect($(_vitaminD3), findsNothing);
     await $(_coffeeStudy).tap();
 
