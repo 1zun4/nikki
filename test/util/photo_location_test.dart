@@ -178,8 +178,8 @@ void main() {
         ...[0, 0, 0, 0],
         ...png.skip(33),
       ]);
-      final again = await redrawn(marked);
-      expect(secretsIn(again ?? const []), isEmpty);
+      final again = (await redrawn(marked))!;
+      expect(secretsIn(again), isEmpty);
     });
 
     test('a huge picture is drawn smaller', () async {
