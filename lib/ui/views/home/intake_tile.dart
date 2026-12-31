@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -70,6 +71,7 @@ class IntakeTile extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final result = await manager.quickTake(
       schedule: schedule,
+      dose: slot.dose,
       scheduledDate: slot.date,
       scheduledTime: slot.time,
       takenDateTime: clock.now().toUtc(),
@@ -128,13 +130,15 @@ class IntakeTile extends StatelessWidget {
           medicationIntakeProvider,
           supplyItemProvider,
           preferencesService,
-        ).canQuickTake(schedule);
+        ).canQuickTake(schedule, dose: slot.dose);
 
     final viewModel = IntakeTileViewModel(
       schedule: schedule,
       status: status,
       slotTime: slot.time,
       date: slot.date,
+      dose: slot.dose,
+      draw: slot.draw,
       intakeProvider: medicationIntakeProvider,
       supplyProvider: supplyItemProvider,
       now: now,
@@ -208,12 +212,15 @@ class IntakeTile extends StatelessWidget {
   }
 }
 
+/// @agent claude-opus-5-6
 class IntakeTileViewModel {
   IntakeTileViewModel({
     required this.schedule,
     required this.status,
     required this.slotTime,
     required this.date,
+    required this.dose,
+    this.draw,
     required this.intakeProvider,
     required this.supplyProvider,
     required this.now,
@@ -226,6 +233,8 @@ class IntakeTileViewModel {
   final ScheduleStatus status;
   final TimeOfDay? slotTime;
   final Date date;
+  final Decimal dose;
+  final String? draw;
   final MedicationIntakeProvider intakeProvider;
   final SupplyItemProvider supplyProvider;
   final DateTime now;
@@ -248,12 +257,22 @@ class IntakeTileViewModel {
     }
 
     final parts = [
-      schedule.molecule.localizedAmount(schedule.dose, schedule.dosingBasis),
+      if (dose > Decimal.zero)
+        schedule.molecule.localizedAmount(dose, schedule.dosingBasis),
       schedule.molecule.localizedNameWithEster(schedule.ester),
+      if (draw != null && !_hasLinkedSupply) t.drawAmount(draw: draw!),
       if (mealTiming != null) mealTiming!.localizedName,
     ];
     return parts.join(' • ');
   }
+
+  bool get _hasLinkedSupply =>
+      MedicationIntakeManager(
+        intakeProvider,
+        supplyProvider,
+        context.read<PreferencesService>(),
+      ).suggestMedicationItem(schedule: schedule) !=
+      null;
 
   String _inDays(int count) =>
       count == 1 ? t.tomorrow : t.inDaysCount(count: count);
@@ -269,7 +288,9 @@ class IntakeTileViewModel {
 
     if (_isDailySlot) {
       final time = slotTime!.format(context);
-      return status == ScheduleStatus.overdue ? "$time - ${t.yesterday}" : time;
+      return status == ScheduleStatus.overdue
+          ? "$time - ${_daysAgo(dateDifference)}"
+          : time;
     }
 
     switch (status) {

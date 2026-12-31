@@ -1273,6 +1273,14 @@ class TranslationsDe extends Translations
   @override
   String get weeksOn => 'Wochen mit Einnahme';
   @override
+  String get endDateBeforeStart => 'Vor dem Startdatum';
+  @override
+  String nextDose({required Object dose}) => 'Nächste Einnahme: ${dose}';
+  @override
+  String get schedulePaused => 'Pausiert';
+  @override
+  String get scheduleEnded => 'Beendet';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -2210,6 +2218,10 @@ extension on TranslationsDe {
           'unitWeeks' => 'Wochen',
           'weeksOff' => 'Wochen Pause',
           'weeksOn' => 'Wochen mit Einnahme',
+          'endDateBeforeStart' => 'Vor dem Startdatum',
+          'nextDose' => ({required Object dose}) => 'Nächste Einnahme: ${dose}',
+          'schedulePaused' => 'Pausiert',
+          'scheduleEnded' => 'Beendet',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

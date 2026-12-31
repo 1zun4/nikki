@@ -289,5 +289,9 @@
   "weeksOffCount_other": "{{count}} Wochen Pause",
   "weeksOn": "Wochen mit Einnahme",
   "weeksOnCount_one": "{{count}} Woche Einnahme",
-  "weeksOnCount_other": "{{count}} Wochen Einnahme"
+  "weeksOnCount_other": "{{count}} Wochen Einnahme",
+  "endDateBeforeStart": "Vor dem Startdatum",
+  "nextDose": "Nächste Einnahme: {{dose}}",
+  "schedulePaused": "Pausiert",
+  "scheduleEnded": "Beendet"
 }

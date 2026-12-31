@@ -6,21 +6,11 @@ import 'package:intl/intl.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
-import 'package:mona/i18n/helpers/administration_route_l10n.dart';
-import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 
 /// @agent gemini-4-neon
 extension MedicationScheduleL10n on MedicationSchedule {
-  String get localizedSummary =>
-      '${molecule.localizedAmount(dose, dosingBasis)} • '
-      '${molecule.localizedNameWithEster(ester)} • '
-      '${administrationRoute.localizedName}';
-
   String get localizedFrequency => scheduling.localizedFrequency;
-
-  String get localizedSummaryWithFrequency =>
-      '$localizedSummary\n$localizedFrequency';
 }
 
 /// @agent claude-opus-5-6

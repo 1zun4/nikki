@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
-import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
-import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
+import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
@@ -20,11 +21,12 @@ import 'package:provider/provider.dart';
 
 import 'new_schedule_main_info_page.dart';
 
+/// @agent claude-opus-5-6
 class SchedulesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.watch<PreferencesService>();
-    final scheduleStates = context.watchOrNull<ScheduleStateProvider>();
+    context.watchOrNull<ScheduleStateProvider>();
     final medicationScheduleProvider =
         context.watch<MedicationScheduleProvider>();
 
@@ -62,12 +64,16 @@ class SchedulesPage extends StatelessWidget {
                 for (final schedule in medicationScheduleProvider.schedules)
                   TappableListTile(
                     title: schedule.name,
-                    subtitle: [
-                      schedule.localizedSummaryWithFrequency,
-                      if (scheduleStates?.mealTimingOf(schedule.id)
-                          case final timing?)
-                        timing.localizedName,
-                    ].join(' • '),
+                    subtitle: switch (context.regimenOf(schedule)) {
+                      final regimen => [
+                          regimen.localizedSummary,
+                          regimen.localizedFrequency,
+                          if (regimen.localizedStatus(
+                                  DateFormat.yMMMd(context.intlLanguageTag))
+                              case final status?)
+                            status,
+                        ].join('\n'),
+                    },
                     leading: CircleAvatar(
                       child: Icon(
                         schedule.administrationRoute.icon,

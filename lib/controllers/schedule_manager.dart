@@ -1,4 +1,3 @@
-import 'package:clock/clock.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
@@ -43,14 +42,13 @@ class ScheduleManager {
           _differ(before, after)) {
         await txn.insert(
           'nikki_schedule_changes',
-          ScheduleChange(
-            before: before.schedule,
-            endDate: before.state.endDate,
-            dateTime: clock.now(),
-            status: status ?? before.status,
-            reason: reason,
-            symptoms: symptoms,
-          ).toMap(),
+          before
+              .changedTo(
+                status ?? before.status,
+                reason: reason,
+                symptoms: symptoms,
+              )
+              .toMap(),
         );
       }
       await txn.update(

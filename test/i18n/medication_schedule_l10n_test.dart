@@ -5,7 +5,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/dosing_basis.dart';
-import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
+import 'package:mona/data/model/regimen.dart';
+import 'package:mona/i18n/helpers/regimen_l10n.dart';
 
 import '../fixtures.dart';
 
@@ -25,7 +26,7 @@ void main() {
         );
 
         // Act
-        final summary = schedule.localizedSummary;
+        final summary = Regimen(schedule).localizedSummary;
 
         // Assert
         expect(summary, contains(expectedUnit));

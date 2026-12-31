@@ -23,7 +23,10 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
@@ -44,6 +47,7 @@ import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 class TakeMedicationPage extends StatefulWidget {
   final MedicationSchedule schedule;
   final TimeOfDay? scheduledTime;
@@ -61,11 +65,15 @@ class TakeMedicationPage extends StatefulWidget {
   State<TakeMedicationPage> createState() => _TakeMedicationPageState();
 }
 
+/// @agent claude-opus-5-6
 class _TakeMedicationPageState extends State<TakeMedicationPage> {
   late DateTime _takenDate;
   late TextEditingController _takenDoseController;
   late final DoseUnit? _displayUnit;
+  late final Regimen _regimen;
+  late DueDose _due;
   late Decimal _takenDose;
+  bool _doseEdited = false;
   late Decimal _wastedAmount;
   List<Placement> _selectedPlacements = [];
   List<Placement> _orderedPlacements = [];
@@ -82,7 +90,23 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
 
-  bool get _isFormValid => _takenDoseError == null;
+  bool get _isMeasured => !_regimen.state.reminderOnly;
+
+  bool get _isFormValid => !_isMeasured || _takenDoseError == null;
+
+  DueDose _dueDose() => _regimen.doseOn(
+        widget.scheduledDate ?? _takenDate.toDate,
+        time: widget.scheduledDate == null
+            ? TimeOfDay.fromDateTime(_takenDate)
+            : widget.scheduledTime,
+      );
+
+  String _amountText(Decimal dose) =>
+      widget.schedule.molecule.localizedAmountNumber(
+        dose,
+        widget.schedule.dosingBasis,
+        unit: _displayUnit,
+      );
 
   void _takeIntake(
     MedicationIntakeProvider medicationIntakeProvider,
@@ -138,10 +162,16 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   void _onTakenDateChanged(DateTime date) {
     setState(() {
       _takenDate = date;
+      _due = _dueDose();
+      if (!_doseEdited) {
+        _takenDose = _due.dose;
+        _takenDoseController.text = _amountText(_takenDose);
+      }
     });
   }
 
   void _onTakenDoseChanged() {
+    _doseEdited = true;
     final entered = _takenDoseController.text.toDecimalOrNull;
 
     if (entered != null) {
@@ -190,14 +220,12 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     super.initState();
     _displayUnit = widget.schedule.molecule.displayDoseUnit();
     _takenDate = clock.now();
-    _takenDose = widget.schedule.dose;
+    _regimen = context.regimenOf(widget.schedule);
+    _due = _dueDose();
+    _takenDose = _due.dose;
     _wastedAmount = Decimal.zero;
     _takenDoseController = TextEditingController(
-      text: widget.schedule.molecule.localizedAmountNumber(
-        widget.schedule.dose,
-        widget.schedule.dosingBasis,
-        unit: _displayUnit,
-      ),
+      text: _amountText(_takenDose),
     );
     _notesController = TextEditingController();
   }
@@ -237,12 +265,15 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
         if (!isLoading && !_hasInitializedSupplyItem) {
           final manager = MedicationIntakeManager(
               medicationIntakeProvider, supplyItemProvider, preferencesService);
-          _selectedSupplyItem =
-              manager.suggestMedicationItem(schedule: widget.schedule);
-          _selectedConsumables =
-              manager.suggestConsumableItems(schedule: widget.schedule);
-          _deadSpace = manager.suggestDeadSpace(scheduleId: widget.schedule.id);
           _hasInitializedSupplyItem = true;
+          if (_isMeasured) {
+            _selectedSupplyItem =
+                manager.suggestMedicationItem(schedule: widget.schedule);
+            _selectedConsumables =
+                manager.suggestConsumableItems(schedule: widget.schedule);
+            _deadSpace =
+                manager.suggestDeadSpace(scheduleId: widget.schedule.id);
+          }
         }
 
         final supplyItemOptions = supplyItemProvider.getItemsForMedication(
@@ -305,21 +336,24 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
-            FormTextField(
-                controller: _takenDoseController,
-                label: t.takenAmount,
-                onChanged: _onTakenDoseChanged,
-                inputType: TextInputType.numberWithOptions(decimal: true),
-                suffixText: widget.schedule.molecule.localizedDisplayUnit(
-                  widget.schedule.dosingBasis,
-                  unit: _displayUnit,
-                ),
-                errorText: _takenDoseError,
-                regexFormatter: RegexPatterns.floatNumber),
+            if (_isMeasured)
+              FormTextField(
+                  controller: _takenDoseController,
+                  label: t.takenAmount,
+                  onChanged: _onTakenDoseChanged,
+                  inputType: TextInputType.numberWithOptions(decimal: true),
+                  suffixText: widget.schedule.molecule.localizedDisplayUnit(
+                    widget.schedule.dosingBasis,
+                    unit: _displayUnit,
+                  ),
+                  errorText: _takenDoseError,
+                  regexFormatter: RegexPatterns.floatNumber),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)
               FormInfoText(
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),
-              ),
+              )
+            else if (_due.draw case final draw? when _takenDose == _due.dose)
+              FormInfoText(infoText: t.drawAmount(draw: draw)),
             FormSpacer(),
             if (usesPlacements && _orderedPlacements.isNotEmpty)
               PlacementPicker(
@@ -335,24 +369,25 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             if (isInjection ||
                 (usesPlacements && _orderedPlacements.isNotEmpty))
               FormSpacer(),
-            IntakeSupplyPicker(
-              medicationItem: _selectedSupplyItem is MedicationSupplyItem
-                  ? _selectedSupplyItem as MedicationSupplyItem
-                  : null,
-              consumables: _selectedConsumables,
-              medicationOptions: supplyItemOptions,
-              consumableOptions: supplyItemProvider.consumableItems,
-              onRemoveMedication: () =>
-                  setState(() => _selectedSupplyItem = null),
-              onRemoveConsumableAt: (index) => _onConsumablesChanged(
-                  [..._selectedConsumables]..removeAt(index)),
-              onAddMedication: (item) =>
-                  setState(() => _selectedSupplyItem = item),
-              onAddConsumable: (consumable) =>
-                  _onConsumablesChanged([..._selectedConsumables, consumable]),
-            ),
+            if (_isMeasured)
+              IntakeSupplyPicker(
+                medicationItem: _selectedSupplyItem is MedicationSupplyItem
+                    ? _selectedSupplyItem as MedicationSupplyItem
+                    : null,
+                consumables: _selectedConsumables,
+                medicationOptions: supplyItemOptions,
+                consumableOptions: supplyItemProvider.consumableItems,
+                onRemoveMedication: () =>
+                    setState(() => _selectedSupplyItem = null),
+                onRemoveConsumableAt: (index) => _onConsumablesChanged(
+                    [..._selectedConsumables]..removeAt(index)),
+                onAddMedication: (item) =>
+                    setState(() => _selectedSupplyItem = item),
+                onAddConsumable: (consumable) => _onConsumablesChanged(
+                    [..._selectedConsumables, consumable]),
+              ),
             FormSpacer(),
-            if (isInjection) ...[
+            if (isInjection && _isMeasured) ...[
               M3ESegmentedColumn(
                 padding: EdgeInsets.zero,
                 margin: EdgeInsets.symmetric(vertical: 8),

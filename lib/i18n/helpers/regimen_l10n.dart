@@ -28,7 +28,8 @@ extension RegimenL10n on Regimen {
   String get localizedFrequency => [
         schedule.localizedFrequency,
         for (final phase in phasesOn(Date.today()))
-          if (phase.kind == PhaseKind.step) phase.localizedFor(schedule),
+          if (phase.kind == PhaseKind.step)
+            phase.scheduling!.localizedFrequency,
         if (state.reminderOnly) t.reminderOnly,
         if (state.mealTiming case final timing?) timing.localizedName,
       ].join(' • ');

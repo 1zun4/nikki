@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +32,20 @@ class Regimen {
 
   RegimenStatus get status =>
       changes.lastOrNull?.status ?? RegimenStatus.active;
+
+  ScheduleChange changedTo(
+    RegimenStatus status, {
+    String? reason,
+    String? symptoms,
+  }) =>
+      ScheduleChange(
+        before: schedule,
+        endDate: state.endDate,
+        dateTime: clock.now(),
+        status: status,
+        reason: reason,
+        symptoms: symptoms,
+      );
 
   bool get isOver => state.endDate?.isBeforeToday ?? false;
 

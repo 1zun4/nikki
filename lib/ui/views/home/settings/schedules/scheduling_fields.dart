@@ -282,6 +282,7 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
         builder: (_) => TitrationStepPage(
           step: step,
           startWeek: _steps.isEmpty ? 1 : null,
+          dose: _steps.isEmpty ? widget.schedule.dose : null,
           scheduling: _steps.lastOrNull?.scheduling,
           takenWeeks: {
             for (final other in _steps)

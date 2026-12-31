@@ -1858,6 +1858,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Weeks on'
   String get weeksOn => 'Weeks on';
 
+  /// en: 'Before the start date'
+  String get endDateBeforeStart => 'Before the start date';
+
+  /// en: 'Next: {dose}'
+  String nextDose({required Object dose}) => 'Next: ${dose}';
+
+  /// en: 'Paused'
+  String get schedulePaused => 'Paused';
+
+  /// en: 'Ended'
+  String get scheduleEnded => 'Ended';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2821,6 +2833,10 @@ extension on Translations {
           'unitWeeks' => 'weeks',
           'weeksOff' => 'Weeks off',
           'weeksOn' => 'Weeks on',
+          'endDateBeforeStart' => 'Before the start date',
+          'nextDose' => ({required Object dose}) => 'Next: ${dose}',
+          'schedulePaused' => 'Paused',
+          'scheduleEnded' => 'Ended',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

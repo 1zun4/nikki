@@ -68,7 +68,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
 
-  bool get _isFormValid => _takenDoseError == null;
+  bool get _isMeasured => widget.intake.takenDose > Decimal.zero;
+
+  bool get _isFormValid => !_isMeasured || _takenDoseError == null;
 
   bool get _isInjection =>
       widget.intake.administrationRoute == AdministrationRoute.injection;
@@ -277,18 +279,19 @@ class _EditIntakePageState extends State<EditIntakePage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
-            FormTextField(
-              controller: _takenDoseController,
-              label: t.takenAmount,
-              onChanged: _onTakenDoseChanged,
-              inputType: TextInputType.numberWithOptions(decimal: true),
-              suffixText: widget.intake.molecule.localizedDisplayUnit(
-                widget.intake.dosingBasis,
-                unit: _displayUnit,
+            if (_isMeasured)
+              FormTextField(
+                controller: _takenDoseController,
+                label: t.takenAmount,
+                onChanged: _onTakenDoseChanged,
+                inputType: TextInputType.numberWithOptions(decimal: true),
+                suffixText: widget.intake.molecule.localizedDisplayUnit(
+                  widget.intake.dosingBasis,
+                  unit: _displayUnit,
+                ),
+                errorText: _takenDoseError,
+                regexFormatter: RegexPatterns.floatNumber,
               ),
-              errorText: _takenDoseError,
-              regexFormatter: RegexPatterns.floatNumber,
-            ),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)
               FormInfoText(
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),
@@ -309,24 +312,25 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 (_usesPlacements &&
                     preferencesService.placementsList.isNotEmpty))
               FormSpacer(),
-            IntakeSupplyPicker(
-              medicationItem: _selectedSupplyItem is MedicationSupplyItem
-                  ? _selectedSupplyItem as MedicationSupplyItem
-                  : null,
-              consumables: _selectedConsumables,
-              medicationOptions: supplyItemOptions,
-              consumableOptions: supplyItemProvider.consumableItems,
-              onRemoveMedication: () =>
-                  setState(() => _selectedSupplyItem = null),
-              onRemoveConsumableAt: (index) => _onConsumablesChanged(
-                  [..._selectedConsumables]..removeAt(index)),
-              onAddMedication: (item) =>
-                  setState(() => _selectedSupplyItem = item),
-              onAddConsumable: (consumable) =>
-                  _onConsumablesChanged([..._selectedConsumables, consumable]),
-            ),
+            if (_isMeasured)
+              IntakeSupplyPicker(
+                medicationItem: _selectedSupplyItem is MedicationSupplyItem
+                    ? _selectedSupplyItem as MedicationSupplyItem
+                    : null,
+                consumables: _selectedConsumables,
+                medicationOptions: supplyItemOptions,
+                consumableOptions: supplyItemProvider.consumableItems,
+                onRemoveMedication: () =>
+                    setState(() => _selectedSupplyItem = null),
+                onRemoveConsumableAt: (index) => _onConsumablesChanged(
+                    [..._selectedConsumables]..removeAt(index)),
+                onAddMedication: (item) =>
+                    setState(() => _selectedSupplyItem = item),
+                onAddConsumable: (consumable) => _onConsumablesChanged(
+                    [..._selectedConsumables, consumable]),
+              ),
             FormSpacer(),
-            if (_isInjection) ...[
+            if (_isInjection && _isMeasured) ...[
               M3ESegmentedColumn(
                 padding: EdgeInsets.zero,
                 margin: EdgeInsets.symmetric(vertical: 8),

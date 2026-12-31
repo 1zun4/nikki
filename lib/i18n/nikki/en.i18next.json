@@ -287,5 +287,9 @@
   "weeksOffCount_other": "{{count}} weeks off",
   "weeksOn": "Weeks on",
   "weeksOnCount_one": "{{count}} week on",
-  "weeksOnCount_other": "{{count}} weeks on"
+  "weeksOnCount_other": "{{count}} weeks on",
+  "endDateBeforeStart": "Before the start date",
+  "nextDose": "Next: {{dose}}",
+  "schedulePaused": "Paused",
+  "scheduleEnded": "Ended"
 }

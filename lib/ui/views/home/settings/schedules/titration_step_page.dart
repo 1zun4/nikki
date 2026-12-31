@@ -19,6 +19,7 @@ import 'package:mona/util/validators.dart';
 class TitrationStepPage extends StatefulWidget {
   final TitrationStep? step;
   final int? startWeek;
+  final Decimal? dose;
   final SchedulingStrategy? scheduling;
   final Set<int> takenWeeks;
   final MedicationSchedule schedule;
@@ -28,6 +29,7 @@ class TitrationStepPage extends StatefulWidget {
     super.key,
     this.step,
     this.startWeek,
+    this.dose,
     this.scheduling,
     required this.takenWeeks,
     required this.schedule,
@@ -43,7 +45,7 @@ class _TitrationStepPageState extends State<TitrationStepPage> {
   late final _weekController = TextEditingController(
       text: '${widget.step?.startWeek ?? widget.startWeek ?? ''}');
   late final _amountController = TextEditingController(
-    text: switch (widget.step?.dose) {
+    text: switch (widget.step?.dose ?? widget.dose) {
       final dose? => widget.schedule.molecule.localizedAmountNumber(
           dose,
           widget.schedule.dosingBasis,
