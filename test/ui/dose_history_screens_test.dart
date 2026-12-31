@@ -78,8 +78,14 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     db = await AppDatabase.getInstance().database;
     preferences = await PreferencesService.init();
-    (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
-        await db.providers(preferences);
+    (
+      :schedules,
+      :intakes,
+      :supplies,
+      bloodTests: _,
+      measurements: _,
+      meals: _
+    ) = await db.providers(preferences);
     states = ScheduleStateProvider(db: db);
     await states.fetchStates();
   });

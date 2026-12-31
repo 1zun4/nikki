@@ -1654,6 +1654,184 @@ class TranslationsDe extends Translations
   String get signOutFailed =>
       'Das Abmelden hat nicht geklappt. Versuch es noch einmal.';
   @override
+  String get bodyFood => 'Essen';
+  @override
+  String get foodEmpty =>
+      'Noch kein Essen. Es kommt mit YAZIO in den Einstellungen oder aus dessen exportierten Dateien.';
+  @override
+  String get breakfast => 'Frühstück';
+  @override
+  String get lunch => 'Mittagessen';
+  @override
+  String get dinner => 'Abendessen';
+  @override
+  String get snacks => 'Snacks';
+  @override
+  String get otherMeals => 'Sonstiges';
+  @override
+  String get fiber => 'Ballaststoffe';
+  @override
+  String get sugar => 'Zucker';
+  @override
+  String get saturatedFat => 'Gesättigte Fettsäuren';
+  @override
+  String get salt => 'Salz';
+  @override
+  String get alcohol => 'Alkohol';
+  @override
+  String get unnamedFood => 'Ohne Namen';
+  @override
+  String get soFarToday => 'Heute bisher';
+  @override
+  String goalOfDay({required Object value}) => 'Ziel ${value}';
+  @override
+  String get upToGoal => 'Nicht mehr als das Kalorienziel';
+  @override
+  String upToGoalDays({required Object within, required Object days}) =>
+      '${within} von ${days} Tagen';
+  @override
+  String get foodWeeks => 'Wochen';
+  @override
+  String get allWeeks => 'Alle Wochen';
+  @override
+  String get averagePerDay => 'Durchschnitt pro Tag';
+  @override
+  String get mealShares => 'Anteil jeder Mahlzeit';
+  @override
+  String get weekdayPattern => 'Wochentage';
+  @override
+  String get mostEnergyFrom => 'Meiste Energie aus';
+  @override
+  String get searchFoods => 'Lebensmittel suchen';
+  @override
+  String get noFoodFound => 'Nichts gefunden';
+  @override
+  String averageEachTime({required Object kcal}) =>
+      '${kcal} im Schnitt pro Mal';
+  @override
+  String get trackingCalendar => '26 Wochen';
+  @override
+  String get trackedFood => 'Essen';
+  @override
+  String get trackedWeightOnly => 'Nur gewogen';
+  @override
+  String get trackedNothing => 'Kein Eintrag';
+  @override
+  String trackedSummary({required Object food, required Object weight}) =>
+      'Tage mit Essen: ${food}, nur gewogen: ${weight}';
+  @override
+  String get allDays => 'Alle Tage';
+  @override
+  String get dayTitle => 'Tag';
+  @override
+  String get earlierDay => 'Früherer Tag';
+  @override
+  String get laterDay => 'Späterer Tag';
+  @override
+  String get dayEmpty => 'An diesem Tag ist nichts eingetragen.';
+  @override
+  String get doses => 'Dosen';
+  @override
+  String get noDayMatches => 'Kein Tag hat all das.';
+  @override
+  String get foodValues => 'Essenswerte im Verlauf';
+  @override
+  String get foodValue => 'Wert';
+  @override
+  String get onlyCompleteDays =>
+      'Nur Tage, an denen jeder Eintrag diesen Wert hat';
+  @override
+  String get noValues => 'Keine Werte in dieser Zeit.';
+  @override
+  String get energy => 'Energie';
+  @override
+  String get energyOpen => 'Verbrauch und Bilanz';
+  @override
+  String get energyBalance => 'Bilanz';
+  @override
+  String get energyExpenditure => 'Verbrauch';
+  @override
+  String get energyIntake => 'Gegessen';
+  @override
+  String get energyResting => 'Ruheenergie';
+  @override
+  String perDay({required Object value}) => '${value} am Tag';
+  @override
+  String get energyEstimate => 'Schätzung aus Essen, Gewicht und Körperfett';
+  @override
+  String get energyMeaning =>
+      'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.';
+  @override
+  String get energySpread =>
+      'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.';
+  @override
+  String get energyMissing => 'Für eine Schätzung fehlt noch';
+  @override
+  String energyNeedsFood(
+          {required Object needed,
+          required Object days,
+          required Object have}) =>
+      'Essen an ${needed} von ${days} Tagen, bisher an ${have}';
+  @override
+  String energyNeedsWeighIns(
+          {required Object needed,
+          required Object span,
+          required Object have,
+          required Object apart}) =>
+      'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander. Bisher an ${have}, ${apart} Tage auseinander';
+  @override
+  String energyNeedsBodyFat({required Object days}) =>
+      'Körperfett, mindestens einmal in diesen ${days} Tagen';
+  @override
+  String get energyContradiction =>
+      'Essen und Gewicht passen in diesen Tagen nicht zusammen. Prüfe die Einträge.';
+  @override
+  String get energyUnlogged =>
+      'Essen, das nicht eingetragen ist, lässt den Verbrauch niedriger aussehen.';
+  @override
+  String get howCalculated => 'So wird gerechnet';
+  @override
+  String formulaIntake({required Object days, required Object kcal}) =>
+      'Summe der Tage mit Einträgen ÷ ${days} Tage = ${kcal}. Tage ohne Einträge zählen nicht mit.';
+  @override
+  String formulaWeight(
+          {required Object count,
+          required Object change,
+          required Object days,
+          required Object start}) =>
+      'Eine Gerade durch ${count} Wiegungen ergibt ${change} in ${days} Tagen, ab ${start}.';
+  @override
+  String formulaFat(
+          {required Object pct, required Object start, required Object fat}) =>
+      'Körperfett ${pct} von ${start} = ${fat}';
+  @override
+  String formulaSplit({required Object fat, required Object lean}) =>
+      'Von der Änderung sind ${fat} Fett und ${lean} Magermasse.';
+  @override
+  String formulaExpenditure(
+          {required Object intake,
+          required Object balance,
+          required Object expenditure}) =>
+      'Gegessen ${intake} − Bilanz (${balance}) = ${expenditure}';
+  @override
+  String get shareSummary => 'Zusammenfassung teilen';
+  @override
+  String get summary => 'Zusammenfassung';
+  @override
+  String get summaryHint =>
+      'Genau dieser Text wird geteilt. Mit wem, wählst du.';
+  @override
+  String get shareText => 'Text teilen';
+  @override
+  String get shareFailed => 'Der Text konnte nicht geteilt werden.';
+  @override
+  String summaryTrend({required Object value, required Object change}) =>
+      'Trend ${value}, ${change} in 30 Tagen';
+  @override
+  String get summaryLastWeeks => 'Letzte Wochen';
+  @override
+  String get energyChartHint => 'Jeder Punkt umfasst die 28 Tage davor';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1942,6 +2120,76 @@ class TranslationsDe extends Translations
         count,
         one: '${count} Tag war nicht lesbar und bleibt, wie er war',
         other: '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
+      );
+  @override
+  String portions({required num count, required Object amount}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${amount} Portion',
+        other: '${amount} Portionen',
+      );
+  @override
+  String foodWithoutValue({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Ohne 1 Eintrag, der dazu keinen Wert hat',
+        other: 'Ohne ${count} Einträge, die dazu keinen Wert haben',
+      );
+  @override
+  String averageOfDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Durchschnitt aus 1 Tag mit Einträgen',
+        other: 'Durchschnitt aus ${count} Tagen mit Einträgen',
+      );
+  @override
+  String averageOfValues({required num count, required Object name}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${name}, Durchschnitt aus 1 Tag mit Wert',
+        other: '${name}, Durchschnitt aus ${count} Tagen mit Wert',
+      );
+  @override
+  String valueOnDays({required num count, required Object value}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${value} an 1 Tag',
+        other: '${value} an ${count} Tagen',
+      );
+  @override
+  String loggedDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '1 Tag mit Einträgen',
+        other: '${count} Tage mit Einträgen',
+      );
+  @override
+  String mealAverage({required num count, required Object kcal}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${kcal} an 1 Tag',
+        other: '${kcal} im Schnitt, an ${count} Tagen',
+      );
+  @override
+  String timesEaten({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Einmal',
+        other: '${count}-mal',
+      );
+  @override
+  String doseCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '1 Dosis',
+        other: '${count} Dosen',
+      );
+  @override
+  String daysFound({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '1 Tag',
+        other: '${count} Tage',
       );
 }
 
@@ -2843,6 +3091,115 @@ extension on TranslationsDe {
           'deleteAppData' => 'Daten löschen',
           'signOutFailed' =>
             'Das Abmelden hat nicht geklappt. Versuch es noch einmal.',
+          'bodyFood' => 'Essen',
+          'foodEmpty' =>
+            'Noch kein Essen. Es kommt mit YAZIO in den Einstellungen oder aus dessen exportierten Dateien.',
+          'breakfast' => 'Frühstück',
+          'lunch' => 'Mittagessen',
+          'dinner' => 'Abendessen',
+          'snacks' => 'Snacks',
+          'otherMeals' => 'Sonstiges',
+          'fiber' => 'Ballaststoffe',
+          'sugar' => 'Zucker',
+          'saturatedFat' => 'Gesättigte Fettsäuren',
+          'salt' => 'Salz',
+          'alcohol' => 'Alkohol',
+          'unnamedFood' => 'Ohne Namen',
+          'soFarToday' => 'Heute bisher',
+          'goalOfDay' => ({required Object value}) => 'Ziel ${value}',
+          'upToGoal' => 'Nicht mehr als das Kalorienziel',
+          'upToGoalDays' => ({required Object within, required Object days}) =>
+              '${within} von ${days} Tagen',
+          'foodWeeks' => 'Wochen',
+          'allWeeks' => 'Alle Wochen',
+          'averagePerDay' => 'Durchschnitt pro Tag',
+          'mealShares' => 'Anteil jeder Mahlzeit',
+          'weekdayPattern' => 'Wochentage',
+          'mostEnergyFrom' => 'Meiste Energie aus',
+          'searchFoods' => 'Lebensmittel suchen',
+          'noFoodFound' => 'Nichts gefunden',
+          'averageEachTime' => ({required Object kcal}) =>
+              '${kcal} im Schnitt pro Mal',
+          'trackingCalendar' => '26 Wochen',
+          'trackedFood' => 'Essen',
+          'trackedWeightOnly' => 'Nur gewogen',
+          'trackedNothing' => 'Kein Eintrag',
+          'trackedSummary' => (
+                  {required Object food, required Object weight}) =>
+              'Tage mit Essen: ${food}, nur gewogen: ${weight}',
+          'allDays' => 'Alle Tage',
+          'dayTitle' => 'Tag',
+          'earlierDay' => 'Früherer Tag',
+          'laterDay' => 'Späterer Tag',
+          'dayEmpty' => 'An diesem Tag ist nichts eingetragen.',
+          'doses' => 'Dosen',
+          'noDayMatches' => 'Kein Tag hat all das.',
+          'foodValues' => 'Essenswerte im Verlauf',
+          'foodValue' => 'Wert',
+          'onlyCompleteDays' =>
+            'Nur Tage, an denen jeder Eintrag diesen Wert hat',
+          'noValues' => 'Keine Werte in dieser Zeit.',
+          'energy' => 'Energie',
+          'energyOpen' => 'Verbrauch und Bilanz',
+          'energyBalance' => 'Bilanz',
+          'energyExpenditure' => 'Verbrauch',
+          'energyIntake' => 'Gegessen',
+          'energyResting' => 'Ruheenergie',
+          'perDay' => ({required Object value}) => '${value} am Tag',
+          'energyEstimate' => 'Schätzung aus Essen, Gewicht und Körperfett',
+          'energyMeaning' =>
+            'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.',
+          'energySpread' =>
+            'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.',
+          'energyMissing' => 'Für eine Schätzung fehlt noch',
+          'energyNeedsFood' => (
+                  {required Object needed,
+                  required Object days,
+                  required Object have}) =>
+              'Essen an ${needed} von ${days} Tagen, bisher an ${have}',
+          'energyNeedsWeighIns' => (
+                  {required Object needed,
+                  required Object span,
+                  required Object have,
+                  required Object apart}) =>
+              'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander. Bisher an ${have}, ${apart} Tage auseinander',
+          'energyNeedsBodyFat' => ({required Object days}) =>
+              'Körperfett, mindestens einmal in diesen ${days} Tagen',
+          'energyContradiction' =>
+            'Essen und Gewicht passen in diesen Tagen nicht zusammen. Prüfe die Einträge.',
+          'energyUnlogged' =>
+            'Essen, das nicht eingetragen ist, lässt den Verbrauch niedriger aussehen.',
+          'howCalculated' => 'So wird gerechnet',
+          'formulaIntake' => ({required Object days, required Object kcal}) =>
+              'Summe der Tage mit Einträgen ÷ ${days} Tage = ${kcal}. Tage ohne Einträge zählen nicht mit.',
+          'formulaWeight' => (
+                  {required Object count,
+                  required Object change,
+                  required Object days,
+                  required Object start}) =>
+              'Eine Gerade durch ${count} Wiegungen ergibt ${change} in ${days} Tagen, ab ${start}.',
+          'formulaFat' => (
+                  {required Object pct,
+                  required Object start,
+                  required Object fat}) =>
+              'Körperfett ${pct} von ${start} = ${fat}',
+          'formulaSplit' => ({required Object fat, required Object lean}) =>
+              'Von der Änderung sind ${fat} Fett und ${lean} Magermasse.',
+          'formulaExpenditure' => (
+                  {required Object intake,
+                  required Object balance,
+                  required Object expenditure}) =>
+              'Gegessen ${intake} − Bilanz (${balance}) = ${expenditure}',
+          'shareSummary' => 'Zusammenfassung teilen',
+          'summary' => 'Zusammenfassung',
+          'summaryHint' =>
+            'Genau dieser Text wird geteilt. Mit wem, wählst du.',
+          'shareText' => 'Text teilen',
+          'shareFailed' => 'Der Text konnte nicht geteilt werden.',
+          'summaryTrend' => ({required Object value, required Object change}) =>
+              'Trend ${value}, ${change} in 30 Tagen',
+          'summaryLastWeeks' => 'Letzte Wochen',
+          'energyChartHint' => 'Jeder Punkt umfasst die 28 Tage davor',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -3095,6 +3452,66 @@ extension on TranslationsDe {
                 one: '${count} Tag war nicht lesbar und bleibt, wie er war',
                 other:
                     '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
+              ),
+          'portions' => ({required num count, required Object amount}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${amount} Portion',
+                other: '${amount} Portionen',
+              ),
+          'foodWithoutValue' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Ohne 1 Eintrag, der dazu keinen Wert hat',
+                other: 'Ohne ${count} Einträge, die dazu keinen Wert haben',
+              ),
+          'averageOfDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Durchschnitt aus 1 Tag mit Einträgen',
+                other: 'Durchschnitt aus ${count} Tagen mit Einträgen',
+              ),
+          'averageOfValues' => ({required num count, required Object name}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${name}, Durchschnitt aus 1 Tag mit Wert',
+                other: '${name}, Durchschnitt aus ${count} Tagen mit Wert',
+              ),
+          'valueOnDays' => ({required num count, required Object value}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${value} an 1 Tag',
+                other: '${value} an ${count} Tagen',
+              ),
+          'loggedDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Tag mit Einträgen',
+                other: '${count} Tage mit Einträgen',
+              ),
+          'mealAverage' => ({required num count, required Object kcal}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${kcal} an 1 Tag',
+                other: '${kcal} im Schnitt, an ${count} Tagen',
+              ),
+          'timesEaten' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Einmal',
+                other: '${count}-mal',
+              ),
+          'doseCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Dosis',
+                other: '${count} Dosen',
+              ),
+          'daysFound' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Tag',
+                other: '${count} Tage',
               ),
           _ => null,
         };

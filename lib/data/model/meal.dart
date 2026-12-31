@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:mona/data/model/date.dart';
 import 'package:mona/util/ids.dart';
 
 /// @agent claude-opus-5-6
@@ -72,6 +73,27 @@ class Meal {
     required this.source,
     required this.key,
   });
+
+  factory Meal.fromMap(Map<String, Object?> map) => Meal(
+        day: map['day'] as String,
+        time: DateTime.tryParse(map['time'] as String? ?? ''),
+        daytime: map['daytime'] as String,
+        food: map['food'] as String?,
+        name: map['name'] as String?,
+        producer: map['producer'] as String?,
+        amount: map['amount'] as double?,
+        unit: map['unit'] as String?,
+        serving: map['serving'] as String?,
+        servingQuantity: map['servingQuantity'] as double?,
+        nutrients: Map<String, double>.from(
+            jsonDecode(map['nutrients'] as String) as Map),
+        source: map['source'] as String,
+        key: map['key'] as String,
+      );
+
+  Date get date => Date.fromString('${day}T00:00:00Z');
+
+  double? get energyKcal => nutrients['energy_kcal'];
 
   Map<String, Object?> toMap() => {
         'day': day,

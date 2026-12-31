@@ -1,9 +1,11 @@
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -81,6 +83,13 @@ extension Diary on Database {
         fromMap: Measurement.fromMap,
       );
 
+  Repository<Meal> get mealRepository => Repository(
+        db: this,
+        tableName: 'nikki_meals',
+        toMap: (it) => it.toMap(),
+        fromMap: Meal.fromMap,
+      );
+
   Future<
       ({
         MedicationScheduleProvider schedules,
@@ -88,6 +97,7 @@ extension Diary on Database {
         SupplyItemProvider supplies,
         BloodTestProvider bloodTests,
         MeasurementProvider measurements,
+        MealProvider meals,
       })> providers(PreferencesService preferences) async {
     final lists = (
       schedules: MedicationScheduleProvider(
@@ -96,12 +106,14 @@ extension Diary on Database {
       supplies: SupplyItemProvider(repository: supplyRepository),
       bloodTests: BloodTestProvider(repository: bloodTestRepository),
       measurements: MeasurementProvider(repository: measurementRepository),
+      meals: MealProvider(repository: mealRepository),
     );
     await lists.schedules.fetchSchedules();
     await lists.intakes.fetchIntakes();
     await lists.supplies.fetchItems();
     await lists.bloodTests.fetchBloodTests();
     await lists.measurements.fetchMeasurements();
+    await lists.meals.fetchMeals();
     return lists;
   }
 }
