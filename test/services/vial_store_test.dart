@@ -1,9 +1,11 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
@@ -458,6 +460,62 @@ void main() {
     expect(await diary.db.dump(), before);
   });
 
+  test('a rest that only rounding left takes no liquid', () async {
+    await diary.take(1, 1, '2');
+    await diary.addLiquid(diary.liquid(1, 2, '0.5'));
+    await diary.take(1, 3, '2', wasted: '1.575');
+    expect(diary.item(1).remainingDose, isNot(Decimal.zero));
+
+    expect(await diary.addLiquid(diary.liquid(1, 4, '1')), VialProblem.empty);
+  });
+
+  test('liquid counts with the amount that was shown', () async {
+    final dose = await diary.take(1, 1, '2');
+    await diary.store.adjust(1,
+        left: _d('10'),
+        reason: AdjustmentReason.counted,
+        time: VialDiary.day(2));
+    await diary.refresh();
+    await diary.manager.deleteIntake(dose);
+    await expectVial(1, '10', '2', '5');
+
+    await diary.addLiquid(diary.liquid(1, 3, '0.4'));
+
+    await expectVial(1, '10', '2.4', '25/6');
+    await recordUnexplainedStock(diary.db);
+    expect((await diary.history(1)).adjustments, hasLength(1));
+  });
+
+  test('two answers bring back the dose that was typed', () async {
+    final dose = await diary.take(1, 3, '2');
+    final liquid = diary.liquid(1, 2, '0.3');
+    Future<void> answer() async {
+      final asked = (await diary.history(1)).dosesWithOtherStrength.single;
+      expect(await diary.store.keepDrawnVolume(1, asked), isNull);
+      await diary.refresh();
+    }
+
+    await diary.addLiquid(liquid);
+    await answer();
+    expect(
+        (await diary.db.intakes())[dose.id]!.takenDose, _d('1.739130434783'));
+    await diary.deleteLiquid(liquid);
+    await answer();
+
+    expect((await diary.db.intakes())[dose.id]!.takenDose, _d('2'));
+    expect((await diary.store.vialsOfDose(dose.id)).single.amount, _d('2'));
+  });
+
+  test('vials and bottles belong to everybody', () async {
+    await diary.store.saveVial(Vial(id: 9, stage: VialStage.powder));
+    await diary.store.saveBottle(MixingLiquid(id: 7, volume: _d('30')));
+
+    selectedPerson = 2;
+
+    expect([for (final it in await diary.store.vials()) it.id], [9]);
+    expect([for (final it in await diary.store.bottles()) it.id], [7]);
+  });
+
   test('stock adjusted by hand takes mg and mL', () async {
     await diary.addLiquid(diary.liquid(1, 2, '0.5'));
     expect(
@@ -483,6 +541,21 @@ void main() {
         .deleteAdjustment((await diary.history(1)).adjustments.single);
     await diary.refresh();
     await expectVial(1, '10', '2.5', '4');
+  });
+
+  test('a start below what was taken is refused', () async {
+    await diary.take(1, 1, '2');
+    final before = await diary.db.dump();
+
+    expect(
+        await diary.store
+            .correctStart(1, totalDose: _d('1.9'), strength: _f('5')),
+        VialProblem.vialTooEmpty);
+    expect(await diary.db.dump(), before);
+    expect(
+        await diary.store
+            .correctStart(1, totalDose: _d('2'), strength: _f('5')),
+        isNull);
   });
 
   test('a strength that was wrong from the start', () async {
@@ -530,6 +603,100 @@ void main() {
       ],
       [_f('2'), _f('1')],
     );
+  });
+
+  group('a blend', () {
+    Vial blend(
+      List<(String amount, String unit)> parts, {
+      required String amount,
+      String unit = 'mg',
+      VialStage stage = VialStage.inUse,
+    }) =>
+        Vial(
+          id: 5,
+          stage: stage,
+          name: 'Blend',
+          molecule: Molecule(name: 'example', massUnit: unit),
+          administrationRoute: AdministrationRoute.injection,
+          amount: _d(amount),
+          parts: [
+            for (final (index, (amount, unit)) in parts.indexed)
+              CompoundPart(
+                  compound: 'Part $index', amount: _d(amount), rawUnit: unit),
+          ],
+          startStrength: stage == VialStage.powder ? null : _f('5'),
+        );
+
+    for (final stage in [VialStage.powder, VialStage.inUse]) {
+      test('is refused when its parts do not add up, ${stage.name}', () async {
+        const milligrams = [('10', 'mg'), ('5', 'mg')];
+        final before = await diary.db.dump();
+        for (final (vial, problem) in [
+          (
+            blend(milligrams, amount: '15000', stage: stage),
+            VialProblem.noDose
+          ),
+          (
+            blend(const [('10', 'mg'), ('500', 'IU')],
+                amount: '510', stage: stage),
+            VialProblem.differentUnits
+          ),
+          (
+            blend(milligrams, amount: '15', unit: 'IU', stage: stage),
+            VialProblem.differentUnits
+          ),
+        ]) {
+          expect(await diary.store.addVials(vial), problem);
+        }
+        expect(await diary.db.dump(), before);
+        expect(
+            await diary.store
+                .addVials(blend(milligrams, amount: '15', stage: stage)),
+            isNull);
+      });
+    }
+
+    test('is not mixed when its parts do not add up', () async {
+      final powder = blend(const [('10', 'mg'), ('5', 'mg')],
+          amount: '15000', stage: VialStage.powder);
+      await diary.store.saveVial(powder);
+      expect(
+          await diary.store.mix(powder, [diary.liquid(5, 1, '2')],
+              mixedOn: VialDiary.day(1)),
+          VialProblem.noDose);
+    });
+  });
+
+  test('an import that changes a split dose gives the second vial back',
+      () async {
+    await diary.addMonaVial(2);
+    final preferences = await PreferencesService.init();
+    final typed = await diary.take(1, 1, '2');
+    final row = typed.toMap()..remove('id');
+    await diary.manager.deleteIntake(typed);
+    Future<void> import(String dose) async {
+      final merge = await Merge.prepare(diary.db, 'test', [
+        IncomingRow(
+            table: 'medication_intakes',
+            key: 'one',
+            values: {...row, 'takenDose': dose}),
+      ]);
+      await merge.apply(merge.rows.toSet(), preferences);
+      await diary.refresh();
+    }
+
+    await import('2');
+    final dose = diary.intakes.intakes.single;
+    await diary.edit(dose, otherVials: {2: _d('1.2')});
+    await expectVial(2, '8.8', '1.76', '5');
+
+    await import('3');
+
+    await expectVial(1, '7', '1.4', '5');
+    await expectVial(2, '10', '2', '5');
+    expect(await diary.store.vialsOfDose(dose.id), hasLength(1));
+    await recordUnexplainedStock(diary.db);
+    expect(await diary.db.query('nikki_supply_adjustments'), isEmpty);
   });
 
   test('an import leaves the strength of a vial with added liquid', () async {

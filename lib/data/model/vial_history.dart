@@ -57,7 +57,7 @@ class VialStep {
 
   Decimal? get doseOfDrawnVolume =>
       switch ((drawnVolume, after.strength.value)) {
-        (final volume?, final real?) => (volume * real).stored,
+        (final volume?, final real?) => (volume * real).stored.round(scale: 12),
         _ => null,
       };
 
@@ -246,7 +246,10 @@ class VialHistory {
       var change = Decimal.zero;
       switch (event) {
         case final VialLiquid liquid:
-          contents = contents.withLiquid(liquid.volume);
+          contents = contents
+              .withAmount(contents.amount.clamp(Decimal.zero, item.totalDose))
+              .withLiquid(liquid.volume)
+              .withAmount(contents.amount);
           strength = contents.strength.value?.stored;
         case final SupplyAdjustment adjustment:
           change = adjustment.change;

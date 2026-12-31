@@ -281,12 +281,46 @@ void main() {
       expect(doesNotFit('8', null, lost: '0.01'), {VialProblem.vialTooEmpty});
       expect(doesNotFit('8.01', SyringeSize.units100),
           {VialProblem.syringeTooSmall, VialProblem.vialTooEmpty});
+      expect(doesNotFit('7.5', null, lost: '0.1'), isEmpty);
+      expect(doesNotFit('7.5', null, lost: '0.11'), {VialProblem.vialTooEmpty});
       for (final size in SyringeSize.values) {
         if (size.units case final units?) {
           expect(size.volume * _f('100'), Rational.fromInt(units));
         }
       }
     });
+  });
+
+  test('where a draw from two vials does not fit', () {
+    Set<VialProblem> doesNotFit(String dose,
+            {String lost = '0', SyringeSize? syringe}) =>
+        SplitDraw(
+          _d(dose),
+          first: VialContents.ofStrength(_d('1'), _f('5')),
+          second: VialContents.ofStrength(_d('4'), _f('20')),
+          lost: _d(lost),
+          syringe: syringe,
+        ).draw.doesNotFit;
+
+    expect(doesNotFit('5'), isEmpty);
+    expect(doesNotFit('5.01'), {VialProblem.vialTooEmpty});
+    expect(doesNotFit('3', lost: '0.1'), isEmpty);
+    expect(doesNotFit('3', lost: '0.11'), {VialProblem.vialTooEmpty});
+    expect(doesNotFit('3', syringe: SyringeSize.units30), isEmpty);
+    expect(doesNotFit('3.2', syringe: SyringeSize.units30),
+        {VialProblem.syringeTooSmall});
+  });
+
+  test('a stored strength of zero has no draw', () {
+    IntakeSupply part(String strength) => IntakeSupply(
+        id: 1,
+        intakeId: 1,
+        supplyItemId: 1,
+        amount: _d('2'),
+        strength: _d(strength));
+
+    expect(part('0').volume, isNull);
+    expect(part('5').volume, _f('0.4'));
   });
 
   group('order of time', () {

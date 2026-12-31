@@ -47,6 +47,12 @@ class VialStore {
           IntakeSupply.fromMap(row),
       ];
 
+  Future<List<IntakeSupply>> partsOfDeletedVials() async => [
+        for (final row in await _db.query('nikki_intake_supplies',
+            where: 'supplyItemId IS NULL AND id != intakeId'))
+          IntakeSupply.fromMap(row),
+      ];
+
   Future<void> saveBottle(MixingLiquid bottle) =>
       _save(_db, 'nikki_mixing_liquids', bottle.toMap());
 
@@ -65,9 +71,10 @@ class VialStore {
             final id = randomId();
             final powder = Vial.fromMap({...vial.toMap(), 'id': id});
             if (vial.stage == VialStage.powder) {
-              if (strength != null || !_holdsSomething(powder)) {
+              if (strength != null) {
                 throw const _Refused(VialProblem.noDose);
               }
+              _checkAmount(powder);
               await txn.insert('nikki_vials', powder.toMap());
             } else {
               if (strength == null || strength <= Rational.zero) {
@@ -110,7 +117,7 @@ class VialStore {
 
   Future<VialProblem?> addLiquid(VialLiquid liquid) =>
       _changeLiquids(liquid.vialId, (before) {
-        if (before.item.remainingDose == Decimal.zero) {
+        if (before.now.amount.round(scale: 12) <= Decimal.zero) {
           throw const _Refused(VialProblem.empty);
         }
         if (before.isAtMixing(liquid)) {
@@ -280,7 +287,7 @@ class VialStore {
     Future<void> Function(Transaction txn, VialHistory before) change,
   ) =>
       _unlessRefused((txn) async {
-        await recordUnexplainedStock(txn);
+        await recordUnexplainedStock(txn, {supplyItemId});
         await recordIntakeSupplies(txn, {supplyItemId});
         final before = await _history(txn, supplyItemId);
         if (before == null) throw const _Refused(VialProblem.notMixed);
@@ -327,11 +334,22 @@ class VialStore {
     }
   }
 
-  bool _holdsSomething(Vial vial) =>
-      (vial.amount ?? Decimal.zero) > Decimal.zero &&
-      vial.name != null &&
-      vial.molecule != null &&
-      vial.administrationRoute != null;
+  void _checkAmount(Vial vial) {
+    final amount = vial.amount ?? Decimal.zero;
+    if (amount <= Decimal.zero ||
+        vial.name == null ||
+        vial.molecule == null ||
+        vial.administrationRoute == null) {
+      throw const _Refused(VialProblem.noDose);
+    }
+    if (vial.parts.isEmpty) return;
+    final total = blendTotal(vial.parts);
+    if (total.problem case final problem?) throw _Refused(problem);
+    if (vial.parts.first.rawUnit != vial.molecule!.massUnit) {
+      throw const _Refused(VialProblem.differentUnits);
+    }
+    if (total.value != amount) throw const _Refused(VialProblem.noDose);
+  }
 
   Future<void> _fill(
     Transaction txn,
@@ -341,7 +359,7 @@ class VialStore {
     required DateTime? mixedOn,
     bool isMixed = false,
   }) async {
-    if (!_holdsSomething(vial)) throw const _Refused(VialProblem.noDose);
+    _checkAmount(vial);
     await txn.insert(
       'supply_items',
       MedicationSupplyItem(

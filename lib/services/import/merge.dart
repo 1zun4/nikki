@@ -253,6 +253,10 @@ class Merge {
                 row.differences.any(_drawColumns.contains)) {
               batch.delete('nikki_intake_supplies',
                   where: 'intakeId = ?', whereArgs: [row.id]);
+              touchedSupplies.addAll([
+                for (final part in _records.intakeSupplies[row.id] ?? const [])
+                  if (part.supplyItemId case final int id) id,
+              ]);
             }
           }
           _batchRemember(batch, row);

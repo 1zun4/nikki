@@ -297,8 +297,9 @@ class IntakeSupply {
   bool get isMain => id == intakeId;
 
   Rational? get volume => switch (strength) {
-        final it? => amount.toRational() / it.toRational(),
-        null => null,
+        final it? when it > Decimal.zero =>
+          amount.toRational() / it.toRational(),
+        _ => null,
       };
 
   Map<String, Object?> toMap() => {
