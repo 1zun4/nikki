@@ -238,7 +238,6 @@ class _NewWeightPageState extends State<NewWeightPage> {
             regexFormatter: RegexPatterns.floatNumber,
             onChanged: _onValueChanged,
             label: _labelWithUnit(t.bodyWeight, weightLabel),
-            suffixText: weightLabel,
             errorText: _fieldError(_weightController),
           ),
         FormDateTimeField(
@@ -267,7 +266,6 @@ class _NewWeightPageState extends State<NewWeightPage> {
             regexFormatter: RegexPatterns.floatNumber,
             onChanged: _onValueChanged,
             label: _labelWithUnit(t.bodyFatPct, '%'),
-            suffixText: '%',
             errorText: _fieldError(_fatPctController, isPercent: true),
           ),
         if (_showField(MeasurementKind.muscle))
@@ -278,7 +276,6 @@ class _NewWeightPageState extends State<NewWeightPage> {
             regexFormatter: RegexPatterns.floatNumber,
             onChanged: _onValueChanged,
             label: _labelWithUnit(t.bodyMuscle, muscleSuffix),
-            suffixText: muscleSuffix,
             errorText: _fieldError(
               _muscleController,
               isPercent: _muscleIsPercent,
@@ -292,7 +289,6 @@ class _NewWeightPageState extends State<NewWeightPage> {
             regexFormatter: RegexPatterns.floatNumber,
             onChanged: _onValueChanged,
             label: _labelWithUnit(t.bodyWaterPct, '%'),
-            suffixText: '%',
             errorText: _fieldError(_waterPctController, isPercent: true),
           ),
         if (_showField(MeasurementKind.visceralFat))
@@ -313,7 +309,6 @@ class _NewWeightPageState extends State<NewWeightPage> {
             regexFormatter: RegexPatterns.floatNumber,
             onChanged: _onValueChanged,
             label: _labelWithUnit(t.bodyBone, weightLabel),
-            suffixText: weightLabel,
             errorText: _fieldError(_boneController),
           ),
       ],
