@@ -63,7 +63,10 @@ class _FactsPageState extends State<FactsPage> {
     final topics = _matches(provider.topics);
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.facts)),
+      appBar: AppBar(
+        title: Text(t.facts),
+        backgroundColor: Theme.of(context).colorScheme.surface,
+      ),
       body: Column(
         children: [
           Padding(

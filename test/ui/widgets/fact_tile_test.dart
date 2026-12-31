@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -37,6 +38,9 @@ void main() {
   Future<void> show(WidgetTester tester, Fact fact) => tester.pumpWidget(
         MaterialApp(home: Scaffold(body: FactTile(fact))),
       );
+
+  Iterable<SemanticsNode> semanticsOf(WidgetTester tester) =>
+      tester.semantics.simulatedAccessibilityTraversal();
 
   tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
@@ -86,6 +90,26 @@ void main() {
       find.text('PubMed 25441954\nQuote compared with PubMed, Dec 31, 2026'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('reads every statement out with its own source', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await show(tester, disputed);
+
+    expect(
+      [
+        for (final node in semanticsOf(tester))
+          if (node.label.isNotEmpty) node.label,
+      ],
+      [
+        'Fat helped.',
+        'Study, 50 adults',
+        t.factsOtherStudies,
+        'Fat did not help.',
+        'Study, 62 adults',
+      ],
+    );
+    semantics.dispose();
   });
 
   testWidgets('speaks German', (tester) async {

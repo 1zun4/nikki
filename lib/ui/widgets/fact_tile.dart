@@ -65,16 +65,19 @@ class _StatementView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(right: contentInset),
-          child: Text(statement.text.localized,
-              style: Theme.of(context).textTheme.bodyMedium),
-        ),
-        ...statement.sources.map(_SourceView.new),
-      ],
+    return Semantics(
+      container: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(right: contentInset),
+            child: Text(statement.text.localized,
+                style: Theme.of(context).textTheme.bodyMedium),
+          ),
+          ...statement.sources.map(_SourceView.new),
+        ],
+      ),
     );
   }
 }
@@ -106,6 +109,7 @@ class _SourceViewState extends State<_SourceView> {
           children: [
             Expanded(
               child: Semantics(
+                container: true,
                 button: true,
                 expanded: _isOpen,
                 child: InkWell(
