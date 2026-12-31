@@ -121,7 +121,8 @@ class _Day extends StatelessWidget {
               _fitted(
                 date.format(DateFormat('ccccc', context.intlLanguageTag)),
                 date.isToday
-                    ? theme.textTheme.titleSmall
+                    ? theme.textTheme.labelMedium
+                        ?.copyWith(fontWeight: FontWeight.w900)
                     : theme.textTheme.labelMedium,
               ),
               const SizedBox(height: 4),

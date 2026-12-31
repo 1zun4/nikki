@@ -121,6 +121,9 @@ class _OverdueDoseState extends State<_OverdueDose> {
       children: [
         Card.filled(
           margin: const EdgeInsets.symmetric(vertical: 4),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(contentInset),
             child: Column(

@@ -105,6 +105,7 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
                       M3EToggleButtonGroupAction(label: Text(t.calendarList)),
                     ],
                   ),
+                  const SizedBox(height: 8),
                   if (schedules.length > 1)
                     FormDropdownField<int?>(
                       key: const ValueKey('calendarSchedule'),
