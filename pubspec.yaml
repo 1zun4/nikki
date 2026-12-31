@@ -117,8 +117,6 @@ dev_dependencies:
 # is the `.dev` id, NOT the base `com.deliacheminot.mona`. This matters: Patrol
 # uninstalls/reinstalls this package and `clearPackageData` wipes its data
 # between tests — pointing it at the base id would destroy a production install.
-  flutter_local_notifications_platform_interface: any
-  test_api: any
 patrol:
   app_name: Nikki
   test_directory: integration_test
