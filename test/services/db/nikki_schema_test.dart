@@ -502,14 +502,14 @@ void main() {
     });
   });
 
-  for (final (release, next) in [
-    ('0.4.0', 'batches'),
-    ('0.5.0', 'lab results')
+  for (final (release, missing) in [
+    ('0.4.0', {'batches', 'files', 'symptoms', 'lab results'}),
+    ('0.5.0', {'batches', 'files', 'lab results'}),
   ]) {
     test('update_test SQL files fit the tables of $release', () async {
       final db = await emptyDatabase();
       await applyNikkiSteps(db,
-          only: nikkiSteps.keys.takeWhile((step) => step != next).toList());
+          only: nikkiSteps.keys.toSet().difference(missing));
       final tables = await db.query('sqlite_master',
           columns: ['name'], where: "type = 'table'");
 
@@ -524,6 +524,27 @@ void main() {
       }
 
       expect(read, greaterThan(15));
+
+      final before = await db.query('blood_tests');
+      expect(before, isNotEmpty);
+      await applyNikkiSteps(db);
+      await db.execute('PRAGMA foreign_keys = ON');
+      expect(await db.query('blood_tests'), before);
+      expect(await db.query('nikki_lab_results'), isEmpty);
+      for (final line in File('scripts/update_test/nikki_lab_results.sql')
+          .readAsLinesSync()) {
+        await db.execute(line);
+      }
+      await db.delete('blood_tests', where: 'id = 880');
+      expect(
+        [
+          for (final row in await db.query('nikki_lab_results'))
+            row['bloodTestId'],
+        ],
+        [881, 881],
+      );
+      expect(
+          await db.query('nikki_files', where: 'bloodTestId = 880'), isEmpty);
     });
   }
 
