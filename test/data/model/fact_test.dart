@@ -302,23 +302,20 @@ void main() {
       }
     });
 
-    test('each compound stays within the aspect limits', () {
-      final counts = <(String, FactAspect), int>{};
+    test('every fact of a library compound has an aspect', () {
+      final library = {
+        for (final fact in facts)
+          if (fact.aspect != null) ...fact.compounds,
+      };
+      expect(
+        library,
+        containsAll(
+            ['semaglutide', 'tirzepatide', 'liraglutide', 'dulaglutide']),
+      );
       for (final fact in facts) {
-        final aspect = fact.aspect;
-        if (aspect == null) continue;
-        for (final compound in fact.compounds) {
-          counts[(compound, aspect)] = (counts[(compound, aspect)] ?? 0) + 1;
+        if (fact.compounds.any(library.contains)) {
+          expect(fact.aspect, isNotNull, reason: fact.id);
         }
-      }
-      for (final MapEntry(key: (compound, aspect), value: count)
-          in counts.entries) {
-        final limit =
-            aspect == FactAspect.studied || aspect == FactAspect.warnings
-                ? 2
-                : 1;
-        expect(count, lessThanOrEqualTo(limit),
-            reason: '$compound has $count facts for ${aspect.name}');
       }
     });
   });

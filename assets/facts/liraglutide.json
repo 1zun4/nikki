@@ -5,29 +5,21 @@
   },
   "facts": [
     {
-      "id": "liraglutide_status",
+      "id": "liraglutide_status_diabetes",
       "compounds": [
         "liraglutide"
       ],
       "aspect": "status",
       "text": {
-        "en": "Approved in the US and EU as Victoza for type 2 diabetes (EU since 2009; in the US also for cardiovascular risk in adults with type 2 diabetes) and as Saxenda for weight management (EU since 2015).",
-        "de": "In den USA und der EU zugelassen als Victoza für Typ-2-Diabetes (EU seit 2009; in den USA auch für das Herz-Kreislauf-Risiko bei Erwachsenen mit Typ-2-Diabetes) und als Saxenda zur Gewichtskontrolle (EU seit 2015)."
+        "en": "Approved as Victoza for type 2 diabetes in adults, in the EU since 2009, and today also from age 10. The US label also names it to lower heart attack, stroke and cardiovascular death in adults with type 2 diabetes.",
+        "de": "Als Victoza für Typ-2-Diabetes bei Erwachsenen zugelassen, in der EU seit 2009, heute auch ab 10 Jahren. Die US-Fachinformation nennt es auch gegen Herzinfarkt, Schlaganfall und Tod durch Herz-Kreislauf-Krankheit bei Typ-2-Diabetes."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Victoza (USA)",
           "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
-          "quote": "VICTOZA is indicated: • as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus, • to reduce the risk of major adverse cardiovascular events […] in adults with type 2 diabetes mellitus and established cardiovascular disease.",
-          "checkedBy": "openFda",
-          "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "medicineLabel",
-          "name": "Saxenda (USA)",
-          "setId": "3946d389-0926-4f77-a708-0acb8153b143",
-          "quote": "SAXENDA is indicated in combination with a reduced calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term",
+          "quote": "VICTOZA is indicated: • as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus, • to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with type 2 diabetes mellitus",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -38,6 +30,27 @@
           "url": "https://www.ema.europa.eu/en/documents/product-information/victoza-epar-product-information_en.pdf",
           "quote": "Date of first authorisation: 30 June 2009",
           "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "liraglutide_status_weight",
+      "compounds": [
+        "liraglutide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "Approved as Saxenda for losing weight in the US and the EU, in the EU since 2015.",
+        "de": "Als Saxenda zum Abnehmen in den USA und der EU zugelassen, in der EU seit 2015."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Saxenda (USA)",
+          "setId": "3946d389-0926-4f77-a708-0acb8153b143",
+          "quote": "SAXENDA is indicated in combination with a reduced calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term",
+          "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
         {
@@ -58,29 +71,29 @@
       ],
       "aspect": "mechanism",
       "text": {
-        "en": "Liraglutide is 97% identical to human GLP-1 (a gut hormone) and activates its receptor. When blood sugar is high, it raises insulin and lowers glucagon, slows stomach emptying, and lowers body weight through reduced calorie intake rather than higher 24-hour energy expenditure.",
-        "de": "Liraglutid ist zu 97 % identisch mit menschlichem GLP-1 (einem Darmhormon) und aktiviert dessen Rezeptor. Bei hohem Blutzucker steigert es Insulin und senkt Glucagon, verzögert die Magenentleerung und senkt das Gewicht über geringere Kalorienzufuhr, nicht über höheren 24-Stunden-Energieverbrauch."
+        "en": "Liraglutide imitates GLP-1, a hormone of the gut, and is 97% identical to it. When blood sugar is high, it raises insulin and lowers glucagon. It slows stomach emptying and lowers weight by reducing calories eaten.",
+        "de": "Liraglutid ahmt GLP-1 nach, ein Hormon des Darms, und ist zu 97 % mit ihm identisch. Bei hohem Blutzucker erhöht es Insulin und senkt Glucagon. Es verzögert die Magenentleerung und senkt das Gewicht, weil weniger Kalorien gegessen werden."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Saxenda (USA)",
           "setId": "3946d389-0926-4f77-a708-0acb8153b143",
-          "quote": "Liraglutide is an acylated human GLP-1 receptor agonist with 97% amino acid sequence homology to endogenous human GLP-1(7-37). […] liraglutide binds to and activates the GLP-1 receptor […] Liraglutide lowers body weight through decreased calorie intake. Liraglutide does not increase 24-hour energy expenditure. […] liraglutide stimulates insulin secretion and reduces glucagon secretion in a glucose-dependent manner. […] Liraglutide delays gastric emptying.",
+          "quote": "Liraglutide is an acylated human GLP-1 receptor agonist with 97% amino acid sequence homology to endogenous human GLP-1(7-37). […] liraglutide binds to and activates the GLP-1 receptor […] Liraglutide lowers body weight through decreased calorie intake. […] liraglutide stimulates insulin secretion and reduces glucagon secretion in a glucose-dependent manner. […] Liraglutide delays gastric emptying.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "liraglutide_studied_weight",
+      "id": "liraglutide_weight",
       "compounds": [
         "liraglutide"
       ],
       "aspect": "studied",
       "text": {
-        "en": "In a 56-week trial funded by Novo Nordisk, 3.0 mg of liraglutide daily plus lifestyle counseling lowered weight by 8.4 kg versus 2.8 kg with placebo. 63.2% lost at least 5%, against 27.1% with placebo.",
-        "de": "In einer 56-wöchigen, von Novo Nordisk finanzierten Studie senkten 3,0 mg Liraglutid täglich plus Lebensstilberatung das Gewicht um 8,4 kg gegenüber 2,8 kg mit Placebo. 63,2 % nahmen mindestens 5 % ab, gegenüber 27,1 % mit Placebo."
+        "en": "With 3.0 mg a day and lifestyle counseling, people lost 8.4 kg in 56 weeks, with placebo 2.8 kg. 63.2% lost at least 5% of their weight, with placebo 27.1%. The maker paid for the study.",
+        "de": "Mit 3,0 mg am Tag und Lebensstilberatung verloren die Teilnehmenden 8,4 kg in 56 Wochen, mit Placebo 2,8 kg. 63,2 % verloren mindestens 5 % ihres Gewichts, mit Placebo 27,1 %. Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
@@ -95,50 +108,54 @@
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
-      ],
-      "disagreeing": [
-        {
-          "text": {
-            "en": "In a 68-week head-to-head trial, daily liraglutide 3.0 mg lowered weight by 6.4% (27.6% stopped), compared with 15.8% with weekly semaglutide 2.4 mg (13.5% stopped).",
-            "de": "In einer 68-wöchigen Vergleichsstudie senkte tägliches Liraglutid 3,0 mg das Gewicht um 6,4 % (27,6 % brachen ab), verglichen mit 15,8 % unter wöchentlichem Semaglutid 2,4 mg (13,5 % brachen ab)."
-          },
-          "sources": [
-            {
-              "kind": "study",
-              "who": {
-                "en": "338 adults with overweight or obesity without diabetes",
-                "de": "338 Erwachsene mit Übergewicht oder Adipositas ohne Diabetes"
-              },
-              "pmid": "35015037",
-              "doi": "10.1001/jama.2021.23619",
-              "quote": "once-weekly subcutaneous semaglutide, 2.4 mg, vs once-daily subcutaneous liraglutide, 3.0 mg […] 68-week, phase 3b trial […] without diabetes (N = 338). […] The mean weight change from baseline was -15.8% with semaglutide vs -6.4% with liraglutide […] Proportions of participants discontinuing treatment for any reason were 13.5% with semaglutide and 27.6% with liraglutide.",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
-        }
       ]
     },
     {
-      "id": "liraglutide_studied_cv",
+      "id": "liraglutide_semaglutide",
       "compounds": [
-        "liraglutide"
+        "liraglutide",
+        "semaglutide"
       ],
       "aspect": "studied",
       "text": {
-        "en": "In a trial funded by Novo Nordisk and the NIH over a median of 3.8 years, liraglutide lowered cardiovascular death, heart attack or stroke to 13.0% versus 14.9% with placebo (hazard ratio 0.87), and death from any cause to 8.2% versus 9.6%.",
-        "de": "In einer von Novo Nordisk und dem NIH finanzierten Studie über im Median 3,8 Jahre senkte Liraglutid Herz-Kreislauf-Tod, Herzinfarkt oder Schlaganfall auf 13,0 % gegenüber 14,9 % mit Placebo (Hazard Ratio 0,87) und Todesfälle aller Ursachen auf 8,2 % gegenüber 9,6 %."
+        "en": "In a direct comparison over 68 weeks, daily liraglutide (3.0 mg) lowered weight by 6.4% and weekly semaglutide (2.4 mg) by 15.8%. 27.6% stopped liraglutide, compared with 13.5% on semaglutide.",
+        "de": "In einem direkten Vergleich über 68 Wochen sank das Gewicht mit täglichem Liraglutid (3,0 mg) um 6,4 % und mit wöchentlichem Semaglutid (2,4 mg) um 15,8 %. 27,6 % brachen Liraglutid ab, gegenüber 13,5 % bei Semaglutid."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "9,340 adults with type 2 diabetes and high cardiovascular risk",
+            "en": "338 adults with overweight or obesity without diabetes",
+            "de": "338 Erwachsene mit Übergewicht oder Adipositas ohne Diabetes"
+          },
+          "pmid": "35015037",
+          "doi": "10.1001/jama.2021.23619",
+          "quote": "once-weekly subcutaneous semaglutide, 2.4 mg, vs once-daily subcutaneous liraglutide, 3.0 mg […] 68-week, phase 3b trial […] without diabetes (N = 338). […] The mean weight change from baseline was -15.8% with semaglutide vs -6.4% with liraglutide […] Proportions of participants discontinuing treatment for any reason were 13.5% with semaglutide and 27.6% with liraglutide.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "liraglutide_heart",
+      "compounds": [
+        "liraglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over a median of 3.8 years, 13.0% with liraglutide had a heart attack, a stroke or died from a heart or blood-vessel cause, with placebo 14.9%. Death from any cause was 8.2%, with placebo 9.6%.",
+        "de": "Im Median über 3,8 Jahre hatten 13,0 % mit Liraglutid einen Herzinfarkt, einen Schlaganfall oder starben an einer Herz-Kreislauf-Ursache, mit Placebo 14,9 %. Todesfälle aller Ursachen lagen bei 8,2 %, mit Placebo bei 9,6 %."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "9,340 adults with type 2 diabetes and high heart or blood-vessel risk",
             "de": "9.340 Erwachsene mit Typ-2-Diabetes und hohem Herz-Kreislauf-Risiko"
           },
           "pmid": "27295427",
           "doi": "10.1056/NEJMoa1603827",
-          "quote": "patients with type 2 diabetes and high cardiovascular risk to receive liraglutide or placebo. […] death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke. […] A total of 9340 patients underwent randomization. The median follow-up was 3.8 years. The primary outcome occurred in significantly fewer patients in the liraglutide group (608 of 4668 patients [13.0%]) than in the placebo group (694 of 4672 [14.9%]) (hazard ratio, 0.87 […] The rate of death from any cause was lower in the liraglutide group (381 patients [8.2%]) than in the placebo group (447 [9.6%]) […] Funded by Novo Nordisk and the National Institutes of Health",
+          "quote": "patients with type 2 diabetes and high cardiovascular risk to receive liraglutide or placebo. […] death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke. […] A total of 9340 patients underwent randomization. The median follow-up was 3.8 years. The primary outcome occurred in significantly fewer patients in the liraglutide group (608 of 4668 patients [13.0%]) than in the placebo group (694 of 4672 [14.9%]) […] The rate of death from any cause was lower in the liraglutide group (381 patients [8.2%]) than in the placebo group (447 [9.6%])",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -151,8 +168,8 @@
       ],
       "aspect": "halfLife",
       "text": {
-        "en": "Injected under the skin, liraglutide has a half-life of about 13 hours, which is why it is taken once a day. Blood levels peak after 8 to 12 hours, and about 55% of the dose reaches the circulation.",
-        "de": "Unter die Haut gespritzt hat Liraglutid eine Halbwertszeit von etwa 13 Stunden und wird deshalb einmal täglich gegeben. Der Höchstwert im Blut wird nach 8 bis 12 Stunden erreicht, etwa 55 % der Dosis gelangen in den Kreislauf."
+        "en": "Under the skin, the half-life is about 13 hours, which is why liraglutide is injected once a day. Blood levels peak after 8 to 12 hours, and about 55% reaches the blood.",
+        "de": "Unter der Haut beträgt die Halbwertszeit etwa 13 Stunden, weshalb Liraglutid einmal täglich gespritzt wird. Der Höchstwert im Blut kommt nach 8 bis 12 Stunden, etwa 55 % gelangen ins Blut."
       },
       "sources": [
         {
@@ -166,14 +183,14 @@
       ]
     },
     {
-      "id": "liraglutide_dose",
+      "id": "liraglutide_dose_victoza",
       "compounds": [
         "liraglutide"
       ],
       "aspect": "dose",
       "text": {
-        "en": "US labels start both products at 0.6 mg injected under the skin once daily for one week, then raise by 0.6 mg each week: Victoza to 1.2 mg and up to 1.8 mg; Saxenda through 1.2, 1.8 and 2.4 mg up to 3 mg daily.",
-        "de": "Die US-Fachinformationen starten beide Präparate mit 0,6 mg täglich unter die Haut für eine Woche und steigern wöchentlich um 0,6 mg: Victoza auf 1,2 mg und bis 1,8 mg; Saxenda über 1,2, 1,8 und 2,4 mg bis 3 mg täglich."
+        "en": "The US label of Victoza starts with 0.6 mg once a day for one week, then goes up to 1.2 mg. If more is needed, it names 1.8 mg a day.",
+        "de": "Die US-Fachinformation von Victoza beginnt mit 0,6 mg einmal am Tag für eine Woche und steigert dann auf 1,2 mg. Wenn mehr nötig ist, nennt sie 1,8 mg am Tag."
       },
       "sources": [
         {
@@ -183,7 +200,20 @@
           "quote": "Initiate at 0.6 mg injected subcutaneously once daily for one week then increase to 1.2 mg daily. If additional glycemic control is required, increase the dose to 1.8 mg daily after one week of treatment with the 1.2 mg daily dose.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
-        },
+        }
+      ]
+    },
+    {
+      "id": "liraglutide_dose_saxenda",
+      "compounds": [
+        "liraglutide"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "The US label of Saxenda starts with 0.6 mg once a day for one week and goes up by 0.6 mg each week: 1.2 mg, 1.8 mg, 2.4 mg, up to 3 mg a day.",
+        "de": "Die US-Fachinformation von Saxenda beginnt mit 0,6 mg einmal am Tag für eine Woche und steigert jede Woche um 0,6 mg: 1,2 mg, 1,8 mg, 2,4 mg, bis zu 3 mg am Tag."
+      },
+      "sources": [
         {
           "kind": "medicineLabel",
           "name": "Saxenda (USA)",
@@ -201,15 +231,36 @@
       ],
       "aspect": "taking",
       "text": {
-        "en": "Per the US label, liraglutide is injected under the skin of the belly, thigh or upper arm once daily at any time, regardless of meals, rotating sites. After a missed dose, the next scheduled dose is taken without extra; after more than 3 days without a dose, the label restarts at 0.6 mg daily.",
-        "de": "Laut US-Fachinformation wird Liraglutid einmal täglich jederzeit unabhängig von Mahlzeiten in Bauch, Oberschenkel oder Oberarm unter die Haut gespritzt, mit Stellenwechsel. Nach einer vergessenen Dosis folgt die nächste reguläre ohne Zuschlag; nach über 3 Tagen Pause startet sie wieder bei 0,6 mg täglich."
+        "en": "The US labels say: once a day at any time, regardless of meals, under the skin of belly, thigh or upper arm, changing the spot each time.",
+        "de": "Die US-Fachinformationen sagen: einmal am Tag zu jeder Uhrzeit, unabhängig von Mahlzeiten, unter die Haut von Bauch, Oberschenkel oder Oberarm, jedes Mal an einer anderen Stelle."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Victoza (USA)",
           "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
-          "quote": "Instruct patients who miss a dose of VICTOZA to resume the once daily dosage regimen as prescribed with the next scheduled dose. Do not administer an extra dose or increase the dose to make up for the missed dose. • If more than 3 days have elapsed since the last VICTOZA dose, reinitiate VICTOZA at 0.6 mg once daily […] Inject VICTOZA subcutaneously once daily at any time of day, independently of meals. • Inject VICTOZA subcutaneously in the abdomen, thigh or upper arm. […] Rotate injection sites within the same region",
+          "quote": "Inject VICTOZA subcutaneously once daily at any time of day, independently of meals. • Inject VICTOZA subcutaneously in the abdomen, thigh or upper arm. […] Rotate injection sites within the same region",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "liraglutide_missed_dose",
+      "compounds": [
+        "liraglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "After a missed dose, the US labels say to continue with the next regular dose and not take extra. If more than 3 days pass without a dose, they restart at 0.6 mg a day.",
+        "de": "Nach einer vergessenen Dosis sagen die US-Fachinformationen: mit der nächsten regulären Dosis weitermachen und nichts extra spritzen. Nach mehr als 3 Tagen Pause beginnen sie wieder mit 0,6 mg am Tag."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Victoza (USA)",
+          "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+          "quote": "Instruct patients who miss a dose of VICTOZA to resume the once daily dosage regimen as prescribed with the next scheduled dose. Do not administer an extra dose or increase the dose to make up for the missed dose. • If more than 3 days have elapsed since the last VICTOZA dose, reinitiate VICTOZA at 0.6 mg once daily",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -222,8 +273,8 @@
       ],
       "aspect": "storage",
       "text": {
-        "en": "Per US labels, unopened Victoza and Saxenda pens stay refrigerated at 2°C to 8°C without freezing. After first use, a pen keeps for 30 days at 15°C to 30°C or in a fridge at 2°C to 8°C, kept capped and without a needle attached.",
-        "de": "Laut US-Fachinformationen bleiben ungeöffnete Victoza- und Saxenda-Pens bei 2 °C bis 8 °C im Kühlschrank und frieren nicht ein. Nach dem ersten Gebrauch hält ein Pen 30 Tage bei 15 °C bis 30 °C oder bei 2 °C bis 8 °C im Kühlschrank, mit Kappe und ohne Nadel."
+        "en": "Unopened Victoza and Saxenda pens belong in the refrigerator at 2°C to 8°C and must not freeze. An opened pen keeps for 30 days at 15°C to 30°C or in the refrigerator, capped and without a needle.",
+        "de": "Ungeöffnete Victoza- und Saxenda-Pens gehören bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Ein geöffneter Pen hält 30 Tage bei 15 °C bis 30 °C oder im Kühlschrank, mit Kappe und ohne Nadel."
       },
       "sources": [
         {
@@ -245,24 +296,37 @@
       ]
     },
     {
-      "id": "liraglutide_side_effects",
+      "id": "liraglutide_side_effects_saxenda",
       "compounds": [
         "liraglutide"
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "In Saxenda trials (3 mg vs placebo), the most common side effects were nausea (39.3% vs 13.8%), diarrhea (20.9% vs 9.9%), constipation (19.4% vs 8.5%), vomiting (15.7% vs 3.9%) and injection-site reactions (13.9% vs 10.5%). With Victoza 1.8 mg, nausea was 20% vs 5%.",
-        "de": "In Saxenda-Studien (3 mg vs. Placebo) waren die häufigsten Nebenwirkungen Übelkeit (39,3 % vs. 13,8 %), Durchfall (20,9 % vs. 9,9 %), Verstopfung (19,4 % vs. 8,5 %), Erbrechen (15,7 % vs. 3,9 %) und Reaktionen an der Einstichstelle (13,9 % vs. 10,5 %). Bei Victoza 1,8 mg lag Übelkeit bei 20 % vs. 5 %."
+        "en": "With 3 mg of Saxenda, the most frequent side effects were nausea (39.3%, with placebo 13.8%), diarrhea (20.9%, 9.9%), constipation (19.4%, 8.5%) and vomiting (15.7%, 3.9%).",
+        "de": "Bei 3 mg Saxenda waren die häufigsten Nebenwirkungen Übelkeit (39,3 %, mit Placebo 13,8 %), Durchfall (20,9 %, 9,9 %), Verstopfung (19,4 %, 8,5 %) und Erbrechen (15,7 %, 3,9 %)."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Saxenda (USA)",
           "setId": "3946d389-0926-4f77-a708-0acb8153b143",
-          "quote": "For all trials, dosing was initiated and increased weekly to reach the 3 mg dose. […] Placebo N=1941 % SAXENDA N=3384 % Nausea 13.8 39.3 Diarrhea 9.9 20.9 Constipation 8.5 19.4 Vomiting 3.9 15.7 Injection Site Reaction 1 10.5 13.9",
+          "quote": "For all trials, dosing was initiated and increased weekly to reach the 3 mg dose. […] Placebo N=1941 % SAXENDA N=3384 % Nausea 13.8 39.3 Diarrhea 9.9 20.9 Constipation 8.5 19.4 Vomiting 3.9 15.7",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
-        },
+        }
+      ]
+    },
+    {
+      "id": "liraglutide_side_effects_victoza",
+      "compounds": [
+        "liraglutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "At the lower Victoza doses, nausea happened in 18% with 1.2 mg and 20% with 1.8 mg, compared with 5% with placebo.",
+        "de": "Bei den niedrigeren Victoza-Dosen trat Übelkeit bei 18 % mit 1,2 mg und 20 % mit 1,8 mg auf, gegenüber 5 % mit Placebo."
+      },
+      "sources": [
         {
           "kind": "medicineLabel",
           "name": "Victoza (USA)",
@@ -280,77 +344,47 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "US labels carry a boxed warning for thyroid C-cell tumors (barred with medullary thyroid cancer (MTC) or MEN 2) and warn of pancreas inflammation, gallstones (2.2% vs 0.8% in Saxenda trials), higher heart rate, kidney injury from dehydration, and inhaling stomach contents under anesthesia.",
-        "de": "US-Fachinformationen warnen vor Schilddrüsen-C-Zell-Tumoren (tabu bei medullärem Schilddrüsenkrebs (MTC) oder MEN 2) sowie Bauchspeicheldrüsenentzündung, Gallensteinen (2,2 % vs. 0,8 % in Saxenda-Studien), höherem Puls, Nierenschäden durch Flüssigkeitsmangel und Einatmen von Mageninhalt in Narkose."
+        "en": "The US labels also warn of gallstones (2.2% with Saxenda, 0.8% with placebo), a faster pulse and kidney injury after heavy fluid loss.",
+        "de": "Die US-Fachinformationen warnen außerdem vor Gallensteinen (2,2 % mit Saxenda, 0,8 % mit Placebo), einem schnelleren Puls und Nierenschäden nach starkem Flüssigkeitsverlust."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Saxenda (USA)",
           "setId": "3946d389-0926-4f77-a708-0acb8153b143",
-          "quote": "WARNING: RISK OF THYROID C-CELL TUMORS […] SAXENDA is contraindicated in patients with a personal or family history of MTC and in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). […] Acute Pancreatitis : Has been observed […] In SAXENDA clinical trials in adults, 2.2% of SAXENDA-treated patients reported adverse events of cholelithiasis versus 0.8% of placebo-treated patients. […] Heart Rate Increase […] Acute Kidney Injury Due to Volume Depletion […] Pulmonary Aspiration During General Anesthesia or Deep Sedation",
+          "quote": "In SAXENDA clinical trials in adults, 2.2% of SAXENDA-treated patients reported adverse events of cholelithiasis versus 0.8% of placebo-treated patients. […] Heart Rate Increase […] Acute Kidney Injury Due to Volume Depletion",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
-        }
-      ],
-      "disagreeing": [
-        {
-          "text": {
-            "en": "In a Scandinavian cohort over 3.9 years, GLP-1 drugs were not linked to more thyroid cancer (HR 0.93) or MTC (HR 1.19). A French study found higher risk after 1 to 3 years (all thyroid cancer HR 1.58, MTC HR 1.78).",
-            "de": "In einer skandinavischen Kohorte über 3,9 Jahre waren GLP-1-Mittel nicht mit mehr Schilddrüsenkrebs (HR 0,93) oder MTC (HR 1,19) verbunden. Eine französische Studie fand nach 1 bis 3 Jahren ein höheres Risiko (alle HR 1,58, MTC HR 1,78)."
-          },
-          "sources": [
-            {
-              "kind": "study",
-              "who": {
-                "en": "145,410 GLP-1 users vs 291,667 DPP-4 users in Scandinavia",
-                "de": "145.410 GLP-1-Nutzende vs. 291.667 DPP-4-Nutzende in Skandinavien"
-              },
-              "pmid": "38683947",
-              "doi": "10.1136/bmj-2023-078225",
-              "quote": "The mean follow-up time was 3.9 years (standard deviation 3.5 years) in the GLP1 receptor agonist group […] 76 of 145 410 patients […] treated with GLP1 receptor agonists and 184 of 291 667 patients […] treated with DPP4 inhibitors developed thyroid cancer. GLP1 receptor agonist use was not associated with increased risk of thyroid cancer (hazard ratio 0.93, 95% confidence interval 0.66 to 1.31 […] The hazard ratio for medullary thyroid cancer was 1.19 (0.37 to 3.86).",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            },
-            {
-              "kind": "study",
-              "who": {
-                "en": "2,562 thyroid cancer cases and 45,184 controls in France",
-                "de": "2.562 Fälle von Schilddrüsenkrebs und 45.184 Kontrollen in Frankreich"
-              },
-              "pmid": "36356111",
-              "doi": "10.2337/dc22-1148",
-              "quote": "A total of 2,562 case subjects with thyroid cancers were included in the study and matched with 45,184 control subjects. Use of GLP-1 RA for 1-3 years was associated with increased risk of all thyroid cancer (adjusted hazard ratio [HR] 1.58, 95% CI 1.27-1.95) and medullary thyroid cancer (adjusted HR 1.78, 95% CI 1.04-3.05).",
-              "checkedBy": "pubMed",
-              "checkedOn": "2026-12-31"
-            }
-          ]
         }
       ]
     },
     {
-      "id": "liraglutide_oral_medicines",
+      "id": "liraglutide_contraceptive_pill",
       "compounds": [
         "liraglutide"
       ],
+      "alongside": [
+        "ethinyl estradiol",
+        "levonorgestrel"
+      ],
       "aspect": "warnings",
       "text": {
-        "en": "Liraglutide delays stomach emptying and can affect swallowed medicines. At 1.8 mg daily, the peaks of ethinyl estradiol and levonorgestrel from a contraceptive pill fell by 12% and 13% and arrived 1.5 hours later; total ethinyl estradiol absorption (AUC) did not change, and levonorgestrel AUC rose 18%.",
-        "de": "Liraglutid verzögert die Magenentleerung und kann geschluckte Medikamente beeinflussen. Bei 1,8 mg täglich sanken die Höchstwerte von Ethinylestradiol und Levonorgestrel aus einer Verhütungspille um 12 % und 13 % und kamen 1,5 Stunden später; die Ethinylestradiol-Gesamtmenge (AUC) blieb gleich, Levonorgestrel stieg um 18 %."
+        "en": "With 1.8 mg a day, the highest values of ethinyl estradiol and levonorgestrel from a contraceptive pill in the blood were 12% and 13% lower and came 1.5 hours later. Total ethinyl estradiol did not change; levonorgestrel was 18% higher.",
+        "de": "Mit 1,8 mg am Tag waren die Höchstwerte von Ethinylestradiol und Levonorgestrel aus einer Verhütungspille im Blut 12 % und 13 % niedriger und kamen 1,5 Stunden später. Die Gesamtmenge an Ethinylestradiol blieb gleich, bei Levonorgestrel war sie 18 % höher."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Victoza (USA)",
           "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
-          "quote": "VICTOZA causes a delay of gastric emptying, and thereby has the potential to impact the absorption of concomitantly administered oral medications. […] The drug-drug interaction studies were performed at steady state with VICTOZA 1.8 mg/day. […] VICTOZA lowered ethinylestradiol and levonorgestrel C max by 12% and 13%, respectively. There was no effect of VICTOZA on the overall exposure (AUC) of ethinylestradiol. VICTOZA increased the levonorgestrel AUC 0-∞ by 18%. VICTOZA delayed T max for both ethinylestradiol and levonorgestrel by 1.5 h.",
+          "quote": "The drug-drug interaction studies were performed at steady state with VICTOZA 1.8 mg/day. […] VICTOZA lowered ethinylestradiol and levonorgestrel C max by 12% and 13%, respectively. There was no effect of VICTOZA on the overall exposure (AUC) of ethinylestradiol. VICTOZA increased the levonorgestrel AUC 0-∞ by 18%. VICTOZA delayed T max for both ethinylestradiol and levonorgestrel by 1.5 h.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
         {
           "kind": "study",
           "who": {
-            "en": "21 postmenopausal healthy women",
+            "en": "21 healthy postmenopausal women",
             "de": "21 gesunde Frauen nach den Wechseljahren"
           },
           "pmid": "21228406",

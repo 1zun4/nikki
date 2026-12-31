@@ -80,15 +80,37 @@ void main() {
     expect(matchedIds('µg'), unorderedEquals(greekMu));
     expect(greekMu, containsAll(['iron_coffee', 'igf1_oral_estrogen']));
 
-    expect(matchedIds('tirzepatide'),
-        containsAll(['tirzepatide_oral_medicines', 'tirzepatide_half_life']));
-    expect(matchedIds('semaglutide'),
-        containsAll(['semaglutide_status', 'semaglutide_oral_medicines']));
-    expect(matchedIds('liraglutide'),
-        containsAll(['liraglutide_status', 'liraglutide_oral_medicines']));
-    expect(matchedIds('dulaglutide'),
-        containsAll(['dulaglutide_status', 'dulaglutide_oral_medicines']));
-    expect(matchedIds('Wegovy'), contains('semaglutide_dose'));
+    expect(
+        matchedIds('tirzepatide'),
+        containsAll([
+          'tirzepatide_oral_medicines',
+          'tirzepatide_contraceptive_pill',
+          'tirzepatide_contraception',
+          'tirzepatide_half_life',
+          'glp_1_pancreas',
+        ]));
+    expect(
+        matchedIds('semaglutide'),
+        containsAll([
+          'semaglutide_status_diabetes',
+          'semaglutide_contraceptive_pill',
+          'semaglutide_levothyroxine',
+        ]));
+    expect(matchedIds('thyroid'),
+        containsAll(['glp_1_thyroid_warning', 'glp_1_thyroid_studies']));
+    expect(
+        matchedIds('liraglutide'),
+        containsAll([
+          'liraglutide_status_diabetes',
+          'liraglutide_contraceptive_pill',
+        ]));
+    expect(
+        matchedIds('dulaglutide'),
+        containsAll([
+          'dulaglutide_status',
+          'dulaglutide_contraceptive_pill',
+        ]));
+    expect(matchedIds('Wegovy'), contains('semaglutide_dose_wegovy'));
     expect(matchedIds('Trulicity'), contains('dulaglutide_storage'));
 
     await search(tester, '23427007');
@@ -117,7 +139,7 @@ void main() {
         containsAll(['tirzepatide_oral_medicines', 'tirzepatide_half_life']));
 
     await search(tester, 'ethinyl estradiol');
-    expect(facts(tester), contains('dulaglutide_oral_medicines'));
+    expect(facts(tester), contains('dulaglutide_contraceptive_pill'));
   });
 
   testWidgets('says when nothing matches', (tester) async {
