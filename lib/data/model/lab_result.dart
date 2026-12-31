@@ -5,6 +5,7 @@ import 'package:mona/util/ids.dart';
 
 final _number = RegExp(r'^\d+(\.\d+)?$');
 final _spaces = RegExp(r'\s+');
+final _slash = RegExp(r'\s*/\s*');
 final _litre = RegExp(r'(^|/|\s)([dcmµnpf]?)l(?![a-zA-Zµ])');
 
 /// @agent claude-opus-5-6
@@ -73,6 +74,7 @@ class LabResult {
       .trim()
       .replaceAll('μ', 'µ')
       .replaceAll(_spaces, ' ')
+      .replaceAll(_slash, '/')
       .replaceAllMapped(_litre, (it) => '${it[1]}${it[2]}L');
 
   double get number => double.parse(value);

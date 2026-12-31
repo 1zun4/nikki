@@ -55,12 +55,15 @@ void main() {
     expect(key('μg/l'), key('µg/L'));
     expect(key('ml/min/1.73 m²'), key('mL/min/1.73 m²'));
     expect(key('l/l'), key('L/L'));
+    expect(key('mg / dl'), key('mg/dL'));
     expect(key('mmol/mol'), 'mmol/mol');
     expect({
       for (final unit in [
         'mU/L',
         'MU/L',
         'mIU/L',
+        'U/L',
+        'IU/L',
         'µIU/mL',
         'ng/mL',
         'µg/L',
@@ -71,7 +74,7 @@ void main() {
         '',
       ])
         key(unit),
-    }, hasLength(11));
+    }, hasLength(13));
   });
 
   test('every marker has units, and none is there twice under one spelling',
