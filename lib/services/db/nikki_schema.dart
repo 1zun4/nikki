@@ -43,6 +43,12 @@ const Map<String, List<String>> nikkiSteps = {
   ],
   'files': [_createFiles],
   'symptoms': [_createSymptomChecks, _createSymptoms],
+  'photos': [
+    _createPhotos,
+    'ALTER TABLE nikki_files ADD COLUMN photoId INTEGER '
+        'REFERENCES nikki_photos(id) ON DELETE CASCADE',
+    'ALTER TABLE nikki_files ADD COLUMN hash TEXT',
+  ],
 };
 
 const _createPeople = '''
@@ -347,6 +353,15 @@ const _createSymptoms = '''
       checkId INTEGER,
       enteredAt TEXT NOT NULL,
       FOREIGN KEY (checkId) REFERENCES nikki_symptom_checks(id) ON DELETE SET NULL
+    )
+    ''';
+
+const _createPhotos = '''
+    CREATE TABLE nikki_photos(
+      id INTEGER PRIMARY KEY,
+      pose TEXT NOT NULL,
+      takenOn TEXT NOT NULL,
+      enteredAt TEXT NOT NULL
     )
     ''';
 

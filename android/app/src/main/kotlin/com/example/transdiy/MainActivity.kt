@@ -8,5 +8,6 @@ class MainActivity: FlutterFragmentActivity() {
         super.configureFlutterEngine(flutterEngine)
         flutterEngine.plugins.add(BackupFolder())
         flutterEngine.plugins.add(HealthConnect())
+        flutterEngine.plugins.add(PrivateWindow())
     }
 }

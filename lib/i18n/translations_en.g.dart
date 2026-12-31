@@ -1030,9 +1030,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String dailyBackupFailedHint({required Object folder}) =>
       'Nikki can\'t save into “${folder}”. Tap to choose a folder again.';
 
-  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Anybody who gets one of these files can read your whole diary.'
+  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once. Anybody who gets these files can read your whole diary.'
   String get dailyBackupHint =>
-      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.';
+      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once.\n\nAnybody who gets these files can read your whole diary.';
 
   /// en: 'Into a folder you choose, when you open Nikki'
   String get dailyBackupOff => 'Into a folder you choose, when you open Nikki';
@@ -3971,6 +3971,142 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
+  /// en: 'Progress photos'
+  String get progressPhotos => 'Progress photos';
+
+  /// en: 'Add a photo'
+  String get addProgressPhoto => 'Add a photo';
+
+  /// en: 'Change the photo'
+  String get editProgressPhoto => 'Change the photo';
+
+  /// en: 'Delete this photo?'
+  String get deleteProgressPhoto => 'Delete this photo?';
+
+  /// en: 'Delete all photos'
+  String get deleteProgressPhotos => 'Delete all photos';
+
+  /// en: 'Delete all {count} photos?'
+  String deleteProgressPhotosQuestion({required Object count}) =>
+      'Delete all ${count} photos?';
+
+  /// en: 'You can't undo this. Backups you already made keep it.'
+  String get deleteProgressPhotoHint =>
+      'You can\'t undo this. Backups you already made keep it.';
+
+  /// en: 'No photos yet. They stay in Nikki on this phone and never show up in your gallery.'
+  String get noProgressPhotos =>
+      'No photos yet. They stay in Nikki on this phone and never show up in your gallery.';
+
+  /// en: 'Pose'
+  String get pose => 'Pose';
+
+  /// en: 'Front'
+  String get poseFront => 'Front';
+
+  /// en: 'Side'
+  String get poseSide => 'Side';
+
+  /// en: 'Back'
+  String get poseBack => 'Back';
+
+  /// en: 'Face'
+  String get poseFace => 'Face';
+
+  /// en: 'Another pose'
+  String get poseOther => 'Another pose';
+
+  /// en: 'Name of the pose'
+  String get poseName => 'Name of the pose';
+
+  /// en: 'All poses'
+  String get allPoses => 'All poses';
+
+  /// en: 'Date'
+  String get photoDate => 'Date';
+
+  /// en: 'Choose a photo'
+  String get choosePhoto => 'Choose a photo';
+
+  /// en: 'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.'
+  String get photoStrippedHint =>
+      'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.';
+
+  /// en: 'Nikki can't read this file as a photo.'
+  String get notAPhoto => 'Nikki can\'t read this file as a photo.';
+
+  /// en: 'This photo is not on this phone.'
+  String get photoMissing => 'This photo is not on this phone.';
+
+  /// en: 'Compare'
+  String get comparePhotos => 'Compare';
+
+  /// en: 'You need two photos to compare.'
+  String get compareNeedsTwo => 'You need two photos to compare.';
+
+  /// en: 'Choose another photo'
+  String get changePhoto => 'Choose another photo';
+
+  /// en: 'No weight that day'
+  String get noWeightThatDay => 'No weight that day';
+
+  /// en: '{pose}, {date}'
+  String photoOf({required Object pose, required Object date}) =>
+      '${pose}, ${date}';
+
+  /// en: 'Photo settings'
+  String get photoSettings => 'Photo settings';
+
+  /// en: 'Progress photos in backups'
+  String get photosInBackups => 'Progress photos in backups';
+
+  /// en: 'Whoever gets a backup can look at them. When this is off, they are only on this phone and gone when you lose it.'
+  String get photosInBackupsHint =>
+      'Whoever gets a backup can look at them. When this is off, they are only on this phone and gone when you lose it.';
+
+  /// en: 'Allow screenshots'
+  String get allowPhotoScreenshots => 'Allow screenshots';
+
+  /// en: 'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.'
+  String get allowPhotoScreenshotsHint =>
+      'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.';
+
+  /// en: 'Camera'
+  String get camera => 'Camera';
+
+  /// en: 'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android's settings.'
+  String get cameraDenied =>
+      'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android\'s settings.';
+
+  /// en: 'The camera did not start. You can choose a photo instead.'
+  String get cameraFailed =>
+      'The camera did not start. You can choose a photo instead.';
+
+  /// en: 'Open settings'
+  String get openAppSettings => 'Open settings';
+
+  /// en: 'Switch camera'
+  String get switchCamera => 'Switch camera';
+
+  /// en: 'Show the last photo'
+  String get showGuide => 'Show the last photo';
+
+  /// en: 'Hide the last photo'
+  String get hideGuide => 'Hide the last photo';
+
+  /// en: 'How strong the last photo shows'
+  String get guideStrength => 'How strong the last photo shows';
+
+  /// en: 'Your progress photos are not in this backup. They stay on this phone.'
+  String get restoreKeepsPhotos =>
+      'Your progress photos are not in this backup. They stay on this phone.';
+
+  /// en: 'Where are the photos?'
+  String get besidesQuestion => 'Where are the photos?';
+
+  /// en: 'Without them'
+  String get restoreWithoutFiles => 'Without them';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4445,6 +4581,25 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: 'week',
         other: 'weeks',
       );
+
+  /// en: '(one) {A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.} (other) {{count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.}'
+  String besidesHint({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one:
+            'A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+        other:
+            '${count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+      );
+
+  /// en: '(one) {Backup restored. One photo or certificate was not found.} (other) {Backup restored. {count} photos and certificates were not found.}'
+  String filesNotRestored({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Backup restored. One photo or certificate was not found.',
+        other:
+            'Backup restored. ${count} photos and certificates were not found.',
+      );
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -4810,7 +4965,7 @@ extension on Translations {
           'dailyBackupFailedHint' => ({required Object folder}) =>
               'Nikki can\'t save into “${folder}”. Tap to choose a folder again.',
           'dailyBackupHint' =>
-            'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.',
+            'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once.\n\nAnybody who gets these files can read your whole diary.',
           'dailyBackupOff' => 'Into a folder you choose, when you open Nikki',
           'dailyBackupOn' => ({required Object folder, required Object date}) =>
               'In “${folder}”, last on ${date}',
@@ -5965,6 +6120,58 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
+          'progressPhotos' => 'Progress photos',
+          'addProgressPhoto' => 'Add a photo',
+          'editProgressPhoto' => 'Change the photo',
+          'deleteProgressPhoto' => 'Delete this photo?',
+          'deleteProgressPhotos' => 'Delete all photos',
+          'deleteProgressPhotosQuestion' => ({required Object count}) =>
+              'Delete all ${count} photos?',
+          'deleteProgressPhotoHint' =>
+            'You can\'t undo this. Backups you already made keep it.',
+          'noProgressPhotos' =>
+            'No photos yet. They stay in Nikki on this phone and never show up in your gallery.',
+          'pose' => 'Pose',
+          'poseFront' => 'Front',
+          'poseSide' => 'Side',
+          'poseBack' => 'Back',
+          'poseFace' => 'Face',
+          'poseOther' => 'Another pose',
+          'poseName' => 'Name of the pose',
+          'allPoses' => 'All poses',
+          'photoDate' => 'Date',
+          'choosePhoto' => 'Choose a photo',
+          'photoStrippedHint' =>
+            'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.',
+          'notAPhoto' => 'Nikki can\'t read this file as a photo.',
+          'photoMissing' => 'This photo is not on this phone.',
+          'comparePhotos' => 'Compare',
+          'compareNeedsTwo' => 'You need two photos to compare.',
+          'changePhoto' => 'Choose another photo',
+          'noWeightThatDay' => 'No weight that day',
+          'photoOf' => ({required Object pose, required Object date}) =>
+              '${pose}, ${date}',
+          'photoSettings' => 'Photo settings',
+          'photosInBackups' => 'Progress photos in backups',
+          'photosInBackupsHint' =>
+            'Whoever gets a backup can look at them. When this is off, they are only on this phone and gone when you lose it.',
+          'allowPhotoScreenshots' => 'Allow screenshots',
+          'allowPhotoScreenshotsHint' =>
+            'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.',
+          'camera' => 'Camera',
+          'cameraDenied' =>
+            'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android\'s settings.',
+          'cameraFailed' =>
+            'The camera did not start. You can choose a photo instead.',
+          'openAppSettings' => 'Open settings',
+          'switchCamera' => 'Switch camera',
+          'showGuide' => 'Show the last photo',
+          'hideGuide' => 'Hide the last photo',
+          'guideStrength' => 'How strong the last photo shows',
+          'restoreKeepsPhotos' =>
+            'Your progress photos are not in this backup. They stay on this phone.',
+          'besidesQuestion' => 'Where are the photos?',
+          'restoreWithoutFiles' => 'Without them',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6323,6 +6530,21 @@ extension on Translations {
                 count,
                 one: 'week',
                 other: 'weeks',
+              ),
+          'besidesHint' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one:
+                    'A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+                other:
+                    '${count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+              ),
+          'filesNotRestored' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Backup restored. One photo or certificate was not found.',
+                other:
+                    'Backup restored. ${count} photos and certificates were not found.',
               ),
           _ => null,
         };

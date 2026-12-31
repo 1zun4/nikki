@@ -10,13 +10,12 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/file_store.dart';
 import 'package:mona/ui/views/supplies/photo_page.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:open_filex/open_filex.dart';
-import 'package:path/path.dart' show isWithin;
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
@@ -66,8 +65,7 @@ class _FilesCardState extends State<FilesCard> {
           );
           if (file == null) _say(t.fileUnsupported);
         } finally {
-          final cache = (await getTemporaryDirectory()).path;
-          if (isWithin(cache, picked.path)) await File(picked.path).delete();
+          await FileStore.deletePicked(picked.path);
         }
       });
 
