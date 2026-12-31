@@ -61,8 +61,7 @@ class MergeRow {
 
   bool get _isNews => _hash != _importedHash;
 
-  List<String> get differences =>
-      _differences(values, current ?? const {}, ignore: _ignoreFor(table));
+  List<String> get differences => _differences(values, current ?? const {});
 }
 
 /// @agent claude-opus-5-6
