@@ -302,6 +302,27 @@ void main() {
         expect(text.de.length, lessThanOrEqualTo(330), reason: text.de);
       }
     });
+
+    test('every fact in a library file names its compounds and aspect', () {
+      final library = {
+        for (final fact in facts)
+          if (fact.aspect != null) ...fact.compounds,
+      };
+      expect(
+        library,
+        containsAll(
+            ['semaglutide', 'tirzepatide', 'liraglutide', 'dulaglutide']),
+      );
+      for (final MapEntry(key: path, value: topic) in topics.entries) {
+        if (!topic.facts.any((fact) => fact.compounds.any(library.contains))) {
+          continue;
+        }
+        for (final fact in topic.facts) {
+          expect(fact.compounds, isNotEmpty, reason: '$path ${fact.id}');
+          expect(fact.aspect, isNotNull, reason: '$path ${fact.id}');
+        }
+      }
+    });
   });
 
   test('number matching ignores compound words, one and subscript 2', () {
@@ -360,9 +381,12 @@ const _words = {
   'seventy-three': 73,
   'thirty-seven': 37,
   'twenty-eight': 28,
+  'twenty-two': 22,
+  'twenty-one': 21,
   'eight-hour': 8,
   'sixty-two': 62,
   'fourteen': 14,
+  'thirteen': 13,
   'one year': 1,
   'sixteen': 16,
   'fifteen': 15,
