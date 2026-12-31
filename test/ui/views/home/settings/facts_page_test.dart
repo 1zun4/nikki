@@ -87,6 +87,8 @@ void main() {
     await search(tester, '23427007');
     expect(facts(tester), ['vitamin_d3_fat_peak', 'vitamin_d3_fat_25_oh_d']);
 
+    expect(matchedIds('BMI'),
+        containsAll(['bmi_who_classes', 'bmi_body_fat_accuracy']));
     expect(matchedIds('').length, greaterThan(10));
   });
 

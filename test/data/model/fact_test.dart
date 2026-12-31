@@ -211,6 +211,14 @@ void main() {
       }
     });
 
+    test('matches number words without matching bare "one" or adjacent numbers',
+        () {
+      expect(_quotedNumbers('one of three meal groups'), isNot(contains(1)));
+      expect(_quotedNumbers('after one year'), contains(1));
+      expect(_quotedNumbers('in 2020 100 adults'), [2020, 100]);
+      expect(_quotedNumbers('31 968 patients'), [31968]);
+    });
+
     test('every number stands in a quote', () {
       for (final Statement(:text, :sources) in statements) {
         final quoted = {
@@ -298,21 +306,26 @@ void _expectOnlyKeys(
 }
 
 const _words = {
-  'two': 2,
+  'seventy-three': 73,
+  'thirty-seven': 37,
+  'twenty-eight': 28,
+  'eight-hour': 8,
+  'sixty-two': 62,
+  'fourteen': 14,
+  'one year': 1,
+  'sixteen': 16,
+  'fifteen': 15,
+  'twelve': 12,
   'three': 3,
+  'seven': 7,
+  'eight': 8,
+  'fifty': 50,
   'four': 4,
   'five': 5,
-  'six': 6,
-  'seven': 7,
-  'eight-hour': 8,
-  'eight': 8,
   'nine': 9,
+  'two': 2,
+  'six': 6,
   'ten': 10,
-  'twelve': 12,
-  'fourteen': 14,
-  'sixteen': 16,
-  'fifty': 50,
-  'sixty-two': 62,
 };
 
 /// @agent claude-opus-5-6
@@ -321,8 +334,8 @@ List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
     .replaceAllMapped(RegExp('(?<![a-z-])(${_words.keys.join('|')})(?![a-z-])'),
         (match) => '${_words[match[0]]}')
-    .replaceAll(RegExp(r'(?<=\d)\s+(?=\d{3}(?!\d))'), '')
     .replaceAll('·', '.')
+    .replaceAllMapped(RegExp(r'(?<=\b\d{1,3})\s(?=\d{3}\b)'), (_) => '')
     .replaceAll('₃', '3'));
 
 /// @agent gemini-4-neon

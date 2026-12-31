@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "feat(facts): body values and energy",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 14, "cachedInput": 4618947, "cacheWrite": 17208, "output": 7633 },
+      "usd": 1.21
+    }
+  ]
+}
