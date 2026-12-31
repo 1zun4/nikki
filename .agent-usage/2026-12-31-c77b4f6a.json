@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: cycles, skipped doses and calendar",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 48, "cachedInput": 4491153, "cacheWrite": 486938, "output": 42188 },
+      "usd": 4.18
+    }
+  ]
+}
