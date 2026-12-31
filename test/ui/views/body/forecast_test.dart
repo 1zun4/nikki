@@ -55,6 +55,9 @@ void main() {
     bool hasData = true,
     double? heightCm = 170,
     double? goalKg,
+    double? goalStartKg,
+    int lastEntry = 1,
+    bool hasMacros = false,
     ForecastPlan? plan,
     WeightUnit unit = WeightUnit.kg,
   }) =>
@@ -69,11 +72,17 @@ void main() {
             (MeasurementKind.weight, 70 + ago * 0.05, 'kg'),
             (MeasurementKind.fatPct, 30.0, '%'),
             (MeasurementKind.energy, 1900.0, 'kcal'),
+            if (hasMacros) ...[
+              (MeasurementKind.carbs, 200.0, 'g'),
+              (MeasurementKind.protein, 90.0, 'g'),
+              (MeasurementKind.fat, 70.0, 'g'),
+            ],
           ]) {
             batch.insert(
                 'nikki_measurements',
                 Measurement(
-                  time: DateTime(now.year, now.month, now.day - ago, 0, 30),
+                  time: DateTime(now.year, now.month,
+                      now.day - ago - lastEntry + 1, 0, 30),
                   kind: kind,
                   value: value,
                   unit: name,
@@ -83,7 +92,7 @@ void main() {
         }
         await batch.commit(noResult: true);
         await prefs.setHeightCm(heightCm);
-        await prefs.setGoalWeightKg(goalKg);
+        await prefs.setGoalWeightKg(goalKg, startKg: goalStartKg);
         await prefs.setForecastPlan(plan);
         await prefs.setHrtStartDate(null);
         await prefs.setWeightUnit(unit);
@@ -316,7 +325,75 @@ void main() {
 
     await tester.tap(find.text('Fat mass').first);
     await tester.pumpAndSettle();
-    expect(valuesIn(tester, 'Present course: Fat mass'), hasLength(5));
+    final fat = valuesIn(tester, 'Present course: Fat mass');
+    expect(fat, hasLength(5));
+    expect(fat.first, matches(r'^(19|20)\.\d – (19|20)\.\d kg$'));
+  });
+
+  testWidgets('dates count from today when the last entry is older',
+      (tester) async {
+    useSize(tester, const Size(500, 6000));
+    await fill(tester, lastEntry: 6);
+    await show(tester, const ForecastPage());
+    for (final ahead in [28, 84, 182, 365, 730]) {
+      expect(find.text(formatFullDate(dateOf(ahead), 'en')), findsOneWidget);
+    }
+  });
+
+  testWidgets('the goal is a line for the weight only, stages say what is used',
+      (tester) async {
+    useSize(tester, const Size(500, 6000));
+    await fill(tester, goalKg: 66, plan: plan);
+    await tester.runAsync(() => prefs.setHrtStartDate(dateOf(-100)));
+    await show(tester, const ForecastPage());
+    int lines() => tester
+        .widget<BodyLineChart>(find.byType(BodyLineChart))
+        .referenceLines
+        .length;
+    expect(lines(), 1);
+    expect(find.textContaining(RegExp(r'\nEnergy use .* kcal a day$')),
+        findsOneWidget);
+    expect(find.textContaining('\nFrom 1,700 kcal a day to upkeep'),
+        findsOneWidget);
+    await tester.tap(find.text('Fat mass').first);
+    await tester.pumpAndSettle();
+    expect(lines(), 0);
+  });
+
+  testWidgets('a goal behind the weight is already reached', (tester) async {
+    useSize(tester, const Size(500, 6000));
+    await fill(tester, goalKg: 72, goalStartKg: 80);
+    await show(tester, const ForecastPage());
+    expect(valuesIn(tester, 'Goal 72.0 kg'), ['Already reached']);
+  });
+
+  testWidgets('formulas use the chosen unit and the eaten food',
+      (tester) async {
+    useSize(tester, const Size(500, 6000));
+    Future<Iterable<String>> open(String id) async {
+      await show(tester, const ForecastPage());
+      await tester.tap(find.byKey(ValueKey('forecast_$id')));
+      await tester.pumpAndSettle();
+      return tester
+          .widgetList<FactTile>(find.byType(FactTile))
+          .map((tile) => tile.fact.id);
+    }
+
+    Future<double> perUnit() async {
+      await open('activity');
+      final text = tester
+          .widget<Text>(find.textContaining('What is left of the expenditure'))
+          .data!;
+      return double.parse(RegExp(r'or ([\d.]+) kcal').firstMatch(text)![1]!);
+    }
+
+    await fill(tester);
+    final perKg = await perUnit();
+    expect(await open('digestion'), ['digestion_energy_mixed']);
+    await fill(tester, unit: WeightUnit.lb, hasMacros: true);
+    expect(await open('digestion'), ['digestion_energy_macros']);
+    await fill(tester, unit: WeightUnit.lb);
+    expect(await perUnit(), closeTo(perKg * 0.4536, 0.1));
   });
 
   testWidgets('pounds and the decimal comma reach every number',
@@ -450,6 +527,8 @@ void main() {
       expect(field('forecastWeeksField'), findsNothing);
       await tester.tap(find.text('At the goal').first);
       await tester.pumpAndSettle();
+      expect(find.textContaining('The goal is reached at the end'),
+          findsOneWidget);
       await tester.enterText(field('forecastWeeksField'), '6');
       await tester.enterText(field('forecastSurplusField'), '80');
       await tester.tap(find.text('Trans men').first);
@@ -501,6 +580,13 @@ void main() {
       await show(tester, const ForecastPlanPage());
       expect(find.text('Must be after the start'), findsOneWidget);
       expect(find.text('At the goal'), findsNothing);
+      expect(find.text('0 = at once'), findsOneWidget);
+      await tester.runAsync(() async {
+        await tester.tap(field('saveForecastPlan'));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      await tester.pumpAndSettle();
+      expect(find.byType(ForecastPlanPage), findsOneWidget);
       await tester.enterText(field('forecastIntakeField'), '20001');
       await tester.pump();
       expect(find.text('Enter a number up to 20,000'), findsOneWidget);

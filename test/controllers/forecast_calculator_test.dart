@@ -23,6 +23,7 @@ Forecast _forecast({
   double? goalKg,
   double? goalStartKg,
   int lastFood = 1,
+  int macroDays = 0,
   ForecastPlan? plan,
   Date? hormonesSince,
 }) {
@@ -42,6 +43,12 @@ Forecast _forecast({
       ..add(row(MeasurementKind.weight, startKg + kgPerDay * i, 'kg'))
       ..add(row(MeasurementKind.fatPct, fatPct, '%'));
     totals.add(row(MeasurementKind.energy, intakeKcal, 'kcal'));
+    if (i < macroDays) {
+      totals
+        ..add(row(MeasurementKind.carbs, 225, 'g'))
+        ..add(row(MeasurementKind.protein, 100, 'g'))
+        ..add(row(MeasurementKind.fat, 700 / 9, 'g'));
+    }
   }
   final report = buildBodyReport(
     body,
@@ -125,6 +132,15 @@ void main() {
     expect(basis.leanKg, closeTo(60, 1e-9));
     expect(basis.expenditureKcal, closeTo(2400, 1e-9));
     expect(basis.activityPerKg, closeTo((2400 - 240 - 1625.717) / 80, 1e-4));
+  });
+
+  test('digestion follows the food of enough days, else a mixed diet', () {
+    final measured = _forecast(macroDays: 20).basis!;
+    expect(measured.hasMacros, isTrue);
+    expect(measured.digestionShare, closeTo(0.0925, 1e-9));
+    final mixed = _forecast(macroDays: 19).basis!;
+    expect(mixed.hasMacros, isFalse);
+    expect(mixed.digestionShare, 0.1);
   });
 
   test('eating the upkeep changes nothing', () {
@@ -223,11 +239,15 @@ void main() {
     });
 
     test('already passed counts from the first day', () {
-      final run =
-          _forecast(goalKg: 81, goalStartKg: 90, plan: plan()).plan!.middle;
-      expect(run.goalDay, 0);
-      expect(run.stages.map((stage) => stage.phase),
-          [ForecastPhase.present, ForecastPhase.upkeep]);
+      for (final weeks in [0, 8]) {
+        final run =
+            _forecast(goalKg: 81, goalStartKg: 90, plan: plan(weeks: weeks))
+                .plan!
+                .middle;
+        expect(run.goalDay, 0);
+        expect(run.stages.map((stage) => stage.phase),
+            [ForecastPhase.present, ForecastPhase.upkeep]);
+      }
     });
 
     test('leads into upkeep without a jump', () {
@@ -325,8 +345,8 @@ void main() {
         expect(course.middle.endsAtLimit, isFalse);
         expect(course.middle.days.length, Forecast.days + 1);
         for (final run in course.runs) {
-          expect(
-              run.days.map((day) => day.weightKg).min, inInclusiveRange(limitKg - 1e-5, limitKg + 0.03));
+          expect(run.days.map((day) => day.weightKg).min,
+              inInclusiveRange(limitKg - 1e-5, limitKg + 0.03));
         }
       }
     });
