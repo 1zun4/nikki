@@ -22,6 +22,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
+import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/levels/level_entry_spots.dart';
@@ -90,6 +91,7 @@ class LevelsPage extends StatelessWidget {
                     ),
                     children: const [
                       _GraphTile(),
+                      CurveNote(),
                     ],
                   ),
                 if (levelRows.isNotEmpty)

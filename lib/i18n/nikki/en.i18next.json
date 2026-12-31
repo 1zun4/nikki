@@ -1,3 +1,21 @@
 {
-  "appVersion": "Nikki {{version}}, a modified version of Mona"
+  "appVersion": "Nikki {{version}}, a modified version of Mona",
+  "curveCalibration": "Nikki scales the curve to the blood tests you add.",
+  "curveCalibrationOff": "Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.",
+  "curveEstimate": "Estimate. Model by WHSAH, injection values made for Mona",
+  "facts": "Facts and sources",
+  "factsDescription": "Everything Nikki states, with its source",
+  "factsNoMatch": "No entry matches",
+  "factsOtherStudies": "Other studies found something else",
+  "factsSearch": "Search",
+  "openSource": "Open {{source}}",
+  "quoteCheckedByHand": "Quote checked by hand, {{date}}",
+  "quoteCompared": "Quote compared with {{service}}, {{date}}",
+  "sourceCommunityModel": "Community model, {{name}}",
+  "sourceGuideline": "Guideline, {{name}}",
+  "sourceMedicineLabel": "Medicine label, {{name}}",
+  "sourceReport": "Report, {{name}}",
+  "sourceReview": "Review",
+  "sourceReviewOf": "Review, {{who}}",
+  "sourceStudy": "Study, {{who}}"
 }

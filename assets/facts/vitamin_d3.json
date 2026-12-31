@@ -1,0 +1,114 @@
+{
+  "title": {
+    "en": "Vitamin D3",
+    "de": "Vitamin D3"
+  },
+  "facts": [
+    {
+      "id": "vitamin_d3_fat_peak",
+      "text": {
+        "en": "After 50,000 IU with a meal containing fat, the peak of vitamin D3 in the blood was 32% higher than with a fat-free meal.",
+        "de": "Nach 50.000 IE mit einer fetthaltigen Mahlzeit lag der Höchstwert von Vitamin D3 im Blut um 32 % höher als mit einer fettfreien."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "50 healthy older adults",
+            "de": "50 gesunde ältere Erwachsene"
+          },
+          "pmid": "25441954",
+          "doi": "10.1016/j.jand.2014.09.014",
+          "quote": "Our 1-day study was conducted in 50 healthy older men and women who were randomly assigned to one of three meal groups […] After a 12-hour fast, all subjects took a single 50,000 IU vitamin D-3 supplement with their test breakfast meal. […] The mean peak (12-hour) plasma vitamin D-3 level after the dose was 32% (95% CI 11% to 52%) greater in subjects consuming fat-containing compared with fat-free meals (P=0.003).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In the 12 hours after 50,000 IU, vitamin D3 rose most with a low-fat meal: by 241.1 nmol/L, against 207.4 with a high-fat meal and 200.9 without a meal.",
+            "de": "In den 12 Stunden nach 50.000 IE stieg Vitamin D3 mit einer fettarmen Mahlzeit am stärksten: um 241,1 nmol/L, gegenüber 207,4 mit einer fettreichen und 200,9 ohne Mahlzeit."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "62 healthy older adults",
+                "de": "62 gesunde ältere Erwachsene"
+              },
+              "pmid": "23427007",
+              "doi": "10.1002/jbmr.1896",
+              "quote": "Sixty-two healthy older men and women were randomly assigned to one of three meal groups: no meal, high-fat meal, or low-fat meal; each was given a monthly 50,000 IU vitamin D3 supplement with the test breakfast meal (or after a fast for the no-meal group) and followed for 90 days. […] The mean 12-hour increments in vitamin D3 , after adjusting for age and sex, were 200.9 nmol/L in the no-meal group, 207.4 nmol/L in the high-fat meal group, and 241.1 nmol/L in the low-fat meal group (p = 0.038), with the increase in the low-fat group being significantly greater than the increases in the other two groups.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitamin_d3_fat_25_oh_d",
+      "text": {
+        "en": "7 and 14 days after 50,000 IU, 25(OH)D in the blood was higher if the dose came with a high-fat meal instead of a low-fat one: 53.7 against 33.7 nmol/L on day 14. Before the dose, the two groups had 42.7 and 36.4 nmol/L.",
+        "de": "7 und 14 Tage nach 50.000 IE war 25(OH)D im Blut höher, wenn es zur Dosis eine fettreiche statt einer fettarmen Mahlzeit gab: 53,7 gegenüber 33,7 nmol/L am Tag 14. Vor der Dosis hatten die beiden Gruppen 42,7 und 36,4 nmol/L."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "32 healthy physicians",
+            "de": "32 gesunde Ärztinnen und Ärzte"
+          },
+          "pmid": "22190928",
+          "doi": "10.1155/2011/809069",
+          "quote": "In a single-blind, parallel clinical trial, 32 healthy physicians were divided into two groups. In the same day, they ingested 50,000 IU (1.25 mg) of vitamin D(3) with food: group 1 (G1): lipids: 25.6 g and group 2 (G2) lipids: 1.7 g. […] Baseline mean serum 25(OH)D levels were 42.7 ± 19.0 nmol/L in G1 and 36.4 ± 19.0 nmol/L in G2 (P = 0.38). After cholecalciferol, mean serum 25(OH)D was higher in G1 (P < 0.001): 7 days: G1 = 46.2 (38.4-53.9) nmol/L and G2 = 33.7 (25.4-40.1) nmol/L; 14 days: G1 = 53.7 (45.2-62.1) nmol/L and G2 = 33.7 (25.2-42.2) nmol/L.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "With 50,000 IU once a month, the rise of 25(OH)D after 30 and 90 days did not differ significantly between a low-fat meal, a high-fat meal and no meal.",
+            "de": "Mit 50.000 IE einmal im Monat unterschied sich der Anstieg von 25(OH)D nach 30 und 90 Tagen nicht signifikant zwischen fettarmer, fettreicher und keiner Mahlzeit."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "62 healthy older adults",
+                "de": "62 gesunde ältere Erwachsene"
+              },
+              "pmid": "23427007",
+              "doi": "10.1002/jbmr.1896",
+              "quote": "Sixty-two healthy older men and women were randomly assigned to one of three meal groups: no meal, high-fat meal, or low-fat meal; each was given a monthly 50,000 IU vitamin D3 supplement […] However, increments in 25(OH)D levels at 30 and 90 days did not differ significantly in the three groups.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With 50,000 IU in an oily solution, 25(OH)D3 in the blood did not differ significantly between an empty stomach and a high-fat breakfast.",
+            "de": "Bei 50.000 IE in öliger Lösung unterschied sich 25(OH)D3 im Blut nüchtern nicht signifikant von dem nach einem fettreichen Frühstück."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "88 people",
+                "de": "88 Personen"
+              },
+              "pmid": "27213447",
+              "doi": "10.3390/nu8050309",
+              "quote": "In the present cross-over study, 88 subjects were randomized and received a single dose of 50,000 IU of vitamin D₃ in fasting state or with a standardized high-fat breakfast. Assessment of serum concentrations of 25 hydroxyvitamin D₃ (25(OH)D₃) was performed three, five, seven, 14, 30 and 60 days after supplementation. […] No significant difference between fasting vs. fed conditions was observed. It is therefore concluded that the vitamin D₃ absorption from an oily solution was not influenced by the presence or absence of a meal.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

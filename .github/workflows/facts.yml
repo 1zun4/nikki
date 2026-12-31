@@ -1,0 +1,42 @@
+name: Facts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets/facts/**
+      - lib/data/model/fact*.dart
+      - tool/facts/**
+      - .github/workflows/facts.yml
+  pull_request:
+    paths:
+      - assets/facts/**
+      - lib/data/model/fact*.dart
+      - tool/facts/**
+      - .github/workflows/facts.yml
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: .fvmrc
+          cache: true
+      - run: flutter pub get
+      - name: Compare quotes with their sources
+        shell: bash
+        run: dart run tool/facts/check.dart | tee -a "$GITHUB_STEP_SUMMARY"

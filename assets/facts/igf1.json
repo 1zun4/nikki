@@ -1,0 +1,145 @@
+{
+  "title": {
+    "en": "IGF-I and estrogen",
+    "de": "IGF-I und Estrogen"
+  },
+  "facts": [
+    {
+      "id": "igf1_oral_estrogen",
+      "text": {
+        "en": "Estrogen by mouth lowered IGF-I after menopause: 20 µg of ethinyl estradiol a day from 0.70 to 0.47 U/mL within 2 months, 1 mg of estradiol every 12 hours from 165 to 109 µg/L within 2 weeks.",
+        "de": "Estrogen zum Schlucken senkte IGF-I nach den Wechseljahren: 20 µg Ethinylestradiol am Tag innerhalb von 2 Monaten von 0,70 auf 0,47 U/mL, 1 mg Estradiol alle 12 Stunden innerhalb von 2 Wochen von 165 auf 109 µg/L."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "7 women after menopause",
+            "de": "7 Frauen nach den Wechseljahren"
+          },
+          "pmid": "1991807",
+          "doi": "10.1210/jcem-72-2-374",
+          "quote": "postmenopausal women before and after 2 months of cyclical replacement therapy with either oral ethinyl estradiol (EE, 20 micrograms daily; n = 7) or transdermal 17 beta-estradiol (E2, 100 micrograms patches applied twice weekly; n = 7). […] significantly reduced circulating IGF-I (0.70 +/- 0.09 to 0.47 +/- 0.04 U/mL, P less than 0.02) levels.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "8 women after menopause",
+            "de": "8 Frauen nach den Wechseljahren"
+          },
+          "pmid": "8964860",
+          "doi": "10.1210/jcem.81.6.8964860",
+          "quote": "eight postmenopausal women were studied under the following conditions: (1) control (no E2), (2) oral E2 (Estrace, 1 mg every 12 h for 2 weeks) and (3) transdermal E2 (Estraderm patch, 0.1 mg, two patches changed daily for 2 weeks). […] Insulin-like growth factor-I (IGF-I, micrograms/L) concentrations decreased from 165 +/- 19 (control) to 109 +/- 11 (oral E2, P < 0.05) and 122 +/- 15 (transdermal E2, P < 0.05).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "igf1_trans_women",
+      "text": {
+        "en": "In trans women, IGF-I had fallen after 1 year of estrogen together with an antiandrogen.",
+        "de": "Bei trans Frauen war IGF-I nach 1 Jahr mit Estrogen und einem Antiandrogen gesunken."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 trans women",
+            "de": "10 trans Frauen"
+          },
+          "pmid": "8964856",
+          "doi": "10.1210/jcem.81.6.8964856",
+          "quote": "The effects of treatment with estrogens and antiandrogens […] Serum IGF-I, IGFBP-3, and propeptide of type I procollagen (P1CP) were measured at baseline and after 1 yr of treatment in 10 M-->F […] Serum IGF-I levels decreased significantly without significant changes in IGFBP-3 levels.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "igf1_patches",
+      "text": {
+        "en": "After 12 months with estradiol patches of 50 µg a day, together with medroxyprogesterone, IGF-I had not changed.",
+        "de": "Nach 12 Monaten mit Estradiol-Pflastern zu 50 µg am Tag, zusammen mit Medroxyprogesteron, hatte sich IGF-I nicht verändert."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "115 women after menopause",
+            "de": "115 Frauen nach den Wechseljahren"
+          },
+          "pmid": "15240527",
+          "doi": "10.1158/1078-0432.CCR-04-0087",
+          "quote": "during oral CEE or transdermal E2 with sequential MPA and fenretinide or placebo. […] A total of 226 recent postmenopausal healthy women were randomly assigned in a two-by-two factorial design to either oral CEE 0.625 mg/day (n = 111) or transdermal E2, 50 microg/day (n = 115) […] After 12 months, oral CEE decreased IGF-I by 26% [95% confidence interval (CI), 22-30%] and increased sex-hormone binding-globulin by 96% (95% CI, 79-112%) relative to baseline, whereas no change occurred with transdermal E2 (P < 0.001 between groups).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Patches of 100 µg, applied twice a week, raised IGF-I from 0.86 to 1.10 U/mL within 2 months.",
+            "de": "Pflaster zu 100 µg, zweimal pro Woche geklebt, erhöhten IGF-I innerhalb von 2 Monaten von 0,86 auf 1,10 U/mL."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "7 women after menopause",
+                "de": "7 Frauen nach den Wechseljahren"
+              },
+              "pmid": "1991807",
+              "doi": "10.1210/jcem-72-2-374",
+              "quote": "postmenopausal women before and after 2 months of cyclical replacement therapy with either oral ethinyl estradiol (EE, 20 micrograms daily; n = 7) or transdermal 17 beta-estradiol (E2, 100 micrograms patches applied twice weekly; n = 7). […] increased circulating IGF-I (0.86 +/- 0.15 to 1.10 +/- 0.14 U/mL, P less than 0.005)",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "12 weeks with 0.05 mg of estradiol a day through the skin, together with progesterone, lowered IGF-I by 12.5%.",
+            "de": "12 Wochen mit 0,05 mg Estradiol am Tag über die Haut, zusammen mit Progesteron, senkten IGF-I um 12,5 %."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "25 women after menopause",
+                "de": "25 Frauen nach den Wechseljahren"
+              },
+              "pmid": "18303079",
+              "doi": "10.1210/jc.2007-2193",
+              "quote": "12-wk transdermal estradiol (E2) (0.05 mg/d), with oral micronized progesterone (100 mg/d) given continuously during both regimens. […] A total of 27 women enrolled, and 25 completed both treatment periods. […] With transdermal E2, only three parameters changed significantly and to a lesser degree: ICAM-1 (-2.1%; P = 0.04); IGF-I (-12.5%; P < 0.001); and SHBG (2.6%; P = 0.042).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "2 patches of 0.1 mg, changed daily, lowered IGF-I from 165 to 122 µg/L within 2 weeks.",
+            "de": "2 Pflaster zu 0,1 mg, täglich gewechselt, senkten IGF-I innerhalb von 2 Wochen von 165 auf 122 µg/L."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "8 women after menopause",
+                "de": "8 Frauen nach den Wechseljahren"
+              },
+              "pmid": "8964860",
+              "doi": "10.1210/jcem.81.6.8964860",
+              "quote": "eight postmenopausal women were studied under the following conditions: (1) control (no E2), (2) oral E2 (Estrace, 1 mg every 12 h for 2 weeks) and (3) transdermal E2 (Estraderm patch, 0.1 mg, two patches changed daily for 2 weeks). […] Insulin-like growth factor-I (IGF-I, micrograms/L) concentrations decreased from 165 +/- 19 (control) to 109 +/- 11 (oral E2, P < 0.05) and 122 +/- 15 (transdermal E2, P < 0.05).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
