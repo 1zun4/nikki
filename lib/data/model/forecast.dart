@@ -166,7 +166,7 @@ class ForecastCourse {
 
 /// @agent claude-opus-5-6
 class Forecast {
-  static const days = 730;
+  static const days = 730 + newestFoodDays;
   static const newestFoodDays = 14;
   static const lowestBmi = 18.5;
 

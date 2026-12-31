@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent claude-opus-5-6
@@ -48,6 +49,33 @@ class TitledCard extends StatelessWidget {
         ? card
         : MergeSemantics(child: Semantics(button: true, child: card));
   }
+}
+
+/// @agent claude-opus-5-6
+class MissingCard extends StatelessWidget {
+  final String title;
+  final List<String> missing;
+
+  const MissingCard({super.key, required this.title, required this.missing});
+
+  @override
+  Widget build(BuildContext context) => TitledCard(
+        title: title,
+        children: [
+          for (final it in missing)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Symbols.radio_button_unchecked_rounded, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(it)),
+                ],
+              ),
+            ),
+        ],
+      );
 }
 
 /// @agent claude-opus-5-6

@@ -1,0 +1,423 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:mona/data/model/body_units.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/model/forecast.dart';
+import 'package:mona/data/model/measurement.dart';
+import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/today_provider.dart';
+import 'package:mona/i18n/helpers/food_l10n.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/theme/material_ui_theme.dart';
+import 'package:mona/ui/views/body/body_settings_page.dart';
+import 'package:mona/ui/views/body/chart.dart';
+import 'package:mona/ui/views/body/forecast_page.dart';
+import 'package:mona/ui/views/body/forecast_plan_page.dart';
+import 'package:mona/ui/views/body/titled_card.dart';
+import 'package:mona/ui/widgets/fact_tile.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../diary.dart';
+
+/// @agent claude-opus-5-6
+void main() {
+  late PreferencesService prefs;
+  late MeasurementProvider measurements;
+  late MealProvider meals;
+  late MedicationIntakeProvider intakes;
+  late FactProvider facts;
+
+  final now = DateTime.now();
+  Date dateOf(int ahead) =>
+      Date(year: now.year, month: now.month, day: now.day + ahead);
+
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+    await initializeDateFormatting('de');
+  });
+
+  Future<void> fill(
+    WidgetTester tester, {
+    bool hasData = true,
+    double? heightCm = 170,
+    double? goalKg,
+    ForecastPlan? plan,
+    WeightUnit unit = WeightUnit.kg,
+  }) =>
+      tester.runAsync(() async {
+        SharedPreferences.setMockInitialValues({});
+        final db = await AppDatabase.getInstance().database;
+        await db.delete('nikki_measurements');
+        prefs = await PreferencesService.init();
+        final batch = db.batch();
+        for (var ago = 1; hasData && ago <= 28; ago++) {
+          for (final (kind, value, name) in [
+            (MeasurementKind.weight, 70 + ago * 0.05, 'kg'),
+            (MeasurementKind.fatPct, 30.0, '%'),
+            (MeasurementKind.energy, 1900.0, 'kcal'),
+          ]) {
+            batch.insert(
+                'nikki_measurements',
+                Measurement(
+                  time: DateTime(now.year, now.month, now.day - ago, 0, 30),
+                  kind: kind,
+                  value: value,
+                  unit: name,
+                  source: 'manual',
+                ).toMap());
+          }
+        }
+        await batch.commit(noResult: true);
+        await prefs.setHeightCm(heightCm);
+        await prefs.setGoalWeightKg(goalKg);
+        await prefs.setForecastPlan(plan);
+        await prefs.setHrtStartDate(null);
+        await prefs.setWeightUnit(unit);
+        final lists = await db.providers(prefs);
+        measurements = lists.measurements;
+        meals = lists.meals;
+        intakes = lists.intakes;
+        facts = FactProvider();
+        while (facts.isLoading) {
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+      });
+
+  Future<void> show(
+    WidgetTester tester,
+    Widget page, {
+    double textScale = 1,
+    Locale locale = const Locale('en'),
+  }) async {
+    await tester.pumpWidget(MultiProvider(
+      key: UniqueKey(),
+      providers: [
+        ChangeNotifierProvider<PreferencesService>.value(value: prefs),
+        ChangeNotifierProvider<MeasurementProvider>.value(value: measurements),
+        ChangeNotifierProvider<MealProvider>.value(value: meals),
+        ChangeNotifierProvider<MedicationIntakeProvider>.value(value: intakes),
+        ChangeNotifierProvider<FactProvider>.value(value: facts),
+        ChangeNotifierProvider(create: (_) => TodayProvider()),
+      ],
+      child: MaterialApp(
+        locale: locale,
+        supportedLocales: const [Locale('en'), Locale('de')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: ThemeData.light(useMaterial3: true),
+        builder: (context, inner) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: withMaterialUiTheme(
+            scheme: Theme.of(context).colorScheme,
+            child: inner!,
+          ),
+        ),
+        home: page,
+      ),
+    ));
+    await tester.pumpAndSettle();
+  }
+
+  void useSize(WidgetTester tester, Size size) {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+  }
+
+  Future<void> useGerman() async {
+    await LocaleSettings.setLocale(AppLocale.de);
+    addTearDown(() => LocaleSettings.setLocale(AppLocale.en));
+  }
+
+  final plan = ForecastPlan(
+    intakeKcal: 1700,
+    activityKcal: 100,
+    start: dateOf(7),
+    end: PlanEnd.atGoal,
+    transitionWeeks: 8,
+    surplusKcal: 100,
+    hormones: HormoneTherapy.transWomen,
+  );
+
+  Iterable<String> valuesIn(WidgetTester tester, String title) => tester
+      .widgetList<ValueRow>(find.descendant(
+        of: find.ancestor(
+            of: find.text(title), matching: find.byType(TitledCard)),
+        matching: find.byType(ValueRow),
+      ))
+      .map((row) => row.value);
+
+  for (final width in [320.0, 412.0]) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('pages fit $width dp in German at $scale', (tester) async {
+        useSize(tester, Size(width, 900));
+        await useGerman();
+        Future<void> check(Widget page) async {
+          await show(tester, page,
+              textScale: scale, locale: const Locale('de'));
+          for (var i = 0; i < 12; i++) {
+            await tester.drag(
+                find.byType(Scrollable).first, const Offset(0, -600),
+                warnIfMissed: false);
+            await tester.pump();
+            expect(tester.takeException(), isNull);
+          }
+        }
+
+        await fill(tester, goalKg: 66, plan: plan);
+        await tester.runAsync(() => prefs.setHrtStartDate(dateOf(-100)));
+        await check(const ForecastPage());
+        await check(const ForecastPlanPage());
+        for (final id in [
+          'resting',
+          'digestion',
+          'activity',
+          'tissue',
+          'hormones',
+          'range',
+          'leftOut',
+        ]) {
+          await show(tester, const ForecastPage(),
+              textScale: scale, locale: const Locale('de'));
+          await tester.scrollUntilVisible(
+              find.byKey(ValueKey('forecast_$id')), 300,
+              scrollable: find.byType(Scrollable).first);
+          await tester.ensureVisible(find.byKey(ValueKey('forecast_$id')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(ValueKey('forecast_$id')));
+          await tester.pumpAndSettle();
+          expect(find.text('So wird gerechnet'), findsOneWidget);
+          expect(tester.takeException(), isNull, reason: id);
+        }
+        await fill(tester, hasData: false, heightCm: null, plan: plan);
+        await check(const ForecastPage());
+        await fill(tester, goalKg: 50);
+        await check(const ForecastPage());
+      });
+    }
+  }
+
+  testWidgets('without a plan the page shows a range of the present course',
+      (tester) async {
+    useSize(tester, const Size(500, 6000));
+    await fill(tester);
+    await show(tester, const ForecastPage());
+    expect(find.text('Calculate a change'), findsOneWidget);
+    expect(find.textContaining('Your plan'), findsNothing);
+    expect(find.textContaining(RegExp('goal', caseSensitive: false)),
+        findsNothing);
+    final values = [...valuesIn(tester, 'Present course: Weight')];
+    expect(values, hasLength(5));
+    expect(values, everyElement(matches(r'^\d+\.\d – \d+\.\d kg$')));
+    expect(find.text(formatFullDate(dateOf(28), 'en')), findsOneWidget);
+
+    await tester.tap(find.text('Fat mass').first);
+    await tester.pumpAndSettle();
+    expect(valuesIn(tester, 'Present course: Fat mass'), hasLength(5));
+  });
+
+  testWidgets('pounds and the decimal comma reach every number',
+      (tester) async {
+    useSize(tester, const Size(500, 6000));
+    await useGerman();
+    await fill(tester, goalKg: 66, plan: plan, unit: WeightUnit.lb);
+    await tester.runAsync(() => prefs.setHrtStartDate(dateOf(-100)));
+    await show(tester, const ForecastPage(), locale: const Locale('de'));
+    expect(find.textContaining('Ziel 145,5 lb'), findsNWidgets(2));
+    expect(find.textContaining('kg'), findsNothing);
+    expect(find.textContaining(RegExp(r'\d\.\d (lb|kcal)')), findsNothing);
+    expect(valuesIn(tester, 'Dein Plan: Gewicht').first,
+        '148,6 – 150,6 lb');
+    for (final series
+        in tester.widget<BodyLineChart>(find.byType(BodyLineChart)).series) {
+      expect(series.unit, 'lb');
+      expect(series.spots.first.y, closeTo(154.3, 0.1));
+    }
+  });
+
+  testWidgets('the chart is read out with every line, tiles are buttons',
+      (tester) async {
+    useSize(tester, const Size(500, 6000));
+    final handle = tester.ensureSemantics();
+    await fill(tester, goalKg: 66, plan: plan);
+    await tester.runAsync(() => prefs.setHrtStartDate(dateOf(-100)));
+    await show(tester, const ForecastPage());
+    for (final line in [
+      'Your plan',
+      'Present course',
+      'Range from',
+      'Range to',
+      'Goal 66.0 kg',
+    ]) {
+      expect(
+          tester
+              .widget<BodyLineChart>(find.byType(BodyLineChart))
+              .semanticsLabel,
+          contains(line));
+    }
+    expect(tester.getSemantics(find.byKey(const ValueKey('forecast_range'))),
+        isSemantics(isButton: true, label: 'Range'));
+    handle.dispose();
+  });
+
+  testWidgets('a goal below a BMI of 18.5 shows no forecast', (tester) async {
+    useSize(tester, const Size(500, 3000));
+    await fill(tester, goalKg: 53.4, plan: plan);
+    await show(tester, const ForecastPage());
+    expect(find.text("Nikki doesn't calculate weights below a BMI of 18.5."),
+        findsOneWidget);
+    expect(find.byType(BodyLineChart), findsNothing);
+    expect(find.byType(ValueRow), findsNothing);
+    expect(find.byType(FactTile), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('forecastSettings')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BodySettingsPage), findsOneWidget);
+  });
+
+  testWidgets('a plan that falls below it ends there and says so',
+      (tester) async {
+    useSize(tester, const Size(500, 6000));
+    await fill(tester, plan: ForecastPlan(intakeKcal: 1000, start: dateOf(0)));
+    await show(tester, const ForecastPage());
+    expect(find.text("Nikki doesn't calculate weights below a BMI of 18.5."),
+        findsOneWidget);
+    expect(find.textContaining('The calculation ends on'), findsOneWidget);
+    expect(valuesIn(tester, 'Your plan: Weight').length, lessThan(5));
+  });
+
+  testWidgets('without data it names what is missing', (tester) async {
+    useSize(tester, const Size(500, 3000));
+    await fill(tester, hasData: false, heightCm: null);
+    await show(tester, const ForecastPage());
+    expect(find.text('Still needed for a forecast'), findsOneWidget);
+    expect(find.text('Your height, in Body settings'), findsOneWidget);
+    expect(find.byType(BodyLineChart), findsNothing);
+
+    await fill(tester, plan: plan);
+    await show(tester, const ForecastPage());
+    expect(find.text('The day your hormones started'), findsOneWidget);
+    expect(find.byKey(const ValueKey('forecastHormoneStart')), findsOneWidget);
+    expect(find.byKey(const ValueKey('forecastPlanTile')), findsOneWidget);
+  });
+
+  testWidgets('a number without its source is not shown until it is there',
+      (tester) async {
+    useSize(tester, const Size(500, 3000));
+    await fill(tester);
+    Future<void> openRange() async {
+      await show(tester, const ForecastPage());
+      await tester.tap(find.byKey(const ValueKey('forecast_range')));
+      await tester.pumpAndSettle();
+    }
+
+    final bmi = facts.factById('bmi_who_classes')!;
+    facts = FactProvider(topics: const []);
+    await openRange();
+    expect(find.text('Source follows'), findsOneWidget);
+    expect(find.textContaining('5 %'), findsNothing);
+
+    facts = FactProvider(topics: [
+      FactTopic(title: bmi.text, facts: [
+        Fact(
+          id: 'energy_need_uncertainty',
+          text: bmi.text,
+          sources: bmi.sources,
+        ),
+      ]),
+    ]);
+    await openRange();
+    expect(find.text('Source follows'), findsNothing);
+    expect(find.textContaining('More and less is 5 %'), findsOneWidget);
+    expect(find.byType(FactTile), findsOneWidget);
+  });
+
+  group('plan', () {
+    Finder field(String key) => find.byKey(ValueKey(key));
+
+    testWidgets('is typed, saved, changed and deleted', (tester) async {
+      useSize(tester, const Size(500, 2000));
+      await fill(tester, goalKg: 66);
+      await show(tester, const ForecastPlanPage());
+      expect(find.text('Average so far: 1,900 kcal'), findsOneWidget);
+      await tester.tap(field('saveForecastPlan'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ForecastPlanPage), findsOneWidget);
+
+      await tester.enterText(field('forecastIntakeField'), '1.700');
+      await tester.enterText(field('forecastActivityField'), '150');
+      expect(field('forecastWeeksField'), findsNothing);
+      await tester.tap(find.text('At the goal').first);
+      await tester.pumpAndSettle();
+      await tester.enterText(field('forecastWeeksField'), '6');
+      await tester.enterText(field('forecastSurplusField'), '80');
+      await tester.tap(find.text('Trans men').first);
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        await tester.tap(field('saveForecastPlan'));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      expect(
+          prefs.forecastPlan!.toJson(),
+          ForecastPlan(
+            intakeKcal: 1700,
+            activityKcal: 150,
+            start: dateOf(0),
+            end: PlanEnd.atGoal,
+            transitionWeeks: 6,
+            surplusKcal: 80,
+            hormones: HormoneTherapy.transMen,
+          ).toJson());
+
+      await show(tester, const ForecastPlanPage());
+      expect(find.text('1700'), findsOneWidget);
+      await tester.tap(find.text('Open').first);
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        await tester.tap(field('saveForecastPlan'));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      expect(prefs.forecastPlan!.transitionWeeks, 0);
+      expect(prefs.forecastPlan!.surplusKcal, 0);
+
+      await show(tester, const ForecastPlanPage());
+      await tester.runAsync(() async {
+        await tester.tap(field('deleteForecastPlan'));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      expect(prefs.forecastPlan, isNull);
+    });
+
+    testWidgets('refuses what cannot be calculated', (tester) async {
+      useSize(tester, const Size(500, 2000));
+      await fill(tester,
+          plan: ForecastPlan(
+            intakeKcal: 1700,
+            start: dateOf(0),
+            end: PlanEnd.onDate,
+            endDate: dateOf(0),
+          ));
+      await show(tester, const ForecastPlanPage());
+      expect(find.text('Must be after the start'), findsOneWidget);
+      expect(find.text('At the goal'), findsNothing);
+      await tester.enterText(field('forecastIntakeField'), '20001');
+      await tester.pump();
+      expect(find.text('Enter a number up to 20,000'), findsOneWidget);
+      await tester.enterText(field('forecastIntakeField'), '0');
+      await tester.pump();
+      expect(find.text('Must be a positive number'), findsOneWidget);
+      await tester.enterText(
+          field('forecastWeeksField'), '99999999999999999999');
+      await tester.pump();
+      expect(find.text('Enter a number up to 104'), findsOneWidget);
+    });
+  });
+}

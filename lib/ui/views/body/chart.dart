@@ -558,12 +558,15 @@ bool _isAligned(double value, double minY, double interval) {
 /// @agent claude-opus-5-6
 class DatedChart extends StatelessWidget {
   final List<BodyChartSeries> series;
+  final List<({double y, String label, Color color, ChartLineStyle style})>
+      referenceLines;
   final Date origin;
   final String locale;
 
   const DatedChart({
     super.key,
     required this.series,
+    this.referenceLines = const [],
     required this.origin,
     required this.locale,
   });
@@ -577,11 +580,13 @@ class DatedChart extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (series.length >= 2) ...[
+        if (series.length + referenceLines.length >= 2) ...[
           BodyChartLegend(
             items: [
               for (final s in series)
                 (label: s.label, color: s.color, style: s.style),
+              for (final line in referenceLines)
+                (label: line.label, color: line.color, style: line.style),
             ],
           ),
           const SizedBox(height: 12),
@@ -590,6 +595,10 @@ class DatedChart extends StatelessWidget {
           height: 230,
           child: BodyLineChart(
             series: series,
+            referenceLines: [
+              for (final line in referenceLines)
+                (y: line.y, color: line.color, style: line.style),
+            ],
             origin: origin,
             locale: locale,
             longestGapDays: 7,
@@ -604,6 +613,7 @@ class DatedChart extends StatelessWidget {
                     lastValue: valueOf(s, s.spots.last),
                     locale: locale,
                   ),
+              for (final line in referenceLines) line.label,
             ].join('\n'),
           ),
         ),
