@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/controllers/body_calculator.dart';
 import 'package:mona/controllers/body_formulas.dart';
@@ -251,6 +252,83 @@ void main() {
       }
       expect(run.days.last.weightKg,
           greaterThan(run.days[run.stages.last.day].weightKg));
+    });
+
+    test('is where the transition ends', () {
+      for (final (startKg, goalKg, intakeKcal) in [
+        (80.0, 72.0, 1900.0),
+        (80.0, 86.0, 3000.0),
+      ]) {
+        final course = _forecast(
+          startKg: startKg,
+          goalKg: goalKg,
+          plan: ForecastPlan(
+            intakeKcal: intakeKcal,
+            start: _today,
+            end: PlanEnd.atGoal,
+            transitionWeeks: 8,
+          ),
+        ).plan!;
+        for (final run in course.runs) {
+          expect(run.days[run.goalDay!].weightKg, closeTo(goalKg, 0.03));
+        }
+        final run = course.middle;
+        final [_, transition, upkeep] = run.stages;
+        expect(upkeep.day - transition.day, 56);
+        expect(upkeep.day, run.goalDay);
+        expect(transition.fromKcal, intakeKcal);
+        expect(upkeep.weightKg, closeTo(goalKg, 1e-5));
+        expect(run.days.last.weightKg, closeTo(goalKg, 1e-5));
+      }
+    });
+
+    test('closer than the transition makes it shorter', () {
+      final run = _forecast(
+        goalKg: 79,
+        plan: ForecastPlan(
+          intakeKcal: 1900,
+          start: _today,
+          end: PlanEnd.atGoal,
+          transitionWeeks: 8,
+        ),
+      ).plan!.middle;
+      expect(run.stages.map((stage) => stage.phase),
+          [ForecastPhase.transition, ForecastPhase.upkeep]);
+      expect(run.stages.last.day, inExclusiveRange(14, 56));
+      expect(run.days.last.weightKg, closeTo(79, 1e-5));
+    });
+
+    test('is the lowest point when more is eaten afterwards', () {
+      final run = _forecast(
+        goalKg: 75,
+        plan: plan(weeks: 8, surplus: 300),
+      ).plan!.middle;
+      expect(run.days.map((day) => day.weightKg).min, closeTo(75, 1e-5));
+      expect(run.goalDay, lessThan(run.stages.last.day));
+    });
+
+    test('at a BMI of 18.5 is reached and never undershot', () {
+      final limitKg = weightForBmi(18.5, 170)!;
+      for (final weeks in [0, 8]) {
+        final course = _forecast(
+          startKg: 58,
+          intakeKcal: 2000,
+          goalKg: limitKg,
+          plan: ForecastPlan(
+            intakeKcal: 1600,
+            start: _today,
+            end: PlanEnd.atGoal,
+            transitionWeeks: weeks,
+          ),
+        ).plan!;
+        expect(course.goalDays.last, isNotNull, reason: '$weeks');
+        expect(course.middle.endsAtLimit, isFalse);
+        expect(course.middle.days.length, Forecast.days + 1);
+        for (final run in course.runs) {
+          expect(
+              run.days.map((day) => day.weightKg).min, inInclusiveRange(limitKg - 1e-5, limitKg + 0.03));
+        }
+      }
     });
   });
 

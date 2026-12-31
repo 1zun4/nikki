@@ -152,95 +152,126 @@ ForecastRun runForecast(
   final startKg = basis.fatKg + basis.leanKg + basis.otherKg;
   final planStart =
       plan == null ? null : math.max(0, plan.start.daysSince(basis.start));
-  final planEnd = plan?.end == PlanEnd.onDate
-      ? plan!.endDate?.daysSince(basis.start)
-      : null;
+  final transitionDays = 7 * (plan?.transitionWeeks ?? 0);
+  final activityPerKg = (plan?.activityKcal ?? 0) / startKg;
 
-  final days = <ForecastDay>[];
-  final stages = <ForecastStage>[];
-  var (fatKg, leanKg, otherKg) = (basis.fatKg, basis.leanKg, basis.otherKg);
-  int? goalDay;
-  int? exitDay;
-  double? upkeepKcal;
+  ForecastRun runTo({
+    double exitDay = double.infinity,
+    double upkeepDay = double.infinity,
+    bool stopsAtGoal = false,
+  }) {
+    final days = <ForecastDay>[];
+    final stages = <ForecastStage>[];
+    var (fatKg, leanKg, otherKg) = (basis.fatKg, basis.leanKg, basis.otherKg);
+    int? goalDay;
+    double? upkeepKcal;
 
-  for (var day = 0; day <= Forecast.days; day++) {
-    final weightKg = fatKg + leanKg + otherKg;
-    final isFalling = day > 0 && weightKg < days.last.weightKg - 1e-9;
-    if (isFalling && weightKg < limitKg) {
-      return ForecastRun(
-          days: days, stages: stages, goalDay: goalDay, endsAtLimit: true);
-    }
-    if (day > 0 && (fatKg <= 0 || leanKg <= 0)) break;
-    if (goalKg != null &&
-        (isGaining ? weightKg >= goalKg - 1e-9 : weightKg <= goalKg + 1e-9)) {
-      goalDay ??= day;
-    }
+    for (var day = 0; day <= Forecast.days; day++) {
+      final weightKg = fatKg + leanKg + otherKg;
+      if (day > 0 && (fatKg <= 0 || leanKg <= 0)) break;
+      if (goalKg != null &&
+          (isGaining ? weightKg >= goalKg - 1e-9 : weightKg <= goalKg + 1e-9)) {
+        goalDay ??= day;
+      }
+      if (stopsAtGoal && (goalDay != null || day >= upkeepDay)) break;
+      final isFalling = day > 0 && weightKg < days.last.weightKg - 1e-9;
+      if (isFalling && weightKg < limitKg - 1e-6) {
+        return ForecastRun(
+            days: days, stages: stages, goalDay: goalDay, endsAtLimit: true);
+      }
 
-    final isPlanned = planStart != null && day >= planStart;
-    final perKg =
-        basis.activityPerKg + (isPlanned ? plan!.activityKcal / startKg : 0);
-    final used =
-        restingEnergyKcal(leanKg: leanKg, fatKg: fatKg) + perKg * weightKg;
-    double upkeepAt(double offset) =>
-        (used + offset) / (1 - basis.digestionShare);
+      final isPlanned = planStart != null && day >= planStart;
+      final perKg = basis.activityPerKg + (isPlanned ? activityPerKg : 0);
+      final used =
+          restingEnergyKcal(leanKg: leanKg, fatKg: fatKg) + perKg * weightKg;
+      double upkeepAt(double offset) =>
+          (used + offset) / (1 - basis.digestionShare);
 
-    var phase = ForecastPhase.present;
-    var intake = basis.intakeKcal;
-    if (isPlanned) {
-      exitDay ??= switch (plan!.end) {
-        PlanEnd.atGoal => goalDay == null ? null : day,
-        PlanEnd.onDate => planEnd != null && day >= planEnd ? planEnd : null,
-        PlanEnd.never => null,
-      };
-      phase = ForecastPhase.plan;
-      intake = plan!.intakeKcal;
-      if (exitDay != null) {
-        final part = plan.transitionWeeks == 0
-            ? 1.0
-            : (day - exitDay) / (7 * plan.transitionWeeks);
+      var phase = ForecastPhase.present;
+      var intake = basis.intakeKcal;
+      if (isPlanned) {
+        phase = ForecastPhase.plan;
+        intake = plan!.intakeKcal;
+        final length = upkeepDay - exitDay;
         final target = upkeepAt(0) + plan.surplusKcal;
-        if (part < 1) {
-          phase = ForecastPhase.transition;
-          intake += (target - intake) * part;
-        } else {
+        if (day >= upkeepDay) {
           phase = ForecastPhase.upkeep;
           intake = upkeepKcal ??= target;
+        } else if (day + 1 > upkeepDay || day >= exitDay) {
+          if (transitionDays > 0) phase = ForecastPhase.transition;
+          final part =
+              (day - exitDay + math.max(0, 1 - length)) / math.max(1, length);
+          intake += (target - intake) * math.max(0, part);
         }
       }
-    }
 
-    if (stages.isEmpty || stages.last.phase != phase) {
-      final isUpkeep = phase == ForecastPhase.upkeep;
-      final spread = energySpreadKcal(basis);
-      stages.add((
-        phase: phase,
-        day: day,
+      if (stages.isEmpty || stages.last.phase != phase) {
+        final isUpkeep = phase == ForecastPhase.upkeep;
+        final spread = energySpreadKcal(basis);
+        final begins =
+            isPlanned && day < exitDay + 1 ? plan!.intakeKcal : intake;
+        stages.add((
+          phase: phase,
+          day: day,
+          weightKg: weightKg,
+          fromKcal: isUpkeep ? upkeepAt(-spread) : begins,
+          toKcal: isUpkeep ? upkeepAt(spread) : begins,
+        ));
+      }
+      days.add((
+        fatKg: fatKg,
+        leanKg: leanKg,
         weightKg: weightKg,
-        fromKcal: isUpkeep ? upkeepAt(-spread) : intake,
-        toKcal: isUpkeep ? upkeepAt(spread) : intake,
+        intakeKcal: intake,
       ));
-    }
-    days.add((
-      fatKg: fatKg,
-      leanKg: leanKg,
-      weightKg: weightKg,
-      intakeKcal: intake,
-    ));
 
-    final change = tissueChangeOfEnergy(
-      fatKg: fatKg,
-      leanKg: leanKg,
-      kcal: intake - used - basis.digestionShare * intake - extraKcal,
-    );
-    if (change == null) break;
-    fatKg += change.fatKg;
-    leanKg += change.leanKg;
-    if (hormonesOn != null) {
-      final hormones = _between(hormonesOn(day), hormonesOn(day + 1));
-      fatKg += hormones.fatKg;
-      leanKg += hormones.leanKg;
-      otherKg += hormones.weightKg - hormones.fatKg - hormones.leanKg;
+      final change = tissueChangeOfEnergy(
+        fatKg: fatKg,
+        leanKg: leanKg,
+        kcal: intake - used - basis.digestionShare * intake - extraKcal,
+      );
+      if (change == null) break;
+      fatKg += change.fatKg;
+      leanKg += change.leanKg;
+      if (hormonesOn != null) {
+        final hormones = _between(hormonesOn(day), hormonesOn(day + 1));
+        fatKg += hormones.fatKg;
+        leanKg += hormones.leanKg;
+        otherKg += hormones.weightKg - hormones.fatKg - hormones.leanKg;
+      }
     }
+    return ForecastRun(days: days, stages: stages, goalDay: goalDay);
   }
-  return ForecastRun(days: days, stages: stages, goalDay: goalDay);
+
+  switch (plan?.end) {
+    case null || PlanEnd.never:
+      return runTo();
+    case PlanEnd.onDate:
+      final exitDay = plan!.endDate?.daysSince(basis.start).toDouble();
+      return exitDay == null
+          ? runTo()
+          : runTo(exitDay: exitDay, upkeepDay: exitDay + transitionDays);
+    case PlanEnd.atGoal:
+      final straightDay = runTo(stopsAtGoal: true).goalDay;
+      if (straightDay == null) return runTo();
+      ForecastRun runUntil(double upkeepDay, {bool stopsAtGoal = false}) =>
+          runTo(
+            exitDay:
+                math.max(planStart!.toDouble(), upkeepDay - transitionDays),
+            upkeepDay: upkeepDay,
+            stopsAtGoal: stopsAtGoal,
+          );
+      var early = math.max(planStart!, straightDay - 1).toDouble();
+      var late = math.max(planStart, straightDay).toDouble() + transitionDays;
+      if (straightDay <= planStart) late = early;
+      while (late - early > 1e-6) {
+        final middle = (early + late) / 2;
+        if (runUntil(middle, stopsAtGoal: true).goalDay == null) {
+          early = middle;
+        } else {
+          late = middle;
+        }
+      }
+      return runUntil(late);
+  }
 }
