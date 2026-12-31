@@ -28,6 +28,138 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "minoxidil_solution_warnings",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "gel",
+        "transdermalSpray",
+        "transdermalDrops"
+      ],
+      "text": {
+        "en": "The US label of a 5% solution for men rules it out for women, under 18, on a red, sore or infected scalp, and with other medicines on the scalp. It may be harmful in pregnancy or when breastfeeding.",
+        "de": "Die US-Packungsbeilage einer Lösung mit 5 % für Männer schließt sie aus für Frauen, unter 18, auf geröteter, schmerzender oder infizierter Kopfhaut und mit anderen Mitteln auf der Kopfhaut. In Schwangerschaft und Stillzeit kann sie schaden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil 5% solution for men (USA)",
+          "setId": "d158d3af-6850-48c0-8355-9df0637684cc",
+          "quote": "Do not use if You are a woman […] Minoxidil Topical Solution 5% is not intended for frontal baldness or receding hairline. […] You are under 18 years of age. Do not use on babies or children. Your scalp is red, inflamed, infected, irritated, or painful. You use other medicines on the scalp. […] May be harmful if used when pregnant or breast-feeding.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "minoxidil_solution_stop",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "gel",
+        "transdermalSpray",
+        "transdermalDrops"
+      ],
+      "text": {
+        "en": "The US label of a 5% solution for the scalp says to stop and ask a doctor with chest pain, a racing heart, faintness or dizziness, sudden weight gain, swollen hands or feet, an irritated scalp or unwanted hair in the face.",
+        "de": "Die US-Packungsbeilage einer Lösung mit 5 % für die Kopfhaut rät, sie abzusetzen und ärztlichen Rat zu holen bei Brustschmerzen, Herzrasen, Ohnmachtsgefühl oder Schwindel, plötzlicher Gewichtszunahme, geschwollenen Händen oder Füßen, gereizter Kopfhaut oder unerwünschten Haaren im Gesicht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil 5% solution for men (USA)",
+          "setId": "d158d3af-6850-48c0-8355-9df0637684cc",
+          "quote": "Minoxidil Topical Solution 5% is not intended for frontal baldness […] Stop use and ask a doctor if you have Chest pain, rapid heartbeat, faintness, or dizziness occurs. Sudden, unexplained weight gain occurs. Your hands or feet swell. Scalp irritation or redness occurs. Unwanted facial hair growth occurs.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "minoxidil_tablet_boxed_warning",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label of minoxidil tablets warns in a box: they can cause fluid around the heart and worsen chest pain from narrowed heart vessels. They are reserved for high blood pressure that a diuretic plus two other medicines do not control, and given under close supervision.",
+        "de": "Die US-Fachinformation von Minoxidil-Tabletten warnt im Kasten: Sie können Flüssigkeit um das Herz verursachen und Brustschmerzen durch verengte Herzgefäße verstärken. Sie sind Bluthochdruck vorbehalten, den ein Entwässerungsmittel und zwei weitere Mittel nicht senken, unter enger ärztlicher Aufsicht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil tablets (USA)",
+          "setId": "0354a7f5-5917-44dc-9963-411104008cb5",
+          "quote": "It can cause pericardial effusion, occasionally progressing to tamponade, and angina pectoris may be exacerbated. Minoxidil should be reserved for hypertensive patients who do not respond adequately to maximum therapeutic doses of a diuretic and two other antihypertensive agents. […] Minoxidil must be administered under close supervision, usually concomitantly with therapeutic doses of a beta-adrenergic blocking agent to prevent tachycardia and increased myocardial workload. It must also usually be given with a diuretic",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "minoxidil_tablet_hair",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "Of people on minoxidil tablets for high blood pressure, about 80% had longer, thicker and darker body hair, within 3 to 6 weeks, first often on temples and between the eyebrows. After stopping, it can take 1 to 6 months to look as before, the US label says.",
+        "de": "Von Menschen mit Minoxidil-Tabletten gegen Bluthochdruck bekamen etwa 80 % längere, dickere und dunklere Körperhaare, innerhalb von 3 bis 6 Wochen, zuerst oft an den Schläfen und zwischen den Augenbrauen. Nach dem Absetzen kann es laut US-Fachinformation 1 bis 6 Monate dauern, bis es aussieht wie vorher."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil tablets (USA)",
+          "setId": "0354a7f5-5917-44dc-9963-411104008cb5",
+          "quote": "Elongation, thickening, and enhanced pigmentation of fine body hair are seen in about 80% of patients taking minoxidil tablets. This develops within 3 to 6 weeks after starting therapy. It is usually first noticed on the temples, between the eyebrows […] Upon discontinuation of minoxidil, new hair growth stops, but 1 to 6 months may be required for restoration to pretreatment appearance.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "minoxidil_tablet_contraindications",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules minoxidil tablets out with a pheochromocytoma, a tumor that releases stress hormones, and with an allergy to an ingredient. In 7% of people without swelling at the start, water collected in the body for a time.",
+        "de": "Die US-Fachinformation schließt Minoxidil-Tabletten bei einem Phäochromozytom aus, einem Tumor, der Stresshormone ausschüttet, und bei Allergie gegen einen Bestandteil. Bei 7 % derer, die anfangs keine Schwellungen hatten, lagerte sich vorübergehend Wasser im Körper ein."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil tablets (USA)",
+          "setId": "0354a7f5-5917-44dc-9963-411104008cb5",
+          "quote": "Minoxidil tablets are contraindicated in pheochromocytoma, because it may stimulate secretion of catecholamines from the tumor through its antihypertensive action. Minoxidil tablets are contraindicated in those patients with a history of hypersensitivity to any of the components of the preparation.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil tablets (USA)",
+          "setId": "0354a7f5-5917-44dc-9963-411104008cb5",
+          "quote": "Temporary edema developed in 7% of patients who were not edematous at the start of therapy.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }
