@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:collection/collection.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -183,6 +184,7 @@ class BodyChartSeries {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class BodyLineChart extends StatelessWidget {
   final List<BodyChartSeries> series;
   final List<({double y, Color color, ChartLineStyle style})> referenceLines;
@@ -191,6 +193,7 @@ class BodyLineChart extends StatelessWidget {
   final String locale;
   final String semanticsLabel;
   final bool clampMinZero;
+  final int? longestGapDays;
 
   const BodyLineChart({
     super.key,
@@ -201,7 +204,16 @@ class BodyLineChart extends StatelessWidget {
     required this.locale,
     required this.semanticsLabel,
     this.clampMinZero = false,
+    this.longestGapDays,
   });
+
+  List<List<FlSpot>> _withoutGaps(List<FlSpot> spots) {
+    final longest = longestGapDays;
+    if (longest == null) return [spots];
+    return [
+      ...spots.splitBetween((before, after) => after.x - before.x > longest),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -231,7 +243,10 @@ class BodyLineChart extends StatelessWidget {
       clampMinZero: clampMinZero,
     );
     final yDecimals = interval < 1.0 ? 1 : 0;
-    final xInterval = math.max(1.0, (maxX / 4).ceilToDouble());
+    final textScale =
+        math.min(MediaQuery.textScalerOf(context).scale(10) / 10, 1.3);
+    final xInterval =
+        math.max(1.0, (maxX / (textScale > 1.1 ? 2 : 4)).ceilToDouble());
     final longSpan = origin != null && maxX > 300;
     final xDateFormat =
         longSpan ? DateFormat.yMMM(locale) : DateFormat.MMMd(locale);
@@ -248,7 +263,7 @@ class BodyLineChart extends StatelessWidget {
             maxX: maxX,
             minY: minY,
             maxY: maxY,
-            clipData: const FlClipData.all(),
+            clipData: const FlClipData.none(),
             gridData: FlGridData(
               show: true,
               drawVerticalLine: false,
@@ -271,7 +286,7 @@ class BodyLineChart extends StatelessWidget {
               leftTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 44,
+                  reservedSize: 44 * textScale,
                   interval: interval,
                   getTitlesWidget: (v, meta) {
                     if (!_isAligned(v, minY, interval)) {
@@ -282,6 +297,7 @@ class BodyLineChart extends StatelessWidget {
                       child: Text(
                         formatDecimal(v, locale, decimals: yDecimals),
                         style: theme.textTheme.labelSmall,
+                        textScaler: TextScaler.linear(textScale),
                       ),
                     );
                   },
@@ -290,14 +306,14 @@ class BodyLineChart extends StatelessWidget {
               bottomTitles: AxisTitles(
                 sideTitles: SideTitles(
                   showTitles: true,
-                  reservedSize: 28,
+                  reservedSize: 28 * textScale,
                   interval: xInterval,
                   getTitlesWidget: (v, meta) {
                     final isEdge = (v - meta.max).abs() < 1e-6;
                     if (isEdge &&
                         meta.max > 0 &&
                         (meta.max % xInterval) > 0 &&
-                        (meta.max % xInterval) < xInterval * 0.45) {
+                        (meta.max % xInterval) < xInterval * 0.9) {
                       return const SizedBox.shrink();
                     }
                     final text = origin != null
@@ -307,7 +323,11 @@ class BodyLineChart extends StatelessWidget {
                         : t.bodyWeekTick(week: v.round());
                     return SideTitleWidget(
                       meta: meta,
-                      child: Text(text, style: theme.textTheme.labelSmall),
+                      child: Text(
+                        text,
+                        style: theme.textTheme.labelSmall,
+                        textScaler: TextScaler.linear(textScale),
+                      ),
                     );
                   },
                 ),
@@ -368,14 +388,24 @@ class BodyLineChart extends StatelessWidget {
         ),
       );
     }
+    final parts = _withoutGaps(s.spots);
+    final alone = {
+      for (final part in parts)
+        if (part.length == 1) part.single,
+    };
     return LineChartBarData(
-      spots: s.spots,
+      spots: [
+        for (final (index, part) in parts.indexed) ...[
+          if (index > 0) FlSpot.nullSpot,
+          ...part,
+        ],
+      ],
       isCurved: s.spots.length > 2,
       preventCurveOverShooting: true,
       color: s.color,
       barWidth: s.style == ChartLineStyle.dotted ? 2.2 : 2.5,
       dashArray: _dashFor(s.style),
-      dotData: FlDotData(show: s.spots.length <= 1),
+      dotData: FlDotData(checkToShowDot: (spot, _) => alone.contains(spot)),
       belowBarData: BarAreaData(
         show: s.fillArea,
         color: s.color.withValues(alpha: 0.14),
@@ -523,4 +553,61 @@ List<int>? _dashFor(ChartLineStyle style) => switch (style) {
 bool _isAligned(double value, double minY, double interval) {
   final steps = (value - minY) / interval;
   return (steps - steps.round()).abs() < 1e-3;
+}
+
+/// @agent claude-opus-5-6
+class DatedChart extends StatelessWidget {
+  final List<BodyChartSeries> series;
+  final Date origin;
+  final String locale;
+
+  const DatedChart({
+    super.key,
+    required this.series,
+    required this.origin,
+    required this.locale,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Date dateOf(FlSpot spot) => origin.add(Duration(days: spot.x.round()));
+    String valueOf(BodyChartSeries s, FlSpot spot) =>
+        '${formatDecimal(spot.y, locale, decimals: s.decimals)} ${s.unit}'
+            .trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (series.length >= 2) ...[
+          BodyChartLegend(
+            items: [
+              for (final s in series)
+                (label: s.label, color: s.color, style: s.style),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+        SizedBox(
+          height: 230,
+          child: BodyLineChart(
+            series: series,
+            origin: origin,
+            locale: locale,
+            longestGapDays: 7,
+            semanticsLabel: [
+              for (final s in series)
+                if (s.spots.isNotEmpty)
+                  chartSummaryText(
+                    title: s.label,
+                    start: dateOf(s.spots.first),
+                    end: dateOf(s.spots.last),
+                    firstValue: valueOf(s, s.spots.first),
+                    lastValue: valueOf(s, s.spots.last),
+                    locale: locale,
+                  ),
+            ].join('\n'),
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -21,6 +21,7 @@ import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -74,11 +75,14 @@ void main() async {
                 IntakeTimeProvider(context.read<MedicationScheduleProvider>())),
         ChangeNotifierProvider(create: (_) => BloodTestProvider()),
         ChangeNotifierProvider(create: (_) => MeasurementProvider()),
+        ChangeNotifierProvider(create: (_) => MealProvider()),
         ChangeNotifierProvider(
             lazy: false,
             create: (context) => LinkedAppProvider(
-                onStored:
-                    context.read<MeasurementProvider>().fetchMeasurements)),
+                onStored: () => Future.wait([
+                      context.read<MeasurementProvider>().fetchMeasurements(),
+                      context.read<MealProvider>().fetchMeals(),
+                    ]))),
         ChangeNotifierProvider(create: (_) => FactProvider()),
         ChangeNotifierProvider(
             create: (_) => TodayProvider(dayStart: preferencesService)),

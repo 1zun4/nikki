@@ -324,10 +324,7 @@ class PreferencesService extends ChangeNotifier {
     final jsonString = _settings.getString(_placementsListKey);
     if (jsonString == null) return defaultPlacementsList;
 
-    final List<dynamic> decoded = jsonDecode(jsonString);
-    return decoded
-        .map((e) => PlacementMapper.fromMap(Map<String, dynamic>.from(e)))
-        .toList();
+    return placementsFromJson(jsonString);
   }
 
   Future<void> setPlacementsList(List<Placement> placements) async {
@@ -338,10 +335,23 @@ class PreferencesService extends ChangeNotifier {
   }
 
   /// @agent claude-opus-5-6
+  static Future<List<Placement>> storedPlacements(Database db) async {
+    final settings = PersonSettings(db);
+    await settings.load();
+    final json = settings.getString(_placementsListKey);
+    return json == null ? defaultPlacementsList : placementsFromJson(json);
+  }
+
+  bool get hasOwnPlacements => _settings.containsKey(_placementsListKey);
+
+  /// @agent claude-opus-5-6
+  void batchSetPlacementsList(Batch batch, List<Placement> placements) =>
+      _settings.batchSet(
+          batch, _placementsListKey, placementsToJson(placements));
+
+  /// @agent claude-opus-5-6
   Future<void> addPlacements(Iterable<Placement> placements) async {
-    final own = _settings.containsKey(_placementsListKey)
-        ? placementsList
-        : const <Placement>[];
+    final own = hasOwnPlacements ? placementsList : const <Placement>[];
     final all = {...own, ...placements};
     if (all.length > own.length) await setPlacementsList([...all]);
   }

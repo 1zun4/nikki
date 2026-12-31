@@ -77,7 +77,7 @@ Map<Date, double> computeWeightTrends(List<BodyDay> days) {
 }
 
 /// @agent claude-opus-5-6
-List<Measurement> _bestSourceOf(List<Measurement> day) {
+List<Measurement> bestSourceOf(List<Measurement> day) {
   final best = <(MeasurementKind, bool), int>{};
   for (final m in day) {
     best.update((m.kind, m.unit == '%'), (rank) => math.min(rank, m.sourceRank),
@@ -109,7 +109,7 @@ BodyReport buildBodyReport(
   final rawDays = <BodyDay>[];
   for (final entry in byDay.entries) {
     final date = entry.key;
-    final items = _bestSourceOf(entry.value);
+    final items = bestSourceOf(entry.value);
 
     final weights = <double>[];
     final fats = <double>[];

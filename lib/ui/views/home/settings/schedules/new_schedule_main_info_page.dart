@@ -13,6 +13,8 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -29,6 +31,7 @@ import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/site_rotation_card.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -57,6 +60,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   late Date _startDate;
   Date? _endDate;
   bool _reminderOnly = false;
+  int? _siteGroup;
   final _drawController = TextEditingController();
   late PreferencesService _preferencesService;
 
@@ -236,6 +240,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           startDate: _startDate,
           endDate: _endDate,
           reminderOnly: _reminderOnly,
+          siteGroup: _administrationRoute!.usesPlacements ? _siteGroup : null,
           draw: _usesDraw && draw.isNotEmpty ? draw : null,
           dosingBasis: _dosingBasis,
           displayUnit:
@@ -301,6 +306,14 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
             items: esterDropdownMenuItems(),
             onChanged: _onEsterChanged,
             label: t.ester,
+          ),
+        if (_administrationRoute case final route?
+            when route.usesPlacements &&
+                context.readOrNull<ScheduleStateProvider>() != null)
+          SiteRotationCard(
+            route: route,
+            siteGroup: _siteGroup,
+            onChanged: (group) => setState(() => _siteGroup = group),
           ),
         M3ESegmentedColumn(
           padding: EdgeInsets.zero,

@@ -22,6 +22,7 @@ import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/helpers/date_l10n.dart';
 import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
@@ -259,12 +260,6 @@ class IntakeTileViewModel {
   String _inDays(int count) =>
       count == 1 ? t.tomorrow : t.inDaysCount(count: count);
 
-  String _daysAgo(int count) => count == 0
-      ? t.today
-      : count == 1
-          ? t.yesterday
-          : t.daysAgoCount(count: count);
-
   String? get scheduledText {
     if (status == ScheduleStatus.upcoming) {
       final formatted = date.format(DateFormat.MMMMd(languageTag));
@@ -274,7 +269,7 @@ class IntakeTileViewModel {
     if (_isDailySlot) {
       final time = slotTime!.format(context);
       return status == ScheduleStatus.overdue
-          ? "$time - ${_daysAgo(dateDifference)}"
+          ? "$time - ${localizedDaysAgo(dateDifference)}"
           : time;
     }
 
@@ -288,7 +283,7 @@ class IntakeTileViewModel {
 
       case ScheduleStatus.overdue:
         final formatted = date.format(DateFormat.MMMMd(languageTag));
-        return "$formatted - ${_daysAgo(dateDifference)}";
+        return "$formatted - ${localizedDaysAgo(dateDifference)}";
 
       case _:
         return null;
@@ -312,7 +307,7 @@ class IntakeTileViewModel {
         }
 
         final formatted = lastTaken!.format(DateFormat.MMMd(languageTag));
-        return "${t.lastTaken} ${_daysAgo(daysSinceLastTaken!)} ($formatted)";
+        return "${t.lastTaken} ${localizedDaysAgo(daysSinceLastTaken!)} ($formatted)";
     }
   }
 

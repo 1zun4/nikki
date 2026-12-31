@@ -6,6 +6,7 @@ import 'package:mona/services/repository.dart';
 /// @agent claude-opus-5-6
 class MeasurementProvider extends ChangeNotifier {
   List<Measurement> _measurements = [];
+  List<Measurement> _dayTotals = [];
   bool _isLoading = true;
 
   final Repository<Measurement> repository;
@@ -18,6 +19,8 @@ class MeasurementProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
 
   List<Measurement> get measurements => _measurements;
+
+  List<Measurement> get dayTotals => _dayTotals;
 
   Future<void> add(Measurement measurement) async {
     await repository.insert(measurement);
@@ -54,19 +57,22 @@ class MeasurementProvider extends ChangeNotifier {
   }
 
   Future<void> fetchMeasurements() async {
-    _measurements = await _bodyValues();
+    await _load();
     notifyListeners();
   }
 
   Future<void> _init() async {
-    _measurements = await _bodyValues();
+    await _load();
     _isLoading = false;
     notifyListeners();
   }
 
-  Future<List<Measurement>> _bodyValues() async =>
-      (await repository.getAll()).where((m) => m.kind.isBody).toList()
-        ..sort((a, b) => b.time.compareTo(a.time));
+  Future<void> _load() async {
+    final rows = await repository.getAll()
+      ..sort((a, b) => b.time.compareTo(a.time));
+    _measurements = [...rows.where((m) => m.kind.isBody)];
+    _dayTotals = [...rows.where((m) => !m.kind.isBody)];
+  }
 
   static final _measurementRepository = Repository<Measurement>(
     tableName: 'nikki_measurements',

@@ -382,6 +382,7 @@ void _expectOnlyKeys(
 const _words = {
   'seventy-three': 73,
   'thirty-seven': 37,
+  'twenty-nine': 29,
   'twenty-eight': 28,
   'twenty-two': 22,
   'twenty-one': 21,

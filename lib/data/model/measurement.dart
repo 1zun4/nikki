@@ -82,6 +82,15 @@ enum MeasurementKind {
   ];
 }
 
+/// @agent claude-opus-5-6
+int rankOfSource(String source) => switch (source) {
+      'manual' => 0,
+      'scale' => 1,
+      'yazio' => 3,
+      'health_connect' => 4,
+      _ => 2,
+    };
+
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
 class Measurement {
@@ -110,13 +119,7 @@ class Measurement {
         _ => null,
       };
 
-  int get sourceRank => switch (source) {
-        'manual' => 0,
-        'scale' => 1,
-        'yazio' => 3,
-        'health_connect' => 4,
-        _ => 2,
-      };
+  int get sourceRank => rankOfSource(source);
 
   Date get calendarDay =>
       Date(year: time.year, month: time.month, day: time.day);

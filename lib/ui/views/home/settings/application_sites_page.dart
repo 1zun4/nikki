@@ -5,36 +5,90 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/placement_manager.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/home/settings/application_site_page.dart';
+import 'package:mona/ui/views/home/settings/site_group_page.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/ui/widgets/twelve_sites_tile.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
+extension AddApplicationSite on BuildContext {
+  Future<Placement?> addApplicationSite() async {
+    final placements = PlacementManager(read(), read(), read());
+    final placement = await showDialog<Placement>(
+      context: this,
+      builder: (context) => const _AddSiteDialog(),
+    );
+    if (placement != null) await placements.add(placement);
+    return placement;
+  }
+}
+
+/// @agent claude-opus-5-6
 class ApplicationSitesPage extends StatelessWidget {
   const ApplicationSitesPage({super.key});
 
-  Future<void> _addSite(
-      BuildContext context, PreferencesService preferencesService) async {
-    final placement = await showDialog<Placement>(
-      context: context,
-      builder: (context) => const _AddSiteDialog(),
-    );
-    if (placement == null) return;
+  void _open(BuildContext context, Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
-    final sites = List<Placement>.from(preferencesService.placementsList);
-    if (!sites.contains(placement)) {
-      await preferencesService.setPlacementsList(sites..add(placement));
-    }
-  }
+  void _openSite(BuildContext context, Placement site) =>
+      _open(context, ApplicationSitePage(placement: site));
 
-  Future<void> _removeSiteAt(
-      PreferencesService preferencesService, int index) async {
-    final sites = List<Placement>.from(preferencesService.placementsList)
-      ..removeAt(index);
-    await preferencesService.setPlacementsList(sites);
+  Widget _siteTile(Placement site, MedicationIntake? last,
+          {VoidCallback? onTap}) =>
+      TappableListTile(
+        title: site.localizedName,
+        subtitle: last.localizedLastUseLabel,
+        trailing: const Icon(Symbols.chevron_right_rounded),
+        onTap: onTap,
+      );
+
+  Widget _title(BuildContext context, String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(
+            contentInset, borderPadding, contentInset, 8),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+        ),
+      );
+
+  List<Widget> _groups(BuildContext context, List<Placement> sites) {
+    final groups = context.watch<ScheduleStateProvider>().siteGroups;
+    return [
+      _title(context, t.siteGroups),
+      M3ESegmentedColumn(
+        padding: EdgeInsets.zero,
+        children: [
+          ListTile(subtitle: Text(t.siteGroupsHint)),
+          for (final group in groups)
+            TappableListTile(
+              title: group.name,
+              subtitle: group.localizedSites(sites),
+              trailing: const Icon(Symbols.chevron_right_rounded),
+              onTap: () => _open(context, SiteGroupPage(group: group)),
+            ),
+        ],
+      ),
+      Align(
+        alignment: Alignment.centerRight,
+        child: TextButton.icon(
+          key: const ValueKey('newSiteGroup'),
+          onPressed: () => _open(context, const SiteGroupPage()),
+          icon: const Icon(Symbols.add_rounded),
+          label: Text(t.newSiteGroup),
+        ),
+      ),
+    ];
   }
 
   Future<void> _reorderSites(
@@ -46,13 +100,12 @@ class ApplicationSitesPage extends StatelessWidget {
     await preferencesService.setPlacementsList(sites);
   }
 
-  Widget _addSiteButton(
-      BuildContext context, PreferencesService preferencesService) {
+  Widget _addSiteButton(BuildContext context) {
     return Align(
       alignment: Alignment.centerRight,
       child: TextButton.icon(
         key: const ValueKey('addApplicationSiteTile'),
-        onPressed: () => _addSite(context, preferencesService),
+        onPressed: context.addApplicationSite,
         icon: const Icon(Symbols.add_rounded),
         label: Text(t.addApplicationSite),
       ),
@@ -80,6 +133,32 @@ class ApplicationSitesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final preferencesService = context.watch<PreferencesService>();
     final sites = preferencesService.placementsList;
+    final lastIntakes = context
+        .watch<MedicationIntakeProvider>()
+        .takenIntakesSortedDesc
+        .lastByPlacement;
+    final earlier =
+        PlacementManager(context.read(), preferencesService, context.read())
+            .earlierPlacements;
+
+    final more = Column(
+      children: [
+        if (earlier.isNotEmpty) ...[
+          _title(context, t.sitesEarlier),
+          M3ESegmentedColumn(
+            padding: EdgeInsets.zero,
+            children: [
+              for (final site in earlier)
+                _siteTile(site, lastIntakes[site],
+                    onTap: () => _openSite(context, site)),
+            ],
+          ),
+        ],
+        ..._groups(context, sites),
+        SizedBox(height: borderPadding),
+        _scopeToggleCard(context, preferencesService),
+      ],
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(t.applicationSites)),
@@ -96,6 +175,12 @@ class ApplicationSitesPage extends StatelessWidget {
               ),
             ),
             SizedBox(height: borderPadding),
+            if (!preferencesService.hasOwnPlacements)
+              M3ESegmentedColumn(
+                padding: EdgeInsets.zero,
+                margin: const EdgeInsets.only(bottom: borderPadding),
+                children: const [TwelveSitesTile()],
+              ),
             if (sites.isEmpty) ...[
               M3ESegmentedColumn(
                 padding: EdgeInsets.zero,
@@ -106,15 +191,13 @@ class ApplicationSitesPage extends StatelessWidget {
                   ),
                 ],
               ),
-              _addSiteButton(context, preferencesService),
-              SizedBox(height: borderPadding),
-              _scopeToggleCard(context, preferencesService),
+              _addSiteButton(context),
+              more,
             ] else
               Column(
                 verticalDirection: VerticalDirection.up,
                 children: [
-                  _scopeToggleCard(context, preferencesService),
-                  SizedBox(height: borderPadding),
+                  more,
                   M3EReorderableSegmentedList(
                     margin: EdgeInsets.zero,
                     padding: EdgeInsets.zero,
@@ -122,24 +205,18 @@ class ApplicationSitesPage extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     keyBuilder: (index) => ValueKey(sites[index]),
+                    onTap: (index) => _openSite(context, sites[index]),
                     onReorder: (oldIndex, newIndex) =>
                         _reorderSites(preferencesService, oldIndex, newIndex),
-                    footer: _addSiteButton(context, preferencesService),
+                    footer: _addSiteButton(context),
                     children: [
-                      for (int i = 0; i < sites.length; i++)
-                        ListTile(
-                          title: Text(sites[i].localizedName),
-                          trailing: IconButton(
-                            key: ValueKey('deleteSite_$i'),
-                            icon: const Icon(Symbols.delete_outline_rounded),
-                            onPressed: () =>
-                                _removeSiteAt(preferencesService, i),
-                          ),
-                        ),
+                      for (final site in sites)
+                        _siteTile(site, lastIntakes[site]),
                     ],
                   ),
                 ],
               ),
+            SizedBox(height: borderPadding),
           ],
         ),
       ),
@@ -147,6 +224,7 @@ class ApplicationSitesPage extends StatelessWidget {
   }
 }
 
+/// @agent claude-opus-5-6
 class _AddSiteDialog extends StatefulWidget {
   const _AddSiteDialog();
 
@@ -154,7 +232,12 @@ class _AddSiteDialog extends StatefulWidget {
   State<_AddSiteDialog> createState() => _AddSiteDialogState();
 }
 
+/// @agent claude-opus-5-6
 class _AddSiteDialogState extends State<_AddSiteDialog> {
+  late final _placements = context.read<PreferencesService>().placementsList;
+  late final _earlier =
+      PlacementManager(context.read(), context.read(), context.read())
+          .earlierPlacements;
   final _customController = TextEditingController();
 
   @override
@@ -163,10 +246,14 @@ class _AddSiteDialogState extends State<_AddSiteDialog> {
     super.dispose();
   }
 
-  Placement? _buildPlacement() {
+  bool get _isTaken => _placements.called(_customController.text) != null;
+
+  void _submit() {
     final custom = _customController.text.trim();
-    if (custom.isNotEmpty) return CustomPlacement(custom);
-    return null;
+    if (_isTaken) return;
+    Navigator.of(context).pop(custom.isEmpty
+        ? null
+        : _earlier.called(custom) ?? placementNamed(custom));
   }
 
   @override
@@ -183,12 +270,13 @@ class _AddSiteDialogState extends State<_AddSiteDialog> {
                 shrinkWrap: true,
                 children: [
                   for (final preset in PlacementPreset.values)
-                    ListTile(
-                      key: ValueKey('presetSite_${preset.name}'),
-                      title: Text(preset.localizedName),
-                      onTap: () =>
-                          Navigator.of(context).pop(PresetPlacement(preset)),
-                    ),
+                    if (_placements.called(preset.localizedName) == null)
+                      ListTile(
+                        key: ValueKey('presetSite_${preset.name}'),
+                        title: Text(preset.localizedName),
+                        onTap: () =>
+                            Navigator.of(context).pop(PresetPlacement(preset)),
+                      ),
                 ],
               ),
             ),
@@ -197,14 +285,18 @@ class _AddSiteDialogState extends State<_AddSiteDialog> {
               key: const ValueKey('customSiteField'),
               controller: _customController,
               decoration: InputDecoration(
-                labelText: t.customSiteLabel,
+                labelText: t.name,
+                errorText: _isTaken ? t.siteTaken : null,
+                errorMaxLines: 4,
                 suffixIcon: IconButton(
                   key: const ValueKey('confirmAddSite'),
+                  tooltip: t.add,
                   icon: const Icon(Symbols.add_rounded),
-                  onPressed: () => Navigator.of(context).pop(_buildPlacement()),
+                  onPressed: _isTaken ? null : _submit,
                 ),
               ),
-              onSubmitted: (_) => Navigator.of(context).pop(_buildPlacement()),
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _submit(),
             ),
           ],
         ),
