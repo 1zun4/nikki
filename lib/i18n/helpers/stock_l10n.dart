@@ -9,9 +9,8 @@ import 'package:mona/i18n/translations.g.dart';
 /// @agent claude-opus-5-6
 extension StockedL10n on Stocked {
   String get localizedName => switch (this) {
-        StockedItem(:final item) => item.name,
-        StockedPowder(:final vial) => vial.name ?? t.vial,
-        StockedBottle(:final bottle) => bottle.brand ?? t.mixingLiquid,
+        StockedBottle(:final name) => name ?? t.mixingLiquid,
+        _ => name ?? t.vial,
       };
 
   String localizedLeft(SupplyItemProvider supplies) => switch (this) {

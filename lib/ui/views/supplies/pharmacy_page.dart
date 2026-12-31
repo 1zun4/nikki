@@ -42,7 +42,9 @@ class _PharmacyPageState extends State<PharmacyPage> {
 
   @override
   Widget build(BuildContext context) {
-    context.watchOrNull<PreferencesService>();
+    final notices = {
+      for (final notice in context.watchSupplyNotices()) notice.part: notice,
+    };
     return Consumer<SupplyItemProvider>(
       builder: (context, supplyItemProvider, child) {
         final powders =
@@ -51,9 +53,6 @@ class _PharmacyPageState extends State<PharmacyPage> {
             supplyItemProvider.stock.whereType<StockedBottle>().toList();
         final limits = context.readOrNull<PreferencesService>()?.stockLimits ??
             const StockLimits();
-        final notices = {
-          for (final notice in context.supplyNotices()) notice.part: notice,
-        };
         Widget? noticeOf(Stocked? part) => switch (notices[part]) {
               final notice? => StockNoticeLines(notice, limits: limits),
               null => null,

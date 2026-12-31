@@ -12,6 +12,7 @@ import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fixtures.dart';
@@ -121,6 +122,18 @@ void main() {
     expect(daily.last, DateTime(2026, 1, 1, 9));
     final backup = jsonDecode(folder['nikki_daily_2026-01-01T09-00-00.zip']!);
     expect(backup['metadata']['app'], 'nikki');
+  });
+
+  test('leaves no copy in the cache, also when it failed', () async {
+    Future<Iterable<File>> copies() async => (await getTemporaryDirectory())
+        .listSync(recursive: true)
+        .whereType<File>();
+
+    await chooseFolder(1);
+    expect(await copies(), isEmpty);
+    isReachable = false;
+    expect((await open(2)).hasFailed, isTrue);
+    expect(await copies(), isEmpty);
   });
 
   test('changes nothing when the choice is cancelled', () async {

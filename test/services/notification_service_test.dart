@@ -305,11 +305,35 @@ void main() {
       // Assert
       expect(capturedPayload, (
         scheduleId: 5,
+        stockId: null,
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
         scheduledDate: null,
         slotTime: null,
         notificationId: 99,
       ));
+    });
+
+    test('a stock reminder names its supply, an announcement nothing',
+        () async {
+      final taps = <NotificationPayload>[];
+      await service.initialize(onTap: taps.add);
+
+      for (final stockId in [54, null]) {
+        fakePlugin.capturedOnTap!(NotificationResponse(
+          notificationResponseType:
+              NotificationResponseType.selectedNotification,
+          id: 99,
+          payload: service.encodePayload(
+            scheduleId: stockId == null ? 5 : null,
+            stockId: stockId,
+            scheduledTime: DateTime(2026, 2, 8, 10),
+            isAnnouncement: true,
+          ),
+        ));
+      }
+
+      expect(taps.single.stockId, 54);
+      expect(taps.single.scheduleId, isNull);
     });
 
     test('getAppLaunchTap returns the tap when a notification launched the app',
@@ -334,6 +358,7 @@ void main() {
       // Assert
       expect(payload, (
         scheduleId: 3,
+        stockId: null,
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
         scheduledDate: null,
         slotTime: null,

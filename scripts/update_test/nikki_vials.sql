@@ -1,4 +1,3 @@
 INSERT INTO nikki_vials (id, supplyItemId, stage, parts, startStrength, keepsStrengths, openedOn, expiresOn, brand, lot, pharmacy, syringe) VALUES (54, 54, 'inUse', '[]', '40', 0, '2026-12-09T00:00:00.000Z', '2027-10-31T00:00:00.000Z', 'Example Pharma', 'EX-2041', 'Example Pharmacy', 'units100');
 INSERT INTO nikki_vials (id, stage, name, molecule, administrationRoute, ester, amount, parts) VALUES (960001, 'powder', 'Example powder', '{"name":"estradiol","massUnit":"mg","rateUnit":"µg/day"}', 'injection', 'valerate', '10', '[{"compound":"Estradiol","amount":"10","storedUnit":"mg","displayUnit":"mg"}]');
 INSERT INTO nikki_vials (id, supplyItemId, stage, parts, mixedOn) VALUES (867, 867, 'reserve', '[]', '2026-12-10T08:00:00.000Z');
-UPDATE nikki_vials SET batchId = 980001, discardOn = '2027-01-06T00:00:00.000Z' WHERE id = 54;
