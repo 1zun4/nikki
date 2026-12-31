@@ -186,7 +186,7 @@ void main() {
             link, app.tokensFor({HealthValue.steps, HealthValue.water}));
       };
       await provider.connect(link, app.tokensFor({HealthValue.steps}));
-      while (phone.asked.length < 2 || link.isRunning) {
+      for (var i = 0; i < 100; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 5));
       }
       expect(app.chosenIn(link.tokens), {HealthValue.steps, HealthValue.water});
