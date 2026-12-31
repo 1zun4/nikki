@@ -16,6 +16,7 @@ const Map<String, List<String>> nikkiSteps = {
     _createScheduleChanges,
   ],
   'skipped doses': [_createSkippedDoses, _createIntakeDetails],
+  'symptoms': [_createSymptomChecks, _createSymptoms],
 };
 
 const _createPeople = '''
@@ -152,6 +153,31 @@ const _createIntakeDetails = '''
       extraDoseCounts INTEGER,
       syringe TEXT,
       FOREIGN KEY (id) REFERENCES medication_intakes(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createSymptomChecks = '''
+    CREATE TABLE nikki_symptom_checks(
+      id INTEGER PRIMARY KEY,
+      firstDay TEXT NOT NULL,
+      lastDay TEXT NOT NULL,
+      feltFine INTEGER NOT NULL,
+      answeredAt TEXT NOT NULL
+    )
+    ''';
+
+const _createSymptoms = '''
+    CREATE TABLE nikki_symptoms(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      days TEXT NOT NULL,
+      beganEarlier INTEGER NOT NULL DEFAULT 0,
+      impact TEXT,
+      note TEXT,
+      compound TEXT,
+      checkId INTEGER,
+      enteredAt TEXT NOT NULL,
+      FOREIGN KEY (checkId) REFERENCES nikki_symptom_checks(id) ON DELETE SET NULL
     )
     ''';
 

@@ -2,7 +2,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/providers/diary.dart';
@@ -16,10 +15,10 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/dose_state_look.dart';
-import 'package:mona/ui/extensions/week_start.dart';
 import 'package:mona/ui/widgets/adherence_card.dart';
 import 'package:mona/ui/widgets/dose_tile.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
+import 'package:mona/ui/widgets/month_grid.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
@@ -72,6 +71,7 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
     ].sortedBy((it) => it.dateTime);
     final shown =
         all.where((it) => _state == null || it.state == _state).toList();
+    final dosesByDate = shown.groupListsBy((it) => it.date);
     final first = minBy(histories.map((it) => it.firstDate), (it) => it.value);
     final entries = _isList
         ? _listEntries(shown, today)
@@ -139,40 +139,21 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
                       ],
                     ),
                   ),
-                  Row(
-                    children: [
-                      IconButton(
-                        key: const ValueKey('previousMonth'),
-                        tooltip: t.previousMonth,
-                        icon: const Icon(Symbols.chevron_left_rounded),
-                        onPressed: first != null && first.isBefore(_month)
-                            ? () => _showMonth(_month.addMonths(-1))
-                            : null,
-                      ),
-                      Expanded(
-                        child: Text(
-                          _month.format(
-                              DateFormat.yMMMM(context.intlLanguageTag)),
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      ),
-                      IconButton(
-                        key: const ValueKey('nextMonth'),
-                        tooltip: t.nextMonth,
-                        icon: const Icon(Symbols.chevron_right_rounded),
-                        onPressed: nextMonth.isAfter(lastDay)
-                            ? null
-                            : () => _showMonth(nextMonth),
-                      ),
-                    ],
+                  MonthSwitcher(
+                    month: _month,
+                    hasPrevious: first != null && first.isBefore(_month),
+                    hasNext: !nextMonth.isAfter(lastDay),
+                    onChanged: _showMonth,
                   ),
                   if (!_isList)
-                    _MonthGrid(
+                    MonthGrid(
                       month: _month,
-                      doses: shown.groupListsBy((it) => it.date),
-                      selected: _selected,
-                      onSelected: (date) => setState(() => _selected = date),
+                      dayBuilder: (date) => _DayCell(
+                        date: date,
+                        doses: dosesByDate[date] ?? const [],
+                        isSelected: date == _selected,
+                        onTap: () => setState(() => _selected = date),
+                      ),
                     ),
                 ],
               ),
@@ -231,68 +212,6 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
     return [
       for (final date in dates) ...[date, ...byDate[date]!],
     ];
-  }
-}
-
-class _MonthGrid extends StatelessWidget {
-  final Date month;
-  final Map<Date, List<DoseRecord>> doses;
-  final Date selected;
-  final ValueChanged<Date> onSelected;
-
-  const _MonthGrid({
-    required this.month,
-    required this.doses,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final first = context.startOfWeek(month);
-    final next = month.addMonths(1);
-    final weekdays = DateFormat('ccccc', context.intlLanguageTag);
-    return Column(
-      children: [
-        Row(
-          children: [
-            for (var i = 0; i < 7; i++)
-              Expanded(
-                child: ExcludeSemantics(
-                  child: Text(
-                    first.add(Duration(days: i)).format(weekdays),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.labelMedium,
-                  ),
-                ),
-              ),
-          ],
-        ),
-        for (var week = first;
-            week.isBefore(next);
-            week = week.add(const Duration(days: 7)))
-          Row(
-            children: [
-              for (var i = 0; i < 7; i++)
-                Expanded(
-                  child: switch (week.add(Duration(days: i))) {
-                    final date
-                        when date.month == month.month &&
-                            date.year == month.year =>
-                      _DayCell(
-                        date: date,
-                        doses: doses[date] ?? const [],
-                        isSelected: date == selected,
-                        onTap: () => onSelected(date),
-                      ),
-                    _ => const SizedBox.shrink(),
-                  },
-                ),
-            ],
-          ),
-      ],
-    );
   }
 }
 

@@ -9,6 +9,9 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/skipped_dose.dart';
+import 'package:mona/data/model/symptom.dart';
+import 'package:mona/data/model/symptom_check.dart';
+import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -70,6 +73,21 @@ void main() {
       ).toMap(),
     );
     await db.insert('nikki_intake_details', {'id': pill, 'extraDoseCounts': 1});
+    final check = SymptomCheck(
+      firstDay: Date(year: 2026, day: 13),
+      lastDay: Date(year: 2026, day: 20),
+      feltFine: false,
+    );
+    await SymptomProvider(db: db).add(
+      Symptom(
+        id: 904,
+        name: 'nausea',
+        days: [Date(year: 2026, day: 19)],
+        impact: SymptomImpact.noticed,
+        checkId: check.id,
+      ),
+      check: check,
+    );
     await preferences.setHrtStartDate(Date(year: 2024, month: 2));
     await preferences.setLogicalDayStart(const TimeOfDay(hour: 6, minute: 0));
   });
@@ -83,6 +101,8 @@ void main() {
 
   Future<void> writeSomethingElse() async {
     await db.delete('nikki_skipped_doses');
+    await db.delete('nikki_symptom_checks');
+    await db.delete('nikki_symptoms');
     await db.delete('medication_intakes');
     await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
     await db.insert('medication_schedules', {
@@ -516,5 +536,22 @@ void main() {
     final bad = await backup();
     ((bad['data'] as Map)['nikki_measurements'] as List)[0]['kind'] = 'bogus';
     await expectLater(restore(bad), throwsA(isA<FormatException>()));
+  });
+
+  test('restores a backup from before symptoms and rejects an unknown impact',
+      () async {
+    final old = await backup();
+    (old['metadata']['nikki_schema'] as List).remove('symptoms');
+    (old['data'] as Map)
+      ..remove('nikki_symptoms')
+      ..remove('nikki_symptom_checks');
+    final bad = await backup();
+    ((bad['data'] as Map)['nikki_symptoms'] as List)[0]['impact'] = 'bogus';
+
+    await expectLater(restore(bad), throwsA(anything));
+    expect(await db.query('nikki_symptoms'), hasLength(1));
+    await restore(old);
+    expect(await db.query('nikki_symptoms'), isEmpty);
+    expect(await db.query('nikki_symptom_checks'), isEmpty);
   });
 }

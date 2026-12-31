@@ -44,6 +44,7 @@ class PreferencesService extends ChangeNotifier {
   static const _goalWeightKgKey = 'goal_weight_kg';
   static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
+  static const _symptomQuestionKey = 'symptom_question';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -80,6 +81,7 @@ class PreferencesService extends ChangeNotifier {
     _goalWeightKgKey,
     _goalStartKgKey,
     _navyFormulaKey,
+    _symptomQuestionKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -534,6 +536,16 @@ class PreferencesService extends ChangeNotifier {
   /// @agent gemini-4-neon
   Future<void> setNavyFormula(NavyFormulaChoice choice) async {
     final write = _settings.setInt(_navyFormulaKey, choice.index);
+    notifyListeners();
+    await write;
+  }
+
+  /// @agent claude-opus-5-6
+  bool get asksForSymptoms => _settings.getBool(_symptomQuestionKey) ?? true;
+
+  /// @agent claude-opus-5-6
+  Future<void> setAsksForSymptoms(bool isEnabled) async {
+    final write = _settings.setBool(_symptomQuestionKey, isEnabled);
     notifyListeners();
     await write;
   }

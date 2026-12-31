@@ -86,6 +86,8 @@ void main() {
         'nikki_schedule_changes',
         'nikki_skipped_doses',
         'nikki_intake_details',
+        'nikki_symptom_checks',
+        'nikki_symptoms',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -176,6 +178,20 @@ void main() {
       });
       await db
           .insert('nikki_intake_details', {'id': pill, 'extraDoseCounts': 1});
+      await db.insert('nikki_symptom_checks', {
+        'id': 8,
+        'firstDay': '2026-01-13T00:00:00.000Z',
+        'lastDay': '2026-01-20T00:00:00.000Z',
+        'feltFine': 0,
+        'answeredAt': '2026-01-20T18:30:00.000Z',
+      });
+      await db.insert('nikki_symptoms', {
+        'id': 9,
+        'name': 'nausea',
+        'days': '["2026-01-19T00:00:00.000Z"]',
+        'checkId': 8,
+        'enteredAt': '2026-01-20T18:30:00.000Z',
+      });
       Future<Map<String, Object?>> own() async => (await db.dump())
         ..removeWhere((table, _) => !table.startsWith('nikki_'));
       final before = await own();
@@ -382,6 +398,8 @@ void main() {
       'scripts/update_test/medication_intakes.sql',
       'scripts/update_test/nikki_skipped_doses.sql',
       'scripts/update_test/nikki_intake_details.sql',
+      'scripts/update_test/nikki_symptom_checks.sql',
+      'scripts/update_test/nikki_symptoms.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);
@@ -394,6 +412,8 @@ void main() {
       'nikki_schedule_changes',
       'nikki_skipped_doses',
       'nikki_intake_details',
+      'nikki_symptom_checks',
+      'nikki_symptoms',
     ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);

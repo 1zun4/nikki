@@ -8,6 +8,8 @@ const _tables = [
   'medication_intakes',
   'blood_tests',
   'nikki_measurements',
+  'nikki_symptom_checks',
+  'nikki_symptoms',
 ];
 
 const _shared = {'supply_items'};
