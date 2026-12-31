@@ -449,7 +449,8 @@ void main() {
       expect(key('labLegend_below'), findsOneWidget);
       expect(key('labLegend_above'), findsOneWidget);
       expect(
-        find.bySemanticsLabel(RegExp('Jun 3, 2026: <\u00A05\u00A0µg/L')),
+        find.bySemanticsLabel(RegExp('Jun 2, 2026: 7\u00A0µg/L\n'
+            'Jun 3, 2026: <\u00A05\u00A0µg/L, ${t.labBelow}\n')),
         findsOneWidget,
       );
 

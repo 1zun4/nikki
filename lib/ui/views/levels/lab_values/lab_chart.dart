@@ -77,7 +77,11 @@ class LabChart extends StatelessWidget {
       label: [
         for (final entry in entries)
           '${entry.test.localDate.format(DateFormat.yMMMd(languageTag))}: '
-              '${entry.result.localizedValue}',
+              '${[
+            entry.result.localizedValue,
+            if (entry.result.bound != LabBound.exact)
+              entry.result.bound.localizedName,
+          ].join(', ')}',
       ].join('\n'),
       excludeSemantics: true,
       child: LineChart(
