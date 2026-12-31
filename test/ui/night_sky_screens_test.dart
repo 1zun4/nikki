@@ -484,6 +484,40 @@ void main() {
     });
   });
 
+  for (final height in [320.0, 360.0]) {
+    testWidgets('lying down at $height dp no star is under the cutout',
+        (tester) async {
+      LocaleSettings.setLocaleRawSync('de');
+      sized(tester, Size(640, height));
+      tester.view.padding =
+          const FakeViewPadding(left: 48, right: 48, top: 24, bottom: 24);
+      await at(now, () async {
+        await fill(tester);
+        await tester.pumpWidget(wrap(const NightSkyPage(), textScale: 2));
+        await tester.pumpAndSettle();
+        final list = tester.getRect(find.byKey(const ValueKey('nightSky')));
+        expect(list.height, greaterThan(200));
+        expect(list.left, 48);
+        final star = spotOf(tester, _date(6, 4));
+        await tester.tapAt(star);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('46 Einnahmetage in Folge'), findsOneWidget);
+        expect(
+          tester.getRect(find.byKey(const ValueKey('selectedStar'))).right,
+          lessThanOrEqualTo(592),
+        );
+
+        await tester.pumpWidget(wrap(const RecapPage()));
+        await tester.pumpAndSettle();
+        expect(
+          tester.getRect(find.byKey(const ValueKey('previousSeason'))).left,
+          greaterThanOrEqualTo(48),
+        );
+      });
+    });
+  }
+
   for (final language in ['en', 'de']) {
     for (final width in [320.0, 412.0]) {
       for (final scale in [1.0, 2.0]) {

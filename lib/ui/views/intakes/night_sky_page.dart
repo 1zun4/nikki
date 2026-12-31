@@ -47,68 +47,84 @@ class _SkyState extends State<_Sky> {
         (newest.year - oldest.year) * 12 + newest.month - oldest.month + 1;
     final selected = stars.firstWhereOrNull((it) => it.date == _selected);
 
+    final isWide = MediaQuery.orientationOf(context) == Orientation.landscape;
+
     return Scaffold(
       appBar: AppBar(title: Text(t.nightSky)),
-      body: Column(
+      body: Flex(
+        direction: isWide ? Axis.horizontal : Axis.vertical,
         children: [
           Expanded(
+            flex: 3,
             child: ColoredBox(
               color: colors.night,
-              child: stars.isEmpty
-                  ? Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(contentInset),
-                        child: Text(
-                          t.nightSkyEmpty,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(color: colors.text),
+              child: SafeArea(
+                top: false,
+                bottom: false,
+                right: !isWide || stars.isEmpty,
+                child: stars.isEmpty
+                    ? Center(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(contentInset),
+                          child: Text(
+                            t.nightSkyEmpty,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(color: colors.text),
+                          ),
                         ),
+                      )
+                    : ListView.builder(
+                        key: const ValueKey('nightSky'),
+                        padding: pagePadding,
+                        itemCount: months,
+                        itemBuilder: (context, index) {
+                          final month = newest.addMonths(-index);
+                          return _Month(
+                            month: month,
+                            stars: byMonth[month] ?? const [],
+                            selected: selected?.date,
+                            color: colors.text,
+                            onSelected: (star) =>
+                                setState(() => _selected = star.date),
+                          );
+                        },
                       ),
-                    )
-                  : ListView.builder(
-                      key: const ValueKey('nightSky'),
-                      padding: pagePadding,
-                      itemCount: months,
-                      itemBuilder: (context, index) {
-                        final month = newest.addMonths(-index);
-                        return _Month(
-                          month: month,
-                          stars: byMonth[month] ?? const [],
-                          selected: selected?.date,
-                          color: colors.text,
-                          onSelected: (star) =>
-                              setState(() => _selected = star.date),
-                        );
-                      },
-                    ),
+              ),
             ),
           ),
           if (stars.isNotEmpty)
-            SafeArea(
-              top: false,
-              child: Semantics(
-                liveRegion: true,
-                child: M3ESegmentedColumn(
-                  padding: EdgeInsets.zero,
-                  margin: const EdgeInsets.all(borderPadding),
-                  children: [
-                    ListTile(
-                      key: const ValueKey('selectedStar'),
-                      leading: context.isNarrow
-                          ? null
-                          : Icon(selected == null
-                              ? Symbols.touch_app_rounded
-                              : Symbols.star_rounded),
-                      title: Text(selected == null
-                          ? t.nightSkyTap
-                          : context.doseDate(selected.date)),
-                      subtitle:
-                          selected == null ? null : Text(selected.localizedRun),
+            Flexible(
+              flex: isWide ? 2 : 0,
+              child: SafeArea(
+                top: false,
+                left: !isWide,
+                child: SingleChildScrollView(
+                  child: Semantics(
+                    liveRegion: true,
+                    child: M3ESegmentedColumn(
+                      padding: EdgeInsets.zero,
+                      margin: const EdgeInsets.all(borderPadding),
+                      children: [
+                        ListTile(
+                          key: const ValueKey('selectedStar'),
+                          leading: context.isNarrow
+                              ? null
+                              : Icon(selected == null
+                                  ? Symbols.touch_app_rounded
+                                  : Symbols.star_rounded),
+                          title: Text(selected == null
+                              ? t.nightSkyTap
+                              : context.doseDate(selected.date)),
+                          subtitle: selected == null
+                              ? null
+                              : Text(selected.localizedRun),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),

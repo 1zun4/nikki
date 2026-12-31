@@ -52,41 +52,42 @@ class _RecapState extends State<_Recap> {
     final isRunning = _season == widget.seasons.running;
     return Scaffold(
       appBar: AppBar(title: Text(t.recap)),
-      body: ListView(
-        padding: pagePadding +
-            EdgeInsets.only(
-              bottom: borderPadding + MediaQuery.paddingOf(context).bottom,
+      body: SafeArea(
+        child: ListView(
+          padding: pagePadding + const EdgeInsets.only(bottom: borderPadding),
+          children: [
+            PeriodSwitcher(
+              title: context.seasonName(_season),
+              previousKey: const ValueKey('previousSeason'),
+              previousTooltip: t.previousSeason,
+              onPrevious:
+                  _season.firstDay.isAfter(widget.seasons.first.firstDay)
+                      ? () => setState(() => _season = _season.previous)
+                      : null,
+              nextKey: const ValueKey('nextSeason'),
+              nextTooltip: t.nextSeason,
+              onNext: isRunning
+                  ? null
+                  : () => setState(() => _season = _season.next),
             ),
-        children: [
-          PeriodSwitcher(
-            title: context.seasonName(_season),
-            previousKey: const ValueKey('previousSeason'),
-            previousTooltip: t.previousSeason,
-            onPrevious: _season.firstDay.isAfter(widget.seasons.first.firstDay)
-                ? () => setState(() => _season = _season.previous)
-                : null,
-            nextKey: const ValueKey('nextSeason'),
-            nextTooltip: t.nextSeason,
-            onNext:
-                isRunning ? null : () => setState(() => _season = _season.next),
-          ),
-          if (isRunning)
-            Padding(
-              padding: const EdgeInsets.all(contentInset),
-              child: Text(t.recapRunning, textAlign: TextAlign.center),
-            ),
-          if (recap.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(contentInset),
-              child: Text(t.recapEmpty, textAlign: TextAlign.center),
-            )
-          else
-            M3ESegmentedColumn(
-              padding: EdgeInsets.zero,
-              margin: const EdgeInsets.symmetric(vertical: 8),
-              children: _tiles(context, recap),
-            ),
-        ],
+            if (isRunning)
+              Padding(
+                padding: const EdgeInsets.all(contentInset),
+                child: Text(t.recapRunning, textAlign: TextAlign.center),
+              ),
+            if (recap.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(contentInset),
+                child: Text(t.recapEmpty, textAlign: TextAlign.center),
+              )
+            else
+              M3ESegmentedColumn(
+                padding: EdgeInsets.zero,
+                margin: const EdgeInsets.symmetric(vertical: 8),
+                children: _tiles(context, recap),
+              ),
+          ],
+        ),
       ),
     );
   }
