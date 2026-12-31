@@ -1,7 +1,8 @@
+use data_encoding::BASE64URL_NOPAD;
 use rstest::rstest;
 use serde_json::{from_value, json};
 
-use crate::http::input::{Base64, DeviceName};
+use crate::http::input::{Base64, DeviceName, ItemId};
 
 /// @agent claude-opus-5-6
 #[rstest]
@@ -29,4 +30,16 @@ fn bytes_travel_as_base64url_without_padding() {
     assert_eq!(from_value::<Base64>(json!("-_8A")).unwrap(), bytes);
     assert!(from_value::<Base64>(json!("+/8A")).is_err());
     assert!(from_value::<Base64>(json!("AA==")).is_err());
+}
+
+/// @agent gemini-4-neon
+#[test]
+fn item_ids_have_32_bytes() {
+    let id = ItemId([7u8; 32]);
+    let encoded = BASE64URL_NOPAD.encode(&id.0);
+    assert_eq!(json!(id), encoded);
+    assert_eq!(from_value::<ItemId>(json!(encoded)).unwrap(), id);
+    assert!(from_value::<ItemId>(json!("AAAA")).is_err());
+    assert!(from_value::<ItemId>(json!(BASE64URL_NOPAD.encode(&[7u8; 31]))).is_err());
+    assert!(from_value::<ItemId>(json!(BASE64URL_NOPAD.encode(&[7u8; 33]))).is_err());
 }

@@ -3,18 +3,26 @@ mod items;
 mod server;
 mod sessions;
 
+use std::time::Duration;
+
 use aide_doc::{ApiRouter, Document, Error, op};
 use axum::Router;
 use axum::extract::DefaultBodyLimit;
-use axum::http::header::CONTENT_TYPE;
-use axum::middleware::from_fn_with_state;
+use axum::http::StatusCode;
+use axum::http::header::{CONTENT_TYPE, HeaderValue};
+use axum::middleware::{from_fn_with_state, map_response};
+use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use serde_json::json;
+use tower_http::limit::RequestBodyLimitLayer;
+use tower_http::timeout::TimeoutLayer;
 
-use crate::http::error::ErrorBody;
+use crate::http::error::{ApiError, ErrorBody};
 use crate::http::rates::count_address;
 use crate::http::{session, signature};
 use crate::state::AppState;
+
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// @agent claude-opus-5-6
 fn api() -> ApiRouter<AppState> {
@@ -66,13 +74,32 @@ pub fn document() -> Result<Document, Error> {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub fn router(state: AppState) -> Result<Router, Error> {
     let document = document()?.to_json_pretty()?;
     let document = move || async { ([(CONTENT_TYPE, "application/json")], document) };
+    let limit = state.config.limits.request_bytes.get();
     Ok(api()
         .undocumented("/openapi.json", get(document))
         .into_router()
         .layer(from_fn_with_state(state.clone(), count_address))
-        .layer(DefaultBodyLimit::max(state.config.limits.request_bytes))
+        .layer(DefaultBodyLimit::disable())
+        .layer(RequestBodyLimitLayer::new(limit))
+        .layer(map_response(json_too_large))
+        .layer(TimeoutLayer::with_status_code(
+            StatusCode::REQUEST_TIMEOUT,
+            REQUEST_TIMEOUT,
+        ))
         .with_state(state))
+}
+
+/// @agent gemini-4-neon
+async fn json_too_large(response: Response) -> Response {
+    let json = HeaderValue::from_static("application/json");
+    if response.status() == StatusCode::PAYLOAD_TOO_LARGE
+        && response.headers().get(CONTENT_TYPE) != Some(&json)
+    {
+        return ApiError::TooLarge.into_response();
+    }
+    response
 }

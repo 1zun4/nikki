@@ -1,18 +1,21 @@
 use std::time::Duration;
 
-use chrono::Utc;
 use sea_orm::{ColumnTrait, EntityTrait, QueryFilter};
-use tokio::time::interval;
+use time::Duration as TimeDuration;
+use tokio::time::{Instant, interval_at};
 use tracing::error;
 
+use crate::entities::session::SessionKind;
 use crate::entities::{account, session};
 use crate::http::error::ApiError;
-use crate::http::session::alive;
+use crate::http::now_utc;
 use crate::state::AppState;
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub async fn run_hourly(state: AppState) {
-    let mut hours = interval(Duration::from_secs(60 * 60));
+    let period = Duration::from_secs(60 * 60);
+    let mut hours = interval_at(Instant::now() + period, period);
     loop {
         hours.tick().await;
         state.rates.forget_old();
@@ -23,9 +26,12 @@ pub async fn run_hourly(state: AppState) {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub async fn run(state: &AppState) -> Result<(), ApiError> {
+    let cutoff = now_utc() - TimeDuration::days(1);
     session::Entity::delete_many()
-        .filter(alive(Utc::now().naive_utc()).not())
+        .filter(session::Column::Kind.eq(SessionKind::Browser))
+        .filter(session::Column::LastUsedAt.lte(cutoff))
         .exec(&state.db)
         .await?;
     for ids in state.deleted_accounts.ids().await?.chunks(1000) {

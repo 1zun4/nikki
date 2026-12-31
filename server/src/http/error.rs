@@ -10,18 +10,19 @@ use axum::response::{IntoResponse, Response};
 use schemars::JsonSchema;
 use sea_orm::DbErr;
 use serde::Serialize;
-use strum::EnumDiscriminants;
 use thiserror::Error;
 use tracing::error;
 
 /// @agent claude-opus-5-6
-#[derive(Debug, Error, EnumDiscriminants)]
-#[strum_discriminants(name(ErrorCode))]
-#[strum_discriminants(derive(Serialize, JsonSchema))]
-#[strum_discriminants(serde(rename_all = "snake_case"))]
+/// @agent gemini-4-neon
+#[derive(Debug, Error)]
 pub enum ApiError {
     #[error("{0}")]
     InvalidRequest(String),
+    #[error("at most 1000 items per upload")]
+    TooManyItems,
+    #[error("each item may appear only once")]
+    DuplicateItem,
     #[error("the session or the signature is not valid")]
     Unauthorized,
     #[error("this server takes no new accounts")]
@@ -53,6 +54,29 @@ pub enum ApiError {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+#[derive(Serialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum ErrorCode {
+    InvalidRequest,
+    TooManyItems,
+    DuplicateItem,
+    Unauthorized,
+    SignUpClosed,
+    InvitationNeeded,
+    PhoneOnly,
+    UnknownAccount,
+    UnknownSession,
+    AccountExists,
+    Outdated,
+    TooLarge,
+    TooManyRequests,
+    TooManySessions,
+    AccountFull,
+    Internal,
+}
+
+/// @agent claude-opus-5-6
 #[derive(Serialize, JsonSchema)]
 pub struct ErrorBody {
     code: ErrorCode,
@@ -60,9 +84,32 @@ pub struct ErrorBody {
 }
 
 impl ApiError {
+    pub fn code(&self) -> ErrorCode {
+        match self {
+            Self::InvalidRequest(_) => ErrorCode::InvalidRequest,
+            Self::TooManyItems => ErrorCode::TooManyItems,
+            Self::DuplicateItem => ErrorCode::DuplicateItem,
+            Self::Unauthorized => ErrorCode::Unauthorized,
+            Self::SignUpClosed => ErrorCode::SignUpClosed,
+            Self::InvitationNeeded => ErrorCode::InvitationNeeded,
+            Self::PhoneOnly => ErrorCode::PhoneOnly,
+            Self::UnknownAccount => ErrorCode::UnknownAccount,
+            Self::UnknownSession => ErrorCode::UnknownSession,
+            Self::AccountExists => ErrorCode::AccountExists,
+            Self::Outdated => ErrorCode::Outdated,
+            Self::TooLarge => ErrorCode::TooLarge,
+            Self::TooManyRequests(_) => ErrorCode::TooManyRequests,
+            Self::TooManySessions => ErrorCode::TooManySessions,
+            Self::AccountFull => ErrorCode::AccountFull,
+            Self::Database(_) | Self::File(_) => ErrorCode::Internal,
+        }
+    }
+
     pub fn status(&self) -> StatusCode {
         match self {
-            Self::InvalidRequest(_) => StatusCode::BAD_REQUEST,
+            Self::InvalidRequest(_) | Self::TooManyItems | Self::DuplicateItem => {
+                StatusCode::BAD_REQUEST
+            }
             Self::Unauthorized => StatusCode::UNAUTHORIZED,
             Self::SignUpClosed | Self::InvitationNeeded | Self::PhoneOnly => StatusCode::FORBIDDEN,
             Self::UnknownAccount | Self::UnknownSession => StatusCode::NOT_FOUND,
@@ -91,7 +138,7 @@ impl IntoResponse for ApiError {
             _ => {}
         }
         let body = Json(ErrorBody {
-            code: ErrorCode::from(&self),
+            code: self.code(),
             message: self.to_string(),
         });
         match self {

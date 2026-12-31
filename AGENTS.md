@@ -33,7 +33,7 @@ Use Mona's own parts: `M3ESegmentedColumn` cards on `surfaceContainer`, `ModelFo
 - Starting or ending a session and deleting the account carry `Authorization: Signature <public key>.<nonce>.<signature>` over host, method with path, nonce and body, one per line. The host is what the app calls the server (`address.authority`) and has to equal `PUBLIC_HOST`. Everything else takes a session's token. A browser's session only reaches items.
 - Settings are environment variables (`server/src/config.rs`). `TUNNEL` is the network cloudflared connects from; without it `CF-Connecting-IP` is ignored and everybody behind the tunnel counts as one address.
 - `SIGN_UP` is `closed` unless set. The first account: `SIGN_UP=invite`, `nikki-server invite` prints a code, then back to `closed`.
-- `DELETED_ACCOUNTS` is a file outside the database, on a volume of its own. The server deletes the accounts in it again every hour, so a restored backup brings none back.
+- `DELETED_ACCOUNTS` is a file outside the database, on a volume of its own. The server deletes the accounts in it before listening and every hour afterwards, so a restored backup brings none back; after restoring a database backup, restart the server.
 - Migrations run at start and only change the schema.
 - `sodium` stays at 4.1.2 until Flutter ships Dart 3.14, `flutter_secure_storage` at 10 until `package_info_plus` allows win32 6.
 

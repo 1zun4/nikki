@@ -1,7 +1,16 @@
+use std::num::NonZeroU64;
+use std::sync::Arc;
+
 use rstest::rstest;
+use sea_orm::sea_query::Expr;
+use sea_orm::{ColumnTrait, EntityTrait, QueryFilter};
 use serde_json::{Value, json};
+use time::Duration;
+use tokio::task::JoinSet;
 use uuid::Uuid;
 
+use crate::entities::session;
+use crate::http::now_utc;
 use crate::tests::Server;
 
 /// @agent claude-opus-5-6
@@ -70,9 +79,13 @@ async fn a_session_of_somebody_else_stays() {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[tokio::test]
 async fn an_account_has_a_limited_number_of_sessions() {
-    let server = Server::with(|config| config.limits.account_sessions = 2).await;
+    let server = Server::with(|config| {
+        config.limits.account_sessions = NonZeroU64::new(2).unwrap();
+    })
+    .await;
     let (key, phone) = server.account().await;
     server.browser(&key).await;
     let body = json!({ "name": "Tablet", "kind": "phone" });
@@ -90,6 +103,105 @@ async fn an_account_has_a_limited_number_of_sessions() {
         .await;
     let answer = server.signed(&key, "POST /sessions", &body).await;
     assert_eq!(answer.status, 201);
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn expired_browser_sessions_are_not_listed_or_counted() {
+    let server = Server::with(|config| {
+        config.limits.account_sessions = NonZeroU64::new(2).unwrap();
+    })
+    .await;
+    let (key, phone) = server.account().await;
+    server.browser(&key).await;
+    let browser_id: Uuid = sessions(&server, &phone)
+        .await
+        .into_iter()
+        .find(|s| s["kind"] == "browser")
+        .unwrap()["id"]
+        .as_str()
+        .unwrap()
+        .parse()
+        .unwrap();
+    session::Entity::update_many()
+        .col_expr(
+            session::Column::LastUsedAt,
+            Expr::value(now_utc() - Duration::hours(25)),
+        )
+        .filter(session::Column::Id.eq(browser_id))
+        .exec(&server.state.db)
+        .await
+        .unwrap();
+
+    assert_eq!(sessions(&server, &phone).await.len(), 1);
+    let answer = server
+        .signed(
+            &key,
+            "POST /sessions",
+            &json!({ "name": "Tablet", "kind": "phone" }),
+        )
+        .await;
+    assert_eq!(answer.status, 201);
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn parallel_session_starts_keep_the_limit() {
+    let server = Arc::new(
+        Server::with(|config| {
+            config.limits.account_sessions = NonZeroU64::new(2).unwrap();
+        })
+        .await,
+    );
+    let (key, phone) = server.account().await;
+    let key = Arc::new(key);
+    let mut starts = JoinSet::new();
+    for i in 0..8 {
+        let (server, key) = (server.clone(), key.clone());
+        starts.spawn(async move {
+            server
+                .signed(
+                    &key,
+                    "POST /sessions",
+                    &json!({ "name": format!("Device {i}"), "kind": "phone" }),
+                )
+                .await
+                .status
+                .as_u16()
+        });
+    }
+    let statuses = starts.join_all().await;
+    assert_eq!(statuses.iter().filter(|&&s| s == 201).count(), 1);
+    assert_eq!(statuses.iter().filter(|&&s| s == 409).count(), 7);
+    assert_eq!(sessions(&server, &phone).await.len(), 2);
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn starting_a_session_during_deletion_never_fails_internally() {
+    let server = Arc::new(Server::new().await);
+    let (key, _) = server.account().await;
+    let key = Arc::new(key);
+    let mut tasks = JoinSet::new();
+    for i in 0..10 {
+        let (server, key) = (server.clone(), key.clone());
+        tasks.spawn(async move {
+            server
+                .signed(
+                    &key,
+                    "POST /sessions",
+                    &json!({ "name": format!("Phone {i}"), "kind": "phone" }),
+                )
+                .await
+                .status
+                .as_u16()
+        });
+    }
+    let delete = server.signed(&key, "DELETE /account", &Value::Null).await;
+    assert_eq!(delete.status, 204);
+    for status in tasks.join_all().await {
+        assert!(status == 201 || status == 404, "unexpected status {status}");
+    }
 }
 
 /// @agent claude-opus-5-6

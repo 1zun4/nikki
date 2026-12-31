@@ -2,6 +2,7 @@ use sea_orm_migration::prelude::ForeignKeyAction::Cascade;
 use sea_orm_migration::{prelude::*, schema::*};
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[derive(DeriveMigrationName)]
 pub struct Migration;
 
@@ -36,6 +37,12 @@ impl MigrationTrait for Migration {
                     .col(string_len(Session::Name, 64))
                     .col(date_time(Session::CreatedAt))
                     .col(date_time(Session::LastUsedAt))
+                    .index(
+                        Index::create()
+                            .name("idx_session_kind_last_used")
+                            .col(Session::Kind)
+                            .col(Session::LastUsedAt),
+                    )
                     .foreign_key(
                         ForeignKey::create()
                             .name("fk_session_account")

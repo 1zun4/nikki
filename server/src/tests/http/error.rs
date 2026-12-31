@@ -1,25 +1,42 @@
+use std::io;
+use std::num::NonZeroUsize;
+
 use axum::body::{Body, to_bytes};
 use axum::http::Method;
+use axum::http::header::CONTENT_LENGTH;
 use axum::response::IntoResponse;
 use sea_orm::DbErr;
-use serde_json::json;
+use serde_json::{Value, from_slice, json};
 
 use crate::http::error::ApiError;
 use crate::tests::{Server, request};
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[tokio::test]
 async fn a_failure_inside_is_not_told() {
-    let response = ApiError::from(DbErr::Custom("mysql://nikki:secret".into())).into_response();
-    assert_eq!(response.status(), 500);
-    let body = to_bytes(response.into_body(), 1024).await.unwrap();
-    assert!(!String::from_utf8(body.to_vec()).unwrap().contains("secret"));
+    for error in [
+        ApiError::from(DbErr::Custom("mysql://nikki:secret".into())),
+        ApiError::from(io::Error::other("secret path")),
+    ] {
+        let response = error.into_response();
+        assert_eq!(response.status(), 500);
+        let body = to_bytes(response.into_body(), 1024).await.unwrap();
+        let text = String::from_utf8(body.to_vec()).unwrap();
+        assert!(!text.contains("secret"));
+        let parsed: Value = from_slice(&body).unwrap();
+        assert_eq!(parsed["code"], "internal");
+    }
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[tokio::test]
 async fn a_request_that_is_too_large_is_refused() {
-    let server = Server::with(|config| config.limits.request_bytes = 100).await;
+    let server = Server::with(|config| {
+        config.limits.request_bytes = NonZeroUsize::new(100).unwrap();
+    })
+    .await;
     let (key, token) = server.account().await;
     let long = json!([{ "id": "A".repeat(200), "data": "" }]);
 
@@ -28,6 +45,28 @@ async fn a_request_that_is_too_large_is_refused() {
 
     let long = json!({ "name": "A".repeat(200), "kind": "phone" });
     let answer = server.signed(&key, "POST /sessions", &long).await;
+    assert_eq!(answer.code(), (413, "too_large"));
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn a_claimed_content_length_above_the_limit_is_refused_at_once() {
+    let server = Server::with(|config| {
+        config.limits.request_bytes = NonZeroUsize::new(100).unwrap();
+    })
+    .await;
+    let (_, token) = server.account().await;
+    let mut oversized = request(
+        Method::POST,
+        "/items",
+        Some(format!("Bearer {token}")),
+        Body::from("[]"),
+    );
+    oversized
+        .headers_mut()
+        .insert(CONTENT_LENGTH, "200".parse().unwrap());
+
+    let answer = server.send(oversized).await;
     assert_eq!(answer.code(), (413, "too_large"));
 }
 

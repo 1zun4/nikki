@@ -15,9 +15,9 @@ COPY . .
 RUN forge build --release --locked && cp target/release/nikki-server /nikki-server
 
 FROM debian:trixie-slim
-RUN useradd --system --uid 10001 --no-create-home nikki && install -d -o nikki /data
+RUN useradd --system --uid 10001 --no-create-home nikki && install -d -m 0700 -o nikki -g nikki /data
 COPY --from=builder /nikki-server /usr/local/bin/nikki-server
 USER nikki
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=3s --start-period=1m CMD ["bash", "-c", ": < /dev/tcp/127.0.0.1/8080"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=1m CMD ["nikki-server", "health"]
 ENTRYPOINT ["nikki-server"]

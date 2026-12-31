@@ -1,3 +1,4 @@
+use std::num::{NonZeroU32, NonZeroU64, NonZeroUsize};
 use std::sync::Arc;
 
 use data_encoding::BASE64URL_NOPAD;
@@ -76,6 +77,7 @@ async fn items_are_numbered_and_fetched_by_number() {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[tokio::test]
 async fn an_upload_that_does_not_know_the_newest_number_changes_nothing() {
     let server = Server::new().await;
@@ -87,12 +89,40 @@ async fn an_upload_that_does_not_know_the_newest_number_changes_nothing() {
         vec![item(2, None, 1), item(1, None, 1)],
         vec![item(2, None, 1), item(1, Some(1), 1)],
         vec![item(2, Some(1), 1)],
-        vec![item(2, None, 1), item(2, None, 1)],
     ] {
         let answer = store(&server, &token, &items).await;
         assert_eq!(answer.code(), (409, "outdated"));
     }
     assert_eq!(fetch(&server, &token, 0).await, listed(&[(1, 2)], 2));
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn duplicate_ids_and_too_many_items_are_refused() {
+    let server = Server::new().await;
+    let (_, token) = server.account().await;
+
+    for items in [
+        vec![item(2, None, 1), item(2, None, 1)],
+        vec![item(2, None, 1), item(2, Some(1), 1)],
+    ] {
+        let answer = store(&server, &token, &items).await;
+        assert_eq!(answer.code(), (400, "duplicate_item"));
+    }
+
+    let many: Vec<Value> = (0..1001u32)
+        .map(|i| {
+            let mut id = [0u8; 32];
+            id[..4].copy_from_slice(&i.to_be_bytes());
+            json!({
+                "id": BASE64URL_NOPAD.encode(&id),
+                "replaces": null,
+                "data": "",
+            })
+        })
+        .collect();
+    let answer = store(&server, &token, &many).await;
+    assert_eq!(answer.code(), (400, "too_many_items"));
 }
 
 /// @agent claude-opus-5-6
@@ -117,6 +147,32 @@ async fn uploads_at_the_same_time_get_numbers_of_their_own() {
     assert_eq!(last, 32);
 }
 
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn list_never_shows_an_item_above_last_number_under_concurrent_writes() {
+    let server = Arc::new(Server::new().await);
+    let (_, token) = server.account().await;
+    let mut tasks = JoinSet::new();
+    for worker in 0..20u8 {
+        let (server, token) = (server.clone(), token.clone());
+        tasks.spawn(async move {
+            for step in 0..3u8 {
+                let id = worker * 3 + step;
+                assert_eq!(
+                    store(&server, &token, &[item(id, None, 4)]).await.status,
+                    200
+                );
+                let (items, last) = fetch(&server, &token, 0).await;
+                let last = last.as_u64().unwrap();
+                for (_, number) in items {
+                    assert!(number.as_u64().unwrap() <= last);
+                }
+            }
+        });
+    }
+    tasks.join_all().await;
+}
+
 /// @agent claude-opus-5-6
 #[tokio::test]
 async fn only_one_of_two_uploads_replaces_an_item() {
@@ -133,13 +189,14 @@ async fn only_one_of_two_uploads_replaces_an_item() {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[tokio::test]
 async fn an_account_holds_a_limited_number_of_items_and_bytes() {
     let server = Server::with(|config| {
         config.limits = Limits {
-            item_bytes: 100,
-            account_items: 2,
-            account_bytes: 150,
+            item_bytes: NonZeroUsize::new(100).unwrap(),
+            account_items: NonZeroU32::new(2).unwrap(),
+            account_bytes: NonZeroU64::new(150).unwrap(),
             ..Limits::default()
         };
     })
@@ -170,16 +227,20 @@ async fn an_account_holds_a_limited_number_of_items_and_bytes() {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[tokio::test]
 async fn a_page_is_no_larger_than_a_request_may_be() {
-    let server = Server::with(|config| config.limits.request_bytes = 1000).await;
+    let server = Server::with(|config| {
+        config.limits.request_bytes = NonZeroUsize::new(1000).unwrap();
+    })
+    .await;
     let (_, token) = server.account().await;
     for id in 0..5 {
         let answer = store(&server, &token, &[item(id, None, 400)]).await;
         assert_eq!(answer.status, 200);
     }
 
-    let pages = [(0, vec![1, 2, 3]), (3, vec![4, 5]), (5, vec![])];
+    let pages = [(0, vec![1, 2]), (2, vec![3, 4]), (4, vec![5]), (5, vec![])];
 
     for (after, numbers) in pages {
         let (items, last) = fetch(&server, &token, after).await;

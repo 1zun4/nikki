@@ -1,7 +1,6 @@
 use aide_doc::extract::Created;
 use axum::extract::State;
 use axum::response::NoContent;
-use chrono::Utc;
 use schemars::JsonSchema;
 use sea_orm::ActiveValue::Set;
 use sea_orm::{
@@ -15,6 +14,7 @@ use crate::entities::account;
 use crate::entities::session::SessionKind;
 use crate::http::error::ApiError;
 use crate::http::input::DeviceName;
+use crate::http::now_utc;
 use crate::http::session::start;
 use crate::http::signature::{Signed, SignedBy};
 use crate::invitation::redeem;
@@ -36,6 +36,7 @@ pub struct SignedIn {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub async fn create(
     State(state): State<AppState>,
     SignedBy { key, body }: SignedBy<NewAccount>,
@@ -63,7 +64,7 @@ pub async fn create(
     account::Entity::insert(account::ActiveModel {
         id: Set(account),
         public_key: Set(public_key),
-        created_at: Set(Utc::now().naive_utc()),
+        created_at: Set(now_utc()),
         last_number: Set(0),
         items: Set(0),
         bytes: Set(0),
@@ -76,7 +77,7 @@ pub async fn create(
         account,
         SessionKind::Phone,
         body.name.into(),
-        state.config.limits.account_sessions,
+        state.config.limits.account_sessions.get(),
     )
     .await?;
     transaction.commit().await?;

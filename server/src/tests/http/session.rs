@@ -1,17 +1,22 @@
-use chrono::{NaiveDateTime, SubsecRound, TimeDelta, Utc};
+use axum::body::Body;
+use axum::http::Method;
+use axum::http::header::AUTHORIZATION;
 use data_encoding::BASE64URL_NOPAD;
 use rand::random;
 use rstest::rstest;
 use sea_orm::sea_query::Expr;
 use sea_orm::{ColumnTrait, EntityTrait, QueryFilter};
 use serde_json::{Value, json};
+use time::{Duration, PrimitiveDateTime};
 use uuid::Uuid;
 
 use crate::entities::session;
-use crate::tests::Server;
+use crate::http::now_utc;
+use crate::tests::{Server, request};
 
 /// @agent claude-opus-5-6
-async fn last_used(server: &Server, name: &str, at: NaiveDateTime) {
+/// @agent gemini-4-neon
+async fn last_used(server: &Server, name: &str, at: PrimitiveDateTime) {
     session::Entity::update_many()
         .col_expr(session::Column::LastUsedAt, Expr::value(at))
         .filter(session::Column::Name.eq(name))
@@ -21,6 +26,7 @@ async fn last_used(server: &Server, name: &str, at: NaiveDateTime) {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[rstest]
 #[case::a_browser_within_a_day("browser", 23, 200)]
 #[case::a_browser_after_a_day("browser", 25, 401)]
@@ -42,8 +48,8 @@ async fn only_a_browser_is_signed_out_by_time(
         )
         .await
         .text("token");
-    let now = Utc::now().naive_utc().trunc_subsecs(0);
-    last_used(&server, &name, now - TimeDelta::hours(hours)).await;
+    let now = now_utc().replace_nanosecond(0).unwrap();
+    last_used(&server, &name, now - Duration::hours(hours)).await;
 
     let answer = server.bearer(&token, "GET /items", &Value::Null).await;
     assert_eq!(answer.status, status);
@@ -55,6 +61,35 @@ async fn only_a_browser_is_signed_out_by_time(
         .await
         .unwrap();
     assert_eq!(used.is_some(), status == 200);
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn a_future_last_used_time_is_set_back_to_now() {
+    let server = Server::new().await;
+    let (key, _) = server.account().await;
+    let name = format!("future {}", random::<u64>());
+    let token = server
+        .signed(
+            &key,
+            "POST /sessions",
+            &json!({ "name": name, "kind": "browser" }),
+        )
+        .await
+        .text("token");
+    let future = now_utc() + Duration::hours(48);
+    last_used(&server, &name, future).await;
+
+    let answer = server.bearer(&token, "GET /items", &Value::Null).await;
+    assert_eq!(answer.status, 200);
+
+    let row = session::Entity::find()
+        .filter(session::Column::Name.eq(&name))
+        .one(&server.state.db)
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(row.last_used_at <= now_utc() + Duration::seconds(5));
 }
 
 /// @agent claude-opus-5-6
@@ -86,6 +121,32 @@ async fn a_token_with_another_secret_is_refused() {
         let answer = server.bearer(token, "GET /items", &Value::Null).await;
         assert_eq!(answer.code(), (401, "unauthorized"));
     }
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn wrong_scheme_and_duplicate_bearer_are_refused() {
+    let server = Server::new().await;
+    let (_, token) = server.account().await;
+
+    let wrong = request(
+        Method::GET,
+        "/items",
+        Some(format!("Basic {token}")),
+        Body::empty(),
+    );
+    assert_eq!(server.send(wrong).await.code(), (401, "unauthorized"));
+
+    let mut duplicate = request(
+        Method::GET,
+        "/items",
+        Some(format!("Bearer {token}")),
+        Body::empty(),
+    );
+    duplicate
+        .headers_mut()
+        .append(AUTHORIZATION, "Bearer bogus".parse().unwrap());
+    assert_eq!(server.send(duplicate).await.code(), (401, "unauthorized"));
 }
 
 /// @agent claude-opus-5-6

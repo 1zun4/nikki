@@ -4,7 +4,6 @@ use aide::openapi::Operation;
 use aide_doc::operation::describe_security;
 use axum::extract::FromRequestParts;
 use axum::http::request::Parts;
-use chrono::{NaiveDateTime, TimeDelta, Utc};
 use data_encoding::BASE64URL_NOPAD;
 use rand::random;
 use sea_orm::ActiveValue::Set;
@@ -12,11 +11,13 @@ use sea_orm::sea_query::Expr;
 use sea_orm::{ColumnTrait, Condition, ConnectionTrait, EntityTrait, PaginatorTrait, QueryFilter};
 use sha2::{Digest, Sha256};
 use subtle::ConstantTimeEq;
+use time::{Duration, PrimitiveDateTime};
+use tracing::warn;
 use uuid::Uuid;
 
 use crate::entities::session::{self, SessionKind};
-use crate::http::credentials;
 use crate::http::error::ApiError;
+use crate::http::{credentials, now_utc};
 use crate::state::AppState;
 
 pub const SCHEME: &str = "Bearer";
@@ -51,13 +52,15 @@ impl Token {
 }
 
 /// @agent claude-opus-5-6
-pub fn alive(now: NaiveDateTime) -> Condition {
+/// @agent gemini-4-neon
+pub fn alive(now: PrimitiveDateTime) -> Condition {
     Condition::any()
         .add(session::Column::Kind.ne(SessionKind::Browser))
-        .add(session::Column::LastUsedAt.gt(now - TimeDelta::days(1)))
+        .add(session::Column::LastUsedAt.gt(now - Duration::days(1)))
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub async fn start<C: ConnectionTrait>(
     db: &C,
     account: Uuid,
@@ -65,7 +68,7 @@ pub async fn start<C: ConnectionTrait>(
     name: String,
     limit: u64,
 ) -> Result<(Uuid, String), ApiError> {
-    let now = Utc::now().naive_utc();
+    let now = now_utc();
     let sessions = session::Entity::find()
         .filter(session::Column::AccountId.eq(account))
         .filter(alive(now))
@@ -93,6 +96,7 @@ pub async fn start<C: ConnectionTrait>(
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub struct Session(pub session::Model);
 
 impl FromRequestParts<AppState> for Session {
@@ -102,7 +106,7 @@ impl FromRequestParts<AppState> for Session {
         let token = credentials(&parts.headers, SCHEME)
             .and_then(Token::read)
             .ok_or(ApiError::Unauthorized)?;
-        let now = Utc::now().naive_utc();
+        let now = now_utc();
         let session = session::Entity::find_by_id(token.session)
             .filter(alive(now))
             .one(&state.db)
@@ -110,12 +114,14 @@ impl FromRequestParts<AppState> for Session {
             .filter(|session| token.digest().ct_eq(session.digest.as_slice()).into())
             .ok_or(ApiError::Unauthorized)?;
         state.rates.count_account(session.account_id)?;
-        if session.last_used_at < now - TimeDelta::minutes(1) {
-            session::Entity::update_many()
+        if (session.last_used_at < now - Duration::minutes(1) || session.last_used_at > now)
+            && let Err(cause) = session::Entity::update_many()
                 .col_expr(session::Column::LastUsedAt, Expr::value(now))
                 .filter(session::Column::Id.eq(session.id))
                 .exec(&state.db)
-                .await?;
+                .await
+        {
+            warn!(%cause, "could not record session use");
         }
         Ok(Self(session))
     }

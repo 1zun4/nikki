@@ -1,4 +1,6 @@
-use std::fs::{create_dir, remove_file};
+use std::fs::{create_dir, metadata, remove_file};
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 
 use ed25519_dalek::SigningKey;
 use rand::random;
@@ -134,6 +136,15 @@ async fn a_deleted_account_leaves_nothing_behind() {
     assert_eq!(answer.status, 204);
     assert_eq!(rows(&server, id).await, [0, 0, 0]);
     assert_eq!(server.state.deleted_accounts.ids().await.unwrap(), [id]);
+    #[cfg(unix)]
+    assert_eq!(
+        metadata(&server.state.config.deleted_accounts)
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777,
+        0o600
+    );
     for token in [&token, &browser] {
         let answer = server.bearer(token, "GET /items", &Value::Null).await;
         assert_eq!(answer.code(), (401, "unauthorized"));

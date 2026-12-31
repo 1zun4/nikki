@@ -1,11 +1,12 @@
-use chrono::{TimeDelta, Utc};
 use sea_orm::sea_query::Expr;
 use sea_orm::{ActiveModelTrait, ColumnTrait, EntityTrait, IntoActiveModel, QueryFilter};
 use serde_json::Value;
+use time::Duration;
 
 use crate::cleanup::run;
 use crate::entities::account;
 use crate::entities::session::{self, SessionKind};
+use crate::http::now_utc;
 use crate::tests::Server;
 
 /// @agent claude-opus-5-6
@@ -37,6 +38,7 @@ async fn an_account_restored_from_a_backup_is_deleted_again() {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[tokio::test]
 async fn sessions_of_closed_browsers_are_removed() {
     let server = Server::new().await;
@@ -52,7 +54,7 @@ async fn sessions_of_closed_browsers_are_removed() {
     session::Entity::update_many()
         .col_expr(
             session::Column::LastUsedAt,
-            Expr::value(Utc::now().naive_utc() - TimeDelta::hours(25)),
+            Expr::value(now_utc() - Duration::hours(25)),
         )
         .filter(session::Column::AccountId.eq(account))
         .exec(&server.state.db)

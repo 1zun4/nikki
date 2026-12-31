@@ -1,4 +1,3 @@
-use chrono::Utc;
 use data_encoding::BASE32_NOPAD;
 use rand::random;
 use sea_orm::ActiveValue::Set;
@@ -6,13 +5,15 @@ use sea_orm::{ConnectionTrait, DbErr, EntityTrait};
 use sha2::{Digest, Sha256};
 
 use crate::entities::invitation;
+use crate::http::now_utc;
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub async fn create<C: ConnectionTrait>(db: &C) -> Result<String, DbErr> {
     let code = BASE32_NOPAD.encode(&random::<[u8; 15]>());
     invitation::Entity::insert(invitation::ActiveModel {
         digest: Set(digest(&code)),
-        created_at: Set(Utc::now().naive_utc()),
+        created_at: Set(now_utc()),
     })
     .exec_without_returning(db)
     .await?;

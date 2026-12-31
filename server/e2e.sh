@@ -35,7 +35,7 @@ case "${1:-}" in
     address=http://$(docker exec "$server" sh -c "echo $public_host")
     echo "NIKKI_TEST_SERVER=$address" | tee "$root/.patrol.env"
     if [ "$sign_up" = invite ]; then
-      codes=$(for _ in 1 2; do docker exec "$server" sh -c 'PUBLIC_HOST=- nikki-server invite' 2>/dev/null; done | paste -sd,)
+      codes=$(for _ in 1 2; do docker exec "$server" nikki-server invite 2>/dev/null; done | paste -sd,)
       echo "NIKKI_TEST_INVITATIONS=$codes" | tee -a "$root/.patrol.env"
     fi
     ;;
@@ -52,6 +52,10 @@ case "${1:-}" in
     done
     if grep -iFnf "$traces/secrets.txt" "$traces"/{database,log,traffic}.txt; then
       echo "a secret left the phone" >&2
+      exit 1
+    fi
+    if [ -f "$traces/tokens.txt" ] && grep -iFnf "$traces/tokens.txt" "$traces"/{database,log}.txt; then
+      echo "a session token appeared in database or log" >&2
       exit 1
     fi
     echo "no secret in database, log and traffic"

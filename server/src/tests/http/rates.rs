@@ -1,4 +1,4 @@
-use std::net::{IpAddr, SocketAddr};
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::num::NonZeroU32;
 
 use axum::body::Body;
@@ -8,7 +8,8 @@ use axum::http::{HeaderMap, Method, Request};
 use rstest::rstest;
 use serde_json::Value;
 
-use crate::http::rates::{client_address, network};
+use crate::config::Limits;
+use crate::http::rates::{MAX_ADDRESSES, Rates, client_address, network};
 use crate::tests::{Server, request};
 
 /// @agent claude-opus-5-6
@@ -67,6 +68,65 @@ async fn behind_the_tunnel_each_visitor_counts_alone() {
     assert_eq!(visit("203.0.113.1").await.status, 429);
 }
 
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn ipv6_visitors_in_the_same_network_share_the_limit() {
+    let server = Server::with(|config| {
+        config.tunnel = Some("172.20.0.0/16".parse().unwrap());
+        config.limits.address_requests = NonZeroU32::new(1).unwrap();
+    })
+    .await;
+
+    assert_eq!(
+        server
+            .send(from("172.20.0.3", Some("2001:db8:1:2::1")))
+            .await
+            .status,
+        200
+    );
+    assert_eq!(
+        server
+            .send(from("172.20.0.3", Some("2001:db8:1:2::2")))
+            .await
+            .status,
+        429
+    );
+    assert_eq!(
+        server
+            .send(from("172.20.0.3", Some("2001:db8:1:3::1")))
+            .await
+            .status,
+        200
+    );
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn multiple_visitor_headers_are_refused() {
+    let server = Server::with(|config| {
+        config.tunnel = Some("172.20.0.0/16".parse().unwrap());
+    })
+    .await;
+    let mut request = from("172.20.0.3", Some("203.0.113.1"));
+    request
+        .headers_mut()
+        .append("CF-Connecting-IP", "203.0.113.2".parse().unwrap());
+
+    let answer = server.send(request).await;
+    assert_eq!(answer.code(), (400, "invalid_request"));
+}
+
+/// @agent gemini-4-neon
+#[test]
+fn address_table_stays_bounded() {
+    let rates = Rates::new(&Limits::default());
+    for i in 0..300_000u32 {
+        let ip = IpAddr::V4(Ipv4Addr::from(0x0a00_0000 + i));
+        rates.count_address_ip(ip).unwrap();
+    }
+    assert!(rates.address_count() <= MAX_ADDRESSES);
+}
+
 /// @agent claude-opus-5-6
 #[tokio::test]
 async fn an_account_is_slowed_down_from_every_address() {
@@ -95,6 +155,7 @@ async fn an_account_is_slowed_down_from_every_address() {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[rstest]
 #[case::a_stranger("198.51.100.7", Some("203.0.113.1"), "198.51.100.7")]
 #[case::the_tunnel("172.20.0.3", Some("203.0.113.1"), "203.0.113.1")]
@@ -114,7 +175,8 @@ fn the_visitor_is_believed_only_from_the_tunnel(
         peer.parse().unwrap(),
         &headers,
         Some("172.20.0.0/16".parse().unwrap()),
-    );
+    )
+    .unwrap();
     assert_eq!(found, address.parse::<IpAddr>().unwrap());
 }
 

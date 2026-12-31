@@ -11,39 +11,43 @@ aide = { version = "0.15", features = ["axum"] }
 aide-doc = "0.1"
 anyhow = "1"
 axum = "0.8"
-chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 data-encoding = "2.12"
 ed25519-dalek = "3"
 figment = { version = "0.10", default-features = false, features = ["env"] }
 governor = "0.10"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["http1", "server", "server-graceful", "service", "tokio"] }
 ipnet = { version = "2.12", features = ["serde"] }
+moka = { version = "0.12", features = ["sync"] }
 nutype = { version = "0.8", features = ["serde"] }
 rand = "0.10"
-schemars = { version = "0.9", features = ["chrono04", "uuid1"] }
+schemars = { version = "0.9", features = ["uuid1"] }
 sea-orm = { version = "2.0.4", default-features = false, features = [
     "macros",
     "runtime-tokio",
     "sqlx-mysql",
-    "with-chrono",
+    "with-time",
     "with-uuid",
 ] }
 sea-orm-migration = { version = "2.0.4", default-features = false, features = ["runtime-tokio", "sqlx-mysql"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
-strum = { version = "0.28", features = ["derive"] }
 subtle = "2.6"
 thiserror = "2"
+time = { version = "0.3", features = ["formatting", "serde"] }
 tokio = { version = "1.55", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["limit", "timeout"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
 uuid = { version = "1", features = ["serde", "v4"] }
 
 [dev-dependencies]
+curve25519-dalek = "5"
 figment = { version = "0.10", default-features = false, features = ["test"] }
 rstest = "0.29"
 tokio = { version = "1.55", features = ["test-util"] }
-tower = { version = "0.5", features = ["util"] }
 
 [profile.release]
 lto = true

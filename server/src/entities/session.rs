@@ -3,6 +3,7 @@ use sea_orm::entity::prelude::*;
 use serde::{Deserialize, Serialize};
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 #[sea_orm::model]
 #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
 #[sea_orm(table_name = "session")]
@@ -14,8 +15,8 @@ pub struct Model {
     pub digest: Vec<u8>,
     pub kind: SessionKind,
     pub name: String,
-    pub created_at: DateTime,
-    pub last_used_at: DateTime,
+    pub created_at: TimeDateTime,
+    pub last_used_at: TimeDateTime,
 }
 
 /// @agent claude-opus-5-6

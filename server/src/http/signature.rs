@@ -1,7 +1,5 @@
 use std::any::TypeId;
-use std::collections::HashMap;
-use std::sync::Mutex;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use aide::OperationInput;
 use aide::generate::GenContext;
@@ -12,12 +10,13 @@ use axum::extract::{FromRequest, Request};
 use axum::http::HeaderMap;
 use data_encoding::BASE64URL_NOPAD;
 use ed25519_dalek::{Signature, VerifyingKey};
+use moka::policy::EvictionPolicy;
+use moka::sync::Cache;
 use rand::random;
 use schemars::JsonSchema;
 use sea_orm::{ColumnTrait, EntityTrait, QueryFilter};
 use serde::de::DeserializeOwned;
 use serde_json::from_slice;
-use tokio::time::Instant;
 
 use crate::entities::account;
 use crate::http::credentials;
@@ -25,31 +24,54 @@ use crate::http::error::ApiError;
 use crate::state::AppState;
 
 pub const SCHEME: &str = "Signature";
+pub const MAX_NONCES: u64 = 100_000;
 const NONCE_LIFETIME: Duration = Duration::from_secs(60);
 
 /// @agent claude-opus-5-6
-#[derive(Default)]
-pub struct Nonces(Mutex<HashMap<[u8; 32], Instant>>);
+/// @agent gemini-4-neon
+pub struct Nonces {
+    cache: Cache<[u8; 32], Instant>,
+    lifetime: Duration,
+}
+
+impl Default for Nonces {
+    fn default() -> Self {
+        Self::with(MAX_NONCES, NONCE_LIFETIME)
+    }
+}
 
 impl Nonces {
+    pub fn with(max_capacity: u64, lifetime: Duration) -> Self {
+        Self {
+            cache: Cache::builder()
+                .max_capacity(max_capacity)
+                .time_to_live(lifetime)
+                .eviction_policy(EvictionPolicy::lru())
+                .build(),
+            lifetime,
+        }
+    }
+
     pub fn issue(&self) -> [u8; 32] {
         let nonce = random();
-        let mut waiting = self.0.lock().expect("no panic while locked");
-        waiting.retain(|_, issued| issued.elapsed() < NONCE_LIFETIME);
-        waiting.insert(nonce, Instant::now());
+        self.cache.insert(nonce, Instant::now());
         nonce
     }
 
     pub fn take(&self, nonce: &[u8; 32]) -> bool {
-        self.0
-            .lock()
-            .expect("no panic while locked")
+        self.cache
             .remove(nonce)
-            .is_some_and(|issued| issued.elapsed() < NONCE_LIFETIME)
+            .is_some_and(|issued| issued.elapsed() < self.lifetime)
+    }
+
+    pub fn count(&self) -> u64 {
+        self.cache.run_pending_tasks();
+        self.cache.entry_count()
     }
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 struct Proof {
     key: VerifyingKey,
     nonce: [u8; 32],
@@ -59,8 +81,17 @@ struct Proof {
 impl Proof {
     fn read(headers: &HeaderMap) -> Option<Self> {
         let mut fields = credentials(headers, SCHEME)?.split('.');
+        let key_bytes = decoded::<32>(fields.next()?)?;
+        let key = VerifyingKey::from_bytes(&key_bytes).ok()?;
+        let point = key.to_edwards();
+        if point.compress().to_bytes() != key_bytes
+            || point.is_small_order()
+            || !point.is_torsion_free()
+        {
+            return None;
+        }
         let proof = Self {
-            key: VerifyingKey::from_bytes(&decoded(fields.next()?)?).ok()?,
+            key,
             nonce: decoded(fields.next()?)?,
             signature: Signature::from_bytes(&decoded(fields.next()?)?),
         };
