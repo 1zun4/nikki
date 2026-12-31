@@ -73,6 +73,7 @@ extension NavyFormulaChoiceL10n on NavyFormulaChoice {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 extension MeasurementKindL10n on MeasurementKind {
   String get localizedName => switch (this) {
         MeasurementKind.weight => t.bodyWeight,
@@ -90,6 +91,14 @@ extension MeasurementKindL10n on MeasurementKind {
         MeasurementKind.thigh => t.bodyThigh,
         MeasurementKind.arm => t.bodyArm,
         MeasurementKind.neck => t.bodyNeck,
+        MeasurementKind.energy => t.energyEaten,
+        MeasurementKind.energyGoal => t.energyGoal,
+        MeasurementKind.carbs => t.carbs,
+        MeasurementKind.protein => t.protein,
+        MeasurementKind.fat => t.fat,
+        MeasurementKind.water => t.water,
+        MeasurementKind.steps => t.steps,
+        MeasurementKind.activeEnergy => t.activeEnergy,
       };
 
   String? get landmarkHint => switch (this) {

@@ -7,3 +7,6 @@ INSERT INTO nikki_measurements (id, time, kind, value, unit, source) VALUES (100
 INSERT INTO nikki_measurements (id, time, kind, value, unit, source) VALUES (1007, '2026-10-18T08:05:00.000', 'waist_who', 80.5, 'cm', 'manual');
 INSERT INTO nikki_measurements (id, time, kind, value, unit, source) VALUES (1008, '2026-10-18T08:05:00.000', 'hip', 100.0, 'cm', 'manual');
 INSERT INTO nikki_measurements (id, time, kind, value, unit, source) VALUES (1009, '2026-10-18T08:05:00.000', 'neck', 36.5, 'cm', 'manual');
+INSERT INTO nikki_measurements (id, time, kind, value, unit, source, key) VALUES (1010, '2026-10-12T07:15:00.000', 'weight', 74.6, 'kg', 'scale', '1791782100/weight');
+INSERT INTO nikki_measurements (id, time, kind, value, unit, source, key) VALUES (1011, '2026-10-12T12:00:00.000', 'energy', 1850.0, 'kcal', 'yazio', '2026-10-12/energy');
+INSERT INTO nikki_measurements (id, time, kind, value, unit, source, key) VALUES (1012, '2026-10-12T12:00:00.000', 'steps', 8200.0, '', 'yazio', '2026-10-12/steps');

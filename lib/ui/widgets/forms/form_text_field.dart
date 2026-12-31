@@ -6,17 +6,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+/// @agent claude-opus-5-6
 class FormTextField extends StatelessWidget {
   final TextEditingController controller;
   final TextInputType inputType;
   final VoidCallback onChanged;
   final bool readonly;
   final bool multiline;
+  final bool sensitive;
+  final bool obscure;
   final String label;
+  final String? helperText;
   final String? suffixText;
   final Widget? suffixIcon;
   final String? errorText;
   final String? regexFormatter;
+  final Iterable<String> autofillHints;
   final TextInputAction? textInputAction;
 
   /// Key applied to the inner [TextField] (not the outer widget), so e2e tests
@@ -29,13 +34,17 @@ class FormTextField extends StatelessWidget {
     required this.inputType,
     required this.onChanged,
     required this.label,
+    this.helperText,
     this.suffixText,
     this.suffixIcon,
     this.errorText,
     this.regexFormatter,
+    this.autofillHints = const [],
     this.textInputAction,
     this.readonly = false,
     this.multiline = false,
+    this.sensitive = false,
+    this.obscure = false,
     this.fieldKey,
   });
 
@@ -60,13 +69,21 @@ class FormTextField extends StatelessWidget {
             borderRadius: BorderRadius.all(Radius.circular(24)),
           ),
           labelText: label,
+          helperText: helperText,
+          helperMaxLines: 3,
           suffixText: suffixText,
           errorText: errorText,
+          errorMaxLines: 10,
           suffixIcon:
               errorText != null ? Icon(Symbols.error_rounded) : suffixIcon,
         ),
         onChanged: (value) => onChanged(),
         readOnly: readonly,
+        obscureText: obscure,
+        autofillHints: autofillHints,
+        autocorrect: !sensitive,
+        enableSuggestions: !sensitive,
+        enableIMEPersonalizedLearning: !sensitive,
         maxLines: multiline ? null : 1,
         minLines: multiline ? 3 : null,
       ),

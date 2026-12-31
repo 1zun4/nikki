@@ -3,6 +3,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/util/ids.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 enum MeasurementKind {
   weight('weight'),
   fatPct('fat_pct'),
@@ -18,7 +19,15 @@ enum MeasurementKind {
   hip('hip'),
   thigh('thigh'),
   arm('arm'),
-  neck('neck');
+  neck('neck'),
+  energy('energy'),
+  energyGoal('energy_goal'),
+  carbs('carbs'),
+  protein('protein'),
+  fat('fat'),
+  water('water'),
+  steps('steps'),
+  activeEnergy('active_energy');
 
   final String dbName;
 
@@ -36,6 +45,15 @@ enum MeasurementKind {
         MeasurementKind.neck =>
           true,
         _ => false,
+      };
+
+  bool get isBody => index <= neck.index;
+
+  String get dayTotalUnit => switch (this) {
+        energy || energyGoal || activeEnergy => 'kcal',
+        carbs || protein || fat => 'g',
+        water => 'ml',
+        _ => '',
       };
 
   bool get isMass =>
@@ -65,6 +83,7 @@ enum MeasurementKind {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class Measurement {
   final int id;
   final DateTime time;
@@ -84,6 +103,20 @@ class Measurement {
     this.key,
   })  : id = id ?? randomId(),
         time = time.isUtc ? time.toLocal() : time;
+
+  String? get linkedApp => switch (source) {
+        'scale' => 'Mi Fit',
+        'yazio' => 'YAZIO',
+        _ => null,
+      };
+
+  int get sourceRank => switch (source) {
+        'manual' => 0,
+        'scale' => 1,
+        'yazio' => 3,
+        'health_connect' => 4,
+        _ => 2,
+      };
 
   Date get calendarDay =>
       Date(year: time.year, month: time.month, day: time.day);

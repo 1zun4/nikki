@@ -8,6 +8,7 @@ const Map<String, List<String>> nikkiSteps = {
   'measurements': [_createMeasurements, _createMeasurementsIndex],
   'compounds': [_createCompounds],
   'schedule states': [_createScheduleStates],
+  'meals': [_createFoods, _createMeals, _createMealsIndex],
   'schedule changes': [
     'ALTER TABLE nikki_schedule_states ADD COLUMN endDate TEXT',
     'ALTER TABLE nikki_schedule_states '
@@ -114,6 +115,43 @@ const _createScheduleStates = '''
       mealTiming TEXT,
       FOREIGN KEY (id) REFERENCES medication_schedules(id) ON DELETE CASCADE
     )
+    ''';
+
+const _createFoods = '''
+    CREATE TABLE nikki_foods(
+      id INTEGER PRIMARY KEY,
+      source TEXT NOT NULL,
+      key TEXT NOT NULL,
+      name TEXT,
+      producer TEXT,
+      unit TEXT,
+      nutrients TEXT NOT NULL,
+      UNIQUE (source, key)
+    )
+    ''';
+
+const _createMeals = '''
+    CREATE TABLE nikki_meals(
+      id INTEGER PRIMARY KEY,
+      day TEXT NOT NULL,
+      time TEXT,
+      daytime TEXT NOT NULL,
+      food TEXT,
+      name TEXT,
+      producer TEXT,
+      amount REAL,
+      unit TEXT,
+      serving TEXT,
+      servingQuantity REAL,
+      nutrients TEXT NOT NULL,
+      source TEXT NOT NULL,
+      key TEXT NOT NULL
+    )
+    ''';
+
+const _createMealsIndex = '''
+    CREATE INDEX nikki_meals_day
+    ON nikki_meals(day)
     ''';
 
 const _createScheduleChanges = '''
