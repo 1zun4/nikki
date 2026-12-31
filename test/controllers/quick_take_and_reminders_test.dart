@@ -1002,9 +1002,11 @@ void main() {
           final again = startedApp();
           await again.regenerateAll('en');
           expect(plugin.zonedScheduleCalls, 260);
-          final anew = plugin.scheduled.skip(140).map((n) => n['date']);
-          expect(anew.first, tz.TZDateTime(tz.local, 2026, 6, 1, 9));
-          expect(anew.last, tz.TZDateTime(tz.local, 2026, 7, 30, 9));
+          final anew = plugin.scheduled
+              .skip(140)
+              .map((n) => (n['date'] as tz.TZDateTime).toUtc());
+          expect(anew.first, DateTime(2026, 6, 1, 9).toUtc());
+          expect(anew.last, DateTime(2026, 7, 30, 9).toUtc());
 
           await again.regenerateAll('en');
           expect(plugin.zonedScheduleCalls, 260);

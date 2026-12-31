@@ -302,19 +302,11 @@ class NotificationService {
       isAnnouncement: isAnnouncement,
       androidScheduleMode: androidScheduleMode,
     );
-    final dateTime = tz.TZDateTime(
-        tz.local,
-        scheduledTime.year,
-        scheduledTime.month,
-        scheduledTime.day,
-        scheduledTime.hour,
-        scheduledTime.minute);
-
     await _notificationsPlugin.zonedSchedule(
       id: id,
       title: title,
       body: body,
-      scheduledDate: dateTime,
+      scheduledDate: tz.TZDateTime.from(scheduledTime, tz.local),
       notificationDetails: _notificationDetails(
         showJustTakenAction: showJustTakenAction,
         justTakenLabel: justTakenLabel,
