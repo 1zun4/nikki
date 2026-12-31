@@ -41,11 +41,17 @@ class Regimen {
       ScheduleChange(
         before: schedule,
         endDate: state.endDate,
-        dateTime: clock.now(),
+        dateTime: _afterLastChange(clock.now()),
         status: status,
         reason: reason,
         symptoms: symptoms,
       );
+
+  DateTime _afterLastChange(DateTime now) => switch (changes.lastOrNull) {
+        final last? when !now.isAfter(last.dateTime) =>
+          last.dateTime.add(const Duration(milliseconds: 1)),
+        _ => now,
+      };
 
   bool get isOver => state.endDate?.isBeforeToday ?? false;
 

@@ -404,6 +404,17 @@ void main() {
     });
   });
 
+  test('the newest line stays the newest when the clock goes back', () {
+    final plan = schedule(const AsNeededSchedule());
+    final paused = withClock(Clock.fixed(DateTime(2026, 6, 6, 12)),
+        () => Regimen(plan).changedTo(RegimenStatus.paused));
+    final resumed = withClock(Clock.fixed(DateTime(2026, 6, 5, 12)),
+        () => Regimen(plan, changes: [paused]).changedTo(RegimenStatus.active));
+
+    expect(resumed.dateTime.isAfter(paused.dateTime), isTrue);
+    expect(resumed.date, paused.date);
+  });
+
   test('a change survives the database', () {
     final before = schedule(
         CycleSchedule(daysOn: 1, daysOff: 1, doses: [at(8, 0, '0.25')]));
