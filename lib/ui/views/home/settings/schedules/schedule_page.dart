@@ -67,6 +67,7 @@ class SchedulePage extends StatelessWidget {
         ? const <DoseRecord>[]
         : history.between(history.firstDate, today);
     final lastMonth = today.subtract(const Duration(days: 29));
+    final adherence = Adherence.of(past);
     final isAsNeeded = schedule.scheduling is AsNeededSchedule;
 
     return Scaffold(
@@ -105,14 +106,14 @@ class SchedulePage extends StatelessWidget {
                   ),
               ]),
               ..._steps(context, regimen),
-              if (!isAsNeeded)
+              if (!isAsNeeded || adherence.total > 0)
                 AdherenceCard([
                   (
                     t.lastDays(count: 30),
                     Adherence.of(
                         past.where((it) => !it.date.isBefore(lastMonth))),
                   ),
-                  (t.sinceStart, Adherence.of(past)),
+                  (t.sinceStart, adherence),
                 ]),
               if (regimen.isRunning) ComingDosesCard(regimen: regimen),
               ..._supplies(context, schedule),

@@ -37,22 +37,31 @@ class _EditScheduleSchedulingPageState
   late final Regimen _regimen = context.regimenOf(widget.schedule);
   late SchedulingStrategy? _scheduling = widget.schedule.scheduling;
   late MealTiming? _mealTiming = _regimen.state.mealTiming;
+  bool _isSaving = false;
 
   Future<void> _save() async {
     final scheduling = _scheduling;
-    if (scheduling == null) return;
+    if (scheduling == null || _isSaving) return;
 
-    await ScheduleManager(
-      context.read<MedicationScheduleProvider>(),
-      context.readOrNull<ScheduleStateProvider>(),
-    ).change(
-      _regimen,
-      schedule: widget.schedule.copyWith(scheduling: scheduling),
-      state: _regimen.state.copyWith(mealTiming: () => _mealTiming),
-    );
+    _isSaving = true;
+    try {
+      await _store(scheduling);
+    } catch (_) {
+      _isSaving = false;
+      rethrow;
+    }
     if (!mounted) return;
     Navigator.pop(context);
   }
+
+  Future<void> _store(SchedulingStrategy scheduling) => ScheduleManager(
+        context.read<MedicationScheduleProvider>(),
+        context.readOrNull<ScheduleStateProvider>(),
+      ).change(
+        _regimen,
+        schedule: widget.schedule.copyWith(scheduling: scheduling),
+        state: _regimen.state.copyWith(mealTiming: () => _mealTiming),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +77,7 @@ class _EditScheduleSchedulingPageState
           schedule: widget.schedule,
           unit: null,
           hasAmounts: !_regimen.state.reminderOnly,
+          draw: _regimen.state.draw,
           onChanged: (scheduling) => setState(() => _scheduling = scheduling),
         ),
         if (_scheduling case final scheduling?)

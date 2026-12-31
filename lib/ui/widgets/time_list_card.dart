@@ -6,7 +6,13 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+
+/// @agent claude-opus-5-6
+void showTimeTaken(BuildContext context) => ScaffoldMessenger.of(context)
+  ..hideCurrentSnackBar()
+  ..showSnackBar(SnackBar(content: Text(t.timeTaken)));
 
 /// @agent claude-opus-5-6
 class TimeListCard extends StatelessWidget {
@@ -50,6 +56,7 @@ class TimeListCard extends StatelessWidget {
             subtitle: details?[i],
             onTap: () => onEdit(i),
             trailing: IconButton(
+              tooltip: t.delete,
               icon: const Icon(Symbols.delete_outline_rounded),
               onPressed: () => onDelete(i),
             ),

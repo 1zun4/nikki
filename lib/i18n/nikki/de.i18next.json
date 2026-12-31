@@ -429,7 +429,7 @@
   "overdueLeft_one": "Noch {{count}} Dosis",
   "overdueLeft_other": "Noch {{count}} Dosen",
   "overdueNone": "Nichts ist überfällig.",
-  "overdueLaterLeft": "Was du aufgeschoben hast, wartet auf der Startseite. Nach sieben Tagen zählt eine Dosis als verpasst.",
+  "overdueLaterLeft": "Was du aufgeschoben hast, wartet auf der Startseite.",
   "plannedFor": "Geplant für {{date}}",
   "decideLater": "Später entscheiden",
   "takenOn": "Genommen am",
@@ -443,7 +443,7 @@
   "sinceStart": "Seit Beginn",
   "noPastDosesYet": "Noch keine vergangenen Dosen",
   "extraDose": "Zusätzliche Dosis",
-  "enteredFor": "genommen am {{date}}",
+  "enteredFor": "Genommen am {{date}}",
   "doseHistory": "Verlauf",
   "doseCalendar": "Dosiskalender",
   "enterDose": "Dosis eintragen",
@@ -459,5 +459,9 @@
   "noDoses": "Keine Dosen",
   "thisWeek": "Diese Woche",
   "weekStart": "Wochenbeginn",
-  "weekStartByLanguage": "Wie in deiner Sprache üblich"
+  "weekStartByLanguage": "Wie in deiner Sprache üblich",
+  "ruleBefore": "Vorher: {{rule}}",
+  "fromDate": "Ab {{date}}",
+  "endDateDropped": "Das Enddatum {{date}} entfällt.",
+  "ownAmountsKeepUnit": "Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein."
 }

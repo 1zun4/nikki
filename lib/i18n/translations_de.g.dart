@@ -1574,7 +1574,7 @@ class TranslationsDe extends Translations
   String get overdueNone => 'Nichts ist überfällig.';
   @override
   String get overdueLaterLeft =>
-      'Was du aufgeschoben hast, wartet auf der Startseite. Nach sieben Tagen zählt eine Dosis als verpasst.';
+      'Was du aufgeschoben hast, wartet auf der Startseite.';
   @override
   String plannedFor({required Object date}) => 'Geplant für ${date}';
   @override
@@ -1603,7 +1603,7 @@ class TranslationsDe extends Translations
   @override
   String get extraDose => 'Zusätzliche Dosis';
   @override
-  String enteredFor({required Object date}) => 'genommen am ${date}';
+  String enteredFor({required Object date}) => 'Genommen am ${date}';
   @override
   String get doseHistory => 'Verlauf';
   @override
@@ -1636,6 +1636,16 @@ class TranslationsDe extends Translations
   String get weekStart => 'Wochenbeginn';
   @override
   String get weekStartByLanguage => 'Wie in deiner Sprache üblich';
+  @override
+  String ruleBefore({required Object rule}) => 'Vorher: ${rule}';
+  @override
+  String fromDate({required Object date}) => 'Ab ${date}';
+  @override
+  String endDateDropped({required Object date}) =>
+      'Das Enddatum ${date} entfällt.';
+  @override
+  String get ownAmountsKeepUnit =>
+      'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -2767,7 +2777,7 @@ extension on TranslationsDe {
             'Eine nach der anderen: genommen, ausgelassen oder verpasst',
           'overdueNone' => 'Nichts ist überfällig.',
           'overdueLaterLeft' =>
-            'Was du aufgeschoben hast, wartet auf der Startseite. Nach sieben Tagen zählt eine Dosis als verpasst.',
+            'Was du aufgeschoben hast, wartet auf der Startseite.',
           'plannedFor' => ({required Object date}) => 'Geplant für ${date}',
           'decideLater' => 'Später entscheiden',
           'takenOn' => 'Genommen am',
@@ -2782,7 +2792,7 @@ extension on TranslationsDe {
           'sinceStart' => 'Seit Beginn',
           'noPastDosesYet' => 'Noch keine vergangenen Dosen',
           'extraDose' => 'Zusätzliche Dosis',
-          'enteredFor' => ({required Object date}) => 'genommen am ${date}',
+          'enteredFor' => ({required Object date}) => 'Genommen am ${date}',
           'doseHistory' => 'Verlauf',
           'doseCalendar' => 'Dosiskalender',
           'enterDose' => 'Dosis eintragen',
@@ -2799,6 +2809,12 @@ extension on TranslationsDe {
           'thisWeek' => 'Diese Woche',
           'weekStart' => 'Wochenbeginn',
           'weekStartByLanguage' => 'Wie in deiner Sprache üblich',
+          'ruleBefore' => ({required Object rule}) => 'Vorher: ${rule}',
+          'fromDate' => ({required Object date}) => 'Ab ${date}',
+          'endDateDropped' => ({required Object date}) =>
+              'Das Enddatum ${date} entfällt.',
+          'ownAmountsKeepUnit' =>
+            'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

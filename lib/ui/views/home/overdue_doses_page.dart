@@ -27,6 +27,18 @@ class OverdueDosesPage extends StatefulWidget {
 
 class _OverdueDosesPageState extends State<OverdueDosesPage> {
   final _later = <(int, Date, TimeOfDay?)>{};
+  bool _isAnswering = false;
+
+  Future<void> _answer(Future<void> Function() answer) async {
+    if (_isAnswering) return;
+    _isAnswering = true;
+    try {
+      await answer();
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    } finally {
+      _isAnswering = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +82,7 @@ class _OverdueDosesPageState extends State<OverdueDosesPage> {
                 _OverdueDose(
                   left.first,
                   key: ValueKey(left.first.key),
+                  onAnswer: _answer,
                   onLater: () => setState(() => _later.add(left.first.key)),
                 ),
               ],
@@ -84,8 +97,10 @@ class _OverdueDosesPageState extends State<OverdueDosesPage> {
 class _OverdueDose extends StatefulWidget {
   final IntakeSlot slot;
   final VoidCallback onLater;
+  final Future<void> Function(Future<void> Function() answer) onAnswer;
 
-  const _OverdueDose(this.slot, {super.key, required this.onLater});
+  const _OverdueDose(this.slot,
+      {super.key, required this.onLater, required this.onAnswer});
 
   @override
   State<_OverdueDose> createState() => _OverdueDoseState();
@@ -95,19 +110,8 @@ class _OverdueDoseState extends State<_OverdueDose> {
   late DateTime _takenAt = slot.time == null
       ? slot.date.toDateTime()
       : slot.date.toDateTimeAt(slot.time!);
-  bool _isAnswering = false;
 
   IntakeSlot get slot => widget.slot;
-
-  Future<void> _answer(Future<void> Function() answer) async {
-    if (_isAnswering) return;
-    _isAnswering = true;
-    try {
-      await answer();
-    } finally {
-      _isAnswering = false;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -152,14 +156,14 @@ class _OverdueDoseState extends State<_OverdueDose> {
           icon: const Icon(Symbols.check_rounded),
           label: Text(t.taken),
           onPressed: () =>
-              _answer(() => context.takeDose(slot, takenAt: _takenAt)),
+              widget.onAnswer(() => context.takeDose(slot, takenAt: _takenAt)),
         ),
         const SizedBox(height: 8),
         FilledButton.tonalIcon(
           key: const ValueKey('overdueSkipped'),
           icon: const Icon(Symbols.skip_next_rounded),
           label: Text(t.doseSkipped),
-          onPressed: () => _answer(() => context.skipDose(
+          onPressed: () => widget.onAnswer(() => context.skipDose(
                 schedule,
                 date: slot.date,
                 time: slot.time,
@@ -170,7 +174,7 @@ class _OverdueDoseState extends State<_OverdueDose> {
           key: const ValueKey('overdueMissed'),
           icon: const Icon(Symbols.close_rounded),
           label: Text(t.doseMissed),
-          onPressed: () => _answer(() => context.enterAsMissed(slot)),
+          onPressed: () => widget.onAnswer(() => context.enterAsMissed(slot)),
         ),
         const SizedBox(height: 8),
         TextButton(

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
@@ -39,6 +40,7 @@ import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/titration_step_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/intakes/choose_schedule_page.dart';
+import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -505,6 +507,234 @@ void main() {
         expect(find.textContaining('Draw 10 units', findRichText: true),
             findsNothing);
       });
+    });
+  });
+
+  testWidgets('a missed dose names its day across the days off',
+      (tester) async {
+    await store(
+      tester,
+      schedule(
+          BlocksSchedule(blocks: [
+            on([5], [at(8)]),
+          ]),
+          startDate: Date(year: 2026, month: 5, day: 29)),
+    );
+    await withClock(Clock.fixed(now), () async {
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await tester.pump();
+    });
+    expect(find.text('8:00 AM - 3 days ago'), findsOneWidget);
+    expect(find.text('June 5 - in 4 days'), findsOneWidget);
+  });
+
+  group('review 9a', () {
+    Date june(int day) => Date(year: 2026, month: 6, day: day);
+
+    testWidgets('a new titration step does not carry the own amounts along',
+        (tester) async {
+      final titrated = schedule(TitrationSchedule(steps: [
+        TitrationStep(
+          startWeek: 1,
+          dose: mg('2.5'),
+          scheduling: BlocksSchedule(blocks: [
+            on([1], [at(8, 0, '2')]),
+          ]),
+        ),
+      ]));
+      await store(tester, titrated);
+      await withClock(Clock.fixed(now), () async {
+        await tester
+            .pumpWidget(wrap(EditScheduleSchedulingPage(schedule: titrated)));
+        await tapKey(tester, 'addStep');
+        await type(tester, 'stepWeek', '2');
+        await type(tester, 'stepAmount', '5');
+        await tapKey(tester, 'stepSave');
+        expect(find.text('From week 2 • 5 mg'), findsOneWidget);
+        await tapKey(tester, 'editSchedulingSave');
+        await flushDb(tester);
+      });
+      final doses = [
+        for (final day in [1, 8])
+          schedules.schedules.single.scheduling
+              .dosesOn(june(day), startDate: june(1), dose: mg('1'))
+              .single
+              .dose,
+      ];
+      expect(doses, [mg('2'), mg('5')]);
+    });
+
+    testWidgets('resume goes on although the end date has passed',
+        (tester) async {
+      await store(
+        tester,
+        schedule(
+          CycleSchedule(daysOn: 1, daysOff: 0, doses: [at(8)]),
+          startDate: Date(year: 2026, month: 5, day: 1),
+        ),
+        ScheduleState(
+            scheduleId: 1, endDate: Date(year: 2026, month: 5, day: 20)),
+      );
+      await withClock(Clock.fixed(now), () async {
+        final manager = ScheduleManager(schedules, states);
+        await tester.runAsync(() => manager.change(
+            states.regimenOf(schedules.schedules.single),
+            status: RegimenStatus.paused));
+        await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
+        await tapKey(tester, 'regimen_resume');
+        await tapKey(tester, 'confirmChange');
+        await flushDb(tester);
+        final regimen = states.regimenOf(schedules.schedules.single);
+        expect(regimen.status, RegimenStatus.active);
+        expect(regimen.nextDateFrom(june(1)), june(1));
+      });
+    });
+
+    testWidgets('a new amount can get a reason and symptoms', (tester) async {
+      await store(
+        tester,
+        schedule(
+          CycleSchedule(daysOn: 1, daysOff: 0, doses: [at(8)]),
+          startDate: Date(year: 2026, month: 5, day: 1),
+        ),
+      );
+      await withClock(Clock.fixed(now), () async {
+        final before = schedules.schedules.single;
+        await tester.runAsync(() => ScheduleManager(schedules, states).change(
+            states.regimenOf(before),
+            schedule: before.copyWith(dose: mg('4'))));
+        await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
+        await tester.pumpAndSettle();
+        final line = find.text('Jun 1, 2026: Schedule changed');
+        await tester.ensureVisible(line);
+        await tester.pumpAndSettle();
+        await tester.tap(line);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('changeReason')), findsOneWidget);
+        expect(find.byKey(const ValueKey('changeSymptoms')), findsOneWidget);
+      });
+    });
+
+    testWidgets('realign past the end date can be saved', (tester) async {
+      await store(
+        tester,
+        schedule(
+          CycleSchedule(daysOn: 1, daysOff: 0, doses: [at(8)]),
+          startDate: Date(year: 2026, month: 5, day: 1),
+        ),
+        ScheduleState(
+            scheduleId: 1, endDate: Date(year: 2026, month: 5, day: 20)),
+      );
+      await withClock(Clock.fixed(now), () async {
+        await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
+        await tapKey(tester, 'regimen_realign');
+        await tapKey(tester, 'confirmChange');
+        await flushDb(tester);
+        final regimen = states.regimenOf(schedules.schedules.single);
+        expect(regimen.nextDateFrom(june(1)), june(1));
+      });
+    });
+
+    testWidgets('the typed draw reaches the first step', (tester) async {
+      await withClock(Clock.fixed(now), () async {
+        await tester.pumpWidget(wrap(NewScheduleSchedulingPage(
+          name: 'Testide',
+          dose: mg('2'),
+          molecule: peptide,
+          administrationRoute: AdministrationRoute.injection,
+          startDate: june(1),
+          dosingBasis: DosingBasis.mass,
+          draw: '50 units',
+        )));
+        await pick(tester, 'scheduleTypeTitration');
+        await tapKey(tester, 'addStep');
+        expect(find.text('50 units'), findsOneWidget);
+      });
+    });
+
+    testWidgets('reminder only shows no amounts in a titration',
+        (tester) async {
+      final titrated = schedule(titration(2));
+      await store(tester, titrated,
+          const ScheduleState(scheduleId: 1, reminderOnly: true));
+      await withClock(Clock.fixed(now), () async {
+        await tester
+            .pumpWidget(wrap(EditScheduleSchedulingPage(schedule: titrated)));
+        await tester.pumpAndSettle();
+        expect(find.textContaining(' mg'), findsNothing);
+      });
+    });
+
+    testWidgets('every bin button has a name', (tester) async {
+      final titrated = schedule(titration(2));
+      await store(tester, titrated);
+      await withClock(Clock.fixed(now), () async {
+        await tester
+            .pumpWidget(wrap(EditScheduleSchedulingPage(schedule: titrated)));
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widgetList<IconButton>(find.widgetWithIcon(
+                  IconButton, Symbols.delete_outline_rounded))
+              .map((it) => it.tooltip),
+          everyElement(isNotNull),
+        );
+      });
+    });
+
+    testWidgets('two quick taps save one schedule', (tester) async {
+      await withClock(Clock(() => DateTime.now()), () async {
+        await tester.pumpWidget(wrap(Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) =>
+                    newPage(startDate: Date(year: 2099, month: 1, day: 1)))),
+            child: const Text('open'),
+          ),
+        )));
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        await addTime(tester, 'addNotificationTile');
+        final save = find.byKey(const ValueKey('newScheduleSave'));
+        await tester.ensureVisible(save);
+        await tester.pumpAndSettle();
+        await tester.tap(save);
+        await tester.pump(const Duration(milliseconds: 1));
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 2)));
+        await tester.tap(save, warnIfMissed: false);
+        await flushDb(tester);
+        await tester.pumpAndSettle();
+      });
+      final rows =
+          (await tester.runAsync(() => db.query('medication_schedules')))!;
+      expect(rows, hasLength(1));
+      expect(find.text('open'), findsOneWidget);
+    });
+
+    testWidgets('own amounts do not change their unit silently',
+        (tester) async {
+      final blocks = schedule(BlocksSchedule(blocks: [
+        on([1], [at(8, 0, '0.5')]),
+      ]));
+      await store(tester, blocks);
+      await withClock(Clock.fixed(now), () async {
+        await tester
+            .pumpWidget(wrap(EditScheduleMainInfoPage(schedule: blocks)));
+        await tester.pumpAndSettle();
+        tester
+            .widget<CompoundPickerField>(find.byType(CompoundPickerField))
+            .onChanged(const Molecule(name: 'Unitide', massUnit: 'IU'));
+        await tester.pumpAndSettle();
+        await tapKey(tester, 'editScheduleSave');
+        await flushDb(tester);
+      });
+      final saved = schedules.schedules.single;
+      final own = saved.scheduling
+          .dosesOn(june(1), startDate: june(1), dose: saved.dose)
+          .single
+          .dose;
+      expect('$own ${saved.molecule.massUnit}', isNot('0.5 IU'));
     });
   });
 

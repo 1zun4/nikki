@@ -54,5 +54,5 @@ extension AdherenceL10n on Adherence {
             (DoseState.missed, missed),
           ])
             '${state.localizedName}: $count',
-        ].join(' • ');
+        ].join('\n');
 }

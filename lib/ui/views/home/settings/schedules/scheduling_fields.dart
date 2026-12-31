@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -36,6 +37,7 @@ class SchedulingFields extends StatefulWidget {
   final DoseUnit? unit;
   final bool hasAmounts;
   final bool isStep;
+  final String? draw;
   final ValueChanged<SchedulingStrategy?> onChanged;
 
   const SchedulingFields({
@@ -45,6 +47,7 @@ class SchedulingFields extends StatefulWidget {
     required this.unit,
     required this.hasAmounts,
     this.isStep = false,
+    this.draw,
     required this.onChanged,
   });
 
@@ -84,8 +87,7 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
       MonthlySchedule.validateIntervalMonths(_monthlyIntervalController.text);
 
   String? _countError(TextEditingController controller, int max) =>
-      requiredStrictlyPositiveInt(controller.text) ??
-      (controller.text.toInt > max ? t.mustBeAtMost(max: max) : null);
+      requiredIntUpTo(controller.text, max);
 
   String? get _daysOnError => _countError(_daysOnController, maxCycleDays);
   String? get _daysOffError => _countError(_daysOffController, maxCycleDays);
@@ -239,15 +241,18 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
     _sortDoses();
   }
 
-  void _sortDoses() => _doses =
-      _doses.sortedBy<num>((dose) => dose.time.hour * 60 + dose.time.minute);
+  void _sortDoses() => _doses = _doses.byTime;
 
   Future<void> _pickTime([int? index]) async {
     final picked = await showTimePicker(
       context: context,
       initialTime: index == null ? TimeOfDay.now() : _times[index],
     );
-    if (picked == null || _times.contains(picked)) return;
+    if (picked == null || (index != null && _times[index] == picked)) return;
+    if (_times.contains(picked)) {
+      if (mounted) showTimeTaken(context);
+      return;
+    }
     _update(() {
       _doses = [..._doses];
       if (index != null) _doses.removeAt(index);
@@ -283,7 +288,8 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
           step: step,
           startWeek: _steps.isEmpty ? 1 : null,
           dose: _steps.isEmpty ? widget.schedule.dose : null,
-          scheduling: _steps.lastOrNull?.scheduling,
+          draw: _steps.isEmpty ? widget.draw : null,
+          scheduling: _steps.lastOrNull?.scheduling.withoutAmounts,
           takenWeeks: {
             for (final other in _steps)
               if (other != step) other.startWeek,
@@ -330,7 +336,9 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
               ? _stepTypes
               : [
                   for (final type in SchedulingType.values)
-                    if (type != SchedulingType.titration || widget.hasAmounts)
+                    if (type != SchedulingType.titration ||
+                        type == _type ||
+                        widget.hasAmounts)
                       type,
                 ],
           onChanged: (type) => _update(() => _type = type),
@@ -502,6 +510,7 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
                 subtitle: block.doses.map(_blockDose).join('\n'),
                 onTap: () => _editBlock(index),
                 trailing: IconButton(
+                  tooltip: t.delete,
                   icon: const Icon(Symbols.delete_outline_rounded),
                   onPressed: () =>
                       _update(() => _blocks = [..._blocks]..removeAt(index)),
@@ -522,13 +531,20 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
 
   String _blockDose(TimedDose dose) => [
         dose.time.format(context),
-        if (widget.hasAmounts)
-          widget.schedule.molecule.localizedAmount(
-            dose.dose ?? widget.schedule.dose,
-            widget.schedule.dosingBasis,
-            unit: widget.unit,
-          ),
+        if (widget.hasAmounts) _amount(dose.dose ?? widget.schedule.dose),
       ].join(' • ');
+
+  String _ownDose(TimedDose dose) => [
+        dose.time.format(context),
+        if (widget.hasAmounts)
+          if (dose.dose case final own?) _amount(own),
+      ].join(' ');
+
+  String _amount(Decimal dose) => widget.schedule.molecule.localizedAmount(
+        dose,
+        widget.schedule.dosingBasis,
+        unit: widget.unit,
+      );
 
   List<Widget> _titrationSpecifics() => [
         M3ESegmentedColumn(
@@ -540,21 +556,15 @@ class _SchedulingFieldsState extends State<SchedulingFields> {
                 leading: const Icon(Symbols.stairs_rounded),
                 title: [
                   t.fromWeek(week: step.startWeek),
-                  widget.schedule.molecule.localizedAmount(
-                    step.dose,
-                    widget.schedule.dosingBasis,
-                    unit: widget.unit,
-                  ),
+                  if (widget.hasAmounts) _amount(step.dose),
                 ].join(' • '),
                 subtitle: [
                   step.scheduling.localizedFrequency,
-                  step.scheduling.slotTimes
-                      .toSet()
-                      .map((time) => time.format(context))
-                      .join(', '),
+                  step.scheduling.timedDoses.map(_ownDose).toSet().join(', '),
                 ].join(' • '),
                 onTap: () => _editStep(step),
                 trailing: IconButton(
+                  tooltip: t.delete,
                   icon: const Icon(Symbols.delete_outline_rounded),
                   onPressed: () => _update(() => _steps = [
                         for (final other in _steps)

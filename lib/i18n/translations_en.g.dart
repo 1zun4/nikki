@@ -2289,9 +2289,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Nothing is overdue.'
   String get overdueNone => 'Nothing is overdue.';
 
-  /// en: 'What you put off waits on Home. After seven days a dose counts as missed.'
-  String get overdueLaterLeft =>
-      'What you put off waits on Home. After seven days a dose counts as missed.';
+  /// en: 'What you put off waits on Home.'
+  String get overdueLaterLeft => 'What you put off waits on Home.';
 
   /// en: 'Planned for {date}'
   String plannedFor({required Object date}) => 'Planned for ${date}';
@@ -2332,8 +2331,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Extra dose'
   String get extraDose => 'Extra dose';
 
-  /// en: 'taken on {date}'
-  String enteredFor({required Object date}) => 'taken on ${date}';
+  /// en: 'Taken on {date}'
+  String enteredFor({required Object date}) => 'Taken on ${date}';
 
   /// en: 'History'
   String get doseHistory => 'History';
@@ -2382,6 +2381,20 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'As usual in your language'
   String get weekStartByLanguage => 'As usual in your language';
+
+  /// en: 'Before: {rule}'
+  String ruleBefore({required Object rule}) => 'Before: ${rule}';
+
+  /// en: 'From {date}'
+  String fromDate({required Object date}) => 'From ${date}';
+
+  /// en: 'The end date {date} is dropped.'
+  String endDateDropped({required Object date}) =>
+      'The end date ${date} is dropped.';
+
+  /// en: 'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.'
+  String get ownAmountsKeepUnit =>
+      'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -3540,8 +3553,7 @@ extension on Translations {
           'overdueDoses' => 'Overdue doses',
           'overdueReviewHint' => 'One at a time: taken, skipped or missed',
           'overdueNone' => 'Nothing is overdue.',
-          'overdueLaterLeft' =>
-            'What you put off waits on Home. After seven days a dose counts as missed.',
+          'overdueLaterLeft' => 'What you put off waits on Home.',
           'plannedFor' => ({required Object date}) => 'Planned for ${date}',
           'decideLater' => 'Decide later',
           'takenOn' => 'Taken on',
@@ -3555,7 +3567,7 @@ extension on Translations {
           'sinceStart' => 'Since the start',
           'noPastDosesYet' => 'No past doses yet',
           'extraDose' => 'Extra dose',
-          'enteredFor' => ({required Object date}) => 'taken on ${date}',
+          'enteredFor' => ({required Object date}) => 'Taken on ${date}',
           'doseHistory' => 'History',
           'doseCalendar' => 'Dose calendar',
           'enterDose' => 'Enter a dose',
@@ -3572,6 +3584,12 @@ extension on Translations {
           'thisWeek' => 'This week',
           'weekStart' => 'Start of the week',
           'weekStartByLanguage' => 'As usual in your language',
+          'ruleBefore' => ({required Object rule}) => 'Before: ${rule}',
+          'fromDate' => ({required Object date}) => 'From ${date}',
+          'endDateDropped' => ({required Object date}) =>
+              'The end date ${date} is dropped.',
+          'ownAmountsKeepUnit' =>
+            'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

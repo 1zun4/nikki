@@ -72,6 +72,7 @@ class NewScheduleSchedulingPage extends StatefulWidget {
 class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
   SchedulingStrategy? _scheduling;
   MealTiming? _mealTiming;
+  bool _isSaving = false;
 
   late final MedicationSchedule _draft = MedicationSchedule(
     name: widget.name,
@@ -101,8 +102,17 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
 
   Future<void> _save() async {
     final scheduling = _scheduling;
-    if (scheduling == null) return;
+    if (scheduling == null || _isSaving) return;
+    _isSaving = true;
+    try {
+      await _store(scheduling);
+    } catch (_) {
+      _isSaving = false;
+      rethrow;
+    }
+  }
 
+  Future<void> _store(SchedulingStrategy scheduling) async {
     final regimen = _regimenFor(_draft.copyWith(
       id: clock.now().millisecondsSinceEpoch,
       scheduling: scheduling,
@@ -180,6 +190,7 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
           schedule: _draft,
           unit: widget.displayUnit,
           hasAmounts: !widget.reminderOnly,
+          draw: widget.draw,
           onChanged: (scheduling) => setState(() => _scheduling = scheduling),
         ),
         if (_scheduling case final scheduling?)

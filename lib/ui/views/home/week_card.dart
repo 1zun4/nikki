@@ -110,6 +110,7 @@ class _Day extends StatelessWidget {
       button: true,
       label: context.doseDay(date, doses),
       excludeSemantics: true,
+      onTap: onTap,
       child: InkWell(
         key: ValueKey('week_${date.weekday}'),
         borderRadius: BorderRadius.circular(16),

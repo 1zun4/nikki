@@ -427,7 +427,7 @@
   "overdueLeft_one": "{{count}} dose left",
   "overdueLeft_other": "{{count}} doses left",
   "overdueNone": "Nothing is overdue.",
-  "overdueLaterLeft": "What you put off waits on Home. After seven days a dose counts as missed.",
+  "overdueLaterLeft": "What you put off waits on Home.",
   "plannedFor": "Planned for {{date}}",
   "decideLater": "Decide later",
   "takenOn": "Taken on",
@@ -441,7 +441,7 @@
   "sinceStart": "Since the start",
   "noPastDosesYet": "No past doses yet",
   "extraDose": "Extra dose",
-  "enteredFor": "taken on {{date}}",
+  "enteredFor": "Taken on {{date}}",
   "doseHistory": "History",
   "doseCalendar": "Dose calendar",
   "enterDose": "Enter a dose",
@@ -457,5 +457,9 @@
   "noDoses": "No doses",
   "thisWeek": "This week",
   "weekStart": "Start of the week",
-  "weekStartByLanguage": "As usual in your language"
+  "weekStartByLanguage": "As usual in your language",
+  "ruleBefore": "Before: {{rule}}",
+  "fromDate": "From {{date}}",
+  "endDateDropped": "The end date {{date}} is dropped.",
+  "ownAmountsKeepUnit": "Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change."
 }

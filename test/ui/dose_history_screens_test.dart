@@ -1,5 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -431,6 +432,109 @@ void main() {
       await tester.pumpAndSettle();
       await tapKey(tester, 'skip_1_22_30');
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('review 11a', () {
+    Future<void> at412(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(412, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
+
+    testWidgets('a day can be opened with TalkBack', (tester) async {
+      await at412(tester);
+      final handle = tester.ensureSemantics();
+      await atNoon(() async {
+        await store(tester, [schedule()]);
+        await tester.pumpWidget(wrap(const HomePage()));
+        await flushDb(tester);
+        final week = tester
+            .getSemantics(find.byKey(const ValueKey('week_3')))
+            .getSemanticsData();
+        await tester.pumpWidget(wrap(const DoseCalendarPage()));
+        await tester.pumpAndSettle();
+        final day = tester
+            .getSemantics(find.byKey(const ValueKey('day_6_2')))
+            .getSemanticsData();
+        expect([week, day].map((it) => it.hasAction(SemanticsAction.tap)),
+            everyElement(isTrue));
+      });
+      handle.dispose();
+    });
+
+    testWidgets('an overdue dose opened from Home names its day',
+        (tester) async {
+      await at412(tester);
+      await atNoon(() async {
+        await store(tester, [schedule()]);
+        await tester.pumpWidget(wrap(const HomePage()));
+        await flushDb(tester);
+        await tester.tap(find.text('Morning C').first);
+        await tester.pumpAndSettle();
+        expect(
+            find.textContaining('Planned for Mon, Jun 1, 8:00 AM',
+                findRichText: true),
+            findsOneWidget);
+      });
+    });
+
+    testWidgets('a planned dose of a later day names its day', (tester) async {
+      await at412(tester);
+      await atNoon(() async {
+        await store(tester, [schedule()]);
+        await tester.pumpWidget(wrap(DoseCalendarPage(date: _june(10))));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(DoseTile));
+        await tester.pumpAndSettle();
+        expect(
+            find.textContaining('Planned for Wed, Jun 10, 8:00 AM',
+                findRichText: true),
+            findsOneWidget);
+      });
+    });
+
+    for (final key in ['overdueMissed', 'overdueTaken']) {
+      testWidgets('two quick taps answer one dose: $key', (tester) async {
+        await at412(tester);
+        await atNoon(() async {
+          await store(tester, [
+            schedule(startDate: Date(year: 2026, month: 5, day: 30)),
+          ]);
+          await tester.pumpWidget(wrap(const OverdueDosesPage()));
+          await flushDb(tester);
+          final spot = tester.getCenter(find.byKey(ValueKey(key)));
+          await tester.tapAt(spot);
+          for (var i = 0; i < 6; i++) {
+            await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 20)));
+            await tester.pump(const Duration(milliseconds: 20));
+          }
+          await tester.tapAt(spot);
+          await flushDb(tester);
+          final answered = DoseHistory(
+            states.regimenOf(schedules.schedules.single),
+            intakes.getTakenIntakesDescForSchedule(1),
+          )
+              .between(Date(year: 2026, month: 5, day: 30), _june(3))
+              .map((it) => '${it.date.day} ${it.state.name}')
+              .toList();
+          expect(answered.where((it) => !it.endsWith('open')), hasLength(1));
+        });
+      });
+    }
+
+    testWidgets('skipping an overdue dose can be undone', (tester) async {
+      await at412(tester);
+      await atNoon(() async {
+        await store(tester, [schedule()]);
+        await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+        await flushDb(tester);
+        await tapKey(tester, 'skip_1_8_0_1');
+        await tapKey(tester, 'confirmSkip');
+        await flushDb(tester);
+        expect(find.text('Undo'), findsOneWidget);
+      });
     });
   });
 }

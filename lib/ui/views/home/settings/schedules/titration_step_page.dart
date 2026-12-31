@@ -20,6 +20,7 @@ class TitrationStepPage extends StatefulWidget {
   final TitrationStep? step;
   final int? startWeek;
   final Decimal? dose;
+  final String? draw;
   final SchedulingStrategy? scheduling;
   final Set<int> takenWeeks;
   final MedicationSchedule schedule;
@@ -30,6 +31,7 @@ class TitrationStepPage extends StatefulWidget {
     this.step,
     this.startWeek,
     this.dose,
+    this.draw,
     this.scheduling,
     required this.takenWeeks,
     required this.schedule,
@@ -54,16 +56,13 @@ class _TitrationStepPageState extends State<TitrationStepPage> {
       null => '',
     },
   );
-  late final _drawController =
-      TextEditingController(text: widget.step?.draw ?? '');
+  late final _drawController = TextEditingController(
+      text: widget.step == null ? widget.draw : widget.step?.draw);
   late SchedulingStrategy? _scheduling =
       widget.step?.scheduling ?? widget.scheduling;
 
   String? get _weekError =>
-      requiredStrictlyPositiveInt(_weekController.text) ??
-      (_weekController.text.toInt > maxWeeks
-          ? t.mustBeAtMost(max: maxWeeks)
-          : null) ??
+      requiredIntUpTo(_weekController.text, maxWeeks) ??
       (widget.takenWeeks.contains(_weekController.text.toInt)
           ? t.startWeekTaken
           : null);

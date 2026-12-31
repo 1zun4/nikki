@@ -116,7 +116,8 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
 
-  bool get _isMeasured => !_regimen.state.reminderOnly;
+  bool get _isMeasured =>
+      !_regimen.ruleOn(widget.scheduledDate ?? _takenDate.toDate).reminderOnly;
 
   bool get _isFormValid => !_isMeasured || _takenDoseError == null;
 
@@ -163,10 +164,11 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       scheduledDate: planned?.date ?? widget.scheduledDate,
       scheduledTime: planned?.due.time ?? widget.scheduledTime,
       takenDateTime: _takenDate.toUtc(),
-      medicationItem: _selectedSupplyItem is MedicationSupplyItem
-          ? _selectedSupplyItem as MedicationSupplyItem
-          : null,
-      consumableItems: _selectedConsumables,
+      medicationItem: switch (_selectedSupplyItem) {
+        final MedicationSupplyItem item when _isMeasured => item,
+        _ => null,
+      },
+      consumableItems: _isMeasured ? _selectedConsumables : const [],
       schedule: widget.schedule,
       placements: _selectedPlacements,
       deadSpace: isInjection ? _deadSpace : null,
@@ -429,14 +431,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               ? () => _takeIntake(medicationIntakeProvider, supplyItemProvider,
                   preferencesService)
               : () {},
-          actions: [
-            if (_canSkip && context.readOrNull<ScheduleStateProvider>() != null)
-              TextButton(
-                key: const ValueKey('skipDose'),
-                onPressed: _skip,
-                child: Text(t.skipDose),
-              ),
-          ],
           fields: [
             if (_answerTile() case final tile?) tile,
             if (widget.existingIntakeNotice case final notice?)
@@ -459,6 +453,22 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                           ),
                     ),
                   ),
+                ),
+              ),
+            if (widget.scheduledDate case final date? when !_isAsNeeded)
+              FormInfoText(
+                infoText: t.plannedFor(
+                  date: context.doseDate(date, widget.scheduledTime),
+                ),
+              ),
+            if (_canSkip && context.readOrNull<ScheduleStateProvider>() != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: FilledButton.tonalIcon(
+                  key: const ValueKey('skipDose'),
+                  icon: const Icon(Symbols.skip_next_rounded),
+                  label: Text(t.skipDose),
+                  onPressed: _skip,
                 ),
               ),
             FormDateTimeField(

@@ -34,10 +34,11 @@ class DoseTile extends StatelessWidget {
               schedule.name,
             ].join(' • '),
       subtitle: [
-        dose.skipped?.localizedSummary ?? dose.state.localizedName,
-        if (dose.isExtra) t.extraDose,
         if (takenOn != null && takenOn != dose.date)
-          t.enteredFor(date: context.doseDate(takenOn)),
+          t.enteredFor(date: context.doseDate(takenOn))
+        else
+          dose.skipped?.localizedSummary ?? dose.state.localizedName,
+        if (dose.isExtra) t.extraDose,
         if (amount != null) amount,
       ].join(' • '),
       onTap: () => context.openDose(
@@ -45,8 +46,7 @@ class DoseTile extends StatelessWidget {
         date: dose.date,
         time: dose.due.time,
         intake: intake,
-        takenDateTime:
-            dose.dateTime.isBefore(clock.now()) ? dose.dateTime : null,
+        takenAt: dose.dateTime.isBefore(clock.now()) ? dose.dateTime : null,
       ),
     );
   }

@@ -202,6 +202,15 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     }
   }
 
+  bool _keepsOldUnit(MedicationSchedule before) {
+    String? unitOf(Molecule molecule, DosingBasis basis) =>
+        basis == DosingBasis.mass ? molecule.massUnit : molecule.rateUnit;
+    return before.scheduling.hasOwnAmounts &&
+        unitOf(before.molecule, before.dosingBasis) !=
+            unitOf(_molecule,
+                _supportsReleaseRate ? _dosingBasis : DosingBasis.mass);
+  }
+
   void _refresh() => setState(() {});
 
   Future<void> _saveSchedule() async {
@@ -308,6 +317,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         scheduleProvider.getScheduleById(widget.schedule.id) ?? widget.schedule;
     context.watchOrNull<ScheduleStateProvider>();
     final regimen = context.regimenOf(currentSchedule);
+    final keepsOldUnit = _keepsOldUnit(currentSchedule);
     final amountIsInSteps = currentSchedule.scheduling.isTitration;
 
     return ModelForm(
@@ -315,7 +325,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       submitButtonLabel: t.save,
       submitButtonKey: const ValueKey('editScheduleSave'),
       deleteButtonKey: const ValueKey('editScheduleDelete'),
-      isFormValid: _isFormValid,
+      isFormValid: _isFormValid && !keepsOldUnit,
       saveChanges: _saveSchedule,
       onDelete: _confirmDelete,
       fields: [
@@ -365,6 +375,11 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             dosingBasis: _dosingBasis,
             selectedUnit: _displayUnit,
             onUnitChanged: _onUnitChanged,
+          ),
+        if (keepsOldUnit)
+          FormInfoText(
+            key: const ValueKey('ownAmountsKeepUnit'),
+            infoText: t.ownAmountsKeepUnit,
           ),
         if (amountIsInSteps && !_reminderOnly)
           FormInfoText(infoText: t.amountIsInSteps),
