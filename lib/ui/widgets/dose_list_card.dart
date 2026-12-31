@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
@@ -38,7 +37,7 @@ class DoseListCard extends StatelessWidget {
           for (final dose in doses)
             if (dose != before) dose,
           if (after != null) after,
-        ].sortedBy<num>((dose) => dose.time.hour * 60 + dose.time.minute),
+        ].byTime,
       );
 
   bool _isTaken(TimeOfDay time, {TimedDose? except}) =>
@@ -49,7 +48,18 @@ class DoseListCard extends StatelessWidget {
       context: context,
       initialTime: TimeOfDay.now(),
     );
-    if (time != null && !_isTaken(time)) _replace(null, TimedDose(time: time));
+    if (time == null || !context.mounted) return;
+    _isTaken(time)
+        ? showTimeTaken(context)
+        : _replace(null, TimedDose(time: time));
+  }
+
+  Future<TimedDose?> _pickTime(BuildContext context, TimedDose dose) async {
+    final time = await showTimePicker(context: context, initialTime: dose.time);
+    if (time == null) return null;
+    if (!_isTaken(time, except: dose)) return dose.copyWith(time: time);
+    if (context.mounted) showTimeTaken(context);
+    return null;
   }
 
   Future<void> _edit(BuildContext context, TimedDose dose) async {
@@ -63,14 +73,7 @@ class DoseListCard extends StatelessWidget {
               isTaken: (time) => _isTaken(time, except: dose),
             ),
           )
-        : switch (await showTimePicker(
-            context: context,
-            initialTime: dose.time,
-          )) {
-            final time? when !_isTaken(time, except: dose) =>
-              dose.copyWith(time: time),
-            _ => null,
-          };
+        : await _pickTime(context, dose);
     if (edited != null) _replace(dose, edited);
   }
 

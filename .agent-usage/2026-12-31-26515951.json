@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: vitamins",
+  "tool": "antigravity",
+  "models": [
+    {
+      "model": "gemini-4-neon",
+      "provider": "google",
+      "tokens": {
+        "input": 370390,
+        "cachedInput": 10389199,
+        "cacheWrite": 0,
+        "output": 103490
+      },
+      "usd": 4.22
+    }
+  ]
+}

@@ -286,7 +286,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
         .editIntake(
       intake,
       takenDose: _takenDose,
-      wastedAmount: _wastedAmount,
+      wastedAmount: intake.wastedAmount == null && _wastedAmount == Decimal.zero
+          ? null
+          : _wastedAmount,
       deadSpace: _deadSpace,
       takenDateTime: _takenDate.toUtc(),
       takenTimeZone: timezoneIdentifier,

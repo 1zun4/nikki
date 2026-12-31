@@ -35,8 +35,8 @@ import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:provider/provider.dart';
 import 'ui/views/main_page.dart';
 
-const bool _forceDefaultColors =
-    bool.fromEnvironment('SCREENSHOT_DEFAULT_COLORS');
+const bool _forceDefaultColors = bool.fromEnvironment(
+    'SCREENSHOT_DEFAULT_COLORS'); // avoid dynamic colors when generating store screenshots
 
 /// @agent gemini-4-neon
 class MonaApp extends StatefulWidget {
@@ -50,7 +50,6 @@ class MonaApp extends StatefulWidget {
 /// @agent claude-opus-5-6
 class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
-  String? _lastTimeZone;
   NotificationPayload? _pendingLaunchTap;
   late MedicationScheduleProvider _medicationScheduleProvider;
   late ScheduleStateProvider _scheduleStateProvider;
@@ -73,7 +72,6 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _lastTimeZone = clock.now().timeZoneOffset.toString();
     _registerReminderPort();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -265,6 +263,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
                 item.schedule,
                 scheduledTime: item.time,
                 scheduledDate: item.date,
+                takenDateTime: item.tappedAtUtc,
                 existingIntakeNotice: notice,
               ),
             ),
@@ -334,18 +333,10 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     );
   }
 
-  void _checkTimezoneChange() {
-    final currentTimezone = clock.now().timeZoneOffset.toString();
-    if (_lastTimeZone != currentTimezone) {
-      _lastTimeZone = currentTimezone;
-      _regenerateNotifications();
-    }
-  }
-
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _checkTimezoneChange();
+      _regenerateNotifications();
       _drainPendingNotes();
     } else if (state == AppLifecycleState.paused) {
       _regenerateHomeWidget();

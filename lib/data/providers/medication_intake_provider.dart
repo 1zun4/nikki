@@ -4,6 +4,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
@@ -15,6 +16,7 @@ import 'package:mona/services/repository.dart';
 class MedicationIntakeProvider extends ChangeNotifier {
   List<MedicationIntake> _intakes = [];
   List<MedicationIntake> _takenIntakesSortedDesc = [];
+  Map<int?, List<MedicationIntake>> _takenBySchedule = {};
   bool _isLoading = true;
   final Repository<MedicationIntake> repository;
 
@@ -62,12 +64,12 @@ class MedicationIntakeProvider extends ChangeNotifier {
   void _updateTakenSorted() {
     _takenIntakesSortedDesc = List<MedicationIntake>.from(takenIntakes)
       ..sort((a, b) => b.takenDateTime!.compareTo(a.takenDateTime!));
+    _takenBySchedule =
+        _takenIntakesSortedDesc.groupListsBy((intake) => intake.scheduleId);
   }
 
   List<MedicationIntake> getTakenIntakesDescForSchedule(int scheduleId) =>
-      takenIntakesSortedDesc
-          .where((intake) => intake.scheduleId == scheduleId)
-          .toList();
+      List.of(_takenBySchedule[scheduleId] ?? const []);
 
   Future<void> fetchIntakes() async {
     _intakes = await repository.getAll();

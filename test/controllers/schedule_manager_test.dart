@@ -4,9 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/schedule_manager.dart';
+import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -14,6 +17,7 @@ import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -100,14 +104,13 @@ void main() {
     await manager.change(
       current(),
       schedule: plan.copyWith(name: 'Other'),
-      state: const ScheduleState(
-          scheduleId: 1, mealTiming: MealTiming.withMeal, draw: '10 units'),
+      state:
+          const ScheduleState(scheduleId: 1, mealTiming: MealTiming.withMeal),
     );
 
     expect(current().changes, isEmpty);
     expect(current().schedule.name, 'Other');
     expect(current().state.mealTiming, MealTiming.withMeal);
-    expect(current().state.draw, '10 units');
   });
 
   test('pause, end, bring back and resume, each with its words', () async {
@@ -329,6 +332,302 @@ void main() {
     expect(regimen.dosesOn(start).first.dose, mg('2'));
     expect(regimen.dosesOn(Date(year: 2026, month: 6, day: 10)).first.dose,
         mg('4'));
+  });
+
+  group('what happened to a dose', () {
+    const eight = TimeOfDay(hour: 8, minute: 0);
+    const evening = TimeOfDay(hour: 20, minute: 0);
+    Date june(int day) => Date(year: 2026, month: 6, day: day);
+
+    MedicationSchedule scheduled(SchedulingStrategy scheduling, int from) =>
+        aMedicationSchedule(
+          id: 1,
+          dose: mg('2'),
+          startDate: june(from),
+          scheduling: scheduling,
+        );
+
+    Future<void> change(SchedulingStrategy scheduling) => manager.change(
+          current(),
+          schedule: current().schedule.copyWith(scheduling: scheduling),
+        );
+
+    Future<void> take(int day, [TimeOfDay? time]) => intakeManager().quickTake(
+          schedule: schedules.schedules.single,
+          dose: mg('2'),
+          scheduledDate: june(day),
+          scheduledTime: time,
+        );
+
+    Future<void> skip(int day, TimeOfDay? time, [DoseState? state]) =>
+        states.skip(SkippedDose(
+          scheduleId: 1,
+          date: june(day),
+          time: time,
+          state: state ?? DoseState.skipped,
+        ));
+
+    List<String> between(int from, int to) => [
+          for (final it in DoseHistory(
+            current(),
+            intakes.getTakenIntakesDescForSchedule(1),
+          ).between(june(from), june(to)))
+            '${it.date.day} ${it.due.time?.hour ?? '-'} '
+                '${it.isExtra ? 'extra ' : ''}${it.state.name}',
+        ];
+
+    List<String> reminders() => [
+          for (final it
+              in NotificationPlanner(intakes, schedules, states.regimenOf)
+                  .planNotifications(maxScheduled: 10)
+                  .take(1))
+            '${it.scheduledDate?.day} ${it.scheduledTime?.hour}',
+        ];
+
+    const twice = DailySchedule(intakeTimes: [eight, evening]);
+    const inTheEvening = DailySchedule(intakeTimes: [evening]);
+    const inTheMorning = DailySchedule(intakeTimes: [eight]);
+
+    test('the evening dose stays due when the taken morning dose is dropped',
+        () async {
+      await manager.add(
+          scheduled(twice, 10), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 9, () async {
+        await take(10, eight);
+        await change(inTheEvening);
+        expect(between(10, 10), ['10 8 taken', '10 20 open']);
+        expect(reminders(), ['10 20']);
+      });
+    });
+
+    test('the evening dose stays due when the skipped morning dose is dropped',
+        () async {
+      await manager.add(
+          scheduled(twice, 10), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 9, () async {
+        await skip(10, eight);
+        await change(inTheEvening);
+        expect(between(10, 10), ['10 8 skipped', '10 20 open']);
+        expect(reminders(), ['10 20']);
+      });
+    });
+
+    test('a dose of tomorrow taken early answers no other time of tomorrow',
+        () async {
+      await manager.add(
+          scheduled(twice, 10), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 21, () async {
+        await take(10, eight);
+        await take(10, evening);
+        await take(11, eight);
+        await change(inTheEvening);
+        expect(between(11, 11), contains('11 20 planned'));
+        expect(reminders(), ['11 20']);
+      });
+    });
+
+    test('a moved dose stays answered after another change', () async {
+      await manager.add(
+          scheduled(inTheMorning, 10), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 9, () async {
+        await take(10, eight);
+        await change(inTheEvening);
+        expect(between(10, 10), ['10 20 taken']);
+        await manager.change(
+          current(),
+          schedule: current().schedule.copyWith(dose: mg('3')),
+        );
+        expect(between(10, 10), ['10 20 taken']);
+        expect(reminders(), ['11 20']);
+      });
+    });
+
+    test('a skipped dose that moved stays skipped', () async {
+      await manager.add(
+          scheduled(inTheMorning, 10), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 9, () async {
+        await skip(10, eight);
+        await change(inTheEvening);
+        expect(between(10, 10), ['10 20 skipped']);
+      });
+    });
+
+    test('a skipped dose stays in the history when the schedule ends',
+        () async {
+      await manager.add(
+          scheduled(twice, 9), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 9, () async {
+        await skip(10, eight);
+        await manager.change(current(), status: RegimenStatus.ended);
+        expect(between(9, 10), ['9 8 missed', '9 20 missed', '10 8 skipped']);
+      });
+    });
+
+    test('a weekly dose of today stays today when the schedule is paused',
+        () async {
+      await manager.add(scheduled(const WeeklySchedule(daysOfWeek: [1, 4]), 1),
+          const ScheduleState(scheduleId: 1));
+      await on(11, hour: 9, () async {
+        await take(11);
+        await manager.change(current(), status: RegimenStatus.paused);
+        expect(between(8, 11), ['8 - missed', '11 - taken']);
+      });
+    });
+
+    List<String> open() => [
+          for (final it in SlotsBuilder(intakes, schedules, states.regimenOf)
+              .intakeSlots())
+            if (it.intake == null && it.skipped == null)
+              '${it.date.day} ${it.time?.hour ?? '-'}',
+        ];
+
+    test('a dose taken the evening before is not reminded of again', () async {
+      await manager.add(
+          scheduled(inTheMorning, 10), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 21, () async {
+        await take(11, eight);
+        expect(reminders(), ['12 8']);
+        expect(open(), isNot(contains('11 8')));
+      });
+    });
+
+    test('a weekly dose taken today is not due again as a block', () async {
+      await manager.add(scheduled(const WeeklySchedule(daysOfWeek: [3]), 1),
+          const ScheduleState(scheduleId: 1));
+      await on(10, hour: 9, () async {
+        await take(10);
+        await change(BlocksSchedule(blocks: [
+          WeekdayBlock(daysOfWeek: [3], doses: [at(20)]),
+        ]));
+        expect(between(10, 10), ['10 20 taken']);
+        expect(reminders(), ['17 20']);
+      });
+    });
+
+    test('an extra dose does not move the next one', () async {
+      await manager.add(
+          scheduled(const DynamicIntervalSchedule(intervalDays: 7), 1),
+          const ScheduleState(scheduleId: 1));
+      await on(1, () => take(1));
+      await on(5, () async {
+        final extra = await intakeManager().takeMedication(
+          takenDose: mg('2'),
+          takenDateTime: clock.now().toUtc(),
+          schedule: schedules.schedules.single,
+        );
+        await states.setExtraDose(extra.id, counts: false);
+        expect(between(6, 8), ['8 - planned']);
+      });
+    });
+
+    test('an extra dose does not stand in the way of one tap', () async {
+      await manager.add(
+          scheduled(twice, 10), const ScheduleState(scheduleId: 1));
+      await on(10, hour: 9, () async {
+        final extra = await intakeManager().takeMedication(
+          takenDose: mg('2'),
+          takenDateTime: clock.now().toUtc(),
+          schedule: schedules.schedules.single,
+        );
+        Future<QuickTakeResult> tap() => intakeManager().quickTake(
+              schedule: schedules.schedules.single,
+              scheduledDate: june(10),
+              scheduledTime: eight,
+            );
+        expect(await tap(), isA<QuickTakeAmbiguous>());
+        await states.setExtraDose(extra.id, counts: false);
+        expect(await tap(), isA<QuickTakeLogged>());
+      });
+    });
+
+    test('an ended schedule counted from the last dose leaves Home', () async {
+      await manager.add(
+          scheduled(const DynamicIntervalSchedule(intervalDays: 7), 1),
+          ScheduleState(scheduleId: 1, endDate: june(5)));
+      await on(7, () async => expect(open(), ['1 -']));
+      await on(8, () async {
+        expect(open(), isEmpty);
+        expect(between(1, 8), ['1 - missed']);
+      });
+    });
+
+    test('an answered dose of a schedule that is now as needed stays planned',
+        () async {
+      await manager.add(
+          scheduled(twice, 9), const ScheduleState(scheduleId: 1));
+      await on(9, () => take(9, eight));
+      await on(10, () async {
+        await change(const AsNeededSchedule());
+        final doses = DoseHistory(
+          current(),
+          intakes.getTakenIntakesDescForSchedule(1),
+        ).between(june(9), june(10));
+        expect(doses.map((it) => it.isPlannedDose), [true, true]);
+      });
+    });
+
+    for (final weeks in [30, 200]) {
+      test('a break of $weeks weeks has an end', () async {
+        await manager.add(
+            scheduled(
+              WashoutSchedule(
+                weeksOn: 1,
+                weeksOff: weeks,
+                scheduling: inTheMorning,
+              ),
+              1,
+            ),
+            const ScheduleState(scheduleId: 1));
+        await on(8, () async {
+          final next = june(1).add(Duration(days: (weeks + 1) * 7));
+          expect(current().nextDateFrom(Date.today()), next);
+          expect(
+            [
+              for (final it
+                  in NotificationPlanner(intakes, schedules, states.regimenOf)
+                      .planNotifications(maxScheduled: 2))
+                (it.scheduledDate, it.startsPhase?.kind),
+            ],
+            [(next, PhaseKind.weeksOn), (next, null)],
+          );
+        });
+      });
+    }
+  });
+
+  test('the draw of a missed dose stays after a change', () async {
+    await manager.add(
+        plan, const ScheduleState(scheduleId: 1, draw: '50 units'));
+    await on(
+        9,
+        () => manager.change(current(),
+            state: current().state.copyWith(draw: () => '20 units')));
+    expect(current().dosesOn(start).first.draw, '50 units');
+    expect(current().doseOn(start).draw, '50 units');
+    expect(current().dosesOn(Date(year: 2026, month: 6, day: 9)).first.draw,
+        '20 units');
+  });
+
+  test('reminder only looks forward', () async {
+    await manager.add(plan, const ScheduleState(scheduleId: 1));
+    await on(
+        9,
+        () => manager.change(current(),
+            state: current().state.copyWith(reminderOnly: true)));
+    expect(current().dosesOn(start).first.dose, mg('2'));
+    expect(current().doseOn(start).dose, mg('2'));
+    expect(current().dosesOn(Date(year: 2026, month: 6, day: 9)).first.dose,
+        Decimal.zero);
+  });
+
+  test('resume wins when the calendar went back a day', () async {
+    await manager.add(plan, const ScheduleState(scheduleId: 1));
+    await on(11, () => manager.change(current(), status: RegimenStatus.paused));
+    await db.update('nikki_schedule_changes',
+        {'dateTime': DateTime.utc(2026, 6, 10, 8).toIso8601String()});
+    await states.fetchStates();
+    await on(10, () => manager.change(current(), status: RegimenStatus.active));
+    expect(current().status, RegimenStatus.active);
   });
 }
 

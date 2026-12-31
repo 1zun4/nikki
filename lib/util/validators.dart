@@ -45,6 +45,10 @@ String? requiredPositiveDecimal(String? value) =>
 String? requiredStrictlyPositiveInt(String? value) =>
     requiredString(value) ?? strictlyPositiveInt(value);
 
+String? requiredIntUpTo(String? value, int max) =>
+    requiredStrictlyPositiveInt(value) ??
+    (value.toIntOrZero > max ? t.mustBeAtMost(max: max) : null);
+
 String? requiredMolecule(Molecule? value) =>
     value == null ? t.requiredField : null;
 

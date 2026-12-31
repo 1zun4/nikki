@@ -23,6 +23,7 @@ import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/narrow_screen.dart';
 import 'package:mona/ui/views/home/daily_backup_notice.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/overdue_doses_page.dart';
@@ -164,7 +165,9 @@ class _OverdueReviewCard extends StatelessWidget {
           leading: const Icon(Symbols.checklist_rounded),
           title: t.overdueReview(count: count),
           subtitle: t.overdueReviewHint,
-          trailing: const Icon(Symbols.chevron_right_rounded),
+          trailing: context.isNarrow
+              ? null
+              : const Icon(Symbols.chevron_right_rounded),
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const OverdueDosesPage()),
           ),

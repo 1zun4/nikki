@@ -82,7 +82,7 @@ void main() {
       intakes = lists.intakes;
       supplies = lists.supplies;
       daily = DailyBackup(BackupService(preferences));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await daily.running;
     });
     await tester.pumpWidget(MultiProvider(
       providers: [

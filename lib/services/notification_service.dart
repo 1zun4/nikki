@@ -107,6 +107,7 @@ class NotificationService {
   static const _justTakenLabelKey = 'justTakenLabel';
   static const _skipLabelKey = 'skipLabel';
   static const _isAnnouncementKey = 'isAnnouncement';
+  static const _scheduleModeKey = 'scheduleMode';
   static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
   String encodePayload({
@@ -118,6 +119,7 @@ class NotificationService {
     String? justTakenLabel,
     String? skipLabel,
     bool isAnnouncement = false,
+    AndroidScheduleMode? androidScheduleMode,
   }) =>
       jsonEncode({
         _scheduleIdKey: scheduleId,
@@ -130,6 +132,8 @@ class NotificationService {
           _justTakenLabelKey: justTakenLabel,
         if (skipLabel != null) _skipLabelKey: skipLabel,
         if (isAnnouncement) _isAnnouncementKey: true,
+        if (androidScheduleMode != null)
+          _scheduleModeKey: androidScheduleMode.name,
       });
 
   NotificationPayload? _decodePayload(String? raw, {int? notificationId}) {
@@ -296,20 +300,13 @@ class NotificationService {
       justTakenLabel: justTakenLabel,
       skipLabel: skipLabel,
       isAnnouncement: isAnnouncement,
+      androidScheduleMode: androidScheduleMode,
     );
-    final dateTime = tz.TZDateTime(
-        tz.local,
-        scheduledTime.year,
-        scheduledTime.month,
-        scheduledTime.day,
-        scheduledTime.hour,
-        scheduledTime.minute);
-
     await _notificationsPlugin.zonedSchedule(
       id: id,
       title: title,
       body: body,
-      scheduledDate: dateTime,
+      scheduledDate: tz.TZDateTime.from(scheduledTime, tz.local),
       notificationDetails: _notificationDetails(
         showJustTakenAction: showJustTakenAction,
         justTakenLabel: justTakenLabel,

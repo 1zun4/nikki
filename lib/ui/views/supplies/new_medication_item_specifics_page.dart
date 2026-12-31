@@ -102,15 +102,35 @@ class _NewMedicationItemSpecificsPageState
   }
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final unitBefore =
+          _molecule?.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
       setState(() {
+        _displayUnit = molecule.unitFor(
+          typed: _dosePerUnitController.text.isEmpty || _molecule == null
+              ? null
+              : _displayUnit,
+        );
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
         final compound = _preferencesService.compoundFor(molecule);
         if (_administrationRoute == null &&
             (compound?.category == CompoundCategory.vitamin ||
                 (compound?.isTablet ?? false))) {
           _administrationRoute = AdministrationRoute.oral;
+        }
+        if (!_useEsterField) {
+          _ester = null;
+        }
+        if (!_supportsReleaseRate) {
+          _dosingBasis = DosingBasis.mass;
+        }
+        if (unitBefore != null &&
+            unitBefore !=
+                molecule.localizedDisplayUnit(
+                  _dosingBasis,
+                  unit: _displayUnit,
+                )) {
+          _dosePerUnitController.clear();
         }
         final entered = _dosePerUnitController.text.toDecimalOrNull;
         _storedDosePerUnit = entered == null
@@ -120,12 +140,6 @@ class _NewMedicationItemSpecificsPageState
                 _dosingBasis,
                 unit: _displayUnit,
               );
-        if (!_useEsterField) {
-          _ester = null;
-        }
-        if (!_supportsReleaseRate) {
-          _dosingBasis = DosingBasis.mass;
-        }
       });
     }
   }

@@ -429,6 +429,8 @@ void main() {
       dateTime: DateTime(2026, 6, 6, 2),
       status: RegimenStatus.paused,
       endDate: _june(30),
+      draw: '50 units',
+      reminderOnly: true,
       reason: 'holiday',
       symptoms: 'tired',
     );
@@ -438,5 +440,6 @@ void main() {
     expect(read.toMap(), stored.toMap());
     expect(read.date, _june(5));
     expect(read.scheduling, before.scheduling);
+    expect(read.oldRule, stored.oldRule);
   });
 }

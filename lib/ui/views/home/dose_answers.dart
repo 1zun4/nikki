@@ -1,4 +1,5 @@
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
@@ -12,6 +13,7 @@ import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
@@ -38,7 +40,7 @@ extension DoseAnswers on BuildContext {
                   schedule,
                   scheduledTime: time,
                   scheduledDate: date,
-                  takenAt: takenAt,
+                  takenDateTime: takenAt,
                   existingIntakeNotice: existingIntakeNotice,
                 ),
         ),
@@ -114,28 +116,59 @@ extension DoseAnswers on BuildContext {
     TimeOfDay? time,
     String? reason,
   }) async {
-    final states = read<ScheduleStateProvider>();
     final answer = await showDialog<({String? reason})>(
       context: this,
       builder: (_) => _SkipDialog(name: schedule.name, reason: reason),
     );
-    if (answer == null) return false;
-    await states.skip(SkippedDose(
-      scheduleId: schedule.id,
-      date: date,
-      time: time,
-      reason: answer.reason,
-    ));
+    if (answer == null || !mounted) return false;
+    await _answerWith(
+      schedule,
+      SkippedDose(
+        scheduleId: schedule.id,
+        date: date,
+        time: time,
+        reason: answer.reason,
+      ),
+    );
     return true;
   }
 
-  Future<void> enterAsMissed(IntakeSlot slot) =>
-      read<ScheduleStateProvider>().skip(SkippedDose(
-        scheduleId: slot.schedule.id,
-        date: slot.date,
-        time: slot.time,
-        state: DoseState.missed,
-      ));
+  Future<void> enterAsMissed(IntakeSlot slot) => _answerWith(
+        slot.schedule,
+        SkippedDose(
+          scheduleId: slot.schedule.id,
+          date: slot.date,
+          time: slot.time,
+          state: DoseState.missed,
+        ),
+      );
+
+  Future<void> _answerWith(
+    MedicationSchedule schedule,
+    SkippedDose dose,
+  ) async {
+    final states = read<ScheduleStateProvider>();
+    final messenger = ScaffoldMessenger.of(this);
+    final before = states
+        .regimenOf(schedule)
+        .skippedDoses
+        .firstWhereOrNull((it) => it.id == dose.id);
+    await states.skip(dose);
+    if (!messenger.mounted) return;
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 8),
+        persist: false,
+        content: Text('${schedule.name}: ${dose.localizedSummary}'),
+        action: SnackBarAction(
+          label: t.undo,
+          onPressed: () =>
+              before == null ? states.undoSkip(dose) : states.skip(before),
+        ),
+      ),
+    );
+  }
 }
 
 class _SkipDialog extends StatefulWidget {

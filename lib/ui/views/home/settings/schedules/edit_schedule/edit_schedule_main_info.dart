@@ -107,10 +107,30 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       supportsReleaseRate(_molecule, _administrationRoute);
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final unitBefore =
+          _molecule.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
       setState(() {
+        _displayUnit = molecule.unitFor(
+          typed: _doseController.text.isEmpty ? null : _displayUnit,
+        );
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
+        if (!_useEsterField) {
+          _ester = null;
+        }
+
+        if (!_supportsReleaseRate) {
+          _dosingBasis = DosingBasis.mass;
+        }
+
+        if (unitBefore !=
+            molecule.localizedDisplayUnit(
+              _dosingBasis,
+              unit: _displayUnit,
+            )) {
+          _doseController.clear();
+        }
+        _doseEdited = true;
         final entered = _doseController.text.toDecimalOrNull;
         if (entered != null) {
           _storedDose = molecule.toStoredAmount(
@@ -118,15 +138,6 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             _dosingBasis,
             unit: _displayUnit,
           );
-          _doseEdited = true;
-        }
-
-        if (!_useEsterField) {
-          _ester = null;
-        }
-
-        if (!_supportsReleaseRate) {
-          _dosingBasis = DosingBasis.mass;
         }
       });
     }
@@ -136,6 +147,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     if (next == _displayUnit) return;
     setState(() {
       _displayUnit = next;
+      if (_doseController.text.isEmpty) return;
       _doseController.text = _molecule.localizedAmountNumber(
         _storedDose,
         _dosingBasis,
@@ -188,6 +200,15 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       _dosingBasis = dosingBasis;
       _onDoseChanged();
     }
+  }
+
+  bool _keepsOldUnit(MedicationSchedule before) {
+    String? unitOf(Molecule molecule, DosingBasis basis) =>
+        basis == DosingBasis.mass ? molecule.massUnit : molecule.rateUnit;
+    return before.scheduling.hasOwnAmounts &&
+        unitOf(before.molecule, before.dosingBasis) !=
+            unitOf(_molecule,
+                _supportsReleaseRate ? _dosingBasis : DosingBasis.mass);
   }
 
   void _refresh() => setState(() {});
@@ -247,10 +268,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       title: t.deleteSchedule(name: widget.schedule.name),
     );
 
-    if (confirmed == true && mounted) {
-      _medicationScheduleProvider.deleteSchedule(widget.schedule);
-      Navigator.pop(context);
-    }
+    if (confirmed != true) return;
+    await _medicationScheduleProvider.deleteSchedule(widget.schedule);
+    if (mounted) Navigator.pop(context);
   }
 
   @override
@@ -296,6 +316,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         scheduleProvider.getScheduleById(widget.schedule.id) ?? widget.schedule;
     context.watchOrNull<ScheduleStateProvider>();
     final regimen = context.regimenOf(currentSchedule);
+    final keepsOldUnit = _keepsOldUnit(currentSchedule);
     final amountIsInSteps = currentSchedule.scheduling.isTitration;
 
     return ModelForm(
@@ -303,7 +324,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       submitButtonLabel: t.save,
       submitButtonKey: const ValueKey('editScheduleSave'),
       deleteButtonKey: const ValueKey('editScheduleDelete'),
-      isFormValid: _isFormValid,
+      isFormValid: _isFormValid && !keepsOldUnit,
       saveChanges: _saveSchedule,
       onDelete: _confirmDelete,
       fields: [
@@ -353,6 +374,11 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             dosingBasis: _dosingBasis,
             selectedUnit: _displayUnit,
             onUnitChanged: _onUnitChanged,
+          ),
+        if (keepsOldUnit)
+          FormInfoText(
+            key: const ValueKey('ownAmountsKeepUnit'),
+            infoText: t.ownAmountsKeepUnit,
           ),
         if (amountIsInSteps && !_reminderOnly)
           FormInfoText(infoText: t.amountIsInSteps),

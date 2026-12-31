@@ -15,7 +15,7 @@ extension on PatrolIntegrationTester {
   Future<void> type(String key, String text) =>
       this(ValueKey(key)).scrollTo().enterText(text);
 
-  Future<void> goBack() async {
+  Future<void> leavePage() async {
     await this(find.byWidgetPredicate(
       (it) => it is BackButton || it is CloseButton,
     )).tap();
@@ -34,8 +34,8 @@ extension on PatrolIntegrationTester {
     await this('As needed').scrollTo().tap();
     await tapKey('newScheduleSave');
     await this(ListTile).containing('Weekly shot').waitUntilVisible();
-    await goBack();
-    await goBack();
+    await leavePage();
+    await leavePage();
   }
 
   Future<void> addVial(String name, String amount, {String? volume}) async {
@@ -101,11 +101,11 @@ void main() {
     await $.tapKey('vialLiquidSave');
     await $('4 mg/mL').waitUntilVisible();
     await $('2 mg • 40 units (0.4 mL)').scrollTo();
-    await $.goBack();
+    await $.leavePage();
 
     await $.openDose();
     await $('50 units').scrollTo();
-    await $.goBack();
+    await $.leavePage();
     await $(find.textContaining('Draw 50 units (0.5 mL)')).waitUntilVisible();
 
     await $.openVial('First');
@@ -113,7 +113,7 @@ void main() {
     await $.tapKey('vialLiquidDelete');
     await $.tapKey('confirmStrengthChange');
     await $('5 mg/mL').scrollTo(scrollDirection: AxisDirection.up);
-    await $.goBack();
+    await $.leavePage();
 
     await $.openDose();
     await $.type('takenAmount', '7');
@@ -130,7 +130,7 @@ void main() {
 
     await $.openVial('Second');
     await $('0.9 mL').waitUntilVisible();
-    await $.goBack();
+    await $.leavePage();
     await $.openIntakes();
     await $(const ValueKey('intakesList')).$(ListTile).first.tap();
     await $(find.textContaining('1. First')).scrollTo();
@@ -139,7 +139,7 @@ void main() {
     await $.pumpAndSettle();
     await $.openVial('Second');
     await $('1 mL').waitUntilVisible();
-    await $.goBack();
+    await $.leavePage();
     await $.openVial('First');
     await $('0.2 mL').waitUntilVisible();
   });

@@ -17,7 +17,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mona/data/model/date.dart';
-import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
@@ -81,8 +80,6 @@ void main() async {
             create: (_) => AppThemeProvider(preferencesService)),
         ChangeNotifierProvider(
             create: (_) => LocaleProvider(preferencesService)),
-        ChangeNotifierProvider(
-            create: (_) => AccountProvider(preferencesService)),
         ChangeNotifierProvider(
             lazy: false,
             create: (_) => DailyBackup(BackupService(preferencesService))),

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "fix: reminders after a time zone change",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 6, "cachedInput": 1992542, "cacheWrite": 5343, "output": 2741 },
+      "usd": 0.50
+    }
+  ]
+}

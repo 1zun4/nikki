@@ -88,18 +88,8 @@ class _FakeCustomThemeSettings_3 extends _i1.SmartFake
         );
 }
 
-class _FakeUri_4 extends _i1.SmartFake implements Uri {
-  _FakeUri_4(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
-}
-
-class _FakeTimeOfDay_5 extends _i1.SmartFake implements _i6.TimeOfDay {
-  _FakeTimeOfDay_5(
+class _FakeTimeOfDay_4 extends _i1.SmartFake implements _i6.TimeOfDay {
+  _FakeTimeOfDay_4(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -844,19 +834,6 @@ class MockPreferencesService extends _i1.Mock
       ) as bool);
 
   @override
-  Uri get serverAddress => (super.noSuchMethod(
-        Invocation.getter(#serverAddress),
-        returnValue: _FakeUri_4(
-          this,
-          Invocation.getter(#serverAddress),
-        ),
-        returnValueForMissingStub: _FakeUri_4(
-          this,
-          Invocation.getter(#serverAddress),
-        ),
-      ) as Uri);
-
-  @override
   bool get calibrationEnabled => (super.noSuchMethod(
         Invocation.getter(#calibrationEnabled),
         returnValue: false,
@@ -880,11 +857,11 @@ class MockPreferencesService extends _i1.Mock
   @override
   _i6.TimeOfDay get logicalDayStart => (super.noSuchMethod(
         Invocation.getter(#logicalDayStart),
-        returnValue: _FakeTimeOfDay_5(
+        returnValue: _FakeTimeOfDay_4(
           this,
           Invocation.getter(#logicalDayStart),
         ),
-        returnValueForMissingStub: _FakeTimeOfDay_5(
+        returnValueForMissingStub: _FakeTimeOfDay_4(
           this,
           Invocation.getter(#logicalDayStart),
         ),
@@ -1192,16 +1169,6 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setHrtStartDate,
           [date],
-        ),
-        returnValue: _i9.Future<void>.value(),
-        returnValueForMissingStub: _i9.Future<void>.value(),
-      ) as _i9.Future<void>);
-
-  @override
-  _i9.Future<void> setServerAddress(Uri? address) => (super.noSuchMethod(
-        Invocation.method(
-          #setServerAddress,
-          [address],
         ),
         returnValue: _i9.Future<void>.value(),
         returnValueForMissingStub: _i9.Future<void>.value(),

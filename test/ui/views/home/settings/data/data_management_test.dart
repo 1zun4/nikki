@@ -2,11 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
-import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -69,7 +67,7 @@ void main() {
           'medication_schedules', aMedicationSchedule(id: 1).toMap());
       measurements = (await db.providers(preferences)).measurements;
       daily = DailyBackup(BackupService(preferences));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await daily.running;
     });
 
     await tester.pumpWidget(MultiProvider(
@@ -98,11 +96,13 @@ void main() {
 
   testWidgets('shows neutral saving state while first backup is writing',
       (tester) async {
-    final writeGate = Completer<String>();
+    late Completer<void> isWriting;
+    late Completer<String> writeGate;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel,
         (call) async {
-      if (call.method == 'write') return writeGate.future;
-      return null;
+      if (call.method != 'write') return null;
+      isWriting.complete();
+      return writeGate.future;
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null));
@@ -111,6 +111,8 @@ void main() {
     late DailyBackup daily;
     late MeasurementProvider measurements;
     await tester.runAsync(() async {
+      isWriting = Completer();
+      writeGate = Completer();
       SharedPreferences.setMockInitialValues({
         'daily_backup_folder': 'content://folder',
         'daily_backup_folder_name': 'Cloud',
@@ -121,7 +123,7 @@ void main() {
           'medication_schedules', aMedicationSchedule(id: 1).toMap());
       measurements = (await db.providers(preferences)).measurements;
       daily = DailyBackup(BackupService(preferences));
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await isWriting.future;
     });
 
     await tester.pumpWidget(MultiProvider(
@@ -141,7 +143,7 @@ void main() {
 
     await tester.runAsync(() async {
       writeGate.complete('content://file');
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await daily.running;
     });
     await tester.pumpAndSettle();
     expect(find.textContaining('In “Cloud”, last on'), findsOneWidget);
@@ -279,7 +281,6 @@ void main() {
     late MedicationScheduleProvider schedules;
     late MeasurementProvider measurements;
     await tester.runAsync(() async {
-      FlutterSecureStorage.setMockInitialValues({});
       SharedPreferences.setMockInitialValues({'notifications_enabled': false});
       preferences = await PreferencesService.init();
       final db = await AppDatabase.getInstance().database;
@@ -295,7 +296,6 @@ void main() {
         ChangeNotifierProvider.value(value: daily),
         ChangeNotifierProvider.value(value: schedules),
         ChangeNotifierProvider.value(value: measurements),
-        ChangeNotifierProvider(create: (_) => AccountProvider(preferences)),
       ],
       child: const MaterialApp(home: SettingsPage()),
     ));

@@ -233,6 +233,7 @@ class ReminderNeedsForm {
   final MedicationSchedule schedule;
   final Date date;
   final TimeOfDay? time;
+  final DateTime tappedAtUtc;
   final MedicationIntake? existingIntake;
 
   const ReminderNeedsForm({
@@ -240,6 +241,7 @@ class ReminderNeedsForm {
     required this.schedule,
     required this.date,
     required this.time,
+    required this.tappedAtUtc,
     this.existingIntake,
   });
 }
@@ -342,6 +344,7 @@ Future<ReminderDrainResult> drainReminderNotes({
               schedule: schedule,
               date: date,
               time: time,
+              tappedAtUtc: note.tappedAtUtc,
             ),
           );
         case QuickTakeAmbiguous(:final existingIntake):
@@ -351,6 +354,7 @@ Future<ReminderDrainResult> drainReminderNotes({
               schedule: schedule,
               date: date,
               time: time,
+              tappedAtUtc: note.tappedAtUtc,
               existingIntake: existingIntake,
             ),
           );
@@ -399,6 +403,7 @@ Future<bool> _skip(
       MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(row)),
   ]);
   if (schedule.scheduling is AsNeededSchedule ||
+      schedule.scheduling.hasSlots && history.hasUnnamedOn(date) ||
       history.isLogged(date, time) ||
       history.doseAt(date, time)?.skipped != null) {
     return false;

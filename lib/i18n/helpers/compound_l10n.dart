@@ -69,6 +69,11 @@ extension MoleculeAmountL10n on Molecule {
       ? activeCompoundFor(this)?.effectiveDisplayUnit ?? DoseUnit.mg
       : null;
 
+  DoseUnit unitFor({DoseUnit? typed}) => typed != null &&
+          convertibleUnitsFor(normalizedName, massUnit).contains(typed)
+      ? typed
+      : displayDoseUnit() ?? DoseUnit.mg;
+
   String localizedDisplayUnit(
     DosingBasis basis, {
     DoseUnit? unit,

@@ -161,6 +161,24 @@ void main() {
 
         expect(provider.getTakenIntakesDescForSchedule(3), isEmpty);
       });
+
+      test('is newest first, and changing it changes nothing', () async {
+        for (final day in [2, 5, 3]) {
+          repo.insert(aMedicationIntake(
+            scheduleId: 100,
+            takenDateTime: DateTime.utc(2026, 6, day),
+          ));
+        }
+        await provider.fetchIntakes();
+        List<int> days() => [
+              for (final it in provider.getTakenIntakesDescForSchedule(100))
+                it.takenDateTime!.day,
+            ];
+
+        expect(days(), [5, 3, 2]);
+        provider.getTakenIntakesDescForSchedule(100).clear();
+        expect(days(), [5, 3, 2]);
+      });
     });
 
     group('getLastIntakeDateFromList', () {

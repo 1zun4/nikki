@@ -321,6 +321,26 @@ void main() {
       expect(merged.synonyms, contains('Colecalciferol'));
     });
 
+    test('an ingredient of a tablet is in use', () async {
+      final store = CompoundStore(await AppDatabase.getInstance().database);
+      await store.load();
+      await store.save(Compound(name: 'Lutein', rawUnit: 'mg'));
+      expect(await store.isInUse('lutein'), isFalse);
+
+      await store.save(Compound(
+        name: 'Eye tablet',
+        rawUnit: 'pieces',
+        parts: [
+          CompoundPart(
+            compound: 'lutein',
+            amount: Decimal.fromInt(10),
+            rawUnit: 'mg',
+          ),
+        ],
+      ));
+      expect(await store.isInUse('lutein'), isTrue);
+    });
+
     test('isInUse queries database across all persons in the household',
         () async {
       final db = await AppDatabase.getInstance().database;

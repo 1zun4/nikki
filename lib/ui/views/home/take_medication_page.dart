@@ -65,7 +65,7 @@ class TakeMedicationPage extends StatefulWidget {
   final MedicationSchedule schedule;
   final TimeOfDay? scheduledTime;
   final Date? scheduledDate;
-  final DateTime? takenAt;
+  final DateTime? takenDateTime;
   final bool isExtra;
   final String? existingIntakeNotice;
 
@@ -73,7 +73,7 @@ class TakeMedicationPage extends StatefulWidget {
     this.schedule, {
     this.scheduledTime,
     this.scheduledDate,
-    this.takenAt,
+    this.takenDateTime,
     this.isExtra = false,
     this.existingIntakeNotice,
   });
@@ -125,7 +125,8 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
 
-  bool get _isMeasured => !_regimen.state.reminderOnly;
+  bool get _isMeasured =>
+      !_regimen.ruleOn(widget.scheduledDate ?? _takenDate.toDate).reminderOnly;
 
   bool get _isFormValid => !_isMeasured || _takenDoseError == null;
 
@@ -158,8 +159,8 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
         widget.schedule.administrationRoute == AdministrationRoute.injection;
 
     final item = _selectedSupplyItem;
-    final vial = item is MedicationSupplyItem ? item : null;
-    final split = _split(supplyItemProvider);
+    final vial = _isMeasured && item is MedicationSupplyItem ? item : null;
+    final split = vial == null ? null : _split(supplyItemProvider);
     final syringe = vial == null || !isInjection ? null : _syringeOf(vial);
     if (!await _confirmsLateDose(supplyItemProvider, vial, split) ||
         !mounted ||
@@ -186,7 +187,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       otherVials: {
         if (split != null) vial!.id: split.amounts.fromFirst,
       },
-      consumableItems: _selectedConsumables,
+      consumableItems: _isMeasured ? _selectedConsumables : const [],
       schedule: widget.schedule,
       placements: _selectedPlacements,
       deadSpace: isInjection ? _deadSpace : null,
@@ -524,7 +525,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   void initState() {
     super.initState();
     _displayUnit = widget.schedule.molecule.displayDoseUnit();
-    _takenDate = widget.takenAt ?? clock.now();
+    _takenDate = widget.takenDateTime?.toLocal() ?? clock.now();
     _regimen = context.regimenOf(widget.schedule);
     _due = _dueDose();
     _takenDose = _due.dose;
@@ -612,14 +613,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               ? () => _takeIntake(medicationIntakeProvider, supplyItemProvider,
                   preferencesService)
               : () {},
-          actions: [
-            if (_canSkip && context.readOrNull<ScheduleStateProvider>() != null)
-              TextButton(
-                key: const ValueKey('skipDose'),
-                onPressed: _skip,
-                child: Text(t.skipDose),
-              ),
-          ],
           fields: [
             if (_answerTile() case final tile?) tile,
             if (widget.existingIntakeNotice case final notice?)
@@ -642,6 +635,22 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                           ),
                     ),
                   ),
+                ),
+              ),
+            if (widget.scheduledDate case final date? when !_isAsNeeded)
+              FormInfoText(
+                infoText: t.plannedFor(
+                  date: context.doseDate(date, widget.scheduledTime),
+                ),
+              ),
+            if (_canSkip && context.readOrNull<ScheduleStateProvider>() != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: FilledButton.tonalIcon(
+                  key: const ValueKey('skipDose'),
+                  icon: const Icon(Symbols.skip_next_rounded),
+                  label: Text(t.skipDose),
+                  onPressed: _skip,
                 ),
               ),
             FormDateTimeField(

@@ -283,6 +283,36 @@ class WashoutSchedule extends DatedSchedule with WashoutScheduleMappable {
 extension DueDoses on SchedulingStrategy {
   bool get hasSlots => this is DailySchedule || this is DatedSchedule;
 
+  SchedulingStrategy get withoutAmounts => switch (this) {
+        final CycleSchedule cycle => cycle.copyWith(doses: [
+            for (final dose in cycle.doses) TimedDose(time: dose.time),
+          ]),
+        final BlocksSchedule blocks => blocks.copyWith(blocks: [
+            for (final block in blocks.blocks)
+              block.copyWith(doses: [
+                for (final dose in block.doses) TimedDose(time: dose.time),
+              ]),
+          ]),
+        _ => this,
+      };
+
+  List<TimedDose> get timedDoses => switch (this) {
+        DailySchedule(:final intakeTimes) => [
+            for (final time in intakeTimes) TimedDose(time: time),
+          ],
+        CycleSchedule(:final doses) => doses,
+        BlocksSchedule(:final blocks) => [
+            for (final block in blocks) ...block.doses,
+          ],
+        _ => const [],
+      };
+
+  bool get hasOwnAmounts => switch (this) {
+        TitrationSchedule() => true,
+        WashoutSchedule(:final scheduling) => scheduling.hasOwnAmounts,
+        _ => timedDoses.any((it) => it.dose != null),
+      };
+
   bool get isTitration => type == SchedulingType.titration;
 
   List<TimeOfDay> get slotTimes => switch (this) {
@@ -334,4 +364,10 @@ extension on MonthlySchedule {
         !date.isBefore(first) &&
         date.differenceInMonths(first) % intervalMonths == 0;
   }
+}
+
+/// @agent claude-opus-5-6
+extension TimedDoses on Iterable<TimedDose> {
+  List<TimedDose> get byTime =>
+      sortedBy<num>((it) => it.time.hour * 60 + it.time.minute);
 }

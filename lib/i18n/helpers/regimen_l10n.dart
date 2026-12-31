@@ -62,7 +62,8 @@ extension PhaseL10n on Phase {
         PhaseKind.weeksOn => t.weeksOnCount(count: length),
         PhaseKind.weeksOff => t.weeksOffCount(count: length),
         PhaseKind.step => [
-            schedule.molecule.localizedAmount(dose!, schedule.dosingBasis),
+            if (dose case final dose?)
+              schedule.molecule.localizedAmount(dose, schedule.dosingBasis),
             scheduling!.localizedFrequency,
           ].join(' • '),
       };

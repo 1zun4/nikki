@@ -6,11 +6,13 @@ import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
+import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
@@ -31,6 +33,8 @@ enum _Action {
 
   const _Action(this.icon, this.status);
 
+  bool get goesOn => this == resume || this == realign;
+
   String get label => switch (this) {
         pause => t.pauseSchedule,
         resume => t.resumeSchedule,
@@ -46,6 +50,14 @@ enum _Action {
         bringBack => t.bringBackScheduleDescription,
         realign => t.realignScheduleDescription,
       };
+}
+
+/// @agent claude-opus-5-6
+extension on Regimen {
+  ScheduleState stateFrom(Date startDate) =>
+      isOver || (state.endDate?.isBefore(startDate) ?? false)
+          ? state.copyWith(endDate: () => null)
+          : state;
 }
 
 /// @agent claude-opus-5-6
@@ -86,6 +98,7 @@ class RegimenActions extends StatelessWidget {
     await manager.change(
       regimen,
       schedule: regimen.schedule.copyWith(startDate: answer.startDate),
+      state: action.goesOn ? regimen.stateFrom(answer.startDate) : null,
       status: action.status,
       reason: answer.reason,
       symptoms: answer.symptoms,
@@ -124,16 +137,65 @@ class RegimenActions extends StatelessWidget {
               for (final (index, change)
                   in regimen.changes.indexed.toList().reversed)
                 TappableListTile(
+                  key: ValueKey('change_$index'),
                   title:
                       '${change.date.format(format)}: ${_whatHappened(index)}',
-                  subtitle: switch ([change.reason, change.symptoms].nonNulls) {
+                  subtitle: switch ([
+                    _before(index, format),
+                    change.reason,
+                    change.symptoms,
+                  ].nonNulls) {
                     final notes when notes.isNotEmpty => notes.join('\n'),
                     _ => null,
                   },
+                  trailing: const Icon(Symbols.edit_rounded),
+                  onTap: () => _editNotes(context, change),
                 ),
             ],
           ),
       ],
+    );
+  }
+
+  Future<void> _editNotes(BuildContext context, ScheduleChange change) async {
+    final states = context.read<ScheduleStateProvider>();
+    final notes = await showDialog<_Notes>(
+      context: context,
+      builder: (_) => _NotesDialog(change),
+    );
+    if (notes == null) return;
+    await states.setNotes(
+      change,
+      reason: notes.reason,
+      symptoms: notes.symptoms,
+    );
+  }
+
+  String? _before(int index, DateFormat format) {
+    final rule = regimen.changes[index].oldRule;
+    final next = index + 1 < regimen.changes.length
+        ? regimen.changes[index + 1].oldRule
+        : regimen.currentRule;
+    if (rule == next) return null;
+    final schedule = regimen.schedule;
+    final amount = schedule.localizedDose(
+      (time: null, dose: rule.dose, draw: rule.draw),
+    );
+    return t.ruleBefore(
+      rule: [
+        if (amount != null &&
+            !rule.reminderOnly &&
+            !rule.scheduling.hasOwnAmounts)
+          amount,
+        if (rule.draw != next.draw)
+          if (rule.draw case final draw?) t.drawAmount(draw: draw),
+        if (rule.reminderOnly) t.reminderOnly,
+        schedule.copyWith(scheduling: rule.scheduling).localizedFrequency,
+        if (rule.startDate != next.startDate)
+          t.fromDate(date: rule.startDate.format(format)),
+        if (rule.endDate != next.endDate)
+          if (rule.endDate case final end?) t.endsOn(date: end.format(format)),
+      ].join(' • '),
     );
   }
 
@@ -151,7 +213,88 @@ class RegimenActions extends StatelessWidget {
 }
 
 /// @agent claude-opus-5-6
+typedef _Notes = ({String? reason, String? symptoms});
+
+/// @agent claude-opus-5-6
 typedef _Answer = ({Date startDate, String? reason, String? symptoms});
+
+/// @agent claude-opus-5-6
+class _NoteControllers {
+  final reason = TextEditingController();
+  final symptoms = TextEditingController();
+
+  _Notes get entered => (reason: _text(reason), symptoms: _text(symptoms));
+
+  String? _text(TextEditingController controller) =>
+      switch (controller.text.trim()) { '' => null, final text => text };
+
+  List<Widget> get fields => [
+        FormTextField(
+          controller: reason,
+          label: t.reason,
+          fieldKey: const ValueKey('changeReason'),
+          onChanged: () {},
+          inputType: TextInputType.text,
+        ),
+        FormTextField(
+          controller: symptoms,
+          label: t.symptoms,
+          fieldKey: const ValueKey('changeSymptoms'),
+          onChanged: () {},
+          inputType: TextInputType.text,
+        ),
+      ];
+
+  void dispose() {
+    reason.dispose();
+    symptoms.dispose();
+  }
+}
+
+/// @agent claude-opus-5-6
+class _NotesDialog extends StatefulWidget {
+  final ScheduleChange change;
+
+  const _NotesDialog(this.change);
+
+  @override
+  State<_NotesDialog> createState() => _NotesDialogState();
+}
+
+/// @agent claude-opus-5-6
+class _NotesDialogState extends State<_NotesDialog> {
+  late final _notes = _NoteControllers()
+    ..reason.text = widget.change.reason ?? ''
+    ..symptoms.text = widget.change.symptoms ?? '';
+
+  @override
+  void dispose() {
+    _notes.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        scrollable: true,
+        title: Text(widget.change.date
+            .format(DateFormat.yMMMd(context.intlLanguageTag))),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: _notes.fields,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(t.cancel),
+          ),
+          TextButton(
+            key: const ValueKey('saveNotes'),
+            onPressed: () => Navigator.of(context).pop(_notes.entered),
+            child: Text(t.save),
+          ),
+        ],
+      );
+}
 
 /// @agent claude-opus-5-6
 class _ActionDialog extends StatefulWidget {
@@ -166,20 +309,16 @@ class _ActionDialog extends StatefulWidget {
 
 /// @agent claude-opus-5-6
 class _ActionDialogState extends State<_ActionDialog> {
-  final _reasonController = TextEditingController();
-  final _symptomsController = TextEditingController();
+  final _notes = _NoteControllers();
   late Date _startDate =
       _isRealigning ? Date.today() : widget.regimen.schedule.startDate;
 
   bool get _isRealigning => widget.action == _Action.realign;
 
-  String? _entered(TextEditingController controller) =>
-      switch (controller.text.trim()) { '' => null, final text => text };
-
   String? _nextDose() {
     final resumed = Regimen(
       widget.regimen.schedule.copyWith(startDate: _startDate),
-      state: widget.regimen.state,
+      state: widget.regimen.stateFrom(_startDate),
     );
     final date = resumed.nextDateFrom(Date.today());
     if (date == null) return null;
@@ -195,14 +334,14 @@ class _ActionDialogState extends State<_ActionDialog> {
 
   @override
   void dispose() {
-    _reasonController.dispose();
-    _symptomsController.dispose();
+    _notes.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final showsNext = _isRealigning || widget.action == _Action.resume;
+    final goesOn = widget.action.goesOn;
+    final endDate = widget.regimen.state.endDate;
     return AlertDialog(
       scrollable: true,
       title: Text(widget.action.label),
@@ -217,26 +356,25 @@ class _ActionDialogState extends State<_ActionDialog> {
               label: t.startDate,
               onChanged: (date) => setState(() => _startDate = date),
             ),
-          if (showsNext)
+          if (goesOn &&
+              endDate != null &&
+              widget.regimen.stateFrom(_startDate).endDate == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                t.endDateDropped(
+                  date:
+                      endDate.format(DateFormat.yMMMd(context.intlLanguageTag)),
+                ),
+              ),
+            ),
+          if (goesOn)
             if (_nextDose() case final next?)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(next),
               ),
-          FormTextField(
-            controller: _reasonController,
-            label: t.reason,
-            fieldKey: const ValueKey('changeReason'),
-            onChanged: () {},
-            inputType: TextInputType.text,
-          ),
-          FormTextField(
-            controller: _symptomsController,
-            label: t.symptoms,
-            fieldKey: const ValueKey('changeSymptoms'),
-            onChanged: () {},
-            inputType: TextInputType.text,
-          ),
+          ..._notes.fields,
         ],
       ),
       actions: [
@@ -248,8 +386,8 @@ class _ActionDialogState extends State<_ActionDialog> {
           key: const ValueKey('confirmChange'),
           onPressed: () => Navigator.of(context).pop((
             startDate: _startDate,
-            reason: _entered(_reasonController),
-            symptoms: _entered(_symptomsController),
+            reason: _notes.entered.reason,
+            symptoms: _notes.entered.symptoms,
           )),
           child: Text(widget.action.label),
         ),

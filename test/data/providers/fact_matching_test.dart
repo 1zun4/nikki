@@ -390,6 +390,37 @@ void main() {
       expect([isShown(7, paused), isShown(8, paused)], [true, false]);
     });
 
+    test('counts the days before a change by the rule they had', () {
+      final before = aMedicationSchedule(
+        startDate: Date(year: 2026, month: 5, day: 1),
+        scheduling:
+            const DailySchedule(intakeTimes: [TimeOfDay(hour: 8, minute: 0)]),
+      ).copyWith(molecule: const Molecule(name: 'biotin', massUnit: 'mg'));
+      final regimen = Regimen(
+        before.copyWith(
+          startDate: Date(year: 2026, month: 6, day: 12),
+          scheduling: const WeeklySchedule(daysOfWeek: [7]),
+        ),
+        changes: [
+          ScheduleChange(
+            before: before,
+            dateTime: DateTime(2026, 6, 12, 8),
+            status: RegimenStatus.active,
+          ),
+        ],
+      );
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 12, 9),
+          schedules: [regimen.schedule],
+          compoundFor: (_) => null,
+          regimenOf: (_) => regimen,
+        ),
+        isNotEmpty,
+      );
+    });
+
     test('counts a dose after midnight and interval, monthly and dynamic days',
         () {
       bool isShown(

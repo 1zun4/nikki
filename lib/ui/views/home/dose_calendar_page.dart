@@ -63,15 +63,12 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
           context.historyOf(schedule),
     ];
     final today = Date.today();
-    final inTwoMonths = today.addMonths(2);
     final lastDay =
         _firstOf(today).addMonths(3).subtract(const Duration(days: 1));
-    final horizon = inTwoMonths.isAfter(lastDay) ? lastDay : inTwoMonths;
     final nextMonth = _month.addMonths(1);
     final end = nextMonth.subtract(const Duration(days: 1));
     final all = [
-      for (final history in histories)
-        ...history.between(_month, end.isAfter(horizon) ? horizon : end),
+      for (final history in histories) ...history.between(_month, end),
     ].sortedBy((it) => it.dateTime);
     final shown =
         all.where((it) => _state == null || it.state == _state).toList();
@@ -95,7 +92,7 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
                   M3EToggleButtonGroup(
                     key: const ValueKey('calendarMode'),
                     type: M3EButtonGroupType.connected,
-                    size: M3EButtonSize.xs,
+                    size: M3EButtonSize.md,
                     selectedIndex: _isList ? 1 : 0,
                     onSelectedIndexChanged: (index) {
                       if (index != null) setState(() => _isList = index == 1);
@@ -164,7 +161,7 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
                         key: const ValueKey('nextMonth'),
                         tooltip: t.nextMonth,
                         icon: const Icon(Symbols.chevron_right_rounded),
-                        onPressed: nextMonth.isAfter(horizon)
+                        onPressed: nextMonth.isAfter(lastDay)
                             ? null
                             : () => _showMonth(nextMonth),
                       ),
@@ -321,6 +318,7 @@ class _DayCell extends StatelessWidget {
       selected: isSelected,
       label: context.doseDay(date, doses),
       excludeSemantics: true,
+      onTap: onTap,
       child: InkWell(
         key: ValueKey('day_${date.month}_${date.day}'),
         borderRadius: BorderRadius.circular(16),
