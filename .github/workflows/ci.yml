@@ -85,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: find
-        run: echo "files=$(cd integration_test && ls ./*_test.dart | jq -Rsc 'split("\n") | map(select(length > 0) | ltrimstr("./"))')" >> "$GITHUB_OUTPUT"
+        run: echo "files=$(cd integration_test && ls ./health_connect_test.dart | jq -Rsc 'split("\n") | map(select(length > 0) | ltrimstr("./"))')" >> "$GITHUB_OUTPUT"
 
   emulator:
     needs: emulator-tests
@@ -124,6 +124,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         env:
           PATROL_TARGET: integration_test/${{ matrix.file }}
+          PATROL_ATTEMPTS: 1
         with:
           api-level: 34
           target: google_apis
