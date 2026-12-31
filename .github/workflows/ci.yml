@@ -139,12 +139,11 @@ jobs:
             adb shell locksettings set-disabled true
             adb shell input keyevent 224
             adb shell wm dismiss-keyguard
-            bash scripts/run_patrol_e2e.sh || { mkdir -p evidence; adb exec-out screencap -p > evidence/screen.png; adb shell dumpsys window > evidence/windows.txt; adb logcat -d -b main,system,crash,events > evidence/logcat.txt; exit 1; }
+            bash scripts/run_patrol_e2e.sh
       - uses: actions/upload-artifact@v7
-        if: failure()
+        if: always()
         with:
           name: ${{ matrix.file }}
-          path: |
-            evidence
-            build/app/outputs/androidTest-results
+          path: evidence
+          if-no-files-found: ignore
           retention-days: 7
