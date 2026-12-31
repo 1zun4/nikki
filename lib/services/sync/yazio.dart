@@ -100,7 +100,13 @@ class Yazio implements LinkedApp {
       final weighed = weights[day] ?? const [];
       return SyncedDay(
         day,
-        kinds: {...answered, if (diary != null) MeasurementKind.water},
+        kinds: {
+          ...answered,
+          if (diary != null) MeasurementKind.water,
+        }.difference({
+          if (diary == null && totals[MeasurementKind.energy] == null)
+            ..._eatenKinds,
+        }),
         measurements: [
           ...weighed,
           for (final MapEntry(key: kind, :value) in {

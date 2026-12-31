@@ -166,6 +166,22 @@ void main() {
     expect(await meals('2026-06-02'), hasLength(3));
   });
 
+  test('a day imported from a file keeps what YAZIO no longer lists', () async {
+    await db.insert('nikki_measurements', {
+      'id': 1,
+      'time': '2026-05-20T12:00:00.000',
+      'kind': 'energy',
+      'value': 1700.0,
+      'unit': 'kcal',
+      'source': 'yazio',
+      'key': '2026-05-20/energy',
+    });
+    fake.moved.add({'date': '2026-05-20', 'steps': 5000, 'energy': 200});
+    await sync(await signedIn());
+    expect(await measured('2026-05-20'),
+        {'energy': 1700, 'steps': 5000, 'active_energy': 200});
+  });
+
   test('water drunk after the last look at a day is caught the day after',
       () async {
     final tokens = await signedIn();
