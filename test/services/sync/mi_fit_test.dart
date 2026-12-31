@@ -202,14 +202,21 @@ void main() {
   });
 
   test('a known weigh-in keeps its day when the phone travels', () async {
-    final time = DateTime(2026, 6, 2, 7);
-    fake.weighIns = [weighIn(time, 74.4)];
+    fake.weighIns = [
+      weighIn(DateTime(2026, 6, 2, 7), 74.4),
+      weighIn(DateTime(2026, 5, 30, 7), 75),
+    ];
     final tokens = await signedIn();
     await sync(tokens);
-    await db.update('nikki_measurements', {'time': '2026-06-01T22:00:00.000'});
-    await db.delete('nikki_imported_rows');
+    await db.update('nikki_measurements', {'time': '2026-06-01T22:00:00.000'},
+        where: 'value = 74.4');
+    await db.update('nikki_imported_rows', {'key': '2026-06-01'},
+        where: "key = '2026-06-02'");
     await sync(tokens);
-    expect(await stored(), [('2026-06-01 22:00', 'weight', 74.4)]);
+    expect(await stored(), [
+      ('2026-05-30 07:00', 'weight', 75),
+      ('2026-06-01 22:00', 'weight', 74.4),
+    ]);
   });
 
   test('the values belong to the owner, whoever is selected', () async {
@@ -258,7 +265,7 @@ void main() {
     ('<html>', 200, SyncProblem.nonsense),
     ('[]', 200, SyncProblem.nonsense),
     ('{"items":{}}', 200, SyncProblem.nonsense),
-    ('{"items":"${'x' * 11000000}"}', 200, SyncProblem.nonsense),
+    ('{"items":[],"more":"${'x' * 11000000}"}', 200, SyncProblem.nonsense),
     ('', 500, SyncProblem.failed),
     ('', 429, SyncProblem.busy),
   ]) {

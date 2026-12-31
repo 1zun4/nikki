@@ -1837,6 +1837,124 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Nutrients'
   String get nutrients => 'Nutrients';
 
+  /// en: 'Mi Fit and YAZIO'
+  String get linkedApps => 'Mi Fit and YAZIO';
+
+  /// en: 'Weigh-ins, meals, water and steps'
+  String get linkedAppsDescription => 'Weigh-ins, meals, water and steps';
+
+  /// en: 'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.'
+  String get linkedAppsUnofficial =>
+      'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.';
+
+  /// en: 'Weight and body values from your Xiaomi scale'
+  String get miFitDescription =>
+      'Weight and body values from your Xiaomi scale';
+
+  /// en: 'Meals, water, steps, weight and your calorie goal'
+  String get yazioDescription =>
+      'Meals, water, steps, weight and your calorie goal';
+
+  /// en: 'Signed in as'
+  String get signedInAs => 'Signed in as';
+
+  /// en: 'Sync now'
+  String get syncNow => 'Sync now';
+
+  /// en: 'Not synced yet'
+  String get neverSynced => 'Not synced yet';
+
+  /// en: 'Last sync {date}'
+  String lastSynced({required Object date}) => 'Last sync ${date}';
+
+  /// en: 'Day {done} of {total}'
+  String syncProgress({required Object done, required Object total}) =>
+      'Day ${done} of ${total}';
+
+  /// en: '{app} can't be reached. Check your connection.'
+  String syncUnreachable({required Object app}) =>
+      '${app} can\'t be reached. Check your connection.';
+
+  /// en: '{app} got too many requests. Try again in a few hours.'
+  String syncBusy({required Object app}) =>
+      '${app} got too many requests. Try again in a few hours.';
+
+  /// en: '{app} did not accept this address or password.'
+  String syncWrongPassword({required Object app}) =>
+      '${app} did not accept this address or password.';
+
+  /// en: 'Xiaomi asks for a check that Nikki can't show. Sign in once at account.xiaomi.com in your browser, then try again here.'
+  String get syncNeedsBrowser =>
+      'Xiaomi asks for a check that Nikki can\'t show. Sign in once at account.xiaomi.com in your browser, then try again here.';
+
+  /// en: '{app} no longer accepts this sign-in. Sign in again.'
+  String syncSignedOut({required Object app}) =>
+      '${app} no longer accepts this sign-in. Sign in again.';
+
+  /// en: '{app} sent something Nikki can't read. What is in your diary stays.'
+  String syncNonsense({required Object app}) =>
+      '${app} sent something Nikki can\'t read. What is in your diary stays.';
+
+  /// en: '{app} did not answer as expected. Try again later.'
+  String syncFailed({required Object app}) =>
+      '${app} did not answer as expected. Try again later.';
+
+  /// en: 'This phone could not save it. Check the free space.'
+  String get syncNotStored =>
+      'This phone could not save it. Check the free space.';
+
+  /// en: 'This phone can't read the saved sign-in any more. Sign in again, your diary is still here.'
+  String get syncUnreadable =>
+      'This phone can\'t read the saved sign-in any more. Sign in again, your diary is still here.';
+
+  /// en: 'Sign in to {app}'
+  String signInToApp({required Object app}) => 'Sign in to ${app}';
+
+  /// en: 'Email address'
+  String get emailAddress => 'Email address';
+
+  /// en: 'Email address, phone number or Xiaomi ID'
+  String get xiaomiUser => 'Email address, phone number or Xiaomi ID';
+
+  /// en: 'Password'
+  String get password => 'Password';
+
+  /// en: 'Your password goes to {app} once and is not saved. The sign-in stays on this phone and is in no backup.'
+  String passwordUsedOnce({required Object app}) =>
+      'Your password goes to ${app} once and is not saved. The sign-in stays on this phone and is in no backup.';
+
+  /// en: 'Enter code'
+  String get enterCode => 'Enter code';
+
+  /// en: 'Code'
+  String get code => 'Code';
+
+  /// en: 'Xiaomi sent you a code.'
+  String get codeSent => 'Xiaomi sent you a code.';
+
+  /// en: 'Xiaomi sent a code to {target}.'
+  String codeSentTo({required Object target}) =>
+      'Xiaomi sent a code to ${target}.';
+
+  /// en: 'This code was not right'
+  String get wrongCode => 'This code was not right';
+
+  /// en: 'Sign out of {app}?'
+  String signOutOfApp({required Object app}) => 'Sign out of ${app}?';
+
+  /// en: 'What {app} brought into your diary can stay or go too. Values you typed or corrected yourself always stay.'
+  String signOutOfAppQuestion({required Object app}) =>
+      'What ${app} brought into your diary can stay or go too. Values you typed or corrected yourself always stay.';
+
+  /// en: 'Keep data'
+  String get keepAppData => 'Keep data';
+
+  /// en: 'Delete data'
+  String get deleteAppData => 'Delete data';
+
+  /// en: 'Signing out did not work. Try again.'
+  String get signOutFailed => 'Signing out did not work. Try again.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2060,6 +2178,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '1 line could not be read: ${lines}',
         other: '${count} lines could not be read: ${lines}',
+      );
+
+  /// en: '(one) {{count} value made no sense and was left out} (other) {{count} values made no sense and were left out}'
+  String syncLeftOut({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} value made no sense and was left out',
+        other: '${count} values made no sense and were left out',
+      );
+
+  /// en: '(one) {{count} day could not be read and stays as it was} (other) {{count} days could not be read and stay as they were}'
+  String syncSkippedDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} day could not be read and stays as it was',
+        other: '${count} days could not be read and stay as they were',
       );
 }
 
@@ -2752,6 +2886,55 @@ extension on Translations {
           'meals' => 'Meals',
           'meal' => 'Meal',
           'nutrients' => 'Nutrients',
+          'linkedApps' => 'Mi Fit and YAZIO',
+          'linkedAppsDescription' => 'Weigh-ins, meals, water and steps',
+          'linkedAppsUnofficial' =>
+            'Neither app offers this access officially. It can stop working at any time, and your diary stays as it is.',
+          'miFitDescription' => 'Weight and body values from your Xiaomi scale',
+          'yazioDescription' =>
+            'Meals, water, steps, weight and your calorie goal',
+          'signedInAs' => 'Signed in as',
+          'syncNow' => 'Sync now',
+          'neverSynced' => 'Not synced yet',
+          'lastSynced' => ({required Object date}) => 'Last sync ${date}',
+          'syncProgress' => ({required Object done, required Object total}) =>
+              'Day ${done} of ${total}',
+          'syncUnreachable' => ({required Object app}) =>
+              '${app} can\'t be reached. Check your connection.',
+          'syncBusy' => ({required Object app}) =>
+              '${app} got too many requests. Try again in a few hours.',
+          'syncWrongPassword' => ({required Object app}) =>
+              '${app} did not accept this address or password.',
+          'syncNeedsBrowser' =>
+            'Xiaomi asks for a check that Nikki can\'t show. Sign in once at account.xiaomi.com in your browser, then try again here.',
+          'syncSignedOut' => ({required Object app}) =>
+              '${app} no longer accepts this sign-in. Sign in again.',
+          'syncNonsense' => ({required Object app}) =>
+              '${app} sent something Nikki can\'t read. What is in your diary stays.',
+          'syncFailed' => ({required Object app}) =>
+              '${app} did not answer as expected. Try again later.',
+          'syncNotStored' =>
+            'This phone could not save it. Check the free space.',
+          'syncUnreadable' =>
+            'This phone can\'t read the saved sign-in any more. Sign in again, your diary is still here.',
+          'signInToApp' => ({required Object app}) => 'Sign in to ${app}',
+          'emailAddress' => 'Email address',
+          'xiaomiUser' => 'Email address, phone number or Xiaomi ID',
+          'password' => 'Password',
+          'passwordUsedOnce' => ({required Object app}) =>
+              'Your password goes to ${app} once and is not saved. The sign-in stays on this phone and is in no backup.',
+          'enterCode' => 'Enter code',
+          'code' => 'Code',
+          'codeSent' => 'Xiaomi sent you a code.',
+          'codeSentTo' => ({required Object target}) =>
+              'Xiaomi sent a code to ${target}.',
+          'wrongCode' => 'This code was not right',
+          'signOutOfApp' => ({required Object app}) => 'Sign out of ${app}?',
+          'signOutOfAppQuestion' => ({required Object app}) =>
+              'What ${app} brought into your diary can stay or go too. Values you typed or corrected yourself always stay.',
+          'keepAppData' => 'Keep data',
+          'deleteAppData' => 'Delete data',
+          'signOutFailed' => 'Signing out did not work. Try again.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -2921,6 +3104,18 @@ extension on Translations {
                 count,
                 one: '1 line could not be read: ${lines}',
                 other: '${count} lines could not be read: ${lines}',
+              ),
+          'syncLeftOut' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} value made no sense and was left out',
+                other: '${count} values made no sense and were left out',
+              ),
+          'syncSkippedDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} day could not be read and stays as it was',
+                other: '${count} days could not be read and stay as they were',
               ),
           _ => null,
         };

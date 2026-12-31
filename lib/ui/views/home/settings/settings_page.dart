@@ -23,6 +23,7 @@ import 'package:mona/ui/views/home/settings/application_sites_page.dart';
 import 'package:mona/ui/views/home/settings/data/data_management.dart';
 import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/views/home/settings/language_page.dart';
+import 'package:mona/ui/views/home/settings/linked_apps/linked_apps_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
 import 'package:mona/ui/views/home/settings/theme_page.dart';
@@ -201,6 +202,16 @@ class _SettingsPageState extends State<SettingsPage>
                 onTap: () {
                   Navigator.of(context).push(MaterialPageRoute<void>(
                       builder: (context) => UnitsPage()));
+                },
+              ),
+              TappableListTile(
+                key: const ValueKey('settingsLinkedAppsTile'),
+                title: t.linkedApps,
+                subtitle: t.linkedAppsDescription,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (context) => const LinkedAppsPage()));
                 },
               ),
               TappableListTile(

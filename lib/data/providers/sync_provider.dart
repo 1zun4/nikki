@@ -1,0 +1,235 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:clock/clock.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/secure_storage.dart';
+import 'package:mona/services/sync/linked_app.dart';
+import 'package:mona/services/sync/mi_fit.dart';
+import 'package:mona/services/sync/synced_days.dart';
+import 'package:mona/services/sync/yazio.dart';
+
+const _pause = Duration(hours: 4);
+
+/// @agent claude-opus-5-6
+class AppLink {
+  final LinkedApp app;
+  String? _user;
+  Map<String, String>? _tokens;
+  DateTime? _lastSync;
+  DateTime? _lastTry;
+  SyncProblem? _problem;
+  SyncReport? _report;
+  ({int done, int total})? _progress;
+  bool _isUnreadable = false;
+  Future<void>? _running;
+  SyncedDays? _days;
+
+  AppLink._(this.app);
+
+  String? get user => _user;
+
+  bool get isSignedIn => _tokens != null;
+
+  bool get isUnreadable => _isUnreadable;
+
+  bool get isRunning => _running != null;
+
+  DateTime? get lastSync => _lastSync;
+
+  SyncProblem? get problem => _problem;
+
+  SyncReport? get report => _report;
+
+  ({int done, int total})? get progress => _progress;
+
+  bool get needsSignIn => _isUnreadable || _problem == SyncProblem.signedOut;
+
+  bool get _isDue {
+    final last = _lastTry;
+    final now = clock.now();
+    return last == null || last.isAfter(now) || now.difference(last) >= _pause;
+  }
+
+  void _read(Map<String, Object?> saved) {
+    _tokens = Map<String, String>.from(saved['tokens'] as Map);
+    _user = saved['user'] as String;
+    _lastSync = DateTime.tryParse('${saved['lastSync']}');
+    _lastTry = DateTime.tryParse('${saved['lastTry']}');
+  }
+
+  void _clear() {
+    _user = _tokens = _lastSync = _lastTry = null;
+    _problem = _report = null;
+    _isUnreadable = false;
+  }
+
+  String _toJson() => jsonEncode({
+        'user': _user,
+        'tokens': _tokens,
+        'lastSync': _lastSync?.toIso8601String(),
+        'lastTry': _lastTry?.toIso8601String(),
+      });
+}
+
+/// @agent claude-opus-5-6
+class SyncProvider extends ChangeNotifier with WidgetsBindingObserver {
+  final FlutterSecureStorage _storage;
+  final Future<void> Function() _onStored;
+  final List<AppLink> links;
+  late final Future<void> _loaded = _load();
+  bool _isLoading = true;
+  bool _isDisposed = false;
+
+  SyncProvider({
+    required Future<void> Function() onStored,
+    FlutterSecureStorage storage = secureStorage,
+    List<LinkedApp>? apps,
+  })  : _onStored = onStored,
+        _storage = storage,
+        links = [
+          for (final app in apps ?? [MiFit(), Yazio()]) AppLink._(app),
+        ] {
+    WidgetsBinding.instance.addObserver(this);
+    syncIfDue();
+  }
+
+  bool get isLoading => _isLoading;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) syncIfDue();
+  }
+
+  Future<void> syncIfDue() async {
+    await _loaded;
+    await Future.wait([
+      for (final link in links)
+        if (link._isDue && !link.needsSignIn) sync(link),
+    ]);
+  }
+
+  Future<void> syncAll() async {
+    await _loaded;
+    await Future.wait(links.map(sync));
+  }
+
+  Future<void> sync(AppLink link) {
+    if (!link.isSignedIn) return Future.value();
+    return link._running ??= _sync(link).whenComplete(() {
+      link._running = null;
+      _notify();
+    });
+  }
+
+  Future<bool> signIn(AppLink link, String user, String password,
+      {required AskCode askCode}) async {
+    final tokens = await link.app.signIn(user, password, askCode: askCode);
+    if (tokens == null) return false;
+    final days = await _daysOf(link);
+    if (link._user != user) await days.forget(withData: false);
+    final wasUnreadable = link._isUnreadable;
+    link
+      .._clear()
+      .._user = user
+      .._tokens = tokens;
+    try {
+      if (wasUnreadable) await _storage.delete(key: link.app.id);
+      await _save(link);
+    } on Object {
+      link._clear();
+      link._isUnreadable = wasUnreadable;
+      _notify();
+      throw SyncProblem.notStored;
+    }
+    _notify();
+    unawaited(sync(link));
+    return true;
+  }
+
+  Future<void> signOut(AppLink link, {required bool withData}) async {
+    link._days?.stop();
+    await link._running;
+    await _storage.delete(key: link.app.id);
+    await (await _daysOf(link)).forget(withData: withData);
+    link._clear();
+    await _onStored();
+    _notify();
+  }
+
+  Future<void> _load() async {
+    for (final link in links) {
+      try {
+        final saved = await _storage.read(key: link.app.id);
+        if (saved != null) {
+          link._read(jsonDecode(saved) as Map<String, Object?>);
+        }
+      } on Object {
+        link._clear();
+        link._isUnreadable = true;
+      }
+    }
+    _isLoading = false;
+    _notify();
+  }
+
+  Future<void> _sync(AppLink link) async {
+    link._problem = link._report = null;
+    _notify();
+    try {
+      final days = link._days = await _daysOf(link);
+      final tokens = Tokens(link._tokens!, save: (renewed) async {
+        link._tokens = renewed;
+        await _save(link);
+      });
+      link._report =
+          await link.app.sync(tokens, days, onProgress: (done, total) {
+        link._progress = (done: done, total: total);
+        _notify();
+      });
+      link._lastSync = clock.now();
+    } on SyncProblem catch (problem) {
+      link._problem = problem;
+    } on Object {
+      link._problem = SyncProblem.failed;
+    }
+    link._progress = null;
+    if (link._problem != SyncProblem.unreachable &&
+        link._problem != SyncProblem.signedOut) {
+      link._lastTry = clock.now();
+    }
+    try {
+      await _save(link);
+    } on SyncProblem catch (problem) {
+      link._problem ??= problem;
+    }
+    if (!_isDisposed) await _onStored();
+  }
+
+  Future<SyncedDays> _daysOf(AppLink link) async =>
+      SyncedDays(await AppDatabase.getInstance().database, link.app.source);
+
+  Future<void> _save(AppLink link) async {
+    try {
+      await _storage.write(key: link.app.id, value: link._toJson());
+    } on Object {
+      throw SyncProblem.notStored;
+    }
+  }
+
+  void _notify() {
+    if (!_isDisposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    for (final link in links) {
+      link._days?.stop();
+    }
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+}

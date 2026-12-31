@@ -25,6 +25,7 @@ import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/data/providers/sync_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/services/backup_service.dart';
@@ -69,6 +70,11 @@ void main() async {
                 IntakeTimeProvider(context.read<MedicationScheduleProvider>())),
         ChangeNotifierProvider(create: (_) => BloodTestProvider()),
         ChangeNotifierProvider(create: (_) => MeasurementProvider()),
+        ChangeNotifierProvider(
+            lazy: false,
+            create: (context) => SyncProvider(
+                onStored:
+                    context.read<MeasurementProvider>().fetchMeasurements)),
         ChangeNotifierProvider(create: (_) => FactProvider()),
         ChangeNotifierProvider(create: (_) => TodayProvider()),
         ChangeNotifierProvider.value(value: preferencesService),

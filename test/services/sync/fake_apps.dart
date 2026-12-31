@@ -4,6 +4,7 @@ import 'dart:io';
 /// @agent claude-opus-5-6
 class FakeApps {
   final HttpServer _server;
+  final Uri address;
   final asked = <String>[];
   final sentCookies = <String, String?>{};
 
@@ -32,14 +33,13 @@ class FakeApps {
   final broken = <String, (int, List<int>)>{};
   Future<void> Function(String path)? onRequest;
 
-  FakeApps._(this._server) {
+  FakeApps._(this._server)
+      : address = Uri.parse('http://127.0.0.1:${_server.port}') {
     _server.listen(_handle);
   }
 
   static Future<FakeApps> start() async =>
       FakeApps._(await HttpServer.bind(InternetAddress.loopbackIPv4, 0));
-
-  Uri get address => Uri.parse('http://127.0.0.1:${_server.port}');
 
   Future<void> stop() => _server.close(force: true);
 

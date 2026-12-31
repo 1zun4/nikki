@@ -1261,6 +1261,92 @@ class TranslationsDe extends Translations
   @override
   String get nutrients => 'Nährstoffe';
   @override
+  String get linkedApps => 'Mi Fit und YAZIO';
+  @override
+  String get linkedAppsDescription =>
+      'Wiegungen, Mahlzeiten, Wasser und Schritte';
+  @override
+  String get linkedAppsUnofficial =>
+      'Keine der beiden Apps bietet diesen Zugang offiziell an. Er kann jederzeit ausfallen, dein Tagebuch bleibt dann, wie es ist.';
+  @override
+  String get miFitDescription =>
+      'Gewicht und Körperwerte von deiner Xiaomi-Waage';
+  @override
+  String get yazioDescription =>
+      'Mahlzeiten, Wasser, Schritte, Gewicht und dein Kalorienziel';
+  @override
+  String get signedInAs => 'Angemeldet als';
+  @override
+  String get syncNow => 'Jetzt abgleichen';
+  @override
+  String get neverSynced => 'Noch nicht abgeglichen';
+  @override
+  String lastSynced({required Object date}) => 'Zuletzt abgeglichen: ${date}';
+  @override
+  String syncProgress({required Object done, required Object total}) =>
+      'Tag ${done} von ${total}';
+  @override
+  String syncUnreachable({required Object app}) =>
+      '${app} ist nicht erreichbar. Prüfe deine Verbindung.';
+  @override
+  String syncBusy({required Object app}) =>
+      '${app} hat zu viele Anfragen bekommen. Versuch es in ein paar Stunden wieder.';
+  @override
+  String syncWrongPassword({required Object app}) =>
+      '${app} hat diese Adresse oder dieses Passwort nicht angenommen.';
+  @override
+  String get syncNeedsBrowser =>
+      'Xiaomi verlangt eine Prüfung, die Nikki nicht zeigen kann. Melde dich einmal im Browser auf account.xiaomi.com an und versuch es dann hier wieder.';
+  @override
+  String syncSignedOut({required Object app}) =>
+      '${app} nimmt diese Anmeldung nicht mehr an. Melde dich wieder an.';
+  @override
+  String syncNonsense({required Object app}) =>
+      '${app} hat etwas geschickt, das Nikki nicht lesen kann. Was in deinem Tagebuch steht, bleibt.';
+  @override
+  String syncFailed({required Object app}) =>
+      '${app} hat nicht wie erwartet geantwortet. Versuch es später wieder.';
+  @override
+  String get syncNotStored =>
+      'Dieses Handy konnte es nicht speichern. Prüfe den freien Speicher.';
+  @override
+  String get syncUnreadable =>
+      'Dieses Handy kann die gespeicherte Anmeldung nicht mehr lesen. Melde dich wieder an, dein Tagebuch ist noch da.';
+  @override
+  String signInToApp({required Object app}) => 'Bei ${app} anmelden';
+  @override
+  String get emailAddress => 'E-Mail-Adresse';
+  @override
+  String get xiaomiUser => 'E-Mail-Adresse, Telefonnummer oder Xiaomi-ID';
+  @override
+  String get password => 'Passwort';
+  @override
+  String passwordUsedOnce({required Object app}) =>
+      'Dein Passwort geht einmal an ${app} und wird nicht gespeichert. Die Anmeldung bleibt auf diesem Handy und steht in keinem Backup.';
+  @override
+  String get enterCode => 'Code eingeben';
+  @override
+  String get code => 'Code';
+  @override
+  String get codeSent => 'Xiaomi hat dir einen Code geschickt.';
+  @override
+  String codeSentTo({required Object target}) =>
+      'Xiaomi hat einen Code an ${target} geschickt.';
+  @override
+  String get wrongCode => 'Dieser Code war nicht richtig';
+  @override
+  String signOutOfApp({required Object app}) => 'Bei ${app} abmelden?';
+  @override
+  String signOutOfAppQuestion({required Object app}) =>
+      'Was ${app} in dein Tagebuch gebracht hat, kann bleiben oder mit verschwinden. Werte, die du selbst eingetippt oder korrigiert hast, bleiben immer.';
+  @override
+  String get keepAppData => 'Daten behalten';
+  @override
+  String get deleteAppData => 'Daten löschen';
+  @override
+  String get signOutFailed =>
+      'Das Abmelden hat nicht geklappt. Versuch es noch einmal.';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1456,6 +1542,20 @@ class TranslationsDe extends Translations
         count,
         one: '1 Zeile konnte nicht gelesen werden: ${lines}',
         other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
+      );
+  @override
+  String syncLeftOut({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Wert ergab keinen Sinn und wurde weggelassen',
+        other: '${count} Werte ergaben keinen Sinn und wurden weggelassen',
+      );
+  @override
+  String syncSkippedDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag war nicht lesbar und bleibt, wie er war',
+        other: '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
       );
 }
 
@@ -2150,6 +2250,59 @@ extension on TranslationsDe {
           'meals' => 'Mahlzeiten',
           'meal' => 'Mahlzeit',
           'nutrients' => 'Nährstoffe',
+          'linkedApps' => 'Mi Fit und YAZIO',
+          'linkedAppsDescription' =>
+            'Wiegungen, Mahlzeiten, Wasser und Schritte',
+          'linkedAppsUnofficial' =>
+            'Keine der beiden Apps bietet diesen Zugang offiziell an. Er kann jederzeit ausfallen, dein Tagebuch bleibt dann, wie es ist.',
+          'miFitDescription' =>
+            'Gewicht und Körperwerte von deiner Xiaomi-Waage',
+          'yazioDescription' =>
+            'Mahlzeiten, Wasser, Schritte, Gewicht und dein Kalorienziel',
+          'signedInAs' => 'Angemeldet als',
+          'syncNow' => 'Jetzt abgleichen',
+          'neverSynced' => 'Noch nicht abgeglichen',
+          'lastSynced' => ({required Object date}) =>
+              'Zuletzt abgeglichen: ${date}',
+          'syncProgress' => ({required Object done, required Object total}) =>
+              'Tag ${done} von ${total}',
+          'syncUnreachable' => ({required Object app}) =>
+              '${app} ist nicht erreichbar. Prüfe deine Verbindung.',
+          'syncBusy' => ({required Object app}) =>
+              '${app} hat zu viele Anfragen bekommen. Versuch es in ein paar Stunden wieder.',
+          'syncWrongPassword' => ({required Object app}) =>
+              '${app} hat diese Adresse oder dieses Passwort nicht angenommen.',
+          'syncNeedsBrowser' =>
+            'Xiaomi verlangt eine Prüfung, die Nikki nicht zeigen kann. Melde dich einmal im Browser auf account.xiaomi.com an und versuch es dann hier wieder.',
+          'syncSignedOut' => ({required Object app}) =>
+              '${app} nimmt diese Anmeldung nicht mehr an. Melde dich wieder an.',
+          'syncNonsense' => ({required Object app}) =>
+              '${app} hat etwas geschickt, das Nikki nicht lesen kann. Was in deinem Tagebuch steht, bleibt.',
+          'syncFailed' => ({required Object app}) =>
+              '${app} hat nicht wie erwartet geantwortet. Versuch es später wieder.',
+          'syncNotStored' =>
+            'Dieses Handy konnte es nicht speichern. Prüfe den freien Speicher.',
+          'syncUnreadable' =>
+            'Dieses Handy kann die gespeicherte Anmeldung nicht mehr lesen. Melde dich wieder an, dein Tagebuch ist noch da.',
+          'signInToApp' => ({required Object app}) => 'Bei ${app} anmelden',
+          'emailAddress' => 'E-Mail-Adresse',
+          'xiaomiUser' => 'E-Mail-Adresse, Telefonnummer oder Xiaomi-ID',
+          'password' => 'Passwort',
+          'passwordUsedOnce' => ({required Object app}) =>
+              'Dein Passwort geht einmal an ${app} und wird nicht gespeichert. Die Anmeldung bleibt auf diesem Handy und steht in keinem Backup.',
+          'enterCode' => 'Code eingeben',
+          'code' => 'Code',
+          'codeSent' => 'Xiaomi hat dir einen Code geschickt.',
+          'codeSentTo' => ({required Object target}) =>
+              'Xiaomi hat einen Code an ${target} geschickt.',
+          'wrongCode' => 'Dieser Code war nicht richtig',
+          'signOutOfApp' => ({required Object app}) => 'Bei ${app} abmelden?',
+          'signOutOfAppQuestion' => ({required Object app}) =>
+              'Was ${app} in dein Tagebuch gebracht hat, kann bleiben oder mit verschwinden. Werte, die du selbst eingetippt oder korrigiert hast, bleiben immer.',
+          'keepAppData' => 'Daten behalten',
+          'deleteAppData' => 'Daten löschen',
+          'signOutFailed' =>
+            'Das Abmelden hat nicht geklappt. Versuch es noch einmal.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2319,6 +2472,20 @@ extension on TranslationsDe {
                 count,
                 one: '1 Zeile konnte nicht gelesen werden: ${lines}',
                 other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
+              ),
+          'syncLeftOut' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Wert ergab keinen Sinn und wurde weggelassen',
+                other:
+                    '${count} Werte ergaben keinen Sinn und wurden weggelassen',
+              ),
+          'syncSkippedDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag war nicht lesbar und bleibt, wie er war',
+                other:
+                    '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
               ),
           _ => null,
         };

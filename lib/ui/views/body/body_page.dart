@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/body_calculator.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
+import 'package:mona/data/providers/sync_provider.dart';
+import 'package:mona/i18n/helpers/sync_problem_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/overview.dart';
 import 'package:mona/ui/views/body/progress.dart';
+import 'package:mona/ui/views/body/sync_notice.dart';
 import 'package:mona/ui/views/body/tape.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:provider/provider.dart';
@@ -20,11 +23,27 @@ class BodyPage extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _BodyPageState extends State<BodyPage> {
   int _sectionIndex = 0;
 
+  Future<void> _sync() async {
+    final provider = context.read<SyncProvider>();
+    await provider.syncAll();
+    final problem = [
+      for (final link in provider.links)
+        if (link.localizedProblem case final problem?) problem,
+    ].join('\n');
+    if (problem.isEmpty || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(problem)));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final hasLinkedApp = context.select(
+      (SyncProvider p) => p.links.any((link) => link.isSignedIn),
+    );
     final (isLoading, measurements) = context.select(
       (MeasurementProvider p) => (p.isLoading, p.measurements),
     );
@@ -78,30 +97,43 @@ class _BodyPageState extends State<BodyPage> {
             ),
           ),
           Expanded(
-            child: SingleChildScrollView(
-              key: ValueKey('bodySectionScroll_$_sectionIndex'),
-              padding: pagePadding,
-              child: switch (_sectionIndex) {
-                0 => BodyOverviewSection(
-                    report: report,
-                    weightUnit: weightUnit,
-                    lengthUnit: lengthUnit,
-                    heightCm: heightCm,
-                    onOpenTape: () => setState(() => _sectionIndex = 1),
-                  ),
-                1 => BodyTapeSection(
-                    report: report,
-                    measurements: measurements,
-                    lengthUnit: lengthUnit,
-                    navyFormula: navy,
-                    onNavyFormulaChanged:
-                        context.read<PreferencesService>().setNavyFormula,
-                  ),
-                _ => BodyProgressSection(
-                    report: report,
-                    weightUnit: weightUnit,
-                  ),
-              },
+            child: RefreshIndicator(
+              notificationPredicate: (notification) =>
+                  hasLinkedApp && notification.depth == 0,
+              onRefresh: _sync,
+              child: SingleChildScrollView(
+                key: ValueKey('bodySectionScroll_$_sectionIndex'),
+                physics:
+                    hasLinkedApp ? const AlwaysScrollableScrollPhysics() : null,
+                padding: pagePadding,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SyncNotice(),
+                    switch (_sectionIndex) {
+                      0 => BodyOverviewSection(
+                          report: report,
+                          weightUnit: weightUnit,
+                          lengthUnit: lengthUnit,
+                          heightCm: heightCm,
+                          onOpenTape: () => setState(() => _sectionIndex = 1),
+                        ),
+                      1 => BodyTapeSection(
+                          report: report,
+                          measurements: measurements,
+                          lengthUnit: lengthUnit,
+                          navyFormula: navy,
+                          onNavyFormulaChanged:
+                              context.read<PreferencesService>().setNavyFormula,
+                        ),
+                      _ => BodyProgressSection(
+                          report: report,
+                          weightUnit: weightUnit,
+                        ),
+                    },
+                  ],
+                ),
+              ),
             ),
           ),
         ],

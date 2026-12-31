@@ -16,6 +16,7 @@ import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/data/providers/sync_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
@@ -90,6 +91,8 @@ void main() {
           ChangeNotifierProvider<MeasurementProvider>.value(
               value: measurements),
           ChangeNotifierProvider<FactProvider>.value(value: facts),
+          ChangeNotifierProvider(
+              create: (_) => SyncProvider(onStored: () async {}, apps: [])),
         ],
         child: MaterialApp(
           locale: locale,
@@ -720,6 +723,42 @@ void main() {
     ));
     await settle(tester);
     expect(find.textContaining('lb · in'), findsOneWidget);
+  });
+
+  testWidgets('a corrected value of the scale becomes one typed by hand',
+      (tester) async {
+    await resetDb(tester);
+    final weighed = Measurement(
+      time: DateTime(2026, 6, 2, 7),
+      kind: MeasurementKind.weight,
+      value: 174.4,
+      unit: 'kg',
+      source: 'scale',
+      key: '1/weight',
+    );
+    await tester.runAsync(() => measurements.addAll([
+          weighed,
+          Measurement(
+            time: DateTime(2026, 6, 2, 12),
+            kind: MeasurementKind.energy,
+            value: 1800,
+            unit: 'kcal',
+            source: 'yazio',
+          ),
+        ]));
+    await tester.pumpWidget(wrap(const MeasurementsPage()));
+    await settle(tester);
+    expect(find.textContaining('Mi Fit'), findsOneWidget);
+    expect(find.textContaining('kcal'), findsNothing);
+
+    await pushPage(tester, NewWeightPage(existing: weighed));
+    await tester.enterText(find.byKey(const ValueKey('weightField')), '74.4');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('saveWeightButton')));
+    await settle(tester);
+    final corrected = measurements.measurements.single;
+    expect((corrected.id, corrected.value, corrected.source),
+        (weighed.id, 74.4, 'manual'));
   });
 
   testWidgets(
