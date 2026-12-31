@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/fact.dart';
 
@@ -57,6 +58,48 @@ void main() {
 
     expect(() => FactTopicMapper.fromMap(entry), rejected);
   });
+
+  test('knows what a fact is about', () {
+    final entry = topic(source());
+    entry['facts'][0]
+      ..['compounds'] = ['iron']
+      ..['alongside'] = ['calcium']
+      ..['aspect'] = 'taking';
+    final fact = FactTopicMapper.fromMap(entry).facts.single;
+
+    expect(fact.compounds, ['iron']);
+    expect(fact.alongside, ['calcium']);
+    expect(fact.aspect, FactAspect.taking);
+  });
+
+  for (final (name, about) in [
+    (
+      'a capital letter',
+      {
+        'compounds': ['Iron'],
+      }
+    ),
+    (
+      'a space around it',
+      {
+        'compounds': ['iron '],
+      }
+    ),
+    (
+      'no compound beside what it is taken with',
+      {
+        'alongside': ['calcium'],
+      }
+    ),
+    ('an unknown aspect', {'aspect': 'benefit'}),
+  ]) {
+    test('refuses a fact with $name', () {
+      final entry = topic(source());
+      (entry['facts'][0] as Map<String, dynamic>).addAll(about);
+
+      expect(() => FactTopicMapper.fromMap(entry), rejected);
+    });
+  }
 
   for (final language in ['en', 'de']) {
     test('refuses a statement that is missing in $language', () {
@@ -176,7 +219,15 @@ void main() {
           final factMap = fact as Map<String, dynamic>;
           _expectOnlyKeys(
               factMap,
-              const {'id', 'text', 'sources', 'disagreeing'},
+              const {
+                'id',
+                'compounds',
+                'alongside',
+                'aspect',
+                'text',
+                'sources',
+                'disagreeing',
+              },
               '${file.path} ${factMap['id']}');
           _checkStatementKeys(factMap, '${file.path} ${factMap['id']}');
           for (final other
@@ -210,13 +261,29 @@ void main() {
       }
     });
 
+    test('matches number words without matching bare "one" or adjacent numbers',
+        () {
+      expect(_quotedNumbers('one of three meal groups'), isNot(contains(1)));
+      expect(_quotedNumbers('after one year'), contains(1));
+      expect(_quotedNumbers('in 2020 100 adults'), [2020, 100]);
+      expect(_quotedNumbers('31 968 patients'), [31968]);
+    });
+
     test('every number stands in a quote', () {
       for (final Statement(:text, :sources) in statements) {
         final quoted = {
           for (final source in sources) ..._quotedNumbers(source.quote),
         };
-        expect(_numbers(text.en).toSet().difference(quoted), isEmpty,
-            reason: text.en);
+        final shares = {
+          for (final source in sources) ..._quotedSharesAsPercent(source.quote),
+        };
+        final missing = {
+          for (final (:value, :isPercent) in _textNumbers(text.en))
+            if (!quoted.contains(value) &&
+                !(isPercent && shares.contains(value)))
+              value,
+        };
+        expect(missing, isEmpty, reason: text.en);
         for (final FactSource(:who, :quote) in sources) {
           expect(
               _numbers(who?.en ?? '')
@@ -227,6 +294,28 @@ void main() {
         }
       }
     });
+
+    test('no text is longer than 330 characters', () {
+      for (final Statement(:text) in statements) {
+        expect(text.en.length, lessThanOrEqualTo(330), reason: text.en);
+        expect(text.de.length, lessThanOrEqualTo(330), reason: text.de);
+      }
+    });
+  });
+
+  test('number matching ignores compound words, one and subscript 2', () {
+    expect(_quotedNumbers('One group had forty-five two-by-two CO₂'), isEmpty);
+    expect(_quotedNumbers('Fourteen adults, eight-hour and 120 643 patients'),
+        [14, 8, 120643]);
+  });
+
+  test('a share in a quote carries only its percentage in text', () {
+    expect(
+        _quotedSharesAsPercent('0.042 and 0.452 and 1.5 and 0.0'), {4.2, 45.2});
+    expect(_textNumbers('4.2% of 0.25 g'), [
+      (value: 4.2, isPercent: true),
+      (value: 0.25, isPercent: false),
+    ]);
   });
 }
 
@@ -267,21 +356,55 @@ void _expectOnlyKeys(
 }
 
 const _words = {
-  'two': 2,
+  'seventy-three': 73,
+  'thirty-seven': 37,
+  'twenty-eight': 28,
+  'eight-hour': 8,
+  'sixty-two': 62,
+  'fourteen': 14,
+  'one year': 1,
+  'sixteen': 16,
+  'fifteen': 15,
+  'twelve': 12,
   'three': 3,
+  'seven': 7,
+  'eight': 8,
+  'fifty': 50,
   'four': 4,
   'five': 5,
-  'eight': 8,
-  'sixty-two': 62,
+  'nine': 9,
+  'two': 2,
+  'six': 6,
+  'ten': 10,
 };
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
-    .replaceAllMapped(RegExp('\\b(${_words.keys.join('|')})\\b'),
+    .replaceAllMapped(RegExp('(?<![a-z-])(${_words.keys.join('|')})(?![a-z-])'),
         (match) => '${_words[match[0]]}')
+    .replaceAll('·', '.')
+    .replaceAllMapped(RegExp(r'(?<=\b\d{1,3})\s(?=\d{3}\b)'), (_) => '')
     .replaceAll('₃', '3'));
+
+/// @agent gemini-4-neon
+Set<num> _quotedSharesAsPercent(String quote) => {
+      for (final match in RegExp(r'(?<![\d.])0\.(\d+)(?!\d)').allMatches(quote))
+        if (Decimal.parse(match[0]!) > Decimal.zero)
+          num.parse(
+              (Decimal.parse(match[0]!) * Decimal.fromInt(100)).toString()),
+    };
+
+/// @agent gemini-4-neon
+List<({num value, bool isPercent})> _textNumbers(String text) =>
+    RegExp(r'(\d+(?:[.,]\d+)*)(%?)')
+        .allMatches(text)
+        .map((match) => (
+              value: num.parse(match[1]!.replaceAll(',', '')),
+              isPercent: match[2] == '%',
+            ))
+        .toList();
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon

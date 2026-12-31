@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Multivitamins",
+    "de": "Multivitamine"
+  },
+  "facts": [
+    {
+      "id": "multivitamin_meal_b12_folate",
+      "compounds": [
+        "multivitamin"
+      ],
+      "text": {
+        "en": "From two multivitamins for pregnancy, 30% and 33% more vitamin B12 was absorbed on an empty stomach than after a meal, and 117% and 57% more folate.",
+        "de": "Aus zwei Multivitaminpräparaten für die Schwangerschaft wurden nüchtern 30 % und 33 % mehr Vitamin B12 aufgenommen als nach einer Mahlzeit, und 117 % und 57 % mehr Folat."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "30 pregnant women",
+            "de": "30 Schwangere"
+          },
+          "pmid": "11041441",
+          "doi": "10.1055/s-2000-9420",
+          "quote": "bioavailability of B12 and folate, fasting and postprandially, was measured in 30 pregnant women for two prenatal multivitamin/multimineral supplements […] There was 30% greater B12 absorption for Stuartnatal Plus (371 +/- 56 vs. 285 +/- 34 pmol) and 33% for Materna (315 +/- 34 vs. 236 +/- 4 pmol, p < or = 0.05). Similarly, there was 117% greater folate absorption fasting for Stuartnatal Plus (163 +/- 15 vs. 75 +/- 15 nmol, p < or = 0.001) and 57% greater absorption for Materna (207 +/- 21 vs. 132 +/- 13 nmol, p < or = 0.01).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

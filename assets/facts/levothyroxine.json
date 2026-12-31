@@ -1,0 +1,105 @@
+{
+  "title": {
+    "en": "Levothyroxine",
+    "de": "Levothyroxin"
+  },
+  "facts": [
+    {
+      "id": "levothyroxine_iron",
+      "compounds": [
+        "levothyroxine"
+      ],
+      "alongside": [
+        "iron"
+      ],
+      "text": {
+        "en": "Iron can bind the thyroid medicine levothyroxine; its US label names a gap of at least 4 hours. When people took both together for 12 weeks, TSH rose from 1.6 to 5.4 mU/L.",
+        "de": "Eisen kann das Schilddrüsenmittel Levothyroxin binden; die US-Fachinformation nennt mindestens 4 Stunden Abstand. Als Menschen beides 12 Wochen lang zusammen einnahmen, stieg TSH von 1,6 auf 5,4 mU/L."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Synthroid (USA)",
+          "setId": "1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+          "quote": "Phosphate Binders (e.g., calcium carbonate, ferrous sulfate, sevelamer, lanthanum) Phosphate binders may bind to levothyroxine. Administer SYNTHROID at least 4 hours apart from these agents.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "14 people with an underactive thyroid",
+            "de": "14 Menschen mit Schilddrüsenunterfunktion"
+          },
+          "pmid": "1443969",
+          "doi": "10.7326/0003-4819-117-12-1010",
+          "quote": "Fourteen patients with established primary hypothyroidism on stable thyroxine replacement. […] ingest simultaneously, a 300-mg ferrous sulfate tablet and their usual thyroxine dose every day for 12 weeks. […] After 12 weeks of ferrous sulfate ingestion with thyroxine, the mean level of serum thyrotropin (thyroid stimulating hormone, TSH) rose from 1.6 +/- 0.4 to 5.4 +/- 2.8 mU/L (P < 0.01)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine_calcium",
+      "compounds": [
+        "levothyroxine"
+      ],
+      "alongside": [
+        "calcium"
+      ],
+      "text": {
+        "en": "Calcium carbonate can bind the thyroid medicine levothyroxine; its US label names a gap of at least 4 hours. TSH was 3.33 mU/L when calcium was taken within 2 hours after it, and 2.16 mU/L with 6 to 8 hours between them.",
+        "de": "Calciumcarbonat kann das Schilddrüsenmittel Levothyroxin binden; die US-Fachinformation nennt mindestens 4 Stunden Abstand. TSH lag bei 3,33 mU/L, wenn Calcium innerhalb von 2 Stunden danach genommen wurde, und bei 2,16 mU/L mit 6 bis 8 Stunden dazwischen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Synthroid (USA)",
+          "setId": "1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+          "quote": "Phosphate Binders (e.g., calcium carbonate, ferrous sulfate, sevelamer, lanthanum) Phosphate binders may bind to levothyroxine. Administer SYNTHROID at least 4 hours apart from these agents.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "50 women after menopause",
+            "de": "50 Frauen nach den Wechseljahren"
+          },
+          "pmid": "30368654",
+          "doi": "10.1007/s12020-018-1798-7",
+          "quote": "L-thyroxine malabsorption caused by calcium carbonate […] Fifty postmenopausal hypothyroid L-thyroxine-treated women […] took calcium supplemaentation within 2 h after L-thyroxine taking (setting 2) […] postponing calcium intake 6-8 h after L-thyroxine (setting 3). […] TSH levels were 3.33 ± 1.93 mU/L versus 1.93 ± 0.51 or 2.16 ± 0.54 comparing setting 2 with setting 1 or 3 (P < 0.001, both).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine_magnesium",
+      "compounds": [
+        "levothyroxine"
+      ],
+      "alongside": [
+        "magnesium"
+      ],
+      "text": {
+        "en": "Taken together with magnesium aspartate, 12% less levothyroxine reached the blood. With magnesium citrate the difference was not significant.",
+        "de": "Zusammen mit Magnesiumaspartat gelangten 12 % weniger Levothyroxin ins Blut. Mit Magnesiumcitrat war der Unterschied nicht signifikant."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "15 healthy adults",
+            "de": "15 gesunde Erwachsene"
+          },
+          "pmid": "41221788",
+          "doi": "10.1111/cts.70409",
+          "quote": "conducted in 15 healthy, euthyroid adults. […] Coadministration of magnesium aspartate significantly reduced thyroxine AUC by 12% (geometric mean ratio, GMR = 0.88, 95% CI 0.81-0.95, p = 0.002) and coadministration of magnesium citrate reduced thyroxine AUC non-significantly by 7% compared with levothyroxine alone (GMR = 0.93, 95% CI 0.86-1.01, p = 0.076).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

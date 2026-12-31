@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/i18n/helpers/fact_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
@@ -12,8 +13,6 @@ import 'package:provider/provider.dart';
 void main() {
   tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
   Future<void> show(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 24000);
-    addTearDown(tester.view.reset);
     addTearDown(rootBundle.clear);
     await tester.pumpWidget(ChangeNotifierProvider(
       create: (_) => FactProvider(),
@@ -37,19 +36,36 @@ void main() {
 
     final provider =
         tester.element(find.byType(FactsPage)).read<FactProvider>();
+    final ordered = matchingFactTopics(provider.topics, '');
+    final titles = [for (final topic in ordered) topic.title.localized];
+    final list = tester.widget<ListView>(find.byType(ListView));
+
+    expect(list.childrenDelegate.estimatedChildCount, ordered.length);
     expect(
-      facts(tester),
+      [
+        for (final topic in ordered)
+          for (final fact in topic.facts) fact.id,
+      ],
       unorderedEquals([
         for (final topic in provider.topics)
           for (final fact in topic.facts) fact.id,
       ]),
     );
-    expect(tester.getTopLeft(find.text('Biotin and blood tests')).dy,
-        lessThan(tester.getTopLeft(find.text('Vitamin D3')).dy));
+    expect(titles.indexOf('Biotin and blood tests'),
+        lessThan(titles.indexOf('Vitamin D3')));
+    expect(find.text(ordered.first.title.localized), findsOneWidget);
+    expect(facts(tester), contains(ordered.first.facts.first.id));
   });
 
   testWidgets('finds facts by words, topic and source', (tester) async {
     await show(tester);
+
+    final provider =
+        tester.element(find.byType(FactsPage)).read<FactProvider>();
+    List<String> matchedIds(String query) => [
+          for (final topic in matchingFactTopics(provider.topics, query))
+            for (final fact in topic.facts) fact.id,
+        ];
 
     await search(tester, 'coffee\u00a0IRON');
     expect(facts(tester), ['iron_coffee']);
@@ -60,10 +76,8 @@ void main() {
     await search(tester, 'Eisen');
     expect(facts(tester), contains('iron_coffee'));
 
-    await search(tester, 'μg');
-    final greekMu = facts(tester);
-    await search(tester, 'µg');
-    expect(facts(tester), unorderedEquals(greekMu));
+    final greekMu = matchedIds('μg');
+    expect(matchedIds('µg'), unorderedEquals(greekMu));
     expect(greekMu, containsAll(['iron_coffee', 'igf1_oral_estrogen']));
 
     await search(tester, 'tirzepatide');
@@ -73,8 +87,9 @@ void main() {
     await search(tester, '23427007');
     expect(facts(tester), ['vitamin_d3_fat_peak', 'vitamin_d3_fat_25_oh_d']);
 
-    await search(tester, '');
-    expect(facts(tester).length, greaterThan(10));
+    expect(matchedIds('BMI'),
+        containsAll(['bmi_who_classes', 'bmi_body_fat_accuracy']));
+    expect(matchedIds('').length, greaterThan(10));
   });
 
   testWidgets('finds English terms when the app speaks German', (tester) async {
@@ -106,9 +121,9 @@ void main() {
     await tester.pump();
     expect(find.textContaining('coffee decreased FIA by 54%'), findsOneWidget);
 
-    await search(tester, 'rolls');
+    await search(tester, '1984334');
 
-    expect(facts(tester), ['iron_calcium_rolls']);
-    expect(find.textContaining('126 human subjects'), findsNothing);
+    expect(facts(tester), ['iron_calcium_supplement']);
+    expect(find.textContaining('61 normal volunteer subjects'), findsNothing);
   });
 }

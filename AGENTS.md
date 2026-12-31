@@ -73,6 +73,7 @@ docker build -t nikki-server . && ./e2e.sh start <docker network> open
 - Every feature gets unit tests and an `integration_test/<feature>_test.dart` that drives the real app on an Android emulator. Run it before the PR.
 - Start an emulator with `-gpu swiftshader_indirect`; with `-gpu software` it dies at Flutter's first frame.
 - `flutter test` needs `TZ=Europe/Paris` for the clock change tests.
+- `TaskClosingRunner` closes the app after every emulator test. Without it, `pm clear` kills the process of the next test now and then, and that test is lost without a failure.
 
 ## Mona's releases
 

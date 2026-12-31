@@ -6,9 +6,13 @@
   "facts": [
     {
       "id": "tirzepatide_oral_medicines",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "warnings",
       "text": {
         "en": "Tirzepatide delays the emptying of the stomach and can change how medicines taken by mouth are absorbed. The delay is largest after the first dose and fades over time. After one dose of 5 mg, the peak of ethinyl estradiol from a contraceptive pill was 59% lower, and the total amount absorbed (AUC) 20% lower.",
-        "de": "Tirzepatid verzögert die Magenentleerung und kann verändern, wie Medikamente zum Schlucken aufgenommen werden. Nach der ersten Dosis ist die Verzögerung am größten, mit der Zeit lässt sie nach. Nach einer Dosis von 5 mg war der Höchstwert von Ethinylestradiol aus einer Verhütungspille um 59 % niedriger und die insgesamt aufgenommene Menge (AUC) um 20 %."
+        "de": "Tirzepatid verzögert die Magenentleerung und kann die Aufnahme geschluckter Medikamente verändern. Nach der ersten Dosis ist die Verzögerung am größten, mit der Zeit lässt sie nach. Nach einer Dosis von 5 mg war der Höchstwert von Ethinylestradiol aus einer Verhütungspille um 59 % niedriger und die Gesamtmenge (AUC) um 20 %."
       },
       "sources": [
         {
@@ -23,6 +27,10 @@
     },
     {
       "id": "tirzepatide_half_life",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "halfLife",
       "text": {
         "en": "In people with overweight or obesity, the half-life of tirzepatide is about 5 to 6 days.",
         "de": "Bei Menschen mit Übergewicht oder Adipositas beträgt die Halbwertszeit von Tirzepatid etwa 5 bis 6 Tage."

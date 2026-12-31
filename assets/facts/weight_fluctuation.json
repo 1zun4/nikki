@@ -1,0 +1,93 @@
+{
+  "title": {
+    "en": "Daily weight",
+    "de": "Gewicht von Tag zu Tag"
+  },
+  "facts": [
+    {
+      "id": "weight_day_to_day",
+      "text": {
+        "en": "From one day to the next, weight changed by 0.5 kg or more on 32% of the days, and by 1 kg or more on 6.2%.",
+        "de": "Von einem Tag zum nächsten änderte sich das Gewicht um 0,5 kg oder mehr an 32 % der Tage und um 1 kg oder mehr an 6,2 %."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "140 young soldiers",
+            "de": "140 junge Soldaten"
+          },
+          "pmid": "16431548",
+          "doi": "10.1080/03014467400000011",
+          "quote": "Body weight changes from day-to-day have been recorded in 140 young soldiers. A total of 2087 weight changes were examined, and 32% of these represented changes of 0.5 kg or more; on 6.2% of all occasions the change was 1.0 kg or more.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Over 68 days, 86.6% of the changes stayed within 0.5 kg and 98.2% within 1 kg.",
+            "de": "Über 68 Tage blieben 86,6 % der Änderungen innerhalb von 0,5 kg und 98,2 % innerhalb von 1 kg."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "28 young women",
+                "de": "28 junge Frauen"
+              },
+              "pmid": "14290861",
+              "doi": "10.1079/bjn19650022",
+              "quote": "over the 68-day period of observation. […] results for a total of 1459 fluctuations in the twenty-eight subjects […] Most of the fluctuations (86.6%) lay within the range ± 0.5 kg and almost all (98.2%) within ± 1.0 kg.",
+              "checkedBy": "hand",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weight_weekly_rhythm",
+      "text": {
+        "en": "Within a week, weight varied by 0.35%: up on the weekend, down on weekdays.",
+        "de": "Innerhalb einer Woche schwankte das Gewicht um 0,35 %: am Wochenende hinauf, an Werktagen hinunter."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,421 adults after losing weight",
+            "de": "1.421 Erwachsene nach einer Gewichtsabnahme"
+          },
+          "pmid": "32353079",
+          "doi": "10.1371/journal.pone.0232152",
+          "quote": "The NoHoW Project which was a pan-European weight loss maintenance trial. Three eligible groups were defined for weekly, holiday and seasonal analyses, resulting in inclusion of 1,421, 1,062 and 1,242 participants, respectively. […] Within-week fluctuations of 0.35% were observed, characterised by weekend weight gain and weekday reduction",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "weight_short_term_fat_free",
+      "text": {
+        "en": "When weight went up or down within 2 weeks, 84% of the change was not fat, but fat-free mass such as water.",
+        "de": "Wenn das Gewicht innerhalb von 2 Wochen stieg oder sank, waren 84 % der Änderung kein Fett, sondern fettfreie Masse wie Wasser."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "46 adults",
+            "de": "46 Erwachsene"
+          },
+          "pmid": "28676555",
+          "doi": "10.14814/phy2.13336",
+          "quote": "Changes in body weight and body composition were examined in a total of n = 46 adults for a period of 2-weeks. […] Cohort 1 (n = 24) Cohort 2 (n = 22) All participants (n = 46) […] Average change in body weight was associated with the change in TBW (P < 0.0001) in cohort 1 and the change in FFM (P = 0.0002) in cohort 2. A unit change in body weight was composed of 84% change in FFM in the combined dataset",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

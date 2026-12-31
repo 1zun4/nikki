@@ -1,0 +1,73 @@
+{
+  "title": {
+    "en": "Antibiotics",
+    "de": "Antibiotika"
+  },
+  "facts": [
+    {
+      "id": "antibiotics_minerals",
+      "compounds": [
+        "ciprofloxacin",
+        "doxycycline"
+      ],
+      "alongside": [
+        "calcium",
+        "iron",
+        "zinc",
+        "magnesium",
+        "multivitamin"
+      ],
+      "text": {
+        "en": "The US label of the antibiotic ciprofloxacin names a gap to calcium, iron, zinc and antacids with magnesium or aluminum: at least 2 hours before or 6 hours after them. Doxycycline is absorbed less well with iron and with antacids containing calcium, magnesium or aluminum.",
+        "de": "Die US-Fachinformation des Antibiotikums Ciprofloxacin nennt einen Abstand zu Calcium, Eisen, Zink und Magensäuremitteln mit Magnesium oder Aluminium: mindestens 2 Stunden davor oder 6 Stunden danach. Doxycyclin wird mit Eisen und mit calcium-, magnesium- oder aluminiumhaltigen Mitteln gegen Magensäure schlechter aufgenommen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Cipro (ciprofloxacin, USA)",
+          "setId": "888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0",
+          "quote": "Administer CIPRO at least 2 hours before or 6 hours after magnesium/aluminum antacids; […] or other products containing calcium, iron or zinc.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Acticlate (doxycycline, USA)",
+          "setId": "5e96d473-63dd-4446-88cf-eef2cd3339f0",
+          "quote": "Absorption of tetracyclines, including ACTICLATE and ACTICLATE CAP is impaired by antacids containing aluminum, calcium, or magnesium, bismuth subsalicylate, and iron-containing preparations.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "antibiotics_iron_multivitamin",
+      "compounds": [
+        "ciprofloxacin"
+      ],
+      "alongside": [
+        "iron",
+        "zinc",
+        "multivitamin"
+      ],
+      "text": {
+        "en": "Together with iron tablets or a multivitamin with zinc, less ciprofloxacin reached the blood: 5.4 and 11.3 µg·h/mL, instead of 14.5 and 15.7 without them.",
+        "de": "Zusammen mit Eisentabletten oder einem Multivitamin mit Zink gelangte weniger Ciprofloxacin ins Blut: 5,4 und 11,3 µg·h/mL, statt 14,5 und 15,7 ohne sie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "12 healthy men",
+            "de": "12 gesunde Männer"
+          },
+          "pmid": "2610494",
+          "doi": "10.1128/AAC.33.11.1841",
+          "quote": "Twelve healthy adult male volunteers participated in this four-way crossover study to investigate the effects of ferrous sulfate and multivitamins with zinc on the absorption of ciprofloxacin. […] Dose 1 was administered alone (regimen A). The subjects then received either a ferrous sulfate tablet (325 mg three times a day; regimen B) or a once-daily multivitamin with zinc (regimen C) […] dose 4 of ciprofloxacin was given (regimen D). […] areas under the concentration-time curve (AUCs) of ciprofloxacin for regimens A and D were not significantly different (14.5 +/- 2.3 versus 15.7 +/- 2.8 micrograms.h/ml, mean +/- standard deviation). The AUCs for regimen B (5.4 +/- 1.7 micrograms.h/ml) and regimen C (11.3 +/- 2.4 micrograms.h/ml) were significantly different from the AUCs for regimens A and D.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

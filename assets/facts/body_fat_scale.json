@@ -1,0 +1,62 @@
+{
+  "title": {
+    "en": "Body fat from a scale",
+    "de": "Körperfett von einer Waage"
+  },
+  "facts": [
+    {
+      "id": "bia_single_person",
+      "text": {
+        "en": "Many scales measure body fat with a weak current. In a test of 15 such devices, 14 of them for home use, they were off by -3.5 to 11.7 percentage points on average, depending on the device.",
+        "de": "Viele Waagen messen Körperfett mit einem schwachen Strom. In einem Test von 15 solchen Geräten, 14 davon für zu Hause, lagen sie je nach Gerät im Mittel um -3,5 bis 11,7 Prozentpunkte daneben."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "73 healthy adults",
+            "de": "73 gesunde Erwachsene"
+          },
+          "pmid": "36404739",
+          "doi": "10.1017/S0007114522003749",
+          "quote": "Seventy-three healthy participants aged 19-50 years were assessed by each of fifteen BIA devices, with resulting body fat percentage estimates compared with a 4C model […] The sample of devices included fourteen consumer-grade and one research-grade model […] constant error relative to the 4C model ranging from -3·5 (sd 4·1) % to 11·7 (sd 4·7) %",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bia_over_time",
+      "text": {
+        "en": "The change over 12 to 16 weeks was closer: off by -0.4 to 1.3 percentage points on average. Among women who lost weight, the average fitted a DXA scan, but for a single one the change in fat could differ by 3.7 to 4.6 kg.",
+        "de": "Die Veränderung über 12 bis 16 Wochen kam näher heran: im Mittel -0,4 bis 1,3 Prozentpunkte daneben. Bei Frauen, die abnahmen, passte der Durchschnitt zu einem DXA-Scan, bei einer einzelnen konnte die Veränderung des Fetts aber um 3,7 bis 4,6 kg abweichen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "37 of them measured again",
+            "de": "37 davon erneut gemessen"
+          },
+          "pmid": "36404739",
+          "doi": "10.1017/S0007114522003749",
+          "quote": "A subset of thirty-seven participants returned for a second visit 12-16 weeks later and were included in an analysis of longitudinal validity. […] For longitudinal validity, constant error ranged from -0·4 (sd 2·1) % to 1·3 (sd 2·7) %",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "105 women who lost weight",
+            "de": "105 Frauen, die abnahmen"
+          },
+          "pmid": "21236715",
+          "doi": "10.1016/j.diabet.2010.10.007",
+          "quote": "Estimates of changes in fat mass (FM) and fat-free mass (FFM) by BIA were compared with those by dual-energy X-ray absorptiometry (DXA) […] In obese women […] at week 10 (n=105) after a mean weight loss of -5.7 kg. […] For body-composition changes, although biases were generally non-significant, the limits of agreement were also wide (mean ± 3.7-4.6 kg).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

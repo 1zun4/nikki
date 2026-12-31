@@ -1,0 +1,139 @@
+{
+  "title": {
+    "en": "Calcium",
+    "de": "Calcium"
+  },
+  "facts": [
+    {
+      "id": "calcium_dose_limit",
+      "compounds": [
+        "calcium"
+      ],
+      "text": {
+        "en": "With a light breakfast, 36% of 300 mg of calcium was absorbed, and 28.4% of 1,000 mg.",
+        "de": "Mit einem leichten Frühstück wurden 36 % von 300 mg Calcium aufgenommen und 28,4 % von 1.000 mg."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "37 healthy adults",
+            "de": "37 gesunde Erwachsene"
+          },
+          "pmid": "10367025",
+          "doi": "10.1007/s001980050111",
+          "quote": "Absorbability of calcium from the carbonate and citrate salts was compared at 300 mg and 1000 mg calcium loads, ingested as part of a light breakfast meal. […] Subjects were 37 healthy adult men and women […] Mean tracer absorption (+/- SD) for both salts combined was 36.0% at the 300 mg load and 28.4% at the 1000 mg load.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "calcium_carbonate_citrate_meal",
+      "compounds": [
+        "calcium"
+      ],
+      "text": {
+        "en": "On an empty stomach, people without stomach acid absorbed 4.2% of the calcium from carbonate and 45.2% from citrate. With breakfast, they absorbed it from carbonate normally. In healthy people the two did not differ significantly.",
+        "de": "Nüchtern nahmen Menschen ohne Magensäure aus Carbonat 4,2 % des Calciums auf und aus Citrat 45,2 %. Mit Frühstück nahmen sie es auch aus Carbonat normal auf. Bei Gesunden unterschieden sich beide nicht signifikant."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "11 adults without stomach acid and 9 healthy adults",
+            "de": "11 Erwachsene ohne Magensäure und 9 gesunde Erwachsene"
+          },
+          "pmid": "4000241",
+          "doi": "10.1056/NEJM198507113130202",
+          "quote": "group of 11 fasting patients with achlorhydria and in 9 fasting normal subjects. […] Mean calcium absorption (+/- S.D.) in the patients with achlorhydria was 0.452 +/- 0.125 for citrate and 0.042 +/- 0.021 for carbonate (P less than 0.0001). Fractional calcium absorption in the normal subjects was 0.243 +/- 0.049 for citrate and 0.225 +/- 0.108 for carbonate (not significant). […] Administration of calcium carbonate as part of a normal breakfast resulted in completely normal absorption in the achlorhydric subjects.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A meta-analysis found that 20% more calcium was absorbed from citrate than from carbonate.",
+            "de": "Eine Metaanalyse fand, dass aus Citrat 20 % mehr Calcium aufgenommen wurde als aus Carbonat."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "who": {
+                "en": "184 people in 15 studies",
+                "de": "184 Menschen in 15 Studien"
+              },
+              "pmid": "11329115",
+              "doi": "10.1097/00045391-199911000-00005",
+              "quote": "whole set was comprised of 15 studies involving 184 subjects […] Calcium absorption from calcium citrate was consistently significantly higher than that from calcium carbonate by 20.0% in the whole set",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calcium_magnesium",
+      "compounds": [
+        "calcium"
+      ],
+      "alongside": [
+        "magnesium"
+      ],
+      "text": {
+        "en": "1,000 mg of extra calcium a day did not change how much magnesium girls absorbed. 826 mg of magnesium a day did not change how much calcium men absorbed.",
+        "de": "1.000 mg zusätzliches Calcium am Tag änderten nicht, wie viel Magnesium Mädchen aufnahmen. 826 mg Magnesium am Tag änderten nicht, wie viel Calcium Männer aufnahmen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "26 girls",
+            "de": "26 Mädchen"
+          },
+          "pmid": "8644692",
+          "doi": "10.1093/ajcn/63.6.950",
+          "quote": "effect of calcium intake on magnesium balance in 26 adolescent girls […] consume 1000 mg elemental Ca/d as calcium citrate malate or a placebo. Magnesium use did not differ between the low-calcium and high-calcium groups as measured by absorption",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 men",
+            "de": "5 Männer"
+          },
+          "pmid": "7836628",
+          "doi": "10.1080/07315724.1994.10718439",
+          "quote": "determined in five adult males […] The increased Mg intake of 826 mg did not affect intestinal Ca absorption",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "After weeks with 1,900 mg of calcium a day, less magnesium was absorbed in the lower part of the small intestine than after weeks with 200 mg.",
+            "de": "Nach Wochen mit 1.900 mg Calcium am Tag wurde im unteren Dünndarm weniger Magnesium aufgenommen als nach Wochen mit 200 mg."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "13 healthy adults",
+                "de": "13 gesunde Erwachsene"
+              },
+              "pmid": "7240409",
+              "doi": "10.1172/jci110194",
+              "quote": "after 4 or 8 wk of a high (1,900 mg/d) or a low (200 mg/d) calcium diet. […] 13 normal healthy volunteers […] ileal magnesium absorption was significantly less after 4 wk of a high calcium diet than after 4 wk of a low calcium diet (P < 0.05)",
+              "checkedBy": "hand",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

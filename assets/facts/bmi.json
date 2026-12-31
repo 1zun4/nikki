@@ -1,0 +1,46 @@
+{
+  "title": {
+    "en": "Body mass index",
+    "de": "Body-Mass-Index"
+  },
+  "facts": [
+    {
+      "id": "bmi_who_classes",
+      "text": {
+        "en": "BMI is the weight in kilograms divided by the height in metres squared. For adults the WHO calls 18.5 to 24.99 the normal range, 25 and more overweight and 30 and more obesity. BMI does not tell muscle from fat.",
+        "de": "Der BMI ist das Gewicht in Kilogramm geteilt durch die Größe in Metern zum Quadrat. Bei Erwachsenen nennt die WHO 18,5 bis 24,99 den Normalbereich, ab 25 Übergewicht und ab 30 Adipositas. Muskeln von Fett unterscheidet der BMI nicht."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WHO (TRS 894)",
+          "pmid": "11234459",
+          "quote": "It is defined as the weight in kilograms divided by the square of the height in metres (kg/m²). […] Obesity is classified as a BMI ≥30.0. […] Normal range 18.50-24.99 […] Overweight: ≥25.00 […] BMI does not distinguish between weight associated with muscle and weight associated with fat.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "bmi_body_fat_accuracy",
+      "text": {
+        "en": "The BMI limits for obesity, 25 to 30 depending on the study, find about half of the people who have a high share of body fat: 51.4% of the women and 49.6% of the men. Of those who don't, they class 95.4% and 97.3% correctly.",
+        "de": "Die BMI-Grenzen für Adipositas, je nach Studie 25 bis 30, finden rund die Hälfte der Menschen mit einem hohen Anteil an Körperfett: 51,4 % der Frauen und 49,6 % der Männer. Von denen ohne ordnen sie 95,4 % und 97,3 % richtig ein."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "who": {
+            "en": "14,008 women in 16 studies and 11,320 men in 12 studies",
+            "de": "14.008 Frauen in 16 Studien und 11.320 Männer in 12 Studien"
+          },
+          "pmid": "32728050",
+          "doi": "10.1038/s41598-020-69498-7",
+          "quote": "meta-analysis of 16 studies with data on 14,008 women […] the combined sensitivity of BMI (with thresholds from 25 to 30 kg/m2) to detect obesity was 51.4% (95% CI 38.5–64.2%), with a corresponding specificity of 95.4% […] a meta-analysis including 12 studies with data on 11,320 men […] show a combined sensitivity of 49.6% (95% CI 34.8–64.5%) and a specificity of 97.3%",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

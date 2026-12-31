@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Vitamin B12",
+    "de": "Vitamin B12"
+  },
+  "facts": [
+    {
+      "id": "vitamin_b12_dose_limit",
+      "compounds": [
+        "vitamin b12"
+      ],
+      "text": {
+        "en": "The usual way the body absorbs vitamin B12 is full at about 1.5 to 2 µg per meal. Of larger amounts, a smaller share is absorbed.",
+        "de": "Der übliche Weg, auf dem der Körper Vitamin B12 aufnimmt, ist bei etwa 1,5 bis 2 µg pro Mahlzeit gesättigt. Von größeren Mengen wird ein kleinerer Anteil aufgenommen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "17959839",
+          "doi": "10.3181/0703-MR-67",
+          "quote": "As the intrinsic factor-mediated intestinal absorption system is estimated to be saturated at about 1.5-2.0 microg per meal under physiologic conditions, vitamin B(12) bioavailability significantly decreases with increasing intake of vitamin B(12) per meal.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_b12_metformin",
+      "compounds": [
+        "metformin"
+      ],
+      "alongside": [
+        "vitamin b12"
+      ],
+      "text": {
+        "en": "After 4.3 years with 850 mg of metformin three times a day, vitamin B12 in the blood was 19% lower than with placebo.",
+        "de": "Nach 4,3 Jahren mit dreimal täglich 850 mg Metformin war Vitamin B12 im Blut 19 % niedriger als mit Placebo."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "390 people with type 2 diabetes who also took insulin",
+            "de": "390 Menschen mit Typ-2-Diabetes, die auch Insulin nahmen"
+          },
+          "pmid": "20488910",
+          "doi": "10.1136/bmj.c2181",
+          "quote": "390 patients with type 2 diabetes receiving treatment with insulin. […] 850 mg metformin or placebo three times a day for 4.3 years. […] Compared with placebo, metformin treatment was associated with a mean decrease in vitamin B-12 concentration of -19%",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

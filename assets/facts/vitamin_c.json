@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Vitamin C",
+    "de": "Vitamin C"
+  },
+  "facts": [
+    {
+      "id": "vitamin_c_dose_limit",
+      "compounds": [
+        "vitamin c"
+      ],
+      "text": {
+        "en": "A single dose of 200 mg of vitamin C was absorbed completely. From 500 mg on, a smaller share was absorbed, and what was absorbed was excreted.",
+        "de": "Eine Einzeldosis von 200 mg Vitamin C wurde vollständig aufgenommen. Ab 500 mg wurde ein kleinerer Anteil aufgenommen, und das Aufgenommene wurde ausgeschieden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "7 healthy volunteers",
+            "de": "7 gesunde Freiwillige"
+          },
+          "pmid": "8623000",
+          "doi": "10.1073/pnas.93.8.3704",
+          "quote": "Seven healthy volunteers were hospitalized for 4-6 months […] Bioavailability was complete for 200 mg of vitamin C as a single dose. […] At single doses of 500 mg and higher, bioavailability declined and the absorbed amount was excreted.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

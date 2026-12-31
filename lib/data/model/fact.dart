@@ -30,18 +30,46 @@ class Statement with StatementMappable {
 @MappableClass(generateMethods: GenerateMethods.decode)
 class Fact extends Statement with FactMappable {
   final String id;
+  final List<String> compounds;
+  final List<String> alongside;
+  final FactAspect? aspect;
   final List<Statement> disagreeing;
 
   Fact({
     required this.id,
+    this.compounds = const [],
+    this.alongside = const [],
+    this.aspect,
     required super.text,
     required super.sources,
     this.disagreeing = const [],
   }) {
     if (!_hasText(id)) throw ArgumentError('fact has no id');
+    for (final name in [...compounds, ...alongside]) {
+      if (name.isEmpty || name != name.trim().toLowerCase()) {
+        throw ArgumentError('"$name" is not a normalized name');
+      }
+    }
+    if (compounds.isEmpty && alongside.isNotEmpty) {
+      throw ArgumentError('$id is alongside nothing');
+    }
   }
 
   List<Statement> get statements => [this, ...disagreeing];
+}
+
+/// @agent claude-opus-5-6
+@MappableEnum()
+enum FactAspect {
+  status,
+  mechanism,
+  studied,
+  halfLife,
+  dose,
+  taking,
+  storage,
+  sideEffects,
+  warnings,
 }
 
 /// @agent claude-opus-5-6

@@ -1,0 +1,40 @@
+{
+  "title": {
+    "en": "Vitamin B3 (niacin)",
+    "de": "Vitamin B3 (Niacin)"
+  },
+  "facts": [
+    {
+      "id": "vitamin_b3_flushing",
+      "compounds": [
+        "vitamin b3"
+      ],
+      "text": {
+        "en": "Prescription nicotinic acid (extended-release) causes less flushing when it is not taken on an empty stomach, says its US label. Alcohol, hot drinks and spicy food can make it worse. Of 333 patients, 83% had at least one flush within 3 to 6 months, against 18% with placebo or gemfibrozil.",
+        "de": "Verschreibungspflichtige Nicotinsäure (retardiert) macht laut US-Fachinformation weniger Hautrötung mit Hitze (Flush), wenn man sie nicht auf leeren Magen nimmt. Alkohol, heiße Getränke und Scharfes können sie verstärken. Von 333 Personen hatten 83 % in 3 bis 6 Monaten mindestens einen Flush, mit Placebo oder Gemfibrozil 18 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Niacin extended-release (USA)",
+          "setId": "249e27ac-e1e7-42dc-84f6-cd32fd1d9dee",
+          "quote": "Flushing, pruritus, and gastrointestinal distress are also greatly reduced by slowly increasing the dose of niacin and avoiding administration on an empty stomach. Concomitant alcoholic, hot drinks or spicy foods may increase the side effects of flushing and pruritus",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "review",
+          "who": {
+            "en": "333 patients in 4 studies",
+            "de": "333 Personen in 4 Studien"
+          },
+          "pmid": "21291799",
+          "doi": "10.1016/j.jacl.2009.02.003",
+          "quote": "four randomized, double-blind studies of niacin ER […] Among 333 patients treated with niacin ER (once daily at bedtime) for 3 to 6 months, 83% reported at least one flushing episode, compared to 18% of patients treated with placebo or gemfibrozil.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

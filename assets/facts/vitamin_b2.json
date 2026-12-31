@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Vitamin B2 (riboflavin)",
+    "de": "Vitamin B2 (Riboflavin)"
+  },
+  "facts": [
+    {
+      "id": "vitamin_b2_dose_limit",
+      "compounds": [
+        "vitamin b2"
+      ],
+      "text": {
+        "en": "After single doses of 20, 40 and 60 mg of vitamin B2, at most 27 mg were absorbed from one dose.",
+        "de": "Nach Einzeldosen von 20, 40 und 60 mg Vitamin B2 wurden aus einer Dosis höchstens 27 mg aufgenommen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "4 men and 5 women",
+            "de": "4 Männer und 5 Frauen"
+          },
+          "pmid": "8604671",
+          "doi": "10.1093/ajcn/63.1.54",
+          "quote": "plasma and urine of four males and five females (control period), each of these subjects received three different oral riboflavin doses (20, 40, and 60 mg) […] with 2 wk between each administration. […] The maximal amount of riboflavin that can be absorbed from a single dose was 27 mg per adult.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
