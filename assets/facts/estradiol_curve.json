@@ -30,7 +30,7 @@
       "sources": [
         {
           "kind": "communityModel",
-          "name": "Mona",
+          "name": "WHSAH (Mona)",
           "url": "https://github.com/mona-hrt/mona/blob/v1.28.0/lib/data/model/calculator/intake_params.dart",
           "quote": "Inferred with love exclusively for Mona […] alix, WHSAH Collective […] patch fits from estrannaise.js (MIT, alix), doses in µg/day",
           "checkedBy": "hand",

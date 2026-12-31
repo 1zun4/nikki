@@ -19,6 +19,7 @@
           },
           "pmid": "28973622",
           "doi": "10.1001/jama.2017.13705",
+          "erratum": "31381641",
           "quote": "Nonrandomized crossover trial involving 6 healthy adults who were treated at an academic medical center research laboratory. […] The 11 analytes included 9 hormones (ie, thyroid-stimulating hormone, total thyroxine, total triiodothyronine, free thyroxine, free triiodothyronine, parathyroid hormone, prolactin, N-terminal pro-brain natriuretic peptide, 25-hydroxyvitamin D) and 2 nonhormones (prostate-specific antigen and ferritin). […] Among the 2 women and 4 men (mean age, 38 years [range, 31-45 years]) who took 10 mg/d of biotin for 7 days, biotin ingestion-associated interference was found in 9 of the 23 (39%) biotinylated assays compared with none of the 14 nonbiotinylated assays (P = .007). Results from 5 of 8 biotinylated (63%) competitive immunoassays tested falsely high and results from 4 out of 15 (27%) biotinylated sandwich immunoassays tested falsely low.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
@@ -28,15 +29,15 @@
     {
       "id": "biotin_estradiol_testosterone",
       "text": {
-        "en": "Estradiol and testosterone are among the values that biotin can distort. Whether it does depends on the lab's device.",
-        "de": "Estradiol und Testosteron gehören zu den Werten, die Biotin verfälschen kann. Ob das geschieht, hängt vom Gerät des Labors ab."
+        "en": "Biotin supplements can distort the lab values of estradiol and testosterone. Whether that happens depends on the lab's test system. Manufacturers have made tests less sensitive to it.",
+        "de": "Biotin-Präparate können die Laborwerte von Estradiol und Testosteron verfälschen. Ob das geschieht, hängt vom Testsystem des Labors ab. Hersteller haben Tests weniger anfällig dafür gemacht."
       },
       "sources": [
         {
           "kind": "review",
           "pmid": "32567529",
           "doi": "10.1080/17843286.2020.1780770",
-          "quote": "The interference is platform dependent. […] Other susceptible parameters are thyroglobulin, DHEA-S, estradiol, testosterone, ferritin, progesterone, Vitamin D, Vitamin B12, PSA, PTH, LH, FSH, Troponins I and T, Pro-BNP.",
+          "quote": "Biotin supplementation (mainly OTC preparations) has gained popularity. There are concerns about biotin interference in immunoassays […] The interference is platform dependent. […] Other susceptible parameters are thyroglobulin, DHEA-S, estradiol, testosterone, ferritin, progesterone, Vitamin D, Vitamin B12, PSA, PTH, LH, FSH, Troponins I and T, Pro-BNP. […] Manufacturers have made assays less vulnerable for biotin interference.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
