@@ -604,6 +604,18 @@ void main() {
     });
   });
 
+  testWidgets('deleting a vial closes its page', (tester) async {
+    await run(tester, () => addVial(aVial()), () async {
+      await show(tester, VialPage(id: supplies.medicationItems.single.id));
+      await tapKey(tester, 'editVial');
+      await tapKey(tester, 'editItemDelete');
+      await tapKey(tester, 'confirmDeleteConfirmButton');
+      expect(supplies.medicationItems, isEmpty);
+      expect(find.text('open'), findsOneWidget);
+      expect(await tester.runAsync(() => db.query('nikki_vials')), isEmpty);
+    });
+  });
+
   testWidgets('the calculator: published examples', (tester) async {
     await run(tester, () => addVial(aVial()), () async {
       await show(tester, const MixingCalculatorPage());

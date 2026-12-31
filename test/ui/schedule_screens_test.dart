@@ -500,7 +500,7 @@ void main() {
         await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
         await tester.pump();
         expect(find.textContaining('Draw 10 units'), findsNothing);
-        expect(find.textContaining('Draw 4 units (0.04 mL)'), findsOneWidget);
+        expect(find.textContaining('Draw 50 units (0.5 mL)'), findsOneWidget);
         await tester.pumpWidget(wrap(TakeMedicationPage(shot)));
         await tester.pump();
         expect(find.textContaining('Draw 10 units', findRichText: true),

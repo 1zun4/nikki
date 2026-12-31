@@ -7,11 +7,16 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
-import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:rational/rational.dart';
+
+String? get _numberLocale => Intl.verifiedLocale(
+      LocaleSettings.currentLocale.languageTag,
+      NumberFormat.localeExists,
+      onFailure: (_) => 'en',
+    );
 
 /// @agent claude-opus-5-6
 extension FractionL10n on Rational {
@@ -26,7 +31,7 @@ extension FractionL10n on Rational {
       }
     }
     final format = NumberFormat.decimalPattern(
-      intlSafeLanguageTag(LocaleSettings.currentLocale.languageTag),
+      _numberLocale,
     )
       ..turnOffGrouping()
       ..minimumFractionDigits = 0
@@ -47,7 +52,7 @@ extension DecimalInputL10n on Decimal {
   String get localizedInput => '$this'.replaceAll(
         '.',
         NumberFormat.decimalPattern(
-          intlSafeLanguageTag(LocaleSettings.currentLocale.languageTag),
+          _numberLocale,
         ).symbols.DECIMAL_SEP,
       );
 }
