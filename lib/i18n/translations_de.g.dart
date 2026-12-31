@@ -1584,7 +1584,7 @@ class TranslationsDe extends Translations
   @override
   String get symptomPalpitations => 'Herzklopfen';
   @override
-  String get symptomMoodSwings => 'Stimmungsschwankungen';
+  String get symptomMoodSwings => 'Stimmung schwankt';
   @override
   String get symptomLowMood => 'Gedrückte Stimmung';
   @override
@@ -2732,7 +2732,7 @@ extension on TranslationsDe {
           'symptomHotFlashes' => 'Hitzewallungen',
           'symptomSweating' => 'Schwitzen',
           'symptomPalpitations' => 'Herzklopfen',
-          'symptomMoodSwings' => 'Stimmungsschwankungen',
+          'symptomMoodSwings' => 'Stimmung schwankt',
           'symptomLowMood' => 'Gedrückte Stimmung',
           'symptomAnxiety' => 'Angst',
           'symptomBreastTenderness' => 'Brustspannen',

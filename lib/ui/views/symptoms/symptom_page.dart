@@ -237,7 +237,7 @@ class _EstradiolTile extends StatelessWidget {
       leading: const Icon(Symbols.labs_rounded),
       title: '${t.estradiol}: $value',
       subtitle: t.curveEstimate,
-      trailing: const CurveLabel(isCompact: true),
+      onTap: () => CurveNote.show(context),
     );
   }
 }
