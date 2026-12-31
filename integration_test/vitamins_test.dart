@@ -12,6 +12,7 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/reminder_notes.dart';
+import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:patrol/patrol.dart';
 
 import 'support/helpers.dart';
@@ -39,6 +40,10 @@ Future<void> _allowNotifications(PatrolIntegrationTester $) async {
   )) {
     await $.platform.mobile.grantPermissionWhenInUse();
   }
+  await $.platform.android.tap(
+    AndroidSelector(text: 'Allow setting alarms and reminders'),
+  );
+  await $.platform.android.pressBack();
   await request;
   await service.cancelAllNotifications();
 }
@@ -220,7 +225,6 @@ void main() {
     await $.pumpAndSettle();
 
     await $(find.textContaining('500 µg')).tap();
-    await $(TextField).first.enterText('250');
     await $(TextField).first.enterText('500');
     await $(const ValueKey('takeIntakeSubmit')).tap();
     await expectStored('medication_intakes', 'takenDose', '0.5');
@@ -228,7 +232,7 @@ void main() {
     await $.openIntakes();
     for (final (typed, mg) in [('250', '0.25'), ('500', '0.5')]) {
       await $(find.textContaining('µg • Vitamin B12')).tap();
-      await $(TextField).first.enterText(typed);
+      await $(FormTextField).first.enterText(typed);
       await $(const ValueKey('editIntakeSave')).tap();
       await expectStored('medication_intakes', 'takenDose', mg);
     }
