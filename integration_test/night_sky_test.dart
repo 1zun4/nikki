@@ -24,7 +24,9 @@ const _vitamin = Molecule(name: 'vitamin c', massUnit: 'mg');
 const _openNightSky = ValueKey('openNightSky');
 const _openRecap = ValueKey('openRecap');
 
-Date _daysAgo(int days) => Date.today().subtract(Duration(days: days));
+final _today = Date.today();
+
+Date _daysAgo(int days) => _today.subtract(Duration(days: days));
 
 /// @agent claude-opus-5-6
 extension on PatrolIntegrationTester {
