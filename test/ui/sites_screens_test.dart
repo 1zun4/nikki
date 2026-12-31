@@ -540,6 +540,12 @@ void main() {
               final reason = '$page $textScale $height own $own';
               expect(tester.takeException(), isNull, reason: reason);
               expect(cut().toSet().difference(older), isEmpty, reason: reason);
+              for (final box
+                  in tester.allRenderObjects.whereType<RenderFittedBox>()) {
+                expect(box.child!.size.width,
+                    lessThanOrEqualTo(box.size.width + 0.01),
+                    reason: '$reason: a label shrinks');
+              }
               for (final key in taps) {
                 await tapKey(tester, key);
                 expect(tester.takeException(), isNull, reason: '$reason $key');
