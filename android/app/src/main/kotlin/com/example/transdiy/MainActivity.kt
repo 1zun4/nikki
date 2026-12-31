@@ -17,6 +17,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        flutterEngine.plugins.add(BackupFolder())
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "net.ccbluex.nikki/privacy")
             .setMethodCallHandler { call, result ->
                 when (call.method) {

@@ -675,6 +675,14 @@ class TranslationsDe extends Translations
   String get accountUnreadable =>
       'Schlüssel nicht lesbar. Melde dich wieder an.';
   @override
+  String get backUp => 'Backup erstellen';
+  @override
+  String get backUpDescription =>
+      'Dein ganzes Tagebuch in einer Datei speichern';
+  @override
+  String backupDamaged({required Object error}) =>
+      'Die Datei ist beschädigt: ${error}';
+  @override
   String get browserMayUseTheDiary =>
       'Darf nur das Tagebuch lesen und schreiben';
   @override
@@ -693,6 +701,30 @@ class TranslationsDe extends Translations
   @override
   String get curveEstimate =>
       'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt';
+  @override
+  String get dailyBackup => 'Tägliches Backup';
+  @override
+  String get dailyBackupChooseFolder => 'Ordner auswählen';
+  @override
+  String get dailyBackupFailed => 'Das tägliche Backup ist fehlgeschlagen';
+  @override
+  String dailyBackupFailedHint({required Object folder}) =>
+      'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.';
+  @override
+  String get dailyBackupHint =>
+      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
+  @override
+  String get dailyBackupOff =>
+      'In einen Ordner deiner Wahl, wenn du Nikki öffnest';
+  @override
+  String dailyBackupOn({required Object folder, required Object date}) =>
+      'In „${folder}“, zuletzt am ${date}';
+  @override
+  String dailyBackupSaving({required Object folder}) =>
+      'Speichert in „${folder}“…';
+  @override
+  String dailyBackupWaiting({required Object folder}) =>
+      'In „${folder}“, noch kein Backup';
   @override
   String get deleteAccount => 'Konto löschen';
   @override
@@ -725,6 +757,49 @@ class TranslationsDe extends Translations
   @override
   String get factsSearch => 'Suchen';
   @override
+  String get hrtStartDate => 'Beginn der HET';
+  @override
+  String get hrtStartDateDefault => 'Datum deiner ersten Einnahme';
+  @override
+  String get importChanged => 'Anders in der Datei';
+  @override
+  String get importChangedHint =>
+      'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.';
+  @override
+  String get importDeleted =>
+      'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.';
+  @override
+  String get importFromApp => 'Aus einer anderen App importieren';
+  @override
+  String get importFromAppDescription =>
+      'Fügt ein Backup von Mona zu deinem Tagebuch hinzu';
+  @override
+  String get importIsNikkiBackup =>
+      'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
+  @override
+  String get importMissing => 'Fehlt in der Datei';
+  @override
+  String get importNew => 'Neu';
+  @override
+  String get importNewerMona =>
+      'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.';
+  @override
+  String get importNothingNew => 'Alles aus dieser Datei ist schon in Nikki.';
+  @override
+  String get importOlderMona =>
+      'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.';
+  @override
+  String importSavedAt({required Object date}) => 'Gespeichert am ${date}';
+  @override
+  String get importSettingsSaved => 'Einstellungen gespeichert';
+  @override
+  String get importUnknown => 'Wird nicht importiert';
+  @override
+  String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
+  @override
+  String get importUnreadable =>
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.';
+  @override
   String get invitation => 'Einladung';
   @override
   String get invitationNeeded =>
@@ -744,6 +819,28 @@ class TranslationsDe extends Translations
   @override
   String quoteCompared({required Object service, required Object date}) =>
       'Zitat mit ${service} verglichen, ${date}';
+  @override
+  String get restore => 'Wiederherstellen';
+  @override
+  String get restoreDescription => 'Zu einem Backup von Nikki zurückkehren';
+  @override
+  String get restoreDone => 'Backup wiederhergestellt';
+  @override
+  String restoreFailed({required Object error}) =>
+      'Nichts wurde wiederhergestellt. ${error}';
+  @override
+  String get restoreIsMonaBackup =>
+      'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.';
+  @override
+  String get restoreNewerNikki =>
+      'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.';
+  @override
+  String get restoreNoBackup => 'Diese Datei ist kein Backup von Nikki.';
+  @override
+  String get restoreQuestion => 'Tagebuch ersetzen?';
+  @override
+  String restoreWarning({required Object date}) =>
+      'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.';
   @override
   String get screenLockHint => 'Bestätige deine Bildschirmsperre';
   @override
@@ -1046,6 +1143,20 @@ class TranslationsDe extends Translations
         count,
         one: 'Beutel',
         other: 'Beutel',
+      );
+  @override
+  String importDone({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Eintrag importiert',
+        other: '${count} Einträge importiert',
+      );
+  @override
+  String importPresent({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Eintrag ist schon in Nikki',
+        other: '${count} Einträge sind schon in Nikki',
       );
 }
 
@@ -1383,6 +1494,10 @@ extension on TranslationsDe {
         'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.',
       'accountOff' => 'Aus. Nikki funktioniert auch ohne.',
       'accountUnreadable' => 'Schlüssel nicht lesbar. Melde dich wieder an.',
+      'backUp' => 'Backup erstellen',
+      'backUpDescription' => 'Dein ganzes Tagebuch in einer Datei speichern',
+      'backupDamaged' => ({required Object error}) =>
+          'Die Datei ist beschädigt: ${error}',
       'browserMayUseTheDiary' => 'Darf nur das Tagebuch lesen und schreiben',
       'copyWords' => 'Kopieren',
       'createAccount' => 'Konto anlegen',
@@ -1394,6 +1509,20 @@ extension on TranslationsDe {
         'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.',
       'curveEstimate' =>
         'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt',
+      'dailyBackup' => 'Tägliches Backup',
+      'dailyBackupChooseFolder' => 'Ordner auswählen',
+      'dailyBackupFailed' => 'Das tägliche Backup ist fehlgeschlagen',
+      'dailyBackupFailedHint' => ({required Object folder}) =>
+          'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.',
+      'dailyBackupHint' =>
+        'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
+      'dailyBackupOff' => 'In einen Ordner deiner Wahl, wenn du Nikki öffnest',
+      'dailyBackupOn' => ({required Object folder, required Object date}) =>
+          'In „${folder}“, zuletzt am ${date}',
+      'dailyBackupSaving' => ({required Object folder}) =>
+          'Speichert in „${folder}“…',
+      'dailyBackupWaiting' => ({required Object folder}) =>
+          'In „${folder}“, noch kein Backup',
       'deleteAccount' => 'Konto löschen',
       'deleteAccountExplanation' =>
         'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.',
@@ -1411,6 +1540,31 @@ extension on TranslationsDe {
       'factsNoMatch' => 'Kein Eintrag passt',
       'factsOtherStudies' => 'Andere Studien fanden etwas anderes',
       'factsSearch' => 'Suchen',
+      'hrtStartDate' => 'Beginn der HET',
+      'hrtStartDateDefault' => 'Datum deiner ersten Einnahme',
+      'importChanged' => 'Anders in der Datei',
+      'importChangedHint' =>
+        'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.',
+      'importDeleted' =>
+        'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
+      'importFromApp' => 'Aus einer anderen App importieren',
+      'importFromAppDescription' =>
+        'Fügt ein Backup von Mona zu deinem Tagebuch hinzu',
+      'importIsNikkiBackup' =>
+        'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
+      'importMissing' => 'Fehlt in der Datei',
+      'importNew' => 'Neu',
+      'importNewerMona' =>
+        'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.',
+      'importNothingNew' => 'Alles aus dieser Datei ist schon in Nikki.',
+      'importOlderMona' =>
+        'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.',
+      'importSavedAt' => ({required Object date}) => 'Gespeichert am ${date}',
+      'importSettingsSaved' => 'Einstellungen gespeichert',
+      'importUnknown' => 'Wird nicht importiert',
+      'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
+      'importUnreadable' =>
+        'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.',
       'invitation' => 'Einladung',
       'invitationNeeded' => 'Diese Einladung ist unbekannt oder schon benutzt',
       'keyUnreadable' =>
@@ -1422,6 +1576,19 @@ extension on TranslationsDe {
           'Zitat von Hand geprüft, ${date}',
       'quoteCompared' => ({required Object service, required Object date}) =>
           'Zitat mit ${service} verglichen, ${date}',
+      'restore' => 'Wiederherstellen',
+      'restoreDescription' => 'Zu einem Backup von Nikki zurückkehren',
+      'restoreDone' => 'Backup wiederhergestellt',
+      'restoreFailed' => ({required Object error}) =>
+          'Nichts wurde wiederhergestellt. ${error}',
+      'restoreIsMonaBackup' =>
+        'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.',
+      'restoreNewerNikki' =>
+        'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.',
+      'restoreNoBackup' => 'Diese Datei ist kein Backup von Nikki.',
+      'restoreQuestion' => 'Tagebuch ersetzen?',
+      'restoreWarning' => ({required Object date}) =>
+          'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.',
       'screenLockHint' => 'Bestätige deine Bildschirmsperre',
       'screenLockReason' => 'Entsperre, um dein Konto zu ändern',
       'screenLockTitle' => 'Bist du es?',
@@ -1644,6 +1811,18 @@ extension on TranslationsDe {
             count,
             one: 'Beutel',
             other: 'Beutel',
+          ),
+      'importDone' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+            count,
+            one: '${count} Eintrag importiert',
+            other: '${count} Einträge importiert',
+          ),
+      'importPresent' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+            count,
+            one: '${count} Eintrag ist schon in Nikki',
+            other: '${count} Einträge sind schon in Nikki',
           ),
       _ => null,
     };

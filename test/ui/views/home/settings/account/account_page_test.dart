@@ -12,6 +12,8 @@ import 'package:mona/data/model/account_secret.dart';
 import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/backup_service.dart';
+import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/device_privacy.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/screen_lock.dart';
@@ -76,7 +78,7 @@ void main() {
   Future<void> open(WidgetTester tester) async {
     tester.view.physicalSize = const Size(1080, 4000);
     addTearDown(tester.view.reset);
-    final preferences = await PreferencesService.init();
+    final preferences = (await tester.runAsync(PreferencesService.init))!;
     await tester.pumpWidget(MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: preferences),
@@ -220,8 +222,12 @@ void main() {
     await tap(tester, 'serverAddressSave');
 
     expect(find.text('diary.example.org'), findsOneWidget);
-    expect((await PreferencesService.init()).serverAddress.toString(),
-        'https://diary.example.org');
+    expect(
+      (await tester.runAsync(PreferencesService.init))!
+          .serverAddress
+          .toString(),
+      'https://diary.example.org',
+    );
   });
 
   group('signed in', () {
@@ -299,7 +305,7 @@ void main() {
     tester.view.physicalSize = const Size(1080, 1920);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
-    final preferences = await PreferencesService.init();
+    final preferences = (await tester.runAsync(PreferencesService.init))!;
     await tester.pumpWidget(MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: preferences),
@@ -400,7 +406,7 @@ void main() {
   testWidgets('cannot go back or close while a request is running',
       (tester) async {
     final completer = Completer<http.Response>();
-    final preferences = await PreferencesService.init();
+    final preferences = (await tester.runAsync(PreferencesService.init))!;
     tester.view.physicalSize = const Size(1080, 4000);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MultiProvider(
@@ -553,7 +559,7 @@ void main() {
   testWidgets('settings shows unreadable key and secret hides demo mode',
       (tester) async {
     FlutterSecureStorage.setMockInitialValues({'account': '[]'});
-    final preferences = await PreferencesService.init();
+    final preferences = (await tester.runAsync(PreferencesService.init))!;
     final schedules = MockMedicationScheduleProvider();
     when(schedules.isLoading).thenReturn(false);
     when(schedules.schedules).thenReturn([]);
@@ -565,6 +571,8 @@ void main() {
         ChangeNotifierProvider.value(value: preferences),
         ChangeNotifierProvider<MedicationScheduleProvider>.value(
             value: schedules),
+        ChangeNotifierProvider(
+            create: (_) => DailyBackup(BackupService(preferences))),
         ChangeNotifierProvider(
           create: (_) => AccountProvider(
             preferences,

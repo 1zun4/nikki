@@ -6,7 +6,11 @@
 
 import 'dart:io';
 import 'package:flutter/widgets.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/services/db/db_tables.dart';
+import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/db/upgrade/db_upgrade.dart';
 import 'package:mona/services/db/upgrade/v10.dart';
 import 'package:mona/services/db/upgrade/v11.dart';
@@ -141,6 +145,8 @@ class AppDatabase {
   }
 
   Future _onOpen(Database db) async {
+    await applyNikkiSteps(db);
+    await forgetOwnersOfDeletedRows(db);
     await db.execute('PRAGMA foreign_keys = ON');
   }
 
@@ -151,8 +157,26 @@ class AppDatabase {
     await db.execute(createBloodTestsTable);
   }
 
+  /// @agent gemini-4-neon
   Future<void> applyAppUpgrades(
       Database db, int oldVersion, int newVersion) async {
+    final hasSettings = await db.query(
+      'sqlite_master',
+      columns: ['name'],
+      where: "type = 'table' AND name = 'nikki_settings'",
+    );
+    if (hasSettings.isNotEmpty) {
+      final rows = await db.query(
+        'nikki_settings',
+        columns: ['value'],
+        where: 'person = ? AND key = ?',
+        whereArgs: [yourself, 'logical_day_start_minutes'],
+      );
+      if (rows.isNotEmpty) {
+        final saved = int.tryParse('${rows.first['value']}');
+        if (saved != null) logicalDayStartMinutes = saved;
+      }
+    }
     for (var version = oldVersion + 1; version <= newVersion; version++) {
       final upgrade = _upgrades[version];
       if (upgrade == null) {

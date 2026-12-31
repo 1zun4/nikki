@@ -1,0 +1,94 @@
+import 'package:sqflite/sqlite_api.dart';
+
+const Map<String, List<String>> nikkiSteps = {
+  'people': [_createPeople, _createYourself, _createOwners],
+  'settings': [_createSettings],
+  'imported rows': [_createImportedRows],
+  'supply adjustments': [_createSupplyAdjustments],
+};
+
+const _createPeople = '''
+    CREATE TABLE nikki_people(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL
+    )
+    ''';
+
+const _createYourself = "INSERT INTO nikki_people(id, name) VALUES (0, '')";
+
+const _createOwners = '''
+    CREATE TABLE nikki_owners(
+      id INTEGER PRIMARY KEY,
+      tableName TEXT NOT NULL,
+      rowId INTEGER NOT NULL,
+      person INTEGER NOT NULL,
+      UNIQUE (tableName, rowId),
+      FOREIGN KEY (person) REFERENCES nikki_people(id)
+    )
+    ''';
+
+const _createSettings = '''
+    CREATE TABLE nikki_settings(
+      id INTEGER PRIMARY KEY,
+      person INTEGER NOT NULL,
+      key TEXT NOT NULL,
+      value TEXT NOT NULL,
+      UNIQUE (person, key),
+      FOREIGN KEY (person) REFERENCES nikki_people(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createImportedRows = '''
+    CREATE TABLE nikki_imported_rows(
+      id INTEGER PRIMARY KEY,
+      source TEXT NOT NULL,
+      person INTEGER NOT NULL,
+      tableName TEXT NOT NULL,
+      key TEXT NOT NULL,
+      rowId INTEGER NOT NULL,
+      contentHash TEXT NOT NULL,
+      UNIQUE (source, person, tableName, key),
+      FOREIGN KEY (person) REFERENCES nikki_people(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createSupplyAdjustments = '''
+    CREATE TABLE nikki_supply_adjustments(
+      id INTEGER PRIMARY KEY,
+      supplyItemId INTEGER NOT NULL,
+      change TEXT NOT NULL,
+      reason TEXT NOT NULL,
+      dateTime TEXT NOT NULL,
+      FOREIGN KEY (supplyItemId) REFERENCES supply_items(id) ON DELETE CASCADE
+    )
+    ''';
+
+/// @agent claude-opus-5-6
+Future<void> applyNikkiSteps(Database db, {Iterable<Object?>? only}) =>
+    db.transaction((txn) async {
+      await txn.execute(
+          'CREATE TABLE IF NOT EXISTS nikki_schema(name TEXT PRIMARY KEY)');
+      final applied = {
+        for (final row in await txn.query('nikki_schema')) row['name'],
+      };
+      for (final MapEntry(key: name, value: statements) in nikkiSteps.entries) {
+        if (applied.contains(name) || !(only?.contains(name) ?? true)) continue;
+        for (final statement in statements) {
+          await txn.execute(statement);
+        }
+        await txn.insert('nikki_schema', {'name': name});
+      }
+    });
+
+const _notInBackups = {'nikki_schema', 'android_metadata'};
+
+/// @agent claude-opus-5-6
+Future<List<String>> diaryTables(DatabaseExecutor db) async {
+  final tables = await db.query(
+    'sqlite_master',
+    columns: ['name'],
+    where: "type = 'table' AND name NOT LIKE 'sqlite_%'",
+  );
+  return [for (final table in tables) table['name'] as String]
+    ..removeWhere(_notInBackups.contains);
+}

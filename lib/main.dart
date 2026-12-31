@@ -26,6 +26,8 @@ import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
+import 'package:mona/services/backup_service.dart';
+import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:provider/provider.dart';
@@ -74,6 +76,9 @@ void main() async {
             create: (_) => LocaleProvider(preferencesService)),
         ChangeNotifierProvider(
             create: (_) => AccountProvider(preferencesService)),
+        ChangeNotifierProvider(
+            lazy: false,
+            create: (_) => DailyBackup(BackupService(preferencesService))),
       ],
       child: const MonaApp(),
     ),

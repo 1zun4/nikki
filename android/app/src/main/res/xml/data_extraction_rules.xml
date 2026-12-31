@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="database" path="app_database.db"/>
+        <include domain="database" path="app_database.db-journal"/>
+        <include domain="database" path="app_database.db-wal"/>
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="app_database.db"/>
+        <include domain="database" path="app_database.db-journal"/>
+        <include domain="database" path="app_database.db-wal"/>
+    </device-transfer>
+</data-extraction-rules>

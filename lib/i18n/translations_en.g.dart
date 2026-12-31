@@ -1017,6 +1017,16 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Key can't be read. Sign in again.'
   String get accountUnreadable => 'Key can\'t be read. Sign in again.';
 
+  /// en: 'Back up'
+  String get backUp => 'Back up';
+
+  /// en: 'Save your whole diary to a file'
+  String get backUpDescription => 'Save your whole diary to a file';
+
+  /// en: 'The file is damaged: {error}'
+  String backupDamaged({required Object error}) =>
+      'The file is damaged: ${error}';
+
   /// en: 'May only read and write the diary'
   String get browserMayUseTheDiary => 'May only read and write the diary';
 
@@ -1041,6 +1051,38 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Estimate. Model by WHSAH, injection values made for Mona'
   String get curveEstimate =>
       'Estimate. Model by WHSAH, injection values made for Mona';
+
+  /// en: 'Daily backup'
+  String get dailyBackup => 'Daily backup';
+
+  /// en: 'Choose a folder'
+  String get dailyBackupChooseFolder => 'Choose a folder';
+
+  /// en: 'The daily backup failed'
+  String get dailyBackupFailed => 'The daily backup failed';
+
+  /// en: 'Nikki can't save into “{folder}”. Tap to choose a folder again.'
+  String dailyBackupFailedHint({required Object folder}) =>
+      'Nikki can\'t save into “${folder}”. Tap to choose a folder again.';
+
+  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Anybody who gets one of these files can read your whole diary.'
+  String get dailyBackupHint =>
+      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.';
+
+  /// en: 'Into a folder you choose, when you open Nikki'
+  String get dailyBackupOff => 'Into a folder you choose, when you open Nikki';
+
+  /// en: 'In “{folder}”, last on {date}'
+  String dailyBackupOn({required Object folder, required Object date}) =>
+      'In “${folder}”, last on ${date}';
+
+  /// en: 'Saving into “{folder}”…'
+  String dailyBackupSaving({required Object folder}) =>
+      'Saving into “${folder}”…';
+
+  /// en: 'In “{folder}”, not backed up yet'
+  String dailyBackupWaiting({required Object folder}) =>
+      'In “${folder}”, not backed up yet';
 
   /// en: 'Delete account'
   String get deleteAccount => 'Delete account';
@@ -1087,6 +1129,60 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Search'
   String get factsSearch => 'Search';
 
+  /// en: 'Different in the file'
+  String get importChanged => 'Different in the file';
+
+  /// en: 'Only what you tick replaces the entry in Nikki.'
+  String get importChangedHint =>
+      'Only what you tick replaces the entry in Nikki.';
+
+  /// en: 'Deleted in Nikki. Tick it to bring it back.'
+  String get importDeleted => 'Deleted in Nikki. Tick it to bring it back.';
+
+  /// en: 'Import from another app'
+  String get importFromApp => 'Import from another app';
+
+  /// en: 'Adds a backup of Mona to your diary'
+  String get importFromAppDescription => 'Adds a backup of Mona to your diary';
+
+  /// en: 'This is a backup of Nikki. Use “Restore” for it.'
+  String get importIsNikkiBackup =>
+      'This is a backup of Nikki. Use “Restore” for it.';
+
+  /// en: 'Not in the file'
+  String get importMissing => 'Not in the file';
+
+  /// en: 'New'
+  String get importNew => 'New';
+
+  /// en: 'This backup comes from a newer version of Mona. Update Nikki first.'
+  String get importNewerMona =>
+      'This backup comes from a newer version of Mona. Update Nikki first.';
+
+  /// en: 'Everything in this file is already in Nikki.'
+  String get importNothingNew => 'Everything in this file is already in Nikki.';
+
+  /// en: 'This backup is too old. Update Mona, open it once and export again.'
+  String get importOlderMona =>
+      'This backup is too old. Update Mona, open it once and export again.';
+
+  /// en: 'Saved on {date}'
+  String importSavedAt({required Object date}) => 'Saved on ${date}';
+
+  /// en: 'Settings saved'
+  String get importSettingsSaved => 'Settings saved';
+
+  /// en: 'Not imported'
+  String get importUnknown => 'Not imported';
+
+  /// en: 'Nikki doesn't know these parts of the file.'
+  String get importUnknownHint =>
+      'Nikki doesn\'t know these parts of the file.';
+
+  /// en: 'Nikki can't read this file. It reads backups of Mona.'
+  String get importUnreadable =>
+      'Nikki can\'t read this file. It reads backups of Mona.';
+
   /// en: 'Invitation'
   String get invitation => 'Invitation';
 
@@ -1113,6 +1209,37 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Quote compared with {service}, {date}'
   String quoteCompared({required Object service, required Object date}) =>
       'Quote compared with ${service}, ${date}';
+
+  /// en: 'Restore'
+  String get restore => 'Restore';
+
+  /// en: 'Go back to a backup of Nikki'
+  String get restoreDescription => 'Go back to a backup of Nikki';
+
+  /// en: 'Backup restored'
+  String get restoreDone => 'Backup restored';
+
+  /// en: 'Nothing was restored. {error}'
+  String restoreFailed({required Object error}) =>
+      'Nothing was restored. ${error}';
+
+  /// en: 'This is a backup of Mona. Use “Import from another app” for it.'
+  String get restoreIsMonaBackup =>
+      'This is a backup of Mona. Use “Import from another app” for it.';
+
+  /// en: 'This backup comes from a newer version of Nikki. Update Nikki first.'
+  String get restoreNewerNikki =>
+      'This backup comes from a newer version of Nikki. Update Nikki first.';
+
+  /// en: 'This file isn't a backup of Nikki.'
+  String get restoreNoBackup => 'This file isn\'t a backup of Nikki.';
+
+  /// en: 'Replace your diary?'
+  String get restoreQuestion => 'Replace your diary?';
+
+  /// en: 'The backup of {date} replaces everything in Nikki. You can't undo this.'
+  String restoreWarning({required Object date}) =>
+      'The backup of ${date} replaces everything in Nikki. You can\'t undo this.';
 
   /// en: 'Confirm your screen lock'
   String get screenLockHint => 'Confirm your screen lock';
@@ -1490,6 +1617,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: 'spray',
         other: 'sprays',
       );
+
+  /// en: '(one) {{count} entry imported} (other) {{count} entries imported}'
+  String importDone({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} entry imported',
+        other: '${count} entries imported',
+      );
+
+  /// en: '(one) {{count} entry is already in Nikki} (other) {{count} entries are already in Nikki}'
+  String importPresent({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} entry is already in Nikki',
+        other: '${count} entries are already in Nikki',
+      );
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -1842,6 +1985,10 @@ extension on Translations {
         'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.',
       'accountOff' => 'Off. Nikki works without one.',
       'accountUnreadable' => 'Key can\'t be read. Sign in again.',
+      'backUp' => 'Back up',
+      'backUpDescription' => 'Save your whole diary to a file',
+      'backupDamaged' => ({required Object error}) =>
+          'The file is damaged: ${error}',
       'browserMayUseTheDiary' => 'May only read and write the diary',
       'copyWords' => 'Copy',
       'createAccount' => 'Create an account',
@@ -1852,6 +1999,20 @@ extension on Translations {
         'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.',
       'curveEstimate' =>
         'Estimate. Model by WHSAH, injection values made for Mona',
+      'dailyBackup' => 'Daily backup',
+      'dailyBackupChooseFolder' => 'Choose a folder',
+      'dailyBackupFailed' => 'The daily backup failed',
+      'dailyBackupFailedHint' => ({required Object folder}) =>
+          'Nikki can\'t save into “${folder}”. Tap to choose a folder again.',
+      'dailyBackupHint' =>
+        'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.',
+      'dailyBackupOff' => 'Into a folder you choose, when you open Nikki',
+      'dailyBackupOn' => ({required Object folder, required Object date}) =>
+          'In “${folder}”, last on ${date}',
+      'dailyBackupSaving' => ({required Object folder}) =>
+          'Saving into “${folder}”…',
+      'dailyBackupWaiting' => ({required Object folder}) =>
+          'In “${folder}”, not backed up yet',
       'deleteAccount' => 'Delete account',
       'deleteAccountExplanation' =>
         'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.',
@@ -1869,6 +2030,26 @@ extension on Translations {
       'factsNoMatch' => 'No entry matches',
       'factsOtherStudies' => 'Other studies found something else',
       'factsSearch' => 'Search',
+      'importChanged' => 'Different in the file',
+      'importChangedHint' => 'Only what you tick replaces the entry in Nikki.',
+      'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
+      'importFromApp' => 'Import from another app',
+      'importFromAppDescription' => 'Adds a backup of Mona to your diary',
+      'importIsNikkiBackup' =>
+        'This is a backup of Nikki. Use “Restore” for it.',
+      'importMissing' => 'Not in the file',
+      'importNew' => 'New',
+      'importNewerMona' =>
+        'This backup comes from a newer version of Mona. Update Nikki first.',
+      'importNothingNew' => 'Everything in this file is already in Nikki.',
+      'importOlderMona' =>
+        'This backup is too old. Update Mona, open it once and export again.',
+      'importSavedAt' => ({required Object date}) => 'Saved on ${date}',
+      'importSettingsSaved' => 'Settings saved',
+      'importUnknown' => 'Not imported',
+      'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
+      'importUnreadable' =>
+        'Nikki can\'t read this file. It reads backups of Mona.',
       'invitation' => 'Invitation',
       'invitationNeeded' => 'This invitation is unknown or already used',
       'keyUnreadable' =>
@@ -1880,6 +2061,19 @@ extension on Translations {
           'Quote checked by hand, ${date}',
       'quoteCompared' => ({required Object service, required Object date}) =>
           'Quote compared with ${service}, ${date}',
+      'restore' => 'Restore',
+      'restoreDescription' => 'Go back to a backup of Nikki',
+      'restoreDone' => 'Backup restored',
+      'restoreFailed' => ({required Object error}) =>
+          'Nothing was restored. ${error}',
+      'restoreIsMonaBackup' =>
+        'This is a backup of Mona. Use “Import from another app” for it.',
+      'restoreNewerNikki' =>
+        'This backup comes from a newer version of Nikki. Update Nikki first.',
+      'restoreNoBackup' => 'This file isn\'t a backup of Nikki.',
+      'restoreQuestion' => 'Replace your diary?',
+      'restoreWarning' => ({required Object date}) =>
+          'The backup of ${date} replaces everything in Nikki. You can\'t undo this.',
       'screenLockHint' => 'Confirm your screen lock',
       'screenLockReason' => 'Unlock to change your account',
       'screenLockTitle' => 'Is it you?',
@@ -2100,6 +2294,18 @@ extension on Translations {
             count,
             one: 'spray',
             other: 'sprays',
+          ),
+      'importDone' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+            count,
+            one: '${count} entry imported',
+            other: '${count} entries imported',
+          ),
+      'importPresent' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+            count,
+            one: '${count} entry is already in Nikki',
+            other: '${count} entries are already in Nikki',
           ),
       _ => null,
     };
