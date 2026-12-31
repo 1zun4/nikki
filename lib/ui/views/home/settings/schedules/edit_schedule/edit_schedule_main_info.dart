@@ -107,10 +107,30 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       supportsReleaseRate(_molecule, _administrationRoute);
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final unitBefore =
+          _molecule.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
       setState(() {
+        _displayUnit = molecule.unitFor(
+          typed: _doseController.text.isEmpty ? null : _displayUnit,
+        );
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
+        if (!_useEsterField) {
+          _ester = null;
+        }
+
+        if (!_supportsReleaseRate) {
+          _dosingBasis = DosingBasis.mass;
+        }
+
+        if (unitBefore !=
+            molecule.localizedDisplayUnit(
+              _dosingBasis,
+              unit: _displayUnit,
+            )) {
+          _doseController.clear();
+        }
+        _doseEdited = true;
         final entered = _doseController.text.toDecimalOrNull;
         if (entered != null) {
           _storedDose = molecule.toStoredAmount(
@@ -118,15 +138,6 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             _dosingBasis,
             unit: _displayUnit,
           );
-          _doseEdited = true;
-        }
-
-        if (!_useEsterField) {
-          _ester = null;
-        }
-
-        if (!_supportsReleaseRate) {
-          _dosingBasis = DosingBasis.mass;
         }
       });
     }
@@ -136,6 +147,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     if (next == _displayUnit) return;
     setState(() {
       _displayUnit = next;
+      if (_doseController.text.isEmpty) return;
       _doseController.text = _molecule.localizedAmountNumber(
         _storedDose,
         _dosingBasis,

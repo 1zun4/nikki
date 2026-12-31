@@ -45,7 +45,8 @@ class DoseTile extends StatelessWidget {
         date: dose.date,
         time: dose.due.time,
         intake: intake,
-        takenAt: dose.dateTime.isBefore(clock.now()) ? dose.dateTime : null,
+        takenDateTime:
+            dose.dateTime.isBefore(clock.now()) ? dose.dateTime : null,
       ),
     );
   }

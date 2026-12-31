@@ -59,7 +59,7 @@ class TakeMedicationPage extends StatefulWidget {
   final MedicationSchedule schedule;
   final TimeOfDay? scheduledTime;
   final Date? scheduledDate;
-  final DateTime? takenAt;
+  final DateTime? takenDateTime;
   final bool isExtra;
   final String? existingIntakeNotice;
 
@@ -67,7 +67,7 @@ class TakeMedicationPage extends StatefulWidget {
     this.schedule, {
     this.scheduledTime,
     this.scheduledDate,
-    this.takenAt,
+    this.takenDateTime,
     this.isExtra = false,
     this.existingIntakeNotice,
   });
@@ -339,7 +339,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   void initState() {
     super.initState();
     _displayUnit = widget.schedule.molecule.displayDoseUnit();
-    _takenDate = widget.takenAt ?? clock.now();
+    _takenDate = widget.takenDateTime?.toLocal() ?? clock.now();
     _regimen = context.regimenOf(widget.schedule);
     _due = _dueDose();
     _takenDose = _due.dose;

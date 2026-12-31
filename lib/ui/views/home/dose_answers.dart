@@ -38,7 +38,7 @@ extension DoseAnswers on BuildContext {
                   schedule,
                   scheduledTime: time,
                   scheduledDate: date,
-                  takenAt: takenAt,
+                  takenDateTime: takenAt,
                   existingIntakeNotice: existingIntakeNotice,
                 ),
         ),

@@ -101,10 +101,16 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   }
 
   void _onMoleculeChanged(Molecule? molecule) {
-    if (molecule != null) {
+    if (molecule != null && molecule != _molecule) {
+      final unitBefore =
+          _molecule?.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
       setState(() {
+        _displayUnit = molecule.unitFor(
+          typed: _doseController.text.isEmpty || _molecule == null
+              ? null
+              : _displayUnit,
+        );
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
         final compound = _preferencesService.compoundFor(molecule);
         final currentName = _nameController.text.trim();
         if (currentName.isEmpty || currentName == _autoFilledName) {
@@ -117,6 +123,20 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
                 (compound?.isTablet ?? false))) {
           _administrationRoute = AdministrationRoute.oral;
         }
+        if (!_useEsterField) {
+          _ester = null;
+        }
+        if (!_supportsReleaseRate) {
+          _dosingBasis = DosingBasis.mass;
+        }
+        if (unitBefore != null &&
+            unitBefore !=
+                molecule.localizedDisplayUnit(
+                  _dosingBasis,
+                  unit: _displayUnit,
+                )) {
+          _doseController.clear();
+        }
         final entered = _doseController.text.toDecimalOrNull;
         _storedDose = entered == null
             ? null
@@ -125,12 +145,6 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
                 _dosingBasis,
                 unit: _displayUnit,
               );
-        if (!_useEsterField) {
-          _ester = null;
-        }
-        if (!_supportsReleaseRate) {
-          _dosingBasis = DosingBasis.mass;
-        }
       });
     }
   }

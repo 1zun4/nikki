@@ -63,6 +63,7 @@ class QuickTakeAmbiguous extends QuickTakeResult {
 /// @agent claude-opus-5-6
 class MedicationIntakeManager {
   static final Set<String> _inFlightSlots = {};
+  static final Expando<Future<void>> _lastChange = Expando();
 
   final MedicationIntakeProvider _medicationIntakeProvider;
   final SupplyItemProvider _supplyItemProvider;
@@ -94,14 +95,8 @@ class MedicationIntakeManager {
     final timezone = await FlutterTimezone.getLocalTimezone();
     final tzName = timezone.identifier;
 
-    final usedIds = {for (final it in _medicationIntakeProvider.intakes) it.id};
-    var id = clock.now().millisecondsSinceEpoch;
-    while (usedIds.contains(id)) {
-      id++;
-    }
-
     final intake = MedicationIntake(
-      id: id,
+      id: randomId(),
       takenDose: takenDose,
       scheduledDate: scheduledDate,
       scheduledTime: scheduledTime,
@@ -212,55 +207,19 @@ class MedicationIntakeManager {
     TimeOfDay? scheduledTime,
     DateTime? takenDateTime,
   }) async {
-    final takenDose = dose ?? schedule.dose;
-    final isMeasured = takenDose > Decimal.zero;
     final key =
         '${schedule.id}/${scheduledDate ?? ''}/${scheduledTime?.hour ?? ''}:${scheduledTime?.minute ?? ''}';
-    if (_inFlightSlots.contains(key)) return const QuickTakeAlreadyLogged();
-    if (isSlotLogged(schedule, scheduledDate, scheduledTime)) {
-      return const QuickTakeAlreadyLogged();
-    }
-    final unslotted = existingUnslottedIntakeOn(schedule, scheduledDate);
-    if (unslotted != null) {
-      return QuickTakeAmbiguous(unslotted);
-    }
-    if (!canQuickTake(schedule, dose: dose)) {
-      return const QuickTakeNeedsForm();
-    }
-
-    _inFlightSlots.add(key);
+    if (!_inFlightSlots.add(key)) return const QuickTakeAlreadyLogged();
     try {
-      if (isSlotLogged(schedule, scheduledDate, scheduledTime)) {
-        return const QuickTakeAlreadyLogged();
-      }
-      final unslottedNow = existingUnslottedIntakeOn(schedule, scheduledDate);
-      if (unslottedNow != null) {
-        return QuickTakeAmbiguous(unslottedNow);
-      }
-      final suggested =
-          isMeasured ? suggestMedicationItem(schedule: schedule) : null;
-      final consumables = isMeasured
-          ? suggestConsumableItems(schedule: schedule)
-          : const <ConsumableSupplyItem>[];
-      final placement =
-          isMeasured && schedule.administrationRoute.usesPlacements
-              ? suggestNextPlacement(scheduleId: schedule.id)
-              : null;
-      final injectionType = suggestInjectionType(scheduleId: schedule.id);
-      final deadSpace = suggestDeadSpace(scheduleId: schedule.id);
-      final intake = await takeMedication(
-        takenDose: takenDose,
-        scheduledDate: scheduledDate,
-        scheduledTime: scheduledTime,
-        takenDateTime: (takenDateTime ?? clock.now()).toUtc(),
-        medicationItem: suggested,
-        consumableItems: consumables,
-        schedule: schedule,
-        placements: placement == null ? const [] : [placement],
-        injectionType: injectionType,
-        deadSpace: deadSpace,
+      return await _afterLastChange(
+        () => _quickTake(
+          schedule,
+          dose,
+          scheduledDate,
+          scheduledTime,
+          (takenDateTime ?? clock.now()).toUtc(),
+        ),
       );
-      return QuickTakeLogged(intake);
     } finally {
       _inFlightSlots.remove(key);
     }
@@ -291,7 +250,52 @@ class MedicationIntakeManager {
     ]);
   }
 
-  Future<bool> undoQuickTake(MedicationIntake logged) async {
+  Future<T> _afterLastChange<T>(Future<T> Function() change) {
+    final last = _lastChange[_supplyItemProvider] ?? Future.value();
+    final result = last.then((_) => change());
+    _lastChange[_supplyItemProvider] = result.then((_) {}, onError: (_) {});
+    return result;
+  }
+
+  Future<QuickTakeResult> _quickTake(
+    MedicationSchedule schedule,
+    Decimal? dose,
+    Date? scheduledDate,
+    TimeOfDay? scheduledTime,
+    DateTime takenDateTime,
+  ) async {
+    if (isSlotLogged(schedule, scheduledDate, scheduledTime)) {
+      return const QuickTakeAlreadyLogged();
+    }
+    final unslotted = existingUnslottedIntakeOn(schedule, scheduledDate);
+    if (unslotted != null) return QuickTakeAmbiguous(unslotted);
+    if (!canQuickTake(schedule, dose: dose)) return const QuickTakeNeedsForm();
+
+    final takenDose = dose ?? schedule.dose;
+    final isMeasured = takenDose > Decimal.zero;
+    final placement = isMeasured && schedule.administrationRoute.usesPlacements
+        ? suggestNextPlacement(scheduleId: schedule.id)
+        : null;
+    return QuickTakeLogged(await takeMedication(
+      takenDose: takenDose,
+      scheduledDate: scheduledDate,
+      scheduledTime: scheduledTime,
+      takenDateTime: takenDateTime,
+      medicationItem:
+          isMeasured ? suggestMedicationItem(schedule: schedule) : null,
+      consumableItems:
+          isMeasured ? suggestConsumableItems(schedule: schedule) : const [],
+      schedule: schedule,
+      placements: placement == null ? const [] : [placement],
+      injectionType: suggestInjectionType(scheduleId: schedule.id),
+      deadSpace: suggestDeadSpace(scheduleId: schedule.id),
+    ));
+  }
+
+  Future<bool> undoQuickTake(MedicationIntake logged) =>
+      _afterLastChange(() => _undoQuickTake(logged));
+
+  Future<bool> _undoQuickTake(MedicationIntake logged) async {
     final db = await _medicationIntakeProvider.repository.database;
     final rows = await db.query(
       'medication_intakes',
