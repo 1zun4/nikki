@@ -973,9 +973,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Suggest per schedule'
   String get placementSuggestionPerScheduleTitle => 'Suggest per schedule';
 
-  /// en: 'Base the next-site suggestion on this schedule's history only.'
+  /// en: 'Base the next-site suggestion on this schedule's history only. Schedules with a group always count every dose.'
   String get placementSuggestionPerScheduleDescription =>
-      'Base the next-site suggestion on this schedule\'s history only.';
+      'Base the next-site suggestion on this schedule\'s history only. Schedules with a group always count every dose.';
 
   /// en: 'Required field'
   String get requiredField => 'Required field';
@@ -2159,193 +2159,441 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get ownAmountsKeepUnit =>
       'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.';
 
-  /// en: 'Add symptom'
-  String get addSymptom => 'Add symptom';
+  /// en: 'Not chosen'
+  String get syringeNone => 'Not chosen';
 
-  /// en: 'Edit symptom'
-  String get editSymptom => 'Edit symptom';
+  /// en: 'Vial'
+  String get vial => 'Vial';
 
-  /// en: 'Edit'
-  String get edit => 'Edit';
+  /// en: 'Ready to use or still powder'
+  String get vialHint => 'Ready to use or still powder';
 
-  /// en: 'Felt fine'
-  String get feltFine => 'Felt fine';
+  /// en: 'New vial'
+  String get newVial => 'New vial';
 
-  /// en: 'I noticed something'
-  String get noticedSomething => 'I noticed something';
+  /// en: 'Ready to use'
+  String get vialReady => 'Ready to use';
 
-  /// en: 'Did you notice anything?'
-  String get symptomQuestion => 'Did you notice anything?';
+  /// en: 'Powder'
+  String get vialPowder => 'Powder';
 
-  /// en: 'From {from} to {to}'
-  String fromTo({required Object from, required Object to}) =>
-      'From ${from} to ${to}';
+  /// en: 'Total amount'
+  String get vialByTotal => 'Total amount';
 
-  /// en: 'Ask once a week'
-  String get asksForSymptoms => 'Ask once a week';
+  /// en: 'Strength'
+  String get vialByStrength => 'Strength';
 
-  /// en: 'The question stands on Home, a week after your last answer.'
-  String get asksForSymptomsHint =>
-      'The question stands on Home, a week after your last answer.';
+  /// en: 'Amount in the whole vial'
+  String get vialAmount => 'Amount in the whole vial';
 
-  /// en: 'What did you notice?'
-  String get symptomName => 'What did you notice?';
+  /// en: 'Liquid in the whole vial'
+  String get vialVolume => 'Liquid in the whole vial';
 
-  /// en: 'In your own words'
-  String get symptomOwnWords => 'In your own words';
+  /// en: 'Strength'
+  String get vialStrength => 'Strength';
 
-  /// en: 'On which days?'
-  String get symptomDays => 'On which days?';
+  /// en: 'How many of these'
+  String get vialCount => 'How many of these';
 
-  /// en: 'Began earlier'
-  String get beganEarlier => 'Began earlier';
+  /// en: 'Keep in reserve'
+  String get vialReserveSwitch => 'Keep in reserve';
 
-  /// en: 'Before the first day you chose'
-  String get beganEarlierHint => 'Before the first day you chose';
+  /// en: 'Nikki does not suggest it when you log a dose.'
+  String get vialReserveHint =>
+      'Nikki does not suggest it when you log a dose.';
 
-  /// en: 'How much did it get in the way?'
-  String get symptomImpact => 'How much did it get in the way?';
+  /// en: 'Blend'
+  String get blend => 'Blend';
 
-  /// en: 'Noticed it'
-  String get impactNoticed => 'Noticed it';
+  /// en: 'Two to five compounds in one vial'
+  String get blendHint => 'Two to five compounds in one vial';
 
-  /// en: 'Got in the way'
-  String get impactGotInTheWay => 'Got in the way';
+  /// en: 'Compounds in the vial'
+  String get blendParts => 'Compounds in the vial';
 
-  /// en: 'Stopped the day'
-  String get impactStoppedTheDay => 'Stopped the day';
+  /// en: 'Together'
+  String get blendTotalAmount => 'Together';
 
-  /// en: 'Which one do you suspect?'
-  String get suspectedCompound => 'Which one do you suspect?';
+  /// en: 'In use'
+  String get stageInUse => 'In use';
 
-  /// en: 'Not sure'
-  String get notSure => 'Not sure';
+  /// en: 'In reserve'
+  String get stageReserve => 'In reserve';
 
-  /// en: 'Your own guess. Nikki doesn't check it.'
-  String get suspectedCompoundHint =>
-      'Your own guess. Nikki doesn\'t check it.';
+  /// en: 'Empty'
+  String get stageEmpty => 'Empty';
 
-  /// en: 'Your guess: {compound}'
-  String suspected({required Object compound}) => 'Your guess: ${compound}';
+  /// en: 'Discarded'
+  String get stageDiscarded => 'Discarded';
 
-  /// en: 'What stands here happened on the same days, nothing more. It says nothing about a cause.'
-  String get sameTimeNote =>
-      'What stands here happened on the same days, nothing more. It says nothing about a cause.';
+  /// en: 'Powder'
+  String get stagePowder => 'Powder';
 
-  /// en: 'Nothing else entered for this day.'
-  String get nothingOnDay => 'Nothing else entered for this day.';
+  /// en: 'Mixing liquid'
+  String get mixingLiquid => 'Mixing liquid';
 
-  /// en: '{low} to {high} {unit}'
-  String estradiolRange(
-          {required Object low, required Object high, required Object unit}) =>
-      '${low} to ${high} ${unit}';
+  /// en: 'Mixing liquids'
+  String get mixingLiquids => 'Mixing liquids';
 
-  /// en: 'Symptoms you enter will appear here'
-  String get noSymptoms => 'Symptoms you enter will appear here';
+  /// en: 'For example a bottle of BAC water'
+  String get mixingLiquidHint => 'For example a bottle of BAC water';
 
-  /// en: 'Nothing entered yet'
-  String get noSymptomsYet => 'Nothing entered yet';
+  /// en: 'Liquid in the full bottle'
+  String get bottleVolume => 'Liquid in the full bottle';
 
-  /// en: 'Entered with a change of {schedule}'
-  String enteredWithChange({required Object schedule}) =>
-      'Entered with a change of ${schedule}';
+  /// en: 'Bottle'
+  String get bottle => 'Bottle';
 
-  /// en: 'Entered on {date}'
-  String enteredOn({required Object date}) => 'Entered on ${date}';
+  /// en: 'No bottle'
+  String get bottleNone => 'No bottle';
 
-  /// en: 'Answer to the weekly question of {date}'
-  String answeredOn({required Object date}) =>
-      'Answer to the weekly question of ${date}';
+  /// en: 'Used for vials'
+  String get bottleUsed => 'Used for vials';
 
-  /// en: 'Delete this answer?'
-  String get deleteAnswer => 'Delete this answer?';
+  /// en: 'Brand'
+  String get brand => 'Brand';
 
-  /// en: 'Nikki may ask about these days again.'
-  String get deleteAnswerHint => 'Nikki may ask about these days again.';
+  /// en: 'Lot number'
+  String get lotNumber => 'Lot number';
 
-  /// en: 'Delete this symptom?'
-  String get deleteSymptom => 'Delete this symptom?';
+  /// en: 'Pharmacy'
+  String get pharmacy => 'Pharmacy';
 
-  /// en: 'Weekly questions'
-  String get symptomChecks => 'Weekly questions';
+  /// en: 'Mixed on'
+  String get mixedOn => 'Mixed on';
 
-  /// en: 'Impact'
-  String get symptomColumnImpact => 'Impact';
+  /// en: 'Opened on'
+  String get openedOn => 'Opened on';
 
-  /// en: 'Your guess'
-  String get symptomColumnCompound => 'Your guess';
+  /// en: 'Expires on'
+  String get expiresOn => 'Expires on';
 
-  /// en: 'Nausea'
-  String get symptomNausea => 'Nausea';
+  /// en: 'Discard on'
+  String get discardOn => 'Discard on';
 
-  /// en: 'Vomiting'
-  String get symptomVomiting => 'Vomiting';
+  /// en: 'Remove the date'
+  String get clearDate => 'Remove the date';
 
-  /// en: 'Diarrhea'
-  String get symptomDiarrhea => 'Diarrhea';
+  /// en: 'Details'
+  String get vialDetails => 'Details';
 
-  /// en: 'Constipation'
-  String get symptomConstipation => 'Constipation';
+  /// en: 'Edit details'
+  String get editDetails => 'Edit details';
 
-  /// en: 'Stomach pain'
-  String get symptomStomachPain => 'Stomach pain';
+  /// en: 'Left'
+  String get left => 'Left';
 
-  /// en: 'Bloating'
-  String get symptomBloating => 'Bloating';
+  /// en: '{left} left'
+  String leftOf({required Object left}) => '${left} left';
 
-  /// en: 'Less appetite'
-  String get symptomLessAppetite => 'Less appetite';
+  /// en: 'of {total}'
+  String leftOfTotal({required Object total}) => 'of ${total}';
 
-  /// en: 'Headache'
-  String get symptomHeadache => 'Headache';
+  /// en: 'Mix'
+  String get mixVial => 'Mix';
 
-  /// en: 'Dizziness'
-  String get symptomDizziness => 'Dizziness';
+  /// en: 'Liquid added'
+  String get mixingLiquidAdded => 'Liquid added';
 
-  /// en: 'Tiredness'
-  String get symptomTiredness => 'Tiredness';
+  /// en: 'From another bottle too'
+  String get anotherBottle => 'From another bottle too';
 
-  /// en: 'Poor sleep'
-  String get symptomPoorSleep => 'Poor sleep';
+  /// en: 'Remove this liquid'
+  String get removeBottle => 'Remove this liquid';
 
-  /// en: 'Hot flashes'
-  String get symptomHotFlashes => 'Hot flashes';
+  /// en: 'In the vial afterwards'
+  String get mixedResult => 'In the vial afterwards';
 
-  /// en: 'Sweating'
-  String get symptomSweating => 'Sweating';
+  /// en: 'Add liquid'
+  String get addLiquid => 'Add liquid';
 
-  /// en: 'Palpitations'
-  String get symptomPalpitations => 'Palpitations';
+  /// en: 'The vial gets weaker, the draw bigger.'
+  String get addLiquidHint => 'The vial gets weaker, the draw bigger.';
 
-  /// en: 'Mood swings'
-  String get symptomMoodSwings => 'Mood swings';
+  /// en: 'Change liquid'
+  String get changeLiquid => 'Change liquid';
 
-  /// en: 'Low mood'
-  String get symptomLowMood => 'Low mood';
+  /// en: 'Fill in one. Nikki works out the other two.'
+  String get liquidExplanation => 'Fill in one. Nikki works out the other two.';
 
-  /// en: 'Anxiety'
-  String get symptomAnxiety => 'Anxiety';
+  /// en: 'Liquid added'
+  String get liquidAdded => 'Liquid added';
 
-  /// en: 'Tender breasts'
-  String get symptomBreastTenderness => 'Tender breasts';
+  /// en: 'Before'
+  String get before => 'Before';
 
-  /// en: 'Joint pain'
-  String get symptomJointPain => 'Joint pain';
+  /// en: 'After'
+  String get after => 'After';
 
-  /// en: 'Muscle cramps'
-  String get symptomMuscleCramps => 'Muscle cramps';
+  /// en: 'What changes'
+  String get strengthChanges => 'What changes';
 
-  /// en: 'Pimples'
-  String get symptomPimples => 'Pimples';
+  /// en: 'Left in the vial'
+  String get amountStays => 'Left in the vial';
 
-  /// en: 'Itching'
-  String get symptomItching => 'Itching';
+  /// en: 'Check this one yourself'
+  String get checkYourself => 'Check this one yourself';
 
-  /// en: 'Sore injection site'
-  String get symptomSoreInjectionSite => 'Sore injection site';
+  /// en: 'You typed its draw: {draw}'
+  String checkYourselfHint({required Object draw}) =>
+      'You typed its draw: ${draw}';
 
-  /// en: 'Hair loss'
-  String get symptomHairLoss => 'Hair loss';
+  /// en: 'This also changes the strength of {name} now.'
+  String strengthChangeNotice({required Object name}) =>
+      'This also changes the strength of ${name} now.';
+
+  /// en: 'Save anyway'
+  String get applyChange => 'Save anyway';
+
+  /// en: 'Which one is right?'
+  String get doseQuestions => 'Which one is right?';
+
+  /// en: '{date}: entered with {typed}, but the vial had {real}.'
+  String doseQuestion(
+          {required Object date,
+          required Object typed,
+          required Object real}) =>
+      '${date}: entered with ${typed}, but the vial had ${real}.';
+
+  /// en: '{draw} drawn, that was {dose}'
+  String keepDrawnAnswer({required Object draw, required Object dose}) =>
+      '${draw} drawn, that was ${dose}';
+
+  /// en: '{dose} taken, that was {draw}'
+  String keepDoseAnswer({required Object dose, required Object draw}) =>
+      '${dose} taken, that was ${draw}';
+
+  /// en: 'Which strength did it have?'
+  String get doseHasQuestion => 'Which strength did it have?';
+
+  /// en: 'The vial had another strength at that time. Answer it on the vial's page.'
+  String get doseHasQuestionHint =>
+      'The vial had another strength at that time. Answer it on the vial\'s page.';
+
+  /// en: 'Adjust what is left'
+  String get adjustVial => 'Adjust what is left';
+
+  /// en: 'Something was spilled, or you counted'
+  String get adjustVialHint => 'Something was spilled, or you counted';
+
+  /// en: 'Left in the vial now'
+  String get leftInVialNow => 'Left in the vial now';
+
+  /// en: 'Reason'
+  String get adjustmentReason => 'Reason';
+
+  /// en: 'Spilled'
+  String get reasonSpilled => 'Spilled';
+
+  /// en: 'Measured again'
+  String get reasonCounted => 'Measured again';
+
+  /// en: 'Other'
+  String get reasonOther => 'Other';
+
+  /// en: 'Edited'
+  String get reasonEdited => 'Edited';
+
+  /// en: 'Import'
+  String get reasonImport => 'Import';
+
+  /// en: 'Delete this adjustment?'
+  String get deleteAdjustment => 'Delete this adjustment?';
+
+  /// en: 'Delete this liquid?'
+  String get deleteLiquid => 'Delete this liquid?';
+
+  /// en: 'Put in reserve'
+  String get putInReserve => 'Put in reserve';
+
+  /// en: 'Use this vial'
+  String get putInUse => 'Use this vial';
+
+  /// en: 'Mark as discarded'
+  String get discardVial => 'Mark as discarded';
+
+  /// en: 'Its history stays.'
+  String get discardVialHint => 'Its history stays.';
+
+  /// en: 'At the start'
+  String get vialFilled => 'At the start';
+
+  /// en: 'Correct the start'
+  String get correctStart => 'Correct the start';
+
+  /// en: 'Another unit would turn earlier amounts into other ones'
+  String get unitWouldChange =>
+      'Another unit would turn earlier amounts into other ones';
+
+  /// en: 'Mixed'
+  String get vialMixed => 'Mixed';
+
+  /// en: 'with {amount} lost'
+  String historyWaste({required Object amount}) => 'with ${amount} lost';
+
+  /// en: 'Adjusted'
+  String get historyAdjustment => 'Adjusted';
+
+  /// en: 'Liquid added'
+  String get historyLiquid => 'Liquid added';
+
+  /// en: 'then {left}'
+  String historyLeft({required Object left}) => 'then ${left}';
+
+  /// en: 'new strength {strength}'
+  String historyNewStrength({required Object strength}) =>
+      'new strength ${strength}';
+
+  /// en: 'Show all ({count})'
+  String moreHistory({required Object count}) => 'Show all (${count})';
+
+  /// en: 'Without a date'
+  String get undated => 'Without a date';
+
+  /// en: 'Draw'
+  String get drawTitle => 'Draw';
+
+  /// en: '{units} ({volume})'
+  String drawPair({required Object units, required Object volume}) =>
+      '${units} (${volume})';
+
+  /// en: '{draw} on a syringe with {size}'
+  String drawOnSyringe({required Object draw, required Object size}) =>
+      '${draw} on a syringe with ${size}';
+
+  /// en: 'In this draw'
+  String get inThisDraw => 'In this draw';
+
+  /// en: 'Take the rest from another vial'
+  String get takeRestFrom => 'Take the rest from another vial';
+
+  /// en: 'Only from one vial'
+  String get onlyOneVial => 'Only from one vial';
+
+  /// en: '1. {name}'
+  String firstVial({required Object name}) => '1. ${name}';
+
+  /// en: '2. {name}'
+  String secondVial({required Object name}) => '2. ${name}';
+
+  /// en: 'Taken from two vials'
+  String get splitVials => 'Taken from two vials';
+
+  /// en: 'Deleted vial'
+  String get deletedVial => 'Deleted vial';
+
+  /// en: 'Smaller than what came from the other vial'
+  String get splitTooSmall => 'Smaller than what came from the other vial';
+
+  /// en: 'What happened to the strength?'
+  String get strengthWrongTitle => 'What happened to the strength?';
+
+  /// en: 'It was wrong from the start'
+  String get strengthWrongFromStart => 'It was wrong from the start';
+
+  /// en: 'The liquid stays, the amount is worked out anew.'
+  String get strengthWrongFromStartHint =>
+      'The liquid stays, the amount is worked out anew.';
+
+  /// en: 'I added liquid'
+  String get strengthLiquidAdded => 'I added liquid';
+
+  /// en: 'The amount stays, the vial gets weaker.'
+  String get strengthLiquidAddedHint =>
+      'The amount stays, the vial gets weaker.';
+
+  /// en: 'Liquid went into this vial. Correct volume and strength in the entries on its page.'
+  String get strengthInEntries =>
+      'Liquid went into this vial. Correct volume and strength in the entries on its page.';
+
+  /// en: 'Mixing calculator'
+  String get mixingCalculator => 'Mixing calculator';
+
+  /// en: 'New vial'
+  String get calculatorNewVial => 'New vial';
+
+  /// en: 'Vial in use'
+  String get calculatorInUse => 'Vial in use';
+
+  /// en: 'Choose a vial'
+  String get calculatorChooseVial => 'Choose a vial';
+
+  /// en: 'Dose'
+  String get calculatorDose => 'Dose';
+
+  /// en: 'No vial is in use.'
+  String get calculatorNoVials => 'No vial is in use.';
+
+  /// en: 'Nikki calculates with what you type in and suggests nothing.'
+  String get calculatorArithmetic =>
+      'Nikki calculates with what you type in and suggests nothing.';
+
+  /// en: 'No liquid yet'
+  String get problemNotMixed => 'No liquid yet';
+
+  /// en: 'The strength is missing'
+  String get problemNoStrength => 'The strength is missing';
+
+  /// en: 'The amount is missing'
+  String get problemNoDose => 'The amount is missing';
+
+  /// en: 'The vial was empty when the liquid came in'
+  String get problemEmptyWhenLiquidCame =>
+      'The vial was empty when the liquid came in';
+
+  /// en: 'Nothing is left in the vial'
+  String get problemEmpty => 'Nothing is left in the vial';
+
+  /// en: 'Enter a number above 0'
+  String get problemNotPositive => 'Enter a number above 0';
+
+  /// en: 'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.'
+  String get problemTakesLiquidAway =>
+      'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.';
+
+  /// en: 'This is not after the vial was mixed'
+  String get problemBeforeMixing => 'This is not after the vial was mixed';
+
+  /// en: 'The bottle does not hold that much'
+  String get problemBottleTooEmpty => 'The bottle does not hold that much';
+
+  /// en: 'The vial does not hold that much'
+  String get problemVialTooEmpty => 'The vial does not hold that much';
+
+  /// en: 'More than the vial ever held'
+  String get problemMoreThanItHeld => 'More than the vial ever held';
+
+  /// en: 'Does not fit into this syringe'
+  String get problemSyringeTooSmall => 'Does not fit into this syringe';
+
+  /// en: 'The compounds have different units'
+  String get problemDifferentUnits => 'The compounds have different units';
+
+  /// en: 'Answer the questions about earlier doses first'
+  String get problemDosesToAnswer =>
+      'Answer the questions about earlier doses first';
+
+  /// en: 'Delete {name}?'
+  String deleteVialQuestion({required Object name}) => 'Delete ${name}?';
+
+  /// en: 'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.'
+  String get deleteMixedVialHint =>
+      'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.';
+
+  /// en: 'Time'
+  String get time => 'Time';
+
+  /// en: 'Syringe'
+  String get syringeSize => 'Syringe';
+
+  /// en: 'In the vial afterwards'
+  String get volumeAfterwards => 'In the vial afterwards';
+
+  /// en: 'Strength afterwards'
+  String get strengthAfterwards => 'Strength afterwards';
+
+  /// en: 'Compound (optional)'
+  String get compoundOptional => 'Compound (optional)';
 
   /// en: 'Sign in'
   String get signIn => 'Sign in';
@@ -2513,6 +2761,93 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Signing out did not work. Try again.'
   String get signOutFailed => 'Signing out did not work. Try again.';
+
+  /// en: 'Groups'
+  String get siteGroups => 'Groups';
+
+  /// en: 'New group'
+  String get newSiteGroup => 'New group';
+
+  /// en: 'Edit group'
+  String get editSiteGroup => 'Edit group';
+
+  /// en: 'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.'
+  String get siteGroupsHint =>
+      'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.';
+
+  /// en: 'Choose at least one site.'
+  String get siteGroupNoSite => 'Choose at least one site.';
+
+  /// en: 'Schedules with this group go back to all sites. Past doses stay.'
+  String get siteGroupDeleteHint =>
+      'Schedules with this group go back to all sites. Past doses stay.';
+
+  /// en: 'There is already a group with this name.'
+  String get siteGroupTaken => 'There is already a group with this name.';
+
+  /// en: 'Sites'
+  String get siteRotation => 'Sites';
+
+  /// en: 'All sites'
+  String get siteRotationAll => 'All sites';
+
+  /// en: 'Other sites'
+  String get siteRotationOther => 'Other sites';
+
+  /// en: 'Suggested'
+  String get siteSuggested => 'Suggested';
+
+  /// en: 'Never used'
+  String get siteNeverUsed => 'Never used';
+
+  /// en: 'Last used: {when}'
+  String siteLastUse({required Object when}) => 'Last used: ${when}';
+
+  /// en: 'Rename site'
+  String get siteRename => 'Rename site';
+
+  /// en: 'Past doses get the new name too.'
+  String get siteRenameHint => 'Past doses get the new name too.';
+
+  /// en: 'There is already a site with this name.'
+  String get siteTaken => 'There is already a site with this name.';
+
+  /// en: 'Delete site'
+  String get siteDelete => 'Delete site';
+
+  /// en: 'It is no longer suggested. Past doses keep it.'
+  String get siteDeleteHint => 'It is no longer suggested. Past doses keep it.';
+
+  /// en: 'Bring back'
+  String get siteBringBack => 'Bring back';
+
+  /// en: 'Deleted, but in past doses'
+  String get sitesEarlier => 'Deleted, but in past doses';
+
+  /// en: 'Start with twelve sites'
+  String get sitesTwelve => 'Start with twelve sites';
+
+  /// en: 'Pick which ones to add. You can rename and delete them.'
+  String get sitesTwelveHint =>
+      'Pick which ones to add. You can rename and delete them.';
+
+  /// en: 'Upper left abdomen'
+  String get siteUpperLeftAbdomen => 'Upper left abdomen';
+
+  /// en: 'Upper right abdomen'
+  String get siteUpperRightAbdomen => 'Upper right abdomen';
+
+  /// en: 'Lower left abdomen'
+  String get siteLowerLeftAbdomen => 'Lower left abdomen';
+
+  /// en: 'Lower right abdomen'
+  String get siteLowerRightAbdomen => 'Lower right abdomen';
+
+  /// en: 'Left hip'
+  String get siteLeftHip => 'Left hip';
+
+  /// en: 'Right hip'
+  String get siteRightHip => 'Right hip';
 
   /// en: 'Food'
   String get bodyFood => 'Food';
@@ -2763,6 +3098,194 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Each point covers the 28 days before it'
   String get energyChartHint => 'Each point covers the 28 days before it';
+
+  /// en: 'Add symptom'
+  String get addSymptom => 'Add symptom';
+
+  /// en: 'Edit symptom'
+  String get editSymptom => 'Edit symptom';
+
+  /// en: 'Edit'
+  String get edit => 'Edit';
+
+  /// en: 'Felt fine'
+  String get feltFine => 'Felt fine';
+
+  /// en: 'I noticed something'
+  String get noticedSomething => 'I noticed something';
+
+  /// en: 'Did you notice anything?'
+  String get symptomQuestion => 'Did you notice anything?';
+
+  /// en: 'From {from} to {to}'
+  String fromTo({required Object from, required Object to}) =>
+      'From ${from} to ${to}';
+
+  /// en: 'Ask once a week'
+  String get asksForSymptoms => 'Ask once a week';
+
+  /// en: 'The question stands on Home, a week after your last answer.'
+  String get asksForSymptomsHint =>
+      'The question stands on Home, a week after your last answer.';
+
+  /// en: 'What did you notice?'
+  String get symptomName => 'What did you notice?';
+
+  /// en: 'In your own words'
+  String get symptomOwnWords => 'In your own words';
+
+  /// en: 'On which days?'
+  String get symptomDays => 'On which days?';
+
+  /// en: 'Began earlier'
+  String get beganEarlier => 'Began earlier';
+
+  /// en: 'Before the first day you chose'
+  String get beganEarlierHint => 'Before the first day you chose';
+
+  /// en: 'How much did it get in the way?'
+  String get symptomImpact => 'How much did it get in the way?';
+
+  /// en: 'Noticed it'
+  String get impactNoticed => 'Noticed it';
+
+  /// en: 'Got in the way'
+  String get impactGotInTheWay => 'Got in the way';
+
+  /// en: 'Stopped the day'
+  String get impactStoppedTheDay => 'Stopped the day';
+
+  /// en: 'Which one do you suspect?'
+  String get suspectedCompound => 'Which one do you suspect?';
+
+  /// en: 'Not sure'
+  String get notSure => 'Not sure';
+
+  /// en: 'Your own guess. Nikki doesn't check it.'
+  String get suspectedCompoundHint =>
+      'Your own guess. Nikki doesn\'t check it.';
+
+  /// en: 'Your guess: {compound}'
+  String suspected({required Object compound}) => 'Your guess: ${compound}';
+
+  /// en: 'What stands here happened on the same days, nothing more. It says nothing about a cause.'
+  String get sameTimeNote =>
+      'What stands here happened on the same days, nothing more. It says nothing about a cause.';
+
+  /// en: 'Nothing else entered for this day.'
+  String get nothingOnDay => 'Nothing else entered for this day.';
+
+  /// en: '{low} to {high} {unit}'
+  String estradiolRange(
+          {required Object low, required Object high, required Object unit}) =>
+      '${low} to ${high} ${unit}';
+
+  /// en: 'Symptoms you enter will appear here'
+  String get noSymptoms => 'Symptoms you enter will appear here';
+
+  /// en: 'Nothing entered yet'
+  String get noSymptomsYet => 'Nothing entered yet';
+
+  /// en: 'Entered with a change of {schedule}'
+  String enteredWithChange({required Object schedule}) =>
+      'Entered with a change of ${schedule}';
+
+  /// en: 'Entered on {date}'
+  String enteredOn({required Object date}) => 'Entered on ${date}';
+
+  /// en: 'Answer to the weekly question of {date}'
+  String answeredOn({required Object date}) =>
+      'Answer to the weekly question of ${date}';
+
+  /// en: 'Delete this answer?'
+  String get deleteAnswer => 'Delete this answer?';
+
+  /// en: 'Nikki may ask about these days again.'
+  String get deleteAnswerHint => 'Nikki may ask about these days again.';
+
+  /// en: 'Delete this symptom?'
+  String get deleteSymptom => 'Delete this symptom?';
+
+  /// en: 'Weekly questions'
+  String get symptomChecks => 'Weekly questions';
+
+  /// en: 'Impact'
+  String get symptomColumnImpact => 'Impact';
+
+  /// en: 'Your guess'
+  String get symptomColumnCompound => 'Your guess';
+
+  /// en: 'Nausea'
+  String get symptomNausea => 'Nausea';
+
+  /// en: 'Vomiting'
+  String get symptomVomiting => 'Vomiting';
+
+  /// en: 'Diarrhea'
+  String get symptomDiarrhea => 'Diarrhea';
+
+  /// en: 'Constipation'
+  String get symptomConstipation => 'Constipation';
+
+  /// en: 'Stomach pain'
+  String get symptomStomachPain => 'Stomach pain';
+
+  /// en: 'Bloating'
+  String get symptomBloating => 'Bloating';
+
+  /// en: 'Less appetite'
+  String get symptomLessAppetite => 'Less appetite';
+
+  /// en: 'Headache'
+  String get symptomHeadache => 'Headache';
+
+  /// en: 'Dizziness'
+  String get symptomDizziness => 'Dizziness';
+
+  /// en: 'Tiredness'
+  String get symptomTiredness => 'Tiredness';
+
+  /// en: 'Poor sleep'
+  String get symptomPoorSleep => 'Poor sleep';
+
+  /// en: 'Hot flashes'
+  String get symptomHotFlashes => 'Hot flashes';
+
+  /// en: 'Sweating'
+  String get symptomSweating => 'Sweating';
+
+  /// en: 'Palpitations'
+  String get symptomPalpitations => 'Palpitations';
+
+  /// en: 'Mood swings'
+  String get symptomMoodSwings => 'Mood swings';
+
+  /// en: 'Low mood'
+  String get symptomLowMood => 'Low mood';
+
+  /// en: 'Anxiety'
+  String get symptomAnxiety => 'Anxiety';
+
+  /// en: 'Tender breasts'
+  String get symptomBreastTenderness => 'Tender breasts';
+
+  /// en: 'Joint pain'
+  String get symptomJointPain => 'Joint pain';
+
+  /// en: 'Muscle cramps'
+  String get symptomMuscleCramps => 'Muscle cramps';
+
+  /// en: 'Pimples'
+  String get symptomPimples => 'Pimples';
+
+  /// en: 'Itching'
+  String get symptomItching => 'Itching';
+
+  /// en: 'Sore injection site'
+  String get symptomSoreInjectionSite => 'Sore injection site';
+
+  /// en: 'Hair loss'
+  String get symptomHairLoss => 'Hair loss';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -3071,6 +3594,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: '${count} doses left',
       );
 
+  /// en: '(one) {unit} (other) {units}'
+  String syringeUnits({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'unit',
+        other: 'units',
+      );
+
+  /// en: '(one) {Afterwards Nikki asks about {count} dose.} (other) {Afterwards Nikki asks about {count} doses.}'
+  String dosesToAnswerLater({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Afterwards Nikki asks about ${count} dose.',
+        other: 'Afterwards Nikki asks about ${count} doses.',
+      );
+
   /// en: '(one) {{count} value made no sense and was left out} (other) {{count} values made no sense and were left out}'
   String appLeftOut({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -3085,6 +3624,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} day could not be read and stays as it was',
         other: '${count} days could not be read and stay as they were',
+      );
+
+  /// en: '(one) {{count} dose} (other) {{count} doses}'
+  String siteUses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose',
+        other: '${count} doses',
       );
 
   /// en: '(one) {{amount} portion} (other) {{amount} portions}'
@@ -3508,7 +4055,7 @@ extension on Translations {
           'addSiteToGetStarted' => 'Add a site below to get started.',
           'placementSuggestionPerScheduleTitle' => 'Suggest per schedule',
           'placementSuggestionPerScheduleDescription' =>
-            'Base the next-site suggestion on this schedule\'s history only.',
+            'Base the next-site suggestion on this schedule\'s history only. Schedules with a group always count every dose.',
           'requiredField' => 'Required field',
           'mustBePositiveNumber' => 'Must be a positive number',
           'mustBeBetween1And28' => 'Must be between 1 and 28',
@@ -3959,76 +4506,165 @@ extension on Translations {
               'The end date ${date} is dropped.',
           'ownAmountsKeepUnit' =>
             'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.',
-          'addSymptom' => 'Add symptom',
-          'editSymptom' => 'Edit symptom',
-          'edit' => 'Edit',
-          'feltFine' => 'Felt fine',
-          'noticedSomething' => 'I noticed something',
-          'symptomQuestion' => 'Did you notice anything?',
-          'fromTo' => ({required Object from, required Object to}) =>
-              'From ${from} to ${to}',
-          'asksForSymptoms' => 'Ask once a week',
-          'asksForSymptomsHint' =>
-            'The question stands on Home, a week after your last answer.',
-          'symptomName' => 'What did you notice?',
-          'symptomOwnWords' => 'In your own words',
-          'symptomDays' => 'On which days?',
-          'beganEarlier' => 'Began earlier',
-          'beganEarlierHint' => 'Before the first day you chose',
-          'symptomImpact' => 'How much did it get in the way?',
-          'impactNoticed' => 'Noticed it',
-          'impactGotInTheWay' => 'Got in the way',
-          'impactStoppedTheDay' => 'Stopped the day',
-          'suspectedCompound' => 'Which one do you suspect?',
-          'notSure' => 'Not sure',
-          'suspectedCompoundHint' => 'Your own guess. Nikki doesn\'t check it.',
-          'suspected' => ({required Object compound}) =>
-              'Your guess: ${compound}',
-          'sameTimeNote' =>
-            'What stands here happened on the same days, nothing more. It says nothing about a cause.',
-          'nothingOnDay' => 'Nothing else entered for this day.',
-          'estradiolRange' => (
-                  {required Object low,
-                  required Object high,
-                  required Object unit}) =>
-              '${low} to ${high} ${unit}',
-          'noSymptoms' => 'Symptoms you enter will appear here',
-          'noSymptomsYet' => 'Nothing entered yet',
-          'enteredWithChange' => ({required Object schedule}) =>
-              'Entered with a change of ${schedule}',
-          'enteredOn' => ({required Object date}) => 'Entered on ${date}',
-          'answeredOn' => ({required Object date}) =>
-              'Answer to the weekly question of ${date}',
-          'deleteAnswer' => 'Delete this answer?',
-          'deleteAnswerHint' => 'Nikki may ask about these days again.',
-          'deleteSymptom' => 'Delete this symptom?',
-          'symptomChecks' => 'Weekly questions',
-          'symptomColumnImpact' => 'Impact',
-          'symptomColumnCompound' => 'Your guess',
-          'symptomNausea' => 'Nausea',
-          'symptomVomiting' => 'Vomiting',
-          'symptomDiarrhea' => 'Diarrhea',
-          'symptomConstipation' => 'Constipation',
-          'symptomStomachPain' => 'Stomach pain',
-          'symptomBloating' => 'Bloating',
-          'symptomLessAppetite' => 'Less appetite',
-          'symptomHeadache' => 'Headache',
-          'symptomDizziness' => 'Dizziness',
-          'symptomTiredness' => 'Tiredness',
-          'symptomPoorSleep' => 'Poor sleep',
-          'symptomHotFlashes' => 'Hot flashes',
-          'symptomSweating' => 'Sweating',
-          'symptomPalpitations' => 'Palpitations',
-          'symptomMoodSwings' => 'Mood swings',
-          'symptomLowMood' => 'Low mood',
-          'symptomAnxiety' => 'Anxiety',
-          'symptomBreastTenderness' => 'Tender breasts',
-          'symptomJointPain' => 'Joint pain',
-          'symptomMuscleCramps' => 'Muscle cramps',
-          'symptomPimples' => 'Pimples',
-          'symptomItching' => 'Itching',
-          'symptomSoreInjectionSite' => 'Sore injection site',
-          'symptomHairLoss' => 'Hair loss',
+          'syringeNone' => 'Not chosen',
+          'vial' => 'Vial',
+          'vialHint' => 'Ready to use or still powder',
+          'newVial' => 'New vial',
+          'vialReady' => 'Ready to use',
+          'vialPowder' => 'Powder',
+          'vialByTotal' => 'Total amount',
+          'vialByStrength' => 'Strength',
+          'vialAmount' => 'Amount in the whole vial',
+          'vialVolume' => 'Liquid in the whole vial',
+          'vialStrength' => 'Strength',
+          'vialCount' => 'How many of these',
+          'vialReserveSwitch' => 'Keep in reserve',
+          'vialReserveHint' => 'Nikki does not suggest it when you log a dose.',
+          'blend' => 'Blend',
+          'blendHint' => 'Two to five compounds in one vial',
+          'blendParts' => 'Compounds in the vial',
+          'blendTotalAmount' => 'Together',
+          'stageInUse' => 'In use',
+          'stageReserve' => 'In reserve',
+          'stageEmpty' => 'Empty',
+          'stageDiscarded' => 'Discarded',
+          'stagePowder' => 'Powder',
+          'mixingLiquid' => 'Mixing liquid',
+          'mixingLiquids' => 'Mixing liquids',
+          'mixingLiquidHint' => 'For example a bottle of BAC water',
+          'bottleVolume' => 'Liquid in the full bottle',
+          'bottle' => 'Bottle',
+          'bottleNone' => 'No bottle',
+          'bottleUsed' => 'Used for vials',
+          'brand' => 'Brand',
+          'lotNumber' => 'Lot number',
+          'pharmacy' => 'Pharmacy',
+          'mixedOn' => 'Mixed on',
+          'openedOn' => 'Opened on',
+          'expiresOn' => 'Expires on',
+          'discardOn' => 'Discard on',
+          'clearDate' => 'Remove the date',
+          'vialDetails' => 'Details',
+          'editDetails' => 'Edit details',
+          'left' => 'Left',
+          'leftOf' => ({required Object left}) => '${left} left',
+          'leftOfTotal' => ({required Object total}) => 'of ${total}',
+          'mixVial' => 'Mix',
+          'mixingLiquidAdded' => 'Liquid added',
+          'anotherBottle' => 'From another bottle too',
+          'removeBottle' => 'Remove this liquid',
+          'mixedResult' => 'In the vial afterwards',
+          'addLiquid' => 'Add liquid',
+          'addLiquidHint' => 'The vial gets weaker, the draw bigger.',
+          'changeLiquid' => 'Change liquid',
+          'liquidExplanation' => 'Fill in one. Nikki works out the other two.',
+          'liquidAdded' => 'Liquid added',
+          'before' => 'Before',
+          'after' => 'After',
+          'strengthChanges' => 'What changes',
+          'amountStays' => 'Left in the vial',
+          'checkYourself' => 'Check this one yourself',
+          'checkYourselfHint' => ({required Object draw}) =>
+              'You typed its draw: ${draw}',
+          'strengthChangeNotice' => ({required Object name}) =>
+              'This also changes the strength of ${name} now.',
+          'applyChange' => 'Save anyway',
+          'doseQuestions' => 'Which one is right?',
+          'doseQuestion' => (
+                  {required Object date,
+                  required Object typed,
+                  required Object real}) =>
+              '${date}: entered with ${typed}, but the vial had ${real}.',
+          'keepDrawnAnswer' => ({required Object draw, required Object dose}) =>
+              '${draw} drawn, that was ${dose}',
+          'keepDoseAnswer' => ({required Object dose, required Object draw}) =>
+              '${dose} taken, that was ${draw}',
+          'doseHasQuestion' => 'Which strength did it have?',
+          'doseHasQuestionHint' =>
+            'The vial had another strength at that time. Answer it on the vial\'s page.',
+          'adjustVial' => 'Adjust what is left',
+          'adjustVialHint' => 'Something was spilled, or you counted',
+          'leftInVialNow' => 'Left in the vial now',
+          'adjustmentReason' => 'Reason',
+          'reasonSpilled' => 'Spilled',
+          'reasonCounted' => 'Measured again',
+          'reasonOther' => 'Other',
+          'reasonEdited' => 'Edited',
+          'reasonImport' => 'Import',
+          'deleteAdjustment' => 'Delete this adjustment?',
+          'deleteLiquid' => 'Delete this liquid?',
+          'putInReserve' => 'Put in reserve',
+          'putInUse' => 'Use this vial',
+          'discardVial' => 'Mark as discarded',
+          'discardVialHint' => 'Its history stays.',
+          'vialFilled' => 'At the start',
+          'correctStart' => 'Correct the start',
+          'unitWouldChange' =>
+            'Another unit would turn earlier amounts into other ones',
+          'vialMixed' => 'Mixed',
+          'historyWaste' => ({required Object amount}) => 'with ${amount} lost',
+          'historyAdjustment' => 'Adjusted',
+          'historyLiquid' => 'Liquid added',
+          'historyLeft' => ({required Object left}) => 'then ${left}',
+          'historyNewStrength' => ({required Object strength}) =>
+              'new strength ${strength}',
+          'moreHistory' => ({required Object count}) => 'Show all (${count})',
+          'undated' => 'Without a date',
+          'drawTitle' => 'Draw',
+          'drawPair' => ({required Object units, required Object volume}) =>
+              '${units} (${volume})',
+          'drawOnSyringe' => ({required Object draw, required Object size}) =>
+              '${draw} on a syringe with ${size}',
+          'inThisDraw' => 'In this draw',
+          'takeRestFrom' => 'Take the rest from another vial',
+          'onlyOneVial' => 'Only from one vial',
+          'firstVial' => ({required Object name}) => '1. ${name}',
+          'secondVial' => ({required Object name}) => '2. ${name}',
+          'splitVials' => 'Taken from two vials',
+          'deletedVial' => 'Deleted vial',
+          'splitTooSmall' => 'Smaller than what came from the other vial',
+          'strengthWrongTitle' => 'What happened to the strength?',
+          'strengthWrongFromStart' => 'It was wrong from the start',
+          'strengthWrongFromStartHint' =>
+            'The liquid stays, the amount is worked out anew.',
+          'strengthLiquidAdded' => 'I added liquid',
+          'strengthLiquidAddedHint' =>
+            'The amount stays, the vial gets weaker.',
+          'strengthInEntries' =>
+            'Liquid went into this vial. Correct volume and strength in the entries on its page.',
+          'mixingCalculator' => 'Mixing calculator',
+          'calculatorNewVial' => 'New vial',
+          'calculatorInUse' => 'Vial in use',
+          'calculatorChooseVial' => 'Choose a vial',
+          'calculatorDose' => 'Dose',
+          'calculatorNoVials' => 'No vial is in use.',
+          'calculatorArithmetic' =>
+            'Nikki calculates with what you type in and suggests nothing.',
+          'problemNotMixed' => 'No liquid yet',
+          'problemNoStrength' => 'The strength is missing',
+          'problemNoDose' => 'The amount is missing',
+          'problemEmptyWhenLiquidCame' =>
+            'The vial was empty when the liquid came in',
+          'problemEmpty' => 'Nothing is left in the vial',
+          'problemNotPositive' => 'Enter a number above 0',
+          'problemTakesLiquidAway' =>
+            'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.',
+          'problemBeforeMixing' => 'This is not after the vial was mixed',
+          'problemBottleTooEmpty' => 'The bottle does not hold that much',
+          'problemVialTooEmpty' => 'The vial does not hold that much',
+          'problemMoreThanItHeld' => 'More than the vial ever held',
+          'problemSyringeTooSmall' => 'Does not fit into this syringe',
+          'problemDifferentUnits' => 'The compounds have different units',
+          'problemDosesToAnswer' =>
+            'Answer the questions about earlier doses first',
+          'deleteVialQuestion' => ({required Object name}) => 'Delete ${name}?',
+          'deleteMixedVialHint' =>
+            'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.',
+          'time' => 'Time',
+          'syringeSize' => 'Syringe',
+          'volumeAfterwards' => 'In the vial afterwards',
+          'strengthAfterwards' => 'Strength afterwards',
+          'compoundOptional' => 'Compound (optional)',
           'signIn' => 'Sign in',
           'signInAgain' => 'Sign in again',
           'signOut' => 'Sign out',
@@ -4095,6 +4731,37 @@ extension on Translations {
           'keepAppData' => 'Keep data',
           'deleteAppData' => 'Delete data',
           'signOutFailed' => 'Signing out did not work. Try again.',
+          'siteGroups' => 'Groups',
+          'newSiteGroup' => 'New group',
+          'editSiteGroup' => 'Edit group',
+          'siteGroupsHint' =>
+            'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.',
+          'siteGroupNoSite' => 'Choose at least one site.',
+          'siteGroupDeleteHint' =>
+            'Schedules with this group go back to all sites. Past doses stay.',
+          'siteGroupTaken' => 'There is already a group with this name.',
+          'siteRotation' => 'Sites',
+          'siteRotationAll' => 'All sites',
+          'siteRotationOther' => 'Other sites',
+          'siteSuggested' => 'Suggested',
+          'siteNeverUsed' => 'Never used',
+          'siteLastUse' => ({required Object when}) => 'Last used: ${when}',
+          'siteRename' => 'Rename site',
+          'siteRenameHint' => 'Past doses get the new name too.',
+          'siteTaken' => 'There is already a site with this name.',
+          'siteDelete' => 'Delete site',
+          'siteDeleteHint' => 'It is no longer suggested. Past doses keep it.',
+          'siteBringBack' => 'Bring back',
+          'sitesEarlier' => 'Deleted, but in past doses',
+          'sitesTwelve' => 'Start with twelve sites',
+          'sitesTwelveHint' =>
+            'Pick which ones to add. You can rename and delete them.',
+          'siteUpperLeftAbdomen' => 'Upper left abdomen',
+          'siteUpperRightAbdomen' => 'Upper right abdomen',
+          'siteLowerLeftAbdomen' => 'Lower left abdomen',
+          'siteLowerRightAbdomen' => 'Lower right abdomen',
+          'siteLeftHip' => 'Left hip',
+          'siteRightHip' => 'Right hip',
           'bodyFood' => 'Food',
           'foodEmpty' =>
             'No food yet. It comes with YAZIO, under Settings, or from its exported files.',
@@ -4203,6 +4870,76 @@ extension on Translations {
               'Trend ${value}, ${change} in 30 days',
           'summaryLastWeeks' => 'Last weeks',
           'energyChartHint' => 'Each point covers the 28 days before it',
+          'addSymptom' => 'Add symptom',
+          'editSymptom' => 'Edit symptom',
+          'edit' => 'Edit',
+          'feltFine' => 'Felt fine',
+          'noticedSomething' => 'I noticed something',
+          'symptomQuestion' => 'Did you notice anything?',
+          'fromTo' => ({required Object from, required Object to}) =>
+              'From ${from} to ${to}',
+          'asksForSymptoms' => 'Ask once a week',
+          'asksForSymptomsHint' =>
+            'The question stands on Home, a week after your last answer.',
+          'symptomName' => 'What did you notice?',
+          'symptomOwnWords' => 'In your own words',
+          'symptomDays' => 'On which days?',
+          'beganEarlier' => 'Began earlier',
+          'beganEarlierHint' => 'Before the first day you chose',
+          'symptomImpact' => 'How much did it get in the way?',
+          'impactNoticed' => 'Noticed it',
+          'impactGotInTheWay' => 'Got in the way',
+          'impactStoppedTheDay' => 'Stopped the day',
+          'suspectedCompound' => 'Which one do you suspect?',
+          'notSure' => 'Not sure',
+          'suspectedCompoundHint' => 'Your own guess. Nikki doesn\'t check it.',
+          'suspected' => ({required Object compound}) =>
+              'Your guess: ${compound}',
+          'sameTimeNote' =>
+            'What stands here happened on the same days, nothing more. It says nothing about a cause.',
+          'nothingOnDay' => 'Nothing else entered for this day.',
+          'estradiolRange' => (
+                  {required Object low,
+                  required Object high,
+                  required Object unit}) =>
+              '${low} to ${high} ${unit}',
+          'noSymptoms' => 'Symptoms you enter will appear here',
+          'noSymptomsYet' => 'Nothing entered yet',
+          'enteredWithChange' => ({required Object schedule}) =>
+              'Entered with a change of ${schedule}',
+          'enteredOn' => ({required Object date}) => 'Entered on ${date}',
+          'answeredOn' => ({required Object date}) =>
+              'Answer to the weekly question of ${date}',
+          'deleteAnswer' => 'Delete this answer?',
+          'deleteAnswerHint' => 'Nikki may ask about these days again.',
+          'deleteSymptom' => 'Delete this symptom?',
+          'symptomChecks' => 'Weekly questions',
+          'symptomColumnImpact' => 'Impact',
+          'symptomColumnCompound' => 'Your guess',
+          'symptomNausea' => 'Nausea',
+          'symptomVomiting' => 'Vomiting',
+          'symptomDiarrhea' => 'Diarrhea',
+          'symptomConstipation' => 'Constipation',
+          'symptomStomachPain' => 'Stomach pain',
+          'symptomBloating' => 'Bloating',
+          'symptomLessAppetite' => 'Less appetite',
+          'symptomHeadache' => 'Headache',
+          'symptomDizziness' => 'Dizziness',
+          'symptomTiredness' => 'Tiredness',
+          'symptomPoorSleep' => 'Poor sleep',
+          'symptomHotFlashes' => 'Hot flashes',
+          'symptomSweating' => 'Sweating',
+          'symptomPalpitations' => 'Palpitations',
+          'symptomMoodSwings' => 'Mood swings',
+          'symptomLowMood' => 'Low mood',
+          'symptomAnxiety' => 'Anxiety',
+          'symptomBreastTenderness' => 'Tender breasts',
+          'symptomJointPain' => 'Joint pain',
+          'symptomMuscleCramps' => 'Muscle cramps',
+          'symptomPimples' => 'Pimples',
+          'symptomItching' => 'Itching',
+          'symptomSoreInjectionSite' => 'Sore injection site',
+          'symptomHairLoss' => 'Hair loss',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -4246,6 +4983,9 @@ extension on Translations {
                 one: 'On HRT for 1 week',
                 other: 'On HRT for ${count} weeks',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'onHrtForMonths' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -4436,6 +5176,18 @@ extension on Translations {
                 one: '${count} dose left',
                 other: '${count} doses left',
               ),
+          'syringeUnits' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'unit',
+                other: 'units',
+              ),
+          'dosesToAnswerLater' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Afterwards Nikki asks about ${count} dose.',
+                other: 'Afterwards Nikki asks about ${count} doses.',
+              ),
           'appLeftOut' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -4447,6 +5199,12 @@ extension on Translations {
                 count,
                 one: '${count} day could not be read and stays as it was',
                 other: '${count} days could not be read and stay as they were',
+              ),
+          'siteUses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose',
+                other: '${count} doses',
               ),
           'portions' => ({required num count, required Object amount}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

@@ -183,6 +183,13 @@ class MockPreferencesService extends _i1.Mock
       ) as List<_i10.Placement>);
 
   @override
+  bool get hasOwnPlacements => (super.noSuchMethod(
+        Invocation.getter(#hasOwnPlacements),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   List<int> get scheduleOrder => (super.noSuchMethod(
         Invocation.getter(#scheduleOrder),
         returnValue: <int>[],
@@ -257,6 +264,13 @@ class MockPreferencesService extends _i1.Mock
         returnValue: _i11.NavyFormulaChoice.both,
         returnValueForMissingStub: _i11.NavyFormulaChoice.both,
       ) as _i11.NavyFormulaChoice);
+
+  @override
+  bool get asksForSymptoms => (super.noSuchMethod(
+        Invocation.getter(#asksForSymptoms),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
 
   @override
   bool get hasListeners => (super.noSuchMethod(
@@ -493,6 +507,22 @@ class MockPreferencesService extends _i1.Mock
       ) as _i12.Future<void>);
 
   @override
+  void batchSetPlacementsList(
+    _i13.Batch? batch,
+    List<_i10.Placement>? placements,
+  ) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #batchSetPlacementsList,
+          [
+            batch,
+            placements,
+          ],
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
   _i12.Future<void> addPlacements(Iterable<_i10.Placement>? placements) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -638,6 +668,16 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setNavyFormula,
           [choice],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
+        Invocation.method(
+          #setAsksForSymptoms,
+          [isEnabled],
         ),
         returnValue: _i12.Future<void>.value(),
         returnValueForMissingStub: _i12.Future<void>.value(),

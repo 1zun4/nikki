@@ -20,7 +20,7 @@ extension MedicationIntakeL10n on MedicationIntake {
         '${administrationRoute.localizedName}';
     if (placements.isEmpty) return intakeString;
 
-    final placementsString = placements.map((p) => p.localizedName).join(', ');
+    final placementsString = placements.localizedNames;
     return '$intakeString • $placementsString';
   }
 }

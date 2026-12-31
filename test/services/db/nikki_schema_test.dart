@@ -1,8 +1,11 @@
 import 'dart:io';
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -18,6 +21,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../../diary.dart';
+import '../../fixtures.dart';
 import '../import/mona_backups.dart';
 
 /// @agent claude-opus-5-6
@@ -86,6 +90,10 @@ void main() {
         'nikki_schedule_changes',
         'nikki_skipped_doses',
         'nikki_intake_details',
+        'nikki_vials',
+        'nikki_mixing_liquids',
+        'nikki_vial_liquids',
+        'nikki_intake_supplies',
         'nikki_symptom_checks',
         'nikki_symptoms',
       ]),
@@ -178,6 +186,21 @@ void main() {
       });
       await db
           .insert('nikki_intake_details', {'id': pill, 'extraDoseCounts': 1});
+      await db.insert('nikki_vials', {
+        'id': vial,
+        'supplyItemId': vial,
+        'stage': 'inUse',
+        'parts': '[]',
+        'startStrength': '40',
+      });
+      await db.insert('nikki_mixing_liquids', {'id': 8, 'volume': '30'});
+      await db.insert('nikki_vial_liquids', {
+        'id': 9,
+        'vialId': vial,
+        'bottleId': 8,
+        'volume': '0.4',
+        'time': '2026-01-21T18:30:00.000Z',
+      });
       await db.insert('nikki_symptom_checks', {
         'id': 8,
         'firstDay': '2026-01-13T00:00:00.000Z',
@@ -206,6 +229,16 @@ void main() {
       expect((await db.intakes())[firstDose]!.medicationSupplyItemId, vial);
       await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
       expect(await db.query('nikki_supply_adjustments'), isEmpty);
+      expect(await db.query('nikki_vials'), isEmpty);
+      expect(await db.query('nikki_vial_liquids'), isEmpty);
+      expect(await db.query('nikki_mixing_liquids'), hasLength(1));
+      expect(
+        await db.query('nikki_intake_supplies',
+            where: 'intakeId = ? AND supplyItemId IS NULL '
+                'AND strength IS NOT NULL',
+            whereArgs: [firstDose]),
+        hasLength(1),
+      );
     }
   });
 
@@ -384,6 +417,79 @@ void main() {
     expect(rows.single['scheduledDate'], '2026-01-04T00:00:00.000Z');
   });
 
+  group('the vials step', () {
+    final before = nikkiSteps.keys.takeWhile((step) => step != 'vials');
+
+    test('fills the strength of every dose of the test diary', () async {
+      final db = await emptyDatabase();
+      await applyNikkiSteps(db, only: before);
+      for (final table in [
+        'medication_schedules',
+        'supply_items',
+        'medication_intakes'
+      ]) {
+        for (final line
+            in File('scripts/update_test/$table.sql').readAsLinesSync()) {
+          if (line.trim().isNotEmpty) await db.execute(line);
+        }
+      }
+      final diary = await db.dump();
+
+      await applyNikkiSteps(db);
+      await db.execute('PRAGMA foreign_keys = ON');
+
+      final after = await db.dump();
+      expect({for (final table in diary.keys) table: after[table]}, diary);
+      final supplies = await db.supplies();
+      final doses = [
+        for (final intake in (await db.intakes()).values)
+          if (supplies[intake.medicationSupplyItemId]
+              case final MedicationSupplyItem supply)
+            {
+              'id': intake.id,
+              'intakeId': intake.id,
+              'supplyItemId': supply.id,
+              'amount': '${intake.takenDose}',
+              'strength': '${supply.dosePerUnit}',
+            },
+      ]..sort((a, b) => (a['id']! as int).compareTo(b['id']! as int));
+      expect(doses, isNotEmpty);
+      expect(after['nikki_intake_supplies'], doses);
+      expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+    });
+
+    test('does not hang with 10,000 doses', () async {
+      final db = await emptyDatabase();
+      await applyNikkiSteps(db, only: before);
+      await db.insert(
+          'supply_items',
+          aMedicationSupplyItem(id: 1, dosePerUnit: Decimal.parse('40'))
+              .toMap());
+      final batch = db.batch();
+      for (var id = 1; id <= 10000; id++) {
+        batch.insert(
+            'medication_intakes',
+            aMedicationIntake(
+              id: id,
+              medicationSupplyItemId: 1,
+              takenDateTime: DateTime.utc(2000).add(Duration(days: id)),
+            ).toMap());
+      }
+      await batch.commit(noResult: true);
+
+      final watch = Stopwatch()..start();
+      await applyNikkiSteps(db);
+      final step = watch.elapsed;
+      expect(await db.query('nikki_intake_supplies'), hasLength(10000));
+      expect(step, lessThan(const Duration(seconds: 20)));
+
+      watch.reset();
+      await settleStock(db, {1});
+      printOnFailure('step $step, settle ${watch.elapsed}');
+      expect(watch.elapsed, lessThan(const Duration(seconds: 20)));
+    });
+  });
+
   test('update_test SQL files seed every column and parse cleanly', () async {
     final db = await emptyDatabase();
     await applyNikkiSteps(db);
@@ -398,6 +504,11 @@ void main() {
       'scripts/update_test/medication_intakes.sql',
       'scripts/update_test/nikki_skipped_doses.sql',
       'scripts/update_test/nikki_intake_details.sql',
+      'scripts/update_test/nikki_site_groups.sql',
+      'scripts/update_test/nikki_vials.sql',
+      'scripts/update_test/nikki_mixing_liquids.sql',
+      'scripts/update_test/nikki_vial_liquids.sql',
+      'scripts/update_test/nikki_intake_supplies.sql',
       'scripts/update_test/nikki_symptom_checks.sql',
       'scripts/update_test/nikki_symptoms.sql',
     ]) {
@@ -412,6 +523,11 @@ void main() {
       'nikki_schedule_changes',
       'nikki_skipped_doses',
       'nikki_intake_details',
+      'nikki_site_groups',
+      'nikki_vials',
+      'nikki_mixing_liquids',
+      'nikki_vial_liquids',
+      'nikki_intake_supplies',
       'nikki_symptom_checks',
       'nikki_symptoms',
     ]) {
@@ -458,6 +574,7 @@ void main() {
         (0, false, false, null),
       ],
     );
+    expect(states.regimenOf(schedules[25]!).siteGroup?.name, 'Legs');
     expect(schedules[930001]!.scheduling, isA<WashoutSchedule>());
 
     await db.delete('medication_schedules', where: 'id = ?', whereArgs: [56]);

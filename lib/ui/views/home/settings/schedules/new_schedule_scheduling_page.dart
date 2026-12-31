@@ -47,6 +47,7 @@ class NewScheduleSchedulingPage extends StatefulWidget {
   final Date? endDate;
   final bool reminderOnly;
   final String? draw;
+  final int? siteGroup;
 
   const NewScheduleSchedulingPage({
     super.key,
@@ -61,6 +62,7 @@ class NewScheduleSchedulingPage extends StatefulWidget {
     this.endDate,
     this.reminderOnly = false,
     this.draw,
+    this.siteGroup,
   });
 
   @override
@@ -93,6 +95,7 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
           endDate: widget.endDate,
           reminderOnly: widget.reminderOnly,
           draw: widget.draw,
+          siteGroup: widget.siteGroup,
         ),
       );
 

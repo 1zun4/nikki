@@ -14,6 +14,7 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/planned_notification.dart';
@@ -25,6 +26,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../fixtures.dart';
 import '../util/test_clock.dart';
+import '../vials.dart';
 
 @GenerateNiceMocks([
   MockSpec<NotificationPlanner>(),
@@ -413,6 +415,42 @@ void main() {
       // Assert
       final ids = capturedScheduledIds();
       expect(ids.toSet().length, equals(ids.length));
+    });
+  });
+
+  test('a reminder shows the new draw after liquid was added', () async {
+    final diary = await VialDiary.open();
+    await diary.addMonaVial(1);
+    final schedule = aMedicationSchedule(
+      dose: Decimal.fromInt(2),
+      administrationRoute: AdministrationRoute.injection,
+    );
+    when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
+        .thenReturn([aPlannedNotification(schedule: schedule)]);
+    final scheduler = NotificationScheduler(
+      planner,
+      preferences,
+      drawOf: diary.manager.drawOf,
+    );
+    when(plugin.pendingNotificationRequests()).thenAnswer((_) async => []);
+    Future<String> body() async {
+      await scheduler.regenerateAll('en');
+      return verify(plugin.zonedSchedule(
+        id: anyNamed('id'),
+        title: anyNamed('title'),
+        body: captureAnyNamed('body'),
+        scheduledDate: anyNamed('scheduledDate'),
+        notificationDetails: anyNamed('notificationDetails'),
+        androidScheduleMode: anyNamed('androidScheduleMode'),
+        matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+        payload: anyNamed('payload'),
+      )).captured.single as String;
+    }
+
+    await withClock(Clock.fixed(testNow), () async {
+      expect(await body(), endsWith('Draw 40\u00A0units (0.4\u00A0mL)'));
+      await diary.addLiquid(diary.liquid(1, 0, '0.5'));
+      expect(await body(), endsWith('Draw 50\u00A0units (0.5\u00A0mL)'));
     });
   });
 }

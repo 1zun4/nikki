@@ -2,10 +2,14 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+import '../fixtures.dart';
 
 void main() {
   group('PlacementL10n', () {
@@ -29,6 +33,24 @@ void main() {
 
       // Assert
       expect(label, 'belly button');
+    });
+
+    test('a dose dated ahead was used today', () {
+      tzdata.initializeTimeZones();
+      final now = DateTime.utc(2026, 6, 20, 12);
+
+      withClock(Clock.fixed(now), () {
+        expect([
+          for (final days in [2, 0, -1, -2])
+            anInjection(takenDateTime: now.add(Duration(days: days)))
+                .localizedLastUse,
+        ], [
+          'today',
+          'today',
+          'yesterday',
+          '2 days ago'
+        ]);
+      });
     });
   });
 }

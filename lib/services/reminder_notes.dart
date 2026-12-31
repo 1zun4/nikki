@@ -537,7 +537,7 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   };
 
   await db.transaction((txn) async {
-    await recordUnexplainedStock(txn);
+    await recordUnexplainedStock(txn, affectedSupplies);
     await txn.insert(
       'medication_intakes',
       intake.toMap(),

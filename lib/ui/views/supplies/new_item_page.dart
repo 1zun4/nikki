@@ -7,11 +7,14 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/new_consumable_item_specifics_page.dart';
 import 'package:mona/ui/views/supplies/new_medication_item_specifics_page.dart';
+import 'package:mona/ui/views/supplies/new_vial_page.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 enum _ItemType { medication, consumable }
 
@@ -20,6 +23,7 @@ class NewItemPage extends StatefulWidget {
   State<NewItemPage> createState() => _NewItemPageState();
 }
 
+/// @agent claude-opus-5-6
 class _NewItemPageState extends State<NewItemPage> {
   late TextEditingController _nameController;
   _ItemType _type = _ItemType.medication;
@@ -43,6 +47,9 @@ class _NewItemPageState extends State<NewItemPage> {
     };
     Navigator.of(context).push(route);
   }
+
+  void _open(Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
   @override
   void initState() {
@@ -76,6 +83,29 @@ class _NewItemPageState extends State<NewItemPage> {
         ),
         FormSpacer(),
         _typeToggle(context),
+        FormSpacer(),
+        M3ESegmentedColumn(
+          padding: EdgeInsets.zero,
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            TappableListTile(
+              key: const ValueKey('newItemVial'),
+              leading: const Icon(Symbols.vaccines_rounded),
+              title: t.vial,
+              subtitle: t.vialHint,
+              trailing: const Icon(Symbols.chevron_right_rounded),
+              onTap: () => _open(NewVialPage(name: _nameController.text)),
+            ),
+            TappableListTile(
+              key: const ValueKey('newItemMixingLiquid'),
+              leading: const Icon(Symbols.water_drop_rounded),
+              title: t.mixingLiquid,
+              subtitle: t.mixingLiquidHint,
+              trailing: const Icon(Symbols.chevron_right_rounded),
+              onTap: () => _open(BottlePage(brand: _nameController.text)),
+            ),
+          ],
+        ),
       ],
     );
   }

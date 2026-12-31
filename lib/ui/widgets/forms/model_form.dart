@@ -10,6 +10,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/widgets/forms/dismiss_keyboard_single_child_scroll_view.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 
+/// @agent claude-opus-5-6
 class ModelForm extends StatelessWidget {
   final String title;
   final IconData? avatar;
@@ -96,50 +97,65 @@ class ModelForm extends StatelessWidget {
               right: 24,
               bottom: 24 + MediaQuery.of(context).viewInsets.bottom,
             ),
-            child: Row(
-              children: [
-                if (onDelete != null) ...[
-                  Expanded(
-                    child: M3EButton.icon(
-                      key: deleteButtonKey,
-                      onPressed: onDelete,
-                      icon: const Icon(Symbols.delete_rounded),
-                      label: Text(t.delete),
-                      style: M3EButtonStyle.outlined,
-                      size: M3EButtonSize.md,
-                      decoration: M3EButtonDecoration(
-                        textStyle: smallLabelStyle,
-                        foregroundColor:
-                            WidgetStatePropertyAll(theme.colorScheme.error),
-                        side: WidgetStatePropertyAll(
-                            BorderSide(color: theme.colorScheme.error)),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: borderPadding),
-                ],
-                Expanded(
-                  child: (onDelete != null || submitButtonIcon != null)
-                      ? M3EButton.icon(
-                          key: submitButtonKey,
-                          onPressed: isFormValid ? saveChanges : null,
-                          icon: Icon(submitButtonIcon ?? Symbols.save_rounded),
-                          label: Text(submitButtonLabel),
-                          style: M3EButtonStyle.filled,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final buttonWidth = BoxConstraints(
+                    minWidth: hasTwoButtons
+                        ? (constraints.maxWidth - borderPadding) / 2
+                        : constraints.maxWidth);
+                return OverflowBar(
+                  spacing: borderPadding,
+                  overflowSpacing: 8,
+                  overflowAlignment: OverflowBarAlignment.center,
+                  children: [
+                    if (onDelete != null)
+                      ConstrainedBox(
+                        constraints: buttonWidth,
+                        child: M3EButton.icon(
+                          key: deleteButtonKey,
+                          onPressed: onDelete,
+                          icon: const Icon(Symbols.delete_rounded),
+                          label: FittedBox(
+                              fit: BoxFit.scaleDown, child: Text(t.delete)),
+                          style: M3EButtonStyle.outlined,
                           size: M3EButtonSize.md,
                           decoration: M3EButtonDecoration(
-                            textStyle: submitLabelStyle,
+                            textStyle: smallLabelStyle,
+                            foregroundColor:
+                                WidgetStatePropertyAll(theme.colorScheme.error),
+                            side: WidgetStatePropertyAll(
+                                BorderSide(color: theme.colorScheme.error)),
                           ),
-                        )
-                      : M3EButton(
-                          key: submitButtonKey,
-                          onPressed: isFormValid ? saveChanges : null,
-                          style: M3EButtonStyle.filled,
-                          size: M3EButtonSize.md,
-                          child: Text(submitButtonLabel),
                         ),
-                ),
-              ],
+                      ),
+                    ConstrainedBox(
+                      constraints: buttonWidth,
+                      child: (onDelete != null || submitButtonIcon != null)
+                          ? M3EButton.icon(
+                              key: submitButtonKey,
+                              onPressed: isFormValid ? saveChanges : null,
+                              icon: Icon(
+                                  submitButtonIcon ?? Symbols.save_rounded),
+                              label: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(submitButtonLabel)),
+                              style: M3EButtonStyle.filled,
+                              size: M3EButtonSize.md,
+                              decoration: M3EButtonDecoration(
+                                textStyle: submitLabelStyle,
+                              ),
+                            )
+                          : M3EButton(
+                              key: submitButtonKey,
+                              onPressed: isFormValid ? saveChanges : null,
+                              style: M3EButtonStyle.filled,
+                              size: M3EButtonSize.md,
+                              child: Text(submitButtonLabel),
+                            ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ),
