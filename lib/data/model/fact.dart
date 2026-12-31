@@ -1,0 +1,179 @@
+import 'package:dart_mappable/dart_mappable.dart';
+
+part 'fact.mapper.dart';
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+@MappableClass(generateMethods: GenerateMethods.decode)
+class FactTopic with FactTopicMappable {
+  final LocalizedText title;
+  final List<Fact> facts;
+
+  FactTopic({required this.title, required this.facts}) {
+    if (facts.isEmpty) throw ArgumentError('"${title.en}" has no facts');
+  }
+}
+
+/// @agent claude-opus-5-6
+@MappableClass(generateMethods: GenerateMethods.decode)
+class Statement with StatementMappable {
+  final LocalizedText text;
+  final List<FactSource> sources;
+
+  Statement({required this.text, required this.sources}) {
+    if (sources.isEmpty) throw ArgumentError('"${text.en}" has no source');
+  }
+}
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+@MappableClass(generateMethods: GenerateMethods.decode)
+class Fact extends Statement with FactMappable {
+  final String id;
+  final List<Statement> disagreeing;
+
+  Fact({
+    required this.id,
+    required super.text,
+    required super.sources,
+    this.disagreeing = const [],
+  }) {
+    if (!_hasText(id)) throw ArgumentError('fact has no id');
+  }
+
+  List<Statement> get statements => [this, ...disagreeing];
+}
+
+/// @agent claude-opus-5-6
+@MappableEnum()
+enum SourceKind {
+  study,
+  review,
+  medicineLabel,
+  guideline,
+  report,
+  communityModel,
+}
+
+/// @agent claude-opus-5-6
+@MappableEnum()
+enum QuoteCheck { pubMed, openFda, hand }
+
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
+@MappableClass(generateMethods: GenerateMethods.decode)
+class FactSource with FactSourceMappable {
+  final SourceKind kind;
+  final LocalizedText? who;
+  final String? name;
+  final String? pmid;
+  final String? doi;
+  final String? erratum;
+  final String? setId;
+  final String? euNumber;
+  final String? url;
+  final String quote;
+  final QuoteCheck checkedBy;
+  final DateTime checkedOn;
+
+  FactSource({
+    required this.kind,
+    this.who,
+    this.name,
+    this.pmid,
+    this.doi,
+    this.erratum,
+    this.setId,
+    this.euNumber,
+    this.url,
+    required this.quote,
+    required this.checkedBy,
+    required this.checkedOn,
+  }) {
+    if (name != null && !_hasText(name)) {
+      throw ArgumentError('name is blank');
+    }
+    if (doi != null && !_hasText(doi)) {
+      throw ArgumentError('doi is blank');
+    }
+    if (pmid != null && !_digits.hasMatch(pmid!)) {
+      throw ArgumentError('invalid pmid "$pmid"');
+    }
+    if (erratum != null && !_digits.hasMatch(erratum!)) {
+      throw ArgumentError('invalid erratum "$erratum"');
+    }
+    if (setId != null && !_uuid.hasMatch(setId!)) {
+      throw ArgumentError('invalid setId "$setId"');
+    }
+    if (euNumber != null && !_euApproval.hasMatch(euNumber!)) {
+      throw ArgumentError('invalid euNumber "$euNumber"');
+    }
+    if (url != null) {
+      final parsed = Uri.tryParse(url!);
+      if (parsed == null || parsed.scheme != 'https' || parsed.host.isEmpty) {
+        throw ArgumentError('invalid url "$url"');
+      }
+    }
+    if (quoteParts.any((part) => part.trim().isEmpty)) {
+      throw ArgumentError('$reference has no quote');
+    }
+    final isNamed = switch (kind) {
+      SourceKind.study => who?.en.contains(RegExp(r'\d')) ?? false,
+      SourceKind.review => true,
+      _ => name != null,
+    };
+    if (!isNamed) throw ArgumentError('$reference does not say who or what');
+    final isFound = switch (kind) {
+      SourceKind.study || SourceKind.review => pmid != null,
+      SourceKind.medicineLabel =>
+        setId != null || (euNumber != null && url != null),
+      _ => pmid != null || url != null,
+    };
+    if (!isFound) throw ArgumentError('"$quote" cannot be looked up');
+    final isChecked = switch (checkedBy) {
+      QuoteCheck.pubMed => pmid != null,
+      QuoteCheck.openFda => setId != null,
+      QuoteCheck.hand => true,
+    };
+    if (!isChecked) throw ArgumentError('$reference is not in $checkedBy');
+  }
+
+  List<String> get quoteParts => quote.split('[…]');
+
+  Uri get link => Uri.parse(switch (this) {
+        FactSource(:final pmid?) => 'https://pubmed.ncbi.nlm.nih.gov/$pmid/',
+        FactSource(:final setId?) =>
+          'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=$setId',
+        _ => url!,
+      });
+
+  String get reference => [
+        if (pmid != null) 'PubMed $pmid',
+        if (doi != null) 'doi $doi',
+        if (setId != null) 'DailyMed $setId',
+        if (euNumber != null) euNumber,
+        if (url != null) url,
+      ].join(', ');
+}
+
+/// @agent claude-opus-5-6
+@MappableClass(generateMethods: GenerateMethods.decode)
+class LocalizedText with LocalizedTextMappable {
+  final String en;
+  final String de;
+
+  LocalizedText({required this.en, required this.de}) {
+    if (en.trim().isEmpty || de.trim().isEmpty) {
+      throw ArgumentError('"$en$de" is not translated');
+    }
+  }
+}
+
+final _digits = RegExp(r'^\d+$');
+final _uuid = RegExp(
+  r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+);
+final _euApproval = RegExp(r'^EU/\d/\d{2}/\d{3,4}(?:/\d{3})?$');
+
+/// @agent gemini-4-neon
+bool _hasText(String? value) => value != null && value.trim().isNotEmpty;

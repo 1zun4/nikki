@@ -10,6 +10,7 @@ import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 
+import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_date_buttons.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_graph.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_range_selector.dart';
@@ -23,6 +24,8 @@ class ChartPage extends StatefulWidget {
   State<ChartPage> createState() => _ChartPageState();
 }
 
+/// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _ChartPageState extends State<ChartPage> with MinuteTicker {
   LevelDuration _duration = LevelDuration.twoWeeks;
   DateTime targetDate = clock.now().subtract(const Duration(days: 2));
@@ -31,10 +34,15 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
   @override
   Widget build(BuildContext context) {
     final dayBoundaries = _dayBoundaries();
+    final isLandscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
 
     return LiquidGlassBottomClamp(
       child: Scaffold(
-        appBar: AppBar(title: Text(t.estradiolLevelsTitle)),
+        appBar: AppBar(
+          title: Text(t.estradiolLevelsTitle),
+          actions: [if (isLandscape) const CurveLabel(isCompact: true)],
+        ),
         body: Consumer<MedicationIntakeProvider>(
             builder: (context, medicationIntakeProvider, child) {
           return SafeArea(
@@ -82,6 +90,7 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
                       },
                     ),
                   ),
+                  if (!isLandscape) const CurveLabel(),
                   Padding(
                     padding: EdgeInsets.only(
                         top: 8.0,

@@ -1,0 +1,51 @@
+{
+  "title": {
+    "en": "Body composition",
+    "de": "Körperzusammensetzung"
+  },
+  "facts": [
+    {
+      "id": "body_composition_trans_women",
+      "text": {
+        "en": "Pooled over 3 studies, after 12 months of hormone therapy trans women had 3.0 kg more body fat, and over 2 studies 2.4 kg less lean mass. The studies had no control groups.",
+        "de": "Über 3 Studien zusammengefasst hatten trans Frauen nach 12 Monaten Hormontherapie 3,0 kg mehr Körperfett, über 2 Studien 2,4 kg weniger Magermasse. Die Studien hatten keine Kontrollgruppen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "who": {
+            "en": "155 trans women for fat, 137 for lean mass",
+            "de": "155 trans Frauen für Fett, 137 für Magermasse"
+          },
+          "pmid": "27572683",
+          "doi": "10.1111/and.12660",
+          "quote": "Pooled effect estimates in the male-to-female group were +1.8 kg (95% CI: 0.2;3.4) for body weight, +3.0 kg (2.0;3.9) for body fat and -2.4 kg (-2.8; -2.1) for lean body mass. […] The analyses of pooled data to calculate the effect sizes were performed with a random-effects model and only included studies performed after 12 months of therapy. […] The same three studies in MtFs (N = 155) and five studies in FtMs (N = 181) were included for the analyses of the effects of CSHT on total body fat. […] Two studies in MtFs (N = 137) and five studies in FtMs (N = 181) were used for the analyses of the effects of CSHT on lean body mass. […] A limitation of our meta-analysis is that all included studies have an observational design and did not include control groups.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A newer analysis found 4.27 kg more fat and 1.81 kg less lean mass in trans women. Its summary names no duration, and rates the certainty of both as low to very low.",
+            "de": "Eine neuere Auswertung fand bei trans Frauen 4,27 kg mehr Fett und 1,81 kg weniger Magermasse. Ihre Zusammenfassung nennt keine Dauer und stuft die Vertrauenswürdigkeit beider Werte als niedrig bis sehr niedrig ein."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "who": {
+                "en": "28 studies in all, with trans women and trans men",
+                "de": "insgesamt 28 Studien, mit trans Frauen und trans Männern"
+              },
+              "pmid": "40569560",
+              "doi": "10.1007/s11154-025-09985-2",
+              "quote": "body composition in transgender individuals. […] Among the 1,896 identified studies, 29 were included in the systematic review, and 28 were included in the meta-analysis. […] The AMAB participants presented a reduction in LM (-1.81 kg, 95% CI: -3.15, -0.47) and an increase in BF (4.27 kg, 95% CI: 3.15-5.39) […] the certainty of evidence was moderate for BMI and low to very low for changes in waist circumference, lean mass, and fat mass.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

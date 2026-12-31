@@ -659,6 +659,49 @@ class TranslationsDe extends Translations
   @override
   String get deliveryFormGram => 'Tube';
   @override
+  String get curveCalibration =>
+      'Nikki passt die Kurve an die Blutwerte an, die du einträgst.';
+  @override
+  String get curveCalibrationOff =>
+      'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.';
+  @override
+  String get curveEstimate =>
+      'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt';
+  @override
+  String get facts => 'Fakten und Quellen';
+  @override
+  String get factsDescription => 'Alles, was Nikki behauptet, mit Quelle';
+  @override
+  String get factsNoMatch => 'Kein Eintrag passt';
+  @override
+  String get factsOtherStudies => 'Andere Studien fanden etwas anderes';
+  @override
+  String get factsSearch => 'Suchen';
+  @override
+  String openSource({required Object source}) => '${source} öffnen';
+  @override
+  String quoteCheckedByHand({required Object date}) =>
+      'Zitat von Hand geprüft, ${date}';
+  @override
+  String quoteCompared({required Object service, required Object date}) =>
+      'Zitat mit ${service} verglichen, ${date}';
+  @override
+  String sourceCommunityModel({required Object name}) =>
+      'Community-Modell, ${name}';
+  @override
+  String sourceGuideline({required Object name}) => 'Leitlinie, ${name}';
+  @override
+  String sourceMedicineLabel({required Object name}) =>
+      'Fachinformation, ${name}';
+  @override
+  String sourceReport({required Object name}) => 'Bericht, ${name}';
+  @override
+  String get sourceReview => 'Übersichtsarbeit';
+  @override
+  String sourceReviewOf({required Object who}) => 'Übersichtsarbeit, ${who}';
+  @override
+  String sourceStudy({required Object who}) => 'Studie, ${who}';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1162,6 +1205,31 @@ extension on TranslationsDe {
       'deliveryFormPump' => 'Pumpe',
       'deliveryFormSachet' => 'Beutel',
       'deliveryFormGram' => 'Tube',
+      'curveCalibration' =>
+        'Nikki passt die Kurve an die Blutwerte an, die du einträgst.',
+      'curveCalibrationOff' =>
+        'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.',
+      'curveEstimate' =>
+        'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt',
+      'facts' => 'Fakten und Quellen',
+      'factsDescription' => 'Alles, was Nikki behauptet, mit Quelle',
+      'factsNoMatch' => 'Kein Eintrag passt',
+      'factsOtherStudies' => 'Andere Studien fanden etwas anderes',
+      'factsSearch' => 'Suchen',
+      'openSource' => ({required Object source}) => '${source} öffnen',
+      'quoteCheckedByHand' => ({required Object date}) =>
+          'Zitat von Hand geprüft, ${date}',
+      'quoteCompared' => ({required Object service, required Object date}) =>
+          'Zitat mit ${service} verglichen, ${date}',
+      'sourceCommunityModel' => ({required Object name}) =>
+          'Community-Modell, ${name}',
+      'sourceGuideline' => ({required Object name}) => 'Leitlinie, ${name}',
+      'sourceMedicineLabel' => ({required Object name}) =>
+          'Fachinformation, ${name}',
+      'sourceReport' => ({required Object name}) => 'Bericht, ${name}',
+      'sourceReview' => 'Übersichtsarbeit',
+      'sourceReviewOf' => ({required Object who}) => 'Übersichtsarbeit, ${who}',
+      'sourceStudy' => ({required Object who}) => 'Studie, ${who}',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,
