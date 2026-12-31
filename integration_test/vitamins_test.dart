@@ -295,8 +295,8 @@ void main() {
     await _closeShade($);
     final doses = await _waitForDoses($, 2);
 
-    expect(doses.map((dose) => dose['scheduleId']).toSet(), {7601, 7602});
-    for (final (dose, slot) in [(doses.first, due), (doses.last, dueLater)]) {
+    for (final (schedule, slot) in [(7601, due), (7602, dueLater)]) {
+      final dose = doses.singleWhere((it) => it['scheduleId'] == schedule);
       expect(dose['takenDose'], '0.05');
       expect(dose['scheduledTime'], '${slot.hour}:${slot.minute}');
     }
