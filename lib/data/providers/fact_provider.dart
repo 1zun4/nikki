@@ -1,4 +1,3 @@
-import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
@@ -175,41 +174,12 @@ bool _hasDueTimeInWindow(
   final schedule = regimen.schedule;
   final firstDay = windowStart.toDate;
   final lastDay = windowEnd.toDate;
-  if (schedule.scheduling is DatedSchedule) {
-    return regimen
-        .dosesBetween(firstDay, lastDay.add(const Duration(days: 1)))
-        .map((due) => due.$1
-            .toDateTimeAt(due.$2.time ?? const TimeOfDay(hour: 12, minute: 0)))
-        .any((due) => !due.isBefore(windowStart) && !due.isAfter(windowEnd));
-  }
-  final start = schedule.startDate;
-  final (dates, times) = withClock(
-    Clock.fixed(windowStart),
-    () => switch (schedule.scheduling) {
-      AsNeededSchedule() || DatedSchedule() => (
-          const <Date>[],
-          const <TimeOfDay>[]
-        ),
-      final DailySchedule daily => (
-          daily.getNextDates(start, 9),
-          daily.intakeTimes,
-        ),
-      final WeeklySchedule weekly => (
-          weekly.getNextDates(start, 9),
-          weekly.notificationTimes,
-        ),
-      final IntervalDaysSchedule interval => (
-          interval.getNextDates(start, 9),
-          interval.notificationTimes,
-        ),
-      final MonthlySchedule monthly => (
-          monthly.getNextDates(start, 1),
-          monthly.notificationTimes,
-        ),
-      final DynamicIntervalSchedule dynamicInterval => (
-          [
-            dynamicInterval.intakeDate(
-              start,
+  final due = switch (schedule.scheduling) {
+    DynamicIntervalSchedule(:final intakeDate) => [
+        for (final time in _reminderTimes(schedule.scheduling))
+          (
+            intakeDate(
+              schedule.startDate,
               maxBy(
                 [
                   for (final intake in intakes)
@@ -220,15 +190,34 @@ bool _hasDueTimeInWindow(
                 (takenAt) => takenAt,
               )?.toDate,
             ),
-          ],
-          dynamicInterval.notificationTimes,
-        ),
-    },
-  );
-  return dates.where(regimen.isPlannedOn).any(
-        (date) => times.isEmpty
-            ? !date.isBefore(firstDay) && !date.isAfter(lastDay)
-            : times.map(date.toDateTimeAt).any(
-                (due) => !due.isBefore(windowStart) && !due.isAfter(windowEnd)),
-      );
+            time,
+          ),
+      ].where((it) => regimen.isPlannedOn(it.$1)),
+    _ => [
+        for (final (date, due) in regimen.dosesBetween(
+            firstDay, lastDay.add(const Duration(days: 1))))
+          for (final time in due.time != null
+              ? [due.time]
+              : _reminderTimes(regimen.ruleOn(date).scheduling))
+            (date, time),
+      ],
+  };
+  return due.any((it) {
+    final (date, time) = it;
+    if (time == null) return !date.isBefore(firstDay) && !date.isAfter(lastDay);
+    final dateTime = date.toDateTimeAt(time);
+    return !dateTime.isBefore(windowStart) && !dateTime.isAfter(windowEnd);
+  });
 }
+
+/// @agent claude-opus-5-6
+List<TimeOfDay?> _reminderTimes(SchedulingStrategy scheduling) =>
+    switch (scheduling) {
+      WeeklySchedule(:final notificationTimes) ||
+      IntervalDaysSchedule(:final notificationTimes) ||
+      MonthlySchedule(:final notificationTimes) ||
+      DynamicIntervalSchedule(:final notificationTimes)
+          when notificationTimes.isNotEmpty =>
+        notificationTimes,
+      _ => const [null],
+    };

@@ -10,16 +10,7 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 
 const _day = Duration(days: 1);
-const _searchedDays = 1100;
-
-/// @agent claude-opus-5-6
-typedef Rule = ({
-  SchedulingStrategy scheduling,
-  Date startDate,
-  Date? endDate,
-  Decimal dose,
-  String? draw,
-});
+const _searchedDays = maxWeeks * 7 + 100;
 
 /// @agent claude-opus-5-6
 @immutable
@@ -49,6 +40,8 @@ class Regimen {
       ScheduleChange(
         before: schedule,
         endDate: state.endDate,
+        draw: state.draw,
+        reminderOnly: state.reminderOnly,
         dateTime: _afterLastChange(clock.now()),
         status: status,
         reason: reason,
@@ -73,22 +66,19 @@ class Regimen {
       changes.lastWhereOrNull((it) => !it.date.isAfter(date))?.status ??
       RegimenStatus.active;
 
+  Rule get currentRule => (
+        scheduling: schedule.scheduling,
+        startDate: schedule.startDate,
+        endDate: state.endDate,
+        dose: schedule.dose,
+        draw: state.draw,
+        reminderOnly: state.reminderOnly,
+      );
+
   Rule ruleOn(Date date) =>
       switch (changes.firstWhereOrNull((it) => it.date.isAfter(date))) {
-        final old? => (
-            scheduling: old.scheduling,
-            startDate: old.startDate,
-            endDate: old.endDate,
-            dose: old.dose,
-            draw: null,
-          ),
-        null => (
-            scheduling: schedule.scheduling,
-            startDate: schedule.startDate,
-            endDate: state.endDate,
-            dose: schedule.dose,
-            draw: state.draw,
-          ),
+        final change? => change.oldRule,
+        null => currentRule,
       };
 
   bool isPlannedOn(Date date) =>
@@ -98,11 +88,22 @@ class Regimen {
   List<DueDose> dosesOn(Date date) =>
       isPlannedOn(date) ? _dosesBy(ruleOn(date), date) : const [];
 
-  List<Phase> phasesOn(Date date) => isPlannedOn(date)
-      ? ruleOn(date)
-          .scheduling
-          .phasesOn(date, startDate: ruleOn(date).startDate)
-      : const [];
+  List<Phase> phasesOn(Date date) {
+    if (!isPlannedOn(date)) return const [];
+    final rule = ruleOn(date);
+    return [
+      for (final phase
+          in rule.scheduling.phasesOn(date, startDate: rule.startDate))
+        rule.reminderOnly
+            ? (
+                kind: phase.kind,
+                length: phase.length,
+                dose: null,
+                scheduling: phase.scheduling,
+              )
+            : phase,
+    ];
+  }
 
   List<DueDose> _dosesBy(Rule rule, Date date) => [
         for (final due in rule.scheduling.dosesOn(
@@ -111,10 +112,13 @@ class Regimen {
           dose: rule.dose,
           draw: rule.draw,
         ))
-          state.reminderOnly
+          rule.reminderOnly
               ? (time: due.time, dose: Decimal.zero, draw: null)
               : due,
       ];
+
+  List<DueDose> dosesBefore(ScheduleChange change, Date date) =>
+      _dosesBy(change.oldRule, date);
 
   Iterable<(Date, DueDose)> dosesBetween(Date from, Date before) sync* {
     for (var day = from; day.isBefore(before); day = day.add(_day)) {
@@ -164,8 +168,8 @@ class Regimen {
     if (day == null) {
       return (
         time: null,
-        dose: state.reminderOnly ? Decimal.zero : rule.dose,
-        draw: state.reminderOnly ? null : rule.draw,
+        dose: rule.reminderOnly ? Decimal.zero : rule.dose,
+        draw: rule.reminderOnly ? null : rule.draw,
       );
     }
     final doses = dosesOn(day);

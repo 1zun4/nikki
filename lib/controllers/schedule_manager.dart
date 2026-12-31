@@ -67,5 +67,7 @@ class ScheduleManager {
       before.schedule.dose != after.schedule.dose ||
       before.schedule.startDate != after.schedule.startDate ||
       before.schedule.scheduling != after.schedule.scheduling ||
-      before.state.endDate != after.state.endDate;
+      before.state.endDate != after.state.endDate ||
+      before.state.draw != after.state.draw ||
+      before.state.reminderOnly != after.state.reminderOnly;
 }

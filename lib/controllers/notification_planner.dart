@@ -161,24 +161,29 @@ class NotificationPlanner {
     final now = clock.now();
     final first =
         schedule.startDate.isAfter(today) ? schedule.startDate : today;
+    final next = regimen.nextDateFrom(today);
+    final dates = {
+      for (var i = 0; i < days; i++) first.add(Duration(days: i)),
+      if (next != null && !next.isBefore(first.add(Duration(days: days))))
+        for (var i = -1; i < days; i++) next.add(Duration(days: i)),
+    };
 
     return [
-      for (var i = 0; i < days; i++)
-        if (first.add(Duration(days: i)) case final date) ...[
-          for (final due in regimen.dosesOn(date))
-            if (date.toDateTimeAt(due.time!) case final dateTime
-                when dateTime.isAfter(now))
-              PlannedNotification(
-                schedule,
-                dateTime: dateTime,
-                scheduledDate: date,
-                scheduledTime: due.time,
-                dose: due.dose,
-              ),
-          if (_phaseChange(regimen, date) case final change?
-              when change.dateTime.isAfter(now))
-            change,
-        ],
+      for (final date in dates) ...[
+        for (final due in regimen.dosesOn(date))
+          if (date.toDateTimeAt(due.time!) case final dateTime
+              when dateTime.isAfter(now))
+            PlannedNotification(
+              schedule,
+              dateTime: dateTime,
+              scheduledDate: date,
+              scheduledTime: due.time,
+              dose: due.dose,
+            ),
+        if (_phaseChange(regimen, date) case final change?
+            when change.dateTime.isAfter(now))
+          change,
+      ],
     ];
   }
 

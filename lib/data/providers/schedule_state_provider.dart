@@ -79,6 +79,21 @@ class ScheduleStateProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setNotes(
+    ScheduleChange change, {
+    String? reason,
+    String? symptoms,
+  }) async {
+    final db = await _dbFuture;
+    await db.update(
+      'nikki_schedule_changes',
+      {'reason': reason, 'symptoms': symptoms},
+      where: 'id = ?',
+      whereArgs: [change.id],
+    );
+    await fetchStates();
+  }
+
   Future<void> skip(SkippedDose dose) async {
     await writeSkippedDose(await _dbFuture, dose);
     await fetchStates();
@@ -168,7 +183,7 @@ Future<List<ScheduleChange>> _changesIn(
         'nikki_schedule_changes',
         where: scheduleId == null ? null : 'scheduleId = ?',
         whereArgs: scheduleId == null ? null : [scheduleId],
-        orderBy: 'date, dateTime',
+        orderBy: 'dateTime',
       ))
         ScheduleChange.fromMap(row),
     ];

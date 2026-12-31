@@ -125,6 +125,8 @@ const _createScheduleChanges = '''
       startDate TEXT NOT NULL,
       endDate TEXT,
       dose TEXT NOT NULL,
+      draw TEXT,
+      reminderOnly INTEGER NOT NULL DEFAULT 0,
       scheduling TEXT NOT NULL,
       reason TEXT,
       symptoms TEXT,

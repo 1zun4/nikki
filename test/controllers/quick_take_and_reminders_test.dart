@@ -600,6 +600,40 @@ void main() {
       expect(drained, 1);
     });
 
+    test('a skip in a reminder leaves a dose entered without a slot', () async {
+      final store = _MemoryNoteStore();
+      final states = ScheduleStateProvider(db: db);
+      final daily = aMedicationSchedule(
+        id: 43,
+        startDate: Date(year: 2026, month: 6, day: 1),
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+      );
+      await scheduleProvider.add(daily);
+      await withClock(Clock.fixed(DateTime(2026, 6, 1, 9)), () async {
+        await manager.takeMedication(
+          takenDose: daily.dose,
+          takenDateTime: DateTime(2026, 6, 1, 7).toUtc(),
+          schedule: daily,
+        );
+        final note = ReminderNote(
+          kind: ReminderNoteKind.skipped,
+          scheduleId: 43,
+          scheduledTime: DateTime(2026, 6, 1, 8),
+          tappedAtUtc: DateTime(2026, 6, 1, 8, 5).toUtc(),
+        );
+        await store.write(note.storageKey, note.toJson());
+        await drainReminderNotes(
+          scheduleProvider: scheduleProvider,
+          intakeManager: manager,
+          scheduleStateProvider: states,
+          store: store,
+        );
+      });
+      expect(await db.query('nikki_skipped_doses'), isEmpty);
+      expect(store.entries, isEmpty);
+    });
+
     test('a skip in a reminder never replaces an answer', () async {
       await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
       final states = ScheduleStateProvider(db: db);

@@ -25,6 +25,7 @@ class DoseRecord {
   final MedicationIntake? intake;
   final SkippedDose? skipped;
   final bool isExtra;
+  final bool isAsNeeded;
   final bool counts;
 
   const DoseRecord({
@@ -35,11 +36,11 @@ class DoseRecord {
     this.intake,
     this.skipped,
     this.isExtra = false,
+    this.isAsNeeded = false,
     this.counts = true,
   });
 
-  bool get isPlannedDose =>
-      !isExtra && schedule.scheduling is! AsNeededSchedule;
+  bool get isPlannedDose => !isExtra && !isAsNeeded;
 
   bool get isAnswered => intake != null || skipped != null;
 
@@ -183,8 +184,8 @@ class DoseHistory {
     _markSkipped(slots);
     open
       ..removeWhere((it) => _take(_movedSlot(slots, it), it))
-      ..removeWhere((it) => _take(_unnamedSlot(slots, it), it))
-      ..removeWhere((it) => _take(_slotBeforeChange(slots, it), it));
+      ..removeWhere((it) => _take(_slotBeforeChange(slots, it), it))
+      ..removeWhere((it) => _take(_unnamedSlot(slots, it), it));
 
     return [
       for (final day in slots.values)
@@ -217,6 +218,12 @@ class DoseHistory {
     final intake = doseAt(date, time)?.intake;
     return intake != null && (time == null || intake.scheduledDate != null);
   }
+
+  bool hasUnnamedOn(Date date) => _intakes.any((it) =>
+      it.scheduledDate == null &&
+      it.scheduledTime == null &&
+      it.takenLocalDate == date &&
+      !_isExplicitExtra(it));
 
   List<DoseRecord> get overdue {
     final yesterday = Date.today().subtract(_day);
@@ -281,7 +288,9 @@ class DoseHistory {
       }
     }
     for (final skipped in moved) {
-      _nearestFree(slots[skipped.date], skipped.time)?.skipped = skipped;
+      (_newSlot(slots, skipped.date, skipped.time) ??
+              _droppedSlot(slots, skipped.date, skipped.time))
+          ?.skipped = skipped;
     }
   }
 
@@ -300,12 +309,36 @@ class DoseHistory {
 
   _Slot? _movedSlot(Map<Date, List<_Slot>> slots, MedicationIntake intake) =>
       _slotAt(slots, intake.scheduledDate, intake.scheduledTime) == null
-          ? _nearestFree(slots[intake.scheduledDate], intake.scheduledTime)
+          ? _newSlot(slots, intake.scheduledDate, intake.scheduledTime)
           : null;
+
+  _Slot? _newSlot(
+    Map<Date, List<_Slot>> slots,
+    Date? date,
+    TimeOfDay? time,
+  ) {
+    final before = {
+      for (final due in _oldDoses(date, time)) due.time,
+    };
+    return _nearestFree(
+      slots[date]?.where((it) => !before.contains(it.due.time)).toList(),
+      time,
+    );
+  }
+
+  List<DueDose> _oldDoses(Date? date, TimeOfDay? time) {
+    if (date == null) return const [];
+    for (final change in regimen.changes.reversed) {
+      if (change.date.isAfter(date)) continue;
+      final doses = regimen.dosesBefore(change, date);
+      if (doses.any((it) => it.time == time)) return doses;
+    }
+    return const [];
+  }
 
   _Slot? _unnamedSlot(Map<Date, List<_Slot>> slots, MedicationIntake intake) {
     if (_isAsNeededOn(intake.day)) return null;
-    final day = slots.keys.lastWhereOrNull((it) => !it.isAfter(intake.day));
+    final day = _lastDay(slots, intake.day);
     final doses = slots[day];
     if (doses == null) return null;
     if (doses.first.due.time == null) return _nearestFree(doses, null);
@@ -322,16 +355,36 @@ class DoseHistory {
     MedicationIntake intake,
   ) {
     final date = intake.scheduledDate;
-    if (date == null ||
-        _isAsNeededOn(date) ||
-        _slotAt(slots, date, intake.scheduledTime) != null ||
-        !regimen.changes.any((it) => it.date == date)) {
+    return date == null
+        ? null
+        : _slotAt(slots, date, intake.scheduledTime) ??
+            _droppedSlot(slots, date, intake.scheduledTime);
+  }
+
+  _Slot? _droppedSlot(
+    Map<Date, List<_Slot>> slots,
+    Date date,
+    TimeOfDay? time,
+  ) {
+    if (_isAsNeededOn(date) || !regimen.changes.any((it) => it.date == date)) {
       return null;
     }
     final slot = _Slot(
-        date, (time: intake.scheduledTime, dose: intake.takenDose, draw: null));
+      date,
+      _oldDoses(date, time).firstWhereOrNull((it) => it.time == time) ??
+          (time: time, dose: regimen.doseOn(date).dose, draw: null),
+    );
     slots.putIfAbsent(date, () => []).add(slot);
     return slot;
+  }
+
+  Date? _lastDay(Map<Date, List<_Slot>> slots, Date from) {
+    final first = slots.keys.firstOrNull;
+    if (first == null) return null;
+    for (var day = from; !day.isBefore(first); day = day.subtract(_day)) {
+      if (slots.containsKey(day)) return day;
+    }
+    return null;
   }
 
   DoseRecord? _recordOf(_Slot slot) {
@@ -352,7 +405,14 @@ class DoseHistory {
     if (slot.skipped case final skipped?) return skipped.state;
     final date = slot.date;
     if (date.isAfterToday) return DoseState.planned;
-    if (date.isToday || _isDynamicOn(date)) return DoseState.open;
+    if (date.isToday) return DoseState.open;
+    if (regimen.ruleOn(date).scheduling
+        case DynamicIntervalSchedule(:final intervalDays)) {
+      final next = date.add(Duration(days: intervalDays));
+      return regimen.isOver && !next.isAfterToday
+          ? DoseState.missed
+          : DoseState.open;
+    }
     if (_createdOn case final created? when date.isBefore(created)) return null;
     if (regimen.wasStoppedAfter(date)) return DoseState.missed;
     if (date.daysAwayFromToday < _daysOpen) return DoseState.open;
@@ -374,6 +434,7 @@ class DoseHistory {
       state: DoseState.taken,
       intake: intake,
       isExtra: !isAsNeeded,
+      isAsNeeded: isAsNeeded,
       counts: !isAsNeeded && (regimen.extraDoses[intake.id] ?? false),
     );
   }

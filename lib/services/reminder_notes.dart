@@ -403,6 +403,7 @@ Future<bool> _skip(
       MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(row)),
   ]);
   if (schedule.scheduling is AsNeededSchedule ||
+      schedule.scheduling.hasSlots && history.hasUnnamedOn(date) ||
       history.isLogged(date, time) ||
       history.doseAt(date, time)?.skipped != null) {
     return false;
