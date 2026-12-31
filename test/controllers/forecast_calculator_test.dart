@@ -398,6 +398,20 @@ void main() {
     expect(leaving.days.first.intakeKcal, closeTo((1900 + 2400) / 2, 1e-6));
   });
 
+  test('extra activity counts only as far as it was not measured yet', () {
+    double weightAfter(int ago, {double activityKcal = 280}) => _forecast(
+          plan: ForecastPlan(
+            intakeKcal: 2400,
+            activityKcal: activityKcal,
+            start: _in(-ago),
+          ),
+        ).plan!.middle.days[100].weightKg;
+    expect(weightAfter(0), lessThan(79));
+    expect(weightAfter(14), closeTo(weightAfter(0, activityKcal: 140), 1e-9));
+    expect(weightAfter(28), closeTo(80, 1e-6));
+    expect(weightAfter(200), closeTo(80, 1e-6));
+  });
+
   test('hormones that start later change nothing before', () {
     ForecastRun run(Date since) => _forecast(
           plan: ForecastPlan(

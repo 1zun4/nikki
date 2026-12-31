@@ -153,7 +153,13 @@ ForecastRun runForecast(
   final planStart =
       plan == null ? null : math.max(0, plan.start.daysSince(basis.start));
   final transitionDays = 7 * (plan?.transitionWeeks ?? 0);
-  final activityPerKg = (plan?.activityKcal ?? 0) / startKg;
+  final activityPerKg = plan == null
+      ? 0.0
+      : plan.activityKcal *
+          (1 -
+              (basis.start.daysSince(plan.start) / EnergyPeriod.days)
+                  .clamp(0.0, 1.0)) /
+          startKg;
 
   ForecastRun runTo({
     double exitDay = double.infinity,
