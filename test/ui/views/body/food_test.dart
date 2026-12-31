@@ -59,6 +59,7 @@ void main() {
     int days = 0,
     bool hasGoal = true,
     bool hasBodyFat = true,
+    bool hasMacros = true,
     bool isShort = false,
   }) async {
     await tester.runAsync(() async {
@@ -87,7 +88,7 @@ void main() {
         if (ago % 9 == 4) continue;
         total(ago, MeasurementKind.energy, 1800);
         if (hasGoal) total(ago, MeasurementKind.energyGoal, 1900);
-        total(ago, MeasurementKind.carbs, 200);
+        if (hasMacros) total(ago, MeasurementKind.carbs, 200);
         total(ago, MeasurementKind.protein, 90);
         total(ago, MeasurementKind.fat, 70);
         total(ago, MeasurementKind.water, 1500);
@@ -303,6 +304,7 @@ void main() {
         find.text('Without 1 entry that has no value for it'), findsOneWidget);
     expect(find.text('Trend weight'), findsOneWidget);
     expect(find.textContaining('Estradiol'), findsOneWidget);
+    expect(find.byType(FactTile), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('laterDay')));
     await tester.pumpAndSettle();
@@ -316,6 +318,14 @@ void main() {
     await show(tester, DayPage(dateOf(4)));
     expect(find.text('Weight'), findsOneWidget);
     expect(find.textContaining('kcal'), findsNothing);
+  });
+
+  testWidgets('a day without shares has no fact about them', (tester) async {
+    useSize(tester, const Size(500, 4000));
+    await fill(tester, days: 3, hasMacros: false);
+    await show(tester, DayPage(dateOf(1)));
+    expect(find.text('1,800 kcal'), findsOneWidget);
+    expect(find.byType(FactTile), findsNothing);
   });
 
   testWidgets('filters narrow the days down', (tester) async {

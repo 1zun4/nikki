@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,10 +21,6 @@ const _saveTapeButton = ValueKey('saveTapeButton');
 const _bodyHeightField = ValueKey('bodyHeightField');
 const _bodyGoalWeightField = ValueKey('bodyGoalWeightField');
 const _saveBodySettingsButton = ValueKey('saveBodySettingsButton');
-const _importFromApp = ValueKey('importFromAppTile');
-const _importConfirm = ValueKey('importConfirm');
-
-const _storage = '/storage/emulated/0';
 
 /// @agent gemini-4-neon
 void main() {
@@ -103,13 +98,14 @@ void main() {
       final fatVal = (28.0 - w * 0.2).toStringAsFixed(1);
       csvBuffer.writeln('$dateStr,$weightVal,$fatVal,53.0');
     }
-    final fileName = _downloadCsv(csvBuffer.toString());
+    final fileName =
+        download(utf8.encode(csvBuffer.toString()), extension: 'csv');
 
     await $.launchApp();
-    await _openImport($, fileName);
+    await $.openImport(fileName);
     await $('Measurements CSV').waitUntilVisible();
     await $('Body values').waitUntilVisible();
-    await $(_importConfirm).tap();
+    await $(importConfirm).tap();
     await $('60 entries imported').waitUntilVisible();
 
     await $.tester.pageBack();
@@ -128,36 +124,7 @@ void main() {
     await $.pumpAndSettle();
 
     await $(Symbols.home_rounded).tap();
-    await _openImport($, fileName);
+    await $.openImport(fileName);
     await $('Everything in this file is already in Nikki.').waitUntilVisible();
   });
-}
-
-/// @agent gemini-4-neon
-String _downloadCsv(String content) {
-  final name = 'measurements_${DateTime.now().millisecondsSinceEpoch}.csv';
-  File('$_storage/Download/$name').writeAsBytesSync(utf8.encode(content));
-  return name;
-}
-
-/// @agent gemini-4-neon
-Future<void> _openImport(PatrolIntegrationTester $, String file) async {
-  if (!$(_importFromApp).exists) {
-    await $(Symbols.settings_rounded).tap();
-  }
-  await $(_importFromApp).scrollTo().tap(settlePolicy: SettlePolicy.noSettle);
-  final android = $.platform.android;
-  try {
-    await android.tap(AndroidSelector(text: file),
-        timeout: const Duration(seconds: 5));
-  } on PatrolActionException {
-    for (final selector in [
-      AndroidSelector(contentDescription: 'Show roots'),
-      AndroidSelector(text: 'Downloads'),
-      AndroidSelector(text: file),
-    ]) {
-      await android.tap(selector);
-    }
-  }
-  await $(_importConfirm).waitUntilVisible();
 }
