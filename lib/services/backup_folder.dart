@@ -20,8 +20,8 @@ class BackupFolder {
 
   static Future<String?> pickFile() => _channel.invokeMethod<String>('open');
 
-  static Future<void> delete(String file) =>
-      _channel.invokeMethod<void>('delete', file);
+  static Future<bool> delete(String file) async =>
+      await _channel.invokeMethod<bool>('delete', file) ?? false;
 
   Future<void> release() => _channel.invokeMethod<void>('release', uri);
 

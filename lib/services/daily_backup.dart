@@ -170,6 +170,7 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _deleteUnnamedBesides(BackupFolder folder) async {
     final named = _besides;
+    if (named.values.every((names) => names.isEmpty)) return;
     try {
       final files = await folder.files();
       final kept = {
@@ -179,12 +180,14 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
       named.removeWhere((diary, _) => !kept.contains(diary));
       final names = {for (final it in named.values) ...it};
       final own = 'nikki_${await _folderId()}_';
-      for (final file in files) {
-        if (file.name.startsWith(own) && !names.contains(file.name)) {
-          await BackupFolder.delete(file.uri);
-        }
-      }
-      await _setBesides(named);
+      final left = [
+        for (final file in files)
+          if (file.name.startsWith(own) &&
+              !names.contains(file.name) &&
+              !await BackupFolder.delete(file.uri))
+            file.name,
+      ];
+      await _setBesides({...named, if (left.isNotEmpty) '': left});
     } catch (_) {}
   }
 
