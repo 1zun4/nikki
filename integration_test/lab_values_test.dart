@@ -16,6 +16,9 @@ import 'package:provider/provider.dart';
 
 import 'support/helpers.dart';
 
+const _belowLimit = '<\u00A00.60\u00A0mg/L';
+const _editPage = 'Edit blood test';
+
 /// @agent claude-opus-5-6
 class _ReportPicker extends FileSelectorPlatform {
   @override
@@ -62,7 +65,7 @@ void main() {
     await $.tapKey('labUnit_mg/L');
     await $.type('labReferenceRange', '< 5.0');
     await $.saveValue();
-    await $(find.textContaining('< 0.60 mg/L')).waitUntilVisible();
+    await $(find.textContaining(_belowLimit)).waitUntilVisible();
 
     await $.tapKey('addLabResult');
     await $(const ValueKey('labMarkerSearch')).enterText('Invented marker');
@@ -72,9 +75,11 @@ void main() {
     await $(const ValueKey('labResult_1')).waitUntilVisible();
 
     await $.tapKey('addLabReport');
+    await $(_editPage).waitUntilVisible();
     await $.tapKey('chooseFile');
     await $('report.pdf').scrollTo();
     await $('Save').tap();
+    await $.waitUntilGone($(_editPage));
 
     final db = await AppDatabase.getInstance().database;
     final test = (await db.query('blood_tests')).single;
@@ -90,10 +95,10 @@ void main() {
 
     await $.tapKey('labMarker_crp');
     await $(const ValueKey('labLegend_below')).waitUntilVisible();
-    await $('< 0.60 mg/L').tap();
+    await $(_belowLimit).tap();
     await $('Delete').tap();
     await $(confirmDeleteButton).tap();
-    await $.waitUntilGone($('Edit blood test'));
+    await $.waitUntilGone($(_editPage));
     await $.goBack();
     await $('Add a blood test or log an estradiol injection to get started')
         .waitUntilVisible();
