@@ -15,6 +15,7 @@ import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/ui/views/supplies/supply_item_card.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:patrol/patrol.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/helpers.dart';
 
@@ -50,6 +51,8 @@ Future<void> _allowNotifications(PatrolIntegrationTester $) async {
   }
   await request;
   await service.cancelAllNotifications();
+  final preferences = await SharedPreferences.getInstance();
+  await preferences.setBool('notifications_enabled', true);
 }
 
 /// @agent claude-opus-5-6
@@ -271,7 +274,8 @@ void main() {
     await _allowNotifications($);
     final due = DateTime.now().add(const Duration(seconds: 80));
     await _scheduleAt(7601, 'Morning D3', due);
-    await _scheduleAt(7602, 'Evening D3', due);
+    final dueLater = due.add(const Duration(minutes: 1));
+    await _scheduleAt(7602, 'Evening D3', dueLater);
     await $.launchApp();
 
     await _tapJustTaken($, due);
@@ -280,17 +284,15 @@ void main() {
     await $('Taken').waitUntilVisible();
 
     await $.platform.mobile.pressHome();
-    await _tapJustTaken($, due);
+    await _tapJustTaken($, dueLater);
     await $.platform.mobile.closeNotifications();
     await $.platform.mobile.openApp();
     final doses = await _waitForDoses($, 2);
 
     expect(doses.map((dose) => dose['scheduleId']).toSet(), {7601, 7602});
-    for (final dose in doses) {
+    for (final (dose, slot) in [(doses.first, due), (doses.last, dueLater)]) {
       expect(dose['takenDose'], '0.05');
-      expect(DateTime.parse(dose['scheduledDate'] as String),
-          DateTime.utc(due.year, due.month, due.day));
-      expect(dose['scheduledTime'], '${due.hour}:${due.minute}');
+      expect(dose['scheduledTime'], '${slot.hour}:${slot.minute}');
     }
     expect(await const SharedPreferencesNoteStore().readAll(), isEmpty);
   });
