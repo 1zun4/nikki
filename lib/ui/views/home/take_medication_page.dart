@@ -95,7 +95,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   late Decimal _takenDose;
   bool _doseEdited = false;
   Decimal _wastedAmount = Decimal.zero;
-  Measure? _wastedIn;
+  Measure _wastedIn = Measure.milliliters;
   List<Placement> _selectedPlacements = [];
   List<Placement> _orderedPlacements = [];
   List<Placement> _otherPlacements = [];
@@ -234,8 +234,9 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       widget.schedule.administrationRoute == AdministrationRoute.injection &&
       !(_main?.isCounted ?? false);
 
-  Decimal get _wasted =>
-      _wastedIn == _main?.measure ? _wastedAmount : Decimal.zero;
+  Measure get _measure => _main?.measure ?? Measure.milliliters;
+
+  Decimal get _wasted => _wastedIn == _measure ? _wastedAmount : Decimal.zero;
 
   Decimal get _lost =>
       _wasted +
@@ -449,7 +450,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   void _onWastedAmountChanged(Decimal wastedAmount) {
     setState(() {
       _wastedAmount = wastedAmount;
-      _wastedIn = _main?.measure;
+      _wastedIn = _measure;
     });
   }
 
@@ -805,7 +806,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                     ),
                   WastedAmountTile(
                     value: _wasted,
-                    measure: _main?.measure ?? Measure.milliliters,
+                    measure: _measure,
                     onChanged: _onWastedAmountChanged,
                   ),
                 ],

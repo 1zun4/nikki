@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
@@ -388,6 +389,59 @@ void main() {
     });
   });
 
+  testWidgets('mg are never taken for IU', (tester) async {
+    const inUnits = Molecule(name: 'Tirzepatide', massUnit: 'IU');
+    await run(tester, () async {
+      await add('Click pen', '15', '0.05', pen: PenKind.clicks);
+    }, () async {
+      final id = named('Click pen').id;
+      await show(tester, CountedStartPage(itemId: id, wanted: inUnits));
+      expect(textOf(tester, 'countedCount'), '300');
+      expect(textOf(tester, 'countedAmount'), isEmpty);
+    });
+  });
+
+  testWidgets('a pen with doses says why its unit stays', (tester) async {
+    await run(tester, () async {
+      await add('Click pen', '15', '0.05', pen: PenKind.clicks);
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .takeMedication(
+        takenDose: mg('2.4'),
+        takenDateTime: DateTime(2026, 6, 9, 8).toUtc(),
+        medicationItem: named('Click pen'),
+        schedule: injected,
+      );
+    }, () async {
+      await show(tester,
+          CountedStartPage(itemId: named('Click pen').id, wanted: _clicks));
+      expect(find.textContaining('mark this one as discarded'), findsOneWidget);
+      expect(find.byKey(const ValueKey('penKind')), findsNothing);
+      await tapKey(tester, 'countedStartSave');
+      expect(named('Click pen').molecule, _tirzepatide);
+    });
+  });
+
+  testWidgets('waste stays when the supply is removed', (tester) async {
+    await run(tester, () async {
+      await add('Volume pen', '15', '5', pen: PenKind.volume);
+    }, () async {
+      await show(tester, TakeMedicationPage(injected));
+      await tester.ensureVisible(find.text('Add wasted amount'));
+      await tester.tap(find.text('Add wasted amount'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '0.1');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.text('0.1 mL'), findsOneWidget);
+      await tester.ensureVisible(find.byIcon(Symbols.close_rounded).last);
+      await tester.tap(find.byIcon(Symbols.close_rounded).last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('drawAmount')), findsNothing);
+      expect(find.text('0.1 mL'), findsOneWidget);
+    });
+  });
+
   testWidgets('waste follows what is counted', (tester) async {
     await run(tester, () async {
       await add('Click pen', '15', '0.05', pen: PenKind.clicks);
@@ -616,6 +670,17 @@ void main() {
                 });
               }
               expect(tester.takeException(), isNull, reason: name);
+              if (!const {'new', 'supplies', 'home'}.contains(name)) {
+                expect(
+                  [
+                    for (final text
+                        in tester.allRenderObjects.whereType<RenderParagraph>())
+                      text.text.toPlainText(),
+                  ].where((text) => text.toLowerCase().contains('vial')),
+                  isEmpty,
+                  reason: name,
+                );
+              }
               if (name != 'home') {
                 expect(_brokenWords(tester).difference(_brokenBefore), isEmpty,
                     reason: name);
