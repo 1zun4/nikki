@@ -340,8 +340,7 @@ void main() {
             unit: 'cm'),
         Measurement(
             time: td, kind: MeasurementKind.waistWho, value: 76, unit: 'cm'),
-        Measurement(
-            time: td, kind: MeasurementKind.hip, value: 98, unit: 'cm'),
+        Measurement(time: td, kind: MeasurementKind.hip, value: 98, unit: 'cm'),
       ]);
       await env.measurements.addAll(items);
     });
