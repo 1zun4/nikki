@@ -75,7 +75,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     db = await AppDatabase.getInstance().database;
     preferences = await PreferencesService.init();
-    (:schedules, :intakes, :supplies, bloodTests: _) =
+    (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
         await db.providers(preferences);
     states = ScheduleStateProvider(db: db);
     await states.fetchStates();
@@ -552,7 +552,7 @@ void main() {
           'nikki_schedule_changes',
           ScheduleChange(
             before: long,
-            dateTime: DateTime(2026, 6, 10 + status.index),
+            dateTime: DateTime(2026, 6, 11 - status.index),
             status: status,
             reason: 'Eine lange Reise durch mehrere Zeitzonen',
             symptoms: 'Übelkeit am Morgen',

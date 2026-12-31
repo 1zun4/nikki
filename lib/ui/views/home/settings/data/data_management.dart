@@ -10,6 +10,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/body/measurements_page.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
 import 'package:mona/ui/widgets/backup_folder_dialog.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
@@ -40,12 +41,14 @@ class _DataManagementState extends State<DataManagement> {
   }
 
   Future<void> _import() async {
-    final file = await BackupService.pickFile();
+    final file = await BackupService.pickFile(includeCsv: true);
     if (file == null || !mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (context) => ImportPage(file)),
     );
   }
+
+  Future<void> _exportMeasurementsCsv() => exportMeasurementsCsv(context);
 
   Future<void> _backUp() async {
     try {
@@ -142,6 +145,13 @@ class _DataManagementState extends State<DataManagement> {
           subtitle: t.backUpDescription,
           trailing: const Icon(Symbols.upload_rounded),
           onTap: _backUp,
+        ),
+        TappableListTile(
+          key: const ValueKey('exportMeasurementsCsvTile'),
+          title: t.exportMeasurementsCsv,
+          subtitle: t.exportMeasurementsCsvDescription,
+          trailing: const Icon(Symbols.table_view_rounded),
+          onTap: _exportMeasurementsCsv,
         ),
         TappableListTile(
           key: const ValueKey('restoreTile'),

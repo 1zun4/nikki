@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -18,6 +19,7 @@ extension Diary on BuildContext {
     final bloodTests = read<BloodTestProvider>();
     final schedules = read<MedicationScheduleProvider>();
     final states = readOrNull<ScheduleStateProvider>();
+    final measurements = read<MeasurementProvider>();
     final intakes = read<MedicationIntakeProvider>();
     notes?.hold();
     try {
@@ -28,6 +30,7 @@ extension Diary on BuildContext {
         schedules.fetchSchedules(),
         if (states != null) states.fetchStates(),
         intakes.fetchIntakes(),
+        measurements.fetchMeasurements(),
       ]);
     } finally {
       await notes?.release();

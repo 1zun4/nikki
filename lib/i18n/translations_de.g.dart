@@ -772,7 +772,7 @@ class TranslationsDe extends Translations
   String get importFromApp => 'Aus einer anderen App importieren';
   @override
   String get importFromAppDescription =>
-      'Fügt ein Backup von Mona zu deinem Tagebuch hinzu';
+      'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu';
   @override
   String get importIsNikkiBackup =>
       'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
@@ -798,7 +798,7 @@ class TranslationsDe extends Translations
   String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
   @override
   String get importUnreadable =>
-      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.';
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.';
   @override
   String get invitation => 'Einladung';
   @override
@@ -1281,6 +1281,273 @@ class TranslationsDe extends Translations
   @override
   String get scheduleEnded => 'Beendet';
   @override
+  String get nav_body => 'Körper';
+  @override
+  String get bodyOverview => 'Übersicht';
+  @override
+  String get bodyTape => 'Maßband';
+  @override
+  String get bodyProgress => 'Fortschritt';
+  @override
+  String get bodyEmpty =>
+      'Noch keine Körperwerte. Tippe auf +, um Gewicht oder Maßband einzutragen.';
+  @override
+  String get bodyAddTitle => 'Messwert eintragen';
+  @override
+  String get bodyAddWeight => 'Gewicht und Waage';
+  @override
+  String get bodyAddWeightSubtitle => 'Gewicht und optionale Waagenwerte';
+  @override
+  String get bodyAddTape => 'Maßband';
+  @override
+  String get bodyAddTapeSubtitle => 'Körperumfänge';
+  @override
+  String get bodyEditTape => 'Maßband bearbeiten';
+  @override
+  String get bodySettings => 'Körpereinstellungen';
+  @override
+  String get bodyHistory => 'Einträge';
+  @override
+  String get bodyHistoryEmpty => 'Noch keine Messwerte eingetragen.';
+  @override
+  String get bodyWeight => 'Gewicht';
+  @override
+  String get bodyTrendWeight => 'Trend-Gewicht';
+  @override
+  String get bodyTrendSubtitle =>
+      'Über etwa 10 Tage geglättet, damit sich das tägliche Auf und Ab ausgleicht';
+  @override
+  String bodyLastWeighed({required Object value}) =>
+      'Zuletzt gewogen: ${value}';
+  @override
+  String bodyBelowPeak({required Object diff}) =>
+      '${diff} unter dem höchsten Gewicht';
+  @override
+  String get bodyDiffToTrend => 'Abstand zum Trend';
+  @override
+  String get bodyChange7d => 'Änderung in 7 Tagen';
+  @override
+  String get bodyChange30d => 'Änderung in 30 Tagen';
+  @override
+  String bodyAvgLast8Weeks({required Object rate}) =>
+      'Schnitt der letzten 8 Wochen: ${rate} pro Woche';
+  @override
+  String get bodyHighestWeight => 'Höchstes Gewicht';
+  @override
+  String get bodyWeeksMode => 'Wochen';
+  @override
+  String get bodyTrendMode => 'Trend';
+  @override
+  String get bodyRange4w => '4 W';
+  @override
+  String get bodyRange12w => '12 W';
+  @override
+  String get bodyRange6m => '6 M';
+  @override
+  String get bodyRange1y => '1 J';
+  @override
+  String get bodyGoalWeight => 'Zielgewicht';
+  @override
+  String bodyGoalLegend({required Object value}) => 'Ziel ${value}';
+  @override
+  String bodyGoalProgress({required Object pct, required Object remaining}) =>
+      '${pct} % geschafft, noch ${remaining}';
+  @override
+  String bodyGoalStart({required Object value}) => 'Start ${value}';
+  @override
+  String bodyGoalTrend({required Object value}) => 'Trend ${value}';
+  @override
+  String bodyGoalTarget({required Object value}) => 'Ziel ${value}';
+  @override
+  String get bodyHeight => 'Körpergröße';
+  @override
+  String get bodyHeightMissing =>
+      'Trag deine Größe in den Körpereinstellungen ein, um BMI und Maßband-Körperfett zu berechnen.';
+  @override
+  String get bodyBmi => 'BMI';
+  @override
+  String get bodyBmi25 => 'BMI 25';
+  @override
+  String bodyBmi25Legend({required Object value}) => 'BMI 25 = ${value}';
+  @override
+  String get bodyScaleValues => 'Waagenwerte';
+  @override
+  String get bodyComposition => 'Körperzusammensetzung';
+  @override
+  String get bodyCompositionMass => 'Masse';
+  @override
+  String get bodyCompositionPercent => 'Prozent';
+  @override
+  String get bodyFatPct => 'Körperfett';
+  @override
+  String get bodyFatMass => 'Fettmasse';
+  @override
+  String get bodyLeanMass => 'Magermasse';
+  @override
+  String get bodyMuscle => 'Muskel';
+  @override
+  String get bodyWaterPct => 'Wasser';
+  @override
+  String get bodyVisceralFat => 'Viszeralfett';
+  @override
+  String get bodyBone => 'Knochenmasse';
+  @override
+  String get bodyBust => 'Brust';
+  @override
+  String get bodyUnderBust => 'Unterbrust';
+  @override
+  String get bodyWaistNavel => 'Taille am Bauchnabel';
+  @override
+  String get bodyWaistNavelHint => 'Am Bauchnabel (US-Navy-Formel für Männer)';
+  @override
+  String get bodyWaistNarrowest => 'Schmalste Taille';
+  @override
+  String get bodyWaistNarrowestHint =>
+      'An der schmalsten Stelle (US-Navy-Formel für Frauen)';
+  @override
+  String get bodyWaistWho => 'Taille (WHO)';
+  @override
+  String get bodyWaistWhoHint =>
+      'Mittig zwischen unterster Rippe und Hüftknochen (WHO-Verhältnis)';
+  @override
+  String get bodyHip => 'Hüfte';
+  @override
+  String get bodyHipHint => 'An der breitesten Stelle des Gesäßes';
+  @override
+  String get bodyThigh => 'Oberschenkel';
+  @override
+  String get bodyArm => 'Arm';
+  @override
+  String get bodyNeck => 'Hals';
+  @override
+  String get bodyNeckHint => 'Direkt unter dem Kehlkopf';
+  @override
+  String get bodyWhr => 'Taille-Hüft-Verhältnis';
+  @override
+  String get bodyWhrMissing =>
+      'Trag Taille (WHO) und Hüfte ein, um das Verhältnis zu berechnen.';
+  @override
+  String get bodyNavyTitle => 'Körperfett per Maßband (US Navy)';
+  @override
+  String get bodyNavyBoth => 'Beide';
+  @override
+  String get bodyNavyWomen => 'Frauen';
+  @override
+  String get bodyNavyMen => 'Männer';
+  @override
+  String get bodyNavyWomenLabel => 'Frauenformel (NHRC 84-29)';
+  @override
+  String get bodyNavyMenLabel => 'Männerformel (NHRC 84-11)';
+  @override
+  String bodyNavyRange({required Object low, required Object high}) =>
+      '${low}–${high} %';
+  @override
+  String get bodyNavyInputError =>
+      'Werte außerhalb des gültigen Bereichs (0–100 %). Prüfe deine Maße.';
+  @override
+  String bodyNavyMissing({required Object fields}) =>
+      'Dafür fehlt noch: ${fields}';
+  @override
+  String get bodyTapeEmpty => 'Noch keine Maßband-Einträge.';
+  @override
+  String get bodyPhases => 'Abnehmphasen';
+  @override
+  String get bodyPhasesHint => 'Verlust ab dem jeweiligen Höchstwert';
+  @override
+  String get bodyPhaseCurrent => 'Aktuelle Phase';
+  @override
+  String get bodyPhasePrevious => 'Vorherige Phase';
+  @override
+  String bodyPhaseSummary({required Object weeks, required Object start}) =>
+      '${weeks} Wo · ab ${start}';
+  @override
+  String bodyPhaseRange(
+          {required Object weeks,
+          required Object start,
+          required Object end}) =>
+      '${weeks} Wo · ${start} – ${end}';
+  @override
+  String bodyWeekTick({required Object week}) => 'Wo ${week}';
+  @override
+  String get bodyMilestones => 'Meilensteine';
+  @override
+  String bodyMilestoneReached({required Object date}) => 'Erreicht am ${date}';
+  @override
+  String bodyMilestoneRemaining({required Object remaining}) =>
+      'noch ${remaining}';
+  @override
+  String get bodyCoverage => 'Tage mit Daten pro Jahr';
+  @override
+  String get bodyCoverageYear => 'Jahr';
+  @override
+  String get bodyCoverageWeight => 'Gewicht';
+  @override
+  String get bodyCoverageScale => 'Waage';
+  @override
+  String get bodyCoverageTape => 'Maßband';
+  @override
+  String get bodySingleMetric => 'Einzelwert';
+  @override
+  String bodyChartSummary(
+          {required Object title,
+          required Object start,
+          required Object end,
+          required Object first,
+          required Object last}) =>
+      '${title} von ${start} bis ${end}: von ${first} auf ${last}';
+  @override
+  String bodyChartSingleSummary(
+          {required Object title,
+          required Object date,
+          required Object value}) =>
+      '${title} am ${date}: ${value}';
+  @override
+  String bodyPhasesChartSummary(
+          {required Object weeks, required Object loss}) =>
+      'Abnehmphasen über ${weeks} Wochen: ${loss}';
+  @override
+  String get bodyWeightUnit => 'Gewichtseinheit';
+  @override
+  String get bodyLengthUnit => 'Längeneinheit';
+  @override
+  String get bodyUnitKg => 'kg';
+  @override
+  String get bodyUnitLb => 'lb';
+  @override
+  String get bodyUnitCm => 'cm';
+  @override
+  String get bodyUnitIn => 'in';
+  @override
+  String get bodyMaxPercent => 'Gib eine Zahl bis 100 ein';
+  @override
+  String get bodyDeleteMeasurement => 'Messwert löschen?';
+  @override
+  String get bodyDeleteMeasurementConfirm =>
+      'Dieser Eintrag wird aus deinem Tagebuch entfernt.';
+  @override
+  String get measurementsCsv => 'Messwerte-CSV';
+  @override
+  String get exportMeasurementsCsv => 'Messwerte exportieren (CSV)';
+  @override
+  String get exportMeasurementsCsvDescription =>
+      'Gewicht, Waagenwerte und Maßband als CSV speichern';
+  @override
+  String get exportMeasurementsCsvEmpty => 'Keine Messwerte zum Exportieren.';
+  @override
+  String get exportMeasurementsCsvDone => 'Messwerte exportiert';
+  @override
+  String get bodyValuesTable => 'Körperwerte';
+  @override
+  String get bodyColumnTime => 'Zeitpunkt';
+  @override
+  String get bodyColumnKind => 'Art';
+  @override
+  String get bodyColumnValue => 'Wert';
+  @override
+  String get bodyColumnUnit => 'Einheit';
+  @override
+  String get bodyColumnSource => 'Quelle';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1469,6 +1736,13 @@ class TranslationsDe extends Translations
         count,
         one: '${count} Eintrag ist schon in Nikki',
         other: '${count} Einträge sind schon in Nikki',
+      );
+  @override
+  String importSkippedLines({required num count, required Object lines}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '1 Zeile konnte nicht gelesen werden: ${lines}',
+        other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
       );
   @override
   String moreFacts({required num count}) =>
@@ -1933,7 +2207,7 @@ extension on TranslationsDe {
             'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
           'importFromApp' => 'Aus einer anderen App importieren',
           'importFromAppDescription' =>
-            'Fügt ein Backup von Mona zu deinem Tagebuch hinzu',
+            'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu',
           'importIsNikkiBackup' =>
             'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
           'importMissing' => 'Fehlt in der Datei',
@@ -1949,7 +2223,7 @@ extension on TranslationsDe {
           'importUnknown' => 'Wird nicht importiert',
           'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
           'importUnreadable' =>
-            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.',
+            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.',
           'invitation' => 'Einladung',
           'invitationNeeded' =>
             'Diese Einladung ist unbekannt oder schon benutzt',
@@ -2222,6 +2496,159 @@ extension on TranslationsDe {
           'nextDose' => ({required Object dose}) => 'Nächste Einnahme: ${dose}',
           'schedulePaused' => 'Pausiert',
           'scheduleEnded' => 'Beendet',
+          'nav_body' => 'Körper',
+          'bodyOverview' => 'Übersicht',
+          'bodyTape' => 'Maßband',
+          'bodyProgress' => 'Fortschritt',
+          'bodyEmpty' =>
+            'Noch keine Körperwerte. Tippe auf +, um Gewicht oder Maßband einzutragen.',
+          'bodyAddTitle' => 'Messwert eintragen',
+          'bodyAddWeight' => 'Gewicht und Waage',
+          'bodyAddWeightSubtitle' => 'Gewicht und optionale Waagenwerte',
+          'bodyAddTape' => 'Maßband',
+          'bodyAddTapeSubtitle' => 'Körperumfänge',
+          'bodyEditTape' => 'Maßband bearbeiten',
+          'bodySettings' => 'Körpereinstellungen',
+          'bodyHistory' => 'Einträge',
+          'bodyHistoryEmpty' => 'Noch keine Messwerte eingetragen.',
+          'bodyWeight' => 'Gewicht',
+          'bodyTrendWeight' => 'Trend-Gewicht',
+          'bodyTrendSubtitle' =>
+            'Über etwa 10 Tage geglättet, damit sich das tägliche Auf und Ab ausgleicht',
+          'bodyLastWeighed' => ({required Object value}) =>
+              'Zuletzt gewogen: ${value}',
+          'bodyBelowPeak' => ({required Object diff}) =>
+              '${diff} unter dem höchsten Gewicht',
+          'bodyDiffToTrend' => 'Abstand zum Trend',
+          'bodyChange7d' => 'Änderung in 7 Tagen',
+          'bodyChange30d' => 'Änderung in 30 Tagen',
+          'bodyAvgLast8Weeks' => ({required Object rate}) =>
+              'Schnitt der letzten 8 Wochen: ${rate} pro Woche',
+          'bodyHighestWeight' => 'Höchstes Gewicht',
+          'bodyWeeksMode' => 'Wochen',
+          'bodyTrendMode' => 'Trend',
+          'bodyRange4w' => '4 W',
+          'bodyRange12w' => '12 W',
+          'bodyRange6m' => '6 M',
+          'bodyRange1y' => '1 J',
+          'bodyGoalWeight' => 'Zielgewicht',
+          'bodyGoalLegend' => ({required Object value}) => 'Ziel ${value}',
+          'bodyGoalProgress' => (
+                  {required Object pct, required Object remaining}) =>
+              '${pct} % geschafft, noch ${remaining}',
+          'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
+          'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
+          'bodyGoalTarget' => ({required Object value}) => 'Ziel ${value}',
+          'bodyHeight' => 'Körpergröße',
+          'bodyHeightMissing' =>
+            'Trag deine Größe in den Körpereinstellungen ein, um BMI und Maßband-Körperfett zu berechnen.',
+          'bodyBmi' => 'BMI',
+          'bodyBmi25' => 'BMI 25',
+          'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
+          'bodyScaleValues' => 'Waagenwerte',
+          'bodyComposition' => 'Körperzusammensetzung',
+          'bodyCompositionMass' => 'Masse',
+          'bodyCompositionPercent' => 'Prozent',
+          'bodyFatPct' => 'Körperfett',
+          'bodyFatMass' => 'Fettmasse',
+          'bodyLeanMass' => 'Magermasse',
+          'bodyMuscle' => 'Muskel',
+          'bodyWaterPct' => 'Wasser',
+          'bodyVisceralFat' => 'Viszeralfett',
+          'bodyBone' => 'Knochenmasse',
+          'bodyBust' => 'Brust',
+          'bodyUnderBust' => 'Unterbrust',
+          'bodyWaistNavel' => 'Taille am Bauchnabel',
+          'bodyWaistNavelHint' => 'Am Bauchnabel (US-Navy-Formel für Männer)',
+          'bodyWaistNarrowest' => 'Schmalste Taille',
+          'bodyWaistNarrowestHint' =>
+            'An der schmalsten Stelle (US-Navy-Formel für Frauen)',
+          'bodyWaistWho' => 'Taille (WHO)',
+          'bodyWaistWhoHint' =>
+            'Mittig zwischen unterster Rippe und Hüftknochen (WHO-Verhältnis)',
+          'bodyHip' => 'Hüfte',
+          'bodyHipHint' => 'An der breitesten Stelle des Gesäßes',
+          'bodyThigh' => 'Oberschenkel',
+          'bodyArm' => 'Arm',
+          'bodyNeck' => 'Hals',
+          'bodyNeckHint' => 'Direkt unter dem Kehlkopf',
+          'bodyWhr' => 'Taille-Hüft-Verhältnis',
+          'bodyWhrMissing' =>
+            'Trag Taille (WHO) und Hüfte ein, um das Verhältnis zu berechnen.',
+          'bodyNavyTitle' => 'Körperfett per Maßband (US Navy)',
+          'bodyNavyBoth' => 'Beide',
+          'bodyNavyWomen' => 'Frauen',
+          'bodyNavyMen' => 'Männer',
+          'bodyNavyWomenLabel' => 'Frauenformel (NHRC 84-29)',
+          'bodyNavyMenLabel' => 'Männerformel (NHRC 84-11)',
+          'bodyNavyRange' => ({required Object low, required Object high}) =>
+              '${low}–${high} %',
+          'bodyNavyInputError' =>
+            'Werte außerhalb des gültigen Bereichs (0–100 %). Prüfe deine Maße.',
+          'bodyNavyMissing' => ({required Object fields}) =>
+              'Dafür fehlt noch: ${fields}',
+          'bodyTapeEmpty' => 'Noch keine Maßband-Einträge.',
+          'bodyPhases' => 'Abnehmphasen',
+          'bodyPhasesHint' => 'Verlust ab dem jeweiligen Höchstwert',
+          'bodyPhaseCurrent' => 'Aktuelle Phase',
+          'bodyPhasePrevious' => 'Vorherige Phase',
+          'bodyPhaseSummary' => (
+                  {required Object weeks, required Object start}) =>
+              '${weeks} Wo · ab ${start}',
+          'bodyPhaseRange' => (
+                  {required Object weeks,
+                  required Object start,
+                  required Object end}) =>
+              '${weeks} Wo · ${start} – ${end}',
+          'bodyWeekTick' => ({required Object week}) => 'Wo ${week}',
+          'bodyMilestones' => 'Meilensteine',
+          'bodyMilestoneReached' => ({required Object date}) =>
+              'Erreicht am ${date}',
+          'bodyMilestoneRemaining' => ({required Object remaining}) =>
+              'noch ${remaining}',
+          'bodyCoverage' => 'Tage mit Daten pro Jahr',
+          'bodyCoverageYear' => 'Jahr',
+          'bodyCoverageWeight' => 'Gewicht',
+          'bodyCoverageScale' => 'Waage',
+          'bodyCoverageTape' => 'Maßband',
+          'bodySingleMetric' => 'Einzelwert',
+          'bodyChartSummary' => (
+                  {required Object title,
+                  required Object start,
+                  required Object end,
+                  required Object first,
+                  required Object last}) =>
+              '${title} von ${start} bis ${end}: von ${first} auf ${last}',
+          'bodyChartSingleSummary' => (
+                  {required Object title,
+                  required Object date,
+                  required Object value}) =>
+              '${title} am ${date}: ${value}',
+          'bodyPhasesChartSummary' => (
+                  {required Object weeks, required Object loss}) =>
+              'Abnehmphasen über ${weeks} Wochen: ${loss}',
+          'bodyWeightUnit' => 'Gewichtseinheit',
+          'bodyLengthUnit' => 'Längeneinheit',
+          'bodyUnitKg' => 'kg',
+          'bodyUnitLb' => 'lb',
+          'bodyUnitCm' => 'cm',
+          'bodyUnitIn' => 'in',
+          'bodyMaxPercent' => 'Gib eine Zahl bis 100 ein',
+          'bodyDeleteMeasurement' => 'Messwert löschen?',
+          'bodyDeleteMeasurementConfirm' =>
+            'Dieser Eintrag wird aus deinem Tagebuch entfernt.',
+          'measurementsCsv' => 'Messwerte-CSV',
+          'exportMeasurementsCsv' => 'Messwerte exportieren (CSV)',
+          'exportMeasurementsCsvDescription' =>
+            'Gewicht, Waagenwerte und Maßband als CSV speichern',
+          'exportMeasurementsCsvEmpty' => 'Keine Messwerte zum Exportieren.',
+          'exportMeasurementsCsvDone' => 'Messwerte exportiert',
+          'bodyValuesTable' => 'Körperwerte',
+          'bodyColumnTime' => 'Zeitpunkt',
+          'bodyColumnKind' => 'Art',
+          'bodyColumnValue' => 'Wert',
+          'bodyColumnUnit' => 'Einheit',
+          'bodyColumnSource' => 'Quelle',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2384,6 +2811,13 @@ extension on TranslationsDe {
                 count,
                 one: '${count} Eintrag ist schon in Nikki',
                 other: '${count} Einträge sind schon in Nikki',
+              ),
+          'importSkippedLines' => (
+                  {required num count, required Object lines}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Zeile konnte nicht gelesen werden: ${lines}',
+                other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
               ),
           'moreFacts' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

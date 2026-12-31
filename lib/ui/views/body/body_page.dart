@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+import 'package:m3e_core/m3e_core.dart';
+import 'package:mona/controllers/body_calculator.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/body/overview.dart';
+import 'package:mona/ui/views/body/progress.dart';
+import 'package:mona/ui/views/body/tape.dart';
+import 'package:mona/ui/widgets/main_page_wrapper.dart';
+import 'package:provider/provider.dart';
+
+/// @agent gemini-4-neon
+class BodyPage extends StatefulWidget {
+  const BodyPage({super.key});
+
+  @override
+  State<BodyPage> createState() => _BodyPageState();
+}
+
+/// @agent gemini-4-neon
+class _BodyPageState extends State<BodyPage> {
+  int _sectionIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final (isLoading, measurements) = context.select(
+      (MeasurementProvider p) => (p.isLoading, p.measurements),
+    );
+    final (heightCm, goalWeightKg, goalStartKg, weightUnit, lengthUnit, navy) =
+        context.select(
+      (PreferencesService p) => (
+        p.heightCm,
+        p.goalWeightKg,
+        p.goalStartKg,
+        p.weightUnit,
+        p.lengthUnit,
+        p.navyFormula,
+      ),
+    );
+
+    final report = cachedBodyReport(
+      measurements,
+      heightCm: heightCm,
+      goalWeightKg: goalWeightKg,
+      goalStartKg: goalStartKg,
+      weightUnit: weightUnit,
+    );
+
+    return MainPageWrapper(
+      isLoading: isLoading,
+      isEmpty: measurements.isEmpty,
+      emptyMessage: t.bodyEmpty,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: borderPadding,
+              vertical: 8,
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: M3EToggleButtonGroup(
+                key: const ValueKey('bodySectionToggle'),
+                type: M3EButtonGroupType.connected,
+                size: M3EButtonSize.xs,
+                selectedIndex: _sectionIndex,
+                onSelectedIndexChanged: (index) {
+                  if (index != null) setState(() => _sectionIndex = index);
+                },
+                actions: [
+                  M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
+                  M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
+                  M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+              key: ValueKey('bodySectionScroll_$_sectionIndex'),
+              padding: pagePadding,
+              child: switch (_sectionIndex) {
+                0 => BodyOverviewSection(
+                    report: report,
+                    weightUnit: weightUnit,
+                    lengthUnit: lengthUnit,
+                    heightCm: heightCm,
+                    onOpenTape: () => setState(() => _sectionIndex = 1),
+                  ),
+                1 => BodyTapeSection(
+                    report: report,
+                    measurements: measurements,
+                    lengthUnit: lengthUnit,
+                    navyFormula: navy,
+                    onNavyFormulaChanged:
+                        context.read<PreferencesService>().setNavyFormula,
+                  ),
+                _ => BodyProgressSection(
+                    report: report,
+                    weightUnit: weightUnit,
+                  ),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: weight and body values",
+  "tool": "antigravity",
+  "models": [
+    {
+      "model": "gemini-4-neon",
+      "provider": "google",
+      "tokens": {
+        "input": 434998,
+        "cachedInput": 17823295,
+        "cacheWrite": 0,
+        "output": 116798
+      },
+      "usd": 5.73
+    }
+  ]
+}

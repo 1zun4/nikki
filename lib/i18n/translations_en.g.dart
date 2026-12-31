@@ -1142,8 +1142,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Import from another app'
   String get importFromApp => 'Import from another app';
 
-  /// en: 'Adds a backup of Mona to your diary'
-  String get importFromAppDescription => 'Adds a backup of Mona to your diary';
+  /// en: 'Adds a backup of Mona or a measurements CSV to your diary'
+  String get importFromAppDescription =>
+      'Adds a backup of Mona or a measurements CSV to your diary';
 
   /// en: 'This is a backup of Nikki. Use “Restore” for it.'
   String get importIsNikkiBackup =>
@@ -1179,9 +1180,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importUnknownHint =>
       'Nikki doesn\'t know these parts of the file.';
 
-  /// en: 'Nikki can't read this file. It reads backups of Mona.'
+  /// en: 'Nikki can't read this file. It reads backups of Mona and measurements CSV files.'
   String get importUnreadable =>
-      'Nikki can\'t read this file. It reads backups of Mona.';
+      'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.';
 
   /// en: 'Invitation'
   String get invitation => 'Invitation';
@@ -1870,6 +1871,388 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Ended'
   String get scheduleEnded => 'Ended';
 
+  /// en: 'Body'
+  String get nav_body => 'Body';
+
+  /// en: 'Overview'
+  String get bodyOverview => 'Overview';
+
+  /// en: 'Tape'
+  String get bodyTape => 'Tape';
+
+  /// en: 'Progress'
+  String get bodyProgress => 'Progress';
+
+  /// en: 'No body values yet. Tap + to add a weight or tape measurement.'
+  String get bodyEmpty =>
+      'No body values yet. Tap + to add a weight or tape measurement.';
+
+  /// en: 'Add measurement'
+  String get bodyAddTitle => 'Add measurement';
+
+  /// en: 'Weight and scale'
+  String get bodyAddWeight => 'Weight and scale';
+
+  /// en: 'Weight and optional scale values'
+  String get bodyAddWeightSubtitle => 'Weight and optional scale values';
+
+  /// en: 'Tape measurements'
+  String get bodyAddTape => 'Tape measurements';
+
+  /// en: 'Body circumferences'
+  String get bodyAddTapeSubtitle => 'Body circumferences';
+
+  /// en: 'Edit tape'
+  String get bodyEditTape => 'Edit tape';
+
+  /// en: 'Body settings'
+  String get bodySettings => 'Body settings';
+
+  /// en: 'Entries'
+  String get bodyHistory => 'Entries';
+
+  /// en: 'No measurements recorded yet.'
+  String get bodyHistoryEmpty => 'No measurements recorded yet.';
+
+  /// en: 'Weight'
+  String get bodyWeight => 'Weight';
+
+  /// en: 'Trend weight'
+  String get bodyTrendWeight => 'Trend weight';
+
+  /// en: 'Smoothed over about 10 days, so that daily ups and downs even out'
+  String get bodyTrendSubtitle =>
+      'Smoothed over about 10 days, so that daily ups and downs even out';
+
+  /// en: 'Last weighed: {value}'
+  String bodyLastWeighed({required Object value}) => 'Last weighed: ${value}';
+
+  /// en: '{diff} below the highest weight'
+  String bodyBelowPeak({required Object diff}) =>
+      '${diff} below the highest weight';
+
+  /// en: 'Difference to the trend'
+  String get bodyDiffToTrend => 'Difference to the trend';
+
+  /// en: 'Change in 7 days'
+  String get bodyChange7d => 'Change in 7 days';
+
+  /// en: 'Change in 30 days'
+  String get bodyChange30d => 'Change in 30 days';
+
+  /// en: 'Average of the last 8 weeks: {rate} per week'
+  String bodyAvgLast8Weeks({required Object rate}) =>
+      'Average of the last 8 weeks: ${rate} per week';
+
+  /// en: 'Highest weight'
+  String get bodyHighestWeight => 'Highest weight';
+
+  /// en: 'Weeks'
+  String get bodyWeeksMode => 'Weeks';
+
+  /// en: 'Trend'
+  String get bodyTrendMode => 'Trend';
+
+  /// en: '4W'
+  String get bodyRange4w => '4W';
+
+  /// en: '12W'
+  String get bodyRange12w => '12W';
+
+  /// en: '6M'
+  String get bodyRange6m => '6M';
+
+  /// en: '1Y'
+  String get bodyRange1y => '1Y';
+
+  /// en: 'Goal weight'
+  String get bodyGoalWeight => 'Goal weight';
+
+  /// en: 'Goal {value}'
+  String bodyGoalLegend({required Object value}) => 'Goal ${value}';
+
+  /// en: '{pct}% reached, {remaining} left'
+  String bodyGoalProgress({required Object pct, required Object remaining}) =>
+      '${pct}% reached, ${remaining} left';
+
+  /// en: 'Start {value}'
+  String bodyGoalStart({required Object value}) => 'Start ${value}';
+
+  /// en: 'Trend {value}'
+  String bodyGoalTrend({required Object value}) => 'Trend ${value}';
+
+  /// en: 'Goal {value}'
+  String bodyGoalTarget({required Object value}) => 'Goal ${value}';
+
+  /// en: 'Height'
+  String get bodyHeight => 'Height';
+
+  /// en: 'Add your height in Body settings to calculate BMI and tape body fat.'
+  String get bodyHeightMissing =>
+      'Add your height in Body settings to calculate BMI and tape body fat.';
+
+  /// en: 'BMI'
+  String get bodyBmi => 'BMI';
+
+  /// en: 'BMI 25'
+  String get bodyBmi25 => 'BMI 25';
+
+  /// en: 'BMI 25 = {value}'
+  String bodyBmi25Legend({required Object value}) => 'BMI 25 = ${value}';
+
+  /// en: 'Scale values'
+  String get bodyScaleValues => 'Scale values';
+
+  /// en: 'Body composition'
+  String get bodyComposition => 'Body composition';
+
+  /// en: 'Mass'
+  String get bodyCompositionMass => 'Mass';
+
+  /// en: 'Percent'
+  String get bodyCompositionPercent => 'Percent';
+
+  /// en: 'Body fat'
+  String get bodyFatPct => 'Body fat';
+
+  /// en: 'Fat mass'
+  String get bodyFatMass => 'Fat mass';
+
+  /// en: 'Lean mass'
+  String get bodyLeanMass => 'Lean mass';
+
+  /// en: 'Muscle'
+  String get bodyMuscle => 'Muscle';
+
+  /// en: 'Body water'
+  String get bodyWaterPct => 'Body water';
+
+  /// en: 'Visceral fat'
+  String get bodyVisceralFat => 'Visceral fat';
+
+  /// en: 'Bone mass'
+  String get bodyBone => 'Bone mass';
+
+  /// en: 'Bust'
+  String get bodyBust => 'Bust';
+
+  /// en: 'Under bust'
+  String get bodyUnderBust => 'Under bust';
+
+  /// en: 'Waist at navel'
+  String get bodyWaistNavel => 'Waist at navel';
+
+  /// en: 'At the navel (US Navy men's formula)'
+  String get bodyWaistNavelHint => 'At the navel (US Navy men\'s formula)';
+
+  /// en: 'Narrowest waist'
+  String get bodyWaistNarrowest => 'Narrowest waist';
+
+  /// en: 'At the narrowest place (US Navy women's formula)'
+  String get bodyWaistNarrowestHint =>
+      'At the narrowest place (US Navy women\'s formula)';
+
+  /// en: 'Waist (WHO)'
+  String get bodyWaistWho => 'Waist (WHO)';
+
+  /// en: 'Halfway between lowest rib and hip bone (WHO ratio)'
+  String get bodyWaistWhoHint =>
+      'Halfway between lowest rib and hip bone (WHO ratio)';
+
+  /// en: 'Hip'
+  String get bodyHip => 'Hip';
+
+  /// en: 'At the widest point of the buttocks'
+  String get bodyHipHint => 'At the widest point of the buttocks';
+
+  /// en: 'Thigh'
+  String get bodyThigh => 'Thigh';
+
+  /// en: 'Arm'
+  String get bodyArm => 'Arm';
+
+  /// en: 'Neck'
+  String get bodyNeck => 'Neck';
+
+  /// en: 'Just below the larynx'
+  String get bodyNeckHint => 'Just below the larynx';
+
+  /// en: 'Waist-to-hip ratio'
+  String get bodyWhr => 'Waist-to-hip ratio';
+
+  /// en: 'Add waist (WHO) and hip to calculate waist-to-hip ratio.'
+  String get bodyWhrMissing =>
+      'Add waist (WHO) and hip to calculate waist-to-hip ratio.';
+
+  /// en: 'Body fat from tape (US Navy)'
+  String get bodyNavyTitle => 'Body fat from tape (US Navy)';
+
+  /// en: 'Both'
+  String get bodyNavyBoth => 'Both';
+
+  /// en: 'Women's'
+  String get bodyNavyWomen => 'Women\'s';
+
+  /// en: 'Men's'
+  String get bodyNavyMen => 'Men\'s';
+
+  /// en: 'Women's formula (NHRC 84-29)'
+  String get bodyNavyWomenLabel => 'Women\'s formula (NHRC 84-29)';
+
+  /// en: 'Men's formula (NHRC 84-11)'
+  String get bodyNavyMenLabel => 'Men\'s formula (NHRC 84-11)';
+
+  /// en: '{low}–{high} %'
+  String bodyNavyRange({required Object low, required Object high}) =>
+      '${low}–${high} %';
+
+  /// en: 'Values are outside the valid range (0–100%). Check your measurements.'
+  String get bodyNavyInputError =>
+      'Values are outside the valid range (0–100%). Check your measurements.';
+
+  /// en: 'Still needed: {fields}'
+  String bodyNavyMissing({required Object fields}) => 'Still needed: ${fields}';
+
+  /// en: 'No tape measurements yet.'
+  String get bodyTapeEmpty => 'No tape measurements yet.';
+
+  /// en: 'Phases of loss'
+  String get bodyPhases => 'Phases of loss';
+
+  /// en: 'Loss since each phase's peak weight'
+  String get bodyPhasesHint => 'Loss since each phase\'s peak weight';
+
+  /// en: 'Current phase'
+  String get bodyPhaseCurrent => 'Current phase';
+
+  /// en: 'Previous phase'
+  String get bodyPhasePrevious => 'Previous phase';
+
+  /// en: '{weeks} wk · from {start}'
+  String bodyPhaseSummary({required Object weeks, required Object start}) =>
+      '${weeks} wk · from ${start}';
+
+  /// en: '{weeks} wk · {start} – {end}'
+  String bodyPhaseRange(
+          {required Object weeks,
+          required Object start,
+          required Object end}) =>
+      '${weeks} wk · ${start} – ${end}';
+
+  /// en: 'W{week}'
+  String bodyWeekTick({required Object week}) => 'W${week}';
+
+  /// en: 'Milestones'
+  String get bodyMilestones => 'Milestones';
+
+  /// en: 'Reached {date}'
+  String bodyMilestoneReached({required Object date}) => 'Reached ${date}';
+
+  /// en: '{remaining} left'
+  String bodyMilestoneRemaining({required Object remaining}) =>
+      '${remaining} left';
+
+  /// en: 'Days with data per year'
+  String get bodyCoverage => 'Days with data per year';
+
+  /// en: 'Year'
+  String get bodyCoverageYear => 'Year';
+
+  /// en: 'Weight'
+  String get bodyCoverageWeight => 'Weight';
+
+  /// en: 'Scale'
+  String get bodyCoverageScale => 'Scale';
+
+  /// en: 'Tape'
+  String get bodyCoverageTape => 'Tape';
+
+  /// en: 'Single metric'
+  String get bodySingleMetric => 'Single metric';
+
+  /// en: '{title} from {start} to {end}: from {first} to {last}'
+  String bodyChartSummary(
+          {required Object title,
+          required Object start,
+          required Object end,
+          required Object first,
+          required Object last}) =>
+      '${title} from ${start} to ${end}: from ${first} to ${last}';
+
+  /// en: '{title} on {date}: {value}'
+  String bodyChartSingleSummary(
+          {required Object title,
+          required Object date,
+          required Object value}) =>
+      '${title} on ${date}: ${value}';
+
+  /// en: 'Phases of loss over {weeks} weeks: {loss}'
+  String bodyPhasesChartSummary(
+          {required Object weeks, required Object loss}) =>
+      'Phases of loss over ${weeks} weeks: ${loss}';
+
+  /// en: 'Weight unit'
+  String get bodyWeightUnit => 'Weight unit';
+
+  /// en: 'Length unit'
+  String get bodyLengthUnit => 'Length unit';
+
+  /// en: 'kg'
+  String get bodyUnitKg => 'kg';
+
+  /// en: 'lb'
+  String get bodyUnitLb => 'lb';
+
+  /// en: 'cm'
+  String get bodyUnitCm => 'cm';
+
+  /// en: 'in'
+  String get bodyUnitIn => 'in';
+
+  /// en: 'Enter a number up to 100'
+  String get bodyMaxPercent => 'Enter a number up to 100';
+
+  /// en: 'Delete measurement?'
+  String get bodyDeleteMeasurement => 'Delete measurement?';
+
+  /// en: 'This entry will be removed from your diary.'
+  String get bodyDeleteMeasurementConfirm =>
+      'This entry will be removed from your diary.';
+
+  /// en: 'Measurements CSV'
+  String get measurementsCsv => 'Measurements CSV';
+
+  /// en: 'Export measurements (CSV)'
+  String get exportMeasurementsCsv => 'Export measurements (CSV)';
+
+  /// en: 'Save your weight, scale and tape entries as CSV'
+  String get exportMeasurementsCsvDescription =>
+      'Save your weight, scale and tape entries as CSV';
+
+  /// en: 'No measurements to export.'
+  String get exportMeasurementsCsvEmpty => 'No measurements to export.';
+
+  /// en: 'Measurements exported'
+  String get exportMeasurementsCsvDone => 'Measurements exported';
+
+  /// en: 'Body values'
+  String get bodyValuesTable => 'Body values';
+
+  /// en: 'Time'
+  String get bodyColumnTime => 'Time';
+
+  /// en: 'Kind'
+  String get bodyColumnKind => 'Kind';
+
+  /// en: 'Value'
+  String get bodyColumnValue => 'Value';
+
+  /// en: 'Unit'
+  String get bodyColumnUnit => 'Unit';
+
+  /// en: 'Source'
+  String get bodyColumnSource => 'Source';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2085,6 +2468,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} entry is already in Nikki',
         other: '${count} entries are already in Nikki',
+      );
+
+  /// en: '(one) {1 line could not be read: {lines}} (other) {{count} lines could not be read: {lines}}'
+  String importSkippedLines({required num count, required Object lines}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '1 line could not be read: ${lines}',
+        other: '${count} lines could not be read: ${lines}',
       );
 
   /// en: '(one) {{count} more fact} (other) {{count} more facts}'
@@ -2560,7 +2951,8 @@ extension on Translations {
             'Only what you tick replaces the entry in Nikki.',
           'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
           'importFromApp' => 'Import from another app',
-          'importFromAppDescription' => 'Adds a backup of Mona to your diary',
+          'importFromAppDescription' =>
+            'Adds a backup of Mona or a measurements CSV to your diary',
           'importIsNikkiBackup' =>
             'This is a backup of Nikki. Use “Restore” for it.',
           'importMissing' => 'Not in the file',
@@ -2575,7 +2967,7 @@ extension on Translations {
           'importUnknown' => 'Not imported',
           'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
           'importUnreadable' =>
-            'Nikki can\'t read this file. It reads backups of Mona.',
+            'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.',
           'invitation' => 'Invitation',
           'invitationNeeded' => 'This invitation is unknown or already used',
           'keyUnreadable' =>
@@ -2837,6 +3229,159 @@ extension on Translations {
           'nextDose' => ({required Object dose}) => 'Next: ${dose}',
           'schedulePaused' => 'Paused',
           'scheduleEnded' => 'Ended',
+          'nav_body' => 'Body',
+          'bodyOverview' => 'Overview',
+          'bodyTape' => 'Tape',
+          'bodyProgress' => 'Progress',
+          'bodyEmpty' =>
+            'No body values yet. Tap + to add a weight or tape measurement.',
+          'bodyAddTitle' => 'Add measurement',
+          'bodyAddWeight' => 'Weight and scale',
+          'bodyAddWeightSubtitle' => 'Weight and optional scale values',
+          'bodyAddTape' => 'Tape measurements',
+          'bodyAddTapeSubtitle' => 'Body circumferences',
+          'bodyEditTape' => 'Edit tape',
+          'bodySettings' => 'Body settings',
+          'bodyHistory' => 'Entries',
+          'bodyHistoryEmpty' => 'No measurements recorded yet.',
+          'bodyWeight' => 'Weight',
+          'bodyTrendWeight' => 'Trend weight',
+          'bodyTrendSubtitle' =>
+            'Smoothed over about 10 days, so that daily ups and downs even out',
+          'bodyLastWeighed' => ({required Object value}) =>
+              'Last weighed: ${value}',
+          'bodyBelowPeak' => ({required Object diff}) =>
+              '${diff} below the highest weight',
+          'bodyDiffToTrend' => 'Difference to the trend',
+          'bodyChange7d' => 'Change in 7 days',
+          'bodyChange30d' => 'Change in 30 days',
+          'bodyAvgLast8Weeks' => ({required Object rate}) =>
+              'Average of the last 8 weeks: ${rate} per week',
+          'bodyHighestWeight' => 'Highest weight',
+          'bodyWeeksMode' => 'Weeks',
+          'bodyTrendMode' => 'Trend',
+          'bodyRange4w' => '4W',
+          'bodyRange12w' => '12W',
+          'bodyRange6m' => '6M',
+          'bodyRange1y' => '1Y',
+          'bodyGoalWeight' => 'Goal weight',
+          'bodyGoalLegend' => ({required Object value}) => 'Goal ${value}',
+          'bodyGoalProgress' => (
+                  {required Object pct, required Object remaining}) =>
+              '${pct}% reached, ${remaining} left',
+          'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
+          'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
+          'bodyGoalTarget' => ({required Object value}) => 'Goal ${value}',
+          'bodyHeight' => 'Height',
+          'bodyHeightMissing' =>
+            'Add your height in Body settings to calculate BMI and tape body fat.',
+          'bodyBmi' => 'BMI',
+          'bodyBmi25' => 'BMI 25',
+          'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
+          'bodyScaleValues' => 'Scale values',
+          'bodyComposition' => 'Body composition',
+          'bodyCompositionMass' => 'Mass',
+          'bodyCompositionPercent' => 'Percent',
+          'bodyFatPct' => 'Body fat',
+          'bodyFatMass' => 'Fat mass',
+          'bodyLeanMass' => 'Lean mass',
+          'bodyMuscle' => 'Muscle',
+          'bodyWaterPct' => 'Body water',
+          'bodyVisceralFat' => 'Visceral fat',
+          'bodyBone' => 'Bone mass',
+          'bodyBust' => 'Bust',
+          'bodyUnderBust' => 'Under bust',
+          'bodyWaistNavel' => 'Waist at navel',
+          'bodyWaistNavelHint' => 'At the navel (US Navy men\'s formula)',
+          'bodyWaistNarrowest' => 'Narrowest waist',
+          'bodyWaistNarrowestHint' =>
+            'At the narrowest place (US Navy women\'s formula)',
+          'bodyWaistWho' => 'Waist (WHO)',
+          'bodyWaistWhoHint' =>
+            'Halfway between lowest rib and hip bone (WHO ratio)',
+          'bodyHip' => 'Hip',
+          'bodyHipHint' => 'At the widest point of the buttocks',
+          'bodyThigh' => 'Thigh',
+          'bodyArm' => 'Arm',
+          'bodyNeck' => 'Neck',
+          'bodyNeckHint' => 'Just below the larynx',
+          'bodyWhr' => 'Waist-to-hip ratio',
+          'bodyWhrMissing' =>
+            'Add waist (WHO) and hip to calculate waist-to-hip ratio.',
+          'bodyNavyTitle' => 'Body fat from tape (US Navy)',
+          'bodyNavyBoth' => 'Both',
+          'bodyNavyWomen' => 'Women\'s',
+          'bodyNavyMen' => 'Men\'s',
+          'bodyNavyWomenLabel' => 'Women\'s formula (NHRC 84-29)',
+          'bodyNavyMenLabel' => 'Men\'s formula (NHRC 84-11)',
+          'bodyNavyRange' => ({required Object low, required Object high}) =>
+              '${low}–${high} %',
+          'bodyNavyInputError' =>
+            'Values are outside the valid range (0–100%). Check your measurements.',
+          'bodyNavyMissing' => ({required Object fields}) =>
+              'Still needed: ${fields}',
+          'bodyTapeEmpty' => 'No tape measurements yet.',
+          'bodyPhases' => 'Phases of loss',
+          'bodyPhasesHint' => 'Loss since each phase\'s peak weight',
+          'bodyPhaseCurrent' => 'Current phase',
+          'bodyPhasePrevious' => 'Previous phase',
+          'bodyPhaseSummary' => (
+                  {required Object weeks, required Object start}) =>
+              '${weeks} wk · from ${start}',
+          'bodyPhaseRange' => (
+                  {required Object weeks,
+                  required Object start,
+                  required Object end}) =>
+              '${weeks} wk · ${start} – ${end}',
+          'bodyWeekTick' => ({required Object week}) => 'W${week}',
+          'bodyMilestones' => 'Milestones',
+          'bodyMilestoneReached' => ({required Object date}) =>
+              'Reached ${date}',
+          'bodyMilestoneRemaining' => ({required Object remaining}) =>
+              '${remaining} left',
+          'bodyCoverage' => 'Days with data per year',
+          'bodyCoverageYear' => 'Year',
+          'bodyCoverageWeight' => 'Weight',
+          'bodyCoverageScale' => 'Scale',
+          'bodyCoverageTape' => 'Tape',
+          'bodySingleMetric' => 'Single metric',
+          'bodyChartSummary' => (
+                  {required Object title,
+                  required Object start,
+                  required Object end,
+                  required Object first,
+                  required Object last}) =>
+              '${title} from ${start} to ${end}: from ${first} to ${last}',
+          'bodyChartSingleSummary' => (
+                  {required Object title,
+                  required Object date,
+                  required Object value}) =>
+              '${title} on ${date}: ${value}',
+          'bodyPhasesChartSummary' => (
+                  {required Object weeks, required Object loss}) =>
+              'Phases of loss over ${weeks} weeks: ${loss}',
+          'bodyWeightUnit' => 'Weight unit',
+          'bodyLengthUnit' => 'Length unit',
+          'bodyUnitKg' => 'kg',
+          'bodyUnitLb' => 'lb',
+          'bodyUnitCm' => 'cm',
+          'bodyUnitIn' => 'in',
+          'bodyMaxPercent' => 'Enter a number up to 100',
+          'bodyDeleteMeasurement' => 'Delete measurement?',
+          'bodyDeleteMeasurementConfirm' =>
+            'This entry will be removed from your diary.',
+          'measurementsCsv' => 'Measurements CSV',
+          'exportMeasurementsCsv' => 'Export measurements (CSV)',
+          'exportMeasurementsCsvDescription' =>
+            'Save your weight, scale and tape entries as CSV',
+          'exportMeasurementsCsvEmpty' => 'No measurements to export.',
+          'exportMeasurementsCsvDone' => 'Measurements exported',
+          'bodyValuesTable' => 'Body values',
+          'bodyColumnTime' => 'Time',
+          'bodyColumnKind' => 'Kind',
+          'bodyColumnValue' => 'Value',
+          'bodyColumnUnit' => 'Unit',
+          'bodyColumnSource' => 'Source',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -2999,6 +3544,13 @@ extension on Translations {
                 count,
                 one: '${count} entry is already in Nikki',
                 other: '${count} entries are already in Nikki',
+              ),
+          'importSkippedLines' => (
+                  {required num count, required Object lines}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 line could not be read: ${lines}',
+                other: '${count} lines could not be read: ${lines}',
               ),
           'moreFacts' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

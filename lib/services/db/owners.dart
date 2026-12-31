@@ -7,6 +7,7 @@ const _tables = [
   'supply_items',
   'medication_intakes',
   'blood_tests',
+  'nikki_measurements',
 ];
 
 const _shared = {'supply_items'};

@@ -6,12 +6,20 @@
 
 // main_tabs.dart
 import 'package:flutter/material.dart';
+import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/body/body_page.dart';
+import 'package:mona/ui/views/body/body_settings_page.dart';
+import 'package:mona/ui/views/body/measurements_page.dart';
+import 'package:mona/ui/views/body/new_tape_page.dart';
+import 'package:mona/ui/views/body/new_weight_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'home/home_page.dart';
 import 'home/settings/settings_page.dart';
 import 'intakes/choose_schedule_page.dart';
@@ -20,6 +28,7 @@ import 'main_tab_config.dart';
 import 'supplies/new_item_page.dart';
 import 'supplies/pharmacy_page.dart';
 
+/// @agent gemini-4-neon
 List<MainTabConfig> getMainTabs(BuildContext context) {
   return [
     MainTabConfig(
@@ -103,5 +112,94 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
         child: const Icon(Symbols.add_rounded),
       ),
     ),
+    MainTabConfig(
+      title: t.nav_body,
+      page: const BodyPage(),
+      icon: Symbols.monitor_weight_rounded,
+      navKey: const ValueKey('navTabBody'),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+      buildActions: (context) => [
+        IconButton(
+          key: const ValueKey('bodyHistoryButton'),
+          tooltip: t.bodyHistory,
+          icon: const Icon(Symbols.list_alt_rounded),
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const MeasurementsPage(),
+              ),
+            );
+          },
+        ),
+        IconButton(
+          key: const ValueKey('bodySettingsButton'),
+          tooltip: t.bodySettings,
+          icon: const Icon(Symbols.tune_rounded),
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const BodySettingsPage(),
+              ),
+            );
+          },
+        ),
+      ],
+      buildFab: (context) => FloatingActionButton(
+        key: const ValueKey('bodyAddFab'),
+        tooltip: t.bodyAddTitle,
+        onPressed: () => _showAddBodySheet(context),
+        child: const Icon(Symbols.add_rounded),
+      ),
+    ),
   ];
+}
+
+/// @agent gemini-4-neon
+void _showAddBodySheet(BuildContext context) {
+  showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheetContext) => SafeArea(
+      child: Padding(
+        padding: pagePadding.copyWith(bottom: 24),
+        child: M3ESegmentedColumn(
+          padding: EdgeInsets.zero,
+          children: [
+            TappableListTile(
+              key: const ValueKey('addWeightOption'),
+              leading: const Icon(Symbols.monitor_weight_rounded),
+              title: t.bodyAddWeight,
+              subtitle: t.bodyAddWeightSubtitle,
+              trailing: const Icon(Symbols.chevron_right_rounded),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    fullscreenDialog: true,
+                    builder: (_) => const NewWeightPage(),
+                  ),
+                );
+              },
+            ),
+            TappableListTile(
+              key: const ValueKey('addTapeOption'),
+              leading: const Icon(Symbols.straighten_rounded),
+              title: t.bodyAddTape,
+              subtitle: t.bodyAddTapeSubtitle,
+              trailing: const Icon(Symbols.chevron_right_rounded),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    fullscreenDialog: true,
+                    builder: (_) => const NewTapePage(),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

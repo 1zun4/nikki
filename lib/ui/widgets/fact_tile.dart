@@ -1,13 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/fact_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/source_kind_icon.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+/// @agent gemini-4-neon
+class FactsCard extends StatelessWidget {
+  final List<String> factIds;
+
+  const FactsCard({super.key, required this.factIds});
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<FactProvider>();
+    final facts = [
+      for (final id in factIds)
+        if (provider.factById(id) case final fact?) fact,
+    ];
+    if (facts.isEmpty) return const SizedBox.shrink();
+
+    return M3ESegmentedColumn(
+      padding: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      color: Theme.of(context).colorScheme.surface,
+      children: [
+        for (final fact in facts) FactTile(fact),
+      ],
+    );
+  }
+}
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon

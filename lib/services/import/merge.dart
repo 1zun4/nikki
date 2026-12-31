@@ -21,6 +21,7 @@ import 'package:sqflite/sqlite_api.dart';
 
 const _stockColumns = {'usedDose', 'amount'};
 const _ruleColumns = {'dose', 'startDate', 'scheduling'};
+const _measurementIgnoredColumns = {'key', 'source', 'time'};
 const _moleculeTables = {
   'medication_schedules',
   'supply_items',
@@ -109,6 +110,13 @@ class Merge {
         ),
     };
 
+    final sameMeasurements = _sameMeasurements(
+      incoming,
+      diary['nikki_measurements']?.rows ?? const {},
+      diary['nikki_measurements']?.visible ?? const {},
+      imported,
+    );
+
     var processed = 0;
     for (final row in incoming) {
       if (merge._rows.containsKey(row.link)) {
@@ -117,14 +125,24 @@ class Merge {
       final (:rows, :visible, :notNull) = diary[row.table]!;
       final requiredParents = merge._requiredParents(row, notNull);
       final known = imported[row.link];
-      final id = known?['rowId'] as int? ?? merge._newId(row, rows, visible);
-      final fullValues = merge._values(row, id, (_) => true);
+      final id = known?['rowId'] as int? ??
+          sameMeasurements[row.link] ??
+          merge._newId(row, rows, visible);
+      final current = rows[id];
+      var fullValues = merge._values(row, id, (_) => true);
+      if (row.table == 'nikki_measurements' && current != null) {
+        fullValues = {
+          ...fullValues,
+          'time': current['time'],
+          'source': current['source'],
+          'key': current['key'],
+        };
+      }
       final values = merge._hasDeletedTarget(row)
           ? merge._values(
               row, id, (target) => target.state != MergeState.deletedHere)
           : fullValues;
       final hash = _contentHash(row.table, fullValues);
-      final current = rows[id];
       final importedHash = known?['contentHash'] as String?;
       final state = switch (current) {
         null when known == null => MergeState.added,
@@ -484,9 +502,57 @@ class Merge {
       'nikki_supply_adjustments', '$_source/$selectedPerson/$supplyItemId');
 }
 
+/// @agent claude-opus-5-6
+Map<RowLink, int> _sameMeasurements(
+  List<IncomingRow> incoming,
+  Map<int, Map<String, Object?>> rows,
+  Set<Object?> visible,
+  Map<RowLink, Map<String, Object?>> imported,
+) {
+  final incomingRows = [
+    for (final row in incoming)
+      if (row.table == 'nikki_measurements') row,
+  ];
+  if (incomingRows.isEmpty) return const {};
+  final linked = {
+    for (final row in incomingRows) imported[row.link]?['rowId'],
+  };
+  final free = {
+    for (final id in rows.keys.toList()..sort())
+      if (visible.contains(id) && !linked.contains(id)) id: rows[id]!,
+  };
+  final matches = <RowLink, int>{};
+  for (final sameness in <Object? Function(Map<String, Object?>)>[
+    (values) => (values['unit'], values['value']),
+    (values) => values['unit'],
+    (values) => values['unit'] == '%',
+  ]) {
+    Object keyOf(Map<String, Object?> values) =>
+        (values['kind'], values['time'], sameness(values));
+    final ids = <Object, List<int>>{};
+    for (final MapEntry(key: id, value: values) in free.entries) {
+      (ids[keyOf(values)] ??= []).add(id);
+    }
+    for (final row in incomingRows) {
+      if (imported.containsKey(row.link) || matches.containsKey(row.link)) {
+        continue;
+      }
+      final candidates = ids[keyOf(row.values)];
+      if (candidates == null || candidates.isEmpty) continue;
+      final id = candidates.removeAt(0);
+      matches[row.link] = id;
+      free.remove(id);
+    }
+  }
+  return matches;
+}
+
 /// @agent gemini-4-neon
-Set<String> _ignoreFor(String table) =>
-    table == 'supply_items' ? _stockColumns : const {};
+Set<String> _ignoreFor(String table) => switch (table) {
+      'supply_items' => _stockColumns,
+      'nikki_measurements' => _measurementIgnoredColumns,
+      _ => const {},
+    };
 
 /// @agent gemini-4-neon
 Iterable<RowLink> _linksOf(Object? value) sync* {
