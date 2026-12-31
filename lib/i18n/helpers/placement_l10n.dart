@@ -46,6 +46,9 @@ extension LastUseL10n on MedicationIntake? {
         final date when date.isAfterToday => t.today,
         final date => localizedDaysAgo(date.differenceInDays(Date.today())),
       };
+
+  String get localizedLastUseLabel =>
+      this == null ? localizedLastUse : t.siteLastUse(when: localizedLastUse);
 }
 
 /// @agent claude-opus-5-6

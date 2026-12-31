@@ -126,6 +126,8 @@ class _SiteGroupPageState extends State<SiteGroupPage> {
                 Material(
                   type: MaterialType.transparency,
                   child: CheckboxListTile(
+                    contentPadding: const EdgeInsets.only(left: 16, right: 4),
+                    horizontalTitleGap: 4,
                     title: Text(site.localizedName),
                     value: _sites.contains(site),
                     onChanged: (_) => _toggle(site),

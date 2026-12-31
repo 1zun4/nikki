@@ -562,7 +562,7 @@ class TranslationsDe extends Translations
   String get applicationSitesDescription =>
       'Verwalte die Stellen, zwischen denen du wechselst';
   @override
-  String get placementSuggestionPerScheduleTitle => 'Pro Zeitplan vorschlagen';
+  String get placementSuggestionPerScheduleTitle => 'Zeitpläne einzeln';
   @override
   String get placementSuggestionPerScheduleDescription =>
       'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen. Bei Zeitplänen mit Gruppe zählt immer jede Dosis.';
@@ -1804,13 +1804,6 @@ class TranslationsDe extends Translations
         other: 'Noch ${count} Dosen',
       );
   @override
-  String siteNames({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: '${count} Stelle',
-        other: '${count} Stellen',
-      );
-  @override
   String siteUses({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -2103,7 +2096,7 @@ extension on TranslationsDe {
           'dosePerUnitLabel' => ({required Object unit}) => 'Dosis pro ${unit}',
           'applicationSitesDescription' =>
             'Verwalte die Stellen, zwischen denen du wechselst',
-          'placementSuggestionPerScheduleTitle' => 'Pro Zeitplan vorschlagen',
+          'placementSuggestionPerScheduleTitle' => 'Zeitpläne einzeln',
           'placementSuggestionPerScheduleDescription' =>
             'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen. Bei Zeitplänen mit Gruppe zählt immer jede Dosis.',
           'mustBeBetween1And28' => 'Muss zwischen 1 und 28 liegen',
@@ -2879,12 +2872,6 @@ extension on TranslationsDe {
                 count,
                 one: 'Noch ${count} Dosis',
                 other: 'Noch ${count} Dosen',
-              ),
-          'siteNames' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-                count,
-                one: '${count} Stelle',
-                other: '${count} Stellen',
               ),
           'siteUses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

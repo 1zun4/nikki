@@ -2552,14 +2552,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: '${count} doses left',
       );
 
-  /// en: '(one) {{count} site} (other) {{count} sites}'
-  String siteNames({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: '${count} site',
-        other: '${count} sites',
-      );
-
   /// en: '(one) {{count} dose} (other) {{count} doses}'
   String siteUses({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -3622,12 +3614,6 @@ extension on Translations {
                 count,
                 one: '${count} dose left',
                 other: '${count} doses left',
-              ),
-          'siteNames' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: '${count} site',
-                other: '${count} sites',
               ),
           'siteUses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

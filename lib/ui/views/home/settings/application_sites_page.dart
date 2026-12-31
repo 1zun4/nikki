@@ -41,13 +41,16 @@ class ApplicationSitesPage extends StatelessWidget {
   void _open(BuildContext context, Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
-  Widget _siteTile(
-          BuildContext context, Placement site, MedicationIntake? last) =>
+  void _openSite(BuildContext context, Placement site) =>
+      _open(context, ApplicationSitePage(placement: site));
+
+  Widget _siteTile(Placement site, MedicationIntake? last,
+          {VoidCallback? onTap}) =>
       TappableListTile(
         title: site.localizedName,
-        subtitle: last.localizedLastUse,
+        subtitle: last.localizedLastUseLabel,
         trailing: const Icon(Symbols.chevron_right_rounded),
-        onTap: () => _open(context, ApplicationSitePage(placement: site)),
+        onTap: onTap,
       );
 
   Widget _title(BuildContext context, String text) => Padding(
@@ -69,7 +72,6 @@ class ApplicationSitesPage extends StatelessWidget {
           ListTile(subtitle: Text(t.siteGroupsHint)),
           for (final group in groups)
             TappableListTile(
-              leading: const Icon(Symbols.workspaces_rounded),
               title: group.name,
               subtitle: switch (group.sitesIn(sites)) {
                 [] => t.siteRotationAll,
@@ -150,7 +152,8 @@ class ApplicationSitesPage extends StatelessWidget {
             padding: EdgeInsets.zero,
             children: [
               for (final site in earlier)
-                _siteTile(context, site, lastIntakes[site]),
+                _siteTile(site, lastIntakes[site],
+                    onTap: () => _openSite(context, site)),
             ],
           ),
         ],
@@ -205,12 +208,13 @@ class ApplicationSitesPage extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     keyBuilder: (index) => ValueKey(sites[index]),
+                    onTap: (index) => _openSite(context, sites[index]),
                     onReorder: (oldIndex, newIndex) =>
                         _reorderSites(preferencesService, oldIndex, newIndex),
                     footer: _addSiteButton(context),
                     children: [
                       for (final site in sites)
-                        _siteTile(context, site, lastIntakes[site]),
+                        _siteTile(site, lastIntakes[site]),
                     ],
                   ),
                 ],
@@ -284,7 +288,7 @@ class _AddSiteDialogState extends State<_AddSiteDialog> {
               key: const ValueKey('customSiteField'),
               controller: _customController,
               decoration: InputDecoration(
-                labelText: t.customSiteLabel,
+                labelText: t.name,
                 errorText: _isTaken ? t.siteTaken : null,
                 errorMaxLines: 4,
                 suffixIcon: IconButton(

@@ -403,8 +403,6 @@
   "siteRotation": "Stellen",
   "siteRotationAll": "Alle Stellen",
   "siteRotationOther": "Andere Stellen",
-  "siteNames_one": "{{count}} Stelle",
-  "siteNames_other": "{{count}} Stellen",
   "siteSuggested": "Vorschlag",
   "siteNeverUsed": "Nie benutzt",
   "siteLastUse": "Zuletzt: {{when}}",
@@ -425,5 +423,6 @@
   "siteLowerRightAbdomen": "Bauch unten rechts",
   "siteLeftHip": "Linke Hüfte",
   "siteRightHip": "Rechte Hüfte",
+  "placementSuggestionPerScheduleTitle": "Zeitpläne einzeln",
   "placementSuggestionPerScheduleDescription": "Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen. Bei Zeitplänen mit Gruppe zählt immer jede Dosis."
 }

@@ -104,7 +104,8 @@ class ModelForm extends StatelessWidget {
                       key: deleteButtonKey,
                       onPressed: onDelete,
                       icon: const Icon(Symbols.delete_rounded),
-                      label: Text(t.delete),
+                      label: FittedBox(
+                          fit: BoxFit.scaleDown, child: Text(t.delete)),
                       style: M3EButtonStyle.outlined,
                       size: M3EButtonSize.md,
                       decoration: M3EButtonDecoration(
@@ -124,7 +125,9 @@ class ModelForm extends StatelessWidget {
                           key: submitButtonKey,
                           onPressed: isFormValid ? saveChanges : null,
                           icon: Icon(submitButtonIcon ?? Symbols.save_rounded),
-                          label: Text(submitButtonLabel),
+                          label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(submitButtonLabel)),
                           style: M3EButtonStyle.filled,
                           size: M3EButtonSize.md,
                           decoration: M3EButtonDecoration(

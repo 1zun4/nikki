@@ -131,7 +131,7 @@ class _ApplicationSitePageState extends State<ApplicationSitePage> {
                   TappableListTile(
                     title: _placement.localizedName,
                     subtitle: [
-                      intakes.firstOrNull.localizedLastUse,
+                      intakes.firstOrNull.localizedLastUseLabel,
                       if (intakes.isNotEmpty) t.siteUses(count: intakes.length),
                     ].join(' • '),
                   ),
