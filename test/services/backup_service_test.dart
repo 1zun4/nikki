@@ -419,18 +419,16 @@ void main() {
     }
   });
 
-  test('backupJson reads a consistent snapshot in one transaction', () async {
-    final backupFuture = backups.backupJson();
-    final deleteFuture = db.transaction((txn) async {
-      await txn.delete('medication_intakes');
-      await txn.delete('medication_schedules');
-    });
-    final json = await backupFuture;
-    await deleteFuture;
+  test('what is deleted while a backup is written is still in it', () async {
+    final before = await db.dump();
+    final backup = backups.backupJson();
+    await Future<void>.delayed(Duration.zero);
+    await db.delete('medication_intakes');
 
-    final data = (jsonDecode(json) as Map)['data'] as Map;
-    final intakes = data['medication_intakes'] as List;
-    final schedules = data['medication_schedules'] as List;
-    expect(intakes.isEmpty, schedules.isEmpty);
+    final data = (jsonDecode(await backup) as Map)['data'] as Map;
+    expect(before['medication_intakes'], isNotEmpty);
+    expect(data['medication_intakes'],
+        hasLength(before['medication_intakes']!.length));
+    expect((await db.dump())['medication_intakes'], isEmpty);
   });
 }

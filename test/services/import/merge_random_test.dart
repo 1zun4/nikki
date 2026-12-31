@@ -54,9 +54,20 @@ void main() {
                 random.nextBool())
               row,
         };
+        final shown = {
+          if (!ticked.any((row) => row.table == 'medication_intakes'))
+            for (final row in ticked)
+              if (row.table == 'supply_items') row.id: row.values,
+        };
         await merge.apply(ticked, preferences);
 
         final after = await db.dump();
+        for (final row in after['supply_items']!) {
+          if (shown[row['id']] case final values?) {
+            expect({for (final column in values.keys) column: row[column]},
+                values);
+          }
+        }
         expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
         for (final table in before.keys) {
           if (table == 'nikki_supply_adjustments') continue;
@@ -104,7 +115,7 @@ Future<void> _editNikki(Database db, Random random, int round) async {
   final intakes = (await db.intakes()).values.toList();
   final supplies = await db.supplies();
   final schedules = (await db.schedules()).keys.toList();
-  switch (random.nextInt(8)) {
+  switch (random.nextInt(9)) {
     case 0 when supplies.containsKey(vial) && intakes.isNotEmpty:
       final own = intakes.first.copyWith(
         id: 1768000000000 + round,
@@ -155,8 +166,24 @@ Future<void> _editNikki(Database db, Random random, int round) async {
         where: 'id = ?',
         whereArgs: [target.id],
       );
+    case 8 when supplies.containsKey(vial):
+      await db.update('supply_items',
+          _supplyEdit(random, 'Mine $round', supplies[vial]!.toMap()),
+          where: 'id = ?', whereArgs: [vial]);
   }
 }
+
+/// @agent claude-opus-5-6
+Map<String, Object?> _supplyEdit(
+        Random random, String name, Map<String, Object?> item) =>
+    switch (random.nextInt(3)) {
+      0 => {'name': name},
+      1 => {
+          'totalDose':
+              '${Decimal.parse(item['usedDose'] as String) + Decimal.fromInt(1 + random.nextInt(100))}',
+        },
+      _ => {'dosePerUnit': '${20 + random.nextInt(40)}'},
+    };
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -186,7 +213,7 @@ class _Mona {
       final nextUsed = Decimal.parse(item['usedDose'] as String) +
           Decimal.fromInt(sign) *
               (Decimal.parse(dose['takenDose'] as String) +
-                  lost * Decimal.fromInt(40));
+                  lost * Decimal.parse(item['dosePerUnit'] as String));
       item['usedDose'] = '${nextUsed.clamp(Decimal.zero, total)}';
     }
     final pieces = (jsonDecode(dose['consumableSupplyItemIds']) as List)
@@ -200,7 +227,7 @@ class _Mona {
 
   void edit() {
     final dose = _intakes[_random.nextInt(_intakes.length)];
-    switch (_random.nextInt(7)) {
+    switch (_random.nextInt(8)) {
       case 0 || 1 || 2:
         final added = {
           ..._intakes.first,
@@ -222,6 +249,9 @@ class _Mona {
       case 6 when _intakes.length > 3:
         _take(dose, -1);
         _intakes.remove(dose);
+      case 7:
+        final item = _supply(vial);
+        item?.addAll(_supplyEdit(_random, 'Vial ${_next++}', item));
     }
   }
 }

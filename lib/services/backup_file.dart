@@ -2,8 +2,11 @@ import 'dart:convert';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
@@ -35,7 +38,21 @@ Map<String, List<Map<String, Object?>>> _asMonaTables(
 ) =>
     {
       for (final MapEntry(key: table, value: rows) in raw.entries)
-        table: [for (final row in rows) asMonaWrites(table, row)],
+        table: [
+          for (final row in rows)
+            if (table == 'supply_items' && !_isValidSupply(row))
+              throw FormatException('supply_items: ${row['id']}')
+            else
+              asMonaWrites(table, row),
+        ],
+    };
+
+/// @agent claude-opus-5-6
+bool _isValidSupply(Map<String, Object?> row) =>
+    switch (SupplyItemMapper.fromMap(row)) {
+      final MedicationSupplyItem item => item.isValid(),
+      ConsumableSupplyItem(:final amount) => amount >= 0,
+      _ => true,
     };
 
 /// @agent claude-opus-5-6

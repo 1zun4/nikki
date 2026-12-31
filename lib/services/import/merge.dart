@@ -396,9 +396,13 @@ class Merge {
         if (row.table == 'medication_intakes' &&
             row.state == MergeState.added &&
             !row.followsParent)
-          row.values,
+          row,
     ];
-    final combinedIntakes = [...await drawIntakes(_db), ...addedIntakes];
+    final storedIntakes = await drawIntakes(_db);
+    final combinedIntakes = [
+      ...storedIntakes,
+      for (final row in addedIntakes) row.values,
+    ];
     final currentSupplies = {
       for (final row in incomingSupplies.keys)
         if (row.current case final current?)
@@ -432,7 +436,13 @@ class Merge {
                   intake._incoming.values['medicationSupplyItemId'] == row.link)
                 {...intake.current!, 'medicationSupplyItemId': item.id},
           ];
-          final drawn = drawnFrom([item], [...addedIntakes, ...relinked]);
+          final drawn = drawnFrom([
+            item
+          ], [
+            ...storedIntakes,
+            for (final intake in addedIntakes) intake._fullValues,
+            ...relinked,
+          ]);
           row.values = item
               .withLeft(
                   item.startedWith + rest - (drawn[item.id] ?? Decimal.zero))
@@ -447,13 +457,13 @@ class Merge {
           : Decimal.zero;
       final leftWithout = current.clampLeft(
           current.startedWith + all - (drawnWithout[item.id] ?? Decimal.zero));
-      final leftWith = item.clampLeft(item.startedWith +
-          rest +
-          others -
-          (drawnWith[item.id] ?? Decimal.zero));
+      final (after, drawn) =
+          row._isNews ? (item, drawnWith) : (current, drawnWithout);
+      final leftWith = after.clampLeft(
+          after.startedWith + rest + others - (drawn[item.id] ?? Decimal.zero));
       if (leftWith != leftWithout) row.state = MergeState.changed;
       if (row.state == MergeState.changed) {
-        row.values = item.withLeft(leftWith).toMap();
+        row.values = after.withLeft(leftWith).toMap();
       }
     }
   }

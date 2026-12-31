@@ -985,6 +985,82 @@ void main() {
       expect((await db.supplies())[vial]!.left, Decimal.fromInt(340));
     });
 
+    for (final (name, edit) in [
+      ('name', {'name': 'Renamed'}),
+      ('total', {'totalDose': '500'}),
+      ('strength', {'dosePerUnit': '33'}),
+    ]) {
+      test('same file again after the $name was edited in Nikki', () async {
+        final backup = monaBackup(27);
+        await import(backup);
+        await db
+            .update('supply_items', edit, where: 'id = ?', whereArgs: [vial]);
+
+        final again = await prepare(backup);
+        expect(again.rows.singleWhere((r) => r.id == vial).state,
+            MergeState.present);
+      });
+    }
+
+    test('keeps the total edited in Nikki when only more was used in Mona',
+        () async {
+      final backup = monaBackup(27);
+      rowOf(backup, 'supply_items', vial)['usedDose'] = '14';
+      await import(backup);
+      await db.update('supply_items', {'totalDose': '500'},
+          where: 'id = ?', whereArgs: [vial]);
+
+      rowOf(backup, 'supply_items', vial)['usedDose'] = '24';
+      final row = (await prepare(backup)).rows.singleWhere((r) => r.id == vial);
+      expect(row.differences, ['usedDose']);
+      expect(row.values['usedDose'], '24');
+    });
+
+    test('shows for restored supplies what is stored afterwards', () async {
+      final backup = monaBackup(27);
+      await import(backup);
+      await db.delete('supply_items',
+          where: 'id IN (?, ?)', whereArgs: [vial, syringes]);
+
+      rowsOf(backup, 'medication_intakes').add({
+        ...rowOf(backup, 'medication_intakes', firstDose),
+        'id': 1767225609999,
+        'takenDose': '10',
+      });
+      rowOf(backup, 'supply_items', vial)['usedDose'] = '60';
+      final merge = await prepare(backup);
+      final restored = {
+        for (final row in merge.rows)
+          if (row.id == vial || row.id == syringes) row,
+      };
+      expect({for (final row in restored) row.state}, {MergeState.deletedHere});
+      await merge.apply(restored, preferences);
+
+      final stored = await db.supplies();
+      for (final row in restored) {
+        expect(stored[row.id]!.toMap(), row.values);
+      }
+    });
+
+    test('sees another needle type beside other consumables', () async {
+      Map<String, dynamic> withNeedle(String type) {
+        final backup = monaBackup(27);
+        rowsOf(backup, 'supply_items').add({
+          'id': 1767225600020,
+          'type': 'needle',
+          'name': 'Needles',
+          'amount': 20,
+          'needleType': type,
+        });
+        return backup;
+      }
+
+      await import(withNeedle('standard'));
+      final merge = await prepare(withNeedle('lowDeadSpace'));
+      expect(merge.rows.singleWhere((r) => r.id == 1767225600020).state,
+          MergeState.changed);
+    });
+
     test('imports every column declared in db_tables.dart without loss',
         () async {
       final sql = File('lib/services/db/db_tables.dart').readAsStringSync();
