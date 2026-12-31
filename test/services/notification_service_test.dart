@@ -181,8 +181,31 @@ void main() {
     expect(n['id'], 1);
     expect(n['title'], 'Test');
     expect(n['body'], 'Body');
-    expect((n['date'] as tz.TZDateTime).hour, 10);
-    expect((n['date'] as tz.TZDateTime).minute, 30);
+    expect(
+      (n['date'] as tz.TZDateTime)
+          .isAtSameMomentAs(DateTime(2026, 2, 8, 10, 30)),
+      isTrue,
+    );
+  });
+
+  test('a reminder keeps its moment after the phone changed its time zone',
+      () async {
+    final known = tz.local;
+    addTearDown(() => tz.setLocalLocation(known));
+    tz.setLocalLocation(tz.getLocation('Asia/Tokyo'));
+
+    await service.scheduleNotification(
+      id: 1,
+      scheduleId: 1,
+      title: 'Test',
+      body: 'Body',
+      scheduledTime: DateTime(2026, 2, 8, 10, 30),
+    );
+
+    expect(
+      (fakePlugin.scheduled.single['date'] as tz.TZDateTime).toUtc(),
+      DateTime(2026, 2, 8, 10, 30).toUtc(),
+    );
   });
 
   test('scheduleNotification writes the schedule id into the payload',
