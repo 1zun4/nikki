@@ -86,7 +86,10 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _reminderNotesState = context.read<ReminderNotesState>();
       _notificationScheduler = NotificationScheduler(
         NotificationPlanner(
-            _medicationIntakeProvider, _medicationScheduleProvider),
+          _medicationIntakeProvider,
+          _medicationScheduleProvider,
+          _scheduleStateProvider.regimenOf,
+        ),
         _preferencesService,
         scheduleStateProvider: _scheduleStateProvider,
       );
@@ -223,8 +226,10 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
             _medicationIntakeProvider,
             _supplyItemProvider,
             _preferencesService,
+            _scheduleStateProvider.regimenOf,
           ),
           supplyItemProvider: _supplyItemProvider,
+          scheduleStateProvider: _scheduleStateProvider,
           store: store,
         );
         if (!mounted) return;
@@ -285,13 +290,14 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     if (schedule == null) return;
 
     final date = payload.scheduledDate ?? payload.scheduledTime.toDate;
-    final time = schedule.scheduling is DailySchedule
+    final time = schedule.scheduling.hasSlots
         ? (payload.slotTime ?? TimeOfDay.fromDateTime(payload.scheduledTime))
         : null;
     final manager = MedicationIntakeManager(
       _medicationIntakeProvider,
       _supplyItemProvider,
       _preferencesService,
+      _scheduleStateProvider.regimenOf,
     );
     if (manager.isSlotLogged(schedule, date, time)) return;
 

@@ -105,10 +105,8 @@ void main() {
     await $(_confirmAddSite).tap();
     await $(site).waitUntilVisible();
 
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
+    await $.goBack();
     await _seedInjectionSchedule($, name: 'Testosterone');
     await $.openIntakes();
 
@@ -159,6 +157,7 @@ Future<void> _seedSchedule(
   await $(_routeOral).tap();
   await $(TextField)
       .containing(_amountLabel)
+      .scrollTo()
       .enterText('2'); // sets schedule dose
   await $(_next).tap();
 
@@ -170,10 +169,8 @@ Future<void> _seedSchedule(
 
   // Pop Schedules -> Settings -> Home so the bottom nav (and Intakes tab) is
   // reachable again.
-  await $.tester.pageBack();
-  await $.pumpAndSettle();
-  await $.tester.pageBack();
-  await $.pumpAndSettle();
+  await $.goBack();
+  await $.goBack();
 }
 
 Future<void> _seedInjectionSchedule(
@@ -190,7 +187,7 @@ Future<void> _seedInjectionSchedule(
   await $(_routeInjection).tap();
   await $(DropdownButtonFormField<Ester>).tap(); // injection-only field
   await $(_esterEnanthate).tap();
-  await $(TextField).containing(_amountLabel).enterText('2');
+  await $(TextField).containing(_amountLabel).scrollTo().enterText('2');
   await $(_next).tap();
 
   await $(_schedulingTypePicker).tap();
@@ -200,10 +197,8 @@ Future<void> _seedInjectionSchedule(
   await $(ListTile).containing(name).waitUntilVisible();
 
   // Pop Schedules -> Settings -> Home so the bottom nav is reachable again.
-  await $.tester.pageBack();
-  await $.pumpAndSettle();
-  await $.tester.pageBack();
-  await $.pumpAndSettle();
+  await $.goBack();
+  await $.goBack();
 }
 
 /// From the Intakes tab: FAB -> choose the schedule -> submit the intake form

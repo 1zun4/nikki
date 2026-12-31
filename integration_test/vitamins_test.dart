@@ -120,7 +120,7 @@ void main() {
     await $(_compoundSearch).enterText('Colecalciferol');
     await $(ListTile).containing('Vitamin D3').tap();
 
-    await $(_newScheduleAmount).enterText('2000');
+    await $(_newScheduleAmount).scrollTo().enterText('2000');
     await $(_newScheduleNext).tap();
 
     await $(_addNotificationTile).tap();
@@ -137,10 +137,8 @@ void main() {
     await $('Vitamin D3').waitUntilVisible();
     await $.pumpAndSettle();
 
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
+    await $.goBack();
     await $(Symbols.settings_rounded).waitUntilVisible();
 
     await $(find.textContaining('2000 IU')).waitUntilVisible();
@@ -174,8 +172,7 @@ void main() {
     await $('Daily A-Z').waitUntilVisible();
     await $.pumpAndSettle();
 
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
     await $(const ValueKey('settingsSchedulesTile')).scrollTo().tap();
 
     await $(Symbols.add_rounded).tap();
@@ -183,7 +180,7 @@ void main() {
 
     await $(DropdownButtonFormField<AdministrationRoute>).tap();
     await $('Oral').tap();
-    await $(_newScheduleAmount).enterText('1');
+    await $(_newScheduleAmount).scrollTo().enterText('1');
     await $(_newScheduleNext).tap();
 
     await $(_addNotificationTile).tap();
@@ -195,10 +192,8 @@ void main() {
     await $('Daily A-Z').waitUntilVisible();
     await $.pumpAndSettle();
 
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
+    await $.goBack();
     await $(Symbols.settings_rounded).waitUntilVisible();
 
     await $(find.byTooltip('Enter Daily A-Z as taken')).tap();
@@ -224,23 +219,23 @@ void main() {
     await $.openSchedules();
     await $(Symbols.add_rounded).tap();
     await $.pickCompound('Vitamin B12');
-    await $(_newScheduleAmount).enterText('500');
+    await $(_newScheduleAmount).scrollTo().enterText('500');
     await $(_newScheduleNext).tap();
     await $(_addNotificationTile).tap();
     await $('OK').tap();
     await $(_newScheduleSave).tap();
     await expectStored('medication_schedules', 'dose', '0.5');
 
+    await $(ListTile).containing('Vitamin B12').tap();
     for (final (typed, mg) in [('250', '0.25'), ('500', '0.5')]) {
-      await $(ListTile).containing('Vitamin B12').tap();
+      await $(const ValueKey('editSchedule')).tap();
       await $(TextField).at(1).enterText(typed);
       await $(const ValueKey('editScheduleSave')).tap();
       await expectStored('medication_schedules', 'dose', mg);
     }
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
+    await $.goBack();
+    await $.goBack();
 
     await $(find.textContaining('500 µg')).tap();
     await $(TextField).first.enterText('500');

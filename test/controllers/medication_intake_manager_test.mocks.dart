@@ -210,6 +210,17 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as _i8.Future<void>);
 
   @override
+  _i8.Future<void> addAll(List<_i7.MedicationIntake>? intakes) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #addAll,
+          [intakes],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
   _i8.Future<void> updateIntake(_i7.MedicationIntake? intake) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1026,6 +1037,16 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setLogicalDayStart,
           [time],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setWeekStart(int? weekday) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeekStart,
+          [weekday],
         ),
         returnValue: _i8.Future<void>.value(),
         returnValueForMissingStub: _i8.Future<void>.value(),

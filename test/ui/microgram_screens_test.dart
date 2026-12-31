@@ -16,6 +16,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/fact_provider.dart';
@@ -25,8 +26,8 @@ import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
-import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/merge_row_l10n.dart';
+import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/import/merge.dart';
@@ -178,7 +179,7 @@ void main() {
       );
 
   testWidgets('every screen shows 500 µg instead of 0.5 mg', (tester) async {
-    expect(schedule.localizedSummary, contains('500 µg'));
+    expect(Regimen(schedule).localizedSummary, contains('500 µg'));
     expect(intake.localizedSummary, contains('500 µg'));
     expect(supply.localizedSummary, contains('500 µg'));
     expect(

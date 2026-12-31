@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:clock/clock.dart';
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/date.dart';
@@ -84,5 +85,23 @@ void main() {
       expect(notifications, 0);
       provider.dispose();
     });
+  });
+
+  /// @agent claude-opus-5-6
+  test('follows a new start of the day at once, timer included', () {
+    addTearDown(() => logicalDayStartMinutes = 240);
+    fakeAsync((async) {
+      final dayStart = ChangeNotifier();
+      final provider = TodayProvider(dayStart: dayStart);
+      expect(provider.today, Date(year: 2026, month: 1, day: 5));
+
+      logicalDayStartMinutes = 360;
+      dayStart.notifyListeners();
+      expect(provider.today, Date(year: 2026, month: 1, day: 4));
+
+      async.elapse(const Duration(hours: 1, seconds: 2));
+      expect(provider.today, Date(year: 2026, month: 1, day: 5));
+      provider.dispose();
+    }, initialTime: DateTime(2026, 1, 5, 5));
   });
 }

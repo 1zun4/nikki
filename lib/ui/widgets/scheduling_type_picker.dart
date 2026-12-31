@@ -9,19 +9,25 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/i18n/helpers/scheduling_type_l10n.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
+/// @agent claude-opus-5-6
 class SchedulingTypePicker extends StatelessWidget {
   final SchedulingType value;
   final ValueChanged<SchedulingType> onChanged;
+  final List<SchedulingType> types;
 
   const SchedulingTypePicker({
     super.key,
     required this.value,
     required this.onChanged,
+    this.types = SchedulingType.values,
   });
 
   Key? _optionKey(SchedulingType type) => switch (type) {
         SchedulingType.intervalDays => const ValueKey('scheduleTypeInterval'),
         SchedulingType.monthly => const ValueKey('scheduleTypeMonthly'),
+        SchedulingType.blocks => const ValueKey('scheduleTypeBlocks'),
+        SchedulingType.cycle => const ValueKey('scheduleTypeCycle'),
+        SchedulingType.titration => const ValueKey('scheduleTypeTitration'),
         _ => null,
       };
 
@@ -34,7 +40,7 @@ class SchedulingTypePicker extends StatelessWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
-            for (final type in SchedulingType.values)
+            for (final type in types)
               ListTile(
                 key: _optionKey(type),
                 title: Text(type.localizedName),

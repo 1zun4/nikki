@@ -8,6 +8,7 @@ import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class BloodTestBiotinFactsCard extends StatelessWidget {
   final DateTime testLocalDateTime;
 
@@ -31,6 +32,7 @@ class BloodTestBiotinFactsCard extends StatelessWidget {
       schedules: scheduleProvider.schedules,
       intakes: intakeProvider?.intakes ?? const [],
       compoundFor: preferences.compoundFor,
+      regimenOf: context.regimenOf,
     );
     if (biotinFacts.isEmpty) return const SizedBox.shrink();
     return CollapsibleFactsCard(facts: biotinFacts);

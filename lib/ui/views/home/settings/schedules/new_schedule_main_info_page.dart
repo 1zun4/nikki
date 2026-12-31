@@ -4,6 +4,7 @@
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
@@ -15,6 +16,7 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/home/settings/schedules/end_date_tile.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_scheduling_page.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
@@ -23,13 +25,16 @@ import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
+import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 class NewScheduleMainInfoPage extends StatefulWidget {
   const NewScheduleMainInfoPage({super.key});
 
@@ -38,6 +43,7 @@ class NewScheduleMainInfoPage extends StatefulWidget {
       _NewScheduleMainInfoPageState();
 }
 
+/// @agent claude-opus-5-6
 class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
@@ -49,6 +55,9 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   Ester? _ester;
   DosingBasis _dosingBasis = DosingBasis.mass;
   late Date _startDate;
+  Date? _endDate;
+  bool _reminderOnly = false;
+  final _drawController = TextEditingController();
   late PreferencesService _preferencesService;
 
   String? get _nameError =>
@@ -69,15 +78,19 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
 
   bool get _isFormValid =>
       _nameError == null &&
-      _doseError == null &&
+      (_reminderOnly || _doseError == null) &&
       _moleculeError == null &&
       _administrationRouteError == null &&
       _esterError == null &&
-      _startDateError == null;
+      _startDateError == null &&
+      !(_endDate?.isBefore(_startDate) ?? false);
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
       _administrationRoute == AdministrationRoute.injection;
+
+  bool get _usesDraw =>
+      !_reminderOnly && _administrationRoute == AdministrationRoute.injection;
 
   bool get _supportsReleaseRate {
     final molecule = _molecule;
@@ -202,12 +215,15 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   void _next() {
     final name = _nameController.text;
     final molecule = _molecule!;
-    final Decimal dose = _storedDose ??
-        molecule.toStoredAmount(
-          _doseController.text.toDecimal,
-          _dosingBasis,
-          unit: _displayUnit,
-        );
+    final draw = _drawController.text.trim();
+    final Decimal dose = _reminderOnly
+        ? Decimal.zero
+        : _storedDose ??
+            molecule.toStoredAmount(
+              _doseController.text.toDecimal,
+              _dosingBasis,
+              unit: _displayUnit,
+            );
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -218,6 +234,9 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           administrationRoute: _administrationRoute!,
           ester: _ester,
           startDate: _startDate,
+          endDate: _endDate,
+          reminderOnly: _reminderOnly,
+          draw: _usesDraw && draw.isNotEmpty ? draw : null,
           dosingBasis: _dosingBasis,
           displayUnit:
               _dosingBasis == DosingBasis.mass && molecule.isConvertibleMass
@@ -242,6 +261,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   void dispose() {
     _nameController.dispose();
     _doseController.dispose();
+    _drawController.dispose();
     super.dispose();
   }
 
@@ -282,26 +302,50 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
-        if (_molecule != null)
+        M3ESegmentedColumn(
+          padding: EdgeInsets.zero,
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            SwitchTile(
+              key: const ValueKey('reminderOnlySwitch'),
+              title: t.reminderOnly,
+              subtitle: t.reminderOnlyDescription,
+              value: _reminderOnly,
+              onChanged: (value) => setState(() => _reminderOnly = value),
+            ),
+          ],
+        ),
+        if (_molecule != null && !_reminderOnly)
           DoseUnitPicker(
             molecule: _molecule!,
             dosingBasis: _dosingBasis,
             selectedUnit: _displayUnit,
             onUnitChanged: _onUnitChanged,
           ),
-        FormTextField(
-          controller: _doseController,
-          label: t.amount,
-          fieldKey: const ValueKey('newScheduleAmount'),
-          suffixText: _molecule?.localizedDisplayUnit(
-            _dosingBasis,
-            unit: _displayUnit,
+        if (!_reminderOnly)
+          FormTextField(
+            controller: _doseController,
+            label: t.amount,
+            fieldKey: const ValueKey('newScheduleAmount'),
+            suffixText: _molecule?.localizedDisplayUnit(
+              _dosingBasis,
+              unit: _displayUnit,
+            ),
+            onChanged: _onDoseChanged,
+            inputType: TextInputType.numberWithOptions(decimal: true),
+            regexFormatter: RegexPatterns.floatNumber,
           ),
-          onChanged: _onDoseChanged,
-          inputType: TextInputType.numberWithOptions(decimal: true),
-          regexFormatter: RegexPatterns.floatNumber,
-        ),
-        if (_molecule != null && _administrationRoute != null)
+        if (_usesDraw) ...[
+          FormTextField(
+            controller: _drawController,
+            label: t.draw,
+            fieldKey: const ValueKey('newScheduleDraw'),
+            onChanged: _refresh,
+            inputType: TextInputType.text,
+          ),
+          FormInfoText(infoText: t.drawHint),
+        ],
+        if (_molecule != null && _administrationRoute != null && !_reminderOnly)
           DosingBasisField(
             molecule: _molecule!,
             route: _administrationRoute!,
@@ -314,6 +358,11 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           label: t.startDate,
           errorText: _startDateError,
           onChanged: (date) => setState(() => _startDate = date),
+        ),
+        EndDateTile(
+          endDate: _endDate,
+          startDate: _startDate,
+          onChanged: (date) => setState(() => _endDate = date),
         ),
       ],
     );

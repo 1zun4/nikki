@@ -80,7 +80,8 @@ void main() async {
                 onStored:
                     context.read<MeasurementProvider>().fetchMeasurements)),
         ChangeNotifierProvider(create: (_) => FactProvider()),
-        ChangeNotifierProvider(create: (_) => TodayProvider()),
+        ChangeNotifierProvider(
+            create: (_) => TodayProvider(dayStart: preferencesService)),
         ChangeNotifierProvider.value(value: preferencesService),
         ChangeNotifierProvider(
             create: (_) => AppThemeProvider(preferencesService)),

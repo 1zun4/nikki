@@ -11,8 +11,10 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
+import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -269,6 +271,9 @@ String? _monaPlain(String column, Map<String, Object?> row, DateFormat format) {
   }
   return switch (column) {
     'name' || 'notes' || 'amount' => value == '' ? '""' : '$value',
+    'scheduling' =>
+      SchedulingStrategyMapper.fromMap(jsonDecode(value as String))
+          .localizedFrequency,
     'startDate' => format.format(DateTime.parse(value as String)),
     _ => null,
   };

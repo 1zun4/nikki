@@ -1,4 +1,3 @@
-import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
@@ -10,6 +9,7 @@ import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 
 const swallowedAlongsideTag = 'swallowed';
@@ -129,6 +129,7 @@ List<Fact> factsForBloodTest({
   required Iterable<MedicationSchedule> schedules,
   Iterable<MedicationIntake> intakes = const [],
   required Compound? Function(Molecule) compoundFor,
+  Regimen Function(MedicationSchedule) regimenOf = Regimen.new,
 }) {
   final windowStart = testLocalDateTime.subtract(const Duration(days: 7));
   final hasBiotinIntake = intakes.any((intake) {
@@ -148,7 +149,7 @@ List<Fact> factsForBloodTest({
           return false;
         }
         return _hasDueTimeInWindow(
-          schedule,
+          regimenOf(schedule),
           windowStart: windowStart,
           windowEnd: testLocalDateTime,
           intakes: intakes,
@@ -165,36 +166,20 @@ List<Fact> factsForBloodTest({
 
 /// @agent claude-opus-5-6
 bool _hasDueTimeInWindow(
-  MedicationSchedule schedule, {
+  Regimen regimen, {
   required DateTime windowStart,
   required DateTime windowEnd,
   required Iterable<MedicationIntake> intakes,
 }) {
-  final start = schedule.startDate;
-  final (dates, times) = withClock(
-    Clock.fixed(windowStart),
-    () => switch (schedule.scheduling) {
-      AsNeededSchedule() => (const <Date>[], const <TimeOfDay>[]),
-      final DailySchedule daily => (
-          daily.getNextDates(start, 9),
-          daily.intakeTimes,
-        ),
-      final WeeklySchedule weekly => (
-          weekly.getNextDates(start, 9),
-          weekly.notificationTimes,
-        ),
-      final IntervalDaysSchedule interval => (
-          interval.getNextDates(start, 9),
-          interval.notificationTimes,
-        ),
-      final MonthlySchedule monthly => (
-          monthly.getNextDates(start, 1),
-          monthly.notificationTimes,
-        ),
-      final DynamicIntervalSchedule dynamicInterval => (
-          [
-            dynamicInterval.intakeDate(
-              start,
+  final schedule = regimen.schedule;
+  final firstDay = windowStart.toDate;
+  final lastDay = windowEnd.toDate;
+  final due = switch (schedule.scheduling) {
+    DynamicIntervalSchedule(:final intakeDate) => [
+        for (final time in _reminderTimes(schedule.scheduling))
+          (
+            intakeDate(
+              schedule.startDate,
               maxBy(
                 [
                   for (final intake in intakes)
@@ -205,17 +190,34 @@ bool _hasDueTimeInWindow(
                 (takenAt) => takenAt,
               )?.toDate,
             ),
-          ],
-          dynamicInterval.notificationTimes,
-        ),
-    },
-  );
-  final firstDay = windowStart.toDate;
-  final lastDay = windowEnd.toDate;
-  return dates.any(
-    (date) => times.isEmpty
-        ? !date.isBefore(firstDay) && !date.isAfter(lastDay)
-        : times.map(date.toDateTimeAt).any(
-            (due) => !due.isBefore(windowStart) && !due.isAfter(windowEnd)),
-  );
+            time,
+          ),
+      ].where((it) => regimen.isPlannedOn(it.$1)),
+    _ => [
+        for (final (date, due) in regimen.dosesBetween(
+            firstDay, lastDay.add(const Duration(days: 1))))
+          for (final time in due.time != null
+              ? [due.time]
+              : _reminderTimes(regimen.ruleOn(date).scheduling))
+            (date, time),
+      ],
+  };
+  return due.any((it) {
+    final (date, time) = it;
+    if (time == null) return !date.isBefore(firstDay) && !date.isAfter(lastDay);
+    final dateTime = date.toDateTimeAt(time);
+    return !dateTime.isBefore(windowStart) && !dateTime.isAfter(windowEnd);
+  });
 }
+
+/// @agent claude-opus-5-6
+List<TimeOfDay?> _reminderTimes(SchedulingStrategy scheduling) =>
+    switch (scheduling) {
+      WeeklySchedule(:final notificationTimes) ||
+      IntervalDaysSchedule(:final notificationTimes) ||
+      MonthlySchedule(:final notificationTimes) ||
+      DynamicIntervalSchedule(:final notificationTimes)
+          when notificationTimes.isNotEmpty =>
+        notificationTimes,
+      _ => const [null],
+    };

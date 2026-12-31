@@ -21,6 +21,7 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -28,6 +29,7 @@ import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/home_widget_service.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -383,6 +385,7 @@ void main() {
       final weekly = MedicationSchedule(
         id: 26,
         name: 'Weekly D3',
+        startDate: Date(year: 2026, month: 5, day: 31),
         dose: Decimal.parse('0.5'),
         molecule: d3,
         administrationRoute: AdministrationRoute.oral,
@@ -597,6 +600,104 @@ void main() {
       expect(drained, 1);
     });
 
+    test('a skip in a reminder leaves a dose entered without a slot', () async {
+      final store = _MemoryNoteStore();
+      final states = ScheduleStateProvider(db: db);
+      final daily = aMedicationSchedule(
+        id: 43,
+        startDate: Date(year: 2026, month: 6, day: 1),
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+      );
+      await scheduleProvider.add(daily);
+      await withClock(Clock.fixed(DateTime(2026, 6, 1, 9)), () async {
+        await manager.takeMedication(
+          takenDose: daily.dose,
+          takenDateTime: DateTime(2026, 6, 1, 7).toUtc(),
+          schedule: daily,
+        );
+        final note = ReminderNote(
+          kind: ReminderNoteKind.skipped,
+          scheduleId: 43,
+          scheduledTime: DateTime(2026, 6, 1, 8),
+          tappedAtUtc: DateTime(2026, 6, 1, 8, 5).toUtc(),
+        );
+        await store.write(note.storageKey, note.toJson());
+        await drainReminderNotes(
+          scheduleProvider: scheduleProvider,
+          intakeManager: manager,
+          scheduleStateProvider: states,
+          store: store,
+        );
+      });
+      expect(await db.query('nikki_skipped_doses'), isEmpty);
+      expect(store.entries, isEmpty);
+    });
+
+    test('a skip in a reminder never replaces an answer', () async {
+      await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+      final states = ScheduleStateProvider(db: db);
+      final daily = MedicationSchedule(
+        id: 41,
+        name: 'Daily D3',
+        dose: Decimal.parse('0.05'),
+        startDate: Date(year: 2026, month: 6, day: 1),
+        molecule: const Molecule(name: 'vitamin d3', massUnit: 'mg'),
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+      );
+      await scheduleProvider.add(daily);
+      await setOwner(db, 'medication_schedules', 41, person: 7);
+      Date june(int day) => Date(year: 2026, month: 6, day: day);
+      const time = TimeOfDay(hour: 8, minute: 0);
+      await manager.takeMedication(
+        takenDose: Decimal.parse('0.05'),
+        takenDateTime: DateTime.utc(2026, 6, 1, 6, 5),
+        scheduledDate: june(1),
+        scheduledTime: time,
+        schedule: daily,
+      );
+      await states.skip(SkippedDose(
+          scheduleId: 41, date: june(2), time: time, reason: 'Fasting'));
+
+      final store = _MemoryNoteStore();
+      for (final day in [1, 2, 3, 3]) {
+        await recordReminderAction(
+          NotificationResponse(
+            notificationResponseType:
+                NotificationResponseType.selectedNotificationAction,
+            actionId: skipActionId,
+            payload: NotificationService().encodePayload(
+              scheduleId: 41,
+              scheduledTime: DateTime(2026, 6, day, 8),
+              scheduledDate: june(day),
+              slotTime: time,
+              skipLabel: 'Skip',
+            ),
+          ),
+          store: store,
+        );
+      }
+      final drained = await drainReminderNotes(
+        scheduleProvider: scheduleProvider,
+        intakeManager: manager,
+        scheduleStateProvider: states,
+        store: store,
+      );
+
+      expect(drained.loggedCount, 0);
+      expect(store.entries, isEmpty);
+      expect(
+        [
+          for (final it in states.regimenOf(daily).skippedDoses)
+            (it.date, it.reason),
+        ],
+        [(june(2), 'Fasting'), (june(3), null)],
+      );
+    });
+
     test('drains another person reminder note under that person owner id',
         () async {
       await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
@@ -728,9 +829,14 @@ void main() {
             oralNotif['notificationDetails'] as NotificationDetails;
         final injDetails =
             injNotif['notificationDetails'] as NotificationDetails;
-        expect(oralDetails.android?.actions, hasLength(1));
-        expect(oralDetails.android?.actions?.first.id, justTakenActionId);
-        expect(injDetails.android?.actions, isNull);
+        expect(
+          oralDetails.android?.actions?.map((it) => it.id),
+          [justTakenActionId, skipActionId],
+        );
+        expect(
+          injDetails.android?.actions?.map((it) => it.id),
+          [skipActionId],
+        );
 
         final callsAfterFirst = fakePlugin.zonedScheduleCalls;
         final cancelsAfterFirst = fakePlugin.cancelCalls;
@@ -746,8 +852,10 @@ void main() {
         expect(fakePlugin.shown, isNotEmpty);
         final shownDetails = fakePlugin.shown.first['notificationDetails']
             as NotificationDetails;
-        expect(shownDetails.android?.actions, hasLength(1));
-        expect(shownDetails.android?.actions?.first.id, justTakenActionId);
+        expect(
+          shownDetails.android?.actions?.map((it) => it.id),
+          [justTakenActionId, skipActionId],
+        );
       });
     });
 

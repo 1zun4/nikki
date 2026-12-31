@@ -8,6 +8,7 @@ import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -59,6 +60,16 @@ void main() {
       'rowId': pill,
       'person': 7
     });
+    await db.insert(
+      'nikki_skipped_doses',
+      SkippedDose(
+        scheduleId: pills,
+        date: Date(year: 2026, day: 19),
+        time: const TimeOfDay(hour: 8, minute: 0),
+        reason: 'Travelling',
+      ).toMap(),
+    );
+    await db.insert('nikki_intake_details', {'id': pill, 'extraDoseCounts': 1});
     await preferences.setHrtStartDate(Date(year: 2024, month: 2));
     await preferences.setLogicalDayStart(const TimeOfDay(hour: 6, minute: 0));
   });
@@ -71,6 +82,7 @@ void main() {
       .restore(BackupService.restorable(utf8.encode(jsonEncode(content))));
 
   Future<void> writeSomethingElse() async {
+    await db.delete('nikki_skipped_doses');
     await db.delete('medication_intakes');
     await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
     await db.insert('medication_schedules', {

@@ -5,7 +5,9 @@
 import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 
+/// @agent claude-opus-5-6
 ({
+  List<IntakeSlot> overdue,
   List<IntakeSlot> today,
   List<IntakeSlot> asNeeded,
   List<IntakeSlot> upcoming,
@@ -13,6 +15,7 @@ import 'package:mona/data/model/scheduling_strategy.dart';
   List<IntakeSlot> occurrences, {
   List<int> scheduleOrder = const [],
 }) {
+  final overdue = <IntakeSlot>[];
   final overdueToday = <IntakeSlot>[];
   final otherToday = <IntakeSlot>[];
   final asNeeded = <IntakeSlot>[];
@@ -21,8 +24,9 @@ import 'package:mona/data/model/scheduling_strategy.dart';
   for (final occurrence in occurrences) {
     if (occurrence.status == ScheduleStatus.upcoming) {
       upcoming.add(occurrence);
-    } else if (occurrence.status == ScheduleStatus.overdue ||
-        occurrence.status == ScheduleStatus.todayOverdue) {
+    } else if (occurrence.status == ScheduleStatus.overdue) {
+      overdue.add(occurrence);
+    } else if (occurrence.status == ScheduleStatus.todayOverdue) {
       overdueToday.add(occurrence);
     } else if (occurrence.status == ScheduleStatus.asNeeded) {
       asNeeded.add(occurrence);
@@ -61,12 +65,14 @@ import 'package:mona/data/model/scheduling_strategy.dart';
     return timeCompare != 0 ? timeCompare : byOrder(a, b);
   }
 
+  overdue.sort(byDateThenTimeThenOrder);
   overdueToday.sort(byDateThenTimeThenOrder);
   otherToday.sort(byTimeNullsFirst);
   asNeeded.sort(byOrder);
   upcoming.sort(byDateThenTimeThenOrder);
 
   return (
+    overdue: overdue,
     today: [...overdueToday, ...otherToday],
     asNeeded: asNeeded,
     upcoming: upcoming,
