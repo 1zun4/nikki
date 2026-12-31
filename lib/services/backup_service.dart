@@ -5,170 +5,73 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' show Rect;
 import 'package:clock/clock.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/backup_file.dart';
 import 'package:mona/services/db/app_database.dart';
-import 'package:mona/services/db/historical_schemas.dart';
+import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:sqflite/sqflite.dart';
 
+/// @agent claude-opus-5-6
 class BackupService {
-  static const _tables = [
-    'medication_intakes',
-    'medication_schedules',
-    'supply_items',
-    'blood_tests',
-  ];
+  final PreferencesService _preferences;
 
-  Future<String> _generateBackupJson() async {
+  BackupService(this._preferences);
+
+  Future<String> backupJson() async {
     final db = await AppDatabase.getInstance().database;
     final packageInfo = await PackageInfo.fromPlatform();
 
-    final data = {
-      for (final table in _tables) table: await db.query(table),
-    };
-
-    final backupData = {
-      'metadata': {
-        'app_version': packageInfo.version,
-        'database_version': await db.getVersion(),
-        'export_date': clock.now().toIso8601String(),
-      },
-      'data': data,
-    };
-
-    return const JsonEncoder.withIndent('  ').convert(backupData);
-  }
-
-  Future<void> _processImport(Map<String, dynamic> backupData) async {
-    final metadata = backupData['metadata'] as Map<String, dynamic>;
-    final backupVersion = metadata['database_version'] as int;
-    final dataSection = backupData['data'] as Map<String, dynamic>;
-
-    final appDb = AppDatabase.getInstance();
-    final dbPath = await appDb.filePath();
-    final backupPath = await appDb.backupFilePath();
-
-    await appDb.close();
-    final hadExistingDb = await File(dbPath).exists();
-    if (hadExistingDb) {
-      await File(dbPath).rename(backupPath);
-    }
-
-    try {
-      final db = await openDatabase(
-        dbPath,
-        version: backupVersion,
-        onCreate: (db, version) async {
-          for (final statement in historicalSchemaFor(version)) {
-            await db.execute(statement);
-          }
+    return db.transaction((txn) async {
+      return const JsonEncoder.withIndent('  ').convert({
+        'metadata': {
+          'app': 'nikki',
+          'app_version': packageInfo.version,
+          'database_version': currentDatabaseVersion,
+          'nikki_schema': [
+            for (final step in await txn.query('nikki_schema')) step['name'],
+          ],
+          'export_date': clock.now().toIso8601String(),
         },
-        onOpen: (db) async {
-          await db.execute('PRAGMA foreign_keys = ON');
+        'data': {
+          for (final table in await diaryTables(txn))
+            table: await txn.query(table),
         },
-      );
-
-      try {
-        await db.transaction((txn) async {
-          await txn.execute('PRAGMA defer_foreign_keys = ON');
-
-          for (final entry in dataSection.entries) {
-            final rows = entry.value;
-            for (final row in rows) {
-              await txn.insert(entry.key, Map<String, Object?>.from(row));
-            }
-          }
-        });
-      } finally {
-        await db.close();
-      }
-
-      if (hadExistingDb) {
-        final bak = File(backupPath);
-        if (await bak.exists()) {
-          await bak.delete();
-        }
-      }
-    } catch (_) {
-      await _rollback(dbPath, backupPath, hadExistingDb);
-      rethrow;
-    }
+        'preferences': _preferences.deviceSettings,
+      });
+    });
   }
 
-  Future<void> _rollback(
-      String dbPath, String backupPath, bool hadExistingDb) async {
-    final partialDatabase = File(dbPath);
-    if (await partialDatabase.exists()) {
-      await partialDatabase.delete();
-    }
-
-    if (hadExistingDb) {
-      final bak = File(backupPath);
-      if (await bak.exists()) {
-        await bak.rename(dbPath);
-      }
-    }
-  }
-
-  void _validateBackup(Map<String, dynamic> backupData) {
-    if (!backupData.containsKey('metadata') || backupData['metadata'] is! Map) {
-      throw const FormatException('Invalid backup: missing metadata');
-    }
-
-    if (!backupData.containsKey('data') || backupData['data'] is! Map) {
-      throw const FormatException(
-          'Invalid backup: missing or invalid data object');
-    }
-
-    final metadata = backupData['metadata'] as Map<String, dynamic>;
-    final version = metadata['database_version'];
-    if (version is! int) {
-      throw const FormatException(
-          'Invalid backup: missing or invalid database version');
-    }
-    if (version < oldestImportableVersion || version > currentDatabaseVersion) {
-      throw FormatException(
-        'Unsupported backup version: $version '
-        '(supported range: $oldestImportableVersion..$currentDatabaseVersion)',
-      );
-    }
-
-    final dataSection = backupData['data'] as Map<String, dynamic>;
-    for (final entry in dataSection.entries) {
-      if (entry.value != null && entry.value is! List) {
-        throw FormatException('Invalid backup: ${entry.key} must be a list');
-      }
-    }
-  }
-
-  String _timestampedFileName() {
+  static String fileName(String kind) {
     final ts =
         clock.now().toIso8601String().split('.').first.replaceAll(':', '-');
-    return 'nikki_backup_$ts.json';
+    return 'nikki_${kind}_$ts.json';
   }
 
   Future<bool> exportData({Rect? sharePositionOrigin}) async {
-    final jsonString = await _generateBackupJson();
+    final jsonString = await backupJson();
 
     final dir = await getTemporaryDirectory();
-    final file = File('${dir.path}/${_timestampedFileName()}');
+    final file = File('${dir.path}/${fileName('backup')}');
     await file.writeAsString(jsonString);
 
     final result = await Share.shareXFiles(
       [XFile(file.path, mimeType: 'application/json')],
-      subject: _timestampedFileName(),
+      subject: fileName('backup'),
       sharePositionOrigin: sharePositionOrigin,
     );
 
     return result.status == ShareResultStatus.success;
   }
 
-  Future<bool> importData() async {
+  static Future<Uint8List?> pickFile() async {
     const jsonGroup = XTypeGroup(
       label: 'JSON',
       extensions: ['json'],
@@ -177,16 +80,37 @@ class BackupService {
     final file = await openFile(
       acceptedTypeGroups: isAndroid ? const [] : const [jsonGroup],
     );
+    return file?.readAsBytes();
+  }
 
-    if (file == null) {
-      return false;
-    }
+  static BackupFile restorable(Uint8List file) {
+    final backup = BackupFile.parse(file);
+    if (backup == null) throw FormatException(t.restoreNoBackup);
+    if (!backup.isNikkis) throw FormatException(t.restoreIsMonaBackup);
+    if (backup.isTooNew) throw FormatException(t.restoreNewerNikki);
+    return backup;
+  }
 
-    final jsonString = utf8.decode(await file.readAsBytes());
-    final Map<String, dynamic> backupData = jsonDecode(jsonString);
+  Future<void> restore(BackupFile backup) async {
+    final tables = await backup.read();
+    final db = await AppDatabase.getInstance().database;
+    await db.transaction((txn) async {
+      await txn.execute('PRAGMA defer_foreign_keys = ON');
+      final batch = txn.batch();
+      tables.keys.forEach(batch.delete);
+      for (final MapEntry(key: table, value: rows) in tables.entries) {
+        for (final row in rows) {
+          batch.insert(table, row);
+        }
+      }
+      await batch.commit(noResult: true);
 
-    _validateBackup(backupData);
-    await _processImport(backupData);
-    return true;
+      final broken = await txn.rawQuery('PRAGMA foreign_key_check');
+      if (broken.isNotEmpty) {
+        throw FormatException(t.backupDamaged(error: broken.first));
+      }
+    });
+    await _preferences.setDeviceSettings(backup.preferences);
+    await _preferences.reload();
   }
 }

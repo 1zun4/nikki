@@ -1,0 +1,257 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/person.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/backup_service.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/db/historical_schemas.dart';
+import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/import/merge.dart';
+import 'package:mona/services/import/mona_backup.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+import '../diary.dart';
+import '../fixtures.dart';
+import 'import/mona_backups.dart';
+
+/// @agent claude-opus-5-6
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  tzdata.initializeTimeZones();
+  late Database db;
+  late PreferencesService preferences;
+  late BackupService backups;
+
+  setUp(() async {
+    PackageInfo.setMockInitialValues(
+        appName: 'Nikki',
+        packageName: 'net.ccbluex.nikki',
+        version: '0.2.0',
+        buildNumber: '200',
+        buildSignature: '');
+    SharedPreferences.setMockInitialValues({'language_tag': 'de'});
+    db = await AppDatabase.getInstance().database;
+    preferences = await PreferencesService.init();
+    backups = BackupService(preferences);
+
+    final incoming =
+        await const MonaBackup().read(asFile(monaBackup(27)), dayStart: 240);
+    await (await Merge.prepare(db, 'mona', incoming!.rows))
+        .apply({}, preferences);
+    await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+    await db.insert('nikki_owners', {
+      'id': 1,
+      'tableName': 'medication_intakes',
+      'rowId': pill,
+      'person': 7
+    });
+    await preferences.setHrtStartDate(Date(year: 2024, month: 2));
+    await preferences.setLogicalDayStart(const TimeOfDay(hour: 6, minute: 0));
+  });
+  tearDown(() => logicalDayStartMinutes = 240);
+
+  Future<Map<String, dynamic>> backup() async =>
+      jsonDecode(await backups.backupJson());
+
+  Future<void> restore(Map<String, dynamic> content) => backups
+      .restore(BackupService.restorable(utf8.encode(jsonEncode(content))));
+
+  Future<void> writeSomethingElse() async {
+    await db.delete('medication_intakes');
+    await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
+    await db.insert('medication_schedules', {
+      ...rowOf(monaBackup(27), 'medication_schedules', pills),
+      'id': 99,
+    });
+    await db.insert('nikki_people', {'id': 8, 'name': 'Alex'});
+    await preferences.setHrtStartDate(null);
+    await preferences.setLogicalDayStart(const TimeOfDay(hour: 0, minute: 0));
+    await preferences.setSavedLanguageTag('en');
+    await preferences.setNotificationsEnabled(true);
+  }
+
+  test('names the app and every step of the schema', () async {
+    final content = await backup();
+
+    expect(content['metadata'], {
+      'app': 'nikki',
+      'app_version': '0.2.0',
+      'database_version': currentDatabaseVersion,
+      'nikki_schema': unorderedEquals(nikkiSteps.keys),
+      'export_date': isA<String>(),
+    });
+    expect(
+        (content['data'] as Map).keys, unorderedEquals(await diaryTables(db)));
+  });
+
+  test('holds the settings of the app and nothing else of the device',
+      () async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('daily_backup_folder', 'content://folder');
+    await prefs.setString('session', 'token');
+
+    final content = await backup();
+
+    expect(content['preferences'], {'language_tag': 'de'});
+    expect(jsonEncode(content), isNot(contains('token')));
+    expect(jsonEncode(content), isNot(contains('content://')));
+  });
+
+  test('restoring brings back the diary exactly', () async {
+    final content = await backup();
+    final diary = await db.dump();
+    await writeSomethingElse();
+
+    await restore(content);
+
+    expect(await db.dump(), diary);
+    expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+    expect(preferences.hrtStartDate, Date(year: 2024, month: 2));
+    expect(logicalDayStartMinutes, 360);
+    expect(preferences.savedLanguageTag, 'de');
+    expect(preferences.notificationsEnabled, isFalse);
+    expect(preferences.placementsList, hasLength(2));
+  });
+
+  test('restoring shows your own diary', () async {
+    final content = await backup();
+    await db.insert('nikki_people', {'id': 9, 'name': 'Kim'});
+    preferences.selectPerson(9);
+
+    await restore(content);
+
+    expect(selectedPerson, yourself);
+    final (:intakes, schedules: _, supplies: _, bloodTests: _) =
+        await db.providers(preferences);
+    expect({for (final it in intakes.intakes) it.id}, {firstDose, lateDose});
+  });
+
+  test('a file imported before the backup still changes nothing after it',
+      () async {
+    await restore(await backup());
+    final diary = await db.dump();
+
+    final incoming =
+        await const MonaBackup().read(asFile(monaBackup(27)), dayStart: 360);
+    final merge = await Merge.prepare(db, 'mona', incoming!.rows);
+    await merge.apply({}, preferences);
+
+    expect({for (final row in merge.rows) row.state}, {MergeState.present});
+    expect(await db.dump(), diary);
+  });
+
+  test('a backup from before a step gets its tables', () async {
+    final content = await backup();
+    (content['metadata']['nikki_schema'] as List).remove('imported rows');
+    (content['data'] as Map).remove('nikki_imported_rows');
+
+    await restore(content);
+
+    expect(await db.query('nikki_imported_rows'), isEmpty);
+    expect(await db.intakes(), hasLength(3));
+  });
+
+  test('a backup from an older Mona inside Nikki is brought up to date',
+      () async {
+    final content = await backup();
+    final old = monaBackup(oldestImportableVersion);
+    (content['metadata'] as Map)['database_version'] = oldestImportableVersion;
+    (content['data'] as Map).addAll(old['data'] as Map);
+    (content['data'] as Map).remove('nikki_supply_adjustments');
+
+    await restore(content);
+
+    expect((await db.schedules())[injections]!.name, 'Injection');
+  });
+
+  group('changes nothing when', () {
+    for (final (name, breakIt) in <(String, void Function(Map))>[
+      (
+        'a dose cannot be read',
+        (data) => data['medication_intakes'][0]['takenDose'] = 'four',
+      ),
+      (
+        'a dose points to a schedule that is gone',
+        (data) => data['medication_intakes'][0]['scheduleId'] = 5,
+      ),
+      (
+        'a setting belongs to nobody',
+        (data) => data['nikki_settings'][0]['person'] = 5,
+      ),
+      (
+        'two people have one id',
+        (data) => data['nikki_people'].add(data['nikki_people'][0]),
+      ),
+    ]) {
+      test(name, () async {
+        final content = await backup();
+        breakIt(content['data'] as Map);
+        await writeSomethingElse();
+        final diary = await db.dump();
+
+        await expectLater(restore(content), throwsA(isA<FormatException>()));
+
+        expect(await db.dump(), diary);
+        expect(preferences.savedLanguageTag, 'en');
+        await db.delete('medication_schedules');
+      });
+    }
+  });
+
+  test('a version nobody ever had is a damaged file', () async {
+    final content = await backup();
+    (content['metadata'] as Map)['database_version'] = 2;
+
+    await expectLater(restore(content), throwsA(isA<FormatException>()));
+  });
+
+  group('refuses', () {
+    Matcher saying(String message) => throwsA(isA<FormatException>()
+        .having((error) => error.message, 'message', message));
+
+    test('a file that is no backup', () {
+      expect(() => BackupService.restorable(Uint8List(3)),
+          saying(t.restoreNoBackup));
+    });
+
+    test("Mona's backup", () {
+      expect(() => BackupService.restorable(asFile(monaBackup(27))),
+          saying(t.restoreIsMonaBackup));
+    });
+
+    test('a backup with steps of a newer Nikki', () async {
+      final content = await backup();
+      (content['metadata']['nikki_schema'] as List).add('vials');
+
+      expect(() => BackupService.restorable(asFile(content)),
+          saying(t.restoreNewerNikki));
+    });
+
+    test('a backup with a newer version of Mona', () async {
+      final content = await backup();
+      (content['metadata'] as Map)['database_version'] =
+          currentDatabaseVersion + 1;
+
+      expect(() => BackupService.restorable(asFile(content)),
+          saying(t.restoreNewerNikki));
+    });
+  });
+
+  test('molecules and sites travel with the backup', () async {
+    await preferences.addCustomMolecule(aMolecule(name: 'nulcac2'));
+    final content = await backup();
+    await preferences.removeCustomMolecule('nulcac2');
+
+    await restore(content);
+
+    expect(preferences.customMolecules, [aMolecule(name: 'nulcac2')]);
+  });
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="app_database.db"/>
+    <include domain="database" path="app_database.db-journal"/>
+    <include domain="database" path="app_database.db-wal"/>
+</full-backup-content>

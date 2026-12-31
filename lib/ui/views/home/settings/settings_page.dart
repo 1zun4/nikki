@@ -4,8 +4,6 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -13,12 +11,12 @@ import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
-import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/update_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/application_sites_page.dart';
+import 'package:mona/ui/views/home/settings/data/data_management.dart';
 import 'package:mona/ui/views/home/settings/language_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
@@ -104,81 +102,6 @@ class _SettingsPageState extends State<SettingsPage>
     setState(() {
       _autoCheckUpdatesEnabled = value;
     });
-  }
-
-  Future<void> _exportData() async {
-    try {
-      final box = context.findRenderObject() as RenderBox?;
-      final origin =
-          box != null ? box.localToGlobal(Offset.zero) & box.size : null;
-      final success =
-          await BackupService().exportData(sharePositionOrigin: origin);
-
-      if (success && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(t.backupSaved),
-            duration: const Duration(seconds: 4),
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(t.exportFailed(error: e))),
-        );
-      }
-    }
-  }
-
-  Future<void> _importData() async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(t.importDataTitle),
-        content: Text(t.importDataOverwriteWarning),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(t.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.error),
-            child: Text(t.importConfirm),
-          ),
-        ],
-      ),
-    );
-
-    if (confirm == true) {
-      try {
-        final success = await BackupService().importData();
-        if (success && mounted) {
-          showDialog<void>(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) => AlertDialog(
-              title: Text(t.importSuccessfulTitle),
-              content: Text(t.importRestartRequired),
-              actions: [
-                TextButton(
-                  onPressed: () => exit(0),
-                  child: Text(t.closeApp),
-                ),
-              ],
-            ),
-          );
-        }
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(t.importFailed(error: e))),
-          );
-        }
-      }
-    }
   }
 
   Future<void> _openUrl(String url) async {
@@ -378,23 +301,7 @@ class _SettingsPageState extends State<SettingsPage>
           ],
           SizedBox(height: borderPadding),
           _sectionHeader(t.dataManagement),
-          M3ESegmentedColumn(
-            padding: EdgeInsets.zero,
-            children: [
-              TappableListTile(
-                title: t.exportDataTitle,
-                subtitle: t.exportDataSubtitle,
-                trailing: const Icon(Symbols.upload_rounded),
-                onTap: _exportData,
-              ),
-              TappableListTile(
-                title: t.importDataTitle,
-                subtitle: t.importDataSubtitle,
-                trailing: const Icon(Symbols.download_rounded),
-                onTap: _importData,
-              ),
-            ],
-          ),
+          const DataManagement(),
           SizedBox(height: borderPadding),
           _sectionHeader(t.getInvolved),
           M3ESegmentedColumn(
