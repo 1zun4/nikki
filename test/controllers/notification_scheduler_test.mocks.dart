@@ -3,33 +3,34 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i11;
-import 'dart:ui' as _i14;
+import 'dart:async' as _i12;
+import 'dart:ui' as _i15;
 
 import 'package:flutter/material.dart' as _i3;
 import 'package:flutter_local_notifications/src/flutter_local_notifications_plugin.dart'
-    as _i15;
-import 'package:flutter_local_notifications/src/initialization_settings.dart'
     as _i16;
-import 'package:flutter_local_notifications/src/notification_details.dart'
-    as _i18;
-import 'package:flutter_local_notifications/src/platform_specifics/android/schedule_mode.dart'
-    as _i20;
-import 'package:flutter_local_notifications/src/types.dart' as _i21;
-import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart'
+import 'package:flutter_local_notifications/src/initialization_settings.dart'
     as _i17;
+import 'package:flutter_local_notifications/src/notification_details.dart'
+    as _i19;
+import 'package:flutter_local_notifications/src/platform_specifics/android/schedule_mode.dart'
+    as _i21;
+import 'package:flutter_local_notifications/src/types.dart' as _i22;
+import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart'
+    as _i18;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mona/controllers/notification_planner.dart' as _i4;
+import 'package:mona/data/model/body_units.dart' as _i11;
 import 'package:mona/data/model/compound.dart' as _i9;
-import 'package:mona/data/model/date.dart' as _i13;
+import 'package:mona/data/model/date.dart' as _i14;
 import 'package:mona/data/model/molecule.dart' as _i8;
 import 'package:mona/data/model/placement.dart' as _i10;
 import 'package:mona/data/model/planned_notification.dart' as _i5;
 import 'package:mona/data/model/units.dart' as _i7;
 import 'package:mona/services/preferences_service.dart' as _i6;
 import 'package:mona/theme/custom_theme_settings.dart' as _i2;
-import 'package:sqflite/sqlite_api.dart' as _i12;
-import 'package:timezone/timezone.dart' as _i19;
+import 'package:sqflite/sqlite_api.dart' as _i13;
+import 'package:timezone/timezone.dart' as _i20;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -260,6 +261,27 @@ class MockPreferencesService extends _i1.Mock
       ) as _i3.TimeOfDay);
 
   @override
+  _i11.WeightUnit get weightUnit => (super.noSuchMethod(
+        Invocation.getter(#weightUnit),
+        returnValue: _i11.WeightUnit.kg,
+        returnValueForMissingStub: _i11.WeightUnit.kg,
+      ) as _i11.WeightUnit);
+
+  @override
+  _i11.LengthUnit get lengthUnit => (super.noSuchMethod(
+        Invocation.getter(#lengthUnit),
+        returnValue: _i11.LengthUnit.cm,
+        returnValueForMissingStub: _i11.LengthUnit.cm,
+      ) as _i11.LengthUnit);
+
+  @override
+  _i11.NavyFormulaChoice get navyFormula => (super.noSuchMethod(
+        Invocation.getter(#navyFormula),
+        returnValue: _i11.NavyFormulaChoice.both,
+        returnValueForMissingStub: _i11.NavyFormulaChoice.both,
+      ) as _i11.NavyFormulaChoice);
+
+  @override
   bool get hasListeners => (super.noSuchMethod(
         Invocation.getter(#hasListeners),
         returnValue: false,
@@ -276,33 +298,33 @@ class MockPreferencesService extends _i1.Mock
       );
 
   @override
-  _i11.Future<void> reload({int? person = 0}) => (super.noSuchMethod(
+  _i12.Future<void> reload({int? person = 0}) => (super.noSuchMethod(
         Invocation.method(
           #reload,
           [],
           {#person: person},
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setDeviceSettings(Map<String, Object?>? settings) =>
+  _i12.Future<void> setDeviceSettings(Map<String, Object?>? settings) =>
       (super.noSuchMethod(
         Invocation.method(
           #setDeviceSettings,
           [settings],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
   void batchSaveImported(
-    _i12.Batch? batch, {
+    _i13.Batch? batch, {
     required Iterable<_i10.Placement>? placements,
     required Iterable<_i8.Molecule>? molecules,
-    _i13.Date? hrtStart,
+    _i14.Date? hrtStart,
     bool? updateHrtStart = false,
     _i3.TimeOfDay? dayStart,
   }) =>
@@ -322,80 +344,80 @@ class MockPreferencesService extends _i1.Mock
       );
 
   @override
-  _i11.Future<void> setCustomThemeEnabled(bool? isEnabled) =>
+  _i12.Future<void> setCustomThemeEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setCustomThemeEnabled,
           [isEnabled],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setCustomTheme(_i2.CustomThemeSettings? value) =>
+  _i12.Future<void> setCustomTheme(_i2.CustomThemeSettings? value) =>
       (super.noSuchMethod(
         Invocation.method(
           #setCustomTheme,
           [value],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setAutoCheckUpdatesEnabled(bool? isEnabled) =>
+  _i12.Future<void> setAutoCheckUpdatesEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setAutoCheckUpdatesEnabled,
           [isEnabled],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setNotificationsEnabled(bool? isEnabled) =>
+  _i12.Future<void> setNotificationsEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setNotificationsEnabled,
           [isEnabled],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setSavedLanguageTag(String? code) => (super.noSuchMethod(
+  _i12.Future<void> setSavedLanguageTag(String? code) => (super.noSuchMethod(
         Invocation.method(
           #setSavedLanguageTag,
           [code],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setEstradiolUnit(_i7.EstradiolUnit? unit) =>
+  _i12.Future<void> setEstradiolUnit(_i7.EstradiolUnit? unit) =>
       (super.noSuchMethod(
         Invocation.method(
           #setEstradiolUnit,
           [unit],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setTestosteroneUnit(_i7.TestosteroneUnit? unit) =>
+  _i12.Future<void> setTestosteroneUnit(_i7.TestosteroneUnit? unit) =>
       (super.noSuchMethod(
         Invocation.method(
           #setTestosteroneUnit,
           [unit],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
   _i9.Compound? compoundFor(_i8.Molecule? molecule) => (super.noSuchMethod(
@@ -425,27 +447,27 @@ class MockPreferencesService extends _i1.Mock
       ) as _i9.Compound?);
 
   @override
-  _i11.Future<bool> isCompoundInUse(String? key) => (super.noSuchMethod(
+  _i12.Future<bool> isCompoundInUse(String? key) => (super.noSuchMethod(
         Invocation.method(
           #isCompoundInUse,
           [key],
         ),
-        returnValue: _i11.Future<bool>.value(false),
-        returnValueForMissingStub: _i11.Future<bool>.value(false),
-      ) as _i11.Future<bool>);
+        returnValue: _i12.Future<bool>.value(false),
+        returnValueForMissingStub: _i12.Future<bool>.value(false),
+      ) as _i12.Future<bool>);
 
   @override
-  _i11.Future<void> saveCompound(_i9.Compound? compound) => (super.noSuchMethod(
+  _i12.Future<void> saveCompound(_i9.Compound? compound) => (super.noSuchMethod(
         Invocation.method(
           #saveCompound,
           [compound],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setCompoundDisplayUnit(
+  _i12.Future<void> setCompoundDisplayUnit(
     _i8.Molecule? molecule,
     _i9.DoseUnit? unit,
   ) =>
@@ -457,139 +479,205 @@ class MockPreferencesService extends _i1.Mock
             unit,
           ],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> addCustomMolecule(_i8.Molecule? molecule) =>
+  _i12.Future<void> addCustomMolecule(_i8.Molecule? molecule) =>
       (super.noSuchMethod(
         Invocation.method(
           #addCustomMolecule,
           [molecule],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> removeCustomMolecule(String? name) => (super.noSuchMethod(
+  _i12.Future<void> removeCustomMolecule(String? name) => (super.noSuchMethod(
         Invocation.method(
           #removeCustomMolecule,
           [name],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setPlacementsList(List<_i10.Placement>? placements) =>
+  _i12.Future<void> setPlacementsList(List<_i10.Placement>? placements) =>
       (super.noSuchMethod(
         Invocation.method(
           #setPlacementsList,
           [placements],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> addPlacements(Iterable<_i10.Placement>? placements) =>
+  _i12.Future<void> addPlacements(Iterable<_i10.Placement>? placements) =>
       (super.noSuchMethod(
         Invocation.method(
           #addPlacements,
           [placements],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setScheduleOrder(List<int>? order) => (super.noSuchMethod(
+  _i12.Future<void> setScheduleOrder(List<int>? order) => (super.noSuchMethod(
         Invocation.method(
           #setScheduleOrder,
           [order],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setPlacementSuggestionPerSchedule(bool? isEnabled) =>
+  _i12.Future<void> setPlacementSuggestionPerSchedule(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setPlacementSuggestionPerSchedule,
           [isEnabled],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setHrtCounterEnabled(bool? isEnabled) =>
+  _i12.Future<void> setHrtCounterEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setHrtCounterEnabled,
           [isEnabled],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setHrtStartDate(_i13.Date? date) => (super.noSuchMethod(
+  _i12.Future<void> setHrtStartDate(_i14.Date? date) => (super.noSuchMethod(
         Invocation.method(
           #setHrtStartDate,
           [date],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setServerAddress(Uri? address) => (super.noSuchMethod(
+  _i12.Future<void> setServerAddress(Uri? address) => (super.noSuchMethod(
         Invocation.method(
           #setServerAddress,
           [address],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setCalibrationEnabled(bool? isEnabled) =>
+  _i12.Future<void> setCalibrationEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setCalibrationEnabled,
           [isEnabled],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setSlimeModeEnabled(bool? isEnabled) => (super.noSuchMethod(
+  _i12.Future<void> setSlimeModeEnabled(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setSlimeModeEnabled,
           [isEnabled],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> setLogicalDayStart(_i3.TimeOfDay? time) =>
+  _i12.Future<void> setLogicalDayStart(_i3.TimeOfDay? time) =>
       (super.noSuchMethod(
         Invocation.method(
           #setLogicalDayStart,
           [time],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  void addListener(_i14.VoidCallback? listener) => super.noSuchMethod(
+  _i12.Future<void> setWeekStart(int? weekday) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeekStart,
+          [weekday],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> setWeightUnit(_i11.WeightUnit? unit) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeightUnit,
+          [unit],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> setLengthUnit(_i11.LengthUnit? unit) => (super.noSuchMethod(
+        Invocation.method(
+          #setLengthUnit,
+          [unit],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> setHeightCm(double? cm) => (super.noSuchMethod(
+        Invocation.method(
+          #setHeightCm,
+          [cm],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> setGoalWeightKg(
+    double? kg, {
+    double? startKg,
+  }) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setGoalWeightKg,
+          [kg],
+          {#startKg: startKg},
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> setNavyFormula(_i11.NavyFormulaChoice? choice) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setNavyFormula,
+          [choice],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  void addListener(_i15.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -598,7 +686,7 @@ class MockPreferencesService extends _i1.Mock
       );
 
   @override
-  void removeListener(_i14.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i15.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
@@ -629,13 +717,13 @@ class MockPreferencesService extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockFlutterLocalNotificationsPlugin extends _i1.Mock
-    implements _i15.FlutterLocalNotificationsPlugin {
+    implements _i16.FlutterLocalNotificationsPlugin {
   @override
-  _i11.Future<bool?> initialize({
-    required _i16.InitializationSettings? settings,
-    _i17.DidReceiveNotificationResponseCallback?
+  _i12.Future<bool?> initialize({
+    required _i17.InitializationSettings? settings,
+    _i18.DidReceiveNotificationResponseCallback?
         onDidReceiveNotificationResponse,
-    _i17.DidReceiveBackgroundNotificationResponseCallback?
+    _i18.DidReceiveBackgroundNotificationResponseCallback?
         onDidReceiveBackgroundNotificationResponse,
   }) =>
       (super.noSuchMethod(
@@ -649,29 +737,29 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
                 onDidReceiveBackgroundNotificationResponse,
           },
         ),
-        returnValue: _i11.Future<bool?>.value(),
-        returnValueForMissingStub: _i11.Future<bool?>.value(),
-      ) as _i11.Future<bool?>);
+        returnValue: _i12.Future<bool?>.value(),
+        returnValueForMissingStub: _i12.Future<bool?>.value(),
+      ) as _i12.Future<bool?>);
 
   @override
-  _i11.Future<_i17.NotificationAppLaunchDetails?>
+  _i12.Future<_i18.NotificationAppLaunchDetails?>
       getNotificationAppLaunchDetails() => (super.noSuchMethod(
             Invocation.method(
               #getNotificationAppLaunchDetails,
               [],
             ),
             returnValue:
-                _i11.Future<_i17.NotificationAppLaunchDetails?>.value(),
+                _i12.Future<_i18.NotificationAppLaunchDetails?>.value(),
             returnValueForMissingStub:
-                _i11.Future<_i17.NotificationAppLaunchDetails?>.value(),
-          ) as _i11.Future<_i17.NotificationAppLaunchDetails?>);
+                _i12.Future<_i18.NotificationAppLaunchDetails?>.value(),
+          ) as _i12.Future<_i18.NotificationAppLaunchDetails?>);
 
   @override
-  _i11.Future<void> show({
+  _i12.Future<void> show({
     required int? id,
     String? title,
     String? body,
-    _i18.NotificationDetails? notificationDetails,
+    _i19.NotificationDetails? notificationDetails,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -686,12 +774,12 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
             #payload: payload,
           },
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> cancel({
+  _i12.Future<void> cancel({
     required int? id,
     String? tag,
   }) =>
@@ -704,40 +792,40 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
             #tag: tag,
           },
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> cancelAll() => (super.noSuchMethod(
+  _i12.Future<void> cancelAll() => (super.noSuchMethod(
         Invocation.method(
           #cancelAll,
           [],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> cancelAllPendingNotifications() => (super.noSuchMethod(
+  _i12.Future<void> cancelAllPendingNotifications() => (super.noSuchMethod(
         Invocation.method(
           #cancelAllPendingNotifications,
           [],
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> zonedSchedule({
+  _i12.Future<void> zonedSchedule({
     required int? id,
-    required _i19.TZDateTime? scheduledDate,
-    required _i18.NotificationDetails? notificationDetails,
-    required _i20.AndroidScheduleMode? androidScheduleMode,
+    required _i20.TZDateTime? scheduledDate,
+    required _i19.NotificationDetails? notificationDetails,
+    required _i21.AndroidScheduleMode? androidScheduleMode,
     String? title,
     String? body,
     String? payload,
-    _i21.DateTimeComponents? matchDateTimeComponents,
+    _i22.DateTimeComponents? matchDateTimeComponents,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -754,16 +842,16 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
             #matchDateTimeComponents: matchDateTimeComponents,
           },
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> periodicallyShow({
+  _i12.Future<void> periodicallyShow({
     required int? id,
-    required _i17.RepeatInterval? repeatInterval,
-    required _i18.NotificationDetails? notificationDetails,
-    required _i20.AndroidScheduleMode? androidScheduleMode,
+    required _i18.RepeatInterval? repeatInterval,
+    required _i19.NotificationDetails? notificationDetails,
+    required _i21.AndroidScheduleMode? androidScheduleMode,
     String? title,
     String? body,
     String? payload,
@@ -782,19 +870,19 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
             #payload: payload,
           },
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<void> periodicallyShowWithDuration({
+  _i12.Future<void> periodicallyShowWithDuration({
     required int? id,
     required Duration? repeatDurationInterval,
-    required _i18.NotificationDetails? notificationDetails,
+    required _i19.NotificationDetails? notificationDetails,
     String? title,
     String? body,
-    _i20.AndroidScheduleMode? androidScheduleMode =
-        _i20.AndroidScheduleMode.exact,
+    _i21.AndroidScheduleMode? androidScheduleMode =
+        _i21.AndroidScheduleMode.exact,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -811,36 +899,36 @@ class MockFlutterLocalNotificationsPlugin extends _i1.Mock
             #payload: payload,
           },
         ),
-        returnValue: _i11.Future<void>.value(),
-        returnValueForMissingStub: _i11.Future<void>.value(),
-      ) as _i11.Future<void>);
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
 
   @override
-  _i11.Future<List<_i17.PendingNotificationRequest>>
+  _i12.Future<List<_i18.PendingNotificationRequest>>
       pendingNotificationRequests() => (super.noSuchMethod(
             Invocation.method(
               #pendingNotificationRequests,
               [],
             ),
             returnValue:
-                _i11.Future<List<_i17.PendingNotificationRequest>>.value(
-                    <_i17.PendingNotificationRequest>[]),
+                _i12.Future<List<_i18.PendingNotificationRequest>>.value(
+                    <_i18.PendingNotificationRequest>[]),
             returnValueForMissingStub:
-                _i11.Future<List<_i17.PendingNotificationRequest>>.value(
-                    <_i17.PendingNotificationRequest>[]),
-          ) as _i11.Future<List<_i17.PendingNotificationRequest>>);
+                _i12.Future<List<_i18.PendingNotificationRequest>>.value(
+                    <_i18.PendingNotificationRequest>[]),
+          ) as _i12.Future<List<_i18.PendingNotificationRequest>>);
 
   @override
-  _i11.Future<List<_i17.ActiveNotification>> getActiveNotifications() =>
+  _i12.Future<List<_i18.ActiveNotification>> getActiveNotifications() =>
       (super.noSuchMethod(
         Invocation.method(
           #getActiveNotifications,
           [],
         ),
-        returnValue: _i11.Future<List<_i17.ActiveNotification>>.value(
-            <_i17.ActiveNotification>[]),
+        returnValue: _i12.Future<List<_i18.ActiveNotification>>.value(
+            <_i18.ActiveNotification>[]),
         returnValueForMissingStub:
-            _i11.Future<List<_i17.ActiveNotification>>.value(
-                <_i17.ActiveNotification>[]),
-      ) as _i11.Future<List<_i17.ActiveNotification>>);
+            _i12.Future<List<_i18.ActiveNotification>>.value(
+                <_i18.ActiveNotification>[]),
+      ) as _i12.Future<List<_i18.ActiveNotification>>);
 }

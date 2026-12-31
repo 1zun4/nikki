@@ -1,6 +1,8 @@
 import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/util/fractions.dart';
 import 'package:rational/rational.dart';
 
 /// @agent claude-opus-5-6
@@ -27,7 +29,7 @@ Calculated _value(Rational value) => (value: value, problem: null);
 
 Calculated _unknown(VialProblem problem) => (value: null, problem: problem);
 
-final Rational _hundred = Rational.fromInt(100);
+Rational unitsIn(Rational volume) => volume * Rational.fromInt(100);
 
 /// @agent claude-opus-5-6
 class VialContents {
@@ -48,6 +50,9 @@ class VialContents {
             ? _value(strength)
             : _unknown(VialProblem.noStrength),
       );
+
+  factory VialContents.filled(Decimal volume, {required Decimal strength}) =>
+      VialContents.ofStrength(volume * strength, strength.toRational());
 
   VialContents withAmount(Decimal amount) => VialContents._(amount, strength);
 
@@ -70,6 +75,11 @@ class VialContents {
     return VialContents.ofStrength(
         amount, amount.toRational() / (before + added));
   }
+
+  Decimal? amountIn(Rational volume) => switch (strength.value) {
+        final strength? => (volume * strength).stored,
+        null => null,
+      };
 
   Calculated liquidForVolume(Rational wanted) {
     final before = volume.value;
@@ -109,9 +119,20 @@ class Draw {
   const Draw._(this.volume, this.doesNotFit);
 
   Calculated get units => switch (volume.value) {
-        final volume? => _value(volume * _hundred),
+        final volume? => _value(unitsIn(volume)),
         null => volume,
       };
+
+  double partOf(SyringeSize syringe) => switch (volume.value) {
+        final volume? => (volume / syringe.volume).toDouble().clamp(0, 1),
+        null => 0,
+      };
+}
+
+/// @agent claude-opus-5-6
+extension SuppliedContents on MedicationSupplyItem {
+  VialContents get contents =>
+      VialContents.ofStrength(remainingDose, dosePerUnit.toRational());
 }
 
 /// @agent claude-opus-5-6

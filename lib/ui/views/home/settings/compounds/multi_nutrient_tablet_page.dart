@@ -4,7 +4,6 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
-import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -12,10 +11,10 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/compounds/compound_picker_page.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
-import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/ingredient_amount_dialog.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/ids.dart';
 import 'package:mona/util/regex_patterns.dart';
@@ -225,7 +224,7 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
     final compound = preferences.compoundFor(picked);
     final part = await showDialog<CompoundPart>(
       context: context,
-      builder: (_) => _IngredientAmountDialog(
+      builder: (_) => IngredientAmountDialog(
         molecule: picked,
         initialUnit: compound?.effectiveDisplayUnit ?? DoseUnit.mg,
       ),
@@ -349,106 +348,6 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
                   ),
             ),
           ),
-      ],
-    );
-  }
-}
-
-/// @agent gemini-4-neon
-class _IngredientAmountDialog extends StatefulWidget {
-  final Molecule molecule;
-  final DoseUnit initialUnit;
-
-  const _IngredientAmountDialog({
-    required this.molecule,
-    required this.initialUnit,
-  });
-
-  @override
-  State<_IngredientAmountDialog> createState() =>
-      _IngredientAmountDialogState();
-}
-
-/// @agent gemini-4-neon
-class _IngredientAmountDialogState extends State<_IngredientAmountDialog> {
-  final _amountController = TextEditingController();
-  late DoseUnit _unit;
-
-  @override
-  void initState() {
-    super.initState();
-    _unit = widget.initialUnit;
-  }
-
-  @override
-  void dispose() {
-    _amountController.dispose();
-    super.dispose();
-  }
-
-  bool get _canAdd {
-    final amount = _amountController.text.toDecimalOrNull;
-    return amount != null && amount > Decimal.zero;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final molecule = widget.molecule;
-    return AlertDialog(
-      title: Text(molecule.localizedName),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            DoseUnitPicker(
-              molecule: molecule,
-              dosingBasis: DosingBasis.mass,
-              selectedUnit: _unit,
-              onUnitChanged: (unit) => setState(() => _unit = unit),
-            ),
-            FormTextField(
-              controller: _amountController,
-              label: t.amount,
-              fieldKey: const ValueKey('extraIngredientAmount'),
-              suffixText: molecule.localizedDisplayUnit(
-                DosingBasis.mass,
-                unit: _unit,
-              ),
-              onChanged: () => setState(() {}),
-              inputType: const TextInputType.numberWithOptions(decimal: true),
-              regexFormatter: RegexPatterns.floatNumber,
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(t.cancel),
-        ),
-        FilledButton(
-          key: const ValueKey('confirmExtraIngredient'),
-          onPressed: !_canAdd
-              ? null
-              : () {
-                  final entered = _amountController.text.toDecimal;
-                  final stored = molecule.toStoredAmount(
-                    entered,
-                    DosingBasis.mass,
-                    unit: _unit,
-                  );
-                  Navigator.of(context).pop(
-                    CompoundPart(
-                      compound: molecule.normalizedName,
-                      amount: stored,
-                      rawUnit: molecule.massUnit,
-                      displayUnit: molecule.isConvertibleMass ? _unit : null,
-                    ),
-                  );
-                },
-          child: Text(t.add),
-        ),
       ],
     );
   }

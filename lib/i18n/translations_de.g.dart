@@ -1637,6 +1637,309 @@ class TranslationsDe extends Translations
   @override
   String get weekStartByLanguage => 'Wie in deiner Sprache üblich';
   @override
+  String get syringeNone => 'Nicht gewählt';
+  @override
+  String get vial => 'Vial';
+  @override
+  String get vialHint => 'Gebrauchsfertig oder noch Pulver';
+  @override
+  String get newVial => 'Neues Vial';
+  @override
+  String get vials => 'Vials';
+  @override
+  String get vialReady => 'Gebrauchsfertig';
+  @override
+  String get vialPowder => 'Pulver';
+  @override
+  String get vialByTotal => 'Gesamtmenge';
+  @override
+  String get vialByStrength => 'Stärke';
+  @override
+  String get vialKnown => 'Was steht auf dem Vial?';
+  @override
+  String get vialAmount => 'Menge im ganzen Vial';
+  @override
+  String get vialVolume => 'Flüssigkeit im ganzen Vial';
+  @override
+  String get vialStrength => 'Stärke';
+  @override
+  String get vialCount => 'Wie viele davon';
+  @override
+  String get vialReserveSwitch => 'In Reserve behalten';
+  @override
+  String get vialReserveHint => 'Nikki schlägt es beim Eintragen nicht vor.';
+  @override
+  String get blend => 'Mischung';
+  @override
+  String get blendHint => 'Zwei bis fünf Wirkstoffe in einem Vial';
+  @override
+  String get blendParts => 'Wirkstoffe im Vial';
+  @override
+  String get blendTotalAmount => 'Zusammen';
+  @override
+  String get stageInUse => 'In Gebrauch';
+  @override
+  String get stageReserve => 'In Reserve';
+  @override
+  String get stageEmpty => 'Leer';
+  @override
+  String get stageDiscarded => 'Entsorgt';
+  @override
+  String get stagePowder => 'Pulver';
+  @override
+  String get mixingLiquid => 'Mischflüssigkeit';
+  @override
+  String get mixingLiquids => 'Mischflüssigkeiten';
+  @override
+  String get mixingLiquidHint => 'Zum Beispiel eine Flasche BAC-Wasser';
+  @override
+  String get bottleVolume => 'Flüssigkeit in der vollen Flasche';
+  @override
+  String get bottle => 'Flasche';
+  @override
+  String get bottleNone => 'Keine Flasche';
+  @override
+  String get bottleUsed => 'Für Vials verwendet';
+  @override
+  String get brand => 'Marke';
+  @override
+  String get lotNumber => 'Chargennummer';
+  @override
+  String get pharmacy => 'Apotheke';
+  @override
+  String get mixedOn => 'Gemischt am';
+  @override
+  String get openedOn => 'Angebrochen am';
+  @override
+  String get expiresOn => 'Verfällt am';
+  @override
+  String get discardOn => 'Entsorgen am';
+  @override
+  String get noDate => 'Kein Datum';
+  @override
+  String get clearDate => 'Datum entfernen';
+  @override
+  String get vialDetails => 'Angaben';
+  @override
+  String get editDetails => 'Angaben ändern';
+  @override
+  String get left => 'Übrig';
+  @override
+  String leftOf({required Object left}) => '${left} übrig';
+  @override
+  String leftOfTotal({required Object total}) => 'von ${total}';
+  @override
+  String get mixVial => 'Mischen';
+  @override
+  String get mixingLiquidAdded => 'Zugegebene Flüssigkeit';
+  @override
+  String get anotherBottle => 'Auch aus einer anderen Flasche';
+  @override
+  String get removeBottle => 'Diese Flüssigkeit entfernen';
+  @override
+  String get mixedResult => 'Danach im Vial';
+  @override
+  String get addLiquid => 'Flüssigkeit zugeben';
+  @override
+  String get addLiquidHint => 'Das Vial wird schwächer, du ziehst mehr auf.';
+  @override
+  String get changeLiquid => 'Flüssigkeit ändern';
+  @override
+  String get liquidQuestion => 'Was weißt du?';
+  @override
+  String get liquidExplanation =>
+      'Fülle eins aus. Nikki rechnet die anderen zwei aus.';
+  @override
+  String get liquidAdded => 'Zugegeben';
+  @override
+  String get before => 'Vorher';
+  @override
+  String get after => 'Nachher';
+  @override
+  String get strengthChanges => 'Was sich ändert';
+  @override
+  String get amountStays => 'Übrig im Vial';
+  @override
+  String get checkYourself => 'Prüf das selbst';
+  @override
+  String checkYourselfHint({required Object draw}) =>
+      'Die Aufziehmenge hast du eingetippt: ${draw}';
+  @override
+  String strengthChangeNotice({required Object name}) =>
+      'Das ändert auch die Stärke von ${name} jetzt.';
+  @override
+  String get applyChange => 'Trotzdem speichern';
+  @override
+  String get doseQuestions => 'Was stimmt?';
+  @override
+  String doseQuestion(
+          {required Object date,
+          required Object typed,
+          required Object real}) =>
+      '${date}: eingetragen mit ${typed}, das Vial hatte aber ${real}.';
+  @override
+  String keepDrawnAnswer({required Object draw, required Object dose}) =>
+      '${draw} aufgezogen, das waren ${dose}';
+  @override
+  String keepDoseAnswer({required Object dose, required Object draw}) =>
+      '${dose} genommen, das waren ${draw}';
+  @override
+  String get doseHasQuestion => 'Welche Stärke war es?';
+  @override
+  String get doseHasQuestionHint =>
+      'Das Vial hatte da eine andere Stärke. Beantworte es auf der Seite des Vials.';
+  @override
+  String get adjustVial => 'Rest anpassen';
+  @override
+  String get adjustVialHint => 'Etwas ging daneben, oder du hast nachgemessen';
+  @override
+  String get leftInVialNow => 'Jetzt übrig im Vial';
+  @override
+  String get adjustmentReason => 'Grund';
+  @override
+  String get reasonSpilled => 'Verschüttet';
+  @override
+  String get reasonCounted => 'Nachgemessen';
+  @override
+  String get reasonOther => 'Anderes';
+  @override
+  String get reasonEdited => 'Geändert';
+  @override
+  String get reasonImport => 'Import';
+  @override
+  String get deleteAdjustment => 'Diese Anpassung löschen?';
+  @override
+  String get deleteLiquid => 'Diese Flüssigkeit löschen?';
+  @override
+  String get putInReserve => 'In Reserve legen';
+  @override
+  String get putInUse => 'Dieses Vial verwenden';
+  @override
+  String get discardVial => 'Als entsorgt markieren';
+  @override
+  String get discardVialHint => 'Der Verlauf bleibt.';
+  @override
+  String get vialFilled => 'Am Anfang';
+  @override
+  String get vialMixed => 'Gemischt';
+  @override
+  String get historyDose => 'Dosis';
+  @override
+  String historyWaste({required Object amount}) => 'mit ${amount} Verlust';
+  @override
+  String get historyAdjustment => 'Angepasst';
+  @override
+  String get historyLiquid => 'Flüssigkeit zugegeben';
+  @override
+  String historyLeft({required Object left}) => 'danach ${left}';
+  @override
+  String historyNewStrength({required Object strength}) =>
+      'neue Stärke ${strength}';
+  @override
+  String moreHistory({required Object count}) => 'Alle zeigen (${count})';
+  @override
+  String get undated => 'Ohne Datum';
+  @override
+  String get drawTitle => 'Aufziehen';
+  @override
+  String drawFor({required Object dose}) => 'Aufziehen für ${dose}';
+  @override
+  String drawPair({required Object units, required Object volume}) =>
+      '${units} (${volume})';
+  @override
+  String drawOnSyringe({required Object draw, required Object size}) =>
+      '${draw} auf einer Spritze mit ${size}';
+  @override
+  String get inThisDraw => 'Darin enthalten';
+  @override
+  String get takeRestFrom => 'Den Rest aus einem anderen Vial nehmen';
+  @override
+  String get restFrom => 'Der Rest kommt aus';
+  @override
+  String get onlyOneVial => 'Nur aus einem Vial';
+  @override
+  String firstVial({required Object name}) => '1. ${name}';
+  @override
+  String secondVial({required Object name}) => '2. ${name}';
+  @override
+  String get splitVials => 'Aus zwei Vials genommen';
+  @override
+  String get splitTooSmall => 'Kleiner als das, was aus dem anderen Vial kam';
+  @override
+  String get strengthWrongTitle => 'Was ist mit der Stärke?';
+  @override
+  String get strengthWrongFromStart => 'Sie war von Anfang an falsch';
+  @override
+  String get strengthWrongFromStartHint =>
+      'Die Flüssigkeit bleibt, die Menge wird neu ausgerechnet.';
+  @override
+  String get strengthLiquidAdded => 'Ich habe Flüssigkeit zugegeben';
+  @override
+  String get strengthLiquidAddedHint =>
+      'Die Menge bleibt, das Vial wird schwächer.';
+  @override
+  String get strengthInEntries =>
+      'In dieses Vial kam Flüssigkeit. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.';
+  @override
+  String get mixingCalculator => 'Mischrechner';
+  @override
+  String get calculatorNewVial => 'Neues Vial';
+  @override
+  String get calculatorInUse => 'Vial in Gebrauch';
+  @override
+  String get calculatorChooseVial => 'Vial wählen';
+  @override
+  String get calculatorDose => 'Dosis';
+  @override
+  String get calculatorNoVials => 'Kein Vial ist in Gebrauch.';
+  @override
+  String get calculatorArithmetic =>
+      'Nikki rechnet mit dem, was du eingibst, und schlägt nichts vor.';
+  @override
+  String get problemNotMixed => 'Noch keine Flüssigkeit';
+  @override
+  String get problemNoStrength => 'Die Stärke fehlt';
+  @override
+  String get problemNoDose => 'Die Menge fehlt';
+  @override
+  String get problemEmptyWhenLiquidCame =>
+      'Das Vial war leer, als die Flüssigkeit hineinkam';
+  @override
+  String get problemEmpty => 'Im Vial ist nichts mehr';
+  @override
+  String get problemNotPositive => 'Gib eine Zahl über 0 ein';
+  @override
+  String get problemTakesLiquidAway =>
+      'Das nimmt Flüssigkeit weg. Fehlt etwas, passe den Rest an. War die Stärke von Anfang an falsch, berichtige sie dort.';
+  @override
+  String get problemBeforeMixing => 'Das liegt nicht nach dem Mischen';
+  @override
+  String get problemBottleTooEmpty => 'So viel ist nicht in der Flasche';
+  @override
+  String get problemVialTooEmpty => 'So viel ist nicht im Vial';
+  @override
+  String get problemMoreThanItHeld => 'Mehr, als je im Vial war';
+  @override
+  String get problemSyringeTooSmall => 'Passt nicht in diese Spritze';
+  @override
+  String get problemDifferentUnits =>
+      'Die Wirkstoffe haben verschiedene Einheiten';
+  @override
+  String get problemDosesToAnswer =>
+      'Beantworte zuerst die Fragen zu früheren Dosen';
+  @override
+  String deleteVialQuestion({required Object name}) => '${name} löschen?';
+  @override
+  String get time => 'Zeit';
+  @override
+  String get syringeSize => 'Spritze';
+  @override
+  String get volumeAfterwards => 'Danach im Vial';
+  @override
+  String get strengthAfterwards => 'Stärke danach';
+  @override
+  String get compoundOptional => 'Wirkstoff (optional)';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1904,6 +2207,20 @@ class TranslationsDe extends Translations
         count,
         one: 'Noch ${count} Dosis',
         other: 'Noch ${count} Dosen',
+      );
+  @override
+  String syringeUnits({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Einheit',
+        other: 'Einheiten',
+      );
+  @override
+  String dosesToAnswerLater({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Danach fragt Nikki nach ${count} Dosis.',
+        other: 'Danach fragt Nikki nach ${count} Dosen.',
       );
 }
 
@@ -2799,6 +3116,171 @@ extension on TranslationsDe {
           'thisWeek' => 'Diese Woche',
           'weekStart' => 'Wochenbeginn',
           'weekStartByLanguage' => 'Wie in deiner Sprache üblich',
+          'syringeNone' => 'Nicht gewählt',
+          'vial' => 'Vial',
+          'vialHint' => 'Gebrauchsfertig oder noch Pulver',
+          'newVial' => 'Neues Vial',
+          'vials' => 'Vials',
+          'vialReady' => 'Gebrauchsfertig',
+          'vialPowder' => 'Pulver',
+          'vialByTotal' => 'Gesamtmenge',
+          'vialByStrength' => 'Stärke',
+          'vialKnown' => 'Was steht auf dem Vial?',
+          'vialAmount' => 'Menge im ganzen Vial',
+          'vialVolume' => 'Flüssigkeit im ganzen Vial',
+          'vialStrength' => 'Stärke',
+          'vialCount' => 'Wie viele davon',
+          'vialReserveSwitch' => 'In Reserve behalten',
+          'vialReserveHint' => 'Nikki schlägt es beim Eintragen nicht vor.',
+          'blend' => 'Mischung',
+          'blendHint' => 'Zwei bis fünf Wirkstoffe in einem Vial',
+          'blendParts' => 'Wirkstoffe im Vial',
+          'blendTotalAmount' => 'Zusammen',
+          'stageInUse' => 'In Gebrauch',
+          'stageReserve' => 'In Reserve',
+          'stageEmpty' => 'Leer',
+          'stageDiscarded' => 'Entsorgt',
+          'stagePowder' => 'Pulver',
+          'mixingLiquid' => 'Mischflüssigkeit',
+          'mixingLiquids' => 'Mischflüssigkeiten',
+          'mixingLiquidHint' => 'Zum Beispiel eine Flasche BAC-Wasser',
+          'bottleVolume' => 'Flüssigkeit in der vollen Flasche',
+          'bottle' => 'Flasche',
+          'bottleNone' => 'Keine Flasche',
+          'bottleUsed' => 'Für Vials verwendet',
+          'brand' => 'Marke',
+          'lotNumber' => 'Chargennummer',
+          'pharmacy' => 'Apotheke',
+          'mixedOn' => 'Gemischt am',
+          'openedOn' => 'Angebrochen am',
+          'expiresOn' => 'Verfällt am',
+          'discardOn' => 'Entsorgen am',
+          'noDate' => 'Kein Datum',
+          'clearDate' => 'Datum entfernen',
+          'vialDetails' => 'Angaben',
+          'editDetails' => 'Angaben ändern',
+          'left' => 'Übrig',
+          'leftOf' => ({required Object left}) => '${left} übrig',
+          'leftOfTotal' => ({required Object total}) => 'von ${total}',
+          'mixVial' => 'Mischen',
+          'mixingLiquidAdded' => 'Zugegebene Flüssigkeit',
+          'anotherBottle' => 'Auch aus einer anderen Flasche',
+          'removeBottle' => 'Diese Flüssigkeit entfernen',
+          'mixedResult' => 'Danach im Vial',
+          'addLiquid' => 'Flüssigkeit zugeben',
+          'addLiquidHint' => 'Das Vial wird schwächer, du ziehst mehr auf.',
+          'changeLiquid' => 'Flüssigkeit ändern',
+          'liquidQuestion' => 'Was weißt du?',
+          'liquidExplanation' =>
+            'Fülle eins aus. Nikki rechnet die anderen zwei aus.',
+          'liquidAdded' => 'Zugegeben',
+          'before' => 'Vorher',
+          'after' => 'Nachher',
+          'strengthChanges' => 'Was sich ändert',
+          'amountStays' => 'Übrig im Vial',
+          'checkYourself' => 'Prüf das selbst',
+          'checkYourselfHint' => ({required Object draw}) =>
+              'Die Aufziehmenge hast du eingetippt: ${draw}',
+          'strengthChangeNotice' => ({required Object name}) =>
+              'Das ändert auch die Stärke von ${name} jetzt.',
+          'applyChange' => 'Trotzdem speichern',
+          'doseQuestions' => 'Was stimmt?',
+          'doseQuestion' => (
+                  {required Object date,
+                  required Object typed,
+                  required Object real}) =>
+              '${date}: eingetragen mit ${typed}, das Vial hatte aber ${real}.',
+          'keepDrawnAnswer' => ({required Object draw, required Object dose}) =>
+              '${draw} aufgezogen, das waren ${dose}',
+          'keepDoseAnswer' => ({required Object dose, required Object draw}) =>
+              '${dose} genommen, das waren ${draw}',
+          'doseHasQuestion' => 'Welche Stärke war es?',
+          'doseHasQuestionHint' =>
+            'Das Vial hatte da eine andere Stärke. Beantworte es auf der Seite des Vials.',
+          'adjustVial' => 'Rest anpassen',
+          'adjustVialHint' => 'Etwas ging daneben, oder du hast nachgemessen',
+          'leftInVialNow' => 'Jetzt übrig im Vial',
+          'adjustmentReason' => 'Grund',
+          'reasonSpilled' => 'Verschüttet',
+          'reasonCounted' => 'Nachgemessen',
+          'reasonOther' => 'Anderes',
+          'reasonEdited' => 'Geändert',
+          'reasonImport' => 'Import',
+          'deleteAdjustment' => 'Diese Anpassung löschen?',
+          'deleteLiquid' => 'Diese Flüssigkeit löschen?',
+          'putInReserve' => 'In Reserve legen',
+          'putInUse' => 'Dieses Vial verwenden',
+          'discardVial' => 'Als entsorgt markieren',
+          'discardVialHint' => 'Der Verlauf bleibt.',
+          'vialFilled' => 'Am Anfang',
+          'vialMixed' => 'Gemischt',
+          'historyDose' => 'Dosis',
+          'historyWaste' => ({required Object amount}) =>
+              'mit ${amount} Verlust',
+          'historyAdjustment' => 'Angepasst',
+          'historyLiquid' => 'Flüssigkeit zugegeben',
+          'historyLeft' => ({required Object left}) => 'danach ${left}',
+          'historyNewStrength' => ({required Object strength}) =>
+              'neue Stärke ${strength}',
+          'moreHistory' => ({required Object count}) =>
+              'Alle zeigen (${count})',
+          'undated' => 'Ohne Datum',
+          'drawTitle' => 'Aufziehen',
+          'drawFor' => ({required Object dose}) => 'Aufziehen für ${dose}',
+          'drawPair' => ({required Object units, required Object volume}) =>
+              '${units} (${volume})',
+          'drawOnSyringe' => ({required Object draw, required Object size}) =>
+              '${draw} auf einer Spritze mit ${size}',
+          'inThisDraw' => 'Darin enthalten',
+          'takeRestFrom' => 'Den Rest aus einem anderen Vial nehmen',
+          'restFrom' => 'Der Rest kommt aus',
+          'onlyOneVial' => 'Nur aus einem Vial',
+          'firstVial' => ({required Object name}) => '1. ${name}',
+          'secondVial' => ({required Object name}) => '2. ${name}',
+          'splitVials' => 'Aus zwei Vials genommen',
+          'splitTooSmall' => 'Kleiner als das, was aus dem anderen Vial kam',
+          'strengthWrongTitle' => 'Was ist mit der Stärke?',
+          'strengthWrongFromStart' => 'Sie war von Anfang an falsch',
+          'strengthWrongFromStartHint' =>
+            'Die Flüssigkeit bleibt, die Menge wird neu ausgerechnet.',
+          'strengthLiquidAdded' => 'Ich habe Flüssigkeit zugegeben',
+          'strengthLiquidAddedHint' =>
+            'Die Menge bleibt, das Vial wird schwächer.',
+          'strengthInEntries' =>
+            'In dieses Vial kam Flüssigkeit. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.',
+          'mixingCalculator' => 'Mischrechner',
+          'calculatorNewVial' => 'Neues Vial',
+          'calculatorInUse' => 'Vial in Gebrauch',
+          'calculatorChooseVial' => 'Vial wählen',
+          'calculatorDose' => 'Dosis',
+          'calculatorNoVials' => 'Kein Vial ist in Gebrauch.',
+          'calculatorArithmetic' =>
+            'Nikki rechnet mit dem, was du eingibst, und schlägt nichts vor.',
+          'problemNotMixed' => 'Noch keine Flüssigkeit',
+          'problemNoStrength' => 'Die Stärke fehlt',
+          'problemNoDose' => 'Die Menge fehlt',
+          'problemEmptyWhenLiquidCame' =>
+            'Das Vial war leer, als die Flüssigkeit hineinkam',
+          'problemEmpty' => 'Im Vial ist nichts mehr',
+          'problemNotPositive' => 'Gib eine Zahl über 0 ein',
+          'problemTakesLiquidAway' =>
+            'Das nimmt Flüssigkeit weg. Fehlt etwas, passe den Rest an. War die Stärke von Anfang an falsch, berichtige sie dort.',
+          'problemBeforeMixing' => 'Das liegt nicht nach dem Mischen',
+          'problemBottleTooEmpty' => 'So viel ist nicht in der Flasche',
+          'problemVialTooEmpty' => 'So viel ist nicht im Vial',
+          'problemMoreThanItHeld' => 'Mehr, als je im Vial war',
+          'problemSyringeTooSmall' => 'Passt nicht in diese Spritze',
+          'problemDifferentUnits' =>
+            'Die Wirkstoffe haben verschiedene Einheiten',
+          'problemDosesToAnswer' =>
+            'Beantworte zuerst die Fragen zu früheren Dosen',
+          'deleteVialQuestion' => ({required Object name}) =>
+              '${name} löschen?',
+          'time' => 'Zeit',
+          'syringeSize' => 'Spritze',
+          'volumeAfterwards' => 'Danach im Vial',
+          'strengthAfterwards' => 'Stärke danach',
+          'compoundOptional' => 'Wirkstoff (optional)',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -3031,6 +3513,18 @@ extension on TranslationsDe {
                 count,
                 one: 'Noch ${count} Dosis',
                 other: 'Noch ${count} Dosen',
+              ),
+          'syringeUnits' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Einheit',
+                other: 'Einheiten',
+              ),
+          'dosesToAnswerLater' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Danach fragt Nikki nach ${count} Dosis.',
+                other: 'Danach fragt Nikki nach ${count} Dosen.',
               ),
           _ => null,
         };

@@ -24,6 +24,7 @@ import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -130,6 +131,7 @@ class MedicationIntakeManager {
       if (medicationItem != null) medicationItem.id,
       ...otherVials.keys
     };
+    await _putInUse(db, vials);
     final settles = otherVials.isNotEmpty || await _haveLiquids(db, vials);
     if (settles) await recordUnexplainedStock(db);
 
@@ -177,6 +179,15 @@ class MedicationIntakeManager {
         fromOthers > takenDose) {
       throw ArgumentError.value(otherVials, 'otherVials');
     }
+  }
+
+  Future<void> _putInUse(Database db, Set<int> vialIds) async {
+    if (vialIds.isEmpty) return;
+    await db.update(
+      'nikki_vials',
+      {'stage': VialStage.inUse.name},
+      where: "stage = 'reserve' AND supplyItemId IN (${vialIds.join(',')})",
+    );
   }
 
   Future<bool> _haveLiquids(Database db, Set<int> vialIds) async =>
@@ -505,6 +516,10 @@ class MedicationIntakeManager {
       ...others.keys,
     };
     final strengths = await _keptStrengths(db, intake, takenDateTime, parts);
+    await _putInUse(db, {
+      if (medicationItem != null) medicationItem.id,
+      ...others.keys,
+    });
 
     if (parts.length > 1 ||
         others.isNotEmpty ||
@@ -576,6 +591,7 @@ class MedicationIntakeManager {
           where: 'intakeId = ?', whereArgs: [intake.id]);
     }
     await recordIntakeSupplies(db, vials);
+    await _supplyItemProvider.fetchItems();
   }
 
   Future<Map<int, Decimal?>> _keptStrengths(
@@ -685,7 +701,8 @@ class MedicationIntakeManager {
     if (previous is MedicationSupplyItem &&
         previous.molecule == schedule.molecule &&
         previous.administrationRoute == schedule.administrationRoute &&
-        previous.ester == schedule.ester) {
+        previous.ester == schedule.ester &&
+        !_supplyItemProvider.isSetAside(previous)) {
       return previous;
     }
 
@@ -694,6 +711,30 @@ class MedicationIntakeManager {
       schedule.administrationRoute,
       schedule.ester,
     );
+  }
+
+  Draw? drawOf(MedicationSchedule schedule, Decimal dose) {
+    if (schedule.administrationRoute != AdministrationRoute.injection ||
+        dose <= Decimal.zero) {
+      return null;
+    }
+    final vial = suggestMedicationItem(schedule: schedule);
+    return vial == null
+        ? null
+        : _supplyItemProvider.contentsOf(vial).draw(dose);
+  }
+
+  Set<DueDose> comingDosesOf(MedicationSchedule schedule) {
+    final regimen = _regimenOf(schedule);
+    final today = Date.today();
+    final doses = {
+      for (final (_, due)
+          in regimen.dosesBetween(today, today.add(const Duration(days: 365))))
+        (time: null, dose: due.dose, draw: due.draw),
+    };
+    if (doses.isNotEmpty) return doses;
+    final due = regimen.doseOn(today);
+    return {(time: null, dose: due.dose, draw: due.draw)};
   }
 
   List<ConsumableSupplyItem> suggestConsumableItems({

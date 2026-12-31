@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
@@ -67,6 +68,24 @@ class VialStep {
 }
 
 /// @agent claude-opus-5-6
+List<(CompoundPart, Rational)> partsOfDose(
+  Iterable<(VialHistory, Decimal)> sources,
+) {
+  final shares = <String, (CompoundPart, Rational)>{};
+  for (final (history, amount) in sources) {
+    for (final (part, share) in history.vial?.partsIn(
+          amount.toRational(),
+          totalDose: history.item.totalDose,
+        ) ??
+        const <(CompoundPart, Rational)>[]) {
+      final before = shares[part.normalizedCompound]?.$2 ?? Rational.zero;
+      shares[part.normalizedCompound] = (part, before + share);
+    }
+  }
+  return [...shares.values];
+}
+
+/// @agent claude-opus-5-6
 class VialHistory {
   final MedicationSupplyItem item;
   final Vial? vial;
@@ -101,6 +120,15 @@ class VialHistory {
         adjustments: adjustments ?? this.adjustments,
         doses: doses ?? this.doses,
       );
+
+  VialHistory withDose(int intakeId, VialDose? dose) => copyWith(doses: [
+        for (final it in doses)
+          if (it.intakeId != intakeId) it,
+        if (dose != null) dose,
+      ]);
+
+  VialStep? stepOf(int intakeId) =>
+      steps.where((step) => step.dose?.intakeId == intakeId).firstOrNull;
 
   VialHistory withLiquids(List<VialLiquid> liquids) {
     VialHistory next({required bool keepsStrengths}) {

@@ -132,6 +132,9 @@ class Vial {
         'syringe': syringe?.name,
       };
 
+  Vial withColumns(Map<String, Object?> columns) =>
+      Vial.fromMap({...toMap(), ...columns});
+
   Vial withStartStrength(Rational? strength, {bool? keepsStrengths}) =>
       Vial.fromMap({
         ...toMap(),

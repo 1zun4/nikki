@@ -396,6 +396,75 @@ void main() {
     });
   });
 
+  test('the amount in a volume, a vial by strength and volume', () {
+    final vial = VialContents.filled(_d('3'), strength: _d('0.4'));
+    expect(vial.amount, _d('1.2'));
+    expect(vial.volume.value, _f('3'));
+    expect(vial.amountIn(_f('1/2')), _d('0.2'));
+    expect(VialContents.powder(_d('1')).amountIn(_f('1')), isNull);
+    expect(VialContents.filled(_d('0'), strength: _d('5')).amount, _d('0'));
+  });
+
+  test('how much of the syringe a draw fills', () {
+    final vial = VialContents.ofStrength(_d('10'), _f('10/3'));
+    expect(vial.draw(_d('1')).partOf(SyringeSize.units30), 1);
+    expect(
+        vial.draw(_d('1'), syringe: SyringeSize.units30).doesNotFit, isEmpty);
+    expect(vial.draw(_d('2')).partOf(SyringeSize.units30), 1);
+    expect(vial.draw(_d('1')).partOf(SyringeSize.ml3), closeTo(0.1, 1e-9));
+  });
+
+  group('one dose exchanged', () {
+    VialDose dose(int intakeId, String amount) => VialDose(
+          id: intakeId,
+          intakeId: intakeId,
+          time: _day(intakeId),
+          amount: _d(amount),
+        );
+    final item = aMedicationSupplyItem(
+      totalDose: _d('10'),
+      usedDose: _d('0'),
+      dosePerUnit: _d('5'),
+    );
+    final history = VialHistory(
+      item,
+      vial: Vial(
+        id: 1,
+        stage: VialStage.inUse,
+        startStrength: _f('5'),
+        parts: [
+          CompoundPart(compound: 'A', amount: _d('8')),
+          CompoundPart(compound: 'B', amount: _d('2')),
+        ],
+      ),
+      doses: [dose(1, '2'), dose(2, '3')],
+      liquids: [
+        VialLiquid(id: 9, vialId: 1, volume: _f('0.4'), time: _day(3)),
+      ],
+    );
+
+    test('taken out, replaced and added', () {
+      expect(history.now.volume.value, _f('1.4'));
+      expect(history.withDose(1, null).now.amount, _d('7'));
+      expect(history.withDose(1, null).now.volume.value, _f('1.8'));
+      expect(history.withDose(1, dose(1, '1')).now.amount, _d('6'));
+      expect(history.withDose(5, dose(5, '1')).now.amount, _d('4'));
+      expect(history.stepOf(2)!.dose!.amount, _d('3'));
+      expect(history.stepOf(7), isNull);
+    });
+
+    test('parts of a dose from two vials', () {
+      expect(
+        [
+          for (final (part, share)
+              in partsOfDose([(history, _d('1')), (history, _d('0.5'))]))
+            (part.compound, share),
+        ],
+        [('A', _f('1.2')), ('B', _f('0.3'))],
+      );
+    });
+  });
+
   test('a vial keeps everything in its row', () {
     final vial = Vial(
       id: 1,

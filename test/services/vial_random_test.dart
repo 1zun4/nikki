@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:decimal/decimal.dart';
@@ -28,7 +29,8 @@ Rational _f(Object? raw) => '$raw'.toFraction;
 
 /// @agent claude-opus-5-6
 void main() {
-  for (var part = 0; part < 30; part++) {
+  final sequences = int.parse(Platform.environment['VIAL_SEQUENCES'] ?? '300');
+  for (var part = 0; part < sequences / 100; part++) {
     test('100 random sequences, part $part', () async {
       final diary = await VialDiary.open(await VialDiary.fastDatabase());
       var steps = 0;

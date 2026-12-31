@@ -5,6 +5,7 @@ import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/skipped_dose.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:sqflite/sqlite_api.dart';
 
@@ -16,6 +17,7 @@ class ScheduleStateProvider extends ChangeNotifier {
   Map<int, List<ScheduleChange>> _changes = {};
   Map<int, List<SkippedDose>> _skippedDoses = {};
   Map<int, bool> _extraDoses = {};
+  Map<int, SyringeSize> _syringes = {};
   bool _isLoading = true;
 
   ScheduleStateProvider({Database? db})
@@ -29,6 +31,8 @@ class ScheduleStateProvider extends ChangeNotifier {
   Future<Database> get database => _dbFuture;
 
   ScheduleState? stateOf(int scheduleId) => _states[scheduleId];
+
+  SyringeSize? syringeOf(int intakeId) => _syringes[intakeId];
 
   MealTiming? mealTimingOf(int scheduleId) => _states[scheduleId]?.mealTiming;
 
@@ -52,6 +56,7 @@ class ScheduleStateProvider extends ChangeNotifier {
     final changes = await _changesIn(db);
     final skippedDoses = await _skippedDosesIn(db);
     final extraDoses = await _extraDosesIn(db);
+    final syringes = await _syringesIn(db);
     _states
       ..clear()
       ..addAll({
@@ -60,6 +65,7 @@ class ScheduleStateProvider extends ChangeNotifier {
     _changes = changes.groupListsBy((change) => change.scheduleId);
     _skippedDoses = skippedDoses.groupListsBy((dose) => dose.scheduleId);
     _extraDoses = extraDoses;
+    _syringes = syringes;
     notifyListeners();
   }
 
@@ -94,9 +100,14 @@ class ScheduleStateProvider extends ChangeNotifier {
     await fetchStates();
   }
 
-  Future<void> setExtraDose(int intakeId, {required bool counts}) async {
+  Future<void> setExtraDose(int intakeId, {required bool counts}) =>
+      _setDetails(intakeId, {'extraDoseCounts': counts ? 1 : 0});
+
+  Future<void> setSyringe(int intakeId, SyringeSize? syringe) =>
+      _setDetails(intakeId, {'syringe': syringe?.name});
+
+  Future<void> _setDetails(int intakeId, Map<String, Object?> details) async {
     final db = await _dbFuture;
-    final details = {'extraDoseCounts': counts ? 1 : 0};
     await db.transaction((txn) async {
       final updated = await txn.update(
         'nikki_intake_details',
@@ -195,6 +206,16 @@ Future<List<SkippedDose>> _skippedDosesIn(
       ))
         SkippedDose.fromMap(row),
     ];
+
+/// @agent claude-opus-5-6
+Future<Map<int, SyringeSize>> _syringesIn(DatabaseExecutor db) async => {
+      for (final row in await db.query(
+        'nikki_intake_details',
+        where: 'syringe IS NOT NULL',
+      ))
+        if (SyringeSize.values.asNameMap()[row['syringe']] case final size?)
+          row['id'] as int: size,
+    };
 
 /// @agent claude-opus-5-6
 Future<Map<int, bool>> _extraDosesIn(DatabaseExecutor db) async => {
