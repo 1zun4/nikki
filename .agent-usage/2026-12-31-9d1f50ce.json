@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "fix: settings lost while notes are read",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 96, "cachedInput": 29781941, "cacheWrite": 89771, "output": 26813 },
+      "usd": 7.21
+    }
+  ]
+}
