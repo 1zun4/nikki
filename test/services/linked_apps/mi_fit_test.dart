@@ -298,6 +298,54 @@ void main() {
     ]);
   });
 
+  for (final isDeleted in [true, false]) {
+    test(
+        'a weigh-in with a ${isDeleted ? 'deleted' : 'corrected'} weight '
+        'stays whole when the phone travels', () async {
+      fake.weighIns = [
+        weighIn(DateTime(2026, 6, 2, 7), 74.4, {'fatRate': 20}),
+        weighIn(DateTime(2026, 5, 30, 7), 75),
+      ];
+      final tokens = await signedIn();
+      await sync(tokens);
+      final weight =
+          (await db.measurements()).values.firstWhere((m) => m.value == 74.4);
+      if (isDeleted) {
+        await db.measurementRepository.delete(weight.id);
+      } else {
+        await db.measurementRepository
+            .update(weight.copyWith(value: 70, source: 'manual'), weight.id);
+      }
+      await db.update('nikki_measurements', {'time': '2026-06-01T22:00:00.000'},
+          where: "time LIKE '2026-06-02%'");
+      await db.update('nikki_imported_rows', {'key': '2026-06-01'},
+          where: "key = '2026-06-02'");
+      await sync(tokens);
+      expect(await stored(), [
+        ('2026-05-30 07:00', 'weight', 75),
+        if (!isDeleted) ('2026-06-01 22:00', 'weight', 70),
+        ('2026-06-01 22:00', 'fat_pct', 20),
+      ]);
+    });
+  }
+
+  test('a weigh-in deleted as a whole stays away when the phone travels',
+      () async {
+    fake.weighIns = [
+      weighIn(DateTime(2026, 6, 2, 7), 74.4),
+      weighIn(DateTime(2026, 5, 30, 7), 75),
+    ];
+    final tokens = await signedIn();
+    await sync(tokens);
+    final weight =
+        (await db.measurements()).values.firstWhere((m) => m.value == 74.4);
+    await db.measurementRepository.delete(weight.id);
+    await db.update('nikki_imported_rows', {'key': '2026-06-01'},
+        where: "key = '2026-06-02'");
+    await sync(tokens);
+    expect(await stored(), [('2026-05-30 07:00', 'weight', 75)]);
+  });
+
   test('the values belong to the owner, whoever is selected', () async {
     await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
     selectedPerson = 7;

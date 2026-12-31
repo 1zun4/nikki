@@ -317,6 +317,63 @@ void main() {
           }));
 
   test(
+      'signing in again ends the sync that still runs',
+      () => at(() async {
+            final provider = await signedIn();
+            final miFit = provider.links.first;
+            fake
+              ..rejectTokens()
+              ..knowsXiaomiPass = false;
+            await provider.sync(miFit);
+            expect(miFit.needsSignIn, isTrue);
+            final reached = Completer<void>();
+            final goOn = Completer<void>();
+            fake.onRequest = (path) async {
+              if (!path.contains('weightRecords') || reached.isCompleted) {
+                return;
+              }
+              reached.complete();
+              await goOn.future;
+            };
+            final running = provider.sync(miFit);
+            await reached.future;
+            final again = signIn(provider, miFit, user: 'other@example.org');
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            goOn.complete();
+            await Future.wait([running, again]);
+            await provider.syncIfDue();
+            expect((miFit.user, miFit.problem), ('other@example.org', null));
+            expect(await secureStorage.read(key: 'mi_fit'),
+                isNot(contains('signedOut')));
+          }));
+
+  test(
+      'a sync of the previous account stores nothing after another sign-in',
+      () => at(() async {
+            final provider = await signedIn();
+            final miFit = provider.links.first;
+            fake.weighIns = [weighIn(DateTime(2026, 6, 3, 7), 99)];
+            final reached = Completer<void>();
+            final goOn = Completer<void>();
+            fake.onRequest = (path) async {
+              if (!path.contains('weightRecords') || reached.isCompleted) {
+                return;
+              }
+              reached.complete();
+              await goOn.future;
+            };
+            final running = provider.sync(miFit);
+            await reached.future;
+            final again = signIn(provider, miFit, user: 'other@example.org');
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            goOn.complete();
+            await running;
+            await again;
+            expect((await db.measurements()).values.map((m) => m.value),
+                isNot(contains(99)));
+          }));
+
+  test(
       'a sign-in nobody waits for any more is not kept',
       () => at(() async {
             final provider = open();
