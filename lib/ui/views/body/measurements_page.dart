@@ -139,7 +139,8 @@ class MeasurementsPage extends StatelessWidget {
                           TappableListTile(
                             title: m.kind.localizedName,
                             subtitle: [
-                              timeFormat.format(m.time),
+                              if (m.source != 'health_connect')
+                                timeFormat.format(m.time),
                               if (m.linkedApp case final app?) app,
                             ].join(' · '),
                             trailing: Text(

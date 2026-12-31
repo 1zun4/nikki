@@ -9,6 +9,7 @@ import 'package:mona/i18n/helpers/food_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/chart.dart';
+import 'package:mona/ui/views/body/day_values.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/titled_card.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
@@ -42,7 +43,9 @@ class _FoodValuesPageState extends State<FoodValuesPage> {
     final locale = context.intlLanguageTag;
     final report = context.watchFoodReport();
     final kinds = [
-      ...MeasurementKind.values.where((kind) => !kind.isBody),
+      ...MeasurementKind.values.where((kind) =>
+          !kind.isBody &&
+          !BodyValuesSection.charts.any((kinds) => kinds.contains(kind))),
     ];
     final names = {
       for (final kind in kinds) kind.dbName: kind.localizedName,

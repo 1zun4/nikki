@@ -27,7 +27,13 @@ enum MeasurementKind {
   fat('fat'),
   water('water'),
   steps('steps'),
-  activeEnergy('active_energy');
+  activeEnergy('active_energy'),
+  sleep('sleep'),
+  heartRate('heart_rate'),
+  restingHeartRate('resting_heart_rate'),
+  hrv('hrv'),
+  systolic('systolic'),
+  diastolic('diastolic');
 
   final String dbName;
 
@@ -49,11 +55,27 @@ enum MeasurementKind {
 
   bool get isBody => index <= neck.index;
 
+  bool get isVital => index >= sleep.index;
+
   String get dayTotalUnit => switch (this) {
         energy || energyGoal || activeEnergy => 'kcal',
         carbs || protein || fat => 'g',
         water => 'ml',
+        sleep => 'min',
+        heartRate || restingHeartRate => 'bpm',
+        hrv => 'ms',
+        systolic || diastolic => 'mmHg',
         _ => '',
+      };
+
+  double get highest => switch (this) {
+        sleep => 1440,
+        heartRate || restingHeartRate || systolic || diastolic => 500,
+        weight => 1000,
+        hrv => 2000,
+        energy || energyGoal || activeEnergy || water => 1e5,
+        steps => 1e6,
+        _ => 1e7,
       };
 
   bool get isMass =>
@@ -116,6 +138,7 @@ class Measurement {
   String? get linkedApp => switch (source) {
         'scale' => 'Mi Fit',
         'yazio' => 'YAZIO',
+        'health_connect' => 'Health Connect',
         _ => null,
       };
 
@@ -168,6 +191,22 @@ class Measurement {
         'source': source,
         'key': key,
       };
+
+  static final _kindName = RegExp(r'^[a-z][a-z0-9_]*$');
+
+  static Measurement? known(Map<String, Object?> map) =>
+      MeasurementKind.fromDbName(map['kind'] as String) == null
+          ? null
+          : Measurement.fromMap(map);
+
+  static Map<String, Object?> checked(Map<String, Object?> map) {
+    final kind = map['kind'] as String;
+    if (MeasurementKind.fromDbName(kind) != null || !_kindName.hasMatch(kind)) {
+      return Measurement.fromMap(map).toMap();
+    }
+    Measurement.fromMap({...map, 'kind': MeasurementKind.weight.dbName});
+    return map;
+  }
 
   factory Measurement.fromMap(Map<String, Object?> map) {
     final kindRaw = map['kind'] as String;

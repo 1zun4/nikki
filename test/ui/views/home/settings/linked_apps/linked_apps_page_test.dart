@@ -16,7 +16,7 @@ import 'package:mona/ui/views/home/settings/linked_apps/linked_apps_page.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
-class _App implements LinkedApp {
+class _App implements AccountApp {
   @override
   final String id;
   @override

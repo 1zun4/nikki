@@ -106,6 +106,12 @@ extension MeasurementKindL10n on MeasurementKind {
         MeasurementKind.water => t.water,
         MeasurementKind.steps => t.steps,
         MeasurementKind.activeEnergy => t.activeEnergy,
+        MeasurementKind.sleep => t.sleep,
+        MeasurementKind.heartRate => t.heartRate,
+        MeasurementKind.restingHeartRate => t.restingHeartRate,
+        MeasurementKind.hrv => t.hrv,
+        MeasurementKind.systolic => t.systolic,
+        MeasurementKind.diastolic => t.diastolic,
       };
 
   String? get landmarkHint => switch (this) {

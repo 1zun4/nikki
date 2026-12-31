@@ -110,14 +110,16 @@ FoodDay _foodDay(Date date, List<Measurement> rows, List<Meal> eaten) {
           (a.time ?? date.value).compareTo(b.time ?? date.value));
 
   final totals = <MeasurementKind, double>{};
+  final ranks = <MeasurementKind, int>{};
   for (final it in bestSourceOf(rows)) {
     if (it.value > 0 || _macros.contains(it.kind)) {
       totals.putIfAbsent(it.kind, () => it.value);
+      ranks[it.kind] = it.sourceRank;
     }
   }
   if (meals.isNotEmpty) {
     for (final (kind, column) in _fromMeals) {
-      if (totals.containsKey(kind)) continue;
+      if (ranks[kind] case final known? when known <= rank!) continue;
       final (:value, :without) = sumOf(meals, column);
       if (value != null && value > 0 && without == 0) totals[kind] = value;
     }

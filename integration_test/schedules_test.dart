@@ -54,7 +54,7 @@ void main() {
     await $(confirmDeleteButton).tap(); // confirm in the dialog
 
     await $(_emptyState).waitUntilVisible();
-    expect($('To Delete'), findsNothing);
+    await $.waitUntilGone($('To Delete'));
     expect($(_emptyState), findsOneWidget);
   });
 

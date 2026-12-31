@@ -12,7 +12,7 @@ class Repository<T> {
   final Future<Database> _dbFuture;
   final String tableName;
   final Map<String, Object?> Function(T) toMap;
-  final T Function(Map<String, Object?>) fromMap;
+  final T? Function(Map<String, Object?>) fromMap;
 
   Future<Database> get database => _dbFuture;
 
@@ -52,7 +52,10 @@ class Repository<T> {
   Future<List<T>> getAll() async {
     final db = await _dbFuture;
     final result = await db.query(tableName, where: visibleRows(tableName));
-    return result.map(fromMap).toList();
+    return [
+      for (final row in result)
+        if (fromMap(row) case final element?) element,
+    ];
   }
 
   Future<void> update(T element, int id, {Transaction? txn}) async {

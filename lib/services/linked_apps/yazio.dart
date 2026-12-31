@@ -26,7 +26,7 @@ const _movedKinds = [MeasurementKind.steps, MeasurementKind.activeEnergy];
 typedef EatenDay = ({List<Meal> meals, double? water});
 
 /// @agent claude-opus-5-6
-class Yazio implements LinkedApp {
+class Yazio implements AccountApp {
   static final _printable = RegExp(r'^[\x21-\x7E]{1,4096}$');
 
   static const _collections = [

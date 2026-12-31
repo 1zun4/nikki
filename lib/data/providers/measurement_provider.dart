@@ -77,6 +77,6 @@ class MeasurementProvider extends ChangeNotifier {
   static final _measurementRepository = Repository<Measurement>(
     tableName: 'nikki_measurements',
     toMap: (m) => m.toMap(),
-    fromMap: Measurement.fromMap,
+    fromMap: Measurement.known,
   );
 }

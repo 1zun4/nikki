@@ -13,6 +13,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/body_page.dart';
 import 'package:mona/ui/views/body/body_settings_page.dart';
 import 'package:mona/ui/views/body/measurements_page.dart';
+import 'package:mona/ui/views/body/new_day_values_page.dart';
 import 'package:mona/ui/views/body/new_tape_page.dart';
 import 'package:mona/ui/views/body/new_weight_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
@@ -174,8 +175,9 @@ void _showAddBodySheet(BuildContext context) {
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     builder: (sheetContext) => SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: pagePadding.copyWith(bottom: 24),
         child: M3ESegmentedColumn(
           padding: EdgeInsets.zero,
@@ -208,6 +210,22 @@ void _showAddBodySheet(BuildContext context) {
                   MaterialPageRoute<void>(
                     fullscreenDialog: true,
                     builder: (_) => const NewTapePage(),
+                  ),
+                );
+              },
+            ),
+            TappableListTile(
+              key: const ValueKey('addDayValuesOption'),
+              leading: const Icon(Symbols.monitor_heart_rounded),
+              title: t.dayValuesOfDay,
+              subtitle: t.dayValuesSubtitle,
+              trailing: const Icon(Symbols.chevron_right_rounded),
+              onTap: () {
+                Navigator.of(sheetContext).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    fullscreenDialog: true,
+                    builder: (_) => const NewDayValuesPage(),
                   ),
                 );
               },

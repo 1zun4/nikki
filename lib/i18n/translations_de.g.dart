@@ -1799,13 +1799,12 @@ class TranslationsDe extends Translations
   @override
   String get nutrients => 'Nährstoffe';
   @override
-  String get linkedApps => 'Mi Fit und YAZIO';
+  String get linkedApps => 'Verknüpfte Apps';
   @override
-  String get linkedAppsDescription =>
-      'Wiegungen, Mahlzeiten, Wasser und Schritte';
+  String get linkedAppsDescription => 'Mi Fit, YAZIO und Health Connect';
   @override
   String get linkedAppsUnofficial =>
-      'Keine der beiden Apps bietet diesen Zugang offiziell an. Er kann jederzeit ausfallen, dein Tagebuch bleibt dann, wie es ist.';
+      'Mi Fit und YAZIO bieten diesen Zugang nicht offiziell an. Er kann jederzeit ausfallen, dein Tagebuch bleibt dann, wie es ist.';
   @override
   String get miFitDescription =>
       'Gewicht und Körperwerte von deiner Xiaomi-Waage';
@@ -2130,6 +2129,130 @@ class TranslationsDe extends Translations
   String get summaryLastWeeks => 'Letzte Wochen';
   @override
   String get energyChartHint => 'Jeder Punkt umfasst die 28 Tage davor';
+  @override
+  String get sleep => 'Schlaf';
+  @override
+  String get heartRate => 'Puls';
+  @override
+  String get restingHeartRate => 'Ruhepuls';
+  @override
+  String get hrv => 'Herzfrequenzvariabilität';
+  @override
+  String get bloodPressure => 'Blutdruck';
+  @override
+  String get systolic => 'Systolisch';
+  @override
+  String get diastolic => 'Diastolisch';
+  @override
+  String hoursAndMinutes({required Object hours, required Object minutes}) =>
+      '${hours} Std. ${minutes} Min.';
+  @override
+  String get healthConnectDescription =>
+      'Schlaf, Puls, Blutdruck, Schritte und mehr aus anderen Apps auf diesem Handy';
+  @override
+  String get healthConnectChoose => 'Werte wählen';
+  @override
+  String get healthConnectChooseHint =>
+      'Nikki liest nur, nur was du ankreuzt, und schickt es niemandem. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.';
+  @override
+  String get healthConnectAllow => 'Erlauben und lesen';
+  @override
+  String get healthConnectOpen => 'Health Connect öffnen';
+  @override
+  String get healthConnectOpenHint =>
+      'Dort siehst und änderst du, was jede App lesen darf';
+  @override
+  String get healthConnectMissing =>
+      'Health Connect läuft auf diesem Handy nicht.';
+  @override
+  String get healthConnectOutdated =>
+      'Health Connect fehlt oder ist zu alt. Installiere oder aktualisiere es und komm dann zurück.';
+  @override
+  String get healthConnectInstall => 'Health Connect holen';
+  @override
+  String get healthConnectNothingAllowed =>
+      'Es wurde nichts erlaubt. Wenn Health Connect nicht mehr fragt, erlaube es dort selbst.';
+  @override
+  String get healthConnectInterrupted =>
+      'Das Lesen brach ab, weil Nikki geschlossen wurde. Es geht weiter, wenn Nikki offen ist.';
+  @override
+  String get healthConnectHistory => 'Alles von früher';
+  @override
+  String get healthConnectHistoryHint =>
+      'Ohne das gibt Health Connect nur die letzten 30 Tage heraus';
+  @override
+  String get healthNotAllowed => 'Im Moment nicht erlaubt';
+  @override
+  String get healthSleepDescription =>
+      'Wie lange du geschlafen hast, am Tag des Aufwachens';
+  @override
+  String get healthAverageDescription => 'Der Durchschnitt jedes Tages';
+  @override
+  String get healthHrvDescription => 'RMSSD, der Durchschnitt jedes Tages';
+  @override
+  String get healthBloodPressureDescription =>
+      'Beide Werte, der Durchschnitt jedes Tages';
+  @override
+  String get healthStepsDescription => 'Die Summe jedes Tages';
+  @override
+  String get healthActiveEnergyDescription =>
+      'Was Health Connect als durch Bewegung verbraucht zählt';
+  @override
+  String get healthWeightDescription => 'Der Durchschnitt jedes Tages';
+  @override
+  String get healthFoodDescription =>
+      'Energie, Kohlenhydrate, Eiweiß und Fett jedes Tages, nicht die einzelnen Mahlzeiten';
+  @override
+  String get healthWaterDescription => 'Was du jeden Tag getrunken hast';
+  @override
+  String appNotAllowed({required Object app}) =>
+      '${app} lässt Nikki nicht mehr lesen. Erlaube es wieder. Dein Tagebuch bleibt, wie es ist.';
+  @override
+  String get disconnect => 'Trennen';
+  @override
+  String disconnectApp({required Object app}) => '${app} trennen?';
+  @override
+  String get disconnectFailed =>
+      'Das Trennen hat nicht geklappt. Versuch es noch einmal.';
+  @override
+  String get dayValues => 'Werte';
+  @override
+  String get dayValuesOfDay => 'Werte eines Tages';
+  @override
+  String get dayValuesSubtitle =>
+      'Schlaf, Puls, Blutdruck, Schritte, Essen und mehr';
+  @override
+  String get dayValuesHint =>
+      'Was du hier einträgst, zählt statt der Werte aus Apps, und kein Abgleich ändert es. Leere ein Feld, um den Wert zu löschen.';
+  @override
+  String get dayValuesEmpty =>
+      'Noch keine Werte. Tippe auf +, um welche einzutragen, oder verbinde Health Connect in den Einstellungen.';
+  @override
+  String get sleepHours => 'Schlaf, Stunden';
+  @override
+  String get sleepMinutes => 'Schlaf, Minuten';
+  @override
+  String valueTooHigh({required Object highest}) => 'Höchstens ${highest}';
+  @override
+  String lastOn({required Object date}) => 'Zuletzt am ${date}';
+  @override
+  String get healthConnectReasons =>
+      'Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect.';
+  @override
+  String appNeedsRestart({required Object app}) =>
+      '${app} nimmt die Erlaubnis erst zurück, wenn Nikki geschlossen war. Schließ Nikki ganz, öffne es wieder und verbinde dann.';
+  @override
+  String get valueFromMeals =>
+      'Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.';
+  @override
+  String get deleteDayValues => 'Diese Werte löschen?';
+  @override
+  String get deleteDayValuesHint =>
+      'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.';
+  @override
+  String get typedByHand => 'von dir eingetragen';
+  @override
+  String get importedValue => 'importiert';
   @override
   String get addSymptom => 'Symptom hinzufügen';
   @override
@@ -3795,11 +3918,10 @@ extension on TranslationsDe {
           'meals' => 'Mahlzeiten',
           'meal' => 'Mahlzeit',
           'nutrients' => 'Nährstoffe',
-          'linkedApps' => 'Mi Fit und YAZIO',
-          'linkedAppsDescription' =>
-            'Wiegungen, Mahlzeiten, Wasser und Schritte',
+          'linkedApps' => 'Verknüpfte Apps',
+          'linkedAppsDescription' => 'Mi Fit, YAZIO und Health Connect',
           'linkedAppsUnofficial' =>
-            'Keine der beiden Apps bietet diesen Zugang offiziell an. Er kann jederzeit ausfallen, dein Tagebuch bleibt dann, wie es ist.',
+            'Mi Fit und YAZIO bieten diesen Zugang nicht offiziell an. Er kann jederzeit ausfallen, dein Tagebuch bleibt dann, wie es ist.',
           'miFitDescription' =>
             'Gewicht und Körperwerte von deiner Xiaomi-Waage',
           'yazioDescription' =>
@@ -3993,6 +4115,81 @@ extension on TranslationsDe {
               'Trend ${value}, ${change} in 30 Tagen',
           'summaryLastWeeks' => 'Letzte Wochen',
           'energyChartHint' => 'Jeder Punkt umfasst die 28 Tage davor',
+          'sleep' => 'Schlaf',
+          'heartRate' => 'Puls',
+          'restingHeartRate' => 'Ruhepuls',
+          'hrv' => 'Herzfrequenzvariabilität',
+          'bloodPressure' => 'Blutdruck',
+          'systolic' => 'Systolisch',
+          'diastolic' => 'Diastolisch',
+          'hoursAndMinutes' => (
+                  {required Object hours, required Object minutes}) =>
+              '${hours} Std. ${minutes} Min.',
+          'healthConnectDescription' =>
+            'Schlaf, Puls, Blutdruck, Schritte und mehr aus anderen Apps auf diesem Handy',
+          'healthConnectChoose' => 'Werte wählen',
+          'healthConnectChooseHint' =>
+            'Nikki liest nur, nur was du ankreuzt, und schickt es niemandem. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.',
+          'healthConnectAllow' => 'Erlauben und lesen',
+          'healthConnectOpen' => 'Health Connect öffnen',
+          'healthConnectOpenHint' =>
+            'Dort siehst und änderst du, was jede App lesen darf',
+          'healthConnectMissing' =>
+            'Health Connect läuft auf diesem Handy nicht.',
+          'healthConnectOutdated' =>
+            'Health Connect fehlt oder ist zu alt. Installiere oder aktualisiere es und komm dann zurück.',
+          'healthConnectInstall' => 'Health Connect holen',
+          'healthConnectNothingAllowed' =>
+            'Es wurde nichts erlaubt. Wenn Health Connect nicht mehr fragt, erlaube es dort selbst.',
+          'healthConnectInterrupted' =>
+            'Das Lesen brach ab, weil Nikki geschlossen wurde. Es geht weiter, wenn Nikki offen ist.',
+          'healthConnectHistory' => 'Alles von früher',
+          'healthConnectHistoryHint' =>
+            'Ohne das gibt Health Connect nur die letzten 30 Tage heraus',
+          'healthNotAllowed' => 'Im Moment nicht erlaubt',
+          'healthSleepDescription' =>
+            'Wie lange du geschlafen hast, am Tag des Aufwachens',
+          'healthAverageDescription' => 'Der Durchschnitt jedes Tages',
+          'healthHrvDescription' => 'RMSSD, der Durchschnitt jedes Tages',
+          'healthBloodPressureDescription' =>
+            'Beide Werte, der Durchschnitt jedes Tages',
+          'healthStepsDescription' => 'Die Summe jedes Tages',
+          'healthActiveEnergyDescription' =>
+            'Was Health Connect als durch Bewegung verbraucht zählt',
+          'healthWeightDescription' => 'Der Durchschnitt jedes Tages',
+          'healthFoodDescription' =>
+            'Energie, Kohlenhydrate, Eiweiß und Fett jedes Tages, nicht die einzelnen Mahlzeiten',
+          'healthWaterDescription' => 'Was du jeden Tag getrunken hast',
+          'appNotAllowed' => ({required Object app}) =>
+              '${app} lässt Nikki nicht mehr lesen. Erlaube es wieder. Dein Tagebuch bleibt, wie es ist.',
+          'disconnect' => 'Trennen',
+          'disconnectApp' => ({required Object app}) => '${app} trennen?',
+          'disconnectFailed' =>
+            'Das Trennen hat nicht geklappt. Versuch es noch einmal.',
+          'dayValues' => 'Werte',
+          'dayValuesOfDay' => 'Werte eines Tages',
+          'dayValuesSubtitle' =>
+            'Schlaf, Puls, Blutdruck, Schritte, Essen und mehr',
+          'dayValuesHint' =>
+            'Was du hier einträgst, zählt statt der Werte aus Apps, und kein Abgleich ändert es. Leere ein Feld, um den Wert zu löschen.',
+          'dayValuesEmpty' =>
+            'Noch keine Werte. Tippe auf +, um welche einzutragen, oder verbinde Health Connect in den Einstellungen.',
+          'sleepHours' => 'Schlaf, Stunden',
+          'sleepMinutes' => 'Schlaf, Minuten',
+          'valueTooHigh' => ({required Object highest}) =>
+              'Höchstens ${highest}',
+          'lastOn' => ({required Object date}) => 'Zuletzt am ${date}',
+          'healthConnectReasons' =>
+            'Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect.',
+          'appNeedsRestart' => ({required Object app}) =>
+              '${app} nimmt die Erlaubnis erst zurück, wenn Nikki geschlossen war. Schließ Nikki ganz, öffne es wieder und verbinde dann.',
+          'valueFromMeals' =>
+            'Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.',
+          'deleteDayValues' => 'Diese Werte löschen?',
+          'deleteDayValuesHint' =>
+            'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.',
+          'typedByHand' => 'von dir eingetragen',
+          'importedValue' => 'importiert',
           'addSymptom' => 'Symptom hinzufügen',
           'editSymptom' => 'Symptom bearbeiten',
           'edit' => 'Bearbeiten',
@@ -4042,6 +4239,9 @@ extension on TranslationsDe {
           'symptomColumnImpact' => 'Wie sehr',
           'symptomColumnCompound' => 'Deine Vermutung',
           'symptomNausea' => 'Übelkeit',
+          _ => null,
+        } ??
+        switch (path) {
           'symptomVomiting' => 'Erbrechen',
           'symptomDiarrhea' => 'Durchfall',
           'symptomConstipation' => 'Verstopfung',
@@ -4106,9 +4306,6 @@ extension on TranslationsDe {
           'forecastStageWeight' => ({required Object weight}) =>
               'etwa ${weight}',
           'forecastPlanIntake' => 'Essen in kcal am Tag',
-          _ => null,
-        } ??
-        switch (path) {
           'forecastPlanIntakeHint' => ({required Object kcal}) =>
               'Bisher im Schnitt: ${kcal}',
           'forecastPlanActivity' => 'Mehr Bewegung',

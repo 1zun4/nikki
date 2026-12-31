@@ -152,5 +152,6 @@ dependencies {
     // Patrol E2E: test orchestrator enables clearPackageData between tests.
     androidTestUtil("androidx.test:orchestrator:1.5.1")
     implementation "androidx.glance:glance-appwidget:1.1.1"
+    implementation "androidx.health.connect:connect-client:1.1.0"
     testImplementation "junit:junit:4.13.2"
 }
