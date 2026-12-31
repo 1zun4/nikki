@@ -36,6 +36,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/home_page.dart';
+import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/symptoms/edit_symptom_page.dart';
 import 'package:mona/ui/views/symptoms/symptom_page.dart';
 import 'package:mona/ui/views/symptoms/symptoms_page.dart';
@@ -429,6 +430,11 @@ void main() {
         ],
         hasLength(3),
       );
+      await tester.tap(find.byKey(const ValueKey('estradiolOfDay')).first);
+      await tester.pumpAndSettle();
+      expect(find.byType(CurveNote), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 
       await tapKey(tester, 'editSymptom');
