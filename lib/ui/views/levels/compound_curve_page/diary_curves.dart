@@ -45,9 +45,13 @@ mixin DiaryCurves<T extends StatefulWidget> on State<T> {
 
   String titleOf(CompoundCurve curve) {
     final name = curve.molecule.localizedName;
-    final hasOtherRoute = curves.any(
-        (it) => it.key != curve.key && it.key.compound == curve.key.compound);
-    return hasOtherRoute ? '$name (${curve.route.localizedName})' : name;
+    final same = curves.where((it) => it.key.compound == curve.key.compound);
+    final details = [
+      if (same.any((it) => it.route != curve.route)) curve.route.localizedName,
+      if (same.any((it) => it.key.unit != curve.key.unit))
+        curve.molecule.localizedUnitOfLeft,
+    ];
+    return details.isEmpty ? name : '$name (${details.join(', ')})';
   }
 }
 
