@@ -102,6 +102,20 @@ class FittingText extends StatelessWidget {
 }
 
 /// @agent claude-opus-5-6
+class FittedTitle extends StatelessWidget {
+  final String text;
+
+  const FittedTitle(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(text),
+      );
+}
+
+/// @agent claude-opus-5-6
 class ProblemText extends StatelessWidget {
   final String text;
 

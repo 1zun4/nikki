@@ -42,7 +42,7 @@ class _HalfLifeCalculatorPageState extends State<HalfLifeCalculatorPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(t.halfLifeCalculator)),
+        appBar: AppBar(title: FittedTitle(t.halfLifeCalculator)),
         body: SafeArea(
           child: DismissKeyboardSingleChildScrollView(
             padding: pagePadding,
