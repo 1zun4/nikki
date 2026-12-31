@@ -18,8 +18,13 @@ class PhotoPage extends StatelessWidget {
           child: InteractiveViewer(
             maxScale: 8,
             child: Center(
-              child: Image.file(
-                photo,
+              child: Image(
+                image: ResizeImage(
+                  FileImage(photo),
+                  width: 4096,
+                  height: 4096,
+                  policy: ResizeImagePolicy.fit,
+                ),
                 semanticLabel: name,
                 errorBuilder: (_, __, ___) => Padding(
                   padding: const EdgeInsets.all(24),
