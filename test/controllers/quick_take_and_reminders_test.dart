@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:clock/clock.dart';
@@ -37,6 +38,8 @@ import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/services/repository.dart';
 import 'package:mona/util/ids.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+import 'package:shared_preferences_platform_interface/types.dart';
 import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -436,6 +439,27 @@ void main() {
       expect(fallDt.hour, 3);
       expect(fallDt.minute, 30);
       expect(fallDt.toDate, fallDate);
+    });
+
+    test('reading notes keeps what is saved at the same moment', () async {
+      SharedPreferences.resetStatic();
+      final slow = _SlowStore();
+      final previous = SharedPreferencesStorePlatform.instance;
+      SharedPreferencesStorePlatform.instance = slow;
+      addTearDown(() {
+        SharedPreferencesStorePlatform.instance = previous;
+        SharedPreferences.resetStatic();
+      });
+      final prefs = await SharedPreferences.getInstance();
+      slow.gate = Completer();
+
+      final reading = const SharedPreferencesNoteStore().readAll();
+      await pumpEventQueue();
+      await prefs.setString('daily_backup_folder_name', 'Nikki');
+      slow.gate!.complete();
+      await reading;
+
+      expect(prefs.getString('daily_backup_folder_name'), 'Nikki');
     });
 
     test('SharedPreferencesNoteStore writes, reloads and removes notes',
@@ -1128,4 +1152,27 @@ void main() {
       expect(saved['hrt_intake_count'], '1');
     });
   });
+}
+
+/// @agent claude-opus-5-6
+class _SlowStore extends InMemorySharedPreferencesStore {
+  _SlowStore() : super.empty();
+
+  Completer<void>? gate;
+
+  @override
+  Future<Map<String, Object>> getAllWithParameters(
+    GetAllParameters parameters,
+  ) async {
+    final before = await super.getAllWithParameters(parameters);
+    await gate?.future;
+    return before;
+  }
+
+  @override
+  Future<Map<String, Object>> getAll() async {
+    final before = await super.getAll();
+    await gate?.future;
+    return before;
+  }
 }

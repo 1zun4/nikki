@@ -61,6 +61,7 @@ dependencies:
   timezone: ^0.11.0
   flutter_timezone: ^5.0.1
   shared_preferences: ^2.5.4
+  shared_preferences_platform_interface: ^2.4.1
   material_symbols_icons: ^4.2960.0
   flutter_launcher_icons: ^0.14.4
   permission_handler: ^12.0.1

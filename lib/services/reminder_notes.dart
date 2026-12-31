@@ -29,6 +29,8 @@ import 'package:mona/services/db/owners.dart';
 import 'package:mona/util/ids.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+import 'package:shared_preferences_platform_interface/types.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 const justTakenActionId = 'nikki_just_taken';
@@ -145,6 +147,7 @@ abstract class ReminderNoteStore {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class SharedPreferencesNoteStore implements ReminderNoteStore {
   const SharedPreferencesNoteStore();
 
@@ -156,12 +159,16 @@ class SharedPreferencesNoteStore implements ReminderNoteStore {
 
   @override
   Future<Map<String, String>> readAll() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.reload();
+    const store = 'flutter.';
+    final notes =
+        await SharedPreferencesStorePlatform.instance.getAllWithParameters(
+      GetAllParameters(
+        filter: PreferencesFilter(prefix: '$store$reminderNotePrefix'),
+      ),
+    );
     return {
-      for (final key in prefs.getKeys())
-        if (key.startsWith(reminderNotePrefix))
-          if (prefs.getString(key) case final value?) key: value,
+      for (final MapEntry(:key, :value) in notes.entries)
+        if (value is String) key.substring(store.length): value,
     };
   }
 
