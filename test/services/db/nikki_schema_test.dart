@@ -1,7 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/services/compound_store.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
 import 'package:mona/services/db/nikki_schema.dart';
@@ -76,6 +80,8 @@ void main() {
         'nikki_imported_rows',
         'nikki_supply_adjustments',
         'nikki_measurements',
+        'nikki_compounds',
+        'nikki_schedule_states',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -130,6 +136,23 @@ void main() {
         'unit': 'kg',
         'source': 'manual',
         'key': null,
+      });
+      await db.insert('nikki_compounds', {
+        'id': 5,
+        'name': 'CustomMed',
+        'normalizedName': 'custommed',
+        'moleculeName': 'CustomMed',
+        'synonyms': '["CM"]',
+        'unit': 'mg',
+        'displayUnit': 'mg',
+        'parts': '[]',
+        'halfLifeHours': null,
+        'notes': null,
+        'rateUnit': null,
+      });
+      await db.insert('nikki_schedule_states', {
+        'id': pills,
+        'mealTiming': 'withMeal',
       });
       Future<Map<String, Object?>> own() async => (await db.dump())
         ..removeWhere((table, _) => !table.startsWith('nikki_'));
@@ -205,6 +228,20 @@ void main() {
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
       {'foreign_keys': 1},
     ]);
+  });
+
+  test('a deleted schedule takes its meal timing with it', () async {
+    final db = await AppDatabase.getInstance().database;
+    final schedule =
+        rowsOf(monaBackup(currentDatabaseVersion), 'medication_schedules')
+            .first;
+    await db.insert('medication_schedules', schedule);
+    await db.insert('nikki_schedule_states',
+        {'id': schedule['id'], 'mealTiming': 'withMeal'});
+
+    await db.delete('medication_schedules');
+
+    expect(await db.query('nikki_schedule_states'), isEmpty);
   });
 
   test('upgrade to v26 uses logical_day_start_minutes from preferences',
@@ -307,5 +344,57 @@ void main() {
         .query('medication_intakes', where: 'id = ?', whereArgs: [firstDose]);
 
     expect(rows.single['scheduledDate'], '2026-01-04T00:00:00.000Z');
+  });
+
+  test('update_test SQL files seed every column and parse cleanly', () async {
+    final db = await emptyDatabase();
+    await applyNikkiSteps(db);
+    await db.execute('PRAGMA foreign_keys = ON');
+
+    for (final file in [
+      'scripts/update_test/medication_schedules.sql',
+      'scripts/update_test/nikki_compounds.sql',
+      'scripts/update_test/nikki_schedule_states.sql',
+    ]) {
+      for (final line in File(file).readAsLinesSync()) {
+        if (line.trim().isNotEmpty) await db.execute(line);
+      }
+    }
+
+    for (final table in ['nikki_compounds', 'nikki_schedule_states']) {
+      final info = await db.rawQuery("PRAGMA table_info('$table')");
+      final rows = await db.query(table);
+      expect(rows, isNotEmpty, reason: table);
+      for (final col in info) {
+        final name = col['name'] as String;
+        expect(
+          rows.any((row) => row[name] != null),
+          isTrue,
+          reason: '$table.$name never filled',
+        );
+      }
+    }
+
+    final store = CompoundStore(db);
+    await store.load();
+    expect(store.byKey('daily a-z')?.parts, hasLength(2));
+    expect(store.byKey('vitamin d3')?.displayUnit, DoseUnit.iu);
+
+    final states = ScheduleStateProvider(db: db);
+    await states.fetchStates();
+    expect(states.mealTimingOf(56), MealTiming.withMeal);
+    expect(states.mealTimingOf(582), MealTiming.afterMeal);
+    expect(states.mealTimingOf(725), MealTiming.beforeMeal);
+    expect(states.mealTimingOf(794), MealTiming.independent);
+
+    await db.delete('medication_schedules', where: 'id = ?', whereArgs: [56]);
+    final remainingStates = await db.query(
+      'nikki_schedule_states',
+      where: 'id = ?',
+      whereArgs: [56],
+    );
+    expect(remainingStates, isEmpty);
+    states.pruneMissing({582, 725, 794});
+    expect(states.mealTimingOf(56), isNull);
   });
 }

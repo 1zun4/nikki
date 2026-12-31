@@ -12,6 +12,10 @@
       "alongside": [
         "potassium"
       ],
+      "label": {
+        "en": "Potassium and spironolactone",
+        "de": "Kalium und Spironolacton"
+      },
       "text": {
         "en": "Spironolactone can raise the potassium in the blood too much (hyperkalemia). Potassium supplements and salt substitutes with potassium increase this risk.",
         "de": "Spironolacton kann das Kalium im Blut zu stark erhöhen (Hyperkaliämie). Kaliumpräparate und Salzersatz mit Kalium erhöhen dieses Risiko."
@@ -32,6 +36,10 @@
       "compounds": [
         "potassium"
       ],
+      "label": {
+        "en": "Potassium and meals",
+        "de": "Kalium und Mahlzeiten"
+      },
       "text": {
         "en": "The US label of a prescription potassium chloride solution says that it can irritate the stomach and bowels, and that more water and taking it with meals can reduce this.",
         "de": "Die US-Fachinformation einer verschreibungspflichtigen Kaliumchlorid-Lösung sagt, dass sie Magen und Darm reizen kann und dass mehr Wasser und die Einnahme zu den Mahlzeiten das verringern können."

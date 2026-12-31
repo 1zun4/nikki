@@ -3,17 +3,51 @@ import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 extension Diary on BuildContext {
-  Future<void> reloadDiary() => Future.wait([
-        read<SupplyItemProvider>().fetchItems(),
-        read<BloodTestProvider>().fetchBloodTests(),
-        read<MedicationScheduleProvider>().fetchSchedules(),
-        read<MedicationIntakeProvider>().fetchIntakes(),
-        read<MeasurementProvider>().fetchMeasurements(),
+  Future<void> reloadDiary({Future<void> Function()? after}) async {
+    final notes = readOrNull<ReminderNotesState>();
+    final supplies = read<SupplyItemProvider>();
+    final bloodTests = read<BloodTestProvider>();
+    final schedules = read<MedicationScheduleProvider>();
+    final states = readOrNull<ScheduleStateProvider>();
+    final measurements = read<MeasurementProvider>();
+    final intakes = read<MedicationIntakeProvider>();
+    notes?.hold();
+    try {
+      await after?.call();
+      await Future.wait([
+        supplies.fetchItems(),
+        bloodTests.fetchBloodTests(),
+        schedules.fetchSchedules(),
+        if (states != null) states.fetchStates(),
+        intakes.fetchIntakes(),
+        measurements.fetchMeasurements(),
       ]);
+    } finally {
+      await notes?.release();
+    }
+  }
+
+  T? watchOrNull<T>() {
+    try {
+      return Provider.of<T>(this);
+    } on ProviderNotFoundException {
+      return null;
+    }
+  }
+
+  T? readOrNull<T>() {
+    try {
+      return Provider.of<T>(this, listen: false);
+    } on ProviderNotFoundException {
+      return null;
+    }
+  }
 }

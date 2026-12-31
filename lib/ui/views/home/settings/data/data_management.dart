@@ -92,10 +92,11 @@ class _DataManagementState extends State<DataManagement> {
         ),
       );
       try {
-        await _backups.restore(backup);
-        if (!mounted) return;
-        context.read<LocaleProvider>().reload();
-        await context.reloadDiary();
+        final locale = context.read<LocaleProvider>();
+        await context.reloadDiary(after: () async {
+          await _backups.restore(backup);
+          locale.reload();
+        });
       } finally {
         if (mounted) Navigator.of(context, rootNavigator: true).pop();
       }

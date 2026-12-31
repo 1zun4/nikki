@@ -9,6 +9,10 @@
       "compounds": [
         "vitamin c"
       ],
+      "label": {
+        "en": "Vitamin C single dose",
+        "de": "Vitamin C Einzeldosis"
+      },
       "text": {
         "en": "A single dose of 200 mg of vitamin C was absorbed completely. From 500 mg on, a smaller share was absorbed, and what was absorbed was excreted.",
         "de": "Eine Einzeldosis von 200 mg Vitamin C wurde vollständig aufgenommen. Ab 500 mg wurde ein kleinerer Anteil aufgenommen, und das Aufgenommene wurde ausgeschieden."

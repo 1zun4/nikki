@@ -6,6 +6,8 @@ const Map<String, List<String>> nikkiSteps = {
   'imported rows': [_createImportedRows],
   'supply adjustments': [_createSupplyAdjustments],
   'measurements': [_createMeasurements, _createMeasurementsIndex],
+  'compounds': [_createCompounds],
+  'schedule states': [_createScheduleStates],
   'meals': [_createFoods, _createMeals, _createMealsIndex],
 };
 
@@ -80,6 +82,30 @@ const _createMeasurements = '''
 const _createMeasurementsIndex = '''
     CREATE INDEX nikki_measurements_kind_time
     ON nikki_measurements(kind, time)
+    ''';
+
+const _createCompounds = '''
+    CREATE TABLE nikki_compounds(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      normalizedName TEXT NOT NULL UNIQUE,
+      moleculeName TEXT,
+      synonyms TEXT NOT NULL,
+      unit TEXT NOT NULL,
+      displayUnit TEXT,
+      parts TEXT NOT NULL,
+      halfLifeHours TEXT,
+      notes TEXT,
+      rateUnit TEXT
+    )
+    ''';
+
+const _createScheduleStates = '''
+    CREATE TABLE nikki_schedule_states(
+      id INTEGER PRIMARY KEY,
+      mealTiming TEXT,
+      FOREIGN KEY (id) REFERENCES medication_schedules(id) ON DELETE CASCADE
+    )
     ''';
 
 const _createFoods = '''

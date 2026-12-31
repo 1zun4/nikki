@@ -10,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/ester.dart';
-import 'package:mona/data/model/molecule.dart';
 import 'package:patrol/patrol.dart';
 
 import 'support/helpers.dart';
@@ -35,7 +34,6 @@ const _editIntake = 'Edit intake';
 const _schedulesTile = 'Schedules';
 const _nameLabel = 'Name';
 const _amountLabel = 'Amount';
-const _moleculeEstradiol = 'Estradiol';
 const _routeOral = 'Oral';
 const _routeInjection = 'Injection';
 const _esterEnanthate = 'Enanthate';
@@ -156,8 +154,7 @@ Future<void> _seedSchedule(
 
   await $(Symbols.add_rounded).tap(); // FAB: "Add a schedule"
   await $(TextField).containing(_nameLabel).enterText(name);
-  await $(DropdownButtonFormField<Molecule>).tap();
-  await $(_moleculeEstradiol).tap();
+  await $.pickCompound('Estradiol');
   await $(DropdownButtonFormField<AdministrationRoute>).tap();
   await $(_routeOral).tap();
   await $(TextField)
@@ -188,8 +185,7 @@ Future<void> _seedInjectionSchedule(
 
   await $(Symbols.add_rounded).tap(); // FAB: "Add a schedule"
   await $(TextField).containing(_nameLabel).enterText(name);
-  await $(DropdownButtonFormField<Molecule>).tap();
-  await $(_moleculeEstradiol).tap();
+  await $.pickCompound('Estradiol');
   await $(DropdownButtonFormField<AdministrationRoute>).tap();
   await $(_routeInjection).tap();
   await $(DropdownButtonFormField<Ester>).tap(); // injection-only field

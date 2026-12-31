@@ -25,12 +25,14 @@ import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -66,6 +68,8 @@ void main() async {
         ChangeNotifierProvider(
             create: (_) =>
                 MedicationScheduleProvider(preferences: preferencesService)),
+        ChangeNotifierProvider(create: (_) => ScheduleStateProvider()),
+        ChangeNotifierProvider(create: (_) => ReminderNotesState()),
         ChangeNotifierProvider(
             create: (context) =>
                 IntakeTimeProvider(context.read<MedicationScheduleProvider>())),

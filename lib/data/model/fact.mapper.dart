@@ -45,6 +45,10 @@ class FactAspectMapper extends EnumMapper<FactAspect> {
         return FactAspect.sideEffects;
       case r'warnings':
         return FactAspect.warnings;
+      case r'units':
+        return FactAspect.units;
+      case r'labs':
+        return FactAspect.labs;
       default:
         throw MapperException.unknownEnumValue(value);
     }
@@ -71,6 +75,10 @@ class FactAspectMapper extends EnumMapper<FactAspect> {
         return r'sideEffects';
       case FactAspect.warnings:
         return r'warnings';
+      case FactAspect.units:
+        return r'units';
+      case FactAspect.labs:
+        return r'labs';
     }
   }
 }
@@ -323,6 +331,12 @@ class FactMapper extends ClassMapperBase<Fact> {
     _$aspect,
     opt: true,
   );
+  static LocalizedText? _$label(Fact v) => v.label;
+  static const Field<Fact, LocalizedText> _f$label = Field(
+    'label',
+    _$label,
+    opt: true,
+  );
   static LocalizedText _$text(Fact v) => v.text;
   static const Field<Fact, LocalizedText> _f$text = Field('text', _$text);
   static List<FactSource> _$sources(Fact v) => v.sources;
@@ -344,6 +358,7 @@ class FactMapper extends ClassMapperBase<Fact> {
     #compounds: _f$compounds,
     #alongside: _f$alongside,
     #aspect: _f$aspect,
+    #label: _f$label,
     #text: _f$text,
     #sources: _f$sources,
     #disagreeing: _f$disagreeing,
@@ -355,6 +370,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       compounds: data.dec(_f$compounds),
       alongside: data.dec(_f$alongside),
       aspect: data.dec(_f$aspect),
+      label: data.dec(_f$label),
       text: data.dec(_f$text),
       sources: data.dec(_f$sources),
       disagreeing: data.dec(_f$disagreeing),

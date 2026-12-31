@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "test: wait for backups",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 70, "cachedInput": 18936269, "cacheWrite": 95795, "output": 38910 },
+      "usd": 5.33
+    }
+  ]
+}

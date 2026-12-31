@@ -42,7 +42,7 @@ class DosingBasisField extends StatelessWidget {
           actions: [
             for (final basis in DosingBasis.values)
               M3EToggleButtonGroupAction(
-                label: Text(molecule.localizedUnit(basis)),
+                label: Text(molecule.localizedDisplayUnit(basis)),
               ),
           ],
         ),

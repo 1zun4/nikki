@@ -74,7 +74,13 @@ class NotificationPlanner {
       for (final time in scheduling.notificationTimes) {
         final dateTime = date.toDateTimeAt(time);
         if (!dateTime.isAfter(now)) continue;
-        plans.add(PlannedNotification(schedule, dateTime: dateTime));
+        plans.add(
+          PlannedNotification(
+            schedule,
+            dateTime: dateTime,
+            scheduledDate: date,
+          ),
+        );
       }
     }
 
@@ -118,7 +124,13 @@ class NotificationPlanner {
       for (final time in scheduling.notificationTimes) {
         final dateTime = date.toDateTimeAt(time);
         if (!dateTime.isAfter(now)) continue;
-        plans.add(PlannedNotification(schedule, dateTime: dateTime));
+        plans.add(
+          PlannedNotification(
+            schedule,
+            dateTime: dateTime,
+            scheduledDate: date,
+          ),
+        );
       }
     }
 
@@ -145,7 +157,14 @@ class NotificationPlanner {
         final dateTime = date.toDateTimeAt(time);
         if (!dateTime.isAfter(now)) continue;
         if (takenDateTimesToday.contains(dateTime)) continue;
-        plans.add(PlannedNotification(schedule, dateTime: dateTime));
+        plans.add(
+          PlannedNotification(
+            schedule,
+            dateTime: dateTime,
+            scheduledDate: date,
+            scheduledTime: time,
+          ),
+        );
       }
     }
 
@@ -171,7 +190,13 @@ class NotificationPlanner {
       for (final time in scheduling.notificationTimes) {
         final dateTime = date.toDateTimeAt(time);
         if (!dateTime.isAfter(now)) continue;
-        plans.add(PlannedNotification(schedule, dateTime: dateTime));
+        plans.add(
+          PlannedNotification(
+            schedule,
+            dateTime: dateTime,
+            scheduledDate: date,
+          ),
+        );
       }
     }
 

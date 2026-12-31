@@ -5,22 +5,30 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'dart:isolate';
+import 'dart:ui' show IsolateNameServer;
+
 import 'package:clock/clock.dart';
 import 'package:dynamic_system_colors/dynamic_system_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/fallback_localizations.dart';
 import 'package:mona/i18n/locale_provider.dart';
+import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/home_widget_service.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
@@ -30,6 +38,7 @@ import 'ui/views/main_page.dart';
 const bool _forceDefaultColors = bool.fromEnvironment(
     'SCREENSHOT_DEFAULT_COLORS'); // avoid dynamic colors when generating store screenshots
 
+/// @agent gemini-4-neon
 class MonaApp extends StatefulWidget {
   const MonaApp({super.key});
 
@@ -37,73 +46,129 @@ class MonaApp extends StatefulWidget {
   State<MonaApp> createState() => _MonaAppState();
 }
 
+/// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
-  String? _lastTimeZone;
   NotificationPayload? _pendingLaunchTap;
   late MedicationScheduleProvider _medicationScheduleProvider;
+  late ScheduleStateProvider _scheduleStateProvider;
   late MedicationIntakeProvider _medicationIntakeProvider;
+  late SupplyItemProvider _supplyItemProvider;
   late PreferencesService _preferencesService;
   late LocaleProvider _localeProvider;
+  late ReminderNotesState _reminderNotesState;
   late NotificationScheduler _notificationScheduler;
   final HomeWidgetService _homeWidgetService = HomeWidgetService();
+  ReceivePort? _reminderNotePort;
   bool _initialized = false;
+  bool _initialLoadComplete = false;
+  bool _drainingNotes = false;
+  bool _drainAgain = false;
+  bool _lastNotificationsEnabled = false;
+  int _lastDayStart = logicalDayStartMinutes;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _lastTimeZone = clock.now().timeZoneOffset.toString();
+    _registerReminderPort();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await NotificationService().initialize(onTap: _handleNotificationTap);
       if (!mounted) return;
       _medicationScheduleProvider = context.read<MedicationScheduleProvider>();
+      _scheduleStateProvider = context.read<ScheduleStateProvider>();
       _medicationIntakeProvider = context.read<MedicationIntakeProvider>();
+      _supplyItemProvider = context.read<SupplyItemProvider>();
       _preferencesService = context.read<PreferencesService>();
       _localeProvider = context.read<LocaleProvider>();
+      _reminderNotesState = context.read<ReminderNotesState>();
       _notificationScheduler = NotificationScheduler(
         NotificationPlanner(
             _medicationIntakeProvider, _medicationScheduleProvider),
         _preferencesService,
+        scheduleStateProvider: _scheduleStateProvider,
       );
+      _lastNotificationsEnabled = _preferencesService.notificationsEnabled;
+      _lastDayStart = _preferencesService.logicalDayStartMinutesRaw;
       _initialized = true;
 
-      _medicationScheduleProvider.addListener(_regenerateNotifications);
+      _medicationScheduleProvider.addListener(_onSchedulesChanged);
+      _scheduleStateProvider.addListener(_regenerateNotifications);
       _medicationIntakeProvider.addListener(_regenerateNotifications);
-      _preferencesService.addListener(_regenerateNotifications);
-      _regenerateNotifications();
+      _preferencesService.addListener(_onPreferencesChanged);
+      _localeProvider.addListener(_regenerateNotifications);
 
       _medicationIntakeProvider.addListener(_regenerateHomeWidget);
       _localeProvider.addListener(_regenerateHomeWidget);
       _preferencesService.addListener(_regenerateHomeWidget);
       _regenerateHomeWidget();
 
-      _medicationScheduleProvider.addListener(_routeLaunchTap);
-      _medicationIntakeProvider.addListener(_routeLaunchTap);
+      _medicationScheduleProvider.addListener(_onDataReady);
+      _scheduleStateProvider.addListener(_onDataReady);
+      _medicationIntakeProvider.addListener(_onDataReady);
+      _supplyItemProvider.addListener(_onDataReady);
       _pendingLaunchTap = await NotificationService().getAppLaunchTap();
-      _routeLaunchTap();
+      _onDataReady();
     });
+  }
+
+  void _registerReminderPort() {
+    final port = ReceivePort();
+    IsolateNameServer.removePortNameMapping(reminderNotePortName);
+    IsolateNameServer.registerPortWithName(port.sendPort, reminderNotePortName);
+    port.listen((_) => _drainPendingNotes());
+    _reminderNotePort = port;
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    IsolateNameServer.removePortNameMapping(reminderNotePortName);
+    _reminderNotePort?.close();
     if (_initialized) {
-      _medicationScheduleProvider.removeListener(_regenerateNotifications);
+      _reminderNotesState.registerReloadHandler(null);
+      _medicationScheduleProvider.removeListener(_onSchedulesChanged);
+      _scheduleStateProvider.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateNotifications);
-      _preferencesService.removeListener(_regenerateNotifications);
+      _preferencesService.removeListener(_onPreferencesChanged);
+      _localeProvider.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateHomeWidget);
       _localeProvider.removeListener(_regenerateHomeWidget);
       _preferencesService.removeListener(_regenerateHomeWidget);
-      _medicationScheduleProvider.removeListener(_routeLaunchTap);
-      _medicationIntakeProvider.removeListener(_routeLaunchTap);
+      _medicationScheduleProvider.removeListener(_onDataReady);
+      _scheduleStateProvider.removeListener(_onDataReady);
+      _medicationIntakeProvider.removeListener(_onDataReady);
+      _supplyItemProvider.removeListener(_onDataReady);
     }
     super.dispose();
   }
 
-  void _regenerateNotifications() {
+  void _onSchedulesChanged() {
     if (!_initialized || !mounted) return;
+    if (!_medicationScheduleProvider.isLoading) {
+      _scheduleStateProvider.pruneMissing({
+        for (final s in _medicationScheduleProvider.schedules) s.id,
+      });
+    }
+    _regenerateNotifications();
+  }
+
+  void _onPreferencesChanged() {
+    if (!_initialized || !mounted) return;
+    final enabled = _preferencesService.notificationsEnabled;
+    final dayStart = _preferencesService.logicalDayStartMinutesRaw;
+    if (enabled == _lastNotificationsEnabled && dayStart == _lastDayStart) {
+      return;
+    }
+    _lastNotificationsEnabled = enabled;
+    _lastDayStart = dayStart;
+    _regenerateNotifications();
+  }
+
+  void _regenerateNotifications() {
+    if (!_initialized || !_initialLoadComplete || !mounted) return;
 
     final locale = context.read<LocaleProvider>().locale;
     _notificationScheduler.regenerateAll(locale.intlLanguageTag);
@@ -119,11 +184,89 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     );
   }
 
+  Future<void> _onDataReady() async {
+    if (!_initialized || _initialLoadComplete || !mounted) return;
+    if (_medicationScheduleProvider.isLoading ||
+        _scheduleStateProvider.isLoading ||
+        _medicationIntakeProvider.isLoading ||
+        _supplyItemProvider.isLoading) {
+      return;
+    }
+    _initialLoadComplete = true;
+    _medicationScheduleProvider.removeListener(_onDataReady);
+    _scheduleStateProvider.removeListener(_onDataReady);
+    _medicationIntakeProvider.removeListener(_onDataReady);
+    _supplyItemProvider.removeListener(_onDataReady);
+    _reminderNotesState.registerReloadHandler(_drainPendingNotes);
+
+    await _drainPendingNotes();
+    if (!mounted) return;
+    _routeLaunchTap();
+    _regenerateNotifications();
+  }
+
+  Future<void> _drainPendingNotes() async {
+    if (!_initialized || !_initialLoadComplete || !mounted) return;
+    if (_reminderNotesState.isHeld) return;
+    if (_drainingNotes) {
+      _drainAgain = true;
+      return;
+    }
+    _drainingNotes = true;
+    try {
+      const store = SharedPreferencesNoteStore();
+      do {
+        _drainAgain = false;
+        final result = await drainReminderNotes(
+          scheduleProvider: _medicationScheduleProvider,
+          intakeManager: MedicationIntakeManager(
+            _medicationIntakeProvider,
+            _supplyItemProvider,
+            _preferencesService,
+          ),
+          supplyItemProvider: _supplyItemProvider,
+          store: store,
+        );
+        if (!mounted) return;
+        if (result.loggedCount > 0) {
+          _regenerateNotifications();
+          _regenerateHomeWidget();
+        }
+        for (final item in result.needsForm) {
+          if (!mounted) return;
+          final navigator = _navigatorKey.currentState;
+          if (navigator == null) break;
+          String? notice;
+          if (item.existingIntake case final existing?) {
+            final localTime = existing.takenLocalDateTime ?? clock.now();
+            final formatted =
+                TimeOfDay.fromDateTime(localTime).format(navigator.context);
+            notice = t.existingIntakeNotice(time: formatted);
+          }
+          await navigator.push(
+            MaterialPageRoute<void>(
+              fullscreenDialog: true,
+              builder: (_) => TakeMedicationPage(
+                item.schedule,
+                scheduledTime: item.time,
+                scheduledDate: item.date,
+                takenDateTime: item.tappedAtUtc,
+                existingIntakeNotice: notice,
+              ),
+            ),
+          );
+          await store.remove(item.noteKey);
+        }
+      } while (_drainAgain && mounted);
+    } finally {
+      _drainingNotes = false;
+      if (mounted) _reminderNotesState.markReady();
+    }
+  }
+
   void _routeLaunchTap() {
     final tap = _pendingLaunchTap;
-    if (tap == null || !_initialized || !mounted) return;
-    if (_medicationScheduleProvider.isLoading ||
-        _medicationIntakeProvider.isLoading) {
+    if (tap == null || !_initialized || !_initialLoadComplete || !mounted) {
       return;
     }
 
@@ -141,37 +284,46 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
         _medicationScheduleProvider.getScheduleById(payload.scheduleId);
     if (schedule == null) return;
 
-    final date = payload.scheduledTime.toDate;
+    final date = payload.scheduledDate ?? payload.scheduledTime.toDate;
     final time = schedule.scheduling is DailySchedule
-        ? TimeOfDay.fromDateTime(payload.scheduledTime)
+        ? (payload.slotTime ?? TimeOfDay.fromDateTime(payload.scheduledTime))
         : null;
-    if (_medicationIntakeProvider
-        .getIntakesForSchedulePlannedOn(schedule.id, date)
-        .any((intake) => intake.scheduledTime == time)) {
-      return;
-    }
+    final manager = MedicationIntakeManager(
+      _medicationIntakeProvider,
+      _supplyItemProvider,
+      _preferencesService,
+    );
+    if (manager.isSlotLogged(schedule, date, time)) return;
 
-    _navigatorKey.currentState?.push(
+    final existing = manager.existingUnslottedIntakeOn(schedule, date);
+    final navigator = _navigatorKey.currentState;
+    if (navigator == null) return;
+    final notice = existing == null
+        ? null
+        : t.existingIntakeNotice(
+            time: TimeOfDay.fromDateTime(
+              existing.takenLocalDateTime ?? clock.now(),
+            ).format(navigator.context),
+          );
+
+    navigator.push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
-        builder: (_) => TakeMedicationPage(schedule,
-            scheduledTime: time, scheduledDate: date),
+        builder: (_) => TakeMedicationPage(
+          schedule,
+          scheduledTime: time,
+          scheduledDate: date,
+          existingIntakeNotice: notice,
+        ),
       ),
     );
-  }
-
-  void _checkTimezoneChange() {
-    final currentTimezone = clock.now().timeZoneOffset.toString();
-    if (_lastTimeZone != currentTimezone) {
-      _lastTimeZone = currentTimezone;
-      _regenerateNotifications();
-    }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _checkTimezoneChange();
+      _regenerateNotifications();
+      _drainPendingNotes();
     } else if (state == AppLifecycleState.paused) {
       _regenerateHomeWidget();
     }

@@ -27,9 +27,9 @@ void main() {
       intakeProvider = MockMedicationIntakeProvider();
       localeProvider = MockLocaleProvider();
       when(intakeProvider.isLoading).thenReturn(false);
-      when(intakeProvider.firstTakenLocalDate)
+      when(intakeProvider.firstHrtTakenLocalDate)
           .thenReturn(Date(year: 2026, month: 1, day: 5));
-      when(intakeProvider.takenIntakes)
+      when(intakeProvider.hrtTakenIntakes)
           .thenReturn(List.filled(3, aMedicationIntake()));
       when(localeProvider.locale).thenReturn(const Locale('fr'));
     });
@@ -79,7 +79,7 @@ void main() {
         updateWidget: ({qualifiedAndroidName}) async =>
             updated.add(qualifiedAndroidName),
       );
-      when(intakeProvider.firstTakenLocalDate).thenReturn(null);
+      when(intakeProvider.firstHrtTakenLocalDate).thenReturn(null);
       // Act
       await service.sync(intakeProvider, localeProvider);
       // Assert

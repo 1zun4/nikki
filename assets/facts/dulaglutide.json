@@ -272,6 +272,10 @@
         "dulaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "How to take dulaglutide",
+        "de": "Dulaglutid anwenden"
+      },
       "text": {
         "en": "The US label says: once a week at any time, with or without food, under the skin of belly, thigh or upper arm, changing the spot each time.",
         "de": "Die US-Fachinformation sagt: einmal pro Woche zu jeder Uhrzeit, mit oder ohne Essen, unter die Haut von Bauch, Oberschenkel oder Oberarm, jedes Mal an einer anderen Stelle."
@@ -293,6 +297,10 @@
         "dulaglutide"
       ],
       "aspect": "taking",
+      "label": {
+        "en": "Missed dose of dulaglutide",
+        "de": "Dulaglutid vergessen"
+      },
       "text": {
         "en": "After a missed dose, the US label says to inject as soon as possible if at least 3 days (72 hours) remain until the next dose, otherwise to skip it.",
         "de": "Nach einer vergessenen Dosis sagt die US-Fachinformation: so bald wie möglich spritzen, wenn noch mindestens 3 Tage (72 Stunden) bis zur nächsten bleiben, sonst auslassen."
@@ -389,6 +397,10 @@
         "swallowed"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Dulaglutide and swallowed medicines",
+        "de": "Dulaglutid und geschluckte Medikamente"
+      },
       "text": {
         "en": "Dulaglutide slows stomach emptying, most after the first dose and less with later doses, and can slow how swallowed medicines are absorbed. For 3 mg and 4.5 mg, experience with other medicines is limited.",
         "de": "Dulaglutid verzögert die Magenentleerung, am stärksten nach der ersten Dosis und später weniger, und kann die Aufnahme geschluckter Medikamente verlangsamen. Für 3 mg und 4,5 mg ist die Erfahrung mit anderen Mitteln begrenzt."
@@ -414,6 +426,10 @@
         "norgestimate"
       ],
       "aspect": "warnings",
+      "label": {
+        "en": "Dulaglutide and the pill",
+        "de": "Dulaglutid und die Pille"
+      },
       "text": {
         "en": "With 1.5 mg of dulaglutide, as much ethinyl estradiol and norelgestromin (from norgestimate) reached the blood as without it. Peaks were 13% and 26% lower and 0.30 and 2 hours later. The EU label says no dose change is needed.",
         "de": "Mit 1,5 mg Dulaglutid gelangte so viel Ethinylestradiol und Norelgestromin (aus Norgestimat) ins Blut wie ohne. Die Höchstwerte waren 13 % und 26 % niedriger und 0,30 und 2 Stunden später. Laut EU-Fachinformation bleibt die Dosis unverändert."

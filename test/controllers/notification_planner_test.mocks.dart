@@ -91,6 +91,13 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as List<_i5.MedicationIntake>);
 
   @override
+  List<_i5.MedicationIntake> get hrtTakenIntakes => (super.noSuchMethod(
+        Invocation.getter(#hrtTakenIntakes),
+        returnValue: <_i5.MedicationIntake>[],
+        returnValueForMissingStub: <_i5.MedicationIntake>[],
+      ) as List<_i5.MedicationIntake>);
+
+  @override
   List<_i5.MedicationIntake> get takenIntakes => (super.noSuchMethod(
         Invocation.getter(#takenIntakes),
         returnValue: <_i5.MedicationIntake>[],

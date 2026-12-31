@@ -5,8 +5,11 @@
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/i18n/helpers/compound_l10n.dart';
 import 'package:mona/i18n/helpers/ester_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+
+export 'package:mona/i18n/helpers/compound_l10n.dart';
 
 extension MoleculeL10n on Molecule {
   String get localizedName => _KnownMoleculeDisplayNames.resolve(this);
@@ -23,17 +26,6 @@ extension MoleculeL10n on Molecule {
         DosingBasis.mass => localizedUnitString(massUnit),
         DosingBasis.releaseRate => localizedUnitString(rateUnit ?? massUnit),
       };
-}
-
-String localizedUnitString(String unit) {
-  switch (unit) {
-    case 'mg':
-      return t.unitMilligram;
-    case 'µg/day':
-      return t.unitMicrogramPerDay;
-    default:
-      return unit;
-  }
 }
 
 String? _compoundMedicationDisplayName(Molecule molecule, Ester ester) {
@@ -101,12 +93,8 @@ abstract final class _KnownMoleculeDisplayNames {
     KnownMolecules.pioglitazone.normalizedName: () => t.pioglitazone,
   };
 
-  static String resolve(Molecule molecule) {
-    final labelBuilder = _labelsByNormalizedName[molecule.normalizedName];
-    if (labelBuilder != null) {
-      return labelBuilder();
-    }
-    final n = molecule.name;
-    return n[0].toUpperCase() + n.substring(1);
-  }
+  static String resolve(Molecule molecule) =>
+      _labelsByNormalizedName[molecule.normalizedName]?.call() ??
+      compoundDisplayName(molecule) ??
+      molecule.name;
 }
