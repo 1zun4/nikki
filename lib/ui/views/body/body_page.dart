@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/body_calculator.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/i18n/helpers/linked_app_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/body/food.dart';
 import 'package:mona/ui/views/body/linked_app_notice.dart';
 import 'package:mona/ui/views/body/overview.dart';
 import 'package:mona/ui/views/body/progress.dart';
+import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/tape.dart';
+import 'package:mona/ui/views/body/toggle_row.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:provider/provider.dart';
 
@@ -25,7 +28,7 @@ class BodyPage extends StatefulWidget {
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
 class _BodyPageState extends State<BodyPage> {
-  int _sectionIndex = 0;
+  int? _chosenSection;
 
   Future<void> _sync() async {
     final provider = context.read<LinkedAppProvider>();
@@ -50,6 +53,10 @@ class _BodyPageState extends State<BodyPage> {
     final (isLoading, measurements) = context.select(
       (MeasurementProvider p) => (p.isLoading, p.measurements),
     );
+    final isLoadingMeals = context.select((MealProvider p) => p.isLoading);
+    final hasFood = context.watchFoodReport().days.isNotEmpty;
+    final hasBody = measurements.isNotEmpty;
+    final section = _chosenSection ?? (hasFood && !hasBody ? 3 : 0);
     final (heightCm, goalWeightKg, goalStartKg, weightUnit, lengthUnit, navy) =
         context.select(
       (PreferencesService p) => (
@@ -71,33 +78,27 @@ class _BodyPageState extends State<BodyPage> {
     );
 
     return MainPageWrapper(
-      isLoading: isLoading,
-      isEmpty: measurements.isEmpty && !hasLinkedApp && !hasProblem,
+      isLoading: isLoading || isLoadingMeals,
+      isEmpty: !hasBody && !hasFood && !hasLinkedApp && !hasProblem,
       emptyMessage: t.bodyEmpty,
       child: Column(
         children: [
-          if (measurements.isNotEmpty)
+          if (hasBody || hasFood)
             Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: borderPadding,
+                horizontal: borderPadding / 2,
                 vertical: 8,
               ),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: M3EToggleButtonGroup(
-                  key: const ValueKey('bodySectionToggle'),
-                  type: M3EButtonGroupType.connected,
-                  size: M3EButtonSize.xs,
-                  selectedIndex: _sectionIndex,
-                  onSelectedIndexChanged: (index) {
-                    if (index != null) setState(() => _sectionIndex = index);
-                  },
-                  actions: [
-                    M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
-                    M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
-                    M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
-                  ],
-                ),
+              child: ToggleRow(
+                toggleKey: const ValueKey('bodySectionToggle'),
+                labels: [
+                  t.bodyOverview,
+                  t.bodyTape,
+                  t.bodyProgress,
+                  t.bodyFood
+                ],
+                selected: section,
+                onChanged: (index) => setState(() => _chosenSection = index),
               ),
             ),
           Expanded(
@@ -107,7 +108,7 @@ class _BodyPageState extends State<BodyPage> {
               onRefresh: _sync,
               child: SizedBox.expand(
                   child: SingleChildScrollView(
-                key: ValueKey('bodySectionScroll_$_sectionIndex'),
+                key: ValueKey('bodySectionScroll_$section'),
                 physics:
                     hasLinkedApp ? const AlwaysScrollableScrollPhysics() : null,
                 padding: pagePadding,
@@ -115,16 +116,19 @@ class _BodyPageState extends State<BodyPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const LinkedAppNotice(),
-                    if (measurements.isEmpty)
+                    if (section == 3)
+                      const BodyFoodSection()
+                    else if (!hasBody)
                       Text(t.bodyEmpty, textAlign: TextAlign.center)
                     else
-                      switch (_sectionIndex) {
+                      switch (section) {
                         0 => BodyOverviewSection(
                             report: report,
                             weightUnit: weightUnit,
                             lengthUnit: lengthUnit,
                             heightCm: heightCm,
-                            onOpenTape: () => setState(() => _sectionIndex = 1),
+                            onOpenTape: () =>
+                                setState(() => _chosenSection = 1),
                           ),
                         1 => BodyTapeSection(
                             report: report,

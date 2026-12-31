@@ -140,7 +140,7 @@ class _CompositionPageState extends State<CompositionPage> {
                   ],
                 ),
               if (report.latestScaleDay != null)
-                ScaleValues(report: report, unit: unit, locale: locale),
+                ScaleValues(days: report.days, unit: unit, locale: locale),
               const FactsCard(
                 factIds: [
                   'body_composition_trans_women',

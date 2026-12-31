@@ -29,6 +29,7 @@ import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -965,6 +966,7 @@ void main() {
           ChangeNotifierProvider(
               create: (_) => IntakeTimeProvider(scheduleProvider)),
           ChangeNotifierProvider(create: (_) => MeasurementProvider()),
+          ChangeNotifierProvider(create: (_) => MealProvider()),
           ChangeNotifierProvider(
               create: (_) =>
                   LinkedAppProvider(onStored: () async {}, apps: const [])),

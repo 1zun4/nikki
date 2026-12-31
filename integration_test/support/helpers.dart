@@ -6,6 +6,8 @@
 // Shared helpers for the Patrol E2E suite: app launch and per-feature
 // navigation, reused across the *_test.dart files.
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -19,6 +21,47 @@ const confirmDeleteButton = ValueKey('confirmDeleteConfirmButton');
 const _settingsSchedulesTile = ValueKey('settingsSchedulesTile');
 const _navTabIntakes = ValueKey('navTabIntakes');
 const _navTabSupplies = ValueKey('navTabSupplies');
+
+const _importFromApp = ValueKey('importFromAppTile');
+const importConfirm = ValueKey('importConfirm');
+
+const deviceStorage = '/storage/emulated/0';
+
+/// @agent claude-opus-5-6
+String download(List<int> content, {String extension = 'json'}) {
+  final name = 'import_${DateTime.now().millisecondsSinceEpoch}.$extension';
+  File('$deviceStorage/Download/$name').writeAsBytesSync(content);
+  return name;
+}
+
+/// @agent claude-opus-5-6
+extension FilePicker on PatrolIntegrationTester {
+  Future<void> pick(String text, {required List<AndroidSelector> way}) async {
+    final android = platform.android;
+    try {
+      await android.tap(AndroidSelector(text: text),
+          timeout: const Duration(seconds: 5));
+    } on PatrolActionException {
+      for (final selector in [...way, AndroidSelector(text: text)]) {
+        await android.tap(selector);
+      }
+    }
+  }
+
+  Future<void> openImport(String file) async {
+    if (!this(_importFromApp).exists) {
+      await this(Symbols.settings_rounded).tap();
+    }
+    await this(_importFromApp)
+        .scrollTo()
+        .tap(settlePolicy: SettlePolicy.noSettle);
+    await pick(file, way: [
+      AndroidSelector(contentDescription: 'Show roots'),
+      AndroidSelector(text: 'Downloads'),
+    ]);
+    await this(importConfirm).waitUntilVisible();
+  }
+}
 
 extension MonaHelper on PatrolIntegrationTester {
   /// Launches the real app and waits for the home screen to be interactive.

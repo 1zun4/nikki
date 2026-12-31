@@ -172,7 +172,8 @@ void main() {
       schedules: _,
       supplies: _,
       bloodTests: _,
-      measurements: _
+      measurements: _,
+      meals: _
     ) = await db.providers(preferences);
     expect({for (final it in intakes.intakes) it.id}, {firstDose, lateDose});
   });

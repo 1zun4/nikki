@@ -39,6 +39,14 @@ reset_device_state() {
   fi
 }
 
+keep_evidence() {
+  mkdir -p "evidence/$1"
+  timeout 20 adb exec-out screencap -p > "evidence/$1/screen.png" || true
+  timeout 20 adb shell dumpsys window > "evidence/$1/windows.txt" || true
+  timeout 60 adb logcat -d -b main,system,crash,events > "evidence/$1/logcat.txt" || true
+  cp -r build/app/outputs/androidTest-results "evidence/$1/" 2>/dev/null || true
+}
+
 for attempt in $(seq 1 "$ATTEMPTS"); do
   echo "::group::Patrol attempt $attempt/$ATTEMPTS"
   # Capture the exit code directly: `if timeout ...; then` would mask it, because
@@ -56,6 +64,7 @@ for attempt in $(seq 1 "$ATTEMPTS"); do
   else
     echo "Patrol attempt $attempt/$ATTEMPTS failed (exit $status, likely an instrumentation-process crash); retrying..."
   fi
+  keep_evidence "$attempt"
   reset_device_state
 done
 

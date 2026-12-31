@@ -3,6 +3,7 @@ import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -22,6 +23,7 @@ extension Diary on BuildContext {
     final schedules = read<MedicationScheduleProvider>();
     final states = readOrNull<ScheduleStateProvider>();
     final measurements = read<MeasurementProvider>();
+    final meals = read<MealProvider>();
     final intakes = read<MedicationIntakeProvider>();
     final symptoms = readOrNull<SymptomProvider>();
     notes?.hold();
@@ -35,6 +37,7 @@ extension Diary on BuildContext {
         intakes.fetchIntakes(),
         measurements.fetchMeasurements(),
         if (symptoms != null) symptoms.fetchSymptoms(),
+        meals.fetchMeals(),
       ]);
     } finally {
       await notes?.release();

@@ -13,10 +13,12 @@ import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
@@ -78,6 +80,7 @@ void main() {
   late Database db;
   late PreferencesService prefs;
   late MeasurementProvider measurements;
+  late MealProvider meals;
   late FactProvider facts;
 
   setUpAll(() async {
@@ -92,6 +95,8 @@ void main() {
       prefs = await PreferencesService.init();
       measurements = MeasurementProvider(repository: db.measurementRepository);
       await measurements.fetchMeasurements();
+      meals = MealProvider(repository: db.mealRepository);
+      await meals.fetchMeals();
       facts = FactProvider();
       while (facts.isLoading) {
         await Future<void>.delayed(const Duration(milliseconds: 5));
@@ -121,6 +126,8 @@ void main() {
           ChangeNotifierProvider<PreferencesService>.value(value: prefs),
           ChangeNotifierProvider<MeasurementProvider>.value(
               value: measurements),
+          ChangeNotifierProvider<MealProvider>.value(value: meals),
+          ChangeNotifierProvider(create: (_) => TodayProvider()),
           ChangeNotifierProvider<FactProvider>.value(value: facts),
           ChangeNotifierProvider(
               create: (_) =>
@@ -823,6 +830,7 @@ void main() {
       SupplyItemProvider supplies,
       BloodTestProvider bloodTests,
       MeasurementProvider measurements,
+      MealProvider meals,
     }) lists;
     await tester.runAsync(() async {
       lists = await db.providers(prefs);
@@ -839,6 +847,7 @@ void main() {
             value: lists.bloodTests),
         ChangeNotifierProvider<MeasurementProvider>.value(
             value: lists.measurements),
+        ChangeNotifierProvider<MealProvider>.value(value: lists.meals),
       ],
       child: MaterialApp(
         home: ImportPage(Uint8List.fromList(utf8.encode(csv))),
