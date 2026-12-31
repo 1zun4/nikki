@@ -11,11 +11,13 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/import/merge.dart';
@@ -101,6 +103,18 @@ final List<MergeTableDisplay> mergeTables = [
     groupSummary: _measurementRangeSummary,
     columnLabels: _measurementLabels,
     formatValue: _measurementPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_site_groups',
+    icon: Symbols.workspaces_rounded,
+    label: () => t.siteGroups,
+    rowTitle: _nameTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: {
+      'name': () => t.name,
+      'sites': () => t.applicationSites,
+    },
+    formatValue: _siteGroupPlain,
   ),
 ];
 
@@ -288,6 +302,13 @@ String _formatLocalTime(String raw, DateFormat format) {
   final local = dt.isUtc ? dt.toLocal() : dt;
   return DateFormat.yMMMd(format.locale).add_Hm().format(local);
 }
+
+/// @agent claude-opus-5-6
+String? _siteGroupPlain(
+        String column, Map<String, Object?> row, DateFormat format) =>
+    column == 'sites'
+        ? placementsFromJson(row['sites'] as String).localizedNames
+        : '${row[column]}';
 
 const _doses = {'dose', 'takenDose', 'totalDose', 'usedDose'};
 

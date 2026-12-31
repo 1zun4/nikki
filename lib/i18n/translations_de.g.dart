@@ -565,7 +565,7 @@ class TranslationsDe extends Translations
   String get placementSuggestionPerScheduleTitle => 'Pro Zeitplan vorschlagen';
   @override
   String get placementSuggestionPerScheduleDescription =>
-      'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen.';
+      'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen. Bei Zeitplänen mit Gruppe zählt immer jede Dosis.';
   @override
   String get mustBeBetween1And28 => 'Muss zwischen 1 und 28 liegen';
   @override
@@ -1474,6 +1474,67 @@ class TranslationsDe extends Translations
   String get ownAmountsKeepUnit =>
       'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.';
   @override
+  String get siteGroups => 'Gruppen';
+  @override
+  String get newSiteGroup => 'Neue Gruppe';
+  @override
+  String get editSiteGroup => 'Gruppe bearbeiten';
+  @override
+  String get siteGroupsHint =>
+      'Ein Zeitplan mit Gruppe wechselt nur zwischen ihren Stellen. Jede Dosis zählt, egal aus welchem Zeitplan.';
+  @override
+  String get siteGroupNoSite => 'Wähle mindestens eine Stelle.';
+  @override
+  String get siteGroupDeleteHint =>
+      'Zeitpläne mit dieser Gruppe nehmen wieder alle Stellen. Vergangene Dosen bleiben.';
+  @override
+  String get siteGroupTaken => 'Eine Gruppe mit diesem Namen gibt es schon.';
+  @override
+  String get siteRotation => 'Stellen';
+  @override
+  String get siteRotationAll => 'Alle Stellen';
+  @override
+  String get siteRotationOther => 'Andere Stellen';
+  @override
+  String get siteSuggested => 'Vorschlag';
+  @override
+  String get siteNeverUsed => 'Nie benutzt';
+  @override
+  String siteLastUse({required Object when}) => 'Zuletzt: ${when}';
+  @override
+  String get siteRename => 'Stelle umbenennen';
+  @override
+  String get siteRenameHint =>
+      'Auch vergangene Dosen bekommen den neuen Namen.';
+  @override
+  String get siteTaken => 'Eine Stelle mit diesem Namen gibt es schon.';
+  @override
+  String get siteDelete => 'Stelle löschen';
+  @override
+  String get siteDeleteHint =>
+      'Sie wird nicht mehr vorgeschlagen. Vergangene Dosen behalten sie.';
+  @override
+  String get siteBringBack => 'Zurückholen';
+  @override
+  String get sitesEarlier => 'Gelöscht, aber in vergangenen Dosen';
+  @override
+  String get sitesTwelve => 'Mit zwölf Stellen beginnen';
+  @override
+  String get sitesTwelveHint =>
+      'Wähle aus, welche du möchtest. Du kannst sie umbenennen und löschen.';
+  @override
+  String get siteUpperLeftAbdomen => 'Bauch oben links';
+  @override
+  String get siteUpperRightAbdomen => 'Bauch oben rechts';
+  @override
+  String get siteLowerLeftAbdomen => 'Bauch unten links';
+  @override
+  String get siteLowerRightAbdomen => 'Bauch unten rechts';
+  @override
+  String get siteLeftHip => 'Linke Hüfte';
+  @override
+  String get siteRightHip => 'Rechte Hüfte';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1741,6 +1802,20 @@ class TranslationsDe extends Translations
         count,
         one: 'Noch ${count} Dosis',
         other: 'Noch ${count} Dosen',
+      );
+  @override
+  String siteNames({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Stelle',
+        other: '${count} Stellen',
+      );
+  @override
+  String siteUses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis',
+        other: '${count} Dosen',
       );
 }
 
@@ -2030,7 +2105,7 @@ extension on TranslationsDe {
             'Verwalte die Stellen, zwischen denen du wechselst',
           'placementSuggestionPerScheduleTitle' => 'Pro Zeitplan vorschlagen',
           'placementSuggestionPerScheduleDescription' =>
-            'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen.',
+            'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen. Bei Zeitplänen mit Gruppe zählt immer jede Dosis.',
           'mustBeBetween1And28' => 'Muss zwischen 1 und 28 liegen',
           'asNeeded' => 'Nach Bedarf',
           'scheduleFrequencyDailyDescription' =>
@@ -2540,6 +2615,38 @@ extension on TranslationsDe {
               'Das Enddatum ${date} entfällt.',
           'ownAmountsKeepUnit' =>
             'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.',
+          'siteGroups' => 'Gruppen',
+          'newSiteGroup' => 'Neue Gruppe',
+          'editSiteGroup' => 'Gruppe bearbeiten',
+          'siteGroupsHint' =>
+            'Ein Zeitplan mit Gruppe wechselt nur zwischen ihren Stellen. Jede Dosis zählt, egal aus welchem Zeitplan.',
+          'siteGroupNoSite' => 'Wähle mindestens eine Stelle.',
+          'siteGroupDeleteHint' =>
+            'Zeitpläne mit dieser Gruppe nehmen wieder alle Stellen. Vergangene Dosen bleiben.',
+          'siteGroupTaken' => 'Eine Gruppe mit diesem Namen gibt es schon.',
+          'siteRotation' => 'Stellen',
+          'siteRotationAll' => 'Alle Stellen',
+          'siteRotationOther' => 'Andere Stellen',
+          'siteSuggested' => 'Vorschlag',
+          'siteNeverUsed' => 'Nie benutzt',
+          'siteLastUse' => ({required Object when}) => 'Zuletzt: ${when}',
+          'siteRename' => 'Stelle umbenennen',
+          'siteRenameHint' => 'Auch vergangene Dosen bekommen den neuen Namen.',
+          'siteTaken' => 'Eine Stelle mit diesem Namen gibt es schon.',
+          'siteDelete' => 'Stelle löschen',
+          'siteDeleteHint' =>
+            'Sie wird nicht mehr vorgeschlagen. Vergangene Dosen behalten sie.',
+          'siteBringBack' => 'Zurückholen',
+          'sitesEarlier' => 'Gelöscht, aber in vergangenen Dosen',
+          'sitesTwelve' => 'Mit zwölf Stellen beginnen',
+          'sitesTwelveHint' =>
+            'Wähle aus, welche du möchtest. Du kannst sie umbenennen und löschen.',
+          'siteUpperLeftAbdomen' => 'Bauch oben links',
+          'siteUpperRightAbdomen' => 'Bauch oben rechts',
+          'siteLowerLeftAbdomen' => 'Bauch unten links',
+          'siteLowerRightAbdomen' => 'Bauch unten rechts',
+          'siteLeftHip' => 'Linke Hüfte',
+          'siteRightHip' => 'Rechte Hüfte',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2772,6 +2879,18 @@ extension on TranslationsDe {
                 count,
                 one: 'Noch ${count} Dosis',
                 other: 'Noch ${count} Dosen',
+              ),
+          'siteNames' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Stelle',
+                other: '${count} Stellen',
+              ),
+          'siteUses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis',
+                other: '${count} Dosen',
               ),
           _ => null,
         };

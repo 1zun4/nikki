@@ -247,6 +247,9 @@ class Merge {
               placementJson.add(raw);
             }
           }
+          if (row.table == 'nikki_site_groups') {
+            placementJson.add(values['sites'] as String);
+          }
           if (_moleculeTables.contains(row.table)) {
             if (values['molecule'] case final String raw) moleculeJson.add(raw);
           }
@@ -272,11 +275,7 @@ class Merge {
 
       preferences.batchSaveImported(
         batch,
-        placements: [
-          for (final raw in placementJson)
-            for (final it in jsonDecode(raw) as List)
-              PlacementMapper.fromMap(it),
-        ],
+        placements: placementJson.expand(placementsFromJson),
         molecules: [
           for (final raw in moleculeJson)
             MoleculeMapper.fromMap(jsonDecode(raw)),

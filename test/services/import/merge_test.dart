@@ -5,6 +5,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
@@ -1144,5 +1145,36 @@ void main() {
 
       expect(await db.intakes(), hasLength(10000));
     });
+  });
+
+  test('a group of sites brings its sites and belongs to who imports it',
+      () async {
+    const sam = 7;
+    await db.insert('nikki_people', {'id': sam, 'name': 'Sam'});
+    preferences.selectPerson(sam);
+    addTearDown(() => preferences.selectPerson(yourself));
+    Future<Merge> prepareGroup(List<Placement> sites) => Merge.prepare(
+          db,
+          'other',
+          [
+            IncomingRow(table: 'nikki_site_groups', key: 'Belly', values: {
+              'name': 'Belly',
+              'sites': placementsToJson(sites),
+            }),
+          ],
+        );
+    await initializeDateFormatting('en');
+    const navel = CustomPlacement('Navel');
+    final side = aPlacement();
+
+    await (await prepareGroup([navel])).apply({}, preferences);
+
+    expect(preferences.placementsList, [navel]);
+    expect((await db.query('nikki_owners')).single['person'], sam);
+    expect((await prepareGroup([navel])).rows.single.state, MergeState.present);
+    final changed = (await prepareGroup([navel, side])).rows.single;
+    expect(changed.state, MergeState.changed);
+    expect(changed.localizedChange(DateFormat.yMMMd('en')),
+        'Application sites: Navel → Navel, Left side');
   });
 }
