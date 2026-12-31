@@ -91,6 +91,10 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
       _controller = controller;
       _problem = problem;
     });
+    if (WidgetsBinding.instance.lifecycleState
+        case AppLifecycleState.hidden || AppLifecycleState.paused) {
+      await _stop();
+    }
   }
 
   Future<void> _switchCamera() async {

@@ -54,11 +54,12 @@ class _Picker extends FileSelectorPlatform {
 class _Camera extends CameraPlatform {
   final String path;
   final String? problem;
+  final Future<void>? starting;
   final List<int> disposed = [];
   bool? askedForAudio;
   int _last = 0;
 
-  _Camera(this.path, {this.problem});
+  _Camera(this.path, {this.problem, this.starting});
 
   @override
   Future<List<CameraDescription>> availableCameras() async => const [
@@ -88,7 +89,8 @@ class _Camera extends CameraPlatform {
   Future<void> initializeCamera(
     int cameraId, {
     ImageFormatGroup imageFormatGroup = ImageFormatGroup.unknown,
-  }) async {}
+  }) async =>
+      starting;
 
   @override
   Stream<CameraInitializedEvent> onCameraInitialized(int cameraId) =>
@@ -572,6 +574,23 @@ void main() {
 
       expect(taken, ['taken.jpg']);
       expect(camera.disposed, [1, 2]);
+    });
+
+    testWidgets('is let go when Nikki went away while it started',
+        (tester) async {
+      final started = Completer<void>();
+      final camera = CameraPlatform.instance =
+          _Camera('taken.jpg', starting: started.future);
+      await open(tester);
+      addTearDown(() => tester.binding
+          .handleAppLifecycleStateChanged(AppLifecycleState.resumed));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      expect(camera.disposed, isEmpty);
+
+      started.complete();
+      await flush(tester);
+
+      expect(camera.disposed, [1]);
     });
 
     for (final (code, text, canOpenSettings) in [
