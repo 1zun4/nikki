@@ -659,44 +659,21 @@ class TranslationsDe extends Translations
   @override
   String get deliveryFormGram => 'Tube';
   @override
-  String get importFromApp => 'Aus einer anderen App importieren';
+  String get account => 'Konto';
   @override
-  String get importFromAppDescription =>
-      'Fügt ein Backup von Mona zu deinem Tagebuch hinzu';
+  String get accountCreated => 'Konto angelegt';
   @override
-  String importSavedAt({required Object date}) => 'Gespeichert am ${date}';
+  String get accountDeleted => 'Konto gelöscht';
   @override
-  String get importNew => 'Neu';
+  String get accountFailed => 'Das hat nicht geklappt. Versuch es noch einmal.';
   @override
-  String get importChanged => 'Anders in der Datei';
+  String get accountIntroduction =>
+      'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.';
   @override
-  String get importChangedHint =>
-      'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.';
+  String get accountOff => 'Aus. Nikki funktioniert auch ohne.';
   @override
-  String get importDeleted =>
-      'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.';
-  @override
-  String get importMissing => 'Fehlt in der Datei';
-  @override
-  String get importUnknown => 'Wird nicht importiert';
-  @override
-  String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
-  @override
-  String get importNothingNew => 'Alles aus dieser Datei ist schon in Nikki.';
-  @override
-  String get importSettingsSaved => 'Einstellungen gespeichert';
-  @override
-  String get importUnreadable =>
-      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.';
-  @override
-  String get importIsNikkiBackup =>
-      'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
-  @override
-  String get importNewerMona =>
-      'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.';
-  @override
-  String get importOlderMona =>
-      'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.';
+  String get accountUnreadable =>
+      'Schlüssel nicht lesbar. Melde dich wieder an.';
   @override
   String get backUp => 'Backup erstellen';
   @override
@@ -706,29 +683,36 @@ class TranslationsDe extends Translations
   String backupDamaged({required Object error}) =>
       'Die Datei ist beschädigt: ${error}';
   @override
-  String get restore => 'Wiederherstellen';
+  String get browserMayUseTheDiary =>
+      'Darf nur das Tagebuch lesen und schreiben';
   @override
-  String get restoreDescription => 'Zu einem Backup von Nikki zurückkehren';
+  String get copyWords => 'Kopieren';
   @override
-  String get restoreQuestion => 'Tagebuch ersetzen?';
+  String get createAccount => 'Konto anlegen';
   @override
-  String restoreWarning({required Object date}) =>
-      'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.';
+  String get createAccountDescription =>
+      'Halte Papier oder einen Passwortmanager bereit';
   @override
-  String get restoreDone => 'Backup wiederhergestellt';
+  String get curveCalibration =>
+      'Nikki passt die Kurve an die Blutwerte an, die du einträgst.';
   @override
-  String restoreFailed({required Object error}) =>
-      'Nichts wurde wiederhergestellt. ${error}';
+  String get curveCalibrationOff =>
+      'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.';
   @override
-  String get restoreNoBackup => 'Diese Datei ist kein Backup von Nikki.';
-  @override
-  String get restoreIsMonaBackup =>
-      'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.';
-  @override
-  String get restoreNewerNikki =>
-      'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.';
+  String get curveEstimate =>
+      'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt';
   @override
   String get dailyBackup => 'Tägliches Backup';
+  @override
+  String get dailyBackupChooseFolder => 'Ordner auswählen';
+  @override
+  String get dailyBackupFailed => 'Das tägliche Backup ist fehlgeschlagen';
+  @override
+  String dailyBackupFailedHint({required Object folder}) =>
+      'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.';
+  @override
+  String get dailyBackupHint =>
+      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
   @override
   String get dailyBackupOff =>
       'In einen Ordner deiner Wahl, wenn du Nikki öffnest';
@@ -742,28 +726,26 @@ class TranslationsDe extends Translations
   String dailyBackupWaiting({required Object folder}) =>
       'In „${folder}“, noch kein Backup';
   @override
-  String get dailyBackupHint =>
-      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
+  String get deleteAccount => 'Konto löschen';
   @override
-  String get dailyBackupChooseFolder => 'Ordner auswählen';
+  String get deleteAccountExplanation =>
+      'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.';
   @override
-  String get dailyBackupFailed => 'Das tägliche Backup ist fehlgeschlagen';
+  String get deleteAccountQuestion => 'Dein Konto löschen?';
   @override
-  String dailyBackupFailedHint({required Object folder}) =>
-      'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.';
+  String get deviceName => 'Name dieses Handys';
   @override
-  String get hrtStartDate => 'Beginn der HET';
+  String get deviceNameDefault => 'Android-Handy';
   @override
-  String get hrtStartDateDefault => 'Datum deiner ersten Einnahme';
+  String get devices => 'Geräte';
   @override
-  String get curveCalibration =>
-      'Nikki passt die Kurve an die Blutwerte an, die du einträgst.';
+  String get enterWords => '24 Wörter eingeben';
   @override
-  String get curveCalibrationOff =>
-      'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.';
+  String get enterWordsAgain =>
+      'Gib deine 24 Wörter noch einmal ein. So weißt du, dass sie richtig aufgeschrieben sind.';
   @override
-  String get curveEstimate =>
-      'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt';
+  String get enterWordsToSignIn =>
+      'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.';
   @override
   String get facts => 'Fakten und Quellen';
   @override
@@ -775,13 +757,162 @@ class TranslationsDe extends Translations
   @override
   String get factsSearch => 'Suchen';
   @override
+  String get hrtStartDate => 'Beginn der HET';
+  @override
+  String get hrtStartDateDefault => 'Datum deiner ersten Einnahme';
+  @override
+  String get importChanged => 'Anders in der Datei';
+  @override
+  String get importChangedHint =>
+      'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.';
+  @override
+  String get importDeleted =>
+      'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.';
+  @override
+  String get importFromApp => 'Aus einer anderen App importieren';
+  @override
+  String get importFromAppDescription =>
+      'Fügt ein Backup von Mona zu deinem Tagebuch hinzu';
+  @override
+  String get importIsNikkiBackup =>
+      'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
+  @override
+  String get importMissing => 'Fehlt in der Datei';
+  @override
+  String get importNew => 'Neu';
+  @override
+  String get importNewerMona =>
+      'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.';
+  @override
+  String get importNothingNew => 'Alles aus dieser Datei ist schon in Nikki.';
+  @override
+  String get importOlderMona =>
+      'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.';
+  @override
+  String importSavedAt({required Object date}) => 'Gespeichert am ${date}';
+  @override
+  String get importSettingsSaved => 'Einstellungen gespeichert';
+  @override
+  String get importUnknown => 'Wird nicht importiert';
+  @override
+  String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
+  @override
+  String get importUnreadable =>
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.';
+  @override
+  String get invitation => 'Einladung';
+  @override
+  String get invitationNeeded =>
+      'Diese Einladung ist unbekannt oder schon benutzt';
+  @override
+  String get keyUnreadable =>
+      'Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.';
+  @override
+  String lastUsed({required Object time}) => 'Zuletzt benutzt: ${time}';
+  @override
   String openSource({required Object source}) => '${source} öffnen';
+  @override
+  String get phoneMayDoEverything => 'Darf alles';
   @override
   String quoteCheckedByHand({required Object date}) =>
       'Zitat von Hand geprüft, ${date}';
   @override
   String quoteCompared({required Object service, required Object date}) =>
       'Zitat mit ${service} verglichen, ${date}';
+  @override
+  String get restore => 'Wiederherstellen';
+  @override
+  String get restoreDescription => 'Zu einem Backup von Nikki zurückkehren';
+  @override
+  String get restoreDone => 'Backup wiederhergestellt';
+  @override
+  String restoreFailed({required Object error}) =>
+      'Nichts wurde wiederhergestellt. ${error}';
+  @override
+  String get restoreIsMonaBackup =>
+      'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.';
+  @override
+  String get restoreNewerNikki =>
+      'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.';
+  @override
+  String get restoreNoBackup => 'Diese Datei ist kein Backup von Nikki.';
+  @override
+  String get restoreQuestion => 'Tagebuch ersetzen?';
+  @override
+  String restoreWarning({required Object date}) =>
+      'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.';
+  @override
+  String get screenLockHint => 'Bestätige deine Bildschirmsperre';
+  @override
+  String get screenLockReason => 'Entsperre, um dein Konto zu ändern';
+  @override
+  String get screenLockTitle => 'Bist du es?';
+  @override
+  String get server => 'Server';
+  @override
+  String get serverAddress => 'Adresse des Servers';
+  @override
+  String get serverAddressInvalid =>
+      'Gib eine Adresse wie nikki.example.org ein';
+  @override
+  String get serverAddressNoUmlauts =>
+      'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt';
+  @override
+  String serverBusy({required Object server}) =>
+      '${server} ist ausgelastet. Versuch es später noch einmal.';
+  @override
+  String serverFailed({required Object server}) =>
+      '${server} konnte das nicht tun. Versuch es später noch einmal.';
+  @override
+  String serverIsNotNikki({required Object server}) =>
+      '${server} ist kein Nikki-Server';
+  @override
+  String get serverLearns =>
+      'Deine IP-Adresse, wann du dein Konto benutzt und welche Namen du deinen Geräten gibst';
+  @override
+  String get serverNeverLearns =>
+      'Nie deine 24 Wörter und nichts aus deinem Tagebuch';
+  @override
+  String serverUnreachable({required Object server}) =>
+      '${server} ist nicht erreichbar';
+  @override
+  String get signIn => 'Anmelden';
+  @override
+  String get signInAgain => 'Wieder anmelden';
+  @override
+  String get signInWithWords => 'Mit 24 Wörtern anmelden';
+  @override
+  String get signInWithWordsDescription => 'Wenn du schon ein Konto hast';
+  @override
+  String get signOut => 'Abmelden';
+  @override
+  String get signOutAnyway => 'Trotzdem abmelden';
+  @override
+  String get signOutBrowserExplanation =>
+      'Zum Anmelden braucht er dann wieder dein Handy.';
+  @override
+  String signOutDevice({required Object name}) => '${name} abmelden?';
+  @override
+  String get signOutPhoneExplanation =>
+      'Es behält sein Tagebuch und seinen Schlüssel. Wer es entsperren kann, kann es wieder anmelden.';
+  @override
+  String get signOutThisPhone => 'Auf diesem Handy abmelden';
+  @override
+  String get signOutThisPhoneExplanation =>
+      'Dein Tagebuch bleibt auf diesem Handy. Um dich wieder anzumelden, brauchst du die 24 Wörter.';
+  @override
+  String get signOutWithoutServer =>
+      'Wenn du dich trotzdem abmeldest, steht dieses Handy in der Liste der Geräte, bis ein anderes es abmeldet.';
+  @override
+  String signUpClosed({required Object server}) =>
+      '${server} nimmt gerade keine neuen Konten an';
+  @override
+  String get signedIn => 'Angemeldet';
+  @override
+  String get signedOutElsewhere => 'Dieses Handy ist abgemeldet';
+  @override
+  String get signedOutElsewhereExplanation =>
+      'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.';
   @override
   String sourceCommunityModel({required Object name}) =>
       'Community-Modell, ${name}';
@@ -798,6 +929,48 @@ class TranslationsDe extends Translations
   String sourceReviewOf({required Object who}) => 'Übersichtsarbeit, ${who}';
   @override
   String sourceStudy({required Object who}) => 'Studie, ${who}';
+  @override
+  String get thisPhone => 'Dieses Handy';
+  @override
+  String get tooManyRequests => 'Zu viele Versuche. Warte eine Minute.';
+  @override
+  String get tooManySessions =>
+      'Zu viele Geräte sind angemeldet. Melde zuerst eines ab.';
+  @override
+  String get tryAgain => 'Noch einmal versuchen';
+  @override
+  String unknownAccount({required Object server}) =>
+      '${server} kennt kein Konto mit diesen Wörtern';
+  @override
+  String get whatNobodyCanRestore => 'Was niemand wiederherstellen kann';
+  @override
+  String get whatTheServerLearns => 'Was der Server erfährt';
+  @override
+  String get whoeverHasTheWords =>
+      'Wer die 24 Wörter hat, hat das Konto. Schick sie niemandem.';
+  @override
+  String wordCount({required Object count}) => '${count} von 24';
+  @override
+  String wordUnknown({required Object word}) =>
+      '„${word}“ gehört nicht zu den Wörtern';
+  @override
+  String get wordsAreTheOnlyWayIn =>
+      'Es gibt keine E-Mail-Adresse, kein Passwort und kein Zurücksetzen. Ohne die 24 Wörter und ohne ein angemeldetes Handy kommt niemand mehr hinein.';
+  @override
+  String get wordsCopied =>
+      'Kopiert. Andere Apps können die Zwischenablage lesen.';
+  @override
+  String get wordsDiffer => 'Das sind nicht die Wörter von der Seite davor';
+  @override
+  String get wordsField => '24 Wörter';
+  @override
+  String get wordsWrong =>
+      'Ein Wort ist falsch oder steht an der falschen Stelle';
+  @override
+  String get yourWords => 'Deine 24 Wörter';
+  @override
+  String get yourWordsIntroduction =>
+      'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -975,18 +1148,18 @@ class TranslationsDe extends Translations
         other: 'Beutel',
       );
   @override
-  String importPresent({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: '${count} Eintrag ist schon in Nikki',
-        other: '${count} Einträge sind schon in Nikki',
-      );
-  @override
   String importDone({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${count} Eintrag importiert',
         other: '${count} Einträge importiert',
+      );
+  @override
+  String importPresent({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Eintrag ist schon in Nikki',
+        other: '${count} Einträge sind schon in Nikki',
       );
 }
 
@@ -1316,47 +1489,36 @@ extension on TranslationsDe {
       'deliveryFormPump' => 'Pumpe',
       'deliveryFormSachet' => 'Beutel',
       'deliveryFormGram' => 'Tube',
-      'importFromApp' => 'Aus einer anderen App importieren',
-      'importFromAppDescription' =>
-        'Fügt ein Backup von Mona zu deinem Tagebuch hinzu',
-      'importSavedAt' => ({required Object date}) => 'Gespeichert am ${date}',
-      'importNew' => 'Neu',
-      'importChanged' => 'Anders in der Datei',
-      'importChangedHint' =>
-        'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.',
-      'importDeleted' =>
-        'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
-      'importMissing' => 'Fehlt in der Datei',
-      'importUnknown' => 'Wird nicht importiert',
-      'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
-      'importNothingNew' => 'Alles aus dieser Datei ist schon in Nikki.',
-      'importSettingsSaved' => 'Einstellungen gespeichert',
-      'importUnreadable' =>
-        'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.',
-      'importIsNikkiBackup' =>
-        'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
-      'importNewerMona' =>
-        'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.',
-      'importOlderMona' =>
-        'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.',
+      'account' => 'Konto',
+      'accountCreated' => 'Konto angelegt',
+      'accountDeleted' => 'Konto gelöscht',
+      'accountFailed' => 'Das hat nicht geklappt. Versuch es noch einmal.',
+      'accountIntroduction' =>
+        'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.',
+      'accountOff' => 'Aus. Nikki funktioniert auch ohne.',
+      'accountUnreadable' => 'Schlüssel nicht lesbar. Melde dich wieder an.',
       'backUp' => 'Backup erstellen',
       'backUpDescription' => 'Dein ganzes Tagebuch in einer Datei speichern',
       'backupDamaged' => ({required Object error}) =>
           'Die Datei ist beschädigt: ${error}',
-      'restore' => 'Wiederherstellen',
-      'restoreDescription' => 'Zu einem Backup von Nikki zurückkehren',
-      'restoreQuestion' => 'Tagebuch ersetzen?',
-      'restoreWarning' => ({required Object date}) =>
-          'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.',
-      'restoreDone' => 'Backup wiederhergestellt',
-      'restoreFailed' => ({required Object error}) =>
-          'Nichts wurde wiederhergestellt. ${error}',
-      'restoreNoBackup' => 'Diese Datei ist kein Backup von Nikki.',
-      'restoreIsMonaBackup' =>
-        'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.',
-      'restoreNewerNikki' =>
-        'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.',
+      'browserMayUseTheDiary' => 'Darf nur das Tagebuch lesen und schreiben',
+      'copyWords' => 'Kopieren',
+      'createAccount' => 'Konto anlegen',
+      'createAccountDescription' =>
+        'Halte Papier oder einen Passwortmanager bereit',
+      'curveCalibration' =>
+        'Nikki passt die Kurve an die Blutwerte an, die du einträgst.',
+      'curveCalibrationOff' =>
+        'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.',
+      'curveEstimate' =>
+        'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt',
       'dailyBackup' => 'Tägliches Backup',
+      'dailyBackupChooseFolder' => 'Ordner auswählen',
+      'dailyBackupFailed' => 'Das tägliche Backup ist fehlgeschlagen',
+      'dailyBackupFailedHint' => ({required Object folder}) =>
+          'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.',
+      'dailyBackupHint' =>
+        'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
       'dailyBackupOff' => 'In einen Ordner deiner Wahl, wenn du Nikki öffnest',
       'dailyBackupOn' => ({required Object folder, required Object date}) =>
           'In „${folder}“, zuletzt am ${date}',
@@ -1364,30 +1526,114 @@ extension on TranslationsDe {
           'Speichert in „${folder}“…',
       'dailyBackupWaiting' => ({required Object folder}) =>
           'In „${folder}“, noch kein Backup',
-      'dailyBackupHint' =>
-        'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
-      'dailyBackupChooseFolder' => 'Ordner auswählen',
-      'dailyBackupFailed' => 'Das tägliche Backup ist fehlgeschlagen',
-      'dailyBackupFailedHint' => ({required Object folder}) =>
-          'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.',
-      'hrtStartDate' => 'Beginn der HET',
-      'hrtStartDateDefault' => 'Datum deiner ersten Einnahme',
-      'curveCalibration' =>
-        'Nikki passt die Kurve an die Blutwerte an, die du einträgst.',
-      'curveCalibrationOff' =>
-        'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.',
-      'curveEstimate' =>
-        'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt',
+      'deleteAccount' => 'Konto löschen',
+      'deleteAccountExplanation' =>
+        'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.',
+      'deleteAccountQuestion' => 'Dein Konto löschen?',
+      'deviceName' => 'Name dieses Handys',
+      'deviceNameDefault' => 'Android-Handy',
+      'devices' => 'Geräte',
+      'enterWords' => '24 Wörter eingeben',
+      'enterWordsAgain' =>
+        'Gib deine 24 Wörter noch einmal ein. So weißt du, dass sie richtig aufgeschrieben sind.',
+      'enterWordsToSignIn' =>
+        'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.',
       'facts' => 'Fakten und Quellen',
       'factsDescription' => 'Alles, was Nikki behauptet, mit Quelle',
       'factsNoMatch' => 'Kein Eintrag passt',
       'factsOtherStudies' => 'Andere Studien fanden etwas anderes',
       'factsSearch' => 'Suchen',
+      'hrtStartDate' => 'Beginn der HET',
+      'hrtStartDateDefault' => 'Datum deiner ersten Einnahme',
+      'importChanged' => 'Anders in der Datei',
+      'importChangedHint' =>
+        'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.',
+      'importDeleted' =>
+        'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
+      'importFromApp' => 'Aus einer anderen App importieren',
+      'importFromAppDescription' =>
+        'Fügt ein Backup von Mona zu deinem Tagebuch hinzu',
+      'importIsNikkiBackup' =>
+        'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
+      'importMissing' => 'Fehlt in der Datei',
+      'importNew' => 'Neu',
+      'importNewerMona' =>
+        'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.',
+      'importNothingNew' => 'Alles aus dieser Datei ist schon in Nikki.',
+      'importOlderMona' =>
+        'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.',
+      'importSavedAt' => ({required Object date}) => 'Gespeichert am ${date}',
+      'importSettingsSaved' => 'Einstellungen gespeichert',
+      'importUnknown' => 'Wird nicht importiert',
+      'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
+      'importUnreadable' =>
+        'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona.',
+      'invitation' => 'Einladung',
+      'invitationNeeded' => 'Diese Einladung ist unbekannt oder schon benutzt',
+      'keyUnreadable' =>
+        'Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.',
+      'lastUsed' => ({required Object time}) => 'Zuletzt benutzt: ${time}',
       'openSource' => ({required Object source}) => '${source} öffnen',
+      'phoneMayDoEverything' => 'Darf alles',
       'quoteCheckedByHand' => ({required Object date}) =>
           'Zitat von Hand geprüft, ${date}',
       'quoteCompared' => ({required Object service, required Object date}) =>
           'Zitat mit ${service} verglichen, ${date}',
+      'restore' => 'Wiederherstellen',
+      'restoreDescription' => 'Zu einem Backup von Nikki zurückkehren',
+      'restoreDone' => 'Backup wiederhergestellt',
+      'restoreFailed' => ({required Object error}) =>
+          'Nichts wurde wiederhergestellt. ${error}',
+      'restoreIsMonaBackup' =>
+        'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.',
+      'restoreNewerNikki' =>
+        'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.',
+      'restoreNoBackup' => 'Diese Datei ist kein Backup von Nikki.',
+      'restoreQuestion' => 'Tagebuch ersetzen?',
+      'restoreWarning' => ({required Object date}) =>
+          'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.',
+      'screenLockHint' => 'Bestätige deine Bildschirmsperre',
+      'screenLockReason' => 'Entsperre, um dein Konto zu ändern',
+      'screenLockTitle' => 'Bist du es?',
+      'server' => 'Server',
+      'serverAddress' => 'Adresse des Servers',
+      'serverAddressInvalid' => 'Gib eine Adresse wie nikki.example.org ein',
+      'serverAddressNoUmlauts' =>
+        'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt',
+      'serverBusy' => ({required Object server}) =>
+          '${server} ist ausgelastet. Versuch es später noch einmal.',
+      'serverFailed' => ({required Object server}) =>
+          '${server} konnte das nicht tun. Versuch es später noch einmal.',
+      'serverIsNotNikki' => ({required Object server}) =>
+          '${server} ist kein Nikki-Server',
+      'serverLearns' =>
+        'Deine IP-Adresse, wann du dein Konto benutzt und welche Namen du deinen Geräten gibst',
+      'serverNeverLearns' =>
+        'Nie deine 24 Wörter und nichts aus deinem Tagebuch',
+      'serverUnreachable' => ({required Object server}) =>
+          '${server} ist nicht erreichbar',
+      'signIn' => 'Anmelden',
+      'signInAgain' => 'Wieder anmelden',
+      'signInWithWords' => 'Mit 24 Wörtern anmelden',
+      'signInWithWordsDescription' => 'Wenn du schon ein Konto hast',
+      'signOut' => 'Abmelden',
+      'signOutAnyway' => 'Trotzdem abmelden',
+      'signOutBrowserExplanation' =>
+        'Zum Anmelden braucht er dann wieder dein Handy.',
+      'signOutDevice' => ({required Object name}) => '${name} abmelden?',
+      'signOutPhoneExplanation' =>
+        'Es behält sein Tagebuch und seinen Schlüssel. Wer es entsperren kann, kann es wieder anmelden.',
+      'signOutThisPhone' => 'Auf diesem Handy abmelden',
+      'signOutThisPhoneExplanation' =>
+        'Dein Tagebuch bleibt auf diesem Handy. Um dich wieder anzumelden, brauchst du die 24 Wörter.',
+      'signOutWithoutServer' =>
+        'Wenn du dich trotzdem abmeldest, steht dieses Handy in der Liste der Geräte, bis ein anderes es abmeldet.',
+      'signUpClosed' => ({required Object server}) =>
+          '${server} nimmt gerade keine neuen Konten an',
+      'signedIn' => 'Angemeldet',
+      'signedOutElsewhere' => 'Dieses Handy ist abgemeldet',
+      'signedOutElsewhereExplanation' =>
+        'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.',
       'sourceCommunityModel' => ({required Object name}) =>
           'Community-Modell, ${name}',
       'sourceGuideline' => ({required Object name}) => 'Leitlinie, ${name}',
@@ -1397,6 +1643,29 @@ extension on TranslationsDe {
       'sourceReview' => 'Übersichtsarbeit',
       'sourceReviewOf' => ({required Object who}) => 'Übersichtsarbeit, ${who}',
       'sourceStudy' => ({required Object who}) => 'Studie, ${who}',
+      'thisPhone' => 'Dieses Handy',
+      'tooManyRequests' => 'Zu viele Versuche. Warte eine Minute.',
+      'tooManySessions' =>
+        'Zu viele Geräte sind angemeldet. Melde zuerst eines ab.',
+      'tryAgain' => 'Noch einmal versuchen',
+      'unknownAccount' => ({required Object server}) =>
+          '${server} kennt kein Konto mit diesen Wörtern',
+      'whatNobodyCanRestore' => 'Was niemand wiederherstellen kann',
+      'whatTheServerLearns' => 'Was der Server erfährt',
+      'whoeverHasTheWords' =>
+        'Wer die 24 Wörter hat, hat das Konto. Schick sie niemandem.',
+      'wordCount' => ({required Object count}) => '${count} von 24',
+      'wordUnknown' => ({required Object word}) =>
+          '„${word}“ gehört nicht zu den Wörtern',
+      'wordsAreTheOnlyWayIn' =>
+        'Es gibt keine E-Mail-Adresse, kein Passwort und kein Zurücksetzen. Ohne die 24 Wörter und ohne ein angemeldetes Handy kommt niemand mehr hinein.',
+      'wordsCopied' => 'Kopiert. Andere Apps können die Zwischenablage lesen.',
+      'wordsDiffer' => 'Das sind nicht die Wörter von der Seite davor',
+      'wordsField' => '24 Wörter',
+      'wordsWrong' => 'Ein Wort ist falsch oder steht an der falschen Stelle',
+      'yourWords' => 'Deine 24 Wörter',
+      'yourWordsIntroduction' =>
+        'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,
@@ -1548,17 +1817,17 @@ extension on TranslationsDe {
             one: 'Beutel',
             other: 'Beutel',
           ),
-      'importPresent' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '${count} Eintrag ist schon in Nikki',
-            other: '${count} Einträge sind schon in Nikki',
-          ),
       'importDone' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,
             one: '${count} Eintrag importiert',
             other: '${count} Einträge importiert',
+          ),
+      'importPresent' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+            count,
+            one: '${count} Eintrag ist schon in Nikki',
+            other: '${count} Einträge sind schon in Nikki',
           ),
       _ => null,
     };

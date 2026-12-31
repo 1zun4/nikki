@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "test: diary survives an update",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 110, "cachedInput": 38592811, "cacheWrite": 193382, "output": 64614 },
+      "usd": 10.56
+    }
+  ]
+}
