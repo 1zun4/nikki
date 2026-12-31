@@ -48,8 +48,7 @@ void main() {
 
     await $('Trend weight').scrollTo().tap();
     await $(RegExp('0\\.5 kg or more')).scrollTo();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
 
     await $('Body fat').scrollTo().tap();
     await $(RegExp('trans women')).scrollTo();
@@ -108,8 +107,7 @@ void main() {
     await $(importConfirm).tap();
     await $('60 entries imported').waitUntilVisible();
 
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
 
     await $(_navTabBody).tap();
     await $('Trend weight').waitUntilVisible();
@@ -120,8 +118,7 @@ void main() {
 
     await $(_bodyHistoryButton).tap();
     await $('Entries').waitUntilVisible();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
 
     await $(Symbols.home_rounded).tap();
     await $.openImport(fileName);

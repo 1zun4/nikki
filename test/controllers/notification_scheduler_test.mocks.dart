@@ -578,6 +578,16 @@ class MockPreferencesService extends _i1.Mock
       ) as _i12.Future<void>);
 
   @override
+  _i12.Future<void> setWeekStart(int? weekday) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeekStart,
+          [weekday],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
   _i12.Future<void> setWeightUnit(_i11.WeightUnit? unit) => (super.noSuchMethod(
         Invocation.method(
           #setWeightUnit,

@@ -84,7 +84,8 @@ void main() async {
                       context.read<MealProvider>().fetchMeals(),
                     ]))),
         ChangeNotifierProvider(create: (_) => FactProvider()),
-        ChangeNotifierProvider(create: (_) => TodayProvider()),
+        ChangeNotifierProvider(
+            create: (_) => TodayProvider(dayStart: preferencesService)),
         ChangeNotifierProvider.value(value: preferencesService),
         ChangeNotifierProvider(
             create: (_) => AppThemeProvider(preferencesService)),

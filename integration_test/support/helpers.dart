@@ -9,6 +9,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/main.dart' as app;
 import 'package:patrol/patrol.dart';
@@ -76,6 +77,13 @@ extension MonaHelper on PatrolIntegrationTester {
   Future<void> openSchedules() async {
     await this(Symbols.settings_rounded).tap();
     await this(_settingsSchedulesTile).scrollTo().tap();
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> goBack() async {
+    await pumpAndSettle();
+    await this(find.byTooltip('Back')).tap();
+    await pumpAndSettle();
   }
 
   /// @agent claude-opus-5-6

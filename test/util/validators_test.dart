@@ -320,6 +320,16 @@ void main() {
       expect(results, expected);
     });
 
+    test('requiredIntUpTo takes 1 up to the maximum', () {
+      expect(
+        [
+          for (final value in ['', '0', '1', '365', '366'])
+            requiredIntUpTo(value, 365) == null,
+        ],
+        [false, false, true, true, false],
+      );
+    });
+
     test('requiredList works correctly', () {
       // Arrange
       final cases = [
