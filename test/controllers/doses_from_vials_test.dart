@@ -332,6 +332,11 @@ void main() {
       expect(diary.item(1).remainingDose, _d('5'));
     });
 
+    test('stays after an earlier dose was deleted', () async {
+      await diary.manager.deleteIntake(diary.intakes.intakes.single);
+      expect(diary.item(1).remainingDose, _d('7'));
+    });
+
     test('stays after an earlier dose was edited', () async {
       await diary.edit(diary.intakes.intakes.single, dose: '1');
       expect(diary.item(1).remainingDose, _d('6'));
@@ -377,5 +382,9 @@ void main() {
     };
     expect((left[7], left[77], left[177], left[259]),
         (_d('5'), _d('3'), _d('4'), _d('5')));
+    expect(
+        await diary.db.query('nikki_supply_adjustments',
+            where: 'supplyItemId IN (77, 177)'),
+        hasLength(2));
   });
 }

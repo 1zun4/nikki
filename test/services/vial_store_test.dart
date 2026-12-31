@@ -482,6 +482,8 @@ void main() {
     await diary.addLiquid(diary.liquid(1, 3, '0.4'));
 
     await expectVial(1, '10', '2.4', '25/6');
+    await diary.take(1, 4, '3');
+    expect(diary.item(1).remainingDose, _d('9'));
     await recordUnexplainedStock(diary.db);
     expect((await diary.history(1)).adjustments, hasLength(1));
   });

@@ -518,6 +518,8 @@ void main() {
     );
 
     expect(Vial.fromMap(vial.toMap()).toMap(), vial.toMap());
-    expect(Vial.fromMap(vial.toMap()).startStrength, _f('10/3'));
+    final read = Vial.fromMap(vial.toMap());
+    expect((read.startStrength, read.syringe, read.mixedOn),
+        (_f('10/3'), SyringeSize.units30, _day(1)));
   });
 }

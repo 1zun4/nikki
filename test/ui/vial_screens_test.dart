@@ -750,6 +750,19 @@ void main() {
     });
   });
 
+  testWidgets('a volume nobody touched keeps its fraction', (tester) async {
+    await run(tester, () => addVial(aVial(strength: '3.5')), () async {
+      final id = supplies.medicationItems.single.id;
+      await show(tester, VialStartPage(vialId: id));
+      expect(textOf(tester, 'startVolume'), '2.857');
+      await type(tester, 'startAmount', '12');
+      await tapKey(tester, 'vialStartSave');
+      final contents = supplies.contentsOf(supplies.medicationItems.single);
+      expect(contents.strength.value, '4.2'.toFraction);
+      expect(contents.volume.value, '20/7'.toFraction);
+    });
+  });
+
   testWidgets('taking liquid away leads to the adjustment or the start',
       (tester) async {
     await run(tester, () => addVial(aVial()), () async {
