@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
@@ -21,9 +23,13 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
+import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -67,6 +73,8 @@ void main() {
   late BloodTestProvider bloodTests;
   late ScheduleStateProvider states;
   late SymptomProvider symptoms;
+  late MeasurementProvider measurements;
+  late MealProvider meals;
 
   setUpAll(() async {
     await initializeDateFormatting('en');
@@ -81,8 +89,14 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     db = await AppDatabase.getInstance().database;
     preferences = await PreferencesService.init();
-    (:schedules, :intakes, :supplies, :bloodTests, measurements: _, meals: _) =
-        await db.providers(preferences);
+    (
+      :schedules,
+      :intakes,
+      :supplies,
+      :bloodTests,
+      :measurements,
+      :meals,
+    ) = await db.providers(preferences);
     states = ScheduleStateProvider(db: db);
     await states.fetchStates();
     symptoms = SymptomProvider(db: db);
@@ -105,6 +119,8 @@ void main() {
           ChangeNotifierProvider.value(value: bloodTests),
           ChangeNotifierProvider.value(value: states),
           ChangeNotifierProvider.value(value: symptoms),
+          ChangeNotifierProvider.value(value: measurements),
+          ChangeNotifierProvider.value(value: meals),
           ChangeNotifierProvider(create: (_) => FactProvider(topics: const [])),
           ChangeNotifierProvider(create: (_) => TodayProvider()),
           ChangeNotifierProvider(create: (_) => IntakeTimeProvider(schedules)),
@@ -278,6 +294,23 @@ void main() {
 
       expect(symptoms.isEmpty, isTrue);
       expect(find.text('Did you notice anything?'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the question comes while Home stays open', (tester) async {
+    sized(tester);
+    var time = DateTime(2026, 6, 13, 3, 59);
+    await withClock(Clock(() => time), () async {
+      await tester.runAsync(() => symptoms.answerFeltFine(
+          SymptomCheck(firstDay: _june(1), lastDay: _june(6), feltFine: true)));
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await tester.pumpAndSettle();
+      expect(find.text('Did you notice anything?'), findsNothing);
+
+      time = DateTime(2026, 6, 13, 4, 1);
+      await tester.pump(const Duration(minutes: 2));
+      await tester.pumpAndSettle();
+      expect(find.text('From Jun 6 to Jun 13'), findsOneWidget);
     });
   });
 
@@ -564,6 +597,73 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Your guess: Night mix'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Home shows the newest entry, without any schedule too',
+      (tester) async {
+    sized(tester);
+    await at(now, () async {
+      await tester.runAsync(() => symptoms
+          .add(Symptom(id: 1, name: 'nausea', days: [_june(3), _june(4)])));
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await tester.pumpAndSettle();
+      expect(find.text('Nausea • Jun 4'), findsOneWidget);
+
+      await tester.runAsync(() => symptoms.answerFeltFine(SymptomCheck(
+          firstDay: _june(3), lastDay: _june(10), feltFine: true)));
+      await tester.pumpAndSettle();
+      expect(find.text('Felt fine • From Jun 3 to Jun 10'), findsOneWidget);
+
+      await tester.runAsync(() =>
+          symptoms.add(Symptom(id: 2, name: 'itching', days: [_june(10)])));
+      await tester.pumpAndSettle();
+      expect(find.text('Itching • Jun 10'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a restored diary brings its symptoms along', (tester) async {
+    sized(tester);
+    await at(now, () async {
+      await fill(tester);
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await tester.pumpAndSettle();
+      final context = tester.element(find.byType(HomePage));
+      await tester.runAsync(() => context.reloadDiary(
+            after: () => db.insert('nikki_symptoms',
+                Symptom(name: 'nausea', days: [_june(4)]).toMap()),
+          ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Nausea • Jun 4'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the estimate follows the blood tests, as on Levels',
+      (tester) async {
+    sized(tester);
+    String estimate() => tester
+        .widget<Text>(find.textContaining(RegExp(r'^Estradiol: \d+ to')))
+        .data!;
+    await at(now, () async {
+      await fill(tester);
+      await tester.runAsync(() =>
+          symptoms.add(Symptom(id: 1, name: 'nausea', days: [_june(10)])));
+      await tester.pumpWidget(wrap(const SymptomPage(1)));
+      await tester.pumpAndSettle();
+      final before = estimate();
+
+      await tester.runAsync(() async {
+        await preferences.setCalibrationEnabled(true);
+        await bloodTests.add(BloodTest(
+          dateTime: DateTime(2026, 6, 10, 9).toUtc(),
+          timeZone: 'Europe/Paris',
+          estradiolLevels:
+              UnitValue(Decimal.fromInt(1000), EstradiolUnit.pg_mL),
+        ));
+      });
+      await tester.pumpAndSettle();
+      expect(estimate(), isNot(before));
     });
   });
 
