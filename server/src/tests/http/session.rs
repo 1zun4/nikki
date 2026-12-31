@@ -5,13 +5,15 @@ use data_encoding::BASE64URL_NOPAD;
 use rand::random;
 use rstest::rstest;
 use sea_orm::sea_query::Expr;
-use sea_orm::{ColumnTrait, EntityTrait, QueryFilter};
+use sea_orm::{ColumnTrait, ConnectOptions, ConnectionTrait, Database, EntityTrait, QueryFilter};
 use serde_json::{Value, json};
 use time::{Duration, PrimitiveDateTime};
 use uuid::Uuid;
 
 use crate::entities::session;
 use crate::http::now_utc;
+use crate::routes::router;
+use crate::state::AppState;
 use crate::tests::{Server, request};
 
 /// @agent claude-opus-5-6
@@ -90,6 +92,53 @@ async fn a_future_last_used_time_is_set_back_to_now() {
         .unwrap()
         .unwrap();
     assert!(row.last_used_at <= now_utc() + Duration::seconds(5));
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn a_failing_last_used_update_still_answers() {
+    let server = Server::new().await;
+    let (key, _) = server.account().await;
+    let name = format!("readonly {}", random::<u64>());
+    let token = server
+        .signed(
+            &key,
+            "POST /sessions",
+            &json!({ "name": name, "kind": "phone" }),
+        )
+        .await
+        .text("token");
+    let before = now_utc().replace_nanosecond(0).unwrap() - Duration::hours(2);
+    last_used(&server, &name, before).await;
+
+    let mut options = ConnectOptions::new(&server.state.config.database_url);
+    options
+        .max_connections(1)
+        .min_connections(1)
+        .sqlx_logging(false);
+    let read_only = Database::connect(options).await.unwrap();
+    read_only
+        .execute_unprepared("SET SESSION transaction_read_only = 1")
+        .await
+        .unwrap();
+    let state = AppState::new(read_only, (*server.state.config).clone());
+    let read_only_server = Server {
+        router: router(state.clone()).unwrap(),
+        state,
+    };
+
+    let answer = read_only_server
+        .bearer(&token, "GET /items", &Value::Null)
+        .await;
+    assert_eq!(answer.status, 200);
+
+    let row = session::Entity::find()
+        .filter(session::Column::Name.eq(&name))
+        .one(&server.state.db)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(row.last_used_at, before);
 }
 
 /// @agent claude-opus-5-6

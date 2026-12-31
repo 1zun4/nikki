@@ -19,7 +19,6 @@ use crate::http::error::ApiError;
 use crate::state::AppState;
 
 pub const MAX_ADDRESSES: u64 = 100_000;
-const MAX_ACCOUNTS: u64 = 100_000;
 const IDLE_LIFETIME: Duration = Duration::from_secs(120);
 
 /// @agent claude-opus-5-6
@@ -36,15 +35,15 @@ impl Rates {
         Self::with_capacity(limits, MAX_ADDRESSES)
     }
 
-    pub fn with_capacity(limits: &Limits, max_addresses: u64) -> Self {
+    pub fn with_capacity(limits: &Limits, max_capacity: u64) -> Self {
         Self {
             addresses: Cache::builder()
-                .max_capacity(max_addresses)
+                .max_capacity(max_capacity)
                 .time_to_idle(IDLE_LIFETIME)
                 .eviction_policy(EvictionPolicy::lru())
                 .build(),
             accounts: Cache::builder()
-                .max_capacity(MAX_ACCOUNTS)
+                .max_capacity(max_capacity)
                 .time_to_idle(IDLE_LIFETIME)
                 .eviction_policy(EvictionPolicy::lru())
                 .build(),

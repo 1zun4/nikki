@@ -7,8 +7,10 @@ use axum::http::header::RETRY_AFTER;
 use axum::http::{HeaderMap, Method, Request};
 use rstest::rstest;
 use serde_json::Value;
+use uuid::Uuid;
 
 use crate::config::Limits;
+use crate::http::error::ApiError;
 use crate::http::rates::{MAX_ADDRESSES, Rates, client_address, network};
 use crate::tests::{Server, request};
 
@@ -125,6 +127,50 @@ fn address_table_stays_bounded() {
         rates.count_address_ip(ip).unwrap();
     }
     assert!(rates.address_count() <= MAX_ADDRESSES);
+}
+
+/// @agent gemini-4-neon
+#[test]
+fn full_tables_keep_the_newest_visitor_and_account() {
+    let limits = Limits {
+        address_requests: NonZeroU32::new(1).unwrap(),
+        account_requests: NonZeroU32::new(1).unwrap(),
+        ..Limits::default()
+    };
+    let rates = Rates::with_capacity(&limits, 16);
+
+    for i in 0..16u32 {
+        let ip = IpAddr::V4(Ipv4Addr::from(0x0a00_0000 + i));
+        let account = Uuid::from_u128(u128::from(i) + 1);
+        for _ in 0..8 {
+            let _ = rates.count_address_ip(ip);
+            let _ = rates.count_account(account);
+        }
+    }
+    rates.forget_old();
+    for i in 16..200u32 {
+        let ip = IpAddr::V4(Ipv4Addr::from(0x0a00_0000 + i));
+        let account = Uuid::from_u128(u128::from(i) + 1);
+        let _ = rates.count_address_ip(ip);
+        let _ = rates.count_account(account);
+    }
+    rates.forget_old();
+
+    let late_ip = IpAddr::V4(Ipv4Addr::new(10, 1, 0, 1));
+    assert!(rates.count_address_ip(late_ip).is_ok());
+    rates.forget_old();
+    assert!(matches!(
+        rates.count_address_ip(late_ip),
+        Err(ApiError::TooManyRequests(_))
+    ));
+
+    let late_account = Uuid::new_v4();
+    assert!(rates.count_account(late_account).is_ok());
+    rates.forget_old();
+    assert!(matches!(
+        rates.count_account(late_account),
+        Err(ApiError::TooManyRequests(_))
+    ));
 }
 
 /// @agent claude-opus-5-6

@@ -3,28 +3,36 @@ mod config;
 mod http;
 mod routes;
 
+use std::collections::VecDeque;
 use std::env::{temp_dir, var};
+use std::fs::OpenOptions;
+use std::io;
 use std::net::SocketAddr;
+use std::pin::Pin;
+use std::task::{Context, Poll};
+use std::time::Duration;
 
 use axum::Router;
-use axum::body::{Body, to_bytes};
+use axum::body::{Body, Bytes, to_bytes};
 use axum::extract::ConnectInfo;
 use axum::http::header::{AUTHORIZATION, CONTENT_TYPE};
 use axum::http::{HeaderMap, Method, Request, StatusCode};
 use data_encoding::BASE64URL_NOPAD;
 use ed25519_dalek::{Signer, SigningKey};
+use hyper::body::{Body as HyperBody, Frame};
 use rand::random;
 use sea_orm::{ConnectOptions, Database};
 use sea_orm_migration::MigratorTrait;
 use serde_json::{Value, from_slice, json};
 use tokio::sync::OnceCell;
+use tokio::task::spawn_blocking;
 use tower::ServiceExt;
 use uuid::Uuid;
 
 use crate::config::{Config, Limits, SignUp};
 use crate::http::signature::signed_message;
 use crate::migration::Migrator;
-use crate::routes::router;
+use crate::routes::{router, router_with_timeout};
 use crate::state::AppState;
 
 const HOST: &str = "nikki.example.org";
@@ -80,7 +88,23 @@ impl Server {
         options.max_connections(4).sqlx_logging(false);
         let db = Database::connect(options).await.unwrap();
         MIGRATED
-            .get_or_init(async || Migrator::up(&db, None).await.unwrap())
+            .get_or_init(async || {
+                let path = temp_dir().join("nikki-test-migrate.lock");
+                let lock = spawn_blocking(move || {
+                    let file = OpenOptions::new()
+                        .create(true)
+                        .truncate(false)
+                        .write(true)
+                        .open(path)
+                        .unwrap();
+                    file.lock().unwrap();
+                    file
+                })
+                .await
+                .unwrap();
+                Migrator::up(&db, None).await.unwrap();
+                drop(lock);
+            })
             .await;
         let state = AppState::new(db, config);
         state.deleted_accounts.open().await.unwrap();
@@ -88,6 +112,12 @@ impl Server {
             router: router(state.clone()).unwrap(),
             state,
         }
+    }
+
+    async fn with_timeout(request_timeout: Duration) -> Self {
+        let mut server = Self::new().await;
+        server.router = router_with_timeout(server.state.clone(), request_timeout).unwrap();
+        server
     }
 
     async fn send(&self, mut request: Request<Body>) -> Answer {
@@ -211,4 +241,44 @@ fn proven(
         Some(format!("Signature {}", fields.join("."))),
         body,
     )
+}
+
+/// @agent gemini-4-neon
+struct PendingBody;
+
+impl HyperBody for PendingBody {
+    type Data = Bytes;
+    type Error = io::Error;
+
+    fn poll_frame(
+        self: Pin<&mut Self>,
+        _cx: &mut Context<'_>,
+    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
+        Poll::Pending
+    }
+}
+
+/// @agent gemini-4-neon
+struct ChunkedBody {
+    chunks: VecDeque<Bytes>,
+}
+
+impl ChunkedBody {
+    fn new(chunks: impl IntoIterator<Item = Bytes>) -> Self {
+        Self {
+            chunks: chunks.into_iter().collect(),
+        }
+    }
+}
+
+impl HyperBody for ChunkedBody {
+    type Data = Bytes;
+    type Error = io::Error;
+
+    fn poll_frame(
+        mut self: Pin<&mut Self>,
+        _cx: &mut Context<'_>,
+    ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
+        Poll::Ready(self.chunks.pop_front().map(|chunk| Ok(Frame::data(chunk))))
+    }
 }

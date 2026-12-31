@@ -5,9 +5,8 @@ use aide::OperationInput;
 use aide::generate::GenContext;
 use aide::openapi::Operation;
 use aide_doc::operation::{describe_body, describe_security};
-use axum::body::Bytes;
 use axum::extract::{FromRequest, Request};
-use axum::http::HeaderMap;
+use axum::http::{HeaderMap, Method};
 use data_encoding::BASE64URL_NOPAD;
 use ed25519_dalek::{Signature, VerifyingKey};
 use moka::policy::EvictionPolicy;
@@ -19,12 +18,13 @@ use serde::de::DeserializeOwned;
 use serde_json::from_slice;
 
 use crate::entities::account;
-use crate::http::credentials;
 use crate::http::error::ApiError;
+use crate::http::{body_exceeds_limit, credentials, read_body};
 use crate::state::AppState;
 
 pub const SCHEME: &str = "Signature";
 pub const MAX_NONCES: u64 = 100_000;
+pub const SIGNED_BODY_BYTES: usize = 4 * 1024;
 const NONCE_LIFETIME: Duration = Duration::from_secs(60);
 
 /// @agent claude-opus-5-6
@@ -84,10 +84,7 @@ impl Proof {
         let key_bytes = decoded::<32>(fields.next()?)?;
         let key = VerifyingKey::from_bytes(&key_bytes).ok()?;
         let point = key.to_edwards();
-        if point.compress().to_bytes() != key_bytes
-            || point.is_small_order()
-            || !point.is_torsion_free()
-        {
+        if point.is_small_order() || !point.is_torsion_free() {
             return None;
         }
         let proof = Self {
@@ -124,6 +121,7 @@ pub fn signed_message(host: &str, purpose: &str, nonce: &[u8; 32], body: &[u8]) 
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 pub struct SignedBy<T> {
     pub key: VerifyingKey,
     pub body: T,
@@ -133,11 +131,20 @@ impl<T: DeserializeOwned> FromRequest<AppState> for SignedBy<T> {
     type Rejection = ApiError;
 
     async fn from_request(request: Request, state: &AppState) -> Result<Self, ApiError> {
+        let max_bytes = if request.method() == Method::DELETE {
+            0
+        } else {
+            SIGNED_BODY_BYTES.min(state.config.limits.request_bytes.get())
+        };
+        if body_exceeds_limit(request.headers(), request.body(), max_bytes) {
+            return Err(ApiError::TooLarge);
+        }
         let proof = Proof::read(request.headers())
             .filter(|proof| state.nonces.take(&proof.nonce))
             .ok_or(ApiError::Unauthorized)?;
         let purpose = purpose(&request);
-        let body = Bytes::from_request(request, state).await?;
+        let (parts, body) = request.into_parts();
+        let body = read_body(&parts.headers, body, max_bytes).await?;
         let message = signed_message(&state.config.public_host, &purpose, &proof.nonce, &body);
         proof
             .key

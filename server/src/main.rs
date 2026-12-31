@@ -1,6 +1,7 @@
 use std::env::args;
 use std::io::stderr;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
+use std::sync::Arc;
 use std::time::Duration;
 
 use anyhow::{Context, Result, bail};
@@ -19,17 +20,24 @@ use nikki_server::routes::router;
 use nikki_server::state::AppState;
 use sea_orm::{ConnectOptions, Database, DatabaseConnection};
 use sea_orm_migration::MigratorTrait;
+#[cfg(target_os = "linux")]
+use socket2::SockRef;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::signal::ctrl_c;
 use tokio::signal::unix::{SignalKind, signal};
+use tokio::sync::Semaphore;
 use tokio::time::{sleep, timeout};
 use tokio::{pin, select, spawn};
 use tower::ServiceExt;
 use tracing::{info, warn};
 use tracing_subscriber::{EnvFilter, fmt};
 
+const MAX_CONNECTIONS: usize = 1024;
 const HEADER_READ_TIMEOUT: Duration = Duration::from_secs(10);
+#[cfg(target_os = "linux")]
+const TCP_USER_TIMEOUT: Duration = Duration::from_secs(30);
+const SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(10);
 const HEALTH_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// @agent claude-opus-5-6
@@ -117,39 +125,56 @@ async fn serve(state: AppState) -> Result<()> {
     info!(address = %state.config.listen, sign_up = ?state.config.sign_up, "listening");
     spawn(cleanup::run_hourly(state));
     let graceful = GracefulShutdown::new();
+    let connections = Arc::new(Semaphore::new(MAX_CONNECTIONS));
     let mut http = Http1Builder::new();
     http.timer(TokioTimer::new())
         .header_read_timeout(HEADER_READ_TIMEOUT);
     let shutdown = stopped();
     pin!(shutdown);
     loop {
-        select! {
+        let permit = select! {
             _ = &mut shutdown => break,
-            accepted = listener.accept() => {
-                let (stream, peer) = match accepted {
-                    Ok(pair) => pair,
-                    Err(cause) => {
-                        warn!(%cause, "accept failed");
-                        sleep(Duration::from_secs(1)).await;
-                        continue;
-                    }
-                };
-                let service = app.clone().map_request(move |mut request: Request<Incoming>| {
-                    request.extensions_mut().insert(ConnectInfo(peer));
-                    request
-                });
-                let connection = http.serve_connection(
-                    TokioIo::new(stream),
-                    TowerToHyperService::new(service),
-                );
-                let connection = graceful.watch(connection);
-                spawn(async move {
-                    let _ = connection.await;
-                });
-            }
+            permit = connections.clone().acquire_owned() => match permit {
+                Ok(permit) => permit,
+                Err(_) => break,
+            },
+        };
+        let (stream, peer) = select! {
+            _ = &mut shutdown => break,
+            accepted = listener.accept() => match accepted {
+                Ok(pair) => pair,
+                Err(cause) => {
+                    warn!(%cause, "accept failed");
+                    drop(permit);
+                    sleep(Duration::from_secs(1)).await;
+                    continue;
+                }
+            },
+        };
+        #[cfg(target_os = "linux")]
+        if let Err(cause) = SockRef::from(&stream).set_tcp_user_timeout(Some(TCP_USER_TIMEOUT)) {
+            warn!(%cause, "could not set TCP_USER_TIMEOUT");
         }
+        let service = app
+            .clone()
+            .map_request(move |mut request: Request<Incoming>| {
+                request.extensions_mut().insert(ConnectInfo(peer));
+                request
+            });
+        let connection =
+            http.serve_connection(TokioIo::new(stream), TowerToHyperService::new(service));
+        let connection = graceful.watch(connection);
+        spawn(async move {
+            let _permit = permit;
+            let _ = connection.await;
+        });
     }
-    graceful.shutdown().await;
+    if timeout(SHUTDOWN_TIMEOUT, graceful.shutdown())
+        .await
+        .is_err()
+    {
+        warn!("graceful shutdown timed out");
+    }
     Ok(())
 }
 

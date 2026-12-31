@@ -15,6 +15,7 @@ data-encoding = "2.12"
 ed25519-dalek = "3"
 figment = { version = "0.10", default-features = false, features = ["env"] }
 governor = "0.10"
+http-body-util = "0.1"
 hyper = { version = "1", features = ["http1", "server"] }
 hyper-util = { version = "0.1", features = ["http1", "server", "server-graceful", "service", "tokio"] }
 ipnet = { version = "2.12", features = ["serde"] }
@@ -33,12 +34,13 @@ sea-orm-migration = { version = "2.0.4", default-features = false, features = ["
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
+socket2 = "0.6"
 subtle = "2.6"
 thiserror = "2"
 time = { version = "0.3", features = ["formatting", "serde"] }
-tokio = { version = "1.55", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "time"] }
+tokio = { version = "1.55", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tower = { version = "0.5", features = ["util"] }
-tower-http = { version = "0.6", features = ["limit", "timeout"] }
+tower-http = { version = "0.6", features = ["timeout"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
 uuid = { version = "1", features = ["serde", "v4"] }

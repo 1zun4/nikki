@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use aide::OperationOutput;
 use axum::Json;
-use axum::extract::rejection::{BytesRejection, JsonRejection, PathRejection, QueryRejection};
+use axum::extract::rejection::{JsonRejection, PathRejection, QueryRejection};
 use axum::http::StatusCode;
 use axum::http::header::RETRY_AFTER;
 use axum::response::{IntoResponse, Response};
@@ -47,6 +47,8 @@ pub enum ApiError {
     TooManySessions,
     #[error("this account is full")]
     AccountFull,
+    #[error("the server is busy, try again later")]
+    ServerBusy,
     #[error("internal error")]
     Database(#[from] DbErr),
     #[error("internal error")]
@@ -73,6 +75,7 @@ pub enum ErrorCode {
     TooManyRequests,
     TooManySessions,
     AccountFull,
+    ServerBusy,
     Internal,
 }
 
@@ -101,6 +104,7 @@ impl ApiError {
             Self::TooManyRequests(_) => ErrorCode::TooManyRequests,
             Self::TooManySessions => ErrorCode::TooManySessions,
             Self::AccountFull => ErrorCode::AccountFull,
+            Self::ServerBusy => ErrorCode::ServerBusy,
             Self::Database(_) | Self::File(_) => ErrorCode::Internal,
         }
     }
@@ -117,6 +121,7 @@ impl ApiError {
             Self::TooLarge => StatusCode::PAYLOAD_TOO_LARGE,
             Self::TooManyRequests(_) => StatusCode::TOO_MANY_REQUESTS,
             Self::AccountFull => StatusCode::INSUFFICIENT_STORAGE,
+            Self::ServerBusy => StatusCode::SERVICE_UNAVAILABLE,
             Self::Database(_) | Self::File(_) => StatusCode::INTERNAL_SERVER_ERROR,
         }
     }
@@ -146,6 +151,7 @@ impl IntoResponse for ApiError {
                 let seconds = wait.as_secs() + 1;
                 (self.status(), [(RETRY_AFTER, seconds.to_string())], body).into_response()
             }
+            Self::ServerBusy => (self.status(), [(RETRY_AFTER, "1")], body).into_response(),
             _ => (self.status(), body).into_response(),
         }
     }
@@ -157,12 +163,6 @@ impl OperationOutput for ApiError {
 
 impl From<JsonRejection> for ApiError {
     fn from(rejection: JsonRejection) -> Self {
-        Self::rejected(rejection.status(), rejection.body_text())
-    }
-}
-
-impl From<BytesRejection> for ApiError {
-    fn from(rejection: BytesRejection) -> Self {
         Self::rejected(rejection.status(), rejection.body_text())
     }
 }

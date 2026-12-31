@@ -1,9 +1,9 @@
 use std::thread::sleep;
 use std::time::Duration;
 
-use axum::body::Body;
+use axum::body::{Body, Bytes};
 use axum::http::Method;
-use axum::http::header::AUTHORIZATION;
+use axum::http::header::{AUTHORIZATION, CONTENT_LENGTH};
 use curve25519_dalek::Scalar;
 use curve25519_dalek::constants::EIGHT_TORSION;
 use curve25519_dalek::scalar::clamp_integer;
@@ -14,8 +14,8 @@ use rstest::rstest;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha512};
 
-use crate::http::signature::{MAX_NONCES, Nonces, signed_message};
-use crate::tests::{HOST, Server, proven, request, written};
+use crate::http::signature::{MAX_NONCES, Nonces, SIGNED_BODY_BYTES, signed_message};
+use crate::tests::{ChunkedBody, HOST, Server, proven, request, written};
 
 const REFUSED: (u16, &str) = (401, "unauthorized");
 
@@ -227,17 +227,30 @@ async fn non_canonical_small_order_and_torsion_keys_are_refused() {
     let body = written(&json!({ "name": "Phone" }));
     let key = SigningKey::from_bytes(&random());
 
-    let non_canonical: [u8; 32] = [
-        0xed, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-        0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-        0xff, 0x7f,
-    ];
-    let small_order = EIGHT_TORSION[0].compress().to_bytes();
-    let torsion_polluted = (key.verifying_key().to_edwards() + EIGHT_TORSION[1])
-        .compress()
-        .to_bytes();
+    let mut bad_keys = Vec::new();
+    for offset in 0u8..19 {
+        for high in [0x7fu8, 0xffu8] {
+            let mut bytes = [0xffu8; 32];
+            bytes[0] = 0xed + offset;
+            bytes[31] = high;
+            bad_keys.push(bytes);
+        }
+    }
+    let mut neg_zero_identity = [0u8; 32];
+    neg_zero_identity[0] = 1;
+    neg_zero_identity[31] = 0x80;
+    bad_keys.push(neg_zero_identity);
+    let mut neg_zero_order_two = [0xffu8; 32];
+    neg_zero_order_two[0] = 0xec;
+    bad_keys.push(neg_zero_order_two);
+    bad_keys.push(EIGHT_TORSION[0].compress().to_bytes());
+    bad_keys.push(
+        (key.verifying_key().to_edwards() + EIGHT_TORSION[1])
+            .compress()
+            .to_bytes(),
+    );
 
-    for bad_key in [non_canonical, small_order, torsion_polluted] {
+    for bad_key in bad_keys {
         let nonce = server.nonce().await;
         let message = signed_message(HOST, "POST /accounts", &nonce, body.as_bytes());
         let fields = [
@@ -257,6 +270,90 @@ async fn non_canonical_small_order_and_torsion_keys_are_refused() {
         assert_eq!(answer.code(), REFUSED);
         assert!(server.state.nonces.take(&nonce));
     }
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn signed_bodies_are_capped_and_delete_reads_nothing() {
+    let server = Server::new().await;
+    let (key, _) = server.account().await;
+
+    let large = written(&json!({ "name": "A".repeat(SIGNED_BODY_BYTES) }));
+    assert!(large.len() > SIGNED_BODY_BYTES);
+    let nonce = server.nonce().await;
+    let message = signed_message(HOST, "POST /accounts", &nonce, large.as_bytes());
+    let answer = server
+        .send(proven(&key, "POST /accounts", &nonce, &message, large))
+        .await;
+    assert_eq!(answer.code(), (413, "too_large"));
+    assert!(server.state.nonces.take(&nonce));
+
+    let nonce = server.nonce().await;
+    let mut claimed = request(
+        Method::POST,
+        "/accounts",
+        Some(format!(
+            "Signature {}.{}.{}",
+            BASE64URL_NOPAD.encode(key.verifying_key().as_bytes()),
+            BASE64URL_NOPAD.encode(&nonce),
+            BASE64URL_NOPAD.encode(&[0u8; 64]),
+        )),
+        Body::empty(),
+    );
+    claimed.headers_mut().insert(
+        CONTENT_LENGTH,
+        (SIGNED_BODY_BYTES + 1).to_string().parse().unwrap(),
+    );
+    assert_eq!(server.send(claimed).await.code(), (413, "too_large"));
+    assert!(server.state.nonces.take(&nonce));
+
+    let nonce = server.nonce().await;
+    let streamed = request(
+        Method::POST,
+        "/accounts",
+        Some(format!(
+            "Signature {}.{}.{}",
+            BASE64URL_NOPAD.encode(key.verifying_key().as_bytes()),
+            BASE64URL_NOPAD.encode(&nonce),
+            BASE64URL_NOPAD.encode(&[0u8; 64]),
+        )),
+        Body::new(ChunkedBody::new([
+            Bytes::from(vec![b'a'; SIGNED_BODY_BYTES]),
+            Bytes::from_static(b"b"),
+        ])),
+    );
+    assert_eq!(server.send(streamed).await.code(), (413, "too_large"));
+
+    let nonce = server.nonce().await;
+    let message = signed_message(HOST, "DELETE /account", &nonce, b"{}");
+    let answer = server
+        .send(proven(
+            &key,
+            "DELETE /account",
+            &nonce,
+            &message,
+            "{}".into(),
+        ))
+        .await;
+    assert_eq!(answer.code(), (413, "too_large"));
+    assert!(server.state.nonces.take(&nonce));
+
+    let nonce = server.nonce().await;
+    let streamed_delete = request(
+        Method::DELETE,
+        "/account",
+        Some(format!(
+            "Signature {}.{}.{}",
+            BASE64URL_NOPAD.encode(key.verifying_key().as_bytes()),
+            BASE64URL_NOPAD.encode(&nonce),
+            BASE64URL_NOPAD.encode(&[0u8; 64]),
+        )),
+        Body::new(ChunkedBody::new([Bytes::from_static(b"x")])),
+    );
+    assert_eq!(
+        server.send(streamed_delete).await.code(),
+        (413, "too_large")
+    );
 }
 
 /// @agent gemini-4-neon

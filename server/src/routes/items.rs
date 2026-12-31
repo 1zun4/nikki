@@ -1,6 +1,11 @@
 use std::collections::{HashMap, HashSet};
+use std::time::Duration;
 
-use axum::extract::State;
+use aide::OperationInput;
+use aide::generate::GenContext;
+use aide::openapi::Operation;
+use aide_doc::operation::describe_body;
+use axum::extract::{FromRequest, Request, State};
 use schemars::JsonSchema;
 use sea_orm::ActiveValue::{Set, Unchanged};
 use sea_orm::sea_query::OnConflict;
@@ -8,7 +13,11 @@ use sea_orm::{
     AccessMode, ColumnTrait, ConnectionTrait, EntityTrait, IsolationLevel, QueryFilter, QueryOrder,
     QuerySelect, TransactionTrait,
 };
+use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
+use serde_json::from_slice;
+use tokio::sync::OwnedSemaphorePermit;
+use tokio::time::timeout;
 use uuid::Uuid;
 
 use crate::entities::{account, item};
@@ -16,9 +25,46 @@ use crate::http::error::ApiError;
 use crate::http::extract::{Json, Query};
 use crate::http::input::{Base64, ItemId};
 use crate::http::session::Session;
+use crate::http::{body_exceeds_limit, read_body};
 use crate::state::AppState;
 
 const MAX_UPLOAD_ITEMS: usize = 1000;
+const UPLOAD_WAIT: Duration = Duration::from_secs(1);
+
+/// @agent gemini-4-neon
+pub struct Upload<T> {
+    pub body: T,
+    _permit: OwnedSemaphorePermit,
+}
+
+impl<T: DeserializeOwned> FromRequest<AppState> for Upload<T> {
+    type Rejection = ApiError;
+
+    async fn from_request(request: Request, state: &AppState) -> Result<Self, ApiError> {
+        let limit = state.config.limits.request_bytes.get();
+        if body_exceeds_limit(request.headers(), request.body(), limit) {
+            return Err(ApiError::TooLarge);
+        }
+        let permit = timeout(UPLOAD_WAIT, state.uploads.clone().acquire_owned())
+            .await
+            .map_err(|_| ApiError::ServerBusy)?
+            .map_err(|_| ApiError::ServerBusy)?;
+        let (parts, body) = request.into_parts();
+        let body = read_body(&parts.headers, body, limit).await?;
+        let body = from_slice(&body)
+            .map_err(|error| ApiError::InvalidRequest(format!("JSON: {error}")))?;
+        Ok(Self {
+            body,
+            _permit: permit,
+        })
+    }
+}
+
+impl<T: JsonSchema + 'static> OperationInput for Upload<T> {
+    fn operation_input(ctx: &mut GenContext, operation: &mut Operation) {
+        describe_body::<T>(ctx, operation);
+    }
+}
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -41,7 +87,7 @@ pub struct Stored {
 pub async fn store(
     State(state): State<AppState>,
     Session(session): Session,
-    Json(new): Json<Vec<NewItem>>,
+    Upload { body: new, _permit }: Upload<Vec<NewItem>>,
 ) -> Result<Json<Stored>, ApiError> {
     let limits = &state.config.limits;
     if new.len() > MAX_UPLOAD_ITEMS {

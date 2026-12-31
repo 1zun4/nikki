@@ -1,13 +1,18 @@
 use std::num::{NonZeroU32, NonZeroU64, NonZeroUsize};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
+use axum::body::Body;
+use axum::http::Method;
+use axum::http::header::{CONTENT_LENGTH, RETRY_AFTER};
 use data_encoding::BASE64URL_NOPAD;
 use serde_json::{Value, json};
 use tokio::join;
 use tokio::task::JoinSet;
 
 use crate::config::Limits;
-use crate::tests::{Answer, Server};
+use crate::state::MAX_UPLOADS;
+use crate::tests::{Answer, Server, request};
 
 /// @agent claude-opus-5-6
 fn item(id: u8, replaces: Option<u64>, bytes: usize) -> Value {
@@ -257,4 +262,46 @@ async fn an_id_has_32_bytes() {
     let (_, token) = server.account().await;
     let answer = store(&server, &token, &[json!({ "id": "AAAA", "data": "" })]).await;
     assert_eq!(answer.code(), (400, "invalid_request"));
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn uploads_are_limited_after_session_check() {
+    let server = Server::new().await;
+    let (_, token) = server.account().await;
+    let held = server
+        .state
+        .uploads
+        .acquire_many(MAX_UPLOADS as u32)
+        .await
+        .unwrap();
+
+    let started = Instant::now();
+    let unauthorized = store(&server, "invalid", &[]).await;
+    assert_eq!(unauthorized.code(), (401, "unauthorized"));
+    assert!(started.elapsed() < Duration::from_millis(500));
+
+    let mut oversized = request(
+        Method::POST,
+        "/items",
+        Some(format!("Bearer {token}")),
+        Body::from("[]"),
+    );
+    oversized.headers_mut().insert(
+        CONTENT_LENGTH,
+        (server.state.config.limits.request_bytes.get() + 1)
+            .to_string()
+            .parse()
+            .unwrap(),
+    );
+    let started = Instant::now();
+    assert_eq!(server.send(oversized).await.code(), (413, "too_large"));
+    assert!(started.elapsed() < Duration::from_millis(500));
+
+    let busy = store(&server, &token, &[]).await;
+    assert_eq!(busy.code(), (503, "server_busy"));
+    assert_eq!(busy.headers[RETRY_AFTER], "1");
+
+    drop(held);
+    assert_eq!(store(&server, &token, &[]).await.status, 200);
 }

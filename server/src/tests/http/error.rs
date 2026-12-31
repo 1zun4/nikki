@@ -1,5 +1,6 @@
 use std::io;
 use std::num::NonZeroUsize;
+use std::time::Duration;
 
 use axum::body::{Body, to_bytes};
 use axum::http::Method;
@@ -7,9 +8,10 @@ use axum::http::header::CONTENT_LENGTH;
 use axum::response::IntoResponse;
 use sea_orm::DbErr;
 use serde_json::{Value, from_slice, json};
+use tokio::time::timeout;
 
 use crate::http::error::ApiError;
-use crate::tests::{Server, request};
+use crate::tests::{PendingBody, Server, request};
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -87,4 +89,23 @@ async fn a_broken_body_is_explained() {
 
     assert_eq!(answer.code(), (400, "invalid_request"));
     assert!(answer.text("message").contains("JSON"));
+}
+
+/// @agent gemini-4-neon
+#[tokio::test]
+async fn a_stalled_request_times_out() {
+    let server = Server::with_timeout(Duration::from_millis(80)).await;
+    let (_, token) = server.account().await;
+    let stalled = request(
+        Method::POST,
+        "/items",
+        Some(format!("Bearer {token}")),
+        Body::new(PendingBody),
+    );
+
+    let answer = timeout(Duration::from_secs(2), server.send(stalled))
+        .await
+        .expect("timeout layer should end the request");
+
+    assert_eq!(answer.status, 408);
 }
