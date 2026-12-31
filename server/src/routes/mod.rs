@@ -86,7 +86,7 @@ pub fn router_with_timeout(state: AppState, request_timeout: Duration) -> Result
         .undocumented("/openapi.json", get(document))
         .into_router()
         .layer(from_fn_with_state(state.clone(), count_address))
-        .layer(DefaultBodyLimit::disable())
+        .layer(DefaultBodyLimit::max(signature::SIGNED_BODY_BYTES))
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,
             request_timeout,
