@@ -156,6 +156,16 @@ void main() {
       expect(diary.item(1).usedDose, _d('4.5'));
     });
 
+    test('an edited dose still waits for its answer', () async {
+      final asked = await diary.take(1, 3, '2');
+      await diary.addLiquid(diary.liquid(1, 2, '0.4'));
+
+      await diary.edit(asked, dose: '1');
+
+      expect(await strengthOf(asked), '5');
+      expect((await diary.history(1)).dosesWithOtherStrength, hasLength(1));
+    });
+
     test('an edited dose keeps its strength', () async {
       await diary.addLiquid(diary.liquid(1, 2, '0.4'));
 
@@ -250,6 +260,20 @@ void main() {
 
       await expectVial(1, '0', '0', '5');
       await expectVial(2, '75', '3.75', '20');
+    });
+
+    test('answered for one of them', () async {
+      await diary.edit(dose, dose: '2.5', otherVials: {1: _d('0.5')});
+      await diary.addLiquid(diary.liquid(1, 1, '0.2'));
+      final step = (await diary.history(1)).dosesWithOtherStrength.last;
+
+      expect(await diary.store.keepDrawnVolume(1, step), isNull);
+      await diary.refresh();
+
+      final part = step.doseOfDrawnVolume!;
+      expect(part, isNot(_d('0.5')));
+      expect((await diary.db.intakes())[dose.id]!.takenDose, _d('2') + part);
+      await expectVial(2, '76', '3.8', '20');
     });
 
     test('edited to one vial', () async {
