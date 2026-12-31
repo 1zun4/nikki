@@ -15,7 +15,7 @@ A text by Nikki that says something about a body, a medicine, a nutrient or a la
 - Nikki never suggests a dose. It shows what was entered and does arithmetic with it.
 - Facts are entries in `assets/facts/`, and only `FactTile` shows them. The quote carries the statement: every number of the text and of the people studied stands in it, `[…]` marks words left out. `[…]` leaves words out, it never joins two places into something the source doesn't say; only a person can check that.
 - `checkedBy` is `pubMed` for abstracts and `openFda` for FDA labels, which the checker compares. Quotes from full texts, EMA, guidelines, reports and WHSAH are `hand`, with the day somebody read them.
-- `halfLife` is the number a curve is drawn with and stands in the quote. `routes` are the routes it was measured for; by any other route the compound has no sourced half-life.
+- `halfLife` is the number a curve is drawn with and stands in the quote; an entry of `disagreeing` can carry its own. `routes` are the routes a fact holds for, none means every route. A fact with a `halfLife` names the routes it was measured for; by any other route the compound has no sourced half-life.
 - `compounds` and `alongside` decide at which schedule a fact stands (`fact_provider.dart`); `"alongside": ["swallowed"]` means every oral medicine. A fact that can stand at a schedule or a blood test needs a `label` of at most 40 characters. The aspects `units` and `labs` stand only beside the unit toggle and at a blood test.
 
 ## Look

@@ -58,6 +58,7 @@ class ScheduleFactsCard extends StatelessWidget {
       isTablet: isTablet,
       countsAsMultivitamin: countsAsMultivitamin,
       compoundKey: molecule.normalizedName,
+      route: route,
     );
 
     final filterCompounds = {
