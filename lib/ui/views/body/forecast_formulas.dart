@@ -89,6 +89,7 @@ class ForecastFormulas extends StatelessWidget {
                   )} kcal',
                   unit: unit.localizedName,
                 ),
+                t.formulaActivityMeasured,
               ],
               sourcedSteps: [t.formulaActivityScales],
               factIds: const ['activity_energy_by_weight'],
@@ -172,7 +173,9 @@ class ForecastFormulas extends StatelessWidget {
         ])
           TappableListTile(
             key: ValueKey('forecast_$id'),
-            leading: Icon(icon),
+            leading: MediaQuery.textScalerOf(context).scale(10) > 14
+                ? null
+                : Icon(icon),
             title: title,
             trailing: const Icon(Symbols.chevron_right_rounded),
             onTap: () => Navigator.of(context)

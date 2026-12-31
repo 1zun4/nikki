@@ -49,7 +49,7 @@ void main() {
 
     await $(const ValueKey('navTabBody')).tap();
     await $(const ValueKey('forecastTile')).scrollTo().tap();
-    await $('Your height, in Body settings').waitUntilVisible();
+    await $('Your height').waitUntilVisible();
     expect($(BodyLineChart), findsNothing);
     await $(const ValueKey('forecastSettings')).tap();
     await $(const ValueKey('bodyHeightField')).enterText('170');

@@ -117,6 +117,7 @@ class _ForecastPlanPageState extends State<ForecastPlanPage> {
     TextEditingController controller,
     String label, {
     String? hint,
+    String? suffix,
     String? error,
   }) =>
       FormTextField(
@@ -127,6 +128,7 @@ class _ForecastPlanPageState extends State<ForecastPlanPage> {
         onChanged: () => setState(() {}),
         label: label,
         helperText: hint,
+        suffixText: suffix,
         errorText: error,
       );
 
@@ -168,6 +170,7 @@ class _ForecastPlanPageState extends State<ForecastPlanPage> {
           _activity,
           t.forecastPlanActivity,
           hint: t.forecastPlanActivityHint,
+          suffix: 'kcal',
           error: _tooHigh(_activity, 20000),
         ),
         FormDateField(
@@ -183,6 +186,7 @@ class _ForecastPlanPageState extends State<ForecastPlanPage> {
           selected: ends.indexOf(_end),
           onChanged: (index) => setState(() => _end = ends[index]),
         ),
+        const FormSpacer(),
         if (_end == PlanEnd.onDate)
           FormDateField(
             date: _endDate,
@@ -195,13 +199,17 @@ class _ForecastPlanPageState extends State<ForecastPlanPage> {
             'forecastWeeksField',
             _weeks,
             t.forecastPlanWeeks,
-            hint: t.forecastPlanWeeksHint,
+            hint: _end == PlanEnd.atGoal
+                ? t.forecastPlanWeeksGoalHint
+                : t.forecastPlanWeeksHint,
             error: _tooHigh(_weeks, 104),
           ),
           _number(
             'forecastSurplusField',
             _surplus,
             t.forecastPlanSurplus,
+            hint: t.forecastPlanSurplusHint,
+            suffix: 'kcal',
             error: _tooHigh(_surplus, 20000),
           ),
         ],

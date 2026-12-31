@@ -1786,7 +1786,7 @@ class TranslationsDe extends Translations
   @override
   String get forecastMissing => 'Für eine Prognose fehlt noch';
   @override
-  String get forecastNeedsHeight => 'Deine Größe, in den Körpereinstellungen';
+  String get forecastNeedsHeight => 'Deine Größe';
   @override
   String forecastNeedsFood({required Object days}) =>
       'Essen aus den letzten ${days} Tagen';
@@ -1841,10 +1841,10 @@ class TranslationsDe extends Translations
   String forecastPlanIntakeHint({required Object kcal}) =>
       'Bisher im Schnitt: ${kcal}';
   @override
-  String get forecastPlanActivity => 'Mehr Bewegung in kcal am Tag';
+  String get forecastPlanActivity => 'Mehr Bewegung';
   @override
   String get forecastPlanActivityHint =>
-      'Zusätzlich zu jetzt, beim heutigen Gewicht';
+      'Am Tag, zusätzlich zur Zeit vor dem Beginn';
   @override
   String get forecastPlanStart => 'Beginn';
   @override
@@ -1860,16 +1860,21 @@ class TranslationsDe extends Translations
   @override
   String get forecastPlanEndBeforeStart => 'Muss nach dem Beginn liegen';
   @override
-  String get forecastPlanWeeks => 'Wochen bis zum Halten';
+  String get forecastPlanWeeks => 'Wochen Übergang';
   @override
   String get forecastPlanWeeksHint => '0 = sofort';
   @override
-  String get forecastPlanSurplus => 'Danach über dem Verbrauch in kcal am Tag';
+  String get forecastPlanWeeksGoalHint =>
+      '0 = sofort. Am Ende dieser Wochen ist das Ziel erreicht.';
+  @override
+  String get forecastPlanSurplus => 'Über dem Verbrauch';
+  @override
+  String get forecastPlanSurplusHint => 'Am Tag, nach dem Übergang';
   @override
   String forecastPlanTooHigh({required Object max}) =>
       'Gib eine Zahl bis ${max} ein';
   @override
-  String get forecastHormones => 'Hormontherapie';
+  String get forecastHormones => 'Hormone';
   @override
   String get forecastHormonesNone => 'Nicht zählen';
   @override
@@ -1900,6 +1905,9 @@ class TranslationsDe extends Translations
   @override
   String get formulaActivityScales =>
       'Sie steigt und sinkt mit dem Gewicht. Mehr Bewegung zählt voll und tut dasselbe.';
+  @override
+  String get formulaActivityMeasured =>
+      'Mehr Bewegung aus deinem Plan, die schon in den gemessenen Tagen steckt, kommt nicht noch einmal dazu.';
   @override
   String formulaDigestionShare({required Object share}) =>
       'Aus Kohlenhydraten, Eiweiß und Fett dieser Tage gerechnet: ${share} der gegessenen Energie.';
@@ -3288,7 +3296,7 @@ extension on TranslationsDe {
           'forecastRangeHint' =>
             'Die Spanne ist dieselbe Rechnung mit mehr und mit weniger Verbrauch.',
           'forecastMissing' => 'Für eine Prognose fehlt noch',
-          'forecastNeedsHeight' => 'Deine Größe, in den Körpereinstellungen',
+          'forecastNeedsHeight' => 'Deine Größe',
           'forecastNeedsFood' => ({required Object days}) =>
               'Essen aus den letzten ${days} Tagen',
           'forecastNeedsHormoneStart' =>
@@ -3321,9 +3329,9 @@ extension on TranslationsDe {
           'forecastPlanIntake' => 'Essen in kcal am Tag',
           'forecastPlanIntakeHint' => ({required Object kcal}) =>
               'Bisher im Schnitt: ${kcal}',
-          'forecastPlanActivity' => 'Mehr Bewegung in kcal am Tag',
+          'forecastPlanActivity' => 'Mehr Bewegung',
           'forecastPlanActivityHint' =>
-            'Zusätzlich zu jetzt, beim heutigen Gewicht',
+            'Am Tag, zusätzlich zur Zeit vor dem Beginn',
           'forecastPlanStart' => 'Beginn',
           'forecastPlanEnd' => 'Ende des Plans',
           'forecastEndAtGoal' => 'Am Ziel',
@@ -3331,12 +3339,15 @@ extension on TranslationsDe {
           'forecastEndNever' => 'Offen',
           'forecastPlanEndDate' => 'Endet am',
           'forecastPlanEndBeforeStart' => 'Muss nach dem Beginn liegen',
-          'forecastPlanWeeks' => 'Wochen bis zum Halten',
+          'forecastPlanWeeks' => 'Wochen Übergang',
           'forecastPlanWeeksHint' => '0 = sofort',
-          'forecastPlanSurplus' => 'Danach über dem Verbrauch in kcal am Tag',
+          'forecastPlanWeeksGoalHint' =>
+            '0 = sofort. Am Ende dieser Wochen ist das Ziel erreicht.',
+          'forecastPlanSurplus' => 'Über dem Verbrauch',
+          'forecastPlanSurplusHint' => 'Am Tag, nach dem Übergang',
           'forecastPlanTooHigh' => ({required Object max}) =>
               'Gib eine Zahl bis ${max} ein',
-          'forecastHormones' => 'Hormontherapie',
+          'forecastHormones' => 'Hormone',
           'forecastHormonesNone' => 'Nicht zählen',
           'forecastHormonesTransWomen' => 'Trans Frauen',
           'forecastHormonesTransMen' => 'Trans Männer',
@@ -3355,6 +3366,8 @@ extension on TranslationsDe {
               'Was vom Verbrauch nach Ruhe und Verdauung übrig bleibt, zählt als Bewegung: ${kcal} am Tag, also ${perKg} für jedes ${unit}.',
           'formulaActivityScales' =>
             'Sie steigt und sinkt mit dem Gewicht. Mehr Bewegung zählt voll und tut dasselbe.',
+          'formulaActivityMeasured' =>
+            'Mehr Bewegung aus deinem Plan, die schon in den gemessenen Tagen steckt, kommt nicht noch einmal dazu.',
           'formulaDigestionShare' => ({required Object share}) =>
               'Aus Kohlenhydraten, Eiweiß und Fett dieser Tage gerechnet: ${share} der gegessenen Energie.',
           'formulaDigestionMixed' => ({required Object share}) =>

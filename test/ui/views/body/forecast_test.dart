@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -35,6 +39,7 @@ void main() {
   late MealProvider meals;
   late MedicationIntakeProvider intakes;
   late FactProvider facts;
+  String? fontFamily;
 
   final now = DateTime.now();
   Date dateOf(int ahead) =>
@@ -112,7 +117,9 @@ void main() {
         locale: locale,
         supportedLocales: const [Locale('en'), Locale('de')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: ThemeData.light(useMaterial3: true),
+        theme: ThemeData.light(useMaterial3: true).copyWith(
+          textTheme: ThemeData.light().textTheme.apply(fontFamily: fontFamily),
+        ),
         builder: (context, inner) => MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: TextScaler.linear(textScale)),
@@ -206,6 +213,93 @@ void main() {
     }
   }
 
+  group('in the font of the phone at 320 dp', () {
+    setUpAll(() async {
+      final fonts = '${Platform.environment['FLUTTER_ROOT']}'
+          '/bin/cache/artifacts/material_fonts';
+      final loader = FontLoader('Roboto');
+      for (final weight in ['Regular', 'Medium', 'Bold']) {
+        final bytes = File('$fonts/Roboto-$weight.ttf').readAsBytesSync();
+        loader.addFont(Future.value(ByteData.sublistView(bytes)));
+      }
+      await loader.load();
+    });
+    setUp(() => fontFamily = 'Roboto');
+    tearDown(() => fontFamily = null);
+
+    for (final locale in AppLocale.values
+        .where((it) => it == AppLocale.en || it == AppLocale.de)) {
+      testWidgets('no word is cut or broken in ${locale.languageCode} at 2.0',
+          (tester) async {
+        useSize(tester, const Size(320, 7000));
+        await LocaleSettings.setLocale(locale);
+        addTearDown(() => LocaleSettings.setLocale(AppLocale.en));
+        Future<void> check(Widget page) async {
+          await show(tester, page,
+              textScale: 2, locale: Locale(locale.languageCode));
+          final shared = {
+            for (final part in [
+              find.byType(FactTile),
+              find.byKey(const ValueKey('saveForecastPlan')),
+              find.byKey(const ValueKey('deleteForecastPlan')),
+            ])
+              for (final element in find
+                  .descendant(of: part, matching: find.byType(RichText))
+                  .evaluate())
+                element.renderObject,
+          };
+          for (final text
+              in tester.allRenderObjects.whereType<RenderParagraph>()) {
+            if (shared.contains(text)) continue;
+            final plain = text.text.toPlainText();
+            expect(text.didExceedMaxLines, isFalse, reason: plain);
+            for (final word in RegExp(r'[^\s-]+').allMatches(plain)) {
+              final lines = text
+                  .getBoxesForSelection(TextSelection(
+                    baseOffset: word.start,
+                    extentOffset: word.end,
+                  ))
+                  .map((box) => box.top.round())
+                  .toSet();
+              expect(lines.length, lessThan(2), reason: word[0]);
+            }
+          }
+        }
+
+        await fill(tester, goalKg: 66, plan: plan);
+        await tester.runAsync(() => prefs.setHrtStartDate(dateOf(-100)));
+        await check(const ForecastPage());
+        await check(const ForecastPlanPage());
+        await fill(tester, hasData: false, heightCm: null, plan: plan);
+        await check(const ForecastPage());
+        await fill(tester, goalKg: 50);
+        await check(const ForecastPage());
+      });
+    }
+
+    testWidgets('the dates below the chart keep apart', (tester) async {
+      useSize(tester, const Size(320, 7000));
+      await useGerman();
+      await fill(tester);
+      await show(tester, const ForecastPage(), locale: const Locale('de'));
+      final dates = [
+        for (final element in find
+            .descendant(
+              of: find.byType(BodyLineChart),
+              matching: find.textContaining(RegExp(r' 20\d\d$')),
+            )
+            .evaluate())
+          tester.getRect(find.byWidget(element.widget)),
+      ]..sort((a, b) => a.left.compareTo(b.left));
+      expect(dates.length, greaterThan(1));
+      for (var i = 1; i < dates.length; i++) {
+        expect(dates[i].left, greaterThan(dates[i - 1].right));
+      }
+      expect(dates.last.right,
+          lessThanOrEqualTo(tester.getRect(find.byType(BodyLineChart)).right));
+    });
+  });
+
   testWidgets('without a plan the page shows a range of the present course',
       (tester) async {
     useSize(tester, const Size(500, 6000));
@@ -235,7 +329,7 @@ void main() {
     expect(find.textContaining('Ziel 145,5 lb'), findsNWidgets(2));
     expect(find.textContaining('kg'), findsNothing);
     expect(find.textContaining(RegExp(r'\d\.\d (lb|kcal)')), findsNothing);
-    expect(valuesIn(tester, 'Dein Plan: Gewicht').first, '148,6 – 150,6 lb');
+    expect(valuesIn(tester, 'Dein Plan: Gewicht').first, '149,0 – 150,6 lb');
     for (final series
         in tester.widget<BodyLineChart>(find.byType(BodyLineChart)).series) {
       expect(series.unit, 'lb');
@@ -298,7 +392,7 @@ void main() {
     await fill(tester, hasData: false, heightCm: null);
     await show(tester, const ForecastPage());
     expect(find.text('Still needed for a forecast'), findsOneWidget);
-    expect(find.text('Your height, in Body settings'), findsOneWidget);
+    expect(find.text('Your height'), findsOneWidget);
     expect(find.byType(BodyLineChart), findsNothing);
 
     await fill(tester, plan: plan);

@@ -53,7 +53,8 @@ class _ForecastPageState extends State<ForecastPage> {
           {String? subtitle}) =>
       TappableListTile(
         key: ValueKey(key),
-        leading: Icon(icon),
+        leading:
+            MediaQuery.textScalerOf(context).scale(10) > 14 ? null : Icon(icon),
         title: title,
         subtitle: subtitle,
         trailing: const Icon(Symbols.chevron_right_rounded),
@@ -96,7 +97,7 @@ class _ForecastPageState extends State<ForecastPage> {
                 ..._limit,
                 _tiles([
                   _link('forecastSettings', Symbols.tune_rounded,
-                      t.bodySettings, const BodySettingsPage()),
+                      t.bodyGoalWeight, const BodySettingsPage()),
                 ]),
               ] else if (forecast.basis == null) ...[
                 MissingCard(
@@ -107,7 +108,7 @@ class _ForecastPageState extends State<ForecastPage> {
                 _tiles([
                   if (forecast.gaps.contains(ForecastGap.height))
                     _link('forecastSettings', Symbols.tune_rounded,
-                        t.bodySettings, const BodySettingsPage()),
+                        t.bodyHeight, const BodySettingsPage()),
                   if (forecast.gaps.contains(ForecastGap.hormoneStart))
                     _link('forecastHormoneStart', Symbols.event_rounded,
                         t.hrtStartDate, const TimeOnHrtPage()),

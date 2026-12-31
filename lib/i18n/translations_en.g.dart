@@ -2595,8 +2595,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Still needed for a forecast'
   String get forecastMissing => 'Still needed for a forecast';
 
-  /// en: 'Your height, in Body settings'
-  String get forecastNeedsHeight => 'Your height, in Body settings';
+  /// en: 'Your height'
+  String get forecastNeedsHeight => 'Your height';
 
   /// en: 'Food from the last {days} days'
   String forecastNeedsFood({required Object days}) =>
@@ -2674,11 +2674,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String forecastPlanIntakeHint({required Object kcal}) =>
       'Average so far: ${kcal}';
 
-  /// en: 'Extra activity in kcal a day'
-  String get forecastPlanActivity => 'Extra activity in kcal a day';
+  /// en: 'Extra activity'
+  String get forecastPlanActivity => 'Extra activity';
 
-  /// en: 'On top of now, at today's weight'
-  String get forecastPlanActivityHint => 'On top of now, at today\'s weight';
+  /// en: 'A day, on top of the time before the start'
+  String get forecastPlanActivityHint =>
+      'A day, on top of the time before the start';
 
   /// en: 'Start'
   String get forecastPlanStart => 'Start';
@@ -2701,21 +2702,28 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Must be after the start'
   String get forecastPlanEndBeforeStart => 'Must be after the start';
 
-  /// en: 'Weeks until upkeep'
-  String get forecastPlanWeeks => 'Weeks until upkeep';
+  /// en: 'Transition weeks'
+  String get forecastPlanWeeks => 'Transition weeks';
 
   /// en: '0 = at once'
   String get forecastPlanWeeksHint => '0 = at once';
 
-  /// en: 'Above upkeep afterwards in kcal a day'
-  String get forecastPlanSurplus => 'Above upkeep afterwards in kcal a day';
+  /// en: '0 = at once. The goal is reached at the end of these weeks.'
+  String get forecastPlanWeeksGoalHint =>
+      '0 = at once. The goal is reached at the end of these weeks.';
+
+  /// en: 'Above upkeep'
+  String get forecastPlanSurplus => 'Above upkeep';
+
+  /// en: 'A day, after the transition'
+  String get forecastPlanSurplusHint => 'A day, after the transition';
 
   /// en: 'Enter a number up to {max}'
   String forecastPlanTooHigh({required Object max}) =>
       'Enter a number up to ${max}';
 
-  /// en: 'Hormone therapy'
-  String get forecastHormones => 'Hormone therapy';
+  /// en: 'Hormones'
+  String get forecastHormones => 'Hormones';
 
   /// en: 'Don't count'
   String get forecastHormonesNone => 'Don\'t count';
@@ -2758,6 +2766,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'It rises and falls with the weight. Extra activity counts in full and does the same.'
   String get formulaActivityScales =>
       'It rises and falls with the weight. Extra activity counts in full and does the same.';
+
+  /// en: 'Extra activity from your plan that is already in the measured days isn't added again.'
+  String get formulaActivityMeasured =>
+      'Extra activity from your plan that is already in the measured days isn\'t added again.';
 
   /// en: 'Counted from carbohydrates, protein and fat of these days: {share} of the energy eaten.'
   String formulaDigestionShare({required Object share}) =>
@@ -4201,7 +4213,7 @@ extension on Translations {
           'forecastRangeHint' =>
             'The range is the same calculation with more and with less energy used.',
           'forecastMissing' => 'Still needed for a forecast',
-          'forecastNeedsHeight' => 'Your height, in Body settings',
+          'forecastNeedsHeight' => 'Your height',
           'forecastNeedsFood' => ({required Object days}) =>
               'Food from the last ${days} days',
           'forecastNeedsHormoneStart' => 'The day your hormones started',
@@ -4233,8 +4245,9 @@ extension on Translations {
           'forecastPlanIntake' => 'Food in kcal a day',
           'forecastPlanIntakeHint' => ({required Object kcal}) =>
               'Average so far: ${kcal}',
-          'forecastPlanActivity' => 'Extra activity in kcal a day',
-          'forecastPlanActivityHint' => 'On top of now, at today\'s weight',
+          'forecastPlanActivity' => 'Extra activity',
+          'forecastPlanActivityHint' =>
+            'A day, on top of the time before the start',
           'forecastPlanStart' => 'Start',
           'forecastPlanEnd' => 'End of the plan',
           'forecastEndAtGoal' => 'At the goal',
@@ -4242,12 +4255,15 @@ extension on Translations {
           'forecastEndNever' => 'Open',
           'forecastPlanEndDate' => 'Ends on',
           'forecastPlanEndBeforeStart' => 'Must be after the start',
-          'forecastPlanWeeks' => 'Weeks until upkeep',
+          'forecastPlanWeeks' => 'Transition weeks',
           'forecastPlanWeeksHint' => '0 = at once',
-          'forecastPlanSurplus' => 'Above upkeep afterwards in kcal a day',
+          'forecastPlanWeeksGoalHint' =>
+            '0 = at once. The goal is reached at the end of these weeks.',
+          'forecastPlanSurplus' => 'Above upkeep',
+          'forecastPlanSurplusHint' => 'A day, after the transition',
           'forecastPlanTooHigh' => ({required Object max}) =>
               'Enter a number up to ${max}',
-          'forecastHormones' => 'Hormone therapy',
+          'forecastHormones' => 'Hormones',
           'forecastHormonesNone' => 'Don\'t count',
           'forecastHormonesTransWomen' => 'Trans women',
           'forecastHormonesTransMen' => 'Trans men',
@@ -4266,6 +4282,8 @@ extension on Translations {
               'What is left of the expenditure after rest and digestion counts as activity: ${kcal} a day, or ${perKg} for each ${unit}.',
           'formulaActivityScales' =>
             'It rises and falls with the weight. Extra activity counts in full and does the same.',
+          'formulaActivityMeasured' =>
+            'Extra activity from your plan that is already in the measured days isn\'t added again.',
           'formulaDigestionShare' => ({required Object share}) =>
               'Counted from carbohydrates, protein and fat of these days: ${share} of the energy eaten.',
           'formulaDigestionMixed' => ({required Object share}) =>

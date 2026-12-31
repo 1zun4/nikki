@@ -245,8 +245,8 @@ class BodyLineChart extends StatelessWidget {
     final yDecimals = interval < 1.0 ? 1 : 0;
     final textScale =
         math.min(MediaQuery.textScalerOf(context).scale(10) / 10, 1.3);
-    final xInterval =
-        math.max(1.0, (maxX / (textScale > 1.1 ? 2 : 4)).ceilToDouble());
+    final isNarrow = textScale > 1.1 || MediaQuery.sizeOf(context).width < 360;
+    final xInterval = math.max(1.0, (maxX / (isNarrow ? 2 : 4)).ceilToDouble());
     final longSpan = origin != null && maxX > 300;
     final xDateFormat =
         longSpan ? DateFormat.yMMM(locale) : DateFormat.MMMd(locale);
@@ -323,6 +323,10 @@ class BodyLineChart extends StatelessWidget {
                         : t.bodyWeekTick(week: v.round());
                     return SideTitleWidget(
                       meta: meta,
+                      fitInside: SideTitleFitInsideData.fromTitleMeta(
+                        meta,
+                        distanceFromEdge: 0,
+                      ),
                       child: Text(
                         text,
                         style: theme.textTheme.labelSmall,
