@@ -122,9 +122,8 @@ class _VialLiquidPageState extends State<VialLiquidPage>
       fields: [
         LiquidFields(
           molecule: history.item.molecule,
-          contents: before == null
-              ? history.at(_time)
-              : history.withLiquids(others).at(_time),
+          contents: (before == null ? history : history.withLiquids(others))
+              .contentsBefore(_time, _id),
           added: _added,
           isAtMixing: isAtMixing,
           onChanged: (added) => setState(() => _added = added),
