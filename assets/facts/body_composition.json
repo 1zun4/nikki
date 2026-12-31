@@ -34,12 +34,12 @@
             {
               "kind": "review",
               "who": {
-                "en": "28 studies on trans women and trans men",
-                "de": "28 Studien mit trans Frauen und trans Männern"
+                "en": "28 studies on transgender people",
+                "de": "28 Studien mit trans Personen"
               },
               "pmid": "40569560",
               "doi": "10.1007/s11154-025-09985-2",
-              "quote": "Among the 1,896 identified studies, 29 were included in the systematic review, and 28 were included in the meta-analysis. […] The AMAB participants presented a reduction in LM (-1.81 kg, 95% CI: -3.15, -0.47) and an increase in BF (4.27 kg, 95% CI: 3.15-5.39) […] the certainty of evidence was moderate for BMI and low to very low for changes in waist circumference, lean mass, and fat mass.",
+              "quote": "body composition in transgender individuals. […] Among the 1,896 identified studies, 29 were included in the systematic review, and 28 were included in the meta-analysis. […] The AMAB participants presented a reduction in LM (-1.81 kg, 95% CI: -3.15, -0.47) and an increase in BF (4.27 kg, 95% CI: 3.15-5.39) […] the certainty of evidence was moderate for BMI and low to very low for changes in waist circumference, lean mass, and fat mass.",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }

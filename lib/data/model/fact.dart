@@ -54,6 +54,7 @@ enum SourceKind {
 enum QuoteCheck { pubMed, openFda, hand }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 @MappableClass(generateMethods: GenerateMethods.decode)
 class FactSource with FactSourceMappable {
   final SourceKind kind;
@@ -87,19 +88,19 @@ class FactSource with FactSourceMappable {
     final isNamed = switch (kind) {
       SourceKind.study => who?.en.contains(RegExp(r'\d')) ?? false,
       SourceKind.review => true,
-      _ => name != null,
+      _ => _hasText(name),
     };
     if (!isNamed) throw ArgumentError('$reference does not say who or what');
     final isFound = switch (kind) {
-      SourceKind.study || SourceKind.review => pmid != null,
+      SourceKind.study || SourceKind.review => _hasText(pmid),
       SourceKind.medicineLabel =>
-        setId != null || (euNumber != null && url != null),
-      _ => pmid != null || url != null,
+        _hasText(setId) || (_hasText(euNumber) && _hasText(url)),
+      _ => _hasText(pmid) || _hasText(url),
     };
     if (!isFound) throw ArgumentError('"$quote" cannot be looked up');
     final isChecked = switch (checkedBy) {
-      QuoteCheck.pubMed => pmid != null,
-      QuoteCheck.openFda => setId != null,
+      QuoteCheck.pubMed => _hasText(pmid),
+      QuoteCheck.openFda => _hasText(setId),
       QuoteCheck.hand => true,
     };
     if (!isChecked) throw ArgumentError('$reference is not in $checkedBy');
@@ -135,3 +136,6 @@ class LocalizedText with LocalizedTextMappable {
     }
   }
 }
+
+/// @agent gemini-4-neon
+bool _hasText(String? value) => value != null && value.trim().isNotEmpty;

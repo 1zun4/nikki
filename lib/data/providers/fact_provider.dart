@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:mona/data/model/fact.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class FactProvider extends ChangeNotifier {
   List<FactTopic> _topics = [];
   bool _isLoading = true;
@@ -23,7 +24,7 @@ class FactProvider extends ChangeNotifier {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     _topics = [
       for (final asset in manifest.listAssets())
-        if (asset.startsWith('assets/facts/'))
+        if (asset.startsWith('assets/facts/') && asset.endsWith('.json'))
           FactTopicMapper.fromJson(await rootBundle.loadString(asset)),
     ];
     _isLoading = false;

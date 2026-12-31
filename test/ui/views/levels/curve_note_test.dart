@@ -18,6 +18,7 @@ import '../../../data/providers/generic_repository_mock.dart';
 import '../../../fixtures.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   const estimate = 'Estimate. Model by WHSAH, injection values made for Mona';
   final uncertainty =
@@ -62,6 +63,20 @@ void main() {
     expect(uncertainty, findsOneWidget);
     expect(find.text('Community model, estrannaise.js'), findsOneWidget);
     expect(find.text(t.curveCalibration), findsOneWidget);
+  });
+
+  testWidgets('tapping the curve note does not open the chart', (tester) async {
+    await show(tester, const LevelsPage());
+
+    await tester.tap(find.text(estimate));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ChartPage), findsNothing);
+
+    await tester.tap(find.text(t.estradiolLevelsTitle));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ChartPage), findsOneWidget);
   });
 
   testWidgets('says when calibration is off', (tester) async {

@@ -7,11 +7,15 @@ import 'package:mona/data/model/fact.dart';
 import 'package:xml/xml.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 Future<void> main() async {
   final client = http.Client();
   final check = FactCheck(client);
   await check.run([
-    for (final file in Directory('assets/facts').listSync().whereType<File>())
+    for (final file in Directory('assets/facts')
+        .listSync()
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.json')))
       ...FactTopicMapper.fromJson(file.readAsStringSync()).facts,
   ]);
   client.close();

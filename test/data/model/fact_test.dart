@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/fact.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   Map<String, dynamic> source({String kind = 'study'}) => {
         'kind': kind,
@@ -71,14 +72,22 @@ void main() {
     'without a PubMed id': source()
       ..remove('pmid')
       ..['url'] = 'https://example.org',
+    'with a blank PubMed id': source()..['pmid'] = ' ',
     'compared with a service it is not in': source()..['checkedBy'] = 'openFda',
     'that is a label without a name': source(kind: 'medicineLabel')
       ..remove('name')
+      ..['setId'] = '487cd7e7',
+    'that is a label with a blank name': source(kind: 'medicineLabel')
+      ..['name'] = ' '
       ..['setId'] = '487cd7e7',
     'that is a label without an approval': source(kind: 'medicineLabel')
       ..['url'] = 'https://example.org',
     'that is a guideline without an address': source(kind: 'guideline')
       ..remove('pmid')
+      ..['checkedBy'] = 'hand',
+    'that is a guideline with a blank address': source(kind: 'guideline')
+      ..remove('pmid')
+      ..['url'] = ' '
       ..['checkedBy'] = 'hand',
   };
   for (final MapEntry(key: name, value: source) in spoiled.entries) {
