@@ -6,9 +6,9 @@ import 'package:clock/clock.dart';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:mona/data/model/measurement.dart';
-import 'package:mona/services/sync/answer.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/synced_days.dart';
+import 'package:mona/services/linked_apps/answer.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
 
 const _clientId = '428135909242707968';
 const _callback = 'https://api-mifit-cn.huami.com/huami.health.loginview.do';
@@ -91,8 +91,8 @@ class MiFit implements LinkedApp {
       {'notificationUrl': final String challenge} when challenge.isNotEmpty =>
         await _verify(_xiaomiAddress(challenge), device, askCode),
       {'captchaUrl': final String captcha} when captcha.isNotEmpty =>
-        throw SyncProblem.needsBrowser,
-      _ => throw SyncProblem.wrongPassword,
+        throw AppProblem.needsBrowser,
+      _ => throw AppProblem.wrongPassword,
     };
     if (location == null) return null;
 
@@ -105,12 +105,12 @@ class MiFit implements LinkedApp {
       },
     };
     if (code != null) return {...tokens, ...await _exchange(code)};
-    if (userId == null || passToken == null) throw SyncProblem.failed;
+    if (userId == null || passToken == null) throw AppProblem.failed;
     return {...tokens, ...await _renewed(Tokens(tokens))};
   }
 
   @override
-  Future<SyncReport> sync(Tokens tokens, SyncedDays days,
+  Future<AppReport> sync(Tokens tokens, FetchedDays days,
       {void Function(int done, int total)? onProgress}) async {
     final (:weighIns, :leftOut) = await this.weighIns(tokens);
     final times = await days.weighInTimes();
@@ -144,7 +144,7 @@ class MiFit implements LinkedApp {
             for (final it in measurements) [it.key, it.value],
           ])
               case final content when content != known[day])
-            SyncedDay(day,
+            FetchedDay(day,
                 kinds: _units.keys.toSet(),
                 measurements: measurements,
                 measured: content),
@@ -159,7 +159,7 @@ class MiFit implements LinkedApp {
     final weighIns = <int, WeighIn>{};
     var until = clock.now().millisecondsSinceEpoch ~/ 1000;
     for (var page = 0; until > 0; page++) {
-      if (page == _mostPages) throw SyncProblem.nonsense;
+      if (page == _mostPages) throw AppProblem.nonsense;
       final answer = mapIn(await _records(tokens, until));
       for (final item in listIn(answer['items'])) {
         if (_isOfOtherType(item)) continue;
@@ -244,7 +244,7 @@ class MiFit implements LinkedApp {
     if (isRejected(answer)) {
       await tokens.renew(await _renewed(tokens));
       answer = await ask();
-      if (isRejected(answer)) throw SyncProblem.signedOut;
+      if (isRejected(answer)) throw AppProblem.signedOut;
     }
     answer.check();
     return answer.json();
@@ -253,7 +253,7 @@ class MiFit implements LinkedApp {
   Future<Map<String, String>> _renewed(Tokens tokens) async {
     final user = tokens['xiaomiUser'];
     final pass = tokens['xiaomiPass'];
-    if (user == null || pass == null) throw SyncProblem.signedOut;
+    if (user == null || pass == null) throw AppProblem.signedOut;
     final cookies = {
       'userId': user,
       'passToken': pass,
@@ -271,7 +271,7 @@ class MiFit implements LinkedApp {
         (:code, userId: _, passToken: _) = await _follow(location, cookies);
       }
     }
-    if (code == null) throw SyncProblem.signedOut;
+    if (code == null) throw AppProblem.signedOut;
     return _exchange(code);
   }
 
@@ -284,11 +284,11 @@ class MiFit implements LinkedApp {
         followRedirects: true);
     list.check();
     final session = _cookiesOf(list)['identity_session'];
-    if (session == null) throw SyncProblem.nonsense;
+    if (session == null) throw AppProblem.nonsense;
     final (flag, kind) = switch (_decoded(list)['flag']) {
       4 => ('4', 'Phone'),
       8 => ('8', 'Email'),
-      _ => throw SyncProblem.needsBrowser,
+      _ => throw AppProblem.needsBrowser,
     };
 
     final cookies = {'identity_session': session};
@@ -299,7 +299,7 @@ class MiFit implements LinkedApp {
     final sent = await _xiaomi(
         'POST', _account.replace(path: '/identity/auth/send${kind}Ticket'),
         cookies: cookies, form: {'_json': 'true', 'icode': '', 'retry': '0'});
-    if (sent['code'] != 0) throw SyncProblem.busy;
+    if (sent['code'] != 0) throw AppProblem.busy;
 
     final target =
         textIn(info['maskedEmail']) ?? textIn(info['maskedPhone']) ?? '';
@@ -363,7 +363,7 @@ class MiFit implements LinkedApp {
       {'app_token': final String app, 'user_id': final Object user}
           when _printable.hasMatch(app) && _printable.hasMatch('$user') =>
         {'app': app, 'user': '$user', 'host': _hostIn(login['domains'])},
-      _ => throw SyncProblem.failed,
+      _ => throw AppProblem.failed,
     };
   }
 
@@ -389,7 +389,7 @@ class MiFit implements LinkedApp {
 
   Uri _loginAddressIn(Map<String, Object?> answer) => switch (answer['data']) {
         {'oauthLoginUrl': final String address} => _xiaomiAddress(address),
-        _ => throw SyncProblem.nonsense,
+        _ => throw AppProblem.nonsense,
       };
 
   Future<Map<String, Object?>> _xiaomi(
@@ -415,7 +415,7 @@ class MiFit implements LinkedApp {
 
   Uri _xiaomiAddress(String text) {
     final address = _uriIn(text, _account);
-    return _isXiaomi(address) ? address : throw SyncProblem.nonsense;
+    return _isXiaomi(address) ? address : throw AppProblem.nonsense;
   }
 
   Uri _uriIn(String text, Uri from) {
@@ -423,11 +423,11 @@ class MiFit implements LinkedApp {
     try {
       address = from.resolve(text);
     } on FormatException {
-      throw SyncProblem.nonsense;
+      throw AppProblem.nonsense;
     }
     return address.isScheme('https') || address.isScheme(_account.scheme)
         ? address
-        : throw SyncProblem.nonsense;
+        : throw AppProblem.nonsense;
   }
 
   bool _isXiaomi(Uri address) {

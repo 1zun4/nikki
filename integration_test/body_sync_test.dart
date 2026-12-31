@@ -6,7 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:patrol/patrol.dart';
 
-import '../test/services/sync/fake_apps.dart';
+import '../test/services/linked_apps/fake_apps.dart';
 import 'support/helpers.dart';
 
 /// @agent claude-opus-5-6

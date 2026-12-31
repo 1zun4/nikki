@@ -1,11 +1,11 @@
-import 'package:mona/services/sync/synced_days.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
 
 /// @agent claude-opus-5-6
 typedef AskCode = Future<String?> Function(String sentTo,
     {required bool again});
 
 /// @agent claude-opus-5-6
-enum SyncProblem implements Exception {
+enum AppProblem implements Exception {
   unreachable,
   busy,
   wrongPassword,
@@ -17,7 +17,7 @@ enum SyncProblem implements Exception {
 }
 
 /// @agent claude-opus-5-6
-typedef SyncReport = ({int leftOut, int skippedDays});
+typedef AppReport = ({int leftOut, int skippedDays});
 
 /// @agent claude-opus-5-6
 class Tokens {
@@ -44,6 +44,6 @@ abstract interface class LinkedApp {
   Future<Map<String, String>?> signIn(String user, String password,
       {required AskCode askCode});
 
-  Future<SyncReport> sync(Tokens tokens, SyncedDays days,
+  Future<AppReport> sync(Tokens tokens, FetchedDays days,
       {void Function(int done, int total)? onProgress});
 }

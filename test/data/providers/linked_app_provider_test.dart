@@ -5,20 +5,20 @@ import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mona/data/providers/sync_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
+import 'package:mona/services/linked_apps/mi_fit.dart';
+import 'package:mona/services/linked_apps/yazio.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/secure_storage.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/mi_fit.dart';
-import 'package:mona/services/sync/yazio.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../diary.dart';
-import '../../services/sync/fake_apps.dart';
+import '../../services/linked_apps/fake_apps.dart';
 
 /// @agent claude-opus-5-6
 class _BrokenStorage extends Fake implements FlutterSecureStorage {
@@ -100,8 +100,8 @@ void main() {
 
   Future<T> at<T>(Future<T> Function() run) => withClock(Clock(() => now), run);
 
-  SyncProvider open({FlutterSecureStorage storage = secureStorage}) {
-    final provider = SyncProvider(
+  LinkedAppProvider open({FlutterSecureStorage storage = secureStorage}) {
+    final provider = LinkedAppProvider(
       onStored: () async => stored++,
       storage: storage,
       apps: [
@@ -113,12 +113,12 @@ void main() {
     return provider;
   }
 
-  Future<bool> signIn(SyncProvider provider, AppLink link,
+  Future<bool> signIn(LinkedAppProvider provider, AppLink link,
           {String user = 'me@example.org'}) =>
       provider.signIn(link, user, fake.password,
           askCode: (_, {required again}) async => fake.codeWanted);
 
-  Future<SyncProvider> signedIn() async {
+  Future<LinkedAppProvider> signedIn() async {
     final provider = open();
     for (final link in provider.links) {
       await signIn(provider, link);
@@ -142,7 +142,7 @@ void main() {
           ..knowsRefresh = false;
         await provider.syncAll();
         expect([for (final link in provider.links) link.problem],
-            [SyncProblem.signedOut, SyncProblem.signedOut]);
+            [AppProblem.signedOut, AppProblem.signedOut]);
       }),
       zoneSpecification:
           ZoneSpecification(print: (_, __, ___, line) => log.writeln(line)),
@@ -196,12 +196,12 @@ void main() {
             await fake.stop();
             final provider = open();
             await provider.syncIfDue();
-            expect(provider.links.first.problem, SyncProblem.unreachable);
+            expect(provider.links.first.problem, AppProblem.unreachable);
             expect(provider.links.first.lastSync, DateTime(2026, 6, 3, 20));
             expect(await db.measurements(), hasLength(6));
             final again = open();
             await again.syncIfDue();
-            expect(again.links.first.problem, SyncProblem.unreachable);
+            expect(again.links.first.problem, AppProblem.unreachable);
           }));
 
   test(
@@ -304,7 +304,7 @@ void main() {
             final provider = open(storage: _BrokenStorage(canWrite: false));
             await provider.syncIfDue();
             await expectLater(signIn(provider, provider.links.first),
-                throwsA(SyncProblem.notStored));
+                throwsA(AppProblem.notStored));
             expect(provider.links.first.isSignedIn, isFalse);
           }));
 }

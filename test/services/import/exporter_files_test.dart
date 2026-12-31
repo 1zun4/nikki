@@ -11,15 +11,15 @@ import 'package:mona/services/import/measurements_csv.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/services/import/mona_backup.dart';
 import 'package:mona/services/import/source.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
+import 'package:mona/services/linked_apps/mi_fit.dart';
 import 'package:mona/services/preferences_service.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/mi_fit.dart';
-import 'package:mona/services/sync/synced_days.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../diary.dart';
-import '../sync/fake_apps.dart';
+import '../linked_apps/fake_apps.dart';
 
 const _readings = 'time,weight_kg,fat_pct,muscle,water_pct,visceral_fat,'
     'height_cm,bmi,bone_kg,metabolism,protein_pct,muscle_age,body_score,'
@@ -155,7 +155,7 @@ void main() {
     final tokens = Tokens((await miFit.signIn('me', fake.password,
         askCode: (_, {required again}) async => null))!);
     Future<void> sync() => withClock(Clock.fixed(DateTime(2026, 6, 4)),
-        () => miFit.sync(tokens, SyncedDays(db, 'scale')));
+        () => miFit.sync(tokens, FetchedDays(db, 'scale')));
 
     fake.weighIns = [weighIn(DateTime.utc(2026, 6, 3, 5), 74.1)];
     await sync();

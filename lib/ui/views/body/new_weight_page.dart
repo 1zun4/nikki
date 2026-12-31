@@ -163,7 +163,7 @@ class _NewWeightPageState extends State<NewWeightPage> {
       await provider.update(existing.copyWith(
         time: _dateTime,
         value: nextValue,
-        source: existing.syncedFrom != null ? 'manual' : null,
+        source: existing.linkedApp != null ? 'manual' : null,
       ));
       if (!mounted) return;
       Navigator.pop(context);

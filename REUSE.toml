@@ -62,9 +62,9 @@ SPDX-License-Identifier = "AGPL-3.0-only"
 
 [[annotations]]
 path = [
-  "lib/services/sync/mi_fit.dart",
-  "lib/services/sync/nutrients.dart",
-  "lib/services/sync/yazio.dart",
+  "lib/services/linked_apps/mi_fit.dart",
+  "lib/services/linked_apps/nutrients.dart",
+  "lib/services/linked_apps/yazio.dart",
 ]
 SPDX-FileCopyrightText = [
   "2024 Morph <morph@fm64.me>",

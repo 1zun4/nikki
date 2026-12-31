@@ -140,7 +140,7 @@ class MeasurementsPage extends StatelessWidget {
                             title: m.kind.localizedName,
                             subtitle: [
                               timeFormat.format(m.time),
-                              if (m.syncedFrom case final app?) app,
+                              if (m.linkedApp case final app?) app,
                             ].join(' · '),
                             trailing: Text(
                               _displayValue(m, weightUnit, lengthUnit, locale),

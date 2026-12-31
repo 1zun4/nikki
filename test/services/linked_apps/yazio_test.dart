@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/services/db/app_database.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/synced_days.dart';
-import 'package:mona/services/sync/yazio.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
+import 'package:mona/services/linked_apps/yazio.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../diary.dart';
@@ -16,14 +16,14 @@ void main() {
   late FakeApps fake;
   late Yazio yazio;
   late Database db;
-  late SyncedDays days;
+  late FetchedDays days;
 
   setUp(() async {
     fake = await FakeApps.start();
     addTearDown(fake.stop);
     yazio = Yazio(address: fake.address);
     db = await AppDatabase.getInstance().database;
-    days = SyncedDays(db, yazio.source);
+    days = FetchedDays(db, yazio.source);
     fake
       ..eaten = [eatenDay('2026-06-01', 1500), eatenDay('2026-06-02', 1800)]
       ..moved = [
@@ -89,7 +89,7 @@ void main() {
         save: (tokens) async => saved?.add(tokens),
       );
 
-  Future<SyncReport> sync(Tokens tokens, {DateTime? now}) => withClock(
+  Future<AppReport> sync(Tokens tokens, {DateTime? now}) => withClock(
       Clock.fixed(now ?? DateTime(2026, 6, 3, 20)),
       () => yazio.sync(tokens, days));
 
@@ -231,7 +231,7 @@ void main() {
   test('stopped in the middle keeps whole days and goes on later', () async {
     final tokens = await signedIn();
     fake.breakWith('consumed-items?date=2026-06-01', '', status: 429);
-    await expectLater(sync(tokens), throwsA(SyncProblem.busy));
+    await expectLater(sync(tokens), throwsA(AppProblem.busy));
     expect(await meals('2026-06-02'), hasLength(3));
     expect(await measured('2026-06-02'), hasLength(9));
     expect(await measured('2026-06-01'), isEmpty);
@@ -302,12 +302,12 @@ void main() {
     await expectLater(
         yazio.signIn('me@example.org', 'wrong',
             askCode: (_, {required again}) async => null),
-        throwsA(SyncProblem.wrongPassword));
+        throwsA(AppProblem.wrongPassword));
     final tokens = await signedIn();
     fake
       ..rejectTokens()
       ..knowsRefresh = false;
-    await expectLater(sync(tokens), throwsA(SyncProblem.signedOut));
+    await expectLater(sync(tokens), throwsA(AppProblem.signedOut));
   });
 
   test('forgets its days, and its data only when asked', () async {

@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:clock/clock.dart';
 import 'package:http/http.dart' as http;
-import 'package:mona/services/sync/linked_app.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
 import 'package:mona/util/string_parsing.dart';
 
 const _largestAnswer = 10 * 1024 * 1024;
@@ -26,14 +26,14 @@ class Answer {
       return jsonDecode(
           text.startsWith(prefix) ? text.substring(prefix.length) : text);
     } on FormatException {
-      throw SyncProblem.nonsense;
+      throw AppProblem.nonsense;
     }
   }
 
   void check() {
-    if (status == 429) throw SyncProblem.busy;
-    if (status == 408) throw SyncProblem.unreachable;
-    if (status >= 300) throw SyncProblem.failed;
+    if (status == 429) throw AppProblem.busy;
+    if (status == 408) throw AppProblem.unreachable;
+    if (status >= 300) throw AppProblem.failed;
   }
 }
 
@@ -57,10 +57,10 @@ extension Answers on http.Client {
     }
     try {
       return await _answer(request).timeout(const Duration(seconds: 30));
-    } on SyncProblem {
+    } on AppProblem {
       rethrow;
     } on Exception {
-      throw SyncProblem.unreachable;
+      throw AppProblem.unreachable;
     }
   }
 
@@ -69,7 +69,7 @@ extension Answers on http.Client {
     final body = BytesBuilder(copy: false);
     await for (final chunk in response.stream) {
       body.add(chunk);
-      if (body.length > _largestAnswer) throw SyncProblem.nonsense;
+      if (body.length > _largestAnswer) throw AppProblem.nonsense;
     }
     return Answer(
       response.statusCode,
@@ -137,8 +137,8 @@ String? textIn(Object? raw) => switch (raw) {
 
 /// @agent claude-opus-5-6
 Map<String, Object?> mapIn(Object? raw) =>
-    raw is Map<String, Object?> ? raw : throw SyncProblem.nonsense;
+    raw is Map<String, Object?> ? raw : throw AppProblem.nonsense;
 
 /// @agent claude-opus-5-6
 List<Object?> listIn(Object? raw) =>
-    raw is List<Object?> ? raw : throw SyncProblem.nonsense;
+    raw is List<Object?> ? raw : throw AppProblem.nonsense;

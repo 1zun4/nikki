@@ -5,11 +5,11 @@ import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
+import 'package:mona/services/linked_apps/mi_fit.dart';
+import 'package:mona/services/linked_apps/yazio.dart';
 import 'package:mona/services/secure_storage.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/mi_fit.dart';
-import 'package:mona/services/sync/synced_days.dart';
-import 'package:mona/services/sync/yazio.dart';
 
 const _pause = Duration(hours: 4);
 
@@ -20,12 +20,12 @@ class AppLink {
   Map<String, String>? _tokens;
   DateTime? _lastSync;
   DateTime? _lastTry;
-  SyncProblem? _problem;
-  SyncReport? _report;
+  AppProblem? _problem;
+  AppReport? _report;
   ({int done, int total})? _progress;
   bool _isUnreadable = false;
   Future<void>? _running;
-  SyncedDays? _days;
+  FetchedDays? _days;
 
   AppLink._(this.app);
 
@@ -39,13 +39,13 @@ class AppLink {
 
   DateTime? get lastSync => _lastSync;
 
-  SyncProblem? get problem => _problem;
+  AppProblem? get problem => _problem;
 
-  SyncReport? get report => _report;
+  AppReport? get report => _report;
 
   ({int done, int total})? get progress => _progress;
 
-  bool get needsSignIn => _isUnreadable || _problem == SyncProblem.signedOut;
+  bool get needsSignIn => _isUnreadable || _problem == AppProblem.signedOut;
 
   bool get _isDue {
     final last = _lastTry;
@@ -75,7 +75,7 @@ class AppLink {
 }
 
 /// @agent claude-opus-5-6
-class SyncProvider extends ChangeNotifier with WidgetsBindingObserver {
+class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
   final FlutterSecureStorage _storage;
   final Future<void> Function() _onStored;
   final List<AppLink> links;
@@ -83,7 +83,7 @@ class SyncProvider extends ChangeNotifier with WidgetsBindingObserver {
   bool _isLoading = true;
   bool _isDisposed = false;
 
-  SyncProvider({
+  LinkedAppProvider({
     required Future<void> Function() onStored,
     FlutterSecureStorage storage = secureStorage,
     List<LinkedApp>? apps,
@@ -142,7 +142,7 @@ class SyncProvider extends ChangeNotifier with WidgetsBindingObserver {
       link._clear();
       link._isUnreadable = wasUnreadable;
       _notify();
-      throw SyncProblem.notStored;
+      throw AppProblem.notStored;
     }
     _notify();
     unawaited(sync(link));
@@ -190,32 +190,32 @@ class SyncProvider extends ChangeNotifier with WidgetsBindingObserver {
         _notify();
       });
       link._lastSync = clock.now();
-    } on SyncProblem catch (problem) {
+    } on AppProblem catch (problem) {
       link._problem = problem;
     } on Object {
-      link._problem = SyncProblem.failed;
+      link._problem = AppProblem.failed;
     }
     link._progress = null;
-    if (link._problem != SyncProblem.unreachable &&
-        link._problem != SyncProblem.signedOut) {
+    if (link._problem != AppProblem.unreachable &&
+        link._problem != AppProblem.signedOut) {
       link._lastTry = clock.now();
     }
     try {
       await _save(link);
-    } on SyncProblem catch (problem) {
+    } on AppProblem catch (problem) {
       link._problem ??= problem;
     }
     if (!_isDisposed) await _onStored();
   }
 
-  Future<SyncedDays> _daysOf(AppLink link) async =>
-      SyncedDays(await AppDatabase.getInstance().database, link.app.source);
+  Future<FetchedDays> _daysOf(AppLink link) async =>
+      FetchedDays(await AppDatabase.getInstance().database, link.app.source);
 
   Future<void> _save(AppLink link) async {
     try {
       await _storage.write(key: link.app.id, value: link._toJson());
     } on Object {
-      throw SyncProblem.notStored;
+      throw AppProblem.notStored;
     }
   }
 

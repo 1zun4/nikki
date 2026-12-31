@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/data/providers/sync_provider.dart';
-import 'package:mona/i18n/helpers/sync_problem_l10n.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/i18n/helpers/linked_app_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
-import 'package:mona/services/sync/linked_app.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -25,7 +25,7 @@ class _AppSignInPageState extends State<AppSignInPage> {
   late final _user = TextEditingController(text: widget.link.user);
   final _password = TextEditingController();
   bool _isBusy = false;
-  SyncProblem? _problem;
+  AppProblem? _problem;
 
   @override
   void dispose() {
@@ -40,19 +40,19 @@ class _AppSignInPageState extends State<AppSignInPage> {
       _isBusy = true;
       _problem = null;
     });
-    SyncProblem? problem;
+    AppProblem? problem;
     var isSignedIn = false;
     try {
-      isSignedIn = await context.read<SyncProvider>().signIn(
+      isSignedIn = await context.read<LinkedAppProvider>().signIn(
             widget.link,
             _user.text.trim(),
             _password.text,
             askCode: _askCode,
           );
-    } on SyncProblem catch (caught) {
+    } on AppProblem catch (caught) {
       problem = caught;
     } on Object {
-      problem = SyncProblem.failed;
+      problem = AppProblem.failed;
     }
     if (!mounted) return;
     if (isSignedIn) {

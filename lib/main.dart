@@ -21,11 +21,11 @@ import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
-import 'package:mona/data/providers/sync_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/services/backup_service.dart';
@@ -34,6 +34,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
+
 import 'app.dart';
 
 void main() async {
@@ -72,7 +73,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => MeasurementProvider()),
         ChangeNotifierProvider(
             lazy: false,
-            create: (context) => SyncProvider(
+            create: (context) => LinkedAppProvider(
                 onStored:
                     context.read<MeasurementProvider>().fetchMeasurements)),
         ChangeNotifierProvider(create: (_) => FactProvider()),

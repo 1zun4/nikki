@@ -1277,40 +1277,40 @@ class TranslationsDe extends Translations
   @override
   String get signedInAs => 'Angemeldet als';
   @override
-  String get syncNow => 'Jetzt abgleichen';
+  String get fetchNow => 'Jetzt abgleichen';
   @override
-  String get neverSynced => 'Noch nicht abgeglichen';
+  String get neverFetched => 'Noch nicht abgeglichen';
   @override
-  String lastSynced({required Object date}) => 'Zuletzt abgeglichen: ${date}';
+  String lastFetched({required Object date}) => 'Zuletzt abgeglichen: ${date}';
   @override
-  String syncProgress({required Object done, required Object total}) =>
+  String fetchProgress({required Object done, required Object total}) =>
       'Tag ${done} von ${total}';
   @override
-  String syncUnreachable({required Object app}) =>
+  String appUnreachable({required Object app}) =>
       '${app} ist nicht erreichbar. Prüfe deine Verbindung.';
   @override
-  String syncBusy({required Object app}) =>
+  String appBusy({required Object app}) =>
       '${app} hat zu viele Anfragen bekommen. Versuch es in ein paar Stunden wieder.';
   @override
-  String syncWrongPassword({required Object app}) =>
+  String appWrongPassword({required Object app}) =>
       '${app} hat diese Adresse oder dieses Passwort nicht angenommen.';
   @override
-  String get syncNeedsBrowser =>
+  String get appNeedsBrowser =>
       'Xiaomi verlangt eine Prüfung, die Nikki nicht zeigen kann. Melde dich einmal im Browser auf account.xiaomi.com an und versuch es dann hier wieder.';
   @override
-  String syncSignedOut({required Object app}) =>
+  String appSignedOut({required Object app}) =>
       '${app} nimmt diese Anmeldung nicht mehr an. Melde dich wieder an.';
   @override
-  String syncNonsense({required Object app}) =>
+  String appNonsense({required Object app}) =>
       '${app} hat etwas geschickt, das Nikki nicht lesen kann. Was in deinem Tagebuch steht, bleibt.';
   @override
-  String syncFailed({required Object app}) =>
+  String appFailed({required Object app}) =>
       '${app} hat nicht wie erwartet geantwortet. Versuch es später wieder.';
   @override
-  String get syncNotStored =>
+  String get appNotStored =>
       'Dieses Handy konnte es nicht speichern. Prüfe den freien Speicher.';
   @override
-  String get syncUnreadable =>
+  String get appUnreadable =>
       'Dieses Handy kann die gespeicherte Anmeldung nicht mehr lesen. Melde dich wieder an, dein Tagebuch ist noch da.';
   @override
   String signInToApp({required Object app}) => 'Bei ${app} anmelden';
@@ -1544,14 +1544,14 @@ class TranslationsDe extends Translations
         other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
       );
   @override
-  String syncLeftOut({required num count}) =>
+  String appLeftOut({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${count} Wert ergab keinen Sinn und wurde weggelassen',
         other: '${count} Werte ergaben keinen Sinn und wurden weggelassen',
       );
   @override
-  String syncSkippedDays({required num count}) =>
+  String appSkippedDays({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${count} Tag war nicht lesbar und bleibt, wie er war',
@@ -2260,29 +2260,29 @@ extension on TranslationsDe {
           'yazioDescription' =>
             'Mahlzeiten, Wasser, Schritte, Gewicht und dein Kalorienziel',
           'signedInAs' => 'Angemeldet als',
-          'syncNow' => 'Jetzt abgleichen',
-          'neverSynced' => 'Noch nicht abgeglichen',
-          'lastSynced' => ({required Object date}) =>
+          'fetchNow' => 'Jetzt abgleichen',
+          'neverFetched' => 'Noch nicht abgeglichen',
+          'lastFetched' => ({required Object date}) =>
               'Zuletzt abgeglichen: ${date}',
-          'syncProgress' => ({required Object done, required Object total}) =>
+          'fetchProgress' => ({required Object done, required Object total}) =>
               'Tag ${done} von ${total}',
-          'syncUnreachable' => ({required Object app}) =>
+          'appUnreachable' => ({required Object app}) =>
               '${app} ist nicht erreichbar. Prüfe deine Verbindung.',
-          'syncBusy' => ({required Object app}) =>
+          'appBusy' => ({required Object app}) =>
               '${app} hat zu viele Anfragen bekommen. Versuch es in ein paar Stunden wieder.',
-          'syncWrongPassword' => ({required Object app}) =>
+          'appWrongPassword' => ({required Object app}) =>
               '${app} hat diese Adresse oder dieses Passwort nicht angenommen.',
-          'syncNeedsBrowser' =>
+          'appNeedsBrowser' =>
             'Xiaomi verlangt eine Prüfung, die Nikki nicht zeigen kann. Melde dich einmal im Browser auf account.xiaomi.com an und versuch es dann hier wieder.',
-          'syncSignedOut' => ({required Object app}) =>
+          'appSignedOut' => ({required Object app}) =>
               '${app} nimmt diese Anmeldung nicht mehr an. Melde dich wieder an.',
-          'syncNonsense' => ({required Object app}) =>
+          'appNonsense' => ({required Object app}) =>
               '${app} hat etwas geschickt, das Nikki nicht lesen kann. Was in deinem Tagebuch steht, bleibt.',
-          'syncFailed' => ({required Object app}) =>
+          'appFailed' => ({required Object app}) =>
               '${app} hat nicht wie erwartet geantwortet. Versuch es später wieder.',
-          'syncNotStored' =>
+          'appNotStored' =>
             'Dieses Handy konnte es nicht speichern. Prüfe den freien Speicher.',
-          'syncUnreadable' =>
+          'appUnreadable' =>
             'Dieses Handy kann die gespeicherte Anmeldung nicht mehr lesen. Melde dich wieder an, dein Tagebuch ist noch da.',
           'signInToApp' => ({required Object app}) => 'Bei ${app} anmelden',
           'emailAddress' => 'E-Mail-Adresse',
@@ -2473,14 +2473,14 @@ extension on TranslationsDe {
                 one: '1 Zeile konnte nicht gelesen werden: ${lines}',
                 other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
               ),
-          'syncLeftOut' => ({required num count}) =>
+          'appLeftOut' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
                 one: '${count} Wert ergab keinen Sinn und wurde weggelassen',
                 other:
                     '${count} Werte ergaben keinen Sinn und wurden weggelassen',
               ),
-          'syncSkippedDays' => ({required num count}) =>
+          'appSkippedDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
                 one: '${count} Tag war nicht lesbar und bleibt, wie er war',

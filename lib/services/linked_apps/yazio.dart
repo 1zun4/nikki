@@ -4,10 +4,10 @@ import 'package:clock/clock.dart';
 import 'package:http/http.dart' as http;
 import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
-import 'package:mona/services/sync/answer.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/nutrients.dart';
-import 'package:mona/services/sync/synced_days.dart';
+import 'package:mona/services/linked_apps/answer.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
+import 'package:mona/services/linked_apps/nutrients.dart';
 import 'package:mona/util/string_parsing.dart';
 
 const _clientId = '1_4hiybetvfksgw40o0sog4s884kwc840wwso8go4k8c04goo4c';
@@ -59,7 +59,7 @@ class Yazio implements LinkedApp {
       'username': user,
       'password': password,
       'grant_type': 'password',
-    }, rejected: SyncProblem.wrongPassword);
+    }, rejected: AppProblem.wrongPassword);
     final account = mapIn(await _get(Tokens(tokens), '/user'));
     return {
       ...tokens,
@@ -68,7 +68,7 @@ class Yazio implements LinkedApp {
   }
 
   @override
-  Future<SyncReport> sync(Tokens tokens, SyncedDays days,
+  Future<AppReport> sync(Tokens tokens, FetchedDays days,
       {void Function(int done, int total)? onProgress}) async {
     final sieve = Sieve();
     final eaten = await this.eaten(tokens, sieve);
@@ -95,10 +95,10 @@ class Yazio implements LinkedApp {
     final knownEaten = await days.eaten();
     final today = dayOf(clock.now());
 
-    SyncedDay synced(String day, {EatenDay? diary, String? content}) {
+    FetchedDay synced(String day, {EatenDay? diary, String? content}) {
       final totals = {...?eaten[day], ...?moved[day]};
       final weighed = weights[day] ?? const [];
-      return SyncedDay(
+      return FetchedDay(
         day,
         kinds: {
           ...answered,
@@ -133,7 +133,7 @@ class Yazio implements LinkedApp {
       );
     }
 
-    final unchanged = <SyncedDay>[];
+    final unchanged = <FetchedDay>[];
     final toRead = <(String, String)>[];
     for (final day in SplayTreeSet<String>((a, b) => b.compareTo(a))
       ..addAll([
@@ -169,8 +169,8 @@ class Yazio implements LinkedApp {
       final EatenDay diary;
       try {
         diary = await this.day(tokens, day, foods, sieve);
-      } on SyncProblem catch (problem) {
-        if (problem != SyncProblem.nonsense && problem != SyncProblem.failed ||
+      } on AppProblem catch (problem) {
+        if (problem != AppProblem.nonsense && problem != AppProblem.failed ||
             ++skippedInARow == 3) {
           rethrow;
         }
@@ -235,7 +235,7 @@ class Yazio implements LinkedApp {
       _get(tokens, '/user/water-intake', query: {'date': day}, optional: true),
     ]);
     final items = mapIn(eaten);
-    if (!_collections.any(items.containsKey)) throw SyncProblem.nonsense;
+    if (!_collections.any(items.containsKey)) throw AppProblem.nonsense;
     final products = _entries(items['products'], 'product_id', sieve);
     final recipes = _entries(items['recipe_portions'], 'recipe_id', sieve);
     final typed = _entries(items['simple_products'], null, sieve);
@@ -381,7 +381,7 @@ class Yazio implements LinkedApp {
             _renew(tokens).whenComplete(() => _renewing = null));
       }
       answer = await ask(tokens['access']!);
-      if (answer.status == 401) throw SyncProblem.signedOut;
+      if (answer.status == 401) throw AppProblem.signedOut;
     }
     if (optional && answer.status == 404) return null;
     answer.check();
@@ -390,15 +390,15 @@ class Yazio implements LinkedApp {
 
   Future<void> _renew(Tokens tokens) async {
     final refresh = tokens['refresh'];
-    if (refresh == null) throw SyncProblem.signedOut;
+    if (refresh == null) throw AppProblem.signedOut;
     await tokens.renew(await _token(
       {'refresh_token': refresh, 'grant_type': 'refresh_token'},
-      rejected: SyncProblem.signedOut,
+      rejected: AppProblem.signedOut,
     ));
   }
 
   Future<Map<String, String>> _token(Map<String, String> grant,
-      {required SyncProblem rejected}) async {
+      {required AppProblem rejected}) async {
     final answer = await _client.ask(
       'POST',
       _address.replace(path: '/v9/oauth/token'),
@@ -419,7 +419,7 @@ class Yazio implements LinkedApp {
               when refresh.isNotEmpty)
             'refresh': refresh,
         },
-      _ => throw SyncProblem.nonsense,
+      _ => throw AppProblem.nonsense,
     };
   }
 }

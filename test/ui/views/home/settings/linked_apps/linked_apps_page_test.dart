@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:mona/data/providers/sync_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/synced_days.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
 import 'package:mona/ui/views/home/settings/linked_apps/linked_apps_page.dart';
 import 'package:provider/provider.dart';
 
@@ -19,15 +19,15 @@ class _App implements LinkedApp {
   @override
   final String source;
 
-  SyncProblem? problem;
-  SyncReport report = (leftOut: 0, skippedDays: 0);
+  AppProblem? problem;
+  AppReport report = (leftOut: 0, skippedDays: 0);
 
   _App(this.id, this.name, this.source);
 
   @override
   Future<Map<String, String>?> signIn(String user, String password,
       {required AskCode askCode}) async {
-    if (password == 'wrong') throw SyncProblem.wrongPassword;
+    if (password == 'wrong') throw AppProblem.wrongPassword;
     if (source != 'scale') return {'access': 'a'};
     final first = await askCode('m***@example.org', again: false);
     if (first == null) return null;
@@ -37,7 +37,7 @@ class _App implements LinkedApp {
   }
 
   @override
-  Future<SyncReport> sync(Tokens tokens, SyncedDays days,
+  Future<AppReport> sync(Tokens tokens, FetchedDays days,
           {void Function(int done, int total)? onProgress}) async =>
       problem == null ? report : throw problem!;
 }
@@ -72,7 +72,8 @@ void main() {
     await tester.runAsync(() => AppDatabase.getInstance().database);
     addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
     await tester.pumpWidget(ChangeNotifierProvider(
-      create: (_) => SyncProvider(onStored: () async {}, apps: [miFit, yazio]),
+      create: (_) =>
+          LinkedAppProvider(onStored: () async {}, apps: [miFit, yazio]),
       child: MaterialApp(
         darkTheme: ThemeData.dark(),
         themeMode: ThemeMode.dark,
@@ -115,7 +116,7 @@ void main() {
       yazio.report = (leftOut: 2, skippedDays: 1);
       await open(tester, locale);
       await signIn(tester, 'yazio', 'wrong');
-      expect(find.text(t.syncWrongPassword(app: 'YAZIO')), findsOneWidget);
+      expect(find.text(t.appWrongPassword(app: 'YAZIO')), findsOneWidget);
       final password = tester
           .widget<TextField>(find.byKey(const ValueKey('appPasswordField')));
       expect(password.obscureText, isTrue);
@@ -127,14 +128,14 @@ void main() {
       await settle(tester);
       expect(find.byType(TextField), findsNothing);
       await tap(tester, 'yazioSync');
-      expect(find.textContaining(t.syncLeftOut(count: 2)), findsOneWidget);
-      expect(find.textContaining(t.syncSkippedDays(count: 1)), findsOneWidget);
+      expect(find.textContaining(t.appLeftOut(count: 2)), findsOneWidget);
+      expect(find.textContaining(t.appSkippedDays(count: 1)), findsOneWidget);
 
-      yazio.problem = SyncProblem.signedOut;
+      yazio.problem = AppProblem.signedOut;
       await tap(tester, 'yazioSync');
       await tester.dragUntilVisible(find.byKey(const ValueKey('yazioProblem')),
           find.byType(ListView), const Offset(0, 80));
-      expect(find.text(t.syncSignedOut(app: 'YAZIO')), findsOneWidget);
+      expect(find.text(t.appSignedOut(app: 'YAZIO')), findsOneWidget);
       await tap(tester, 'yazioSignOut');
       await tester.tap(find.byKey(const ValueKey('signOutKeepData')));
       await settle(tester);

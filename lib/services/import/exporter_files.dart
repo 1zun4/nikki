@@ -7,8 +7,8 @@ import 'package:mona/data/model/measurement.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/import/csv.dart';
 import 'package:mona/services/import/source.dart';
-import 'package:mona/services/sync/answer.dart';
-import 'package:mona/services/sync/nutrients.dart';
+import 'package:mona/services/linked_apps/answer.dart';
+import 'package:mona/services/linked_apps/nutrients.dart';
 import 'package:mona/util/string_parsing.dart';
 
 const _largestFile = 50 * 1024 * 1024;

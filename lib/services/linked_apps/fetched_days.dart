@@ -5,7 +5,7 @@ import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/services/db/owners.dart';
-import 'package:mona/services/sync/linked_app.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
 import 'package:mona/util/ids.dart';
 import 'package:sqflite/sqlite_api.dart';
 
@@ -17,7 +17,7 @@ String contentOf(Object? content) =>
     '${sha256.convert(utf8.encode(jsonEncode(content)))}';
 
 /// @agent claude-opus-5-6
-class SyncedDay {
+class FetchedDay {
   final String day;
   final Set<MeasurementKind> kinds;
   final List<Measurement> measurements;
@@ -25,7 +25,7 @@ class SyncedDay {
   final List<Meal> meals;
   final String? eaten;
 
-  const SyncedDay(
+  const FetchedDay(
     this.day, {
     this.kinds = const {},
     this.measurements = const [],
@@ -36,12 +36,12 @@ class SyncedDay {
 }
 
 /// @agent claude-opus-5-6
-class SyncedDays {
+class FetchedDays {
   final Database _db;
   final String _source;
   bool _isStopped = false;
 
-  SyncedDays(this._db, this._source);
+  FetchedDays(this._db, this._source);
 
   void stop() => _isStopped = true;
 
@@ -67,9 +67,9 @@ class SyncedDays {
           row['key'] as String: Food.fromMap(row),
       };
 
-  Future<void> store(List<SyncedDay> days,
+  Future<void> store(List<FetchedDay> days,
       {Iterable<Food> foods = const []}) async {
-    if (_isStopped) throw SyncProblem.signedOut;
+    if (_isStopped) throw AppProblem.signedOut;
     try {
       await _db.transaction((txn) async {
         final batch = txn.batch();
@@ -111,7 +111,7 @@ class SyncedDays {
         await batch.commit(noResult: true);
       });
     } on DatabaseException {
-      throw SyncProblem.notStored;
+      throw AppProblem.notStored;
     }
   }
 

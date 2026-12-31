@@ -104,7 +104,7 @@ class Measurement {
   })  : id = id ?? randomId(),
         time = time.isUtc ? time.toLocal() : time;
 
-  String? get syncedFrom => switch (source) {
+  String? get linkedApp => switch (source) {
         'scale' => 'Mi Fit',
         'yazio' => 'YAZIO',
         _ => null,

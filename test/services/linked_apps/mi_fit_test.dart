@@ -6,9 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/services/db/app_database.dart';
-import 'package:mona/services/sync/linked_app.dart';
-import 'package:mona/services/sync/mi_fit.dart';
-import 'package:mona/services/sync/synced_days.dart';
+import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/linked_app.dart';
+import 'package:mona/services/linked_apps/mi_fit.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../diary.dart';
@@ -19,7 +19,7 @@ void main() {
   late FakeApps fake;
   late MiFit miFit;
   late Database db;
-  late SyncedDays days;
+  late FetchedDays days;
 
   setUp(() async {
     fake = await FakeApps.start();
@@ -27,7 +27,7 @@ void main() {
     miFit =
         MiFit(account: fake.address, login: fake.address, data: fake.address);
     db = await AppDatabase.getInstance().database;
-    days = SyncedDays(db, miFit.source);
+    days = FetchedDays(db, miFit.source);
   });
 
   Future<String?> noCode(String sentTo, {required bool again}) =>
@@ -38,7 +38,7 @@ void main() {
         save: (tokens) async => saved?.add(tokens),
       );
 
-  Future<SyncReport> sync(Tokens tokens, {DateTime? now}) => withClock(
+  Future<AppReport> sync(Tokens tokens, {DateTime? now}) => withClock(
       Clock.fixed(now ?? DateTime(2026, 6, 3, 20)),
       () => miFit.sync(tokens, days));
 
@@ -101,11 +101,11 @@ void main() {
     test('not with a wrong password or behind a picture puzzle', () async {
       await expectLater(
           miFit.signIn('me@example.org', 'wrong', askCode: noCode),
-          throwsA(SyncProblem.wrongPassword));
+          throwsA(AppProblem.wrongPassword));
       fake.wantsPuzzle = true;
       await expectLater(
           miFit.signIn('me@example.org', fake.password, askCode: noCode),
-          throwsA(SyncProblem.needsBrowser));
+          throwsA(AppProblem.needsBrowser));
     });
 
     test('and never sends its cookies or the code to another host', () async {
@@ -113,7 +113,7 @@ void main() {
           '{"data":{"oauthLoginUrl":"https://evil.example.org/login"}}');
       await expectLater(
           miFit.signIn('me@example.org', fake.password, askCode: noCode),
-          throwsA(SyncProblem.nonsense));
+          throwsA(AppProblem.nonsense));
     });
   });
 
@@ -275,18 +275,18 @@ void main() {
       fake
         ..rejectTokens()
         ..knowsXiaomiPass = false;
-      await expectLater(sync(tokens), throwsA(SyncProblem.signedOut));
+      await expectLater(sync(tokens), throwsA(AppProblem.signedOut));
     });
   });
 
   for (final (body, status, problem) in [
-    ('', 200, SyncProblem.nonsense),
-    ('<html>', 200, SyncProblem.nonsense),
-    ('[]', 200, SyncProblem.nonsense),
-    ('{"items":{}}', 200, SyncProblem.nonsense),
-    ('{"items":[],"more":"${'x' * 11000000}"}', 200, SyncProblem.nonsense),
-    ('', 500, SyncProblem.failed),
-    ('', 429, SyncProblem.busy),
+    ('', 200, AppProblem.nonsense),
+    ('<html>', 200, AppProblem.nonsense),
+    ('[]', 200, AppProblem.nonsense),
+    ('{"items":{}}', 200, AppProblem.nonsense),
+    ('{"items":[],"more":"${'x' * 11000000}"}', 200, AppProblem.nonsense),
+    ('', 500, AppProblem.failed),
+    ('', 429, AppProblem.busy),
   ]) {
     test(
         'an answer of ${body.length} bytes "${body.substring(0, body.length.clamp(0, 12))}" '
@@ -304,6 +304,6 @@ void main() {
   test('no server at all is unreachable', () async {
     final tokens = await signedIn();
     await fake.stop();
-    await expectLater(sync(tokens), throwsA(SyncProblem.unreachable));
+    await expectLater(sync(tokens), throwsA(AppProblem.unreachable));
   });
 }

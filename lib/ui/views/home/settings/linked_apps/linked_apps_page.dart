@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/data/providers/sync_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
-import 'package:mona/i18n/helpers/sync_problem_l10n.dart';
+import 'package:mona/i18n/helpers/linked_app_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/linked_apps/app_sign_in_page.dart';
@@ -17,7 +17,7 @@ class LinkedAppsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<SyncProvider>();
+    final provider = context.watch<LinkedAppProvider>();
     return Scaffold(
       appBar: AppBar(title: Text(t.linkedApps)),
       body: provider.isLoading
@@ -47,7 +47,7 @@ class LinkedAppsPage extends StatelessWidget {
   }
 
   List<Widget> _tiles(
-      BuildContext context, SyncProvider provider, AppLink link) {
+      BuildContext context, LinkedAppProvider provider, AppLink link) {
     final id = link.app.id;
     final problem = link.localizedProblem;
     return [
@@ -88,7 +88,7 @@ class LinkedAppsPage extends StatelessWidget {
         if (!link.needsSignIn)
           TappableListTile(
             key: ValueKey('${id}Sync'),
-            title: t.syncNow,
+            title: t.fetchNow,
             subtitle: _status(context, link),
             trailing: link.isRunning
                 ? const SizedBox.square(
@@ -109,25 +109,25 @@ class LinkedAppsPage extends StatelessWidget {
   String _status(BuildContext context, AppLink link) {
     final progress = link.progress;
     if (progress != null) {
-      return t.syncProgress(done: progress.done + 1, total: progress.total);
+      return t.fetchProgress(done: progress.done + 1, total: progress.total);
     }
     final lastSync = link.lastSync;
     final (:leftOut, :skippedDays) =
         link.report ?? (leftOut: 0, skippedDays: 0);
     return [
       lastSync == null
-          ? t.neverSynced
-          : t.lastSynced(
+          ? t.neverFetched
+          : t.lastFetched(
               date: DateFormat.yMMMd(context.intlLanguageTag)
                   .add_jm()
                   .format(lastSync)),
-      if (leftOut > 0) t.syncLeftOut(count: leftOut),
-      if (skippedDays > 0) t.syncSkippedDays(count: skippedDays),
+      if (leftOut > 0) t.appLeftOut(count: leftOut),
+      if (skippedDays > 0) t.appSkippedDays(count: skippedDays),
     ].join('\n');
   }
 
   Future<void> _signOut(
-      BuildContext context, SyncProvider provider, AppLink link) async {
+      BuildContext context, LinkedAppProvider provider, AppLink link) async {
     final app = link.app.name;
     final messenger = ScaffoldMessenger.of(context);
     final withData = await showDialog<bool>(

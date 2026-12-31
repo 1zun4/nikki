@@ -12,11 +12,11 @@ import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
-import 'package:mona/data/providers/sync_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
@@ -92,7 +92,8 @@ void main() {
               value: measurements),
           ChangeNotifierProvider<FactProvider>.value(value: facts),
           ChangeNotifierProvider(
-              create: (_) => SyncProvider(onStored: () async {}, apps: [])),
+              create: (_) =>
+                  LinkedAppProvider(onStored: () async {}, apps: [])),
         ],
         child: MaterialApp(
           locale: locale,

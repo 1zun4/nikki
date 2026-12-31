@@ -1,4 +1,4 @@
-import 'package:mona/services/sync/answer.dart';
+import 'package:mona/services/linked_apps/answer.dart';
 
 const _nutrients = <String, (String, double)>{
   'energy.energy': ('energy_kcal', 1),
