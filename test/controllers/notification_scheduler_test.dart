@@ -128,6 +128,51 @@ void main() {
       });
     });
 
+    for (final late in const [Duration.zero, Duration(milliseconds: 1)]) {
+      test('a reminder due while planning is not lost, $late late', () async {
+        final due = DateTime(2026, 6, 1, 9);
+        var now = due.subtract(const Duration(milliseconds: 1));
+        when(plugin.pendingNotificationRequests()).thenAnswer((_) async => [
+              PendingNotificationRequest(1, 'title', 'body',
+                  '{"scheduledTime":"${due.toIso8601String()}"}'),
+            ]);
+        when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
+            .thenAnswer((_) {
+          now = due.add(late);
+          return [
+            if (due.isAfter(clock.now()))
+              aPlannedNotification(
+                  schedule: aMedicationSchedule(), dateTime: due),
+          ];
+        });
+
+        await withClock(Clock(() => now), () async {
+          await NotificationScheduler(planner, preferences).regenerateAll('en');
+        });
+
+        verifyScheduled().called(1);
+      });
+    }
+
+    test('a reminder due this very moment is shown', () async {
+      await withFixedClockAsync(() async {
+        when(plugin.pendingNotificationRequests()).thenAnswer((_) async => [
+              PendingNotificationRequest(1, 'title', 'body',
+                  '{"scheduledTime":"${clock.now().toIso8601String()}"}'),
+            ]);
+
+        await NotificationScheduler(planner, preferences).regenerateAll('en');
+
+        verify(plugin.show(
+          id: anyNamed('id'),
+          title: argThat(equals('title'), named: 'title'),
+          body: anyNamed('body'),
+          notificationDetails: anyNamed('notificationDetails'),
+          payload: anyNamed('payload'),
+        )).called(1);
+      });
+    });
+
     test('regenerateAll cancels pending notifications', () async {
       await withFixedClockAsync(() async {
         final pending = PendingNotificationRequest(
