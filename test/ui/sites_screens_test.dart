@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:m3e_core/m3e_core.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/placement_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
@@ -33,10 +34,12 @@ import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/settings/application_site_page.dart';
 import 'package:mona/ui/views/home/settings/application_sites_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
+import 'package:mona/ui/views/home/settings/schedules/new_schedule_main_info_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/home/settings/site_group_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
+import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
@@ -208,6 +211,10 @@ void main() {
       expect(isChosen(tester, 'Arm'), isTrue);
       expect(isChosen(tester, 'Belly'), isFalse);
       expect(chip('Hip'), findsNothing);
+      Finder check(String site) => find.descendant(
+          of: chip(site), matching: find.byIcon(Symbols.check_rounded));
+      expect(check('Arm'), findsOneWidget);
+      expect(check('Belly'), findsNothing);
 
       await tapKey(tester, 'otherSites');
       expect(
@@ -215,6 +222,21 @@ void main() {
           findsOneWidget);
       expect(find.byKey(const ValueKey('otherSites')), findsNothing);
     });
+  });
+
+  testWidgets('a group without a site left stands for all sites',
+      (tester) async {
+    await tester.runAsync(() async {
+      await preferences.setPlacementsList([_belly]);
+      final soft = await save('Soft', [_arm]);
+      await states.setState(ScheduleState(scheduleId: 1, siteGroup: soft.id));
+    });
+    await show(tester, TakeMedicationPage(weekly));
+    expect(isChosen(tester, 'Belly'), isTrue);
+    expect(find.text('Soft'), findsNothing);
+    await show(tester, const SchedulePage(scheduleId: 1));
+    expect(find.text('Soft'), findsOneWidget);
+    expect(find.text('All sites'), findsOneWidget);
   });
 
   testWidgets('a new group from the schedule form is stored once',
@@ -241,6 +263,21 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a group keeps its own name and takes no other', (tester) async {
+    late SiteGroup soft;
+    await tester.runAsync(() async {
+      await preferences.setPlacementsList([_belly]);
+      soft = await save('Soft', [_belly]);
+      await save('Hard', [_belly]);
+    });
+    await show(tester, SiteGroupPage(group: soft));
+    expect(isEnabled(tester, 'siteGroupSave'), isTrue);
+    await type(tester, 'siteGroupName', 'hard ');
+    expect(isEnabled(tester, 'siteGroupSave'), isFalse);
+    expect(
+        find.text('There is already a group with this name.'), findsOneWidget);
+  });
+
   testWidgets('a group can be taken off a schedule and shows on its page',
       (tester) async {
     await tester.runAsync(() async {
@@ -257,6 +294,46 @@ void main() {
     await flushDb(tester);
     expect(states.stateOf(1)?.siteGroup, isNull);
     expect(find.text('Soft'), findsNothing);
+  });
+
+  testWidgets('a new schedule keeps its group, another route drops it',
+      (tester) async {
+    late SiteGroup soft;
+    await tester.runAsync(() async {
+      await preferences.setPlacementsList([_belly]);
+      soft = await save('Soft', [_belly]);
+    });
+    void changeRoute(AdministrationRoute route) => tester
+        .widget<FormDropdownField<AdministrationRoute>>(
+            find.byType(FormDropdownField<AdministrationRoute>))
+        .onChanged(route);
+
+    await show(tester, const NewScheduleMainInfoPage());
+    await tapKey(tester, 'moleculeField');
+    await type(tester, 'compoundSearch', 'b12');
+    await tapOn(tester, find.text('Vitamin B12').last);
+    changeRoute(AdministrationRoute.injection);
+    await tester.pumpAndSettle();
+    await type(tester, 'newScheduleAmount', '1');
+    await tapKey(tester, 'siteRotationTile');
+    await tapOn(tester, find.text('Soft'));
+    await tapKey(tester, 'newScheduleNext');
+    await tapKey(tester, 'addNotificationTile');
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'newScheduleSave');
+    await flushDb(tester);
+    final made =
+        schedules.schedules.singleWhere((it) => it.name == 'Vitamin B12');
+    expect(states.stateOf(made.id)?.siteGroup, soft.id);
+
+    await show(tester, EditScheduleMainInfoPage(schedule: made));
+    changeRoute(AdministrationRoute.oral);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('siteRotationTile')), findsNothing);
+    await tapKey(tester, 'editScheduleSave');
+    await flushDb(tester);
+    expect(states.stateOf(made.id)?.siteGroup, isNull);
   });
 
   testWidgets('saving untouched forms changes no row', (tester) async {
@@ -308,6 +385,7 @@ void main() {
         await save('Soft', [_belly, _arm]);
         await inject(17, _belly);
         await inject(13, _belly);
+        await inject(12, _hip);
       });
       await show(tester, const ApplicationSitesPage());
       expect(find.text('Last used: 3 days ago'), findsOneWidget);
@@ -317,7 +395,7 @@ void main() {
       expect(find.text('Jun 13, 2026'), findsOneWidget);
 
       await tapKey(tester, 'renameSite');
-      for (final taken in ['', 'arm ']) {
+      for (final taken in ['', 'hip', 'arm ']) {
         await type(tester, 'siteName', taken);
         expect(isEnabled(tester, 'confirmRenameSite'), isFalse);
       }
@@ -336,6 +414,7 @@ void main() {
       expect([
         for (final it in intakes.takenIntakes) it.placements
       ], [
+        [_hip],
         [tummy],
         [tummy]
       ]);
@@ -347,6 +426,7 @@ void main() {
       expect([
         for (final it in intakes.takenIntakes) it.placements
       ], [
+        [_hip],
         [tummy],
         [tummy]
       ]);
@@ -393,6 +473,14 @@ void main() {
 
   testWidgets('twelve sites are offered once and can be picked',
       (tester) async {
+    await show(
+        tester,
+        EditScheduleMainInfoPage(
+            schedule: aMedicationSchedule(
+                administrationRoute: AdministrationRoute.patch)));
+    expect(find.byKey(const ValueKey('siteRotationTile')), findsOneWidget);
+    expect(find.byKey(const ValueKey('twelveSites')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
     await show(tester, EditScheduleMainInfoPage(schedule: weekly));
     await tapKey(tester, 'twelveSites');
     expect(find.byType(CheckboxListTile), findsNWidgets(12));
@@ -540,6 +628,12 @@ void main() {
               final reason = '$page $textScale $height own $own';
               expect(tester.takeException(), isNull, reason: reason);
               expect(cut().toSet().difference(older), isEmpty, reason: reason);
+              for (final box
+                  in tester.allRenderObjects.whereType<RenderFittedBox>()) {
+                expect(box.child!.size.width,
+                    lessThanOrEqualTo(box.size.width + 0.01),
+                    reason: '$reason: a label shrinks');
+              }
               for (final key in taps) {
                 await tapKey(tester, key);
                 expect(tester.takeException(), isNull, reason: '$reason $key');

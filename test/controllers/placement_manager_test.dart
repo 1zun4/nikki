@@ -122,6 +122,18 @@ void main() {
   });
 
   group('renaming', () {
+    Future<Merge> prepare(Map<String, dynamic> backup) async => Merge.prepare(
+          db,
+          'mona',
+          (await const MonaBackup().read(asFile(backup), dayStart: 240))!.rows,
+        );
+
+    Map<String, dynamic> injectAgain(Map<String, dynamic> backup, int id) {
+      rowsOf(backup, 'medication_intakes')
+          .add({...rowOf(backup, 'medication_intakes', lateDose), 'id': id});
+      return backup;
+    }
+
     setUp(() async {
       await preferences.setPlacementsList([thigh, belly]);
       await inject(1, [thigh, belly]);
@@ -188,25 +200,100 @@ void main() {
     });
 
     test('the same file imported again changes nothing', () async {
-      Future<Merge> prepare() async => Merge.prepare(
-            db,
-            'mona',
-            (await const MonaBackup()
-                    .read(asFile(monaBackup(27)), dayStart: 240))!
-                .rows,
-          );
-      await (await prepare()).apply({}, preferences);
+      await (await prepare(monaBackup(27))).apply({}, preferences);
       await intakes.fetchIntakes();
       final site = preferences.placementsList.last;
       expect(intakes.intakes.where((it) => it.placements.contains(site)),
           isNotEmpty);
 
       await placements.rename(site, hip);
-      final merge = await prepare();
+      final merge = await prepare(monaBackup(27));
       await merge.apply({}, preferences);
 
       expect(merge.rows.map((it) => it.state).toSet(), {MergeState.present});
       expect(preferences.placementsList, isNot(contains(site)));
+    });
+
+    test('new doses of the same app come with the new name', () async {
+      const right = PresetPlacement(PlacementPreset.right);
+      await (await prepare(injectAgain(monaBackup(27), 1767225650000)))
+          .apply({}, preferences);
+      await intakes.fetchIntakes();
+      await placements.rename(right, arm);
+      await placements.rename(arm, hip);
+
+      final backup = injectAgain(
+          injectAgain(monaBackup(27), 1767225650000), 1767225700000);
+      rowOf(backup, 'medication_intakes', lateDose)['notes'] = 'sore';
+      final merge = await prepare(backup);
+      final noted = merge.rows.singleWhere((it) => it.id == lateDose);
+      expect(noted.differences, ['notes']);
+      await merge.apply({noted}, preferences);
+
+      final stored = await db.intakes();
+      expect(stored[1767225700000]!.placements, [hip]);
+      expect(stored[lateDose]!.placements, [hip]);
+      expect(preferences.placementsList, isNot(contains(right)));
+      expect(
+          (await prepare(backup))
+              .rows
+              .where((it) => it.table == 'medication_intakes')
+              .map((it) => it.state),
+          everyElement(MergeState.present));
+    });
+
+    test('a dose moved by hand or in the other app is no new name', () async {
+      const right = PresetPlacement(PlacementPreset.right);
+      await (await prepare(monaBackup(27))).apply({}, preferences);
+      await intakes.fetchIntakes();
+      final late = intakes.intakes.singleWhere((it) => it.id == lateDose);
+      await intakes.updateIntake(late.copyWith(placements: [hip]));
+
+      await (await prepare(injectAgain(monaBackup(27), 1767225700000)))
+          .apply({}, preferences);
+      expect((await db.intakes())[1767225700000]!.placements, [right]);
+
+      final moved = monaBackup(27);
+      rowOf(moved, 'medication_intakes', lateDose)['placements'] =
+          placementsToJson([arm]);
+      await (await prepare(injectAgain(moved, 1767225800000)))
+          .apply({}, preferences);
+      expect((await db.intakes())[1767225800000]!.placements, [arm]);
+    });
+
+    test('doses moved to different sites are no new name', () async {
+      const right = PresetPlacement(PlacementPreset.right);
+      const second = 1767225650000;
+      await (await prepare(injectAgain(monaBackup(27), second)))
+          .apply({}, preferences);
+      await preferences.reload();
+      await intakes.fetchIntakes();
+      for (final (id, site) in [(lateDose, hip), (second, arm)]) {
+        await intakes.updateIntake(intakes.intakes
+            .singleWhere((it) => it.id == id)
+            .copyWith(placements: [site]));
+      }
+      await placements.remove(right);
+
+      await (await prepare(
+              injectAgain(injectAgain(monaBackup(27), second), 1767225700000)))
+          .apply({}, preferences);
+
+      expect((await db.intakes())[1767225700000]!.placements, [right]);
+    });
+
+    test('that fails halfway changes nothing', () async {
+      await save('Soft', [thigh]);
+      await db.execute('CREATE TEMP TRIGGER stop '
+          'BEFORE UPDATE ON nikki_site_groups '
+          "BEGIN SELECT RAISE(ABORT, 'stop'); END");
+      final before = await db.dump();
+
+      await expectLater(
+          placements.rename(thigh, hip), throwsA(isA<DatabaseException>()));
+
+      expect(await db.dump(), before);
+      expect(preferences.placementsList, [thigh, belly]);
     });
   });
 

@@ -103,10 +103,8 @@ class SchedulePage extends StatelessWidget {
                   TappableListTile(
                     leading: const Icon(Symbols.workspaces_rounded),
                     title: group.name,
-                    subtitle: group
-                        .sitesIn(
-                            context.watch<PreferencesService>().placementsList)
-                        .localizedNames,
+                    subtitle: group.localizedSites(
+                        context.watch<PreferencesService>().placementsList),
                   ),
                 if (regimen.localizedStatus(
                         DateFormat.yMMMd(context.intlLanguageTag))
