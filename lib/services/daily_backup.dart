@@ -110,14 +110,17 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
       final String file;
       final backup = await _backups.writeDailyBackup(await _folderId());
       final (:diary, :besides) = backup;
+      final name = basename(diary.path);
       try {
         await _writeBesides(folder, besides);
-        file = await folder.write(diary.path, name: basename(diary.path));
+        await _setBesides(_besides..[name] = [...besides.keys]);
+        file = await folder.write(diary.path, name: name);
       } finally {
         diary.deleteSync();
       }
-      final named = _besides..[file] = [...besides.keys];
-      await _setBesides(named);
+      await _setBesides(_besides
+        ..remove(name)
+        ..[file] = [...besides.keys]);
       await prefs.setString(_lastKey, clock.now().toIso8601String());
       await _keepSeven([...?prefs.getStringList(_filesKey), file]);
       await _deleteUnnamedBesides(folder);
@@ -167,12 +170,11 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _deleteUnnamedBesides(BackupFolder folder) async {
     final named = _besides;
-    if (named.values.every((names) => names.isEmpty)) return;
     try {
       final files = await folder.files();
       final kept = {
         ..._prefs!.getStringList(_filesKey)!,
-        for (final file in files) file.uri,
+        for (final file in files) ...[file.uri, file.name],
       };
       named.removeWhere((diary, _) => !kept.contains(diary));
       final names = {for (final it in named.values) ...it};

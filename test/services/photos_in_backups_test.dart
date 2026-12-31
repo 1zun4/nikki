@@ -14,6 +14,8 @@ import 'package:mona/services/backup_folder.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/db/historical_schemas.dart';
+import 'package:mona/services/db/nikki_schema.dart';
 import 'package:mona/services/file_store.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/vial_store.dart';
@@ -42,6 +44,7 @@ void main() {
   late Directory besides;
   late int written;
   late bool isFull;
+  late bool dies;
   String? staysForever;
 
   setUp(() async {
@@ -64,6 +67,7 @@ void main() {
     addTearDown(() => folder.deleteSync(recursive: true));
     written = 0;
     isFull = false;
+    dies = false;
     staysForever = null;
     messenger.setMockMethodCallHandler(channel, (call) async {
       switch (call.method) {
@@ -80,6 +84,7 @@ void main() {
           final to = join(
               isBeside ? besides.path : folder.path, file['name'] as String);
           File(file['path'] as String).copySync(to);
+          if (dies && !isBeside) throw PlatformException(code: 'killed');
           return to;
         case 'list':
           return [
@@ -232,6 +237,64 @@ void main() {
       expect(photos.fileOf(photos.photos.single), isNotNull);
     });
 
+    for (final (version, missing) in [
+      ('0.4.0', ['batches', 'files', 'symptoms', 'photos']),
+      ('0.5.0', ['batches', 'files', 'photos']),
+      ('before the photos', ['photos']),
+    ]) {
+      test('one of $version comes back beside the photos', () async {
+        await VialStore(db).saveBottle(MixingLiquid(id: 8, volume: mg('30')));
+        final pdf = File('${folder.path}/certificate.pdf')
+          ..writeAsStringSync('%PDF-1.4 invented');
+        await store.add(FileHolder.bottle, 8, path: pdf.path, name: 'c.pdf');
+        final content = diaryIn(await zip());
+        final data = content['data'] as Map<String, Object?>;
+        final schema = (content['metadata'] as Map)['nikki_schema'] as List;
+        schema.removeWhere(missing.contains);
+        final old = await databaseFactory.openDatabase(inMemoryDatabasePath,
+            options: OpenDatabaseOptions(singleInstance: false));
+        addTearDown(old.close);
+        for (final statement in historicalSchemaFor(currentDatabaseVersion)) {
+          await old.execute(statement);
+        }
+        await applyNikkiSteps(old, only: schema);
+        final known = await diaryTables(old);
+        data.removeWhere((table, _) => !known.contains(table));
+        for (final table in known) {
+          final columns = {
+            for (final column
+                in await old.rawQuery('PRAGMA table_info($table)'))
+              column['name'],
+          };
+          for (final row in data[table] as List) {
+            (row as Map).removeWhere((column, _) => !columns.contains(column));
+          }
+        }
+        final hasFiles = known.contains('nikki_files');
+        final path = '${folder.path}/old.zip';
+        await writeBackupZip(path, jsonEncode(content), {
+          if (hasFiles)
+            for (final file in await store.files())
+              file.fileName: store.on(file).path,
+        });
+        await addPhoto(1);
+        await db.delete('nikki_mixing_liquids');
+
+        final backup = BackupService.restorableIn(File(path));
+        addTearDown(backup.close);
+        expect(backup.hasPhotosOf(yourself), isFalse);
+        expect(await backups.missingBesides(backup), isEmpty);
+        expect(await backups.restore(backup), 0);
+
+        await photos.fetchPhotos();
+        expect(photos.fileOf(photos.photos.single), isNotNull);
+        expect(await db.query('nikki_mixing_liquids'), hasLength(1));
+        expect(await store.files(holder: FileHolder.bottle),
+            hasLength(hasFiles ? 1 : 0));
+        expect(store.folder.listSync(), hasLength(hasFiles ? 2 : 1));
+      });
+    }
+
     test('photos of somebody the backup does not know go', () async {
       final backup = await zip();
       selectedPerson =
@@ -350,6 +413,40 @@ void main() {
       expect(besideNames(), hasLength(1));
 
       first.deleteSync();
+      await open(10);
+      expect(besideNames(), isEmpty);
+    });
+
+    test('a photo that could not be deleted goes the next day', () async {
+      await addPhoto(1);
+      await chooseFolder();
+      await photos.deleteAll();
+      staysForever = besides.listSync().single.path;
+      for (var day = 1; day <= 9; day++) {
+        await open(day);
+      }
+      expect(besideNames(), hasLength(1));
+
+      staysForever = null;
+      await open(10);
+      expect(besideNames(), isEmpty);
+    });
+
+    test('a backup Nikki was killed after keeps its files', () async {
+      await addPhoto(1);
+      dies = true;
+      await chooseFolder();
+      final killed = diaries().single;
+      dies = false;
+      await photos.deleteAll();
+      for (var day = 1; day <= 9; day++) {
+        await open(day);
+      }
+
+      expect(killed.existsSync(), isTrue);
+      expect(besideNames(), hasLength(1));
+
+      killed.deleteSync();
       await open(10);
       expect(besideNames(), isEmpty);
     });
