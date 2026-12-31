@@ -578,6 +578,36 @@ void main() {
         isNotNull);
   });
 
+  test('mL used without a dose stay when the strength was wrong', () async {
+    await diary.supplies.updateItem(diary.item(1).copyWith(usedDose: _d('2')));
+    await diary.take(1, 1, '1');
+    await diary.addLiquid(diary.liquid(1, 2, '0.4'));
+
+    for (final (total, strength, left) in [
+      ('8', '4', '5.4'),
+      ('10', '5', '7'),
+    ]) {
+      expect(
+          await diary.store
+              .correctStart(1, totalDose: _d(total), strength: _f(strength)),
+          isNull);
+      await diary.refresh();
+      expect(diary.item(1).remainingDose, _d(left));
+    }
+    await expectVial(1, '7', '1.8', '35/9');
+  });
+
+  test('a dose edited leaves its vial in reserve', () async {
+    final dose = await diary.take(1, 1, '2');
+    Future<VialStage> stage() async => (await diary.history(1)).vial!.stage;
+    await diary.store.saveVial(
+        (await diary.history(1)).startedVial.withColumns({'stage': 'reserve'}));
+    await diary.edit(dose, dose: '1');
+    expect(await stage(), VialStage.reserve);
+    await diary.take(1, 2, '1');
+    expect(await stage(), VialStage.inUse);
+  });
+
   test('the parts of a corrected blend add up to the dose', () async {
     await diary.store.addVials(Vial(
       id: 0,

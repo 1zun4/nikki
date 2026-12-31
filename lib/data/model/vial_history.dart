@@ -1,9 +1,11 @@
+import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/util/fractions.dart';
+import 'package:mona/util/ids.dart';
 import 'package:rational/rational.dart';
 
 /// @agent claude-opus-5-6
@@ -134,7 +136,29 @@ class VialHistory {
           dosePerUnit: keepsStrengths ? item.dosePerUnit : strength.stored,
         ),
         vial: startedVial.withStartStrength(strength),
+        adjustments: [
+          ...adjustments,
+          if (_correctionFor(strength) case final correction?) correction,
+        ],
       );
+
+  SupplyAdjustment? _correctionFor(Rational strength) {
+    final before = startStrength;
+    if (before == null || before <= Rational.zero) return null;
+    final withoutTime = adjustments
+        .where((it) => it.time == null)
+        .fold(Decimal.zero, (sum, it) => sum + it.change);
+    final change =
+        (withoutTime.toRational() * strength / before).stored - withoutTime;
+    if (change == Decimal.zero) return null;
+    return SupplyAdjustment(
+      id: randomId(),
+      supplyItemId: item.id,
+      change: change,
+      reason: 'edited',
+      dateTime: clock.now(),
+    );
+  }
 
   VialStep? stepOf(int intakeId) =>
       steps.where((step) => step.dose?.intakeId == intakeId).firstOrNull;
@@ -208,6 +232,18 @@ class VialHistory {
   VialContents at(DateTime time) => steps
       .lastWhere(
         (step) => !(step.time?.isAfter(time) ?? false),
+        orElse: () => VialStep._(change: Decimal.zero, after: start),
+      )
+      .after;
+
+  VialContents contentsBefore(DateTime time, int liquidId) => steps
+      .lastWhere(
+        (step) => switch (step.time) {
+          null => true,
+          final it when it.isAtSameMomentAs(time) =>
+            step.liquid != null && step.liquid!.id < liquidId,
+          final it => it.isBefore(time),
+        },
         orElse: () => VialStep._(change: Decimal.zero, after: start),
       )
       .after;
