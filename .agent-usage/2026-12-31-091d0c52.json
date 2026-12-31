@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "fix(levels): review of the curves",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 105, "cachedInput": 10945996, "cacheWrite": 393388, "output": 86962 },
+      "usd": 7.08
+    }
+  ]
+}
