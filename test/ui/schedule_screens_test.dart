@@ -145,8 +145,11 @@ void main() {
 
   Future<void> flushDb(WidgetTester tester) async {
     for (var i = 0; i < 8; i++) {
-      await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 20)));
+      for (var trip = 0; trip < 8; trip++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 4)));
+        await tester.idle();
+      }
       await tester.pump(const Duration(milliseconds: 100));
     }
   }

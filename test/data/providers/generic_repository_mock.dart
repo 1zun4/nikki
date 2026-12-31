@@ -18,19 +18,19 @@ class GenericRepositoryMock<T extends dynamic> extends Mock
   Future<Database> get database => AppDatabase.getInstance().database;
 
   @override
-  Future<int> insert(T item) async {
+  Future<int> insert(T item, {Transaction? txn}) async {
     _items.add(item);
     return (item as dynamic).id;
   }
 
   @override
-  Future<void> update(T item, int id) async {
+  Future<void> update(T item, int id, {Transaction? txn}) async {
     final index = _items.indexWhere((i) => (i as dynamic).id == id);
     if (index != -1) _items[index] = item;
   }
 
   @override
-  Future<void> delete(int id) async {
+  Future<void> delete(int id, {Transaction? txn}) async {
     _items.removeWhere((i) => (i as dynamic).id == id);
   }
 

@@ -84,6 +84,8 @@ class VialDiary {
         administrationRoute: AdministrationRoute.injection,
       ));
 
+  int get scheduleId => _schedule.id;
+
   MedicationSupplyItem item(int id) =>
       supplies.getItemById(id)! as MedicationSupplyItem;
 

@@ -16,6 +16,7 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
@@ -24,6 +25,7 @@ import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../diary.dart';
 import '../fixtures.dart';
@@ -49,11 +51,13 @@ void main() {
   late MockSupplyItemProvider mockSupplyItemProvider;
   late MockPreferencesService mockPreferencesService;
   late MedicationIntakeManager manager;
+  late Database db;
 
   setUp(() async {
     mockMedicationIntakeProvider = MockMedicationIntakeProvider();
-    when(mockMedicationIntakeProvider.repository).thenReturn(
-        (await AppDatabase.getInstance().database).intakeRepository);
+    db = await AppDatabase.getInstance().database;
+    when(mockMedicationIntakeProvider.repository)
+        .thenReturn(db.intakeRepository);
     mockSupplyItemProvider = MockSupplyItemProvider();
     mockPreferencesService = MockPreferencesService();
     when(mockPreferencesService.placementsList).thenReturn(const [
@@ -65,6 +69,26 @@ void main() {
     manager = MedicationIntakeManager(mockMedicationIntakeProvider,
         mockSupplyItemProvider, mockPreferencesService);
   });
+
+  Future<void> store(
+    Iterable<SupplyItem> supplies, {
+    MedicationSchedule? schedule,
+    MedicationIntake? intake,
+  }) async {
+    await db.scheduleRepository
+        .insert(schedule ?? aMedicationSchedule(id: intake!.scheduleId));
+    await db.supplyRepository.insertAll([...supplies]);
+    if (intake != null) await db.intakeRepository.insert(intake);
+  }
+
+  Future<List<SupplyItem>> changedBy(Future<void> Function() action) async {
+    final before = await db.supplies();
+    await action();
+    return [
+      for (final item in (await db.supplies()).values)
+        if (item != before[item.id]) item,
+    ];
+  }
 
   group('MedicationIntakeManager', () {
     group('takeMedication', () {
@@ -90,6 +114,8 @@ void main() {
           // Arrange
           final schedule = aMedicationSchedule();
 
+          await store([], schedule: schedule);
+
           // Act
           try {
             await manager.takeMedication(
@@ -100,7 +126,7 @@ void main() {
           } on ArgumentError {/* swallowed */}
 
           // Assert
-          verifyNever(mockMedicationIntakeProvider.add(any));
+          expect(await db.intakes(), isEmpty);
         });
 
         test('does not update the supply item when takenDateTime is not UTC',
@@ -108,6 +134,8 @@ void main() {
           // Arrange
           final schedule = aMedicationSchedule();
           final medicationItem = aMedicationSupplyItem();
+
+          await store([medicationItem], schedule: schedule);
 
           // Act
           try {
@@ -120,7 +148,7 @@ void main() {
           } on ArgumentError {/* swallowed */}
 
           // Assert
-          verifyNever(mockSupplyItemProvider.updateItem(any));
+          expect((await db.supplies()).values, [medicationItem]);
         });
       });
 
@@ -146,9 +174,7 @@ void main() {
             ester: Ester.enanthate,
           );
 
-          when(mockMedicationIntakeProvider.add(any)).thenAnswer((inv) async {
-            addedIntake = inv.positionalArguments.first as MedicationIntake;
-          });
+          await store([medicationItem], schedule: schedule);
 
           // Act
           await manager.takeMedication(
@@ -160,6 +186,7 @@ void main() {
             notes: notes,
             injectionType: InjectionType.subcutaneous,
           );
+          addedIntake = (await db.intakes()).values.single;
         });
 
         test('marks the intake as taken', () {
@@ -231,6 +258,7 @@ void main() {
       });
 
       group('no supply items', () {
+        final untouched = aMedicationSupplyItem();
         late MedicationIntake addedIntake;
 
         setUp(() async {
@@ -238,9 +266,7 @@ void main() {
           final schedule = aMedicationSchedule();
           final date = DateTime.utc(2025, 9, 14, 12, 0);
 
-          when(mockMedicationIntakeProvider.add(any)).thenAnswer((inv) async {
-            addedIntake = inv.positionalArguments.first as MedicationIntake;
-          });
+          await store([untouched], schedule: schedule);
 
           // Act
           await manager.takeMedication(
@@ -248,6 +274,7 @@ void main() {
             takenDateTime: date,
             schedule: schedule,
           );
+          addedIntake = (await db.intakes()).values.single;
         });
 
         test('sets medicationSupplyItemId on the intake to null', () {
@@ -260,9 +287,9 @@ void main() {
           expect(addedIntake.consumableSupplyItemIds, isEmpty);
         });
 
-        test('does not call the supply provider', () {
+        test('does not call the supply provider', () async {
           // Assert
-          verifyNever(mockSupplyItemProvider.updateItem(any));
+          expect((await db.supplies()).values, [untouched]);
         });
       });
 
@@ -280,21 +307,17 @@ void main() {
           );
           final date = DateTime.utc(2025, 9, 14, 12, 0);
 
-          when(mockMedicationIntakeProvider.add(any)).thenAnswer((inv) async {
-            addedIntake = inv.positionalArguments.first as MedicationIntake;
-          });
-          when(mockSupplyItemProvider.updateItem(any)).thenAnswer((inv) async {
-            updatedItems
-                .add(inv.positionalArguments.first as ConsumableSupplyItem);
-          });
+          await store([syringe, needle], schedule: schedule);
 
           // Act
-          await manager.takeMedication(
-            takenDose: Decimal.parse('2'),
-            takenDateTime: date,
-            consumableItems: [syringe, needle],
-            schedule: schedule,
-          );
+          updatedItems.addAll((await changedBy(() => manager.takeMedication(
+                    takenDose: Decimal.parse('2'),
+                    takenDateTime: date,
+                    consumableItems: [syringe, needle],
+                    schedule: schedule,
+                  )))
+              .cast());
+          addedIntake = (await db.intakes()).values.single;
         });
 
         test('decrements each consumable amount by 1', () {
@@ -326,18 +349,16 @@ void main() {
           );
           final date = DateTime.utc(2025, 9, 14, 12, 0);
 
-          when(mockSupplyItemProvider.updateItem(any)).thenAnswer((inv) async {
-            updatedItems
-                .add(inv.positionalArguments.first as ConsumableSupplyItem);
-          });
+          await store([syringe], schedule: schedule);
 
           // Act
-          await manager.takeMedication(
-            takenDose: Decimal.parse('2'),
-            takenDateTime: date,
-            consumableItems: [syringe, syringe],
-            schedule: schedule,
-          );
+          updatedItems.addAll((await changedBy(() => manager.takeMedication(
+                    takenDose: Decimal.parse('2'),
+                    takenDateTime: date,
+                    consumableItems: [syringe, syringe],
+                    schedule: schedule,
+                  )))
+              .cast());
         });
 
         test('decrements the consumable amount once by the count', () {
@@ -360,11 +381,7 @@ void main() {
             final schedule = aMedicationSchedule(dose: dose);
             final date = DateTime.utc(2025, 9, 14, 12, 0);
 
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], schedule: schedule);
 
             // Act
             await manager.takeMedication(
@@ -373,6 +390,8 @@ void main() {
               medicationItem: supplyItem,
               schedule: schedule,
             );
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test('increases usedDose by the given dose', () {
@@ -398,14 +417,7 @@ void main() {
             final schedule = aMedicationSchedule(dose: dose);
             final date = DateTime.utc(2025, 9, 14, 12, 0);
 
-            when(mockMedicationIntakeProvider.add(any)).thenAnswer((inv) async {
-              addedIntake = inv.positionalArguments.first as MedicationIntake;
-            });
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], schedule: schedule);
 
             // Act
             await manager.takeMedication(
@@ -415,6 +427,9 @@ void main() {
               schedule: schedule,
               deadSpace: deadSpace,
             );
+            addedIntake = (await db.intakes()).values.single;
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test('adds the deadSpace dose to usedDose', () {
@@ -450,11 +465,7 @@ void main() {
             final schedule = aMedicationSchedule(dose: dose);
             final date = DateTime.utc(2025, 9, 14, 12, 0);
 
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], schedule: schedule);
 
             // Act
             await manager.takeMedication(
@@ -464,6 +475,8 @@ void main() {
               schedule: schedule,
               deadSpace: CustomDeadSpace(Decimal.zero),
             );
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test('does not adjust usedDose', () {
@@ -489,14 +502,7 @@ void main() {
             final schedule = aMedicationSchedule(dose: dose);
             final date = DateTime.utc(2025, 9, 14, 12, 0);
 
-            when(mockMedicationIntakeProvider.add(any)).thenAnswer((inv) async {
-              addedIntake = inv.positionalArguments.first as MedicationIntake;
-            });
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], schedule: schedule);
 
             // Act
             await manager.takeMedication(
@@ -506,6 +512,9 @@ void main() {
               schedule: schedule,
               wastedAmount: wastedAmount,
             );
+            addedIntake = (await db.intakes()).values.single;
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test('adds the wasted dose (concentration x mL) to usedDose', () {
@@ -533,21 +542,25 @@ void main() {
 
     group('deleteIntake', () {
       group('when supply lookup returns null', () {
+        final untouched = aMedicationSupplyItem();
         final intake = aMedicationIntake(medicationSupplyItemId: 10);
 
         setUp(() async {
+          await store([untouched],
+              intake: intake.copyWith(medicationSupplyItemId: null));
+
           // Act
           await manager.deleteIntake(intake);
         });
 
-        test('deletes the intake on the provider', () {
+        test('deletes the intake on the provider', () async {
           // Assert
-          verify(mockMedicationIntakeProvider.deleteIntake(intake)).called(1);
+          expect(await db.intakes(), isEmpty);
         });
 
-        test('does not call updateItem', () {
+        test('does not call updateItem', () async {
           // Assert
-          verifyNever(mockSupplyItemProvider.updateItem(any));
+          expect((await db.supplies()).values, [untouched]);
         });
       });
 
@@ -562,15 +575,12 @@ void main() {
         setUp(() async {
           // Arrange
           updatedItems.clear();
-          when(mockSupplyItemProvider.getItemsByIds([syringe.id, needle.id]))
-              .thenReturn([syringe, needle]);
-          when(mockSupplyItemProvider.updateItem(any)).thenAnswer((inv) async {
-            updatedItems
-                .add(inv.positionalArguments.first as ConsumableSupplyItem);
-          });
+
+          await store([syringe, needle], intake: intake);
 
           // Act
-          await manager.deleteIntake(intake);
+          updatedItems.addAll(
+              (await changedBy(() => manager.deleteIntake(intake))).cast());
         });
 
         test('increments each consumable amount by 1', () {
@@ -584,9 +594,9 @@ void main() {
           );
         });
 
-        test('deletes the intake on the provider', () {
+        test('deletes the intake on the provider', () async {
           // Assert
-          verify(mockMedicationIntakeProvider.deleteIntake(intake)).called(1);
+          expect(await db.intakes(), isEmpty);
         });
       });
 
@@ -600,15 +610,12 @@ void main() {
         setUp(() async {
           // Arrange
           updatedItems.clear();
-          when(mockSupplyItemProvider.getItemsByIds([syringe.id, syringe.id]))
-              .thenReturn([syringe, syringe]);
-          when(mockSupplyItemProvider.updateItem(any)).thenAnswer((inv) async {
-            updatedItems
-                .add(inv.positionalArguments.first as ConsumableSupplyItem);
-          });
+
+          await store([syringe], intake: intake);
 
           // Act
-          await manager.deleteIntake(intake);
+          updatedItems.addAll(
+              (await changedBy(() => manager.deleteIntake(intake))).cast());
         });
 
         test('increments the consumable amount once by the count', () {
@@ -629,16 +636,12 @@ void main() {
 
           setUp(() async {
             // Arrange
-            when(mockSupplyItemProvider.getItemById(supplyItem.id))
-                .thenReturn(supplyItem);
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], intake: intake);
 
             // Act
             await manager.deleteIntake(intake);
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test('decreases usedDose by intake.dose', () {
@@ -646,9 +649,9 @@ void main() {
             expect(updatedSupplyItem.usedDose, supplyItem.usedDose - dose);
           });
 
-          test('deletes the intake on the provider', () {
+          test('deletes the intake on the provider', () async {
             // Assert
-            verify(mockMedicationIntakeProvider.deleteIntake(intake)).called(1);
+            expect(await db.intakes(), isEmpty);
           });
         });
 
@@ -664,16 +667,12 @@ void main() {
 
           setUp(() async {
             // Arrange
-            when(mockSupplyItemProvider.getItemById(supplyItem.id))
-                .thenReturn(supplyItem);
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], intake: intake);
 
             // Act
             await manager.deleteIntake(intake);
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test('clamps usedDose to zero', () {
@@ -693,21 +692,20 @@ void main() {
 
           setUp(() async {
             // Arrange
-            when(mockSupplyItemProvider.getItemById(supplyItem.id))
-                .thenReturn(supplyItem);
+            await store([supplyItem], intake: intake);
 
             // Act
             await manager.deleteIntake(intake);
           });
 
-          test('does not call updateItem', () {
+          test('does not call updateItem', () async {
             // Assert
-            verifyNever(mockSupplyItemProvider.updateItem(any));
+            expect((await db.supplies()).values, [supplyItem]);
           });
 
-          test('deletes the intake on the provider', () {
+          test('deletes the intake on the provider', () async {
             // Assert
-            verify(mockMedicationIntakeProvider.deleteIntake(intake)).called(1);
+            expect(await db.intakes(), isEmpty);
           });
         });
 
@@ -730,16 +728,12 @@ void main() {
 
           setUp(() async {
             // Arrange
-            when(mockSupplyItemProvider.getItemById(supplyItem.id))
-                .thenReturn(supplyItem);
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], intake: intake);
 
             // Act
             await manager.deleteIntake(intake);
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test(
@@ -770,16 +764,12 @@ void main() {
 
           setUp(() async {
             // Arrange
-            when(mockSupplyItemProvider.getItemById(supplyItem.id))
-                .thenReturn(supplyItem);
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], intake: intake);
 
             // Act
             await manager.deleteIntake(intake);
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test(
@@ -813,16 +803,12 @@ void main() {
 
           setUp(() async {
             // Arrange
-            when(mockSupplyItemProvider.getItemById(supplyItem.id))
-                .thenReturn(supplyItem);
-            when(mockSupplyItemProvider.updateItem(any))
-                .thenAnswer((inv) async {
-              updatedSupplyItem =
-                  inv.positionalArguments.first as MedicationSupplyItem;
-            });
+            await store([supplyItem], intake: intake);
 
             // Act
             await manager.deleteIntake(intake);
+            updatedSupplyItem =
+                (await db.supplies())[supplyItem.id]! as MedicationSupplyItem;
           });
 
           test(
@@ -856,10 +842,7 @@ void main() {
         final newNotes = 'edited';
         final newType = InjectionType.intramuscular;
 
-        when(mockMedicationIntakeProvider.updateIntake(any))
-            .thenAnswer((inv) async {
-          updatedIntake = inv.positionalArguments.first as MedicationIntake;
-        });
+        await store([], intake: intake);
 
         // Act
         await manager.editIntake(
@@ -874,6 +857,7 @@ void main() {
           notes: newNotes,
           injectionType: newType,
         );
+        updatedIntake = (await db.intakes()).values.single;
 
         // Assert
         expect(
@@ -899,10 +883,8 @@ void main() {
         late MedicationIntake updatedIntake;
         final intake = aMedicationIntake(
             deadSpace: PresetDeadSpace(DeadSpacePreset.lowDeadSpaceNeedle));
-        when(mockMedicationIntakeProvider.updateIntake(any))
-            .thenAnswer((inv) async {
-          updatedIntake = inv.positionalArguments.first as MedicationIntake;
-        });
+
+        await store([], intake: intake);
 
         // Act
         await manager.editIntake(
@@ -912,6 +894,7 @@ void main() {
           takenDateTime: takenDate,
           takenTimeZone: 'Etc/UTC',
         );
+        updatedIntake = (await db.intakes()).values.single;
 
         // Assert
         expect(updatedIntake.deadSpace, isNull);
@@ -938,34 +921,23 @@ void main() {
             wastedAmount: previousWasted,
             deadSpace: previousDeadSpace,
           );
-          if (previousMedication != null) {
-            when(mockSupplyItemProvider.getItemById(previousMedication.id))
-                .thenReturn(previousMedication);
-          }
-          final nextConsumableIds =
-              nextConsumables.map((consumable) => consumable.id);
-          final removedConsumables = previousConsumables
-              .where((consumable) => !nextConsumableIds.contains(consumable.id))
-              .toList();
-          when(mockSupplyItemProvider
-                  .getItemsByIds(removedConsumables.map((g) => g.id).toList()))
-              .thenReturn(removedConsumables);
-          final updates = <SupplyItem>[];
-          when(mockSupplyItemProvider.updateItem(any)).thenAnswer((inv) async {
-            updates.add(inv.positionalArguments.first as SupplyItem);
-          });
+          await store({
+            if (previousMedication != null) previousMedication,
+            if (nextMedication != null) nextMedication,
+            ...previousConsumables,
+            ...nextConsumables,
+          }, intake: intake);
 
-          await manager.editIntake(
-            intake,
-            takenDose: newDose ?? Decimal.zero,
-            wastedAmount: newWasted,
-            deadSpace: newDeadSpace,
-            takenDateTime: takenDate,
-            takenTimeZone: 'Etc/UTC',
-            medicationItem: nextMedication,
-            consumableItems: nextConsumables,
-          );
-          return updates;
+          return changedBy(() => manager.editIntake(
+                intake,
+                takenDose: newDose ?? Decimal.zero,
+                wastedAmount: newWasted,
+                deadSpace: newDeadSpace,
+                takenDateTime: takenDate,
+                takenTimeZone: 'Etc/UTC',
+                medicationItem: nextMedication,
+                consumableItems: nextConsumables,
+              ));
         }
 
         test('no-op when there is no medication and no consumables', () async {

@@ -15,6 +15,8 @@ import 'package:mona/util/ids.dart';
 import 'package:rational/rational.dart';
 import 'package:sqflite/sqlite_api.dart';
 
+const _mostSearched = 50;
+
 const _drawColumns = [
   'id',
   'takenDateTime',
@@ -24,6 +26,10 @@ const _drawColumns = [
   'medicationSupplyItemId',
   'consumableSupplyItemIds',
 ];
+
+String _drawsFrom(String supplyIds) => 'medicationSupplyItemId IN ($supplyIds) '
+    'OR id IN (SELECT intakeId FROM nikki_intake_supplies '
+    'WHERE supplyItemId IN ($supplyIds))';
 
 /// @agent claude-opus-5-6
 class VialRecords {
@@ -39,21 +45,34 @@ class VialRecords {
     this.intakeSupplies = const {},
   });
 
-  static Future<VialRecords> load(DatabaseExecutor db) async => VialRecords(
-        vials: {
-          for (final row in await db.query('nikki_vials'))
-            row['id'] as int: Vial.fromMap(row),
-        },
-        liquids: (await db.query('nikki_vial_liquids'))
-            .map(VialLiquid.fromMap)
-            .groupListsBy((liquid) => liquid.vialId),
-        adjustments: (await db.query('nikki_supply_adjustments'))
-            .map(SupplyAdjustment.fromMap)
-            .groupListsBy((change) => change.supplyItemId),
-        intakeSupplies: (await db.query('nikki_intake_supplies'))
-            .map(IntakeSupply.fromMap)
-            .groupListsBy((part) => part.intakeId),
-      );
+  static Future<VialRecords> load(
+    DatabaseExecutor db, [
+    Set<int>? supplyIds,
+  ]) async {
+    final ids = supplyIds?.join(',');
+    return VialRecords(
+      vials: {
+        for (final row in await db.query('nikki_vials',
+            where: ids == null ? null : 'id IN ($ids)'))
+          row['id'] as int: Vial.fromMap(row),
+      },
+      liquids: (await db.query('nikki_vial_liquids',
+              where: ids == null ? null : 'vialId IN ($ids)'))
+          .map(VialLiquid.fromMap)
+          .groupListsBy((liquid) => liquid.vialId),
+      adjustments: (await db.query('nikki_supply_adjustments',
+              where: ids == null ? null : 'supplyItemId IN ($ids)'))
+          .map(SupplyAdjustment.fromMap)
+          .groupListsBy((change) => change.supplyItemId),
+      intakeSupplies: (await db.query('nikki_intake_supplies',
+              where: ids == null
+                  ? null
+                  : 'intakeId IN (SELECT id FROM medication_intakes '
+                      'WHERE ${_drawsFrom(ids)})'))
+          .map(IntakeSupply.fromMap)
+          .groupListsBy((part) => part.intakeId),
+    );
+  }
 
   Decimal adjusted(int supplyId) => (adjustments[supplyId] ?? const [])
       .fold(Decimal.zero, (sum, it) => sum + it.change);
@@ -172,14 +191,29 @@ Map<int, Decimal> drawnFrom(
 
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
-Future<List<Map<String, Object?>>> drawIntakes(DatabaseExecutor db) => db.query(
-      'medication_intakes',
-      columns: _drawColumns,
-      where:
-          "medicationSupplyItemId IS NOT NULL OR consumableSupplyItemIds != '[]' "
-          'OR id IN (SELECT intakeId FROM nikki_intake_supplies '
-          'WHERE id != intakeId)',
-    );
+Future<List<Map<String, Object?>>> drawIntakes(
+  DatabaseExecutor db, [
+  Iterable<SupplyItem>? supplies,
+]) {
+  final vials = supplies?.whereType<MedicationSupplyItem>();
+  final consumables = supplies?.whereType<ConsumableSupplyItem>();
+  return db.query(
+    'medication_intakes',
+    columns: _drawColumns,
+    where: [
+      vials == null
+          ? 'medicationSupplyItemId IS NOT NULL '
+              'OR id IN (SELECT intakeId FROM nikki_intake_supplies '
+              'WHERE id != intakeId)'
+          : _drawsFrom(vials.map((item) => item.id).join(',')),
+      if (consumables == null || consumables.length > _mostSearched)
+        "consumableSupplyItemIds != '[]'"
+      else
+        for (final item in consumables)
+          "consumableSupplyItemIds LIKE '%${item.id}%'",
+    ].join(' OR '),
+  );
+}
 
 /// @agent claude-opus-5-6
 Future<Map<int, VialHistory>> readVialHistories(
@@ -187,33 +221,39 @@ Future<Map<int, VialHistory>> readVialHistories(
   Set<int> supplyIds, [
   VialRecords? records,
 ]) async {
-  final ids = supplyIds.join(',');
+  final supplies = await readSupplies(db, supplyIds);
   return vialHistories(
-    [
-      for (final row in await db.query('supply_items', where: 'id IN ($ids)'))
-        SupplyItemMapper.fromMap(row),
-    ],
-    await db.query(
-      'medication_intakes',
-      columns: _drawColumns,
-      where: 'medicationSupplyItemId IN ($ids) '
-          'OR id IN (SELECT intakeId FROM nikki_intake_supplies '
-          'WHERE supplyItemId IN ($ids))',
-    ),
-    records ?? await VialRecords.load(db),
+    supplies,
+    await drawIntakes(db, supplies),
+    records ?? await VialRecords.load(db, supplyIds),
   );
 }
 
+/// @agent claude-opus-5-6
+Future<List<SupplyItem>> readSupplies(
+  DatabaseExecutor db, [
+  Set<int>? ids,
+]) async =>
+    [
+      for (final row in await db.query('supply_items',
+          where: ids == null ? null : 'id IN (${ids.join(',')})'))
+        SupplyItemMapper.fromMap(row),
+    ];
+
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
-Future<void> recordUnexplainedStock(DatabaseExecutor db) async {
-  final supplies = [
-    for (final row in await db.query('supply_items'))
-      SupplyItemMapper.fromMap(row),
-  ];
+Future<void> recordUnexplainedStock(
+  DatabaseExecutor db, [
+  Set<int>? supplyIds,
+]) async {
+  final supplies = await readSupplies(db, supplyIds);
   if (supplies.isEmpty) return;
-  final records = await VialRecords.load(db);
-  final drawn = drawnFrom(supplies, await drawIntakes(db), records);
+  final records = await VialRecords.load(db, supplyIds);
+  final drawn = drawnFrom(
+    supplies,
+    await drawIntakes(db, supplyIds == null ? null : supplies),
+    records,
+  );
   final batch = db.batch();
   final now = clock.now().toUtc();
   var writes = 0;
@@ -239,13 +279,10 @@ Future<void> recordUnexplainedStock(DatabaseExecutor db) async {
 /// @agent claude-opus-5-6
 Future<void> settleStock(DatabaseExecutor db, Set<int> supplyIds) async {
   if (supplyIds.isEmpty) return;
-  final touched = [
-    for (final row in await db.query('supply_items'))
-      if (supplyIds.contains(row['id'])) SupplyItemMapper.fromMap(row),
-  ];
+  final touched = await readSupplies(db, supplyIds);
   if (touched.isEmpty) return;
-  final records = await VialRecords.load(db);
-  final intakes = await drawIntakes(db);
+  final records = await VialRecords.load(db, supplyIds);
+  final intakes = await drawIntakes(db, touched);
   final histories = vialHistories(touched, intakes, records);
   final drawn = drawnFrom(
     touched.whereType<ConsumableSupplyItem>(),
@@ -273,7 +310,7 @@ Future<void> settleStock(DatabaseExecutor db, Set<int> supplyIds) async {
 Future<void> recordIntakeSupplies(
     DatabaseExecutor db, Set<int> supplyIds) async {
   if (supplyIds.isEmpty) return;
-  final records = await VialRecords.load(db);
+  final records = await VialRecords.load(db, supplyIds);
   final histories = await readVialHistories(db, supplyIds, records);
   final batch = db.batch();
   _batchIntakeSupplies(batch, histories.values, records);
