@@ -7,18 +7,22 @@ import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/i18n/translations.g.dart';
 
+/// @agent gemini-4-neon
 class ChartRangeSelector extends StatelessWidget {
   final int index;
   final ValueChanged<int> onIndexChanged;
+  final List<String>? labels;
 
   const ChartRangeSelector({
     super.key,
     required this.index,
     required this.onIndexChanged,
+    this.labels,
   });
 
   @override
   Widget build(BuildContext context) {
+    final items = labels ?? [for (final d in LevelDuration.values) d.label];
     return M3EToggleButtonGroup(
       type: M3EButtonGroupType.connected,
       size: M3EButtonSize.xs,
@@ -31,9 +35,9 @@ class ChartRangeSelector extends StatelessWidget {
         onIndexChanged(newIndex);
       },
       actions: [
-        for (final duration in LevelDuration.values)
+        for (final label in items)
           M3EToggleButtonGroupAction(
-            label: Text(duration.label),
+            label: Text(label),
           ),
       ],
     );

@@ -1,4 +1,5 @@
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/supply_item.dart';
@@ -11,5 +12,6 @@ Map<String, Object?> asMonaWrites(String table, Map<String, Object?> row) =>
       'supply_items' => SupplyItemMapper.fromMap(row).toMap(),
       'medication_intakes' => MedicationIntakeMapper.fromMap(row).toMap(),
       'blood_tests' => BloodTestMapper.fromMap(row).toMap(),
+      'nikki_measurements' => Measurement.fromMap(row).toMap(),
       _ => row,
     };

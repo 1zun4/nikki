@@ -5,6 +5,7 @@ const Map<String, List<String>> nikkiSteps = {
   'settings': [_createSettings],
   'imported rows': [_createImportedRows],
   'supply adjustments': [_createSupplyAdjustments],
+  'measurements': [_createMeasurements, _createMeasurementsIndex],
 };
 
 const _createPeople = '''
@@ -61,6 +62,23 @@ const _createSupplyAdjustments = '''
       dateTime TEXT NOT NULL,
       FOREIGN KEY (supplyItemId) REFERENCES supply_items(id) ON DELETE CASCADE
     )
+    ''';
+
+const _createMeasurements = '''
+    CREATE TABLE nikki_measurements(
+      id INTEGER PRIMARY KEY,
+      time TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      value REAL NOT NULL,
+      unit TEXT NOT NULL,
+      source TEXT NOT NULL,
+      key TEXT
+    )
+    ''';
+
+const _createMeasurementsIndex = '''
+    CREATE INDEX nikki_measurements_kind_time
+    ON nikki_measurements(kind, time)
     ''';
 
 /// @agent claude-opus-5-6

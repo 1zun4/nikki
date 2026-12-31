@@ -1,7 +1,9 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/services/db/app_database.dart';
@@ -44,7 +46,7 @@ void main() {
         .insert(aBloodTest(id: 14, dateTime: DateTime.utc(2026)));
 
     Future<List<Set<int>>> visible() async {
-      final (:schedules, :intakes, :supplies, :bloodTests) =
+      final (:schedules, :intakes, :supplies, :bloodTests, measurements: _) =
           await db.providers(preferences);
       return [
         {for (final it in schedules.schedules) it.id},
@@ -93,8 +95,13 @@ void main() {
         placements: [belly]));
 
     Future<(Object?, double)> nextSiteAndLevel() async {
-      final (:intakes, :supplies, schedules: _, bloodTests: _) =
-          await db.providers(preferences);
+      final (
+        :intakes,
+        :supplies,
+        schedules: _,
+        bloodTests: _,
+        measurements: _
+      ) = await db.providers(preferences);
       return (
         MedicationIntakeManager(intakes, supplies, preferences)
             .suggestNextPlacement(scheduleId: 1),
@@ -148,5 +155,55 @@ void main() {
           whereArgs: ['medication_schedules', 500]),
       isEmpty,
     );
+  });
+
+  test('measurements and body settings follow the person and enforce owners',
+      () async {
+    preferences.selectPerson(yourself);
+    await db.measurementRepository.insert(Measurement(
+      id: 601,
+      time: DateTime(2026, 6, 1, 8),
+      kind: MeasurementKind.weight,
+      value: 75.0,
+      unit: 'kg',
+    ));
+    await preferences.setHeightCm(170.0);
+    await preferences.setWeightUnit(WeightUnit.kg);
+
+    preferences.selectPerson(sam);
+    await db.measurementRepository.insert(Measurement(
+      id: 602,
+      time: DateTime(2026, 6, 1, 8),
+      kind: MeasurementKind.weight,
+      value: 62.0,
+      unit: 'kg',
+    ));
+    await preferences.setHeightCm(160.0);
+    await preferences.setWeightUnit(WeightUnit.lb);
+
+    final samList = (await db.providers(preferences)).measurements.measurements;
+    expect(samList.map((m) => m.id), [602]);
+    expect(preferences.heightCm, 160.0);
+    expect(preferences.weightUnit, WeightUnit.lb);
+
+    await expectLater(
+      db.delete('nikki_people', where: 'id = ?', whereArgs: [sam]),
+      throwsA(isA<DatabaseException>()),
+    );
+
+    await db.measurementRepository.delete(602);
+    expect(
+      await db.query('nikki_owners',
+          where: 'tableName = ? AND rowId = ?',
+          whereArgs: ['nikki_measurements', 602]),
+      isEmpty,
+    );
+
+    preferences.selectPerson(yourself);
+    final selfList =
+        (await db.providers(preferences)).measurements.measurements;
+    expect(selfList.map((m) => m.id), [601]);
+    expect(preferences.heightCm, 170.0);
+    expect(preferences.weightUnit, WeightUnit.kg);
   });
 }

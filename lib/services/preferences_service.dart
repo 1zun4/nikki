@@ -7,6 +7,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
@@ -36,6 +37,12 @@ class PreferencesService extends ChangeNotifier {
   static const _logicalDayStartMinutesKey = 'logical_day_start_minutes';
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
+  static const _weightUnitKey = 'weight_unit';
+  static const _lengthUnitKey = 'length_unit';
+  static const _heightCmKey = 'height_cm';
+  static const _goalWeightKgKey = 'goal_weight_kg';
+  static const _goalStartKgKey = 'goal_start_kg';
+  static const _navyFormulaKey = 'navy_formula';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -69,6 +76,12 @@ class PreferencesService extends ChangeNotifier {
     _hrtStartDateKey,
     _logicalDayStartMinutesKey,
     _calibrationEnabledKey,
+    _weightUnitKey,
+    _lengthUnitKey,
+    _heightCmKey,
+    _goalWeightKgKey,
+    _goalStartKgKey,
+    _navyFormulaKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -409,6 +422,104 @@ class PreferencesService extends ChangeNotifier {
     await _settings.setInt(_logicalDayStartMinutesKey, minutes);
     logicalDayStartMinutes = minutes; // keep the Date global in sync
     notifyListeners();
+  }
+
+  /// @agent gemini-4-neon
+  WeightUnit get weightUnit {
+    final index = _settings.getInt(_weightUnitKey);
+    if (index == null || index < 0 || index >= WeightUnit.values.length) {
+      return WeightUnit.kg;
+    }
+    return WeightUnit.values[index];
+  }
+
+  /// @agent gemini-4-neon
+  Future<void> setWeightUnit(WeightUnit unit) async {
+    await _settings.setInt(_weightUnitKey, unit.index);
+    notifyListeners();
+  }
+
+  /// @agent gemini-4-neon
+  LengthUnit get lengthUnit {
+    final index = _settings.getInt(_lengthUnitKey);
+    if (index == null || index < 0 || index >= LengthUnit.values.length) {
+      return LengthUnit.cm;
+    }
+    return LengthUnit.values[index];
+  }
+
+  /// @agent gemini-4-neon
+  Future<void> setLengthUnit(LengthUnit unit) async {
+    await _settings.setInt(_lengthUnitKey, unit.index);
+    notifyListeners();
+  }
+
+  /// @agent gemini-4-neon
+  double? get heightCm {
+    final raw = _settings.getString(_heightCmKey);
+    if (raw == null) return null;
+    final value = double.tryParse(raw);
+    return value != null && value.isFinite && value > 0 ? value : null;
+  }
+
+  /// @agent gemini-4-neon
+  Future<void> setHeightCm(double? cm) async {
+    if (cm == null) {
+      await _settings.remove(_heightCmKey);
+    } else {
+      await _settings.setString(_heightCmKey, cm.toString());
+    }
+    notifyListeners();
+  }
+
+  /// @agent gemini-4-neon
+  double? get goalWeightKg {
+    final raw = _settings.getString(_goalWeightKgKey);
+    if (raw == null) return null;
+    final value = double.tryParse(raw);
+    return value != null && value.isFinite && value > 0 ? value : null;
+  }
+
+  /// @agent gemini-4-neon
+  double? get goalStartKg {
+    final raw = _settings.getString(_goalStartKgKey);
+    if (raw == null) return null;
+    final value = double.tryParse(raw);
+    return value != null && value.isFinite && value > 0 ? value : null;
+  }
+
+  /// @agent gemini-4-neon
+  Future<void> setGoalWeightKg(double? kg, {double? startKg}) async {
+    if (kg == null) {
+      await _settings.remove(_goalWeightKgKey);
+      await _settings.remove(_goalStartKgKey);
+    } else {
+      await _settings.setString(_goalWeightKgKey, kg.toString());
+      if (startKg != null && startKg.isFinite && startKg > 0) {
+        await _settings.setString(_goalStartKgKey, startKg.toString());
+      } else {
+        await _settings.remove(_goalStartKgKey);
+      }
+    }
+    notifyListeners();
+  }
+
+  /// @agent gemini-4-neon
+  NavyFormulaChoice get navyFormula {
+    final index = _settings.getInt(_navyFormulaKey);
+    if (index == null ||
+        index < 0 ||
+        index >= NavyFormulaChoice.values.length) {
+      return NavyFormulaChoice.both;
+    }
+    return NavyFormulaChoice.values[index];
+  }
+
+  /// @agent gemini-4-neon
+  Future<void> setNavyFormula(NavyFormulaChoice choice) async {
+    final write = _settings.setInt(_navyFormulaKey, choice.index);
+    notifyListeners();
+    await write;
   }
 
   /// @agent gemini-4-neon

@@ -1,0 +1,114 @@
+import 'dart:math' as math;
+
+import 'package:mona/data/model/body_report.dart';
+import 'package:mona/data/model/measurement.dart';
+
+/// @agent gemini-4-neon
+double? computeBmi(double? weightKg, double? heightCm) {
+  if (weightKg == null || heightCm == null) return null;
+  if (!weightKg.isFinite || !heightCm.isFinite) return null;
+  if (weightKg <= 0 || heightCm <= 0) return null;
+  final heightM = heightCm / 100.0;
+  return weightKg / (heightM * heightM);
+}
+
+/// @agent gemini-4-neon
+double? weightForBmi(double bmi, double? heightCm) {
+  if (heightCm == null || !bmi.isFinite || !heightCm.isFinite) return null;
+  if (bmi <= 0 || heightCm <= 0) return null;
+  final heightM = heightCm / 100.0;
+  return bmi * heightM * heightM;
+}
+
+/// @agent gemini-4-neon
+double? computeWhr({required double? waistWhoCm, required double? hipCm}) {
+  if (waistWhoCm == null || hipCm == null) return null;
+  if (!waistWhoCm.isFinite || !hipCm.isFinite) return null;
+  if (waistWhoCm <= 0 || hipCm <= 0) return null;
+  return waistWhoCm / hipCm;
+}
+
+/// @agent gemini-4-neon
+NavyEstimate computeNavyMen({
+  required double? heightCm,
+  required double? neckCm,
+  required double? waistNavelCm,
+}) {
+  final missing = <MeasurementKind>[
+    if (neckCm == null) MeasurementKind.neck,
+    if (waistNavelCm == null) MeasurementKind.waistNavel,
+  ];
+  final missingHeight = heightCm == null || !heightCm.isFinite || heightCm <= 0;
+  if (missingHeight || missing.isNotEmpty) {
+    return NavyEstimate(
+      status: NavyStatus.missingInputs,
+      missingKinds: missing,
+      missingHeight: missingHeight,
+    );
+  }
+  if (!neckCm!.isFinite ||
+      neckCm <= 0 ||
+      !waistNavelCm!.isFinite ||
+      waistNavelCm <= 0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  final diff = waistNavelCm - neckCm;
+  if (!diff.isFinite || diff <= 0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  final bd = -0.19077 * _log10(diff) + 0.15456 * _log10(heightCm) + 1.0324;
+  if (!bd.isFinite || bd <= 0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  final bf = 100.0 * (4.95 / bd - 4.50);
+  if (!bf.isFinite || bf < 0.0 || bf > 100.0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  return NavyEstimate(status: NavyStatus.valid, bodyFatPct: bf);
+}
+
+/// @agent gemini-4-neon
+NavyEstimate computeNavyWomen({
+  required double? heightCm,
+  required double? neckCm,
+  required double? waistNarrowestCm,
+  required double? hipCm,
+}) {
+  final missing = <MeasurementKind>[
+    if (neckCm == null) MeasurementKind.neck,
+    if (waistNarrowestCm == null) MeasurementKind.waistNarrowest,
+    if (hipCm == null) MeasurementKind.hip,
+  ];
+  final missingHeight = heightCm == null || !heightCm.isFinite || heightCm <= 0;
+  if (missingHeight || missing.isNotEmpty) {
+    return NavyEstimate(
+      status: NavyStatus.missingInputs,
+      missingKinds: missing,
+      missingHeight: missingHeight,
+    );
+  }
+  if (!neckCm!.isFinite ||
+      neckCm <= 0 ||
+      !waistNarrowestCm!.isFinite ||
+      waistNarrowestCm <= 0 ||
+      !hipCm!.isFinite ||
+      hipCm <= 0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  final sum = waistNarrowestCm + hipCm - neckCm;
+  if (!sum.isFinite || sum <= 0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  final bd = -0.35004 * _log10(sum) + 0.22100 * _log10(heightCm) + 1.29579;
+  if (!bd.isFinite || bd <= 0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  final bf = 100.0 * (4.95 / bd - 4.50);
+  if (!bf.isFinite || bf < 0.0 || bf > 100.0) {
+    return const NavyEstimate(status: NavyStatus.inputError);
+  }
+  return NavyEstimate(status: NavyStatus.valid, bodyFatPct: bf);
+}
+
+/// @agent gemini-4-neon
+double _log10(double x) => math.log(x) / math.ln10;
