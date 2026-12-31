@@ -380,6 +380,31 @@ void main() {
     });
   });
 
+  testWidgets('a screen reader says pose and date of every photo',
+      (tester) async {
+    await run(() async {
+      final semantics = tester.ensureSemantics();
+      await fill(tester);
+      await show(tester, const PhotosPage());
+      expect(
+          tester.getSemantics(key('photo_4')),
+          isSemantics(
+            label: 'Side, Jun 2, 2026',
+            isImage: true,
+            isButton: true,
+            hasTapAction: true,
+          ));
+      await tapKey(tester, 'photo_4');
+      expect(find.bySemanticsLabel('Side, Jun 2, 2026'), findsWidgets);
+      expect(find.byTooltip('Delete'), findsOneWidget);
+
+      await show(tester, const ComparePhotosPage());
+      expect(find.bySemanticsLabel('Front, Mar 3, 2026'), findsOneWidget);
+      expect(find.bySemanticsLabel('Front, Jun 2, 2026'), findsOneWidget);
+      semantics.dispose();
+    });
+  });
+
   testWidgets('a photo is opened, changed and deleted', (tester) async {
     await run(() async {
       await fill(tester);

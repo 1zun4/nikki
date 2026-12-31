@@ -119,35 +119,37 @@ class _PhotoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Semantics(
-      button: true,
-      child: InkWell(
-        key: ValueKey('photo_${photo.id}'),
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: AspectRatio(
-                  aspectRatio: 3 / 4,
-                  child: PhotoImage(
-                    context.read<PhotoProvider>().fileOf(photo),
-                    label: context.localizedPhoto(photo),
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          key: ValueKey('photo_${photo.id}'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: AspectRatio(
+                    aspectRatio: 3 / 4,
+                    child: PhotoImage(
+                      context.read<PhotoProvider>().fileOf(photo),
+                      label: context.localizedPhoto(photo),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              ExcludeSemantics(
-                child: Text(
-                  '${localizedPose(photo.pose)}\n${context.localizedDay(photo)}',
-                  style: theme.textTheme.bodySmall,
+                const SizedBox(height: 4),
+                ExcludeSemantics(
+                  child: Text(
+                    '${localizedPose(photo.pose)}\n${context.localizedDay(photo)}',
+                    style: theme.textTheme.bodySmall,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
