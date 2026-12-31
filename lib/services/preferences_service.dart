@@ -16,6 +16,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/person_settings.dart';
 import 'package:mona/theme/custom_theme_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqlite_api.dart';
 
 class PreferencesService extends ChangeNotifier {
   static const _notificationsEnabledKey = 'notifications_enabled';
@@ -66,14 +67,14 @@ class PreferencesService extends ChangeNotifier {
     _calibrationEnabledKey,
   };
 
-  static const _deviceKeys = {
-    _notificationsEnabledKey,
-    _languageTagKey,
-    _autoCheckUpdatesKey,
-    _hrtCounterEnabledKey,
-    _slimeModeEnabledKey,
-    _customThemeEnabledKey,
-    _customThemeSettingsKey,
+  static const _deviceKeys = <String, Type>{
+    _notificationsEnabledKey: bool,
+    _languageTagKey: String,
+    _autoCheckUpdatesKey: bool,
+    _hrtCounterEnabledKey: bool,
+    _slimeModeEnabledKey: bool,
+    _customThemeEnabledKey: bool,
+    _customThemeSettingsKey: String,
   };
 
   late final SharedPreferences _prefs;
@@ -89,27 +90,82 @@ class PreferencesService extends ChangeNotifier {
   }
 
   /// @agent claude-opus-5-6
-  Future<void> reload() async {
+  /// @agent gemini-4-neon
+  Future<void> reload({int person = yourself}) async {
     await _settings.load();
-    selectPerson(yourself);
+    selectPerson(person);
   }
 
   /// @agent claude-opus-5-6
+  /// @agent gemini-4-neon
   Map<String, Object> get deviceSettings => {
-        for (final key in _deviceKeys)
+        for (final key in _deviceKeys.keys)
           if (_prefs.get(key) case final value?) key: value,
       };
 
   /// @agent claude-opus-5-6
+  /// @agent gemini-4-neon
   Future<void> setDeviceSettings(Map<String, Object?> settings) async {
-    for (final key in _deviceKeys) {
+    for (final MapEntry(key: key, value: type) in _deviceKeys.entries) {
       await switch (settings[key]) {
-        final bool value => _prefs.setBool(key, value),
-        final String value => _prefs.setString(key, value),
+        final bool value when type == bool => _prefs.setBool(key, value),
+        final String value when type == String => _prefs.setString(key, value),
         _ => _prefs.remove(key),
       };
     }
     notifyListeners();
+  }
+
+  /// @agent gemini-4-neon
+  void batchSaveImported(
+    Batch batch, {
+    required Iterable<Placement> placements,
+    required Iterable<Molecule> molecules,
+    Date? hrtStart,
+    bool updateHrtStart = false,
+    TimeOfDay? dayStart,
+  }) {
+    final ownPlacements = _settings.containsKey(_placementsListKey)
+        ? placementsList
+        : const <Placement>[];
+    final mergedPlacements = {...ownPlacements, ...placements};
+    if (mergedPlacements.length > ownPlacements.length) {
+      _settings.batchSet(
+        batch,
+        _placementsListKey,
+        jsonEncode(mergedPlacements.map((p) => p.toMap()).toList()),
+      );
+    }
+
+    final known = {for (final m in allMolecules) m.normalizedName};
+    final addedMolecules = <Molecule>[];
+    for (final molecule in molecules) {
+      if (known.add(molecule.normalizedName)) addedMolecules.add(molecule);
+    }
+    if (addedMolecules.isNotEmpty) {
+      final updated = [...customMolecules, ...addedMolecules];
+      _settings.batchSet(
+        batch,
+        _customMoleculesKey,
+        jsonEncode(updated.map((m) => m.toMap()).toList()),
+      );
+    }
+
+    if (updateHrtStart) {
+      if (hrtStart == null) {
+        _settings.batchRemove(batch, _hrtStartDateKey);
+      } else {
+        _settings.batchSet(batch, _hrtStartDateKey, hrtStart.toString());
+      }
+    }
+
+    if (dayStart != null) {
+      _settings.batchSet(
+        batch,
+        _logicalDayStartMinutesKey,
+        '${dayStart.hour * 60 + dayStart.minute}',
+      );
+    }
   }
 
   bool get customThemeEnabled =>
@@ -341,13 +397,19 @@ class PreferencesService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// @agent gemini-4-neon
   static Future<PreferencesService> init() async {
     final prefs = await SharedPreferences.getInstance();
     await _migrateLegacyUnits(prefs);
+    if (prefs.getInt(_logicalDayStartMinutesKey) case final minutes?) {
+      logicalDayStartMinutes = minutes;
+    }
     final settings = PersonSettings(await AppDatabase.getInstance().database);
     await settings.load();
     await settings.takeOver(prefs, _diaryKeys);
-    return PreferencesService._(prefs, settings);
+    final service = PreferencesService._(prefs, settings);
+    logicalDayStartMinutes = service.logicalDayStartMinutesRaw;
+    return service;
   }
 
   // TODO: remove in later release

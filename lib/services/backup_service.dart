@@ -19,11 +19,28 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+const _entryTables = [
+  'medication_schedules',
+  'medication_intakes',
+  'supply_items',
+  'blood_tests',
+];
+
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class BackupService {
   final PreferencesService _preferences;
 
   BackupService(this._preferences);
+
+  Future<bool> hasDiaryEntries() async {
+    final db = await AppDatabase.getInstance().database;
+    for (final table in _entryTables) {
+      final rows = await db.query(table, columns: ['id'], limit: 1);
+      if (rows.isNotEmpty) return true;
+    }
+    return false;
+  }
 
   Future<String> backupJson() async {
     final db = await AppDatabase.getInstance().database;
@@ -87,7 +104,7 @@ class BackupService {
     final backup = BackupFile.parse(file);
     if (backup == null) throw FormatException(t.restoreNoBackup);
     if (!backup.isNikkis) throw FormatException(t.restoreIsMonaBackup);
-    if (backup.isTooNew) throw FormatException(t.restoreNewerNikki);
+    backup.checkNikkis();
     return backup;
   }
 

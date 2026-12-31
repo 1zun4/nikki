@@ -41,8 +41,6 @@ reset_device_state() {
 
 for attempt in $(seq 1 "$ATTEMPTS"); do
   echo "::group::Patrol attempt $attempt/$ATTEMPTS"
-  adb shell input keyevent 224 >/dev/null 2>&1 || true
-  adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
   # Capture the exit code directly: `if timeout ...; then` would mask it, because
   # an `if` whose condition is false and which has no `else` is itself status 0.
   # --kill-after escalates to SIGKILL if patrol_cli ignores the initial SIGTERM.

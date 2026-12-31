@@ -1,14 +1,22 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
 import 'package:mona/services/db/nikki_schema.dart';
-import 'package:sqflite/sqflite.dart';
+import 'package:mona/services/db/owners.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:path/path.dart' as p;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../../diary.dart';
 import '../import/mona_backups.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   tzdata.initializeTimeZones();
 
@@ -128,5 +136,166 @@ void main() {
       await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
       expect(await db.query('nikki_supply_adjustments'), isEmpty);
     }
+  });
+
+  test('forgetOwnersOfDeletedRows can run more than once on one connection',
+      () async {
+    final db = await AppDatabase.getInstance().database;
+
+    await forgetOwnersOfDeletedRows(db);
+    await forgetOwnersOfDeletedRows(db);
+  });
+
+  test(
+      'AppDatabase opens with foreign keys off during Nikki steps and on after',
+      () async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    final previousPath = await databaseFactory.getDatabasesPath();
+    final tempDir = await Directory.systemTemp.createTemp('nikki_fk_test_');
+    addTearDown(() async {
+      await AppDatabase.getInstance().close();
+      AppDatabase.reset();
+      await databaseFactory.setDatabasesPath(previousPath);
+      if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+    });
+
+    await AppDatabase.getInstance().close();
+    AppDatabase.reset();
+    await databaseFactory.setDatabasesPath(tempDir.path);
+
+    final setupDb = await openDatabase(
+      p.join(tempDir.path, 'app_database.db'),
+      version: currentDatabaseVersion,
+      singleInstance: false,
+      onCreate: (db, _) async {
+        for (final statement in historicalSchemaFor(currentDatabaseVersion)) {
+          await db.execute(statement);
+        }
+        await db.execute('CREATE TABLE nikki_schema(name TEXT PRIMARY KEY)');
+        await db.execute('CREATE TABLE _fk_parent(id INTEGER PRIMARY KEY)');
+        await db.execute(
+            'CREATE TABLE _fk_child(id INTEGER PRIMARY KEY, p INTEGER REFERENCES _fk_parent(id))');
+        await db.insert('_fk_parent', {'id': 1});
+        await db.insert('_fk_child', {'id': 1, 'p': 1});
+        await db.execute('''
+          CREATE TRIGGER _check_fk_off AFTER INSERT ON nikki_schema
+          WHEN NEW.name = 'people'
+          BEGIN
+            DELETE FROM _fk_parent WHERE id = 1;
+          END
+        ''');
+      },
+    );
+    await setupDb.close();
+
+    final db = await AppDatabase.getInstance().database;
+
+    expect(await db.query('_fk_parent'), isEmpty);
+    expect(await db.rawQuery('PRAGMA foreign_keys'), [
+      {'foreign_keys': 1},
+    ]);
+  });
+
+  test('upgrade to v26 uses logical_day_start_minutes from preferences',
+      () async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    final previousPath = await databaseFactory.getDatabasesPath();
+    final tempDir = await Directory.systemTemp.createTemp('nikki_v26_test_');
+    addTearDown(() async {
+      logicalDayStartMinutes = 240;
+      await AppDatabase.getInstance().close();
+      AppDatabase.reset();
+      await databaseFactory.setDatabasesPath(previousPath);
+      if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+    });
+
+    await AppDatabase.getInstance().close();
+    AppDatabase.reset();
+    await databaseFactory.setDatabasesPath(tempDir.path);
+    logicalDayStartMinutes = 240;
+
+    final setupDb = await openDatabase(
+      p.join(tempDir.path, 'app_database.db'),
+      version: 25,
+      singleInstance: false,
+      onCreate: (db, _) async {
+        for (final statement in historicalSchemaFor(25)) {
+          await db.execute(statement);
+        }
+        final b25 = monaBackup(25);
+        for (final table in [
+          'supply_items',
+          'medication_schedules',
+          'medication_intakes',
+        ]) {
+          for (final row in rowsOf(b25, table)) {
+            await db.insert(table, row);
+          }
+        }
+        await db.update(
+          'medication_intakes',
+          {
+            'scheduledTime': '05:00',
+            'takenDateTime': '2026-01-05T04:00:00.000Z',
+            'takenTimeZone': 'Europe/Paris',
+          },
+          where: 'id = ?',
+          whereArgs: [firstDose],
+        );
+      },
+    );
+    await setupDb.close();
+
+    SharedPreferences.setMockInitialValues({'logical_day_start_minutes': 360});
+    await PreferencesService.init();
+    final db = await AppDatabase.getInstance().database;
+    final rows = await db
+        .query('medication_intakes', where: 'id = ?', whereArgs: [firstDose]);
+
+    expect(rows.single['scheduledDate'], '2026-01-04T00:00:00.000Z');
+  });
+
+  test(
+      'upgrade reads logical_day_start_minutes from nikki_settings when present',
+      () async {
+    logicalDayStartMinutes = 240;
+    addTearDown(() => logicalDayStartMinutes = 240);
+    final db = await emptyDatabase(25);
+    final b25 = monaBackup(25);
+    for (final table in [
+      'supply_items',
+      'medication_schedules',
+      'medication_intakes',
+    ]) {
+      for (final row in rowsOf(b25, table)) {
+        await db.insert(table, row);
+      }
+    }
+    await db.update(
+      'medication_intakes',
+      {
+        'scheduledTime': '05:00',
+        'takenDateTime': '2026-01-05T04:00:00.000Z',
+        'takenTimeZone': 'Europe/Paris',
+      },
+      where: 'id = ?',
+      whereArgs: [firstDose],
+    );
+    await applyNikkiSteps(db, only: ['people', 'settings']);
+    await db.insert('nikki_settings', {
+      'id': 1,
+      'person': 0,
+      'key': 'logical_day_start_minutes',
+      'value': '360',
+    });
+
+    await AppDatabase.getInstance()
+        .applyAppUpgrades(db, 25, currentDatabaseVersion);
+    final rows = await db
+        .query('medication_intakes', where: 'id = ?', whereArgs: [firstDose]);
+
+    expect(rows.single['scheduledDate'], '2026-01-04T00:00:00.000Z');
   });
 }

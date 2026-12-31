@@ -14,6 +14,7 @@ import '../../diary.dart';
 import '../../fixtures.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   const sam = 7;
   final left = aPlacement();
@@ -129,5 +130,23 @@ void main() {
 
     expect(db.delete('nikki_people', where: 'id = ?', whereArgs: [sam]),
         throwsA(isA<DatabaseException>()));
+  });
+
+  test('replacing another person row as yourself clears the old owner',
+      () async {
+    preferences.selectPerson(sam);
+    await db.scheduleRepository.insert(aMedicationSchedule(id: 500));
+
+    preferences.selectPerson(yourself);
+    await db.scheduleRepository
+        .insert(aMedicationSchedule(id: 500, name: 'Mine'));
+
+    expect(await db.scheduleRepository.getAll(), hasLength(1));
+    expect(
+      await db.query('nikki_owners',
+          where: 'tableName = ? AND rowId = ?',
+          whereArgs: ['medication_schedules', 500]),
+      isEmpty,
+    );
   });
 }

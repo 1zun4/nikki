@@ -18,6 +18,8 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
   SharedPreferences? _prefs;
   Future<void> _running = Future.value();
   bool _hasFailed = false;
+  bool _isWriting = false;
+  bool _disposed = false;
 
   DailyBackup(this._backups) {
     WidgetsBinding.instance.addObserver(this);
@@ -32,6 +34,8 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
 
   bool get hasFailed => _hasFailed;
 
+  bool get isWriting => _isWriting;
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _run();
@@ -43,37 +47,52 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
     await _giveUpFolder(unless: folder['uri']);
     await _prefs!.setString(_folderKey, folder['uri']!);
     await _prefs!.setString(_folderNameKey, folder['name']!);
+    _notify();
     await _run();
   }
 
   Future<void> stop() async {
     await _giveUpFolder();
-    notifyListeners();
+    _notify();
   }
 
   Future<void> _giveUpFolder({String? unless}) async {
     await _running;
-    final folder = _prefs!.getString(_folderKey);
-    if (folder != null && folder != unless) {
-      await _channel.invokeMethod<void>('release', folder);
+    final prefs = _prefs ??= await SharedPreferences.getInstance();
+    final folder = prefs.getString(_folderKey);
+    final same = folder != null && folder == unless;
+    if (folder != null && !same) {
+      try {
+        await _channel.invokeMethod<void>('release', folder);
+      } catch (_) {}
     }
-    for (final key in [_folderKey, _folderNameKey, _lastKey, _filesKey]) {
-      await _prefs!.remove(key);
+    for (final key in [
+      _folderKey,
+      _folderNameKey,
+      _lastKey,
+      if (!same) _filesKey,
+    ]) {
+      await prefs.remove(key);
     }
     _hasFailed = false;
   }
 
-  Future<void> _run() =>
-      _running = _running.then((_) => _backUpUnlessDoneToday());
+  Future<void> _run() => _running =
+      _running.catchError((_) {}).then((_) => _backUpUnlessDoneToday());
 
   Future<void> _backUpUnlessDoneToday() async {
+    if (_disposed) return;
     final loaded = _prefs == null;
     final prefs = _prefs ??= await SharedPreferences.getInstance();
     final folder = prefs.getString(_folderKey);
-    if (folder == null || DateUtils.isSameDay(last, clock.now())) {
-      if (loaded && folder != null) notifyListeners();
+    if (folder == null ||
+        DateUtils.isSameDay(last, clock.now()) ||
+        !await _backups.hasDiaryEntries()) {
+      if (loaded && folder != null) _notify();
       return;
     }
+    _isWriting = true;
+    _notify();
     try {
       final file = await _channel.invokeMethod<String>('write', {
         'folder': folder,
@@ -85,19 +104,29 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
       _hasFailed = false;
     } catch (_) {
       _hasFailed = true;
+    } finally {
+      _isWriting = false;
+      _notify();
     }
-    notifyListeners();
   }
 
   Future<void> _keepSeven(List<String> files) async {
     while (files.length > 7) {
-      await _channel.invokeMethod<void>('delete', files.removeAt(0));
+      final oldest = files.removeAt(0);
+      try {
+        await _channel.invokeMethod<void>('delete', oldest);
+      } catch (_) {}
     }
     await _prefs!.setStringList(_filesKey, files);
   }
 
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
   @override
   void dispose() {
+    _disposed = true;
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

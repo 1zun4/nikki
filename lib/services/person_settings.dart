@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class PersonSettings {
   final Database _db;
   final Map<(int, String), String> _values = {};
@@ -44,6 +45,18 @@ class PersonSettings {
   Future<void> remove(String key) async {
     _values.remove((selectedPerson, key));
     await _db.delete('nikki_settings', where: 'id = ?', whereArgs: [_id(key)]);
+  }
+
+  void batchSet(Batch batch, String key, String value) {
+    batch.insert(
+      'nikki_settings',
+      {'id': _id(key), 'person': selectedPerson, 'key': key, 'value': value},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  void batchRemove(Batch batch, String key) {
+    batch.delete('nikki_settings', where: 'id = ?', whereArgs: [_id(key)]);
   }
 
   int _id(String key) => idFor('nikki_settings', '$selectedPerson/$key');

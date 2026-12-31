@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:flutter/material.dart' show Locale, TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/db/app_database.dart';
@@ -13,6 +15,7 @@ import 'package:mona/services/db/nikki_schema.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/services/import/mona_backup.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/theme/custom_theme_settings.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
@@ -23,6 +26,7 @@ import '../fixtures.dart';
 import 'import/mona_backups.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   tzdata.initializeTimeZones();
@@ -164,6 +168,7 @@ void main() {
     final content = await backup();
     final old = monaBackup(oldestImportableVersion);
     (content['metadata'] as Map)['database_version'] = oldestImportableVersion;
+    (content['metadata']['nikki_schema'] as List).remove('supply adjustments');
     (content['data'] as Map).addAll(old['data'] as Map);
     (content['data'] as Map).remove('nikki_supply_adjustments');
 
@@ -210,7 +215,7 @@ void main() {
     final content = await backup();
     (content['metadata'] as Map)['database_version'] = 2;
 
-    await expectLater(restore(content), throwsA(isA<FormatException>()));
+    await expectLater(() => restore(content), throwsA(isA<FormatException>()));
   });
 
   group('refuses', () {
@@ -253,5 +258,179 @@ void main() {
     await restore(content);
 
     expect(preferences.customMolecules, [aMolecule(name: 'nulcac2')]);
+  });
+
+  test('every device setting round-trips through backup and restore', () async {
+    await preferences.setNotificationsEnabled(true);
+    await preferences.setSavedLanguageTag('de');
+    await preferences.setAutoCheckUpdatesEnabled(true);
+    await preferences.setHrtCounterEnabled(true);
+    await preferences.setSlimeModeEnabled(true);
+    await preferences.setCustomThemeEnabled(true);
+    const theme = CustomThemeSettings(seedArgb: 0xFF123456);
+    await preferences.setCustomTheme(theme);
+
+    final content = await backup();
+
+    await preferences.setNotificationsEnabled(false);
+    await preferences.setSavedLanguageTag('en');
+    await preferences.setAutoCheckUpdatesEnabled(false);
+    await preferences.setHrtCounterEnabled(false);
+    await preferences.setSlimeModeEnabled(false);
+    await preferences.setCustomThemeEnabled(false);
+    await preferences.setCustomTheme(const CustomThemeSettings());
+
+    await restore(content);
+
+    expect(preferences.notificationsEnabled, isTrue);
+    expect(preferences.savedLanguageTag, 'de');
+    expect(preferences.autoCheckUpdatesEnabled, isTrue);
+    expect(preferences.hrtCounterEnabled, isTrue);
+    expect(preferences.slimeModeEnabled, isTrue);
+    expect(preferences.customThemeEnabled, isTrue);
+    expect(preferences.customTheme.seedArgb, 0xFF123456);
+  });
+
+  test('every preference key belongs to either the diary or the device', () {
+    final source =
+        File('lib/services/preferences_service.dart').readAsStringSync();
+    final keyPattern =
+        RegExp(r'''static const(?: String)? (_\w+Key) = ['"]([^'"]+)['"];''');
+    final namesToValues = {
+      for (final match in keyPattern.allMatches(source))
+        match.group(1)!: match.group(2)!,
+    };
+    final defined = namesToValues.values.toSet()..remove('units');
+    final listPattern = RegExp(r'static const _(diary|device)Keys = [\s\S]*?;',
+        multiLine: true);
+    final listed = <String>{};
+    for (final block in listPattern.allMatches(source)) {
+      for (final name in RegExp(r'_\w+Key').allMatches(block.group(0)!)) {
+        final value = namesToValues[name.group(0)!];
+        if (value != null) listed.add(value);
+      }
+    }
+
+    expect(defined, hasLength(greaterThan(10)));
+    expect(defined.difference(listed), isEmpty);
+  });
+
+  test('LocaleProvider.reload updates locale from preferences', () async {
+    final provider = LocaleProvider(preferences);
+    var notified = 0;
+    provider.addListener(() => notified++);
+
+    await preferences.setDeviceSettings({'language_tag': 'en'});
+    provider.reload();
+
+    expect(provider.locale, const Locale('en'));
+    expect(notified, 1);
+  });
+
+  test('wrong-typed device settings in a backup are left out', () async {
+    final content = await backup();
+    content['preferences'] = {
+      'notifications_enabled': 'yes',
+      'language_tag': true,
+      'custom_theme_settings': true,
+    };
+
+    await restore(content);
+
+    expect(preferences.notificationsEnabled, isFalse);
+    expect(preferences.savedLanguageTag, isNull);
+    expect(preferences.customTheme, const CustomThemeSettings());
+  });
+
+  group('rejects a damaged Nikki backup when', () {
+    test('database version is too old before confirmation', () async {
+      final content = await backup();
+      (content['metadata'] as Map)['database_version'] = 2;
+
+      expect(() => BackupService.restorable(asFile(content)),
+          throwsA(isA<FormatException>()));
+    });
+
+    for (final (name, breakIt) in <(String, void Function(Map))>[
+      (
+        'nikki_schema is missing',
+        (content) => (content['metadata'] as Map).remove('nikki_schema'),
+      ),
+      (
+        'nikki_schema is not a list',
+        (content) => (content['metadata'] as Map)['nikki_schema'] = 'people',
+      ),
+      (
+        'nikki_schema has a non-string entry',
+        (content) => (content['metadata'] as Map)['nikki_schema'] = [1],
+      ),
+      (
+        'preferences is not a map',
+        (content) => content['preferences'] = 'not a map',
+      ),
+      (
+        'data is missing a table',
+        (content) => (content['data'] as Map).remove('medication_intakes'),
+      ),
+      (
+        'data has an unknown table',
+        (content) => (content['data'] as Map)['cycles'] = [],
+      ),
+      (
+        'data has an unknown column',
+        (content) => ((content['data'] as Map)['medication_intakes'] as List)[0]
+            ['extra'] = 'x',
+      ),
+      (
+        'person 0 is missing',
+        (content) {
+          final data = content['data'] as Map;
+          data['nikki_people'] = [];
+          data['nikki_settings'] = [];
+          data['nikki_owners'] = [];
+          data['nikki_imported_rows'] = [];
+        },
+      ),
+      (
+        'an INTEGER column has a String',
+        (content) => ((content['data'] as Map)['nikki_owners'] as List)[0]
+            ['rowId'] = 'not_an_int',
+      ),
+      (
+        'a TEXT column has an int',
+        (content) => ((content['data'] as Map)['medication_intakes'] as List)[0]
+            ['notes'] = 12345,
+      ),
+    ]) {
+      test(name, () async {
+        final content = await backup();
+        breakIt(content);
+        await writeSomethingElse();
+        final diary = await db.dump();
+
+        await expectLater(
+          () async =>
+              backups.restore(BackupService.restorable(asFile(content))),
+          throwsA(isA<FormatException>()),
+        );
+
+        expect(await db.dump(), diary);
+      });
+    }
+  });
+
+  test('backupJson reads a consistent snapshot in one transaction', () async {
+    final backupFuture = backups.backupJson();
+    final deleteFuture = db.transaction((txn) async {
+      await txn.delete('medication_intakes');
+      await txn.delete('medication_schedules');
+    });
+    final json = await backupFuture;
+    await deleteFuture;
+
+    final data = (jsonDecode(json) as Map)['data'] as Map;
+    final intakes = data['medication_intakes'] as List;
+    final schedules = data['medication_schedules'] as List;
+    expect(intakes.isEmpty, schedules.isEmpty);
   });
 }

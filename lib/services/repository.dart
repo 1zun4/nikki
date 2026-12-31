@@ -7,6 +7,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:sqflite/sqflite.dart';
 
+/// @agent claude-opus-5-6
 class Repository<T> {
   final Future<Database> _dbFuture;
   final String tableName;

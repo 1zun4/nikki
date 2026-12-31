@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/util/ids.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   const limit = 0x10000000000000;
 
@@ -30,5 +33,11 @@ void main() {
     expect(isCreationTime(612), isFalse);
     expect(isCreationTime(DateTime.utc(2025, 12, 7).millisecondsSinceEpoch),
         isTrue);
+    expect(isCreationTime(DateTime.utc(2100).millisecondsSinceEpoch), isFalse);
+    expect(isCreationTime(idFor('other', 'sched-1')), isFalse);
+  });
+
+  test('ids avoid bit shifts that break in a browser', () {
+    expect(File('lib/util/ids.dart').readAsStringSync(), isNot(contains('<<')));
   });
 }

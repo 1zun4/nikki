@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:clock/clock.dart';
@@ -6,9 +7,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../fixtures.dart';
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -20,8 +24,12 @@ void main() {
 
   late Set<String> accessible;
   late Map<String, String> folder;
+  late Map<String, String> byUri;
   late List<String> calls;
   late bool isReachable;
+  late bool deleteFails;
+  late int written;
+  Completer<void>? writeGate;
   late Map<String, String>? choice;
   late PreferencesService preferences;
 
@@ -34,10 +42,16 @@ void main() {
         buildSignature: '');
     SharedPreferences.setMockInitialValues({});
     preferences = await PreferencesService.init();
+    final db = await AppDatabase.getInstance().database;
+    await db.insert('medication_schedules', aMedicationSchedule(id: 1).toMap());
     folder = {'nikki_daily_of_another_phone.json': '{}'};
+    byUri = {};
     calls = [];
     accessible = {};
     isReachable = true;
+    deleteFails = false;
+    written = 0;
+    writeGate = null;
     choice = {'uri': 'content://cloud/nikki', 'name': 'Nikki'};
     messenger.setMockMethodCallHandler(channel, (call) async {
       calls.add(call.method);
@@ -46,16 +60,23 @@ void main() {
           if (choice case {'uri': final uri}) accessible.add(uri);
           return choice;
         case 'release':
+          if (!isReachable) throw PlatformException(code: 'backup_folder');
           accessible.remove(call.arguments);
         case 'write':
+          if (writeGate case final gate?) await gate.future;
           final file = call.arguments as Map;
           if (!isReachable || !accessible.contains(file['folder'])) {
             throw PlatformException(code: 'backup_folder');
           }
-          folder[file['name'] as String] = file['content'] as String;
-          return file['name'];
+          final name = file['name'] as String;
+          final uri = 'content://cloud/nikki/${++written}/$name';
+          folder[name] = file['content'] as String;
+          byUri[uri] = name;
+          return uri;
         case 'delete':
-          return folder.remove(call.arguments) != null;
+          if (deleteFails) throw PlatformException(code: 'backup_folder');
+          final name = byUri.remove(call.arguments);
+          return name != null && folder.remove(name) != null;
       }
       return true;
     });
@@ -109,6 +130,7 @@ void main() {
 
     await open(2, hour: 7);
     expect(folder, hasLength(3));
+    expect(written, 2);
   });
 
   test('also when Nikki was only in the background', () async {
@@ -121,6 +143,86 @@ void main() {
     });
 
     expect(folder, hasLength(3));
+    expect(written, 2);
+  });
+
+  test('does not push out good backups when the diary is empty', () async {
+    await chooseFolder(1);
+    for (var day = 2; day <= 7; day++) {
+      await open(day);
+    }
+    final before = Map<String, String>.from(folder);
+    final db = await AppDatabase.getInstance().database;
+    await db.delete('medication_schedules');
+
+    for (var day = 8; day <= 14; day++) {
+      final daily = await open(day);
+      expect(daily.hasFailed, isFalse);
+    }
+
+    expect(folder, before);
+  });
+
+  test('does not fail or stall when an old backup cannot be deleted', () async {
+    await chooseFolder(1);
+    for (var day = 2; day <= 7; day++) {
+      await open(day);
+    }
+    deleteFails = true;
+
+    final day8 = await open(8);
+    expect(day8.hasFailed, isFalse);
+    expect(day8.last, DateTime(2026, 1, 8, 8));
+
+    deleteFails = false;
+    final day9 = await open(9);
+    expect(day9.hasFailed, isFalse);
+    expect(day9.last, DateTime(2026, 1, 9, 8));
+  });
+
+  test('choosing the same folder again keeps the list of backups', () async {
+    await chooseFolder(1);
+    for (var day = 2; day <= 7; day++) {
+      await open(day);
+    }
+
+    await chooseFolder(8);
+
+    expect(folder, hasLength(8));
+  });
+
+  test('waits for an in-flight write before giving up the folder', () async {
+    final daily = await chooseFolder(1);
+    writeGate = Completer<void>();
+
+    await withClock(Clock.fixed(DateTime(2026, 1, 2, 8)), () async {
+      daily.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await pumpEventQueue(times: 50);
+      expect(daily.isWriting, isTrue);
+
+      final stopping = daily.stop();
+      await pumpEventQueue(times: 50);
+      expect(calls, isNot(contains('release')));
+
+      writeGate!.complete();
+      await stopping;
+    });
+
+    expect(calls.last, 'release');
+    expect(daily.isOn, isFalse);
+  });
+
+  test('disposing while a write runs does not throw', () async {
+    final daily = await chooseFolder(1);
+    writeGate = Completer<void>();
+
+    await withClock(Clock.fixed(DateTime(2026, 1, 2, 8)), () async {
+      daily.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await pumpEventQueue(times: 50);
+      daily.dispose();
+      writeGate!.complete();
+      await pumpEventQueue(times: 50);
+    });
   });
 
   test('keeps the last seven of this phone', () async {

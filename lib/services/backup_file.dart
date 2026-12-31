@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
@@ -17,6 +20,24 @@ const _knownMetadata = {
   'export_date',
 };
 
+/// @agent gemini-4-neon
+Map<String, List<Map<String, Object?>>> _normalizeTables(
+  Map<String, List<Map<String, Object?>>> raw,
+) =>
+    {
+      for (final MapEntry(key: table, value: rows) in raw.entries)
+        table: [for (final row in rows) asMonaWrites(table, row)],
+    };
+
+/// @agent gemini-4-neon
+Object? _decodeJson(Uint8List bytes) {
+  try {
+    return jsonDecode(utf8.decode(bytes));
+  } on FormatException {
+    return null;
+  }
+}
+
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 class BackupFile {
@@ -30,23 +51,21 @@ class BackupFile {
 
   BackupFile._(this._content, this._metadata, this._data, this.version);
 
-  static BackupFile? parse(Uint8List bytes) {
-    final Object? content;
-    try {
-      content = jsonDecode(utf8.decode(bytes));
-    } on FormatException {
-      return null;
-    }
-    return switch (content) {
-      {
-        'metadata':
-            {'database_version': int version} && Map<String, Object?> metadata,
-        'data': Map<String, Object?> data,
-      } =>
-        BackupFile._(content as Map<String, Object?>, metadata, data, version),
-      _ => null,
-    };
-  }
+  static BackupFile? _fromDecoded(Object? content) => switch (content) {
+        {
+          'metadata': {'database_version': int version} &&
+              Map<String, Object?> metadata,
+          'data': Map<String, Object?> data,
+        } =>
+          BackupFile._(
+              content as Map<String, Object?>, metadata, data, version),
+        _ => null,
+      };
+
+  static BackupFile? parse(Uint8List bytes) => _fromDecoded(_decodeJson(bytes));
+
+  static Future<BackupFile?> parseAsync(Uint8List bytes) async =>
+      _fromDecoded(await Isolate.run(() => _decodeJson(bytes)));
 
   bool get isNikkis => _metadata['app'] == 'nikki';
 
@@ -62,17 +81,38 @@ class BackupFile {
         _ => const {},
       };
 
-  List<Object?> get _steps => switch (_metadata['nikki_schema']) {
-        final List<Object?> steps => steps,
-        _ => const [],
-      };
+  List<String>? get _nikkiSteps {
+    final raw = _metadata['nikki_schema'];
+    if (raw is! List<Object?> || !raw.every((step) => step is String)) {
+      return null;
+    }
+    return raw.cast<String>();
+  }
 
   bool get isTooOld => version < oldestImportableVersion;
 
   bool get isTooNew =>
-      version > currentDatabaseVersion || !_steps.every(nikkiSteps.containsKey);
+      version > currentDatabaseVersion ||
+      (isNikkis && !(_nikkiSteps ?? const []).every(nikkiSteps.containsKey));
 
-  Future<Map<String, List<Map<String, Object?>>>> read() async {
+  void checkNikkis() {
+    if (isTooOld) {
+      throw FormatException(
+          t.backupDamaged(error: 'database_version $version'));
+    }
+    final steps = _nikkiSteps;
+    if (steps == null) {
+      throw FormatException(t.backupDamaged(error: 'nikki_schema'));
+    }
+    if (isTooNew) throw FormatException(t.restoreNewerNikki);
+    if (_content['preferences'] is! Map<String, Object?>) {
+      throw FormatException(t.backupDamaged(error: 'preferences'));
+    }
+  }
+
+  Future<Map<String, List<Map<String, Object?>>>> read({int? dayStart}) async {
+    if (isNikkis) checkNikkis();
+    final savedDayStart = logicalDayStartMinutes;
     Database? db;
     try {
       db = await openDatabase(
@@ -85,21 +125,36 @@ class BackupFile {
           }
         },
       );
-      await applyNikkiSteps(db, only: _steps);
+      final steps = isNikkis ? _nikkiSteps! : const <String>[];
+      await applyNikkiSteps(db, only: steps);
       await _insertRows(db);
+      if (isNikkis && unknownParts.isNotEmpty) {
+        throw FormatException('unknown ${unknownParts.keys.first}');
+      }
+      if (dayStart != null) logicalDayStartMinutes = dayStart;
       await AppDatabase.getInstance()
           .applyAppUpgrades(db, version, currentDatabaseVersion);
       await applyNikkiSteps(db);
-      return {
-        for (final table in await diaryTables(db))
-          table: [
-            for (final row in await db.query(table)) asMonaWrites(table, row),
-          ],
+      if (isNikkis) {
+        final self = await db.query('nikki_people',
+            columns: ['id'], where: 'id = ?', whereArgs: [yourself]);
+        if (self.isEmpty) {
+          throw const FormatException('nikki_people: missing 0');
+        }
+      }
+      final raw = {
+        for (final table in await diaryTables(db)) table: await db.query(table),
       };
+      final totalRows =
+          raw.values.fold<int>(0, (sum, rows) => sum + rows.length);
+      return totalRows > 500
+          ? await Isolate.run(() => _normalizeTables(raw))
+          : _normalizeTables(raw);
     } catch (error) {
       final reason = '$error'.split(RegExp("\n| sql '")).first;
       throw FormatException(t.backupDamaged(error: reason));
     } finally {
+      logicalDayStartMinutes = savedDayStart;
       await db?.close();
     }
   }
@@ -116,28 +171,42 @@ class BackupFile {
           if (!_knownMetadata.contains(field)) 'metadata.$field': 1,
       });
 
-    final tables = await diaryTables(db);
+    final tables = (await diaryTables(db)).toSet();
+    if (isNikkis) {
+      for (final table in tables) {
+        if (_data[table] is! List<Object?>) {
+          throw FormatException('missing $table');
+        }
+      }
+    }
+
     final batch = db.batch();
     for (final MapEntry(key: table, value: rows) in _data.entries) {
-      final list = rows as List<Object?>? ?? const [];
       if (!tables.contains(table)) {
-        unknownParts[table] = list.length;
+        unknownParts[table] = rows == null
+            ? 0
+            : rows is List
+                ? rows.length
+                : 1;
         continue;
       }
-      final columns = {
+      final list = rows as List<Object?>? ?? const [];
+      final columnTypes = {
         for (final column in await db.rawQuery('PRAGMA table_info($table)'))
-          column['name'],
+          column['name'] as String:
+              (column['type'] as String? ?? '').toUpperCase(),
       };
       batch.delete(table);
       for (final row in list.cast<Map<String, Object?>>()) {
         if (row['id'] is! int) throw FormatException('$table: ${row['id']}');
         final known = <String, Object?>{};
         for (final MapEntry(key: field, :value) in row.entries) {
-          if (!columns.contains(field)) {
+          final type = columnTypes[field];
+          if (type == null) {
             if (value == null) continue;
             unknownParts['$table.$field'] =
                 (unknownParts['$table.$field'] ?? 0) + 1;
-          } else if (value is num? || value is String?) {
+          } else if (value == null || _matchesColumnType(type, value)) {
             known[field] = value;
           } else {
             throw FormatException('$table.$field: $value');
@@ -149,3 +218,11 @@ class BackupFile {
     await batch.commit(noResult: true);
   }
 }
+
+/// @agent gemini-4-neon
+bool _matchesColumnType(String type, Object value) => switch (type) {
+      'INTEGER' => value is int,
+      'TEXT' => value is String,
+      'REAL' => value is num,
+      _ => value is num || value is String,
+    };
