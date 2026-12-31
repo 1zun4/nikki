@@ -1,0 +1,47 @@
+{
+  "title": {
+    "en": "Folate and folic acid",
+    "de": "Folat und Folsäure"
+  },
+  "facts": [
+    {
+      "id": "folate_empty_stomach",
+      "text": {
+        "en": "The US Institute of Medicine counts 0.5 µg of folic acid on an empty stomach as much as 0.6 µg with food. Both are worth 1 µg of folate from food.",
+        "de": "Das US-amerikanische Institute of Medicine rechnet 0,5 µg Folsäure auf nüchternen Magen wie 0,6 µg mit Essen. Beides ist so viel wert wie 1 µg Folat aus Lebensmitteln."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2016, 81 FR 33742)",
+          "url": "https://www.federalregister.gov/documents/2016/05/27/2016-11867/food-labeling-revision-of-the-nutrition-and-supplement-facts-labels",
+          "quote": "The IOM defined DFE as follows: 1 mcg DFE = 1 mcg food folate; 1 mcg DFE = 0.6 mcg folic acid from fortified foods or dietary supplements consumed with foods; 1 mcg DFE = 0.5 mcg folic acid from dietary supplements taken on an empty stomach.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a trial, folic acid after a light breakfast was absorbed slightly less than without food. The difference was not significant.",
+            "de": "In einem Versuch wurde Folsäure nach einem leichten Frühstück etwas weniger aufgenommen als ohne Essen. Der Unterschied war nicht signifikant."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "14 adults",
+                "de": "14 Erwachsene"
+              },
+              "pmid": "9394691",
+              "doi": "10.1093/ajcn/66.6.1388",
+              "quote": "14 adults received a single oral dose of [13C5]folic acid […] In two additional trials, subjects received oral [13C5]folic acid with or without a light breakfast meal. […] Consuming [13C5]folic acid after a light breakfast meal led to a small reduction in absorption relative to the control without food (P < 0.085).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

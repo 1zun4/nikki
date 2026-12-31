@@ -1,0 +1,42 @@
+{
+  "title": {
+    "en": "Potassium",
+    "de": "Kalium"
+  },
+  "facts": [
+    {
+      "id": "potassium_spironolactone",
+      "text": {
+        "en": "Spironolactone can raise the potassium in the blood too much (hyperkalemia). Potassium supplements and salt substitutes with potassium increase this risk.",
+        "de": "Spironolacton kann das Kalium im Blut zu stark erhöhen (Hyperkaliämie). Kaliumpräparate und Salzersatz mit Kalium erhöhen dieses Risiko."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Aldactone (spironolactone, USA)",
+          "setId": "0fed2822-3a03-4b64-9857-c682fcd462bc",
+          "quote": "ALDACTONE can cause hyperkalemia. This risk is increased by impaired renal function or concomitant potassium supplementation, potassium-containing salt substitutes or drugs that increase potassium",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "potassium_meal",
+      "text": {
+        "en": "The US label of a prescription potassium chloride solution says that it can irritate the stomach and bowels, and that more water and taking it with meals can reduce this.",
+        "de": "Die US-Fachinformation einer verschreibungspflichtigen Kaliumchlorid-Lösung sagt, dass sie Magen und Darm reizen kann und dass mehr Wasser und die Einnahme zu den Mahlzeiten das verringern können."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Pokonza (potassium chloride, USA)",
+          "setId": "0700c19e-abca-4527-8944-e4440a32e3af",
+          "quote": "May cause gastrointestinal irritation. Increased dilution of the solution and taking with meals may reduce gastrointestinal irritation",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

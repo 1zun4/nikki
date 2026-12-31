@@ -1,0 +1,72 @@
+{
+  "title": {
+    "en": "Omega-3",
+    "de": "Omega-3"
+  },
+  "facts": [
+    {
+      "id": "omega_3_fat_form",
+      "text": {
+        "en": "From omega-3 as ethyl esters, 25 times as much EPA and DHA reached the blood with a high-fat meal as on an empty stomach. From omega-3 as phospholipids and free fatty acids it was 1.7 times as much.",
+        "de": "Aus Omega-3 als Ethylester gelangte mit einer fettreichen Mahlzeit 25-mal so viel EPA und DHA ins Blut wie nüchtern. Aus Omega-3 als Phospholipide und freie Fettsäuren war es 1,7-mal so viel."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "56 healthy adults",
+            "de": "56 gesunde Erwachsene"
+          },
+          "pmid": "30799231",
+          "doi": "10.1016/j.clinthera.2019.01.017",
+          "quote": "conducted in 56 healthy adults who were randomly assigned to receive a single 4-g dose of OM3-PL/FFA or OM3-EE in the fasted and fed (high-fat meal) states. […] On administration of OM3-EE, the AUC0-72 and Cmax of EPA + DHA were 25- and 11-fold higher, respectively, in the fed versus the fasted state. A much lower increase (1.7-fold) in the AUC0-72 of EPA + DHA was observed on administration of OM3-PL/FFA in the fed versus the fasted state",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Over 4 weeks with a low-fat diet, EPA and DHA in the blood rose by about the same with ethyl esters as with carboxylic acids.",
+            "de": "Über 4 Wochen mit fettarmer Kost stiegen EPA und DHA im Blut mit Ethylestern etwa so stark wie mit Carbonsäuren."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "15 people with very high triglycerides",
+                "de": "15 Menschen mit sehr hohen Triglyceriden"
+              },
+              "pmid": "32473640",
+              "doi": "10.1186/s12944-020-01295-7",
+              "quote": "OM3-ethyl esters (OM3-EEs), but not OM3-carboxylic acids (OM3-CAs). […] In this exploratory, randomized, open-label, crossover study, 15 patients with SHTG and previous AP were instructed to take OM3-CA (2 g or 4 g) and OM3-EE 4 g once daily for 4 weeks, while adhering to a low-fat diet. […] At week 4, mean pre-dose fasting plasma EPA + DHA concentrations increased by similar amounts (+ 735 - + 768 nmol/mL) for each treatment.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omega_3_bleeding",
+      "text": {
+        "en": "Bleeding was not significantly more frequent with omega-3 than without. With high doses of purified EPA it was, by 50%, or 0.6 percentage points.",
+        "de": "Blutungen waren mit Omega-3 nicht signifikant häufiger als ohne. Mit hohen Dosen von reinem EPA waren sie es, um 50 % oder 0,6 Prozentpunkte."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "who": {
+            "en": "120,643 people in 11 trials",
+            "de": "120.643 Menschen in 11 Studien"
+          },
+          "pmid": "38742535",
+          "doi": "10.1161/JAHA.123.032390",
+          "quote": "A total of 120 643 patients from 11 randomized clinical trials were included. There was no difference in the pooled meta-analytic events of bleeding among patients receiving omega-3 PUFAs and those in the control group (rate ratio [RR], 1.09 [95% CI, 0.91-1.31]; P=0.34). […] high-dose purified eicosapentaenoic acid (EPA), which demonstrated a 50% increase in the relative risk of bleeding but only a modest increase in the absolute risk of bleeding (0.6%) when compared with placebo.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

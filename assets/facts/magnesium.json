@@ -1,0 +1,50 @@
+{
+  "title": {
+    "en": "Magnesium",
+    "de": "Magnesium"
+  },
+  "facts": [
+    {
+      "id": "magnesium_split_doses",
+      "text": {
+        "en": "Of 126 mg of magnesium in mineral water, 50.7% was absorbed when it was drunk in 7 portions over the day, and 32.4% when it was drunk in 2.",
+        "de": "Von 126 mg Magnesium in Mineralwasser wurden 50,7 % aufgenommen, wenn es in 7 Portionen über den Tag getrunken wurde, und 32,4 % bei 2 Portionen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "12 men",
+            "de": "12 Männer"
+          },
+          "pmid": "21473800",
+          "doi": "10.1017/S0007114511001139",
+          "quote": "comparing the same nutritional Mg amount (126 mg). Using a 2 d cross-over design, twelve healthy men were asked to drink 1·5 litres Mg-rich mineral water either as 2 × 750 ml or 7 × 212 ml throughout the day. […] Higher Mg absorption (50·7 (SD 12·7) v. 32·4 (SD 8·1) %; P = 0·0007)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "magnesium_meal",
+      "text": {
+        "en": "From mineral water rich in magnesium, 52.3% was absorbed with a meal and 45.7% without.",
+        "de": "Aus magnesiumreichem Mineralwasser wurden mit einer Mahlzeit 52,3 % aufgenommen und ohne 45,7 %."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 women",
+            "de": "10 Frauen"
+          },
+          "pmid": "11756061",
+          "doi": "10.1093/ajcn/75.1.65",
+          "quote": "Magnesium bioavailability was measured in 10 healthy women with the use of a crossover design. […] magnesium absorption from mineral water consumed alone was 45.7 +/- 4.6% (range: 40.2-55.5%) and was significantly greater (P = 0.0001) when it was consumed with a meal (52.3 +/- 3.9%; 46.2-60.2%)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

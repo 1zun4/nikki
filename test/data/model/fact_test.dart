@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/fact.dart';
 
@@ -215,8 +216,16 @@ void main() {
         final quoted = {
           for (final source in sources) ..._quotedNumbers(source.quote),
         };
-        expect(_numbers(text.en).toSet().difference(quoted), isEmpty,
-            reason: text.en);
+        final shares = {
+          for (final source in sources) ..._quotedSharesAsPercent(source.quote),
+        };
+        final missing = {
+          for (final (:value, :isPercent) in _textNumbers(text.en))
+            if (!quoted.contains(value) &&
+                !(isPercent && shares.contains(value)))
+              value,
+        };
+        expect(missing, isEmpty, reason: text.en);
         for (final FactSource(:who, :quote) in sources) {
           expect(
               _numbers(who?.en ?? '')
@@ -227,6 +236,28 @@ void main() {
         }
       }
     });
+
+    test('no text is longer than 330 characters', () {
+      for (final Statement(:text) in statements) {
+        expect(text.en.length, lessThanOrEqualTo(330), reason: text.en);
+        expect(text.de.length, lessThanOrEqualTo(330), reason: text.de);
+      }
+    });
+  });
+
+  test('number matching ignores compound words, one and subscript 2', () {
+    expect(_quotedNumbers('One group had forty-five two-by-two CO₂'), isEmpty);
+    expect(_quotedNumbers('Fourteen adults, eight-hour and 120 643 patients'),
+        [14, 8, 120643]);
+  });
+
+  test('a share in a quote carries only its percentage in text', () {
+    expect(
+        _quotedSharesAsPercent('0.042 and 0.452 and 1.5 and 0.0'), {4.2, 45.2});
+    expect(_textNumbers('4.2% of 0.25 g'), [
+      (value: 4.2, isPercent: true),
+      (value: 0.25, isPercent: false),
+    ]);
   });
 }
 
@@ -271,7 +302,16 @@ const _words = {
   'three': 3,
   'four': 4,
   'five': 5,
+  'six': 6,
+  'seven': 7,
+  'eight-hour': 8,
   'eight': 8,
+  'nine': 9,
+  'ten': 10,
+  'twelve': 12,
+  'fourteen': 14,
+  'sixteen': 16,
+  'fifty': 50,
   'sixty-two': 62,
 };
 
@@ -279,9 +319,29 @@ const _words = {
 /// @agent gemini-4-neon
 List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
-    .replaceAllMapped(RegExp('\\b(${_words.keys.join('|')})\\b'),
+    .replaceAllMapped(RegExp('(?<![a-z-])(${_words.keys.join('|')})(?![a-z-])'),
         (match) => '${_words[match[0]]}')
+    .replaceAll(RegExp(r'(?<=\d)\s+(?=\d{3}(?!\d))'), '')
+    .replaceAll('·', '.')
     .replaceAll('₃', '3'));
+
+/// @agent gemini-4-neon
+Set<num> _quotedSharesAsPercent(String quote) => {
+      for (final match in RegExp(r'(?<![\d.])0\.(\d+)(?!\d)').allMatches(quote))
+        if (Decimal.parse(match[0]!) > Decimal.zero)
+          num.parse(
+              (Decimal.parse(match[0]!) * Decimal.fromInt(100)).toString()),
+    };
+
+/// @agent gemini-4-neon
+List<({num value, bool isPercent})> _textNumbers(String text) =>
+    RegExp(r'(\d+(?:[.,]\d+)*)(%?)')
+        .allMatches(text)
+        .map((match) => (
+              value: num.parse(match[1]!.replaceAll(',', '')),
+              isPercent: match[2] == '%',
+            ))
+        .toList();
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon

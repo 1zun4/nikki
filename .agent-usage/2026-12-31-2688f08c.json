@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "change": "feat(facts): vitamins and minerals",
+  "tool": "antigravity",
+  "models": [
+    {
+      "model": "gemini-4-neon",
+      "provider": "google",
+      "tokens": {
+        "input": 288471,
+        "cachedInput": 5389443,
+        "cacheWrite": 0,
+        "output": 91321
+      },
+      "usd": 3.04
+    }
+  ]
+}

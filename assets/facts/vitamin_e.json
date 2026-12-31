@@ -1,0 +1,80 @@
+{
+  "title": {
+    "en": "Vitamin E",
+    "de": "Vitamin E"
+  },
+  "facts": [
+    {
+      "id": "vitamin_e_units",
+      "text": {
+        "en": "1 IU of vitamin E is 0.67 mg if it is natural (RRR-alpha-tocopherol) and 0.45 mg if it is synthetic (all-rac-alpha-tocopherol).",
+        "de": "1 IE Vitamin E sind 0,67 mg, wenn es natürlich ist (RRR-Alpha-Tocopherol), und 0,45 mg, wenn es synthetisch ist (all-rac-Alpha-Tocopherol)."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2019)",
+          "url": "https://www.fda.gov/media/129863/download",
+          "quote": "1 mg α-tocopherol (label claim) = 1 mg RRR-α-tocopherol […] Table 6. Conversion factors from IU to mg of vitamin E […] Natural vitamin E (RRR-α-tocopherol) including its ester forms (RRR-α-tocopheryl acetate and RRR-α-tocopheryl succinate) 0.67 Synthetic vitamin E (all-rac-α-tocopherol) including its ester forms (all-rac-α-tocopheryl acetate and all rac-α-tocopheryl succinate) 0.45",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_e_fat",
+      "text": {
+        "en": "After a capsule with 150 mg of vitamin E, blood levels were higher with toast and butter (17.5 g of fat) than with low-fat cereal (2.7 g) or water. From fortified apples, 10% was absorbed without fat, 20% when fat made up 6% of the energy and 33% at 21%.",
+        "de": "Nach einer Kapsel mit 150 mg Vitamin E waren die Blutwerte mit Toast und Butter (17,5 g Fett) höher als mit fettarmem Müsli (2,7 g) oder Wasser. Aus angereicherten Äpfeln wurden ohne Fett 10 % aufgenommen, 20 %, wenn Fett 6 % der Energie ausmachte, und 33 % bei 21 %."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "8 healthy adults",
+            "de": "8 gesunde Erwachsene"
+          },
+          "pmid": "15522126",
+          "doi": "10.1079/bjn20041249",
+          "quote": "eight healthy individuals consumed a capsule containing 150 mg (2)H-labelled RRR-alpha-tocopheryl acetate with a test meal of toast with butter (17.5 g fat), cereal with full-fat milk (17.5 g fat), cereal with semi-skimmed milk (2.7 g fat) and water (0 g fat). […] alpha-tocopherol concentration was significantly greater with the higher-fat toast and butter meal compared with the low-fat cereal meal or water (P<0.001)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 adults",
+            "de": "5 Erwachsene"
+          },
+          "pmid": "16469987",
+          "doi": "10.1093/ajcn/83.2.299",
+          "quote": "Apples fortified with deuterium-labeled alpha-tocopheryl acetate were consumed by 5 participants at a breakfast containing 0%, 6%, or 21% kcal from fat in 3 sequential trials. […] estimated percentage d6-alpha-tocopherol absorbed increased from 10 +/- 4% during the 0% fat trial to 20 +/- 3% and 33 +/- 5% during the 6% and 21% fat trials, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "For a capsule with 15 mg of natural vitamin E, it made no difference whether the milk drunk with it had 0.2, 4.8 or 7.9 g of fat.",
+            "de": "Bei einer Kapsel mit 15 mg natürlichem Vitamin E machte es keinen Unterschied, ob die Milch dazu 0,2, 4,8 oder 7,9 g Fett hatte."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "10 healthy adults and 10 with metabolic syndrome",
+                "de": "10 gesunde Erwachsene und 10 mit metabolischem Syndrom"
+              },
+              "pmid": "26447154",
+              "doi": "10.3945/ajcn.115.118570",
+              "quote": "conducted in healthy and MetS adults (n = 10/group) who ingested encapsulated hexadeuterium-labeled (d6)-RRR-α-tocopherol (15 mg) with 240 mL nonfat (0.2 g fat), reduced-fat (4.8 g fat), or whole (7.9 g fat) milk […] Regardless of health status, d6-α-tocopherol bioavailability was unaffected by increasing amounts of dairy fat provided by milk beverages",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
