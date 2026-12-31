@@ -75,6 +75,8 @@ void main() {
         'nikki_settings',
         'nikki_imported_rows',
         'nikki_supply_adjustments',
+        'nikki_compounds',
+        'nikki_schedule_states',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -120,6 +122,24 @@ void main() {
         'change': '-36',
         'reason': 'import',
         'dateTime': '2026-01-20T18:30:00.000Z',
+      });
+      await db.insert('nikki_compounds', {
+        'id': 5,
+        'name': 'Copper',
+        'normalizedName': 'copper',
+        'synonyms': '["Cu"]',
+        'unit': 'mg',
+        'displayUnit': 'mg',
+        'iuForm': null,
+        'parts': '[]',
+        'halfLifeHours': null,
+        'halfLifeFactId': null,
+        'notes': null,
+        'rateUnit': null,
+      });
+      await db.insert('nikki_schedule_states', {
+        'id': pills,
+        'mealTiming': 'withMeal',
       });
       Future<Map<String, Object?>> own() async => (await db.dump())
         ..removeWhere((table, _) => !table.startsWith('nikki_'));

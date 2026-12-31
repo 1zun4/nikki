@@ -9,13 +9,17 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/daily_backup_notice.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
@@ -31,8 +35,11 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     context.watch<TodayProvider>(); // needed for the titles and intake cards
     context.watch<IntakeTimeProvider>(); // needed for the daily intake cards
+    context.watch<PreferencesService>();
     final scheduleProvider = context.watch<MedicationScheduleProvider>();
+    final scheduleStateProvider = context.watchOrNull<ScheduleStateProvider>();
     final intakeProvider = context.watch<MedicationIntakeProvider>();
+    final reminderNotes = context.watchOrNull<ReminderNotesState>();
     final daily = context.watch<DailyBackup>();
 
     final cards = <Widget>[
@@ -45,7 +52,10 @@ class HomePage extends StatelessWidget {
     );
 
     return MainPageWrapper(
-      isLoading: (scheduleProvider.isLoading || intakeProvider.isLoading),
+      isLoading: scheduleProvider.isLoading ||
+          intakeProvider.isLoading ||
+          (scheduleStateProvider?.isLoading ?? false) ||
+          (reminderNotes?.isPending ?? false),
       isEmpty: scheduleProvider.schedules.isEmpty && cards.isEmpty,
       emptyMessage: t.empty_home,
       child: SingleChildScrollView(

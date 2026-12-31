@@ -799,6 +799,260 @@ class TranslationsDe extends Translations
   @override
   String sourceStudy({required Object who}) => 'Studie, ${who}';
   @override
+  String get unitMicrogram => 'µg';
+  @override
+  String get unitIu => 'IE';
+  @override
+  String get unitPieces => 'Stück';
+  @override
+  String get iuForm => 'Form';
+  @override
+  String get iuFormVitaminD => 'Cholecalciferol / Ergocalciferol (0,025 µg/IE)';
+  @override
+  String get iuFormVitaminARetinol =>
+      'Retinol oder Beta-Carotin aus Präparat (0,3 µg/IE)';
+  @override
+  String get iuFormVitaminADietary =>
+      'Beta-Carotin aus Lebensmitteln (0,05 µg/IE)';
+  @override
+  String get iuFormVitaminENatural =>
+      'Natürlich, RRR-Alpha-Tocopherol (0,67 mg/IE)';
+  @override
+  String get iuFormVitaminESynthetic =>
+      'Synthetisch, all-rac-Alpha-Tocopherol (0,45 mg/IE)';
+  @override
+  String get iuFormRequired => 'Wähle eine Form zum Umrechnen von IE';
+  @override
+  String get mealTiming => 'Zu Mahlzeiten';
+  @override
+  String get mealBefore => 'Vor dem Essen';
+  @override
+  String get mealWith => 'Zum Essen';
+  @override
+  String get mealAfter => 'Nach dem Essen';
+  @override
+  String get mealIndependent => 'Unabhängig vom Essen';
+  @override
+  String get justTaken => 'Eben genommen';
+  @override
+  String justTakenFor({required Object name}) =>
+      '${name} als eben genommen eintragen';
+  @override
+  String takenAt({required Object name, required Object time}) =>
+      '${name} um ${time} genommen';
+  @override
+  String get undo => 'Rückgängig';
+  @override
+  String get compounds => 'Wirkstoffe';
+  @override
+  String get compoundsDescription => 'Eigene Wirkstoffe und Kombi-Tabletten';
+  @override
+  String get chooseCompound => 'Wirkstoff wählen';
+  @override
+  String get searchCompounds => 'Wirkstoffe suchen';
+  @override
+  String get addCompound => 'Wirkstoff hinzufügen';
+  @override
+  String get newCompound => 'Neuer Wirkstoff';
+  @override
+  String get editCompound => 'Wirkstoff bearbeiten';
+  @override
+  String deleteCompound({required Object name}) => '${name} löschen?';
+  @override
+  String get compoundInUse =>
+      'Wird in einem Plan, einer Einnahme, einem Vorrat oder einer Tablette genutzt';
+  @override
+  String get compoundDuplicate =>
+      'Ein Wirkstoff mit diesem Namen existiert schon';
+  @override
+  String get compoundCategoryHormones => 'Hormone';
+  @override
+  String get compoundCategoryVitamins => 'Vitamine und Mineralstoffe';
+  @override
+  String get compoundCategoryMedicines => 'Medikamente';
+  @override
+  String get compoundCategoryLibrary => 'Bibliothek';
+  @override
+  String get compoundCategoryCustom => 'Eigene Wirkstoffe';
+  @override
+  String get compoundSynonyms => 'Synonyme';
+  @override
+  String get compoundSynonymsHint => 'Mit Komma getrennt';
+  @override
+  String get compoundUnit => 'Einheit';
+  @override
+  String get compoundParts => 'Bestandteile';
+  @override
+  String get addPart => 'Bestandteil hinzufügen';
+  @override
+  String get halfLife => 'Halbwertszeit';
+  @override
+  String get unitHours => 'Std.';
+  @override
+  String get noOwnCompounds => 'Noch keine eigenen Wirkstoffe.';
+  @override
+  String addByName({required Object name}) => '„${name}“ hinzufügen';
+  @override
+  String get compoundVitaminD3 => 'Vitamin D3';
+  @override
+  String get compoundVitaminA => 'Vitamin A';
+  @override
+  String get compoundBetaCarotene => 'Beta-Carotin';
+  @override
+  String get compoundVitaminB1 => 'Vitamin B1';
+  @override
+  String get compoundVitaminB2 => 'Vitamin B2';
+  @override
+  String get compoundVitaminB3 => 'Vitamin B3';
+  @override
+  String get compoundBiotin => 'Biotin';
+  @override
+  String get compoundFolate => 'Folat';
+  @override
+  String get compoundVitaminB12 => 'Vitamin B12';
+  @override
+  String get compoundVitaminC => 'Vitamin C';
+  @override
+  String get compoundVitaminE => 'Vitamin E';
+  @override
+  String get compoundVitaminK1 => 'Vitamin K1';
+  @override
+  String get compoundVitaminK2 => 'Vitamin K2';
+  @override
+  String get compoundIron => 'Eisen';
+  @override
+  String get compoundCalcium => 'Calcium';
+  @override
+  String get compoundMagnesium => 'Magnesium';
+  @override
+  String get compoundZinc => 'Zink';
+  @override
+  String get compoundSelenium => 'Selen';
+  @override
+  String get compoundPotassium => 'Kalium';
+  @override
+  String get compoundOmega3 => 'Omega-3';
+  @override
+  String get compoundMultivitamin => 'Multivitamin (A–Z)';
+  @override
+  String get compoundIsotretinoin => 'Isotretinoin';
+  @override
+  String get compoundWarfarin => 'Warfarin';
+  @override
+  String get compoundMetformin => 'Metformin';
+  @override
+  String get compoundLevothyroxine => 'Levothyroxin';
+  @override
+  String get compoundCiprofloxacin => 'Ciprofloxacin';
+  @override
+  String get compoundDoxycycline => 'Doxycyclin';
+  @override
+  String get factLabelVitaminD3FatPeak => 'Vitamin D3 und Fett (Höchstwert)';
+  @override
+  String get factLabelVitaminD3Fat25OhD => 'Vitamin D3 und Fett (25(OH)D)';
+  @override
+  String get factLabelVitaminD3Units => 'Vitamin D3 Einheiten (IE / µg)';
+  @override
+  String get factLabelVitaminAUnits => 'Vitamin A Einheiten (IE / µg)';
+  @override
+  String get factLabelBetaCaroteneFat => 'Beta-Carotin und Fett';
+  @override
+  String get factLabelVitaminAIsotretinoin => 'Vitamin A und Isotretinoin';
+  @override
+  String get factLabelVitaminB1DoseLimit => 'Vitamin B1 Einzeldosis';
+  @override
+  String get factLabelVitaminB2DoseLimit => 'Vitamin B2 Einzeldosis';
+  @override
+  String get factLabelVitaminB3Flushing => 'Vitamin B3 und Mahlzeiten';
+  @override
+  String get factLabelVitaminB12DoseLimit => 'Vitamin B12 Einzeldosis';
+  @override
+  String get factLabelVitaminB12Metformin => 'Vitamin B12 und Metformin';
+  @override
+  String get factLabelBiotinLabTests => 'Biotin und Labortests';
+  @override
+  String get factLabelBiotinEstradiolTestosterone =>
+      'Biotin, Estradiol und Testosteron';
+  @override
+  String get factLabelFolateEmptyStomach => 'Folat und Mahlzeiten';
+  @override
+  String get factLabelVitaminCDoseLimit => 'Vitamin C Einzeldosis';
+  @override
+  String get factLabelVitaminEUnits => 'Vitamin E Einheiten (IE / mg)';
+  @override
+  String get factLabelVitaminEFat => 'Vitamin E und Fett';
+  @override
+  String get factLabelVitaminKFat => 'Vitamin K und Fett';
+  @override
+  String get factLabelVitaminKWarfarin => 'Vitamin K und Warfarin';
+  @override
+  String get factLabelIronCoffee => 'Eisen und Kaffee';
+  @override
+  String get factLabelIronTeaTiming => 'Eisen und Tee';
+  @override
+  String get factLabelIronMultivitaminMeal =>
+      'Multivitamin mit Eisen und Mahlzeiten';
+  @override
+  String get factLabelIronCalciumSupplement => 'Eisen und Calcium';
+  @override
+  String get factLabelIronCalciumDaily => 'Eisen und tägliches Calcium';
+  @override
+  String get factLabelIronAlternateDay => 'Eisen täglich vs. jeden zweiten Tag';
+  @override
+  String get factLabelIronVitaminC => 'Eisen und Vitamin C';
+  @override
+  String get factLabelCalciumDoseLimit => 'Calcium Einzeldosis';
+  @override
+  String get factLabelCalciumCarbonateCitrateMeal =>
+      'Calciumcarbonat, -citrat und Mahlzeiten';
+  @override
+  String get factLabelCalciumMagnesium => 'Calcium und Magnesium';
+  @override
+  String get factLabelMagnesiumSplitDoses => 'Magnesium Einzeldosis';
+  @override
+  String get factLabelMagnesiumMeal => 'Magnesium und Mahlzeiten';
+  @override
+  String get factLabelZincMilk => 'Zink und Milch';
+  @override
+  String get factLabelZincIron => 'Zink und Eisen';
+  @override
+  String get factLabelZincCopper => 'Zink und Kupfer';
+  @override
+  String get factLabelSeleniumSeleniteVitaminC => 'Selen und Vitamin C';
+  @override
+  String get factLabelPotassiumSpironolactone => 'Kalium und Spironolacton';
+  @override
+  String get factLabelPotassiumMeal => 'Kalium und Mahlzeiten';
+  @override
+  String get factLabelOmega3FatForm => 'Omega-3 und Fett';
+  @override
+  String get factLabelOmega3Bleeding => 'Omega-3 und Blutungen';
+  @override
+  String get factLabelMultivitaminMealB12Folate =>
+      'Multivitamin und Mahlzeiten';
+  @override
+  String get factLabelLevothyroxineIron => 'Levothyroxin und Eisen';
+  @override
+  String get factLabelLevothyroxineCalcium => 'Levothyroxin und Calcium';
+  @override
+  String get factLabelLevothyroxineMagnesium => 'Levothyroxin und Magnesium';
+  @override
+  String get factLabelAntibioticsMinerals => 'Antibiotika und Mineralstoffe';
+  @override
+  String get factLabelAntibioticsIronMultivitamin =>
+      'Ciprofloxacin, Eisen und Multivitamine';
+  @override
+  String get factLabelTirzepatideOralMedicines =>
+      'Tirzepatid und geschluckte Medikamente';
+  @override
+  String get factLabelTirzepatideHalfLife => 'Tirzepatid Halbwertszeit';
+  @override
+  String get factLabelIgf1OralEstrogen => 'IGF-I und orales Östrogen';
+  @override
+  String get factLabelIgf1TransWomen => 'IGF-I und Östrogen';
+  @override
+  String get factLabelIgf1Patches => 'IGF-I und Östrogenpflaster';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1397,6 +1651,136 @@ extension on TranslationsDe {
       'sourceReview' => 'Übersichtsarbeit',
       'sourceReviewOf' => ({required Object who}) => 'Übersichtsarbeit, ${who}',
       'sourceStudy' => ({required Object who}) => 'Studie, ${who}',
+      'unitMicrogram' => 'µg',
+      'unitIu' => 'IE',
+      'unitPieces' => 'Stück',
+      'iuForm' => 'Form',
+      'iuFormVitaminD' => 'Cholecalciferol / Ergocalciferol (0,025 µg/IE)',
+      'iuFormVitaminARetinol' =>
+        'Retinol oder Beta-Carotin aus Präparat (0,3 µg/IE)',
+      'iuFormVitaminADietary' => 'Beta-Carotin aus Lebensmitteln (0,05 µg/IE)',
+      'iuFormVitaminENatural' => 'Natürlich, RRR-Alpha-Tocopherol (0,67 mg/IE)',
+      'iuFormVitaminESynthetic' =>
+        'Synthetisch, all-rac-Alpha-Tocopherol (0,45 mg/IE)',
+      'iuFormRequired' => 'Wähle eine Form zum Umrechnen von IE',
+      'mealTiming' => 'Zu Mahlzeiten',
+      'mealBefore' => 'Vor dem Essen',
+      'mealWith' => 'Zum Essen',
+      'mealAfter' => 'Nach dem Essen',
+      'mealIndependent' => 'Unabhängig vom Essen',
+      'justTaken' => 'Eben genommen',
+      'justTakenFor' => ({required Object name}) =>
+          '${name} als eben genommen eintragen',
+      'takenAt' => ({required Object name, required Object time}) =>
+          '${name} um ${time} genommen',
+      'undo' => 'Rückgängig',
+      'compounds' => 'Wirkstoffe',
+      'compoundsDescription' => 'Eigene Wirkstoffe und Kombi-Tabletten',
+      'chooseCompound' => 'Wirkstoff wählen',
+      'searchCompounds' => 'Wirkstoffe suchen',
+      'addCompound' => 'Wirkstoff hinzufügen',
+      'newCompound' => 'Neuer Wirkstoff',
+      'editCompound' => 'Wirkstoff bearbeiten',
+      'deleteCompound' => ({required Object name}) => '${name} löschen?',
+      'compoundInUse' =>
+        'Wird in einem Plan, einer Einnahme, einem Vorrat oder einer Tablette genutzt',
+      'compoundDuplicate' => 'Ein Wirkstoff mit diesem Namen existiert schon',
+      'compoundCategoryHormones' => 'Hormone',
+      'compoundCategoryVitamins' => 'Vitamine und Mineralstoffe',
+      'compoundCategoryMedicines' => 'Medikamente',
+      'compoundCategoryLibrary' => 'Bibliothek',
+      'compoundCategoryCustom' => 'Eigene Wirkstoffe',
+      'compoundSynonyms' => 'Synonyme',
+      'compoundSynonymsHint' => 'Mit Komma getrennt',
+      'compoundUnit' => 'Einheit',
+      'compoundParts' => 'Bestandteile',
+      'addPart' => 'Bestandteil hinzufügen',
+      'halfLife' => 'Halbwertszeit',
+      'unitHours' => 'Std.',
+      'noOwnCompounds' => 'Noch keine eigenen Wirkstoffe.',
+      'addByName' => ({required Object name}) => '„${name}“ hinzufügen',
+      'compoundVitaminD3' => 'Vitamin D3',
+      'compoundVitaminA' => 'Vitamin A',
+      'compoundBetaCarotene' => 'Beta-Carotin',
+      'compoundVitaminB1' => 'Vitamin B1',
+      'compoundVitaminB2' => 'Vitamin B2',
+      'compoundVitaminB3' => 'Vitamin B3',
+      'compoundBiotin' => 'Biotin',
+      'compoundFolate' => 'Folat',
+      'compoundVitaminB12' => 'Vitamin B12',
+      'compoundVitaminC' => 'Vitamin C',
+      'compoundVitaminE' => 'Vitamin E',
+      'compoundVitaminK1' => 'Vitamin K1',
+      'compoundVitaminK2' => 'Vitamin K2',
+      'compoundIron' => 'Eisen',
+      'compoundCalcium' => 'Calcium',
+      'compoundMagnesium' => 'Magnesium',
+      'compoundZinc' => 'Zink',
+      'compoundSelenium' => 'Selen',
+      'compoundPotassium' => 'Kalium',
+      'compoundOmega3' => 'Omega-3',
+      'compoundMultivitamin' => 'Multivitamin (A–Z)',
+      'compoundIsotretinoin' => 'Isotretinoin',
+      'compoundWarfarin' => 'Warfarin',
+      'compoundMetformin' => 'Metformin',
+      'compoundLevothyroxine' => 'Levothyroxin',
+      'compoundCiprofloxacin' => 'Ciprofloxacin',
+      'compoundDoxycycline' => 'Doxycyclin',
+      'factLabelVitaminD3FatPeak' => 'Vitamin D3 und Fett (Höchstwert)',
+      'factLabelVitaminD3Fat25OhD' => 'Vitamin D3 und Fett (25(OH)D)',
+      'factLabelVitaminD3Units' => 'Vitamin D3 Einheiten (IE / µg)',
+      'factLabelVitaminAUnits' => 'Vitamin A Einheiten (IE / µg)',
+      'factLabelBetaCaroteneFat' => 'Beta-Carotin und Fett',
+      'factLabelVitaminAIsotretinoin' => 'Vitamin A und Isotretinoin',
+      'factLabelVitaminB1DoseLimit' => 'Vitamin B1 Einzeldosis',
+      'factLabelVitaminB2DoseLimit' => 'Vitamin B2 Einzeldosis',
+      'factLabelVitaminB3Flushing' => 'Vitamin B3 und Mahlzeiten',
+      'factLabelVitaminB12DoseLimit' => 'Vitamin B12 Einzeldosis',
+      'factLabelVitaminB12Metformin' => 'Vitamin B12 und Metformin',
+      'factLabelBiotinLabTests' => 'Biotin und Labortests',
+      'factLabelBiotinEstradiolTestosterone' =>
+        'Biotin, Estradiol und Testosteron',
+      'factLabelFolateEmptyStomach' => 'Folat und Mahlzeiten',
+      'factLabelVitaminCDoseLimit' => 'Vitamin C Einzeldosis',
+      'factLabelVitaminEUnits' => 'Vitamin E Einheiten (IE / mg)',
+      'factLabelVitaminEFat' => 'Vitamin E und Fett',
+      'factLabelVitaminKFat' => 'Vitamin K und Fett',
+      'factLabelVitaminKWarfarin' => 'Vitamin K und Warfarin',
+      'factLabelIronCoffee' => 'Eisen und Kaffee',
+      'factLabelIronTeaTiming' => 'Eisen und Tee',
+      'factLabelIronMultivitaminMeal' =>
+        'Multivitamin mit Eisen und Mahlzeiten',
+      'factLabelIronCalciumSupplement' => 'Eisen und Calcium',
+      'factLabelIronCalciumDaily' => 'Eisen und tägliches Calcium',
+      'factLabelIronAlternateDay' => 'Eisen täglich vs. jeden zweiten Tag',
+      'factLabelIronVitaminC' => 'Eisen und Vitamin C',
+      'factLabelCalciumDoseLimit' => 'Calcium Einzeldosis',
+      'factLabelCalciumCarbonateCitrateMeal' =>
+        'Calciumcarbonat, -citrat und Mahlzeiten',
+      'factLabelCalciumMagnesium' => 'Calcium und Magnesium',
+      'factLabelMagnesiumSplitDoses' => 'Magnesium Einzeldosis',
+      'factLabelMagnesiumMeal' => 'Magnesium und Mahlzeiten',
+      'factLabelZincMilk' => 'Zink und Milch',
+      'factLabelZincIron' => 'Zink und Eisen',
+      'factLabelZincCopper' => 'Zink und Kupfer',
+      'factLabelSeleniumSeleniteVitaminC' => 'Selen und Vitamin C',
+      'factLabelPotassiumSpironolactone' => 'Kalium und Spironolacton',
+      'factLabelPotassiumMeal' => 'Kalium und Mahlzeiten',
+      'factLabelOmega3FatForm' => 'Omega-3 und Fett',
+      'factLabelOmega3Bleeding' => 'Omega-3 und Blutungen',
+      'factLabelMultivitaminMealB12Folate' => 'Multivitamin und Mahlzeiten',
+      'factLabelLevothyroxineIron' => 'Levothyroxin und Eisen',
+      'factLabelLevothyroxineCalcium' => 'Levothyroxin und Calcium',
+      'factLabelLevothyroxineMagnesium' => 'Levothyroxin und Magnesium',
+      'factLabelAntibioticsMinerals' => 'Antibiotika und Mineralstoffe',
+      'factLabelAntibioticsIronMultivitamin' =>
+        'Ciprofloxacin, Eisen und Multivitamine',
+      'factLabelTirzepatideOralMedicines' =>
+        'Tirzepatid und geschluckte Medikamente',
+      'factLabelTirzepatideHalfLife' => 'Tirzepatid Halbwertszeit',
+      'factLabelIgf1OralEstrogen' => 'IGF-I und orales Östrogen',
+      'factLabelIgf1TransWomen' => 'IGF-I und Östrogen',
+      'factLabelIgf1Patches' => 'IGF-I und Östrogenpflaster',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
             count,

@@ -7,20 +7,23 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/widgets/compound_picker_field.dart';
+import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/dosing_basis_field.dart';
 import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/delivery_form_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
-import 'package:mona/ui/widgets/dropdowns/molecule_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -44,6 +47,8 @@ class _NewMedicationItemSpecificsPageState
   late TextEditingController _totalAmountController;
   late TextEditingController _dosePerUnitController;
   Molecule? _molecule;
+  DoseUnit _displayUnit = DoseUnit.mg;
+  IuForm? _iuForm;
   AdministrationRoute? _administrationRoute;
   Ester? _ester;
   DeliveryForm? _deliveryForm;
@@ -76,12 +81,20 @@ class _NewMedicationItemSpecificsPageState
         : dosePerUnitFieldLabel(route, _deliveryForm);
   }
 
+  bool get _needsIuForm =>
+      _molecule != null &&
+      _dosingBasis == DosingBasis.mass &&
+      _displayUnit == DoseUnit.iu &&
+      _molecule!.storedDoseUnit() == DoseUnit.mg &&
+      _iuForm == null;
+
   bool get _isFormValid =>
       _totalAmountError == null &&
       _dosePerUnitError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
-      _esterError == null;
+      _esterError == null &&
+      !_needsIuForm;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -99,6 +112,8 @@ class _NewMedicationItemSpecificsPageState
     if (molecule != null) {
       setState(() {
         _molecule = molecule;
+        _displayUnit = molecule.displayDoseUnit();
+        _iuForm = molecule.displayIuForm();
         if (!_useEsterField) {
           _ester = null;
         }
@@ -161,15 +176,29 @@ class _NewMedicationItemSpecificsPageState
   }
 
   void _addItem() async {
+    final molecule = _molecule!;
+    if (_dosingBasis == DosingBasis.mass) {
+      await _preferencesService.setCompoundDisplayUnit(
+        molecule,
+        _displayUnit,
+        iuForm: _iuForm,
+      );
+    }
+    if (!mounted) return;
     final totalAmount = _totalAmountController.text.toDecimal;
-    final dosePerUnit = _dosePerUnitController.text.toDecimal;
+    final dosePerUnit = molecule.toStoredAmount(
+      _dosePerUnitController.text.toDecimal,
+      _dosingBasis,
+      unit: _displayUnit,
+      iuForm: _iuForm,
+    );
     final totalDose = dosePerUnit * totalAmount;
 
     final item = MedicationSupplyItem(
       name: widget.name,
       totalDose: totalDose,
       dosePerUnit: dosePerUnit,
-      molecule: _molecule!,
+      molecule: molecule,
       administrationRoute: _administrationRoute!,
       ester: _ester,
       deliveryForm: _deliveryForm,
@@ -209,9 +238,8 @@ class _NewMedicationItemSpecificsPageState
       saveChanges: _addItem,
       closeAll: _closeAll,
       fields: [
-        FormDropdownField<Molecule>(
+        CompoundPickerField(
           value: _molecule,
-          items: moleculeDropdownMenuItems(_preferencesService.allMolecules),
           onChanged: _onMoleculeChanged,
           label: t.molecule,
         ),
@@ -257,10 +285,21 @@ class _NewMedicationItemSpecificsPageState
                   _dosingBasis,
                   _administrationRoute!,
                   _deliveryForm,
+                  unit: _displayUnit,
+                  iuForm: _iuForm,
                 )
               : null,
           regexFormatter: RegexPatterns.floatNumber,
         ),
+        if (_molecule != null)
+          DoseUnitPicker(
+            molecule: _molecule!,
+            dosingBasis: _dosingBasis,
+            selectedUnit: _displayUnit,
+            selectedIuForm: _iuForm,
+            onUnitChanged: (unit) => setState(() => _displayUnit = unit),
+            onIuFormChanged: (form) => setState(() => _iuForm = form),
+          ),
         if (_molecule != null && _administrationRoute != null)
           DosingBasisField(
             molecule: _molecule!,

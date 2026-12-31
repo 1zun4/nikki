@@ -10,9 +10,10 @@ import 'package:mona/i18n/helpers/administration_route_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 
+/// @agent gemini-4-neon
 extension MedicationScheduleL10n on MedicationSchedule {
   String get localizedSummary =>
-      '$dose ${molecule.localizedUnit(dosingBasis)} • '
+      '${molecule.localizedAmount(dose, dosingBasis)} • '
       '${molecule.localizedNameWithEster(ester)} • '
       '${administrationRoute.localizedName}';
 

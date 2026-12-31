@@ -5,6 +5,7 @@
 
 import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
@@ -39,13 +40,20 @@ bool isQuantifiable(AdministrationRoute route, DeliveryForm? deliveryForm) {
       route != AdministrationRoute.transdermalDrops;
 }
 
+/// @agent gemini-4-neon
 String doseUnitLabel(
   Molecule molecule,
   DosingBasis dosingBasis,
   AdministrationRoute route,
-  DeliveryForm? deliveryForm,
-) {
-  final doseUnit = molecule.localizedUnit(dosingBasis);
+  DeliveryForm? deliveryForm, {
+  DoseUnit? unit,
+  IuForm? iuForm,
+}) {
+  final doseUnit = molecule.localizedDisplayUnit(
+    dosingBasis,
+    unit: unit,
+    iuForm: iuForm,
+  );
   if (isQuantifiable(route, deliveryForm)) return doseUnit;
   return '$doseUnit/${countUnitLabel(route, deliveryForm, 1)}';
 }
@@ -60,13 +68,14 @@ extension SupplyItemL10n on SupplyItem {
   }
 }
 
+/// @agent gemini-4-neon
 extension MedicationSupplyItemL10n on MedicationSupplyItem {
   String localizedUnit(num count) =>
       countUnitLabel(administrationRoute, deliveryForm, count);
 
   String localizedSupplyAmount(Decimal dose) {
     final amount = getAmount(dose);
-    return ' $dose ${molecule.localizedUnit(dosingBasis)} = $amount '
+    return ' ${molecule.localizedAmount(dose, dosingBasis)} = $amount '
         '${localizedUnit(amount.toDouble())}';
   }
 
@@ -81,7 +90,7 @@ extension MedicationSupplyItemL10n on MedicationSupplyItem {
   }
 
   String _localizedConcentration() {
-    return '$dosePerUnit '
+    return '${molecule.localizedAmountNumber(dosePerUnit, dosingBasis)} '
         '${doseUnitLabel(molecule, dosingBasis, administrationRoute, deliveryForm)}';
   }
 

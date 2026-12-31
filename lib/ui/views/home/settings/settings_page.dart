@@ -16,6 +16,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/update_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/application_sites_page.dart';
+import 'package:mona/ui/views/home/settings/compounds/compounds_page.dart';
 import 'package:mona/ui/views/home/settings/data/data_management.dart';
 import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/views/home/settings/language_page.dart';
@@ -222,6 +223,16 @@ class _SettingsPageState extends State<SettingsPage>
                 value: preferencesService.calibrationEnabled,
                 onChanged: (value) =>
                     preferencesService.setCalibrationEnabled(value),
+              ),
+              TappableListTile(
+                key: const ValueKey('settingsCompoundsTile'),
+                title: t.compounds,
+                subtitle: t.compoundsDescription,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (context) => const CompoundsPage()));
+                },
               ),
               TappableListTile(
                 key: const ValueKey('settingsFactsTile'),

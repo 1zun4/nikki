@@ -141,11 +141,14 @@ class _EditIntakePageState extends State<EditIntakePage> {
   }
 
   void _onTakenDoseChanged() {
-    final takenDose = _takenDoseController.text.toDecimalOrNull;
+    final entered = _takenDoseController.text.toDecimalOrNull;
 
-    if (takenDose != null) {
+    if (entered != null) {
       setState(() {
-        _takenDose = takenDose;
+        _takenDose = widget.intake.molecule.toStoredAmount(
+          entered,
+          widget.intake.dosingBasis,
+        );
       });
     } else {
       setState(() {});
@@ -192,7 +195,12 @@ class _EditIntakePageState extends State<EditIntakePage> {
     _wastedAmount = widget.intake.wastedAmount ?? Decimal.zero;
     _deadSpace = widget.intake.deadSpace;
     _injectionType = widget.intake.injectionType;
-    _takenDoseController = TextEditingController(text: _takenDose.toString());
+    _takenDoseController = TextEditingController(
+      text: widget.intake.molecule.localizedAmountNumber(
+        _takenDose,
+        widget.intake.dosingBasis,
+      ),
+    );
     _notesController = TextEditingController(text: widget.intake.notes ?? '');
   }
 
@@ -270,7 +278,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
               onChanged: _onTakenDoseChanged,
               inputType: TextInputType.numberWithOptions(decimal: true),
               suffixText: widget.intake.molecule
-                  .localizedUnit(widget.intake.dosingBasis),
+                  .localizedDisplayUnit(widget.intake.dosingBasis),
               errorText: _takenDoseError,
               regexFormatter: RegexPatterns.floatNumber,
             ),

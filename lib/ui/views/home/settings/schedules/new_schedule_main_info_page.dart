@@ -6,6 +6,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -15,10 +16,11 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_scheduling_page.dart';
+import 'package:mona/ui/widgets/compound_picker_field.dart';
+import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/dosing_basis_field.dart';
 import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
-import 'package:mona/ui/widgets/dropdowns/molecule_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -40,6 +42,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
   Molecule? _molecule;
+  DoseUnit _displayUnit = DoseUnit.mg;
+  IuForm? _iuForm;
   AdministrationRoute? _administrationRoute;
   Ester? _ester;
   DosingBasis _dosingBasis = DosingBasis.mass;
@@ -62,13 +66,21 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   String? get _startDateError =>
       MedicationSchedule.validateStartDate(_startDate);
 
+  bool get _needsIuForm =>
+      _molecule != null &&
+      _dosingBasis == DosingBasis.mass &&
+      _displayUnit == DoseUnit.iu &&
+      _molecule!.storedDoseUnit() == DoseUnit.mg &&
+      _iuForm == null;
+
   bool get _isFormValid =>
       _nameError == null &&
       _doseError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
       _esterError == null &&
-      _startDateError == null;
+      _startDateError == null &&
+      !_needsIuForm;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -86,6 +98,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
     if (molecule != null) {
       setState(() {
         _molecule = molecule;
+        _displayUnit = molecule.displayDoseUnit();
+        _iuForm = molecule.displayIuForm();
         if (!_useEsterField) {
           _ester = null;
         }
@@ -130,16 +144,30 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
     setState(() {});
   }
 
-  void _next() {
+  Future<void> _next() async {
     final name = _nameController.text;
-    final Decimal dose = _doseController.text.toDecimal;
+    final molecule = _molecule!;
+    if (_dosingBasis == DosingBasis.mass) {
+      await _preferencesService.setCompoundDisplayUnit(
+        molecule,
+        _displayUnit,
+        iuForm: _iuForm,
+      );
+    }
+    if (!mounted) return;
+    final Decimal dose = molecule.toStoredAmount(
+      _doseController.text.toDecimal,
+      _dosingBasis,
+      unit: _displayUnit,
+      iuForm: _iuForm,
+    );
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => NewScheduleSchedulingPage(
           name: name,
           dose: dose,
-          molecule: _molecule!,
+          molecule: molecule,
           administrationRoute: _administrationRoute!,
           ester: _ester,
           startDate: _startDate,
@@ -185,9 +213,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           inputType: TextInputType.text,
         ),
         FormSpacer(),
-        FormDropdownField<Molecule>(
+        CompoundPickerField(
           value: _molecule,
-          items: moleculeDropdownMenuItems(_preferencesService.allMolecules),
           onChanged: _onMoleculeChanged,
           label: t.molecule,
         ),
@@ -208,11 +235,24 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           controller: _doseController,
           label: t.amount,
           fieldKey: const ValueKey('newScheduleAmount'),
-          suffixText: _molecule?.localizedUnit(_dosingBasis),
+          suffixText: _molecule == null
+              ? null
+              : _dosingBasis == DosingBasis.releaseRate
+                  ? _molecule!.localizedUnit(_dosingBasis)
+                  : _displayUnit.localizedName,
           onChanged: _refresh,
           inputType: TextInputType.numberWithOptions(decimal: true),
           regexFormatter: RegexPatterns.floatNumber,
         ),
+        if (_molecule != null)
+          DoseUnitPicker(
+            molecule: _molecule!,
+            dosingBasis: _dosingBasis,
+            selectedUnit: _displayUnit,
+            selectedIuForm: _iuForm,
+            onUnitChanged: (unit) => setState(() => _displayUnit = unit),
+            onIuFormChanged: (form) => setState(() => _iuForm = form),
+          ),
         if (_molecule != null && _administrationRoute != null)
           DosingBasisField(
             molecule: _molecule!,

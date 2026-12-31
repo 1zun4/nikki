@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -46,8 +47,10 @@ class NotificationService {
       _notificationsPlugin.resolvePlatformSpecificImplementation<
           IOSFlutterLocalNotificationsPlugin>();
 
-  Future<void> initialize(
-      {void Function(NotificationPayload tap)? onTap}) async {
+  Future<void> initialize({
+    void Function(NotificationPayload tap)? onTap,
+    void Function(NotificationPayload tap)? onJustTaken,
+  }) async {
     if (_initialized) return;
 
     tzdata.initializeTimeZones();
@@ -72,8 +75,17 @@ class NotificationService {
       onDidReceiveNotificationResponse: (response) {
         final payload =
             _decodePayload(response.payload, notificationId: response.id);
-        if (payload != null) onTap?.call(payload);
+        if (payload == null) return;
+        if (response.notificationResponseType ==
+                NotificationResponseType.selectedNotificationAction &&
+            response.actionId == justTakenActionId) {
+          onJustTaken?.call(payload);
+        } else {
+          onTap?.call(payload);
+        }
       },
+      onDidReceiveBackgroundNotificationResponse:
+          onBackgroundNotificationResponse,
     );
 
     _initialized = true;
@@ -122,14 +134,29 @@ class NotificationService {
 
   Future<void> cancel(int id) => _notificationsPlugin.cancel(id: id);
 
-  NotificationDetails _notificationDetails() {
-    return const NotificationDetails(
+  NotificationDetails _notificationDetails({
+    bool showJustTakenAction = false,
+    String? justTakenLabel,
+  }) {
+    return NotificationDetails(
       android: AndroidNotificationDetails(
-          'medication_intakes', 'Medication Intakes',
-          channelDescription: 'Notifications for medication intakes',
-          importance: Importance.max,
-          priority: Priority.max),
-      iOS: DarwinNotificationDetails(
+        'medication_intakes',
+        'Medication Intakes',
+        channelDescription: 'Notifications for medication intakes',
+        importance: Importance.max,
+        priority: Priority.max,
+        actions: showJustTakenAction
+            ? [
+                AndroidNotificationAction(
+                  justTakenActionId,
+                  justTakenLabel ?? 'Just taken',
+                  cancelNotification: true,
+                  showsUserInterface: false,
+                ),
+              ]
+            : null,
+      ),
+      iOS: const DarwinNotificationDetails(
         interruptionLevel: InterruptionLevel.timeSensitive,
         presentAlert: true,
         presentBadge: true,
@@ -208,6 +235,8 @@ class NotificationService {
     required String title,
     required String body,
     required DateTime scheduledTime,
+    bool showJustTakenAction = false,
+    String? justTakenLabel,
   }) async {
     final payload = _encodePayload(
       scheduleId: scheduleId,
@@ -226,7 +255,10 @@ class NotificationService {
       title: title,
       body: body,
       scheduledDate: dateTime,
-      notificationDetails: _notificationDetails(),
+      notificationDetails: _notificationDetails(
+        showJustTakenAction: showJustTakenAction,
+        justTakenLabel: justTakenLabel,
+      ),
       androidScheduleMode: await scheduleMode(),
       payload: payload,
     );

@@ -31,8 +31,9 @@ class IntakesPage extends StatelessWidget {
 
     return Consumer<MedicationIntakeProvider>(
       builder: (context, medicationIntakeProvider, child) {
+        final hrtIntakes = medicationIntakeProvider.hrtTakenIntakes;
         final firstDate = preferencesService.hrtStartDate ??
-            medicationIntakeProvider.firstTakenLocalDate;
+            medicationIntakeProvider.firstHrtTakenLocalDate;
         final intakes = medicationIntakeProvider.takenIntakesSortedDesc;
 
         return MainPageWrapper(
@@ -48,7 +49,7 @@ class IntakesPage extends StatelessWidget {
                     enabled: preferencesService.hrtCounterEnabled,
                     duration:
                         firstDate == null ? null : hrtDurationSince(firstDate),
-                    intakeCount: medicationIntakeProvider.takenIntakes.length,
+                    intakeCount: hrtIntakes.length,
                   ),
                 ),
               ),

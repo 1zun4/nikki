@@ -60,7 +60,7 @@ class ChooseScheduleTile extends StatelessWidget {
     final theme = Theme.of(context);
 
     final String subtitle =
-        "${schedule.dose} ${schedule.molecule.localizedUnit(schedule.dosingBasis)} • "
+        "${schedule.molecule.localizedAmount(schedule.dose, schedule.dosingBasis)} • "
         "${schedule.molecule.localizedNameWithEster(schedule.ester)} • "
         "${schedule.administrationRoute.localizedName}";
 

@@ -6,22 +6,29 @@ import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_scheduling_page.dart';
+import 'package:mona/ui/widgets/collapsible_facts_card.dart';
+import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
+import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/dosing_basis_field.dart';
 import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
-import 'package:mona/ui/widgets/dropdowns/molecule_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -46,6 +53,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
   late Molecule _molecule;
+  late DoseUnit _displayUnit;
+  IuForm? _iuForm;
   late AdministrationRoute _administrationRoute;
   late Ester? _ester;
   late DosingBasis _dosingBasis;
@@ -68,13 +77,20 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     return validator(_ester);
   }
 
+  bool get _needsIuForm =>
+      _dosingBasis == DosingBasis.mass &&
+      _displayUnit == DoseUnit.iu &&
+      _molecule.storedDoseUnit() == DoseUnit.mg &&
+      _iuForm == null;
+
   bool get _isFormValid =>
       _nameError == null &&
       _doseError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
       _esterError == null &&
-      _startDateError == null;
+      _startDateError == null &&
+      !_needsIuForm;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -87,6 +103,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     if (molecule != null) {
       setState(() {
         _molecule = molecule;
+        _displayUnit = molecule.displayDoseUnit();
+        _iuForm = molecule.displayIuForm();
 
         if (!_useEsterField) {
           _ester = null;
@@ -133,7 +151,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   void _refresh() => setState(() {});
 
-  void _saveSchedule() {
+  Future<void> _saveSchedule() async {
     if (!_isFormValid) return;
     if (!mounted) return;
 
@@ -141,9 +159,23 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         _medicationScheduleProvider.getScheduleById(widget.schedule.id) ??
             widget.schedule;
     final dosingBasis = _supportsReleaseRate ? _dosingBasis : DosingBasis.mass;
+    if (dosingBasis == DosingBasis.mass) {
+      await _preferencesService.setCompoundDisplayUnit(
+        _molecule,
+        _displayUnit,
+        iuForm: _iuForm,
+      );
+    }
+    if (!mounted) return;
+    final storedDose = _molecule.toStoredAmount(
+      _doseController.text.toDecimal,
+      dosingBasis,
+      unit: _displayUnit,
+      iuForm: _iuForm,
+    );
     final updatedSchedule = originalSchedule.copyWith(
       name: _nameController.text,
-      dose: _doseController.text.toDecimal,
+      dose: storedDose,
       molecule: _molecule,
       administrationRoute: _administrationRoute,
       ester: _useEsterField ? _ester : null,
@@ -174,14 +206,22 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         Provider.of<MedicationScheduleProvider>(context, listen: false);
     _preferencesService =
         Provider.of<PreferencesService>(context, listen: false);
-    _nameController = TextEditingController(text: widget.schedule.name);
-    _doseController =
-        TextEditingController(text: widget.schedule.dose.toString());
     _molecule = widget.schedule.molecule;
+    _displayUnit = _molecule.displayDoseUnit();
+    _iuForm = _molecule.displayIuForm();
     _administrationRoute = widget.schedule.administrationRoute;
     _ester = widget.schedule.ester;
     _dosingBasis = widget.schedule.dosingBasis;
     _startDate = widget.schedule.startDate;
+    _nameController = TextEditingController(text: widget.schedule.name);
+    _doseController = TextEditingController(
+      text: _molecule.localizedAmountNumber(
+        widget.schedule.dose,
+        _dosingBasis,
+        unit: _displayUnit,
+        iuForm: _iuForm,
+      ),
+    );
   }
 
   @override
@@ -193,10 +233,30 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   @override
   Widget build(BuildContext context) {
-    final currentSchedule = context
-            .watch<MedicationScheduleProvider>()
-            .getScheduleById(widget.schedule.id) ??
-        widget.schedule;
+    final scheduleProvider = context.watch<MedicationScheduleProvider>();
+    final currentSchedule =
+        scheduleProvider.getScheduleById(widget.schedule.id) ?? widget.schedule;
+    final preferences = context.watch<PreferencesService>();
+    final mealTiming = context
+        .watchOrNull<ScheduleStateProvider>()
+        ?.mealTimingOf(currentSchedule.id);
+    final factProvider = context.watchOrNull<FactProvider>();
+    final thisCompounds =
+        scheduleCompoundsOf(_molecule, preferences.compoundFor);
+    final activeCompounds = {
+      for (final s in scheduleProvider.schedules)
+        if (s.id != currentSchedule.id)
+          ...scheduleCompoundsOf(s.molecule, preferences.compoundFor),
+      ...thisCompounds,
+    };
+    final scheduleFacts = factProvider == null
+        ? const []
+        : factsForSchedule(
+            allFacts: factProvider.allFacts,
+            scheduleCompounds: thisCompounds,
+            allActiveCompounds: activeCompounds,
+            route: _administrationRoute,
+          );
 
     return ModelForm(
       title: t.editSchedule,
@@ -216,9 +276,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           errorText: _nameError,
         ),
         FormSpacer(),
-        FormDropdownField<Molecule>(
+        CompoundPickerField(
           value: _molecule,
-          items: moleculeDropdownMenuItems(_preferencesService.allMolecules),
           onChanged: _onMoleculeChanged,
           label: t.molecule,
         ),
@@ -240,9 +299,19 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           label: t.amount,
           onChanged: _refresh,
           inputType: TextInputType.numberWithOptions(decimal: true),
-          suffixText: _molecule.localizedUnit(_dosingBasis),
+          suffixText: _dosingBasis == DosingBasis.releaseRate
+              ? _molecule.localizedUnit(_dosingBasis)
+              : _displayUnit.localizedName,
           errorText: _doseError,
           regexFormatter: RegexPatterns.floatNumber,
+        ),
+        DoseUnitPicker(
+          molecule: _molecule,
+          dosingBasis: _dosingBasis,
+          selectedUnit: _displayUnit,
+          selectedIuForm: _iuForm,
+          onUnitChanged: (unit) => setState(() => _displayUnit = unit),
+          onIuFormChanged: (form) => setState(() => _iuForm = form),
         ),
         DosingBasisField(
           molecule: _molecule,
@@ -265,7 +334,10 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             TappableListTile(
               key: const ValueKey('editScheduleSchedulingTile'),
               title: t.scheduling,
-              subtitle: currentSchedule.localizedFrequency,
+              subtitle: [
+                currentSchedule.localizedFrequency,
+                if (mealTiming != null) mealTiming.localizedName,
+              ].join(' • '),
               leading: Icon(Symbols.event_repeat_rounded),
               trailing: Icon(Symbols.chevron_right_rounded),
               onTap: () {
@@ -278,6 +350,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             ),
           ],
         ),
+        if (scheduleFacts.isNotEmpty)
+          CollapsibleFactsCard(facts: scheduleFacts.cast()),
       ],
     );
   }

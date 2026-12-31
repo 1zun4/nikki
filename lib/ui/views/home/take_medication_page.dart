@@ -134,12 +134,17 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   }
 
   void _onTakenDoseChanged() {
-    final takenDose = _takenDoseController.text.toDecimalOrNull;
+    final entered = _takenDoseController.text.toDecimalOrNull;
 
-    if (takenDose != null) {
+    if (entered != null) {
       setState(() {
-        _takenDose = takenDose;
+        _takenDose = widget.schedule.molecule.toStoredAmount(
+          entered,
+          widget.schedule.dosingBasis,
+        );
       });
+    } else {
+      setState(() {});
     }
   }
 
@@ -177,8 +182,12 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     _takenDate = clock.now();
     _takenDose = widget.schedule.dose;
     _wastedAmount = Decimal.zero;
-    _takenDoseController =
-        TextEditingController(text: widget.schedule.dose.toString());
+    _takenDoseController = TextEditingController(
+      text: widget.schedule.molecule.localizedAmountNumber(
+        widget.schedule.dose,
+        widget.schedule.dosingBasis,
+      ),
+    );
     _notesController = TextEditingController();
   }
 
@@ -269,7 +278,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 onChanged: _onTakenDoseChanged,
                 inputType: TextInputType.numberWithOptions(decimal: true),
                 suffixText: widget.schedule.molecule
-                    .localizedUnit(widget.schedule.dosingBasis),
+                    .localizedDisplayUnit(widget.schedule.dosingBasis),
                 errorText: _takenDoseError,
                 regexFormatter: RegexPatterns.floatNumber),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)

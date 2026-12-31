@@ -6,12 +6,19 @@ import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/meal_timing_picker.dart';
 import 'package:mona/ui/widgets/scheduling_type_picker.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/time_list_card.dart';
@@ -41,6 +48,7 @@ class _EditScheduleSchedulingPageState
   bool _dailyNotify = true;
   bool _anchorToLastIntake = false;
   final List<int> _weeklyDays = [];
+  MealTiming? _mealTiming;
 
   late MedicationScheduleProvider _medicationScheduleProvider;
 
@@ -111,7 +119,7 @@ class _EditScheduleSchedulingPageState
     });
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_isFormValid) return;
     if (!mounted) return;
 
@@ -145,7 +153,13 @@ class _EditScheduleSchedulingPageState
       scheduling: scheduling,
     );
 
-    _medicationScheduleProvider.updateSchedule(updatedSchedule);
+    final scheduleStateProvider = context.readOrNull<ScheduleStateProvider>();
+    await _medicationScheduleProvider.updateSchedule(updatedSchedule);
+    if (scheduleStateProvider != null) {
+      await scheduleStateProvider.setMealTiming(
+          widget.schedule.id, _mealTiming);
+    }
+    if (!mounted) return;
     Navigator.pop(context);
   }
 
@@ -154,6 +168,9 @@ class _EditScheduleSchedulingPageState
     super.initState();
     _medicationScheduleProvider =
         Provider.of<MedicationScheduleProvider>(context, listen: false);
+    _mealTiming = context
+        .readOrNull<ScheduleStateProvider>()
+        ?.mealTimingOf(widget.schedule.id);
 
     _intervalDaysController = TextEditingController();
     _monthlyDayController = TextEditingController();
@@ -201,6 +218,25 @@ class _EditScheduleSchedulingPageState
 
   @override
   Widget build(BuildContext context) {
+    final factProvider = context.watchOrNull<FactProvider>();
+    final scheduleProvider = context.watch<MedicationScheduleProvider>();
+    final preferences = context.watch<PreferencesService>();
+    final thisCompounds =
+        scheduleCompoundsOf(widget.schedule.molecule, preferences.compoundFor);
+    final activeCompounds = {
+      for (final s in scheduleProvider.schedules)
+        ...scheduleCompoundsOf(s.molecule, preferences.compoundFor),
+      ...thisCompounds,
+    };
+    final scheduleFacts = factProvider == null
+        ? const []
+        : factsForSchedule(
+            allFacts: factProvider.allFacts,
+            scheduleCompounds: thisCompounds,
+            allActiveCompounds: activeCompounds,
+            route: widget.schedule.administrationRoute,
+          );
+
     return ModelForm(
       title: widget.schedule.name,
       submitButtonLabel: t.save,
@@ -219,6 +255,12 @@ class _EditScheduleSchedulingPageState
           SchedulingType.monthly => _monthlySpecifics(),
           SchedulingType.asNeeded => [],
         },
+        MealTimingPicker(
+          value: _mealTiming,
+          onChanged: (timing) => setState(() => _mealTiming = timing),
+        ),
+        if (scheduleFacts.isNotEmpty)
+          CollapsibleFactsCard(facts: scheduleFacts.cast()),
       ],
     );
   }

@@ -5,6 +5,8 @@ const Map<String, List<String>> nikkiSteps = {
   'settings': [_createSettings],
   'imported rows': [_createImportedRows],
   'supply adjustments': [_createSupplyAdjustments],
+  'compounds': [_createCompounds],
+  'schedule states': [_createScheduleStates],
 };
 
 const _createPeople = '''
@@ -60,6 +62,31 @@ const _createSupplyAdjustments = '''
       reason TEXT NOT NULL,
       dateTime TEXT NOT NULL,
       FOREIGN KEY (supplyItemId) REFERENCES supply_items(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createCompounds = '''
+    CREATE TABLE nikki_compounds(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      normalizedName TEXT NOT NULL UNIQUE,
+      synonyms TEXT NOT NULL,
+      unit TEXT NOT NULL,
+      displayUnit TEXT,
+      iuForm TEXT,
+      parts TEXT NOT NULL,
+      halfLifeHours TEXT,
+      halfLifeFactId TEXT,
+      notes TEXT,
+      rateUnit TEXT
+    )
+    ''';
+
+const _createScheduleStates = '''
+    CREATE TABLE nikki_schedule_states(
+      id INTEGER PRIMARY KEY,
+      mealTiming TEXT,
+      FOREIGN KEY (id) REFERENCES medication_schedules(id) ON DELETE CASCADE
     )
     ''';
 

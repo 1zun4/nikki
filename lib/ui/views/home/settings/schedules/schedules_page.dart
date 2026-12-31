@@ -5,9 +5,13 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
+import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
@@ -19,6 +23,8 @@ import 'new_schedule_main_info_page.dart';
 class SchedulesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    context.watch<PreferencesService>();
+    final scheduleStates = context.watchOrNull<ScheduleStateProvider>();
     final medicationScheduleProvider =
         context.watch<MedicationScheduleProvider>();
 
@@ -56,7 +62,12 @@ class SchedulesPage extends StatelessWidget {
                 for (final schedule in medicationScheduleProvider.schedules)
                   TappableListTile(
                     title: schedule.name,
-                    subtitle: schedule.localizedSummaryWithFrequency,
+                    subtitle: [
+                      schedule.localizedSummaryWithFrequency,
+                      if (scheduleStates?.mealTimingOf(schedule.id)
+                          case final timing?)
+                        timing.localizedName,
+                    ].join(' • '),
                     leading: CircleAvatar(
                       child: Icon(
                         schedule.administrationRoute.icon,
