@@ -184,12 +184,18 @@ class _WeightGraphTile extends StatelessWidget {
                   color: colorScheme.onSurface),
               const SizedBox(width: 8),
               Expanded(
-                child:
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  children: [
                     Text(t.bodyTrendWeight, style: theme.textTheme.titleMedium),
-              ),
-              Text(
-                trend.date.format(DateFormat.MMMd(locale)),
-                style: theme.textTheme.bodyMedium,
+                    Text(
+                      trend.date.format(DateFormat.MMMd(locale)),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(width: 8),
               Icon(Symbols.chevron_right_rounded, color: colorScheme.onSurface),

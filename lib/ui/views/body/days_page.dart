@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/diary_days.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/measurement.dart';
@@ -13,8 +12,8 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/day_page.dart';
 import 'package:mona/ui/views/body/reports.dart';
+import 'package:mona/ui/views/body/titled_card.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
-import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
@@ -126,14 +125,13 @@ class _DaysPageState extends State<DaysPage> {
                   itemBuilder: (context, index) {
                     final day = days[index];
                     final details = _details(day, unit, locale);
-                    return TappableListTile(
+                    return ValueTile(
                       key: ValueKey(day.date.value),
                       title: day.date.format(dateFormat),
-                      subtitle: details.isEmpty ? null : details,
-                      trailing: day.food?.energyKcal == null
-                          ? const Icon(Symbols.chevron_right_rounded)
-                          : Text(formatKcal(day.food!.energyKcal!, locale),
-                              style: theme.textTheme.titleSmall),
+                      subtitle: details,
+                      value: day.food?.energyKcal == null
+                          ? null
+                          : formatKcal(day.food!.energyKcal!, locale),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                             builder: (_) => DayPage(day.date)),

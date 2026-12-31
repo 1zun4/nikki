@@ -10,8 +10,8 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/day_page.dart';
 import 'package:mona/ui/views/body/reports.dart';
+import 'package:mona/ui/views/body/titled_card.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
-import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent claude-opus-5-6
 class FoodsPage extends StatefulWidget {
@@ -74,15 +74,15 @@ class _FoodsPageState extends State<FoodsPage> {
                         itemCount: found.length,
                         itemBuilder: (context, index) {
                           final food = found[index];
-                          return TappableListTile(
+                          return ValueTile(
                             title: food.name,
                             subtitle: [
                               if (food.producer case final producer?) producer,
                               t.timesEaten(count: food.meals.length),
                             ].join(' · '),
-                            trailing: food.energyKcal == null
+                            value: food.energyKcal == null
                                 ? null
-                                : Text(formatKcal(food.energyKcal!, locale)),
+                                : formatKcal(food.energyKcal!, locale),
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                   builder: (_) => FoodPage(food)),
@@ -146,16 +146,16 @@ class FoodPage extends StatelessWidget {
                   itemCount: meals.length,
                   itemBuilder: (context, index) {
                     final meal = meals[index];
-                    return TappableListTile(
+                    return ValueTile(
                       title: meal.date.format(dateFormat),
                       subtitle: [
                         Daytime.parse(meal.daytime).localizedName,
                         if (meal.localizedAmount(locale) case final amount?)
                           amount,
                       ].join(' · '),
-                      trailing: meal.energyKcal == null
+                      value: meal.energyKcal == null
                           ? null
-                          : Text(formatKcal(meal.energyKcal!, locale)),
+                          : formatKcal(meal.energyKcal!, locale),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                             builder: (_) => DayPage(meal.date)),

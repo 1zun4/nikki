@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent claude-opus-5-6
 class TitledCard extends StatelessWidget {
@@ -90,6 +91,44 @@ class ValueRow extends StatelessWidget {
           Text(value, style: style ?? textTheme.titleSmall),
         ],
       ),
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+class ValueTile extends StatelessWidget {
+  final IconData? icon;
+  final String title;
+  final String? subtitle;
+  final String? value;
+  final VoidCallback? onTap;
+
+  const ValueTile({
+    super.key,
+    this.icon,
+    required this.title,
+    this.subtitle,
+    this.value,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = this.icon;
+    final value = this.value;
+    final isBelow = MediaQuery.textScalerOf(context).scale(10) > 14;
+    final details = [
+      if (isBelow && value != null) value,
+      if (subtitle case final subtitle? when subtitle.isNotEmpty) subtitle,
+    ];
+    return TappableListTile(
+      leading: icon == null ? null : Icon(icon),
+      title: title,
+      subtitle: details.isEmpty ? null : details.join('\n'),
+      trailing: isBelow || value == null
+          ? null
+          : Text(value, style: Theme.of(context).textTheme.titleSmall),
+      onTap: onTap,
     );
   }
 }

@@ -194,6 +194,10 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
+  String summaryText(WidgetTester tester) => tester
+      .widget<SelectableText>(find.byKey(const ValueKey('summaryText')))
+      .data!;
+
   const section = Scaffold(
     body: SingleChildScrollView(child: BodyFoodSection()),
   );
@@ -382,19 +386,23 @@ void main() {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60);
     await show(tester, const SummaryPage());
-    String text() => tester
-        .widget<SelectableText>(find.byKey(const ValueKey('summaryText')))
-        .data!;
-    expect(text(), contains('Average of 27 logged days'));
-    expect(text(), contains('Breakfast 22 %, Lunch 44 %'));
-    expect(text(), contains('Expenditure: '));
-    expect(text(), isNot(contains('null')));
-    expect(text(), isNot(contains('Estradiol')));
+    final text = summaryText(tester);
+    expect(text, contains('Average of 27 logged days'));
+    expect(text, contains('Breakfast 22 %, Lunch 44 %'));
+    expect(text, contains('Expenditure: '));
+    expect(text, contains('Body fat'));
+    expect(text, isNot(contains('null')));
+    expect(text, isNot(contains('Estradiol')));
+  });
 
+  testWidgets('the summary leaves out what is missing', (tester) async {
+    useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60, hasBodyFat: false);
     await show(tester, const SummaryPage());
-    expect(text(), isNot(contains('Expenditure')));
-    expect(text(), isNot(contains('Body fat')));
+    final text = summaryText(tester);
+    expect(text, contains('Average of 27 logged days'));
+    expect(text, isNot(contains('Expenditure')));
+    expect(text, isNot(contains('Body fat')));
   });
 
   testWidgets('a value can be followed over time', (tester) async {

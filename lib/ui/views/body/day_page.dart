@@ -178,16 +178,15 @@ class _MealCard extends StatelessWidget {
           ),
         ),
         for (final meal in meals)
-          TappableListTile(
+          ValueTile(
             title: meal.name ?? t.unnamedFood,
             subtitle: [
               if (meal.localizedAmount(locale) case final amount?) amount,
               if (meal.producer case final producer?) producer,
             ].join(' · '),
-            trailing: meal.energyKcal == null
+            value: meal.energyKcal == null
                 ? null
-                : Text(formatKcal(meal.energyKcal!, locale),
-                    style: theme.textTheme.bodyMedium),
+                : formatKcal(meal.energyKcal!, locale),
           ),
       ],
     );
@@ -208,11 +207,10 @@ class _FurtherNutrients extends StatelessWidget {
       for (final MapEntry(key: nutrient, value: name)
           in furtherNutrients.entries)
         if (sumOf(meals, nutrient) case (:final value?, :final without))
-          TappableListTile(
+          ValueTile(
             title: name,
             subtitle: without == 0 ? null : t.foodWithoutValue(count: without),
-            trailing: Text('${formatDecimal(value, locale)} g',
-                style: theme.textTheme.titleSmall),
+            value: '${formatDecimal(value, locale)} g',
           ),
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
@@ -237,10 +235,10 @@ class _BodyValues extends StatelessWidget {
     final locale = context.intlLanguageTag;
     final (weightUnit, lengthUnit) =
         context.select((PreferencesService p) => (p.weightUnit, p.lengthUnit));
-    Widget row(IconData icon, String name, String value) => TappableListTile(
-          leading: Icon(icon),
+    Widget row(IconData icon, String name, String value) => ValueTile(
+          icon: icon,
           title: name,
-          trailing: Text(value, style: theme.textTheme.titleMedium),
+          value: value,
         );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

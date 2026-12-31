@@ -14,7 +14,6 @@ import 'package:mona/ui/views/body/chart.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/titled_card.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
-import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
@@ -42,13 +41,10 @@ class FoodWeekTile extends StatelessWidget {
     final locale = context.intlLanguageTag;
     final unit = context.select((PreferencesService p) => p.weightUnit);
     final energy = week.averages[MeasurementKind.energy];
-    return TappableListTile(
+    return ValueTile(
       title: formatPeriod(week.monday, week.sunday, locale),
       subtitle: details(week, unit, locale),
-      trailing: energy == null
-          ? null
-          : Text(formatKcal(energy, locale),
-              style: Theme.of(context).textTheme.titleSmall),
+      value: energy == null ? null : formatKcal(energy, locale),
     );
   }
 }
