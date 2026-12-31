@@ -10,7 +10,6 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
-import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
@@ -739,7 +738,6 @@ void main() {
     late MedicationScheduleProvider schedules;
     late DailyBackup daily;
     await tester.runAsync(() async {
-      FlutterSecureStorage.setMockInitialValues({});
       schedules = (await db.providers(prefs)).schedules;
       daily = DailyBackup(BackupService(prefs));
     });
@@ -750,7 +748,6 @@ void main() {
         ChangeNotifierProvider<MedicationScheduleProvider>.value(
             value: schedules),
         ChangeNotifierProvider<DailyBackup>.value(value: daily),
-        ChangeNotifierProvider(create: (_) => AccountProvider(prefs)),
       ],
       child: const MaterialApp(home: SettingsPage()),
     ));

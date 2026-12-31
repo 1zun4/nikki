@@ -25,7 +25,6 @@ import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
-import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
@@ -971,7 +970,6 @@ void main() {
                   LinkedAppProvider(onStored: () async {}, apps: const [])),
           ChangeNotifierProvider(create: (_) => AppThemeProvider(preferences)),
           ChangeNotifierProvider(create: (_) => LocaleProvider(preferences)),
-          ChangeNotifierProvider(create: (_) => AccountProvider(preferences)),
           ChangeNotifierProvider(
               create: (_) => DailyBackup(BackupService(preferences))),
         ],

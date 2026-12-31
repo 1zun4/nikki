@@ -9,6 +9,7 @@ import 'dart:ui' as _i10;
 import 'package:flutter/material.dart' as _i5;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mona/data/model/administration_route.dart' as _i15;
+import 'package:mona/data/model/body_units.dart' as _i21;
 import 'package:mona/data/model/compound.dart' as _i19;
 import 'package:mona/data/model/consumable_supply_item.dart' as _i13;
 import 'package:mona/data/model/date.dart' as _i9;
@@ -24,7 +25,7 @@ import 'package:mona/data/providers/supply_item_provider.dart' as _i11;
 import 'package:mona/services/preferences_service.dart' as _i17;
 import 'package:mona/services/repository.dart' as _i2;
 import 'package:mona/theme/custom_theme_settings.dart' as _i4;
-import 'package:sqflite/sqlite_api.dart' as _i21;
+import 'package:sqflite/sqlite_api.dart' as _i22;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -72,18 +73,8 @@ class _FakeCustomThemeSettings_2 extends _i1.SmartFake
         );
 }
 
-class _FakeUri_3 extends _i1.SmartFake implements Uri {
-  _FakeUri_3(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
-}
-
-class _FakeTimeOfDay_4 extends _i1.SmartFake implements _i5.TimeOfDay {
-  _FakeTimeOfDay_4(
+class _FakeTimeOfDay_3 extends _i1.SmartFake implements _i5.TimeOfDay {
+  _FakeTimeOfDay_3(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -668,19 +659,6 @@ class MockPreferencesService extends _i1.Mock
       ) as bool);
 
   @override
-  Uri get serverAddress => (super.noSuchMethod(
-        Invocation.getter(#serverAddress),
-        returnValue: _FakeUri_3(
-          this,
-          Invocation.getter(#serverAddress),
-        ),
-        returnValueForMissingStub: _FakeUri_3(
-          this,
-          Invocation.getter(#serverAddress),
-        ),
-      ) as Uri);
-
-  @override
   bool get calibrationEnabled => (super.noSuchMethod(
         Invocation.getter(#calibrationEnabled),
         returnValue: false,
@@ -704,15 +682,36 @@ class MockPreferencesService extends _i1.Mock
   @override
   _i5.TimeOfDay get logicalDayStart => (super.noSuchMethod(
         Invocation.getter(#logicalDayStart),
-        returnValue: _FakeTimeOfDay_4(
+        returnValue: _FakeTimeOfDay_3(
           this,
           Invocation.getter(#logicalDayStart),
         ),
-        returnValueForMissingStub: _FakeTimeOfDay_4(
+        returnValueForMissingStub: _FakeTimeOfDay_3(
           this,
           Invocation.getter(#logicalDayStart),
         ),
       ) as _i5.TimeOfDay);
+
+  @override
+  _i21.WeightUnit get weightUnit => (super.noSuchMethod(
+        Invocation.getter(#weightUnit),
+        returnValue: _i21.WeightUnit.kg,
+        returnValueForMissingStub: _i21.WeightUnit.kg,
+      ) as _i21.WeightUnit);
+
+  @override
+  _i21.LengthUnit get lengthUnit => (super.noSuchMethod(
+        Invocation.getter(#lengthUnit),
+        returnValue: _i21.LengthUnit.cm,
+        returnValueForMissingStub: _i21.LengthUnit.cm,
+      ) as _i21.LengthUnit);
+
+  @override
+  _i21.NavyFormulaChoice get navyFormula => (super.noSuchMethod(
+        Invocation.getter(#navyFormula),
+        returnValue: _i21.NavyFormulaChoice.both,
+        returnValueForMissingStub: _i21.NavyFormulaChoice.both,
+      ) as _i21.NavyFormulaChoice);
 
   @override
   bool get hasListeners => (super.noSuchMethod(
@@ -754,7 +753,7 @@ class MockPreferencesService extends _i1.Mock
 
   @override
   void batchSaveImported(
-    _i21.Batch? batch, {
+    _i22.Batch? batch, {
     required Iterable<_i20.Placement>? placements,
     required Iterable<_i14.Molecule>? molecules,
     _i9.Date? hrtStart,
@@ -1001,16 +1000,6 @@ class MockPreferencesService extends _i1.Mock
       ) as _i8.Future<void>);
 
   @override
-  _i8.Future<void> setServerAddress(Uri? address) => (super.noSuchMethod(
-        Invocation.method(
-          #setServerAddress,
-          [address],
-        ),
-        returnValue: _i8.Future<void>.value(),
-        returnValueForMissingStub: _i8.Future<void>.value(),
-      ) as _i8.Future<void>);
-
-  @override
   _i8.Future<void> setCalibrationEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1037,6 +1026,62 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setLogicalDayStart,
           [time],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setWeightUnit(_i21.WeightUnit? unit) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeightUnit,
+          [unit],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setLengthUnit(_i21.LengthUnit? unit) => (super.noSuchMethod(
+        Invocation.method(
+          #setLengthUnit,
+          [unit],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setHeightCm(double? cm) => (super.noSuchMethod(
+        Invocation.method(
+          #setHeightCm,
+          [cm],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setGoalWeightKg(
+    double? kg, {
+    double? startKg,
+  }) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setGoalWeightKg,
+          [kg],
+          {#startKg: startKg},
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setNavyFormula(_i21.NavyFormulaChoice? choice) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setNavyFormula,
+          [choice],
         ),
         returnValue: _i8.Future<void>.value(),
         returnValueForMissingStub: _i8.Future<void>.value(),
