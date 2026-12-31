@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/blood_test.dart';
@@ -288,6 +289,24 @@ void main() {
     await backups.restore(BackupService.restorable(backup));
     expect(await db.dump(), before);
     expect(stored(), [file.fileName]);
+  });
+
+  test('a backup with a value that is no number changes nothing', () async {
+    await bloodTests.add(_test(1, 1), labResults: [_result('glucose', '90')]);
+    final zip = ZipDecoder()
+        .decodeBytes(await (await backups.writeBackup('backup')).readAsBytes());
+    final content =
+        jsonDecode(utf8.decode(zip.find('nikki.json')!.readBytes()!)) as Map;
+    ((content['data'] as Map)['nikki_lab_results'] as List).single['value'] =
+        'ninety';
+    final before = await db.dump();
+
+    await expectLater(
+      () => backups
+          .restore(BackupService.restorable(utf8.encode(jsonEncode(content)))),
+      throwsA(isA<FormatException>()),
+    );
+    expect(await db.dump(), before);
   });
 
   test('a report outlives a change of its test and needs one', () async {

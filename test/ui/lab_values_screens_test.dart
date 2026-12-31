@@ -314,6 +314,27 @@ void main() {
     });
   });
 
+  testWidgets('the list of tests shows three values and counts the rest',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await addTest(tester, 1, now, [
+        _result(1, 'crp', '0.60', 'mg/L', bound: LabBound.below),
+        _result(2, 'egfr', '90', 'mL/min'),
+        _result(3, 'Anti-TPO', '5', ''),
+        _result(4, 'zinc', '80', 'µg/dL'),
+      ]);
+      await show(tester, BloodTestPage());
+      expect(
+        find.text('CRP : <\u00A00.60\u00A0mg/L\n'
+            'eGFR : 90\u00A0mL/min\n'
+            'Anti-TPO : 5\n'
+            '${t.labMoreValues(count: 1)}'),
+        findsOneWidget,
+      );
+    });
+  });
+
   testWidgets('leaving the page of a value changes nothing', (tester) async {
     sized(tester);
     await run(() async {
@@ -364,6 +385,12 @@ void main() {
       (tester) async {
     sized(tester);
     await run(() async {
+      await show(tester, const LabResultPage(marker: 'crp'));
+      await type(tester, 'labValue', '< 0.60');
+      final field = tester.widget<TextField>(key('labValue')).controller!;
+      expect(field.text, '0.60');
+      expect(field.selection, const TextSelection.collapsed(offset: 4));
+
       await show(tester, NewBloodTestPage());
       await addMarker(tester, 'crp', '< 0.60');
       await addMarker(tester, 'psa', '>100');
@@ -491,8 +518,13 @@ void main() {
       expect(dotOf(bars[2]), isA<FlDotCirclePainter>());
       expect(dotOf(bars[3]),
           isA<LabBoundPainter>().having((it) => it.bound, '', LabBound.above));
-      expect(key('labLegend_below'), findsOneWidget);
-      expect(key('labLegend_above'), findsOneWidget);
+      for (final (legend, text) in [
+        ('labLegend_below', t.labBelowLegend),
+        ('labLegend_above', t.labAboveLegend),
+      ]) {
+        expect(find.descendant(of: key(legend), matching: find.text(text)),
+            findsOneWidget);
+      }
       expect(
         find.bySemanticsLabel(RegExp('Jun 2, 2026: 7\u00A0µg/L\n'
             'Jun 3, 2026: <\u00A05\u00A0µg/L, ${t.labBelow}\n')),
@@ -571,8 +603,9 @@ void main() {
           findsOneWidget);
 
       await show(tester, const LevelsPage());
-      expect(
-          chartOf(tester).lineBarsData.expand((it) => it.spots), hasLength(2));
+      final spots = chartOf(tester).lineBarsData.expand((it) => it.spots);
+      expect(spots.map((it) => it.y), [90, 95]);
+      expect(spots.first.x, lessThan(spots.last.x));
     });
   });
 
