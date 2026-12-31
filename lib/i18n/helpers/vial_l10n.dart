@@ -116,6 +116,12 @@ extension DrawL10n on Draw {
 }
 
 /// @agent claude-opus-5-6
+extension PowderL10n on Vial {
+  String get localizedPowder => '${molecule!.localizedNameWithEster(ester)} • '
+      '${molecule!.localizedMass(amount ?? Decimal.zero)}';
+}
+
+/// @agent claude-opus-5-6
 extension CompoundPartL10n on CompoundPart {
   Molecule get molecule => Molecule(name: compound, massUnit: rawUnit);
 

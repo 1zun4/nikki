@@ -90,6 +90,7 @@ dependencies:
   slang_flutter: ^4.16.0
   home_widget: ^0.9.3
   flutter_secure_storage: ^10.3.4
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:
@@ -105,6 +106,8 @@ dev_dependencies:
   dart_mappable_builder: ^4.8.0
   flutter_lints: ^6.0.0
   mockito: ^5.4.4
+  file_selector_platform_interface: ^2.7.0
+  path_provider_platform_interface: ^2.1.2
   slang_build_runner: ^4.16.0
   xml: ^6.6.1
 
@@ -114,6 +117,7 @@ dev_dependencies:
 # is the `.dev` id, NOT the base `com.deliacheminot.mona`. This matters: Patrol
 # uninstalls/reinstalls this package and `clearPackageData` wipes its data
 # between tests — pointing it at the base id would destroy a production install.
+  flutter_local_notifications_platform_interface: any
 patrol:
   app_name: Nikki
   test_directory: integration_test

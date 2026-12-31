@@ -1,11 +1,14 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:archive/archive_io.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
@@ -14,6 +17,8 @@ import 'package:mona/services/db/mona_rows.dart';
 import 'package:mona/services/db/nikki_schema.dart';
 import 'package:sqflite/sqflite.dart';
 
+const _diaryEntry = 'nikki.json';
+const _filesFolder = 'files';
 const _knownParts = {'metadata', 'data', 'preferences'};
 const _knownMetadata = {
   'app',
@@ -29,6 +34,53 @@ Object? _decodeJson(Uint8List bytes) {
     return jsonDecode(utf8.decode(bytes));
   } on FormatException {
     return null;
+  }
+}
+
+/// @agent claude-opus-5-6
+Archive? _unzip(Uint8List bytes) {
+  if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4B) return null;
+  try {
+    return ZipDecoder().decodeBytes(bytes);
+  } on Exception {
+    throw FormatException(t.backupDamaged(error: 'zip'));
+  }
+}
+
+/// @agent claude-opus-5-6
+Uint8List? _contentOf(Archive zip, String name) {
+  final entry = zip.find(name);
+  if (entry == null) return null;
+  try {
+    final content = entry.content;
+    if (getCrc32(content) == entry.crc32) return content;
+  } on Exception {
+    throw FormatException(t.backupDamaged(error: name));
+  }
+  throw FormatException(t.backupDamaged(error: name));
+}
+
+/// @agent claude-opus-5-6
+Future<void> writeBackupZip(
+  String path,
+  String json,
+  Map<String, String> files,
+) =>
+    Isolate.run(() => _writeZip(path, json, files));
+
+/// @agent claude-opus-5-6
+void _writeZip(String path, String json, Map<String, String> files) {
+  final zip = ZipFileEncoder()..create(path);
+  try {
+    zip.addArchiveFile(ArchiveFile.string(_diaryEntry, json));
+    for (final MapEntry(key: name, value: path) in files.entries) {
+      final file = File(path);
+      if (file.existsSync()) {
+        zip.addFileSync(file, '$_filesFolder/$name', ZipFileEncoder.store);
+      }
+    }
+  } finally {
+    zip.closeSync();
   }
 }
 
@@ -61,6 +113,7 @@ class BackupFile {
   final Map<String, Object?> _content;
   final Map<String, Object?> _metadata;
   final Map<String, Object?> _data;
+  Archive? _zip;
 
   final int version;
 
@@ -79,10 +132,24 @@ class BackupFile {
         _ => null,
       };
 
-  static BackupFile? parse(Uint8List bytes) => _fromDecoded(_decodeJson(bytes));
+  static BackupFile? parse(Uint8List bytes) {
+    final zip = _unzip(bytes);
+    final json = zip == null ? bytes : _contentOf(zip, _diaryEntry);
+    return json == null ? null : (_fromDecoded(_decodeJson(json))?.._zip = zip);
+  }
 
-  static Future<BackupFile?> parseAsync(Uint8List bytes) async =>
-      _fromDecoded(await Isolate.run(() => _decodeJson(bytes)));
+  static Future<BackupFile?> parseAsync(Uint8List bytes) async {
+    final zip = _unzip(bytes);
+    final json = zip == null ? bytes : _contentOf(zip, _diaryEntry);
+    return json == null
+        ? null
+        : _fromDecoded(await Isolate.run(() => _decodeJson(json)));
+  }
+
+  Uint8List? contentOf(StoredFile file) => switch (_zip) {
+        final zip? => _contentOf(zip, '$_filesFolder/${file.fileName}'),
+        null => null,
+      };
 
   bool get isNikkis => _metadata['app'] == 'nikki';
 

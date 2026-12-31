@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:clock/clock.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart' show Locale, TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/body_units.dart';
@@ -9,6 +11,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/skipped_dose.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -16,6 +19,7 @@ import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
 import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/file_store.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/services/import/mona_backup.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -196,12 +200,15 @@ void main() {
   test('a backup from before the vials gets the strength of its doses',
       () async {
     final content = await backup();
-    (content['metadata']['nikki_schema'] as List).remove('vials');
+    (content['metadata']['nikki_schema'] as List)
+        .removeWhere({'vials', 'batches', 'files'}.contains);
     (content['data'] as Map).removeWhere((table, _) => const {
           'nikki_vials',
           'nikki_mixing_liquids',
           'nikki_vial_liquids',
           'nikki_intake_supplies',
+          'nikki_batches',
+          'nikki_files',
         }.contains(table));
 
     await restore(content);
@@ -273,6 +280,117 @@ void main() {
     (content['metadata'] as Map)['database_version'] = 2;
 
     await expectLater(() => restore(content), throwsA(isA<FormatException>()));
+  });
+
+  group('with files', () {
+    final photo = Uint8List.fromList([0xFF, 0xD8, 0xFF, 1, 2, 3]);
+    late StoredFile file;
+    late FileStore files;
+
+    setUp(() async {
+      files = await FileStore.open(db);
+      final source = File('${files.folder.parent.path}/picked')
+        ..writeAsBytesSync(photo);
+      file = (await files.add(FileHolder.bottle, 8,
+          path: source.path, name: 'label.jpg'))!;
+    });
+
+    Future<Uint8List> zip() async =>
+        (await backups.writeBackup('backup')).readAsBytes();
+
+    test('they come back into an empty app', () async {
+      final backup = await zip();
+      final before = await db.dump();
+      await db.delete('nikki_mixing_liquids');
+      await files.sweep();
+      expect(files.on(file).existsSync(), isFalse);
+
+      await backups.restore(BackupService.restorable(backup));
+
+      expect(await db.dump(), before);
+      expect(files.on(file).readAsBytesSync(), photo);
+      expect(files.folder.listSync(), hasLength(1));
+    });
+
+    test('files that came later go with their rows', () async {
+      final old = await backup();
+      await restore(old);
+      expect(files.on(file).existsSync(), isTrue);
+
+      final empty = await backup();
+      (empty['data'] as Map)['nikki_files'] = [];
+      await restore(empty);
+      expect(files.folder.listSync(), isEmpty);
+    });
+
+    test('a backup without the new tables is restored', () async {
+      final old = await backup();
+      (old['metadata']['nikki_schema'] as List)
+          .removeWhere({'batches', 'files'}.contains);
+      final data = old['data'] as Map
+        ..remove('nikki_files')
+        ..remove('nikki_batches');
+      for (final (table, columns) in [
+        ('nikki_vials', ['batchId', 'discardOn']),
+        ('nikki_mixing_liquids', ['batchId', 'expiresOn', 'stage']),
+      ]) {
+        for (final row in data[table] as List) {
+          columns.forEach((row as Map).remove);
+        }
+      }
+
+      await restore(old);
+
+      expect((await VialStore(db).bottles()).single.stage, VialStage.inUse);
+      expect(files.folder.listSync(), isEmpty);
+    });
+
+    test('a photo that is not on the phone does not stop the backup', () async {
+      files.on(file).deleteSync();
+
+      await backups.restore(BackupService.restorable(await zip()));
+
+      expect(await files.files(), hasLength(1));
+      expect(files.on(file).existsSync(), isFalse);
+    });
+
+    test('a damaged photo changes nothing', () async {
+      final damaged = await zip();
+      final at = _indexOf(damaged, photo);
+      damaged[at + 4] = 99;
+      final before = await db.dump();
+
+      await expectLater(backups.restore(BackupService.restorable(damaged)),
+          throwsA(isA<FormatException>()));
+
+      expect(await db.dump(), before);
+      expect(files.on(file).readAsBytesSync(), photo);
+      expect(files.folder.listSync(), hasLength(1));
+    });
+
+    test('a cut zip is damaged', () async {
+      final cut = Uint8List.sublistView(await zip(), 0, 200);
+
+      expect(
+          () => BackupService.restorable(cut), throwsA(isA<FormatException>()));
+    });
+
+    test('only the newest file waits in the cache', () async {
+      final first = await backups.writeBackup('backup');
+      await withClock(
+          Clock.fixed(DateTime(2031)), () => backups.writeBackup('backup'));
+
+      expect(first.existsSync(), isFalse);
+      expect(first.parent.listSync(), hasLength(1));
+    });
+
+    test('import says that Restore is for it', () async {
+      await expectLater(
+        const MonaBackup().read(await zip(), dayStart: 240),
+        throwsA(isA<FormatException>()
+            .having((it) => it.message, 'message', t.importIsNikkiBackup)),
+      );
+    });
   });
 
   group('refuses', () {
@@ -555,4 +673,10 @@ void main() {
     ((bad['data'] as Map)['nikki_measurements'] as List)[0]['kind'] = 'bogus';
     await expectLater(restore(bad), throwsA(isA<FormatException>()));
   });
+}
+
+int _indexOf(Uint8List bytes, Uint8List part) {
+  for (var i = 0;; i++) {
+    if (listEquals(bytes.sublist(i, i + part.length), part)) return i;
+  }
 }

@@ -1,8 +1,11 @@
 import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:mona/controllers/draws.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/stocked.dart';
+import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
@@ -53,6 +56,18 @@ class VialStore {
           IntakeSupply.fromMap(row),
       ];
 
+  Future<List<SupplyBatch>> batches() async => [
+        for (final row in await _db.query('nikki_batches',
+            where: visibleRows('nikki_batches'), orderBy: 'id'))
+          SupplyBatch.fromMap(row),
+      ];
+
+  Future<void> saveBatch(SupplyBatch batch) =>
+      _save(_db, 'nikki_batches', batch.toMap());
+
+  Future<void> deleteBatch(int id) =>
+      _db.delete('nikki_batches', where: 'id = ?', whereArgs: [id]);
+
   Future<void> saveBottle(MixingLiquid bottle) =>
       _save(_db, 'nikki_mixing_liquids', bottle.toMap());
 
@@ -64,12 +79,61 @@ class VialStore {
   Future<void> deletePowder(int id) => _db.delete('nikki_vials',
       where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
 
-  Future<VialProblem?> addVials(Vial vial, {int count = 1}) => _unlessRefused(
+  Future<void> addBottles(MixingLiquid bottle,
+          {int count = 1, SupplyBatch? batch}) =>
+      _db.transaction((txn) async {
+        if (batch != null) await txn.insert('nikki_batches', batch.toMap());
+        for (var i = 0; i < count; i++) {
+          await txn.insert('nikki_mixing_liquids',
+              {...bottle.toMap(), 'id': randomId(), 'batchId': batch?.id});
+        }
+      });
+
+  Future<void> setStage(Stocked part, VialStage stage) =>
+      _db.transaction((txn) async {
+        switch (part) {
+          case StockedItem(:final id):
+            if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
+              await openVials(txn, {id}, on: Date.today());
+              return;
+            }
+            final vial = (await _history(txn, id))!.startedVial;
+            await _save(txn, 'nikki_vials',
+                vial.withColumns({'stage': stage.name}).toMap());
+          case StockedPowder(:final id):
+            await txn.update('nikki_vials', {'stage': stage.name},
+                where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
+          case StockedBottle(:final id):
+            if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
+              await _openBottle(txn, id, Date.today());
+              return;
+            }
+            await txn.update('nikki_mixing_liquids', {'stage': stage.name},
+                where: 'id = ?', whereArgs: [id]);
+        }
+      });
+
+  Future<void> markEmpty(Stocked part) => part is StockedItem
+      ? adjust(part.id, left: Decimal.zero, reason: AdjustmentReason.counted)
+      : setStage(part, VialStage.empty);
+
+  Future<void> bringBack(Stocked part) => setStage(
+        part,
+        switch (part) {
+          StockedPowder() => VialStage.powder,
+          _ => part.isUntouched ? VialStage.reserve : VialStage.inUse,
+        },
+      );
+
+  Future<VialProblem?> addVials(Vial vial,
+          {int count = 1, SupplyBatch? batch}) =>
+      _unlessRefused(
         (txn) async {
+          if (batch != null) await txn.insert('nikki_batches', batch.toMap());
           final strength = vial.startStrength;
           for (var i = 0; i < count; i++) {
             final id = randomId();
-            final powder = Vial.fromMap({...vial.toMap(), 'id': id});
+            final powder = vial.withColumns({'id': id, 'batchId': batch?.id});
             if (vial.stage == VialStage.powder) {
               if (strength != null) {
                 throw const _Refused(VialProblem.noDose);
@@ -112,7 +176,7 @@ class VialStore {
             'time': mixedOn.toUtc().toIso8601String(),
           });
         }
-        await _checkBottles(txn, liquids);
+        await _drawFromBottles(txn, liquids);
       });
 
   Future<VialProblem?> addLiquid(VialLiquid liquid) =>
@@ -279,7 +343,7 @@ class VialStore {
             await txn.insert('nikki_vial_liquids', liquid.toMap());
           }
         }
-        await _checkBottles(txn, liquids);
+        await _drawFromBottles(txn, liquids);
       });
 
   Future<VialProblem?> _changeStock(
@@ -322,9 +386,13 @@ class VialStore {
       ].fold<Rational>(
           bottle.volume.toRational(), (left, liquid) => left - liquid.volume);
 
-  Future<void> _checkBottles(Transaction txn, List<VialLiquid> liquids) async {
-    for (final id in {for (final liquid in liquids) liquid.bottleId}) {
+  Future<void> _drawFromBottles(
+      Transaction txn, List<VialLiquid> liquids) async {
+    for (final (id, time) in {
+      for (final liquid in liquids) (liquid.bottleId, liquid.time)
+    }) {
       if (id == null) continue;
+      await _openBottle(txn, id, time.toLocal().toDate);
       final row = (await txn
               .query('nikki_mixing_liquids', where: 'id = ?', whereArgs: [id]))
           .single;
@@ -333,6 +401,13 @@ class VialStore {
       }
     }
   }
+
+  Future<void> _openBottle(Transaction txn, int id, Date on) => txn.rawUpdate(
+        'UPDATE nikki_mixing_liquids '
+        'SET stage = ?, openedOn = COALESCE(openedOn, ?) '
+        'WHERE id = ? AND stage = ?',
+        [VialStage.inUse.name, '$on', id, VialStage.reserve.name],
+      );
 
   void _checkAmount(Vial vial) {
     final amount = vial.amount ?? Decimal.zero;

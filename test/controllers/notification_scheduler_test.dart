@@ -6,21 +6,28 @@
 import 'dart:convert';
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
+import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/planned_notification.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/stock_limits.dart';
+import 'package:mona/data/model/stocked.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -415,6 +422,124 @@ void main() {
       // Assert
       final ids = capturedScheduledIds();
       expect(ids.toSet().length, equals(ids.length));
+    });
+  });
+
+  group('stock reminders', () {
+    final part = StockedItem(
+      aMedicationSupplyItem(id: 5, name: 'Vial'),
+      vial: Vial(
+        id: 5,
+        supplyItemId: 5,
+        stage: VialStage.inUse,
+        expiresOn: Date(year: 2026, month: 3, day: 20),
+      ),
+    );
+    late List<StockNotice> notices;
+
+    setUp(() {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues({});
+      when(preferences.stockLimits).thenReturn(const StockLimits());
+      when(plugin.pendingNotificationRequests()).thenAnswer((_) async => []);
+      notices = [
+        StockNotice(part, runsOutOn: Date(year: 2026, month: 3, day: 12)),
+      ];
+    });
+
+    Future<List<(String, String, String)>> plannedAt(DateTime now) =>
+        withClock(Clock.fixed(now), () async {
+          clearInteractions(plugin);
+          await NotificationScheduler(
+            planner,
+            preferences,
+            stockNotices: () => notices,
+          ).regenerateAll('en');
+          final captured = verify(plugin.zonedSchedule(
+            id: anyNamed('id'),
+            title: captureAnyNamed('title'),
+            body: captureAnyNamed('body'),
+            scheduledDate: captureAnyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
+            androidScheduleMode: anyNamed('androidScheduleMode'),
+            matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+            payload: anyNamed('payload'),
+          )).captured;
+          return [
+            for (final [title, body, date] in captured.slices(3))
+              (
+                '$title',
+                '$body',
+                DateFormat('d.M. H').format(DateTime.fromMillisecondsSinceEpoch(
+                    (date as DateTime).millisecondsSinceEpoch))
+              ),
+          ]..sortBy((it) => it.$2);
+        });
+
+    Future<void> nothingAt(DateTime now) =>
+        withClock(Clock.fixed(now), () async {
+          clearInteractions(plugin);
+          await NotificationScheduler(
+            planner,
+            preferences,
+            stockNotices: () => notices,
+          ).regenerateAll('en');
+          verifyNever(plugin.zonedSchedule(
+            id: anyNamed('id'),
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
+            androidScheduleMode: anyNamed('androidScheduleMode'),
+            matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+            payload: anyNamed('payload'),
+          ));
+        });
+
+    test('come the chosen days before, for running out and for a date',
+        () async {
+      expect(await plannedAt(DateTime(2026, 3, 1, 12)), [
+        ('Vial', 'Expires on Mar 20, 2026', '13.3. 10'),
+        ('Vial', 'Not enough for the dose on Mar 12, 2026', '5.3. 10'),
+      ]);
+      when(preferences.stockLimits)
+          .thenReturn(const StockLimits(daysBefore: 2));
+      expect(await plannedAt(DateTime(2026, 3, 1, 12)), [
+        ('Vial', 'Expires on Mar 20, 2026', '18.3. 10'),
+        ('Vial', 'Not enough for the dose on Mar 12, 2026', '10.3. 10'),
+      ]);
+    });
+
+    test('inside these days come at the next 10:00, and only once', () async {
+      notices = [StockNotice(part)];
+      final late = DateTime(2026, 3, 15, 12);
+
+      expect((await plannedAt(late)).single.$3, '16.3. 10');
+      expect((await plannedAt(late.add(const Duration(hours: 3)))).single.$3,
+          '16.3. 10');
+      await nothingAt(DateTime(2026, 3, 16, 11));
+      await nothingAt(DateTime(2026, 3, 17, 9));
+    });
+
+    test('move with the day it runs out', () async {
+      final now = DateTime(2026, 3, 1, 12);
+      await plannedAt(now);
+      notices = [
+        StockNotice(part, runsOutOn: Date(year: 2026, month: 3, day: 18)),
+      ];
+      expect((await plannedAt(now)).last.$3, '11.3. 10');
+    });
+
+    test('are not sent for a date that is over, nor when switched off',
+        () async {
+      notices = [StockNotice(part)];
+      await nothingAt(DateTime(2026, 4, 1, 12));
+      when(preferences.stockLimits)
+          .thenReturn(const StockLimits(daysBefore: null));
+      await nothingAt(DateTime(2026, 3, 1, 12));
+      when(preferences.stockLimits).thenReturn(const StockLimits());
+      when(preferences.notificationsEnabled).thenReturn(false);
+      await nothingAt(DateTime(2026, 3, 1, 12));
     });
   });
 

@@ -2,6 +2,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mona/services/backup_service.dart';
+import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// @agent claude-opus-5-6
@@ -97,11 +98,17 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
     _isWriting = true;
     _notify();
     try {
-      final file = await _channel.invokeMethod<String>('write', {
-        'folder': folder,
-        'name': BackupService.fileName('daily'),
-        'content': await _backups.backupJson(),
-      });
+      final backup = await _backups.writeBackup('daily');
+      final String? file;
+      try {
+        file = await _channel.invokeMethod<String>('write', {
+          'folder': folder,
+          'name': basename(backup.path),
+          'path': backup.path,
+        });
+      } finally {
+        backup.deleteSync();
+      }
       await prefs.setString(_lastKey, clock.now().toIso8601String());
       await _keepSeven([...?prefs.getStringList(_filesKey), file!]);
       _hasFailed = false;

@@ -6,4 +6,5 @@
     <include domain="database" path="app_database.db" requireFlags="deviceToDeviceTransfer"/>
     <include domain="database" path="app_database.db-journal" requireFlags="deviceToDeviceTransfer"/>
     <include domain="database" path="app_database.db-wal" requireFlags="deviceToDeviceTransfer"/>
+    <include domain="file" path="files" requireFlags="deviceToDeviceTransfer"/>
 </full-backup-content>

@@ -16,6 +16,7 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.PluginRegistry.ActivityResultListener
 import io.flutter.plugin.common.StandardMethodCodec
+import java.io.File
 import java.io.IOException
 import java.util.concurrent.Executors
 
@@ -79,7 +80,7 @@ class BackupFolder : FlutterPlugin, ActivityAware, MethodCallHandler, ActivityRe
                     write(
                         Uri.parse(requireNotNull(call.argument<String>("folder"))),
                         requireNotNull(call.argument<String>("name")),
-                        requireNotNull(call.argument<String>("content")),
+                        File(requireNotNull(call.argument<String>("path"))),
                     )
                 )
                 "delete" -> result.success(delete(Uri.parse(requireNotNull(call.arguments as? String))))
@@ -142,13 +143,13 @@ class BackupFolder : FlutterPlugin, ActivityAware, MethodCallHandler, ActivityRe
             ?.use { if (it.moveToFirst()) it.getString(0) else null }
             ?: folder.lastPathSegment.orEmpty()
 
-    private fun write(folder: Uri, name: String, text: String): String {
+    private fun write(folder: Uri, name: String, backup: File): String {
         val store = requireNotNull(content)
-        val file = DocumentsContract.createDocument(store, document(folder), "application/json", name)
+        val file = DocumentsContract.createDocument(store, document(folder), "application/zip", name)
             ?: throw IOException("$name was not created")
         try {
             (store.openOutputStream(file) ?: throw IOException("$name was not opened"))
-                .use { it.write(text.toByteArray()) }
+                .use { out -> backup.inputStream().use { it.copyTo(out) } }
         } catch (e: Exception) {
             delete(file)
             throw e
