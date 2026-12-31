@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "change": "feat(facts): semaglutide to dulaglutide",
+  "tool": "antigravity",
+  "models": [
+    {
+      "model": "gemini-4-neon",
+      "provider": "google",
+      "tokens": {
+        "input": 1464012,
+        "cachedInput": 48511746,
+        "cacheWrite": 0,
+        "output": 342457
+      },
+      "usd": 16.81
+    }
+  ]
+}
