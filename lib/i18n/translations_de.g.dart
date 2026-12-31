@@ -1241,7 +1241,7 @@ class TranslationsDe extends Translations
   @override
   String get energyEaten => 'Gegessene Energie';
   @override
-  String get energyGoal => 'Energieziel';
+  String get energyGoal => 'Kalorienziel';
   @override
   String get carbs => 'Kohlenhydrate';
   @override
@@ -1293,7 +1293,7 @@ class TranslationsDe extends Translations
       '${app} hat zu viele Anfragen bekommen. Versuch es in ein paar Stunden wieder.';
   @override
   String appWrongPassword({required Object app}) =>
-      '${app} hat diese Adresse oder dieses Passwort nicht angenommen.';
+      '${app} hat diese Adresse oder dieses Passwort nicht angenommen. Prüf beides und versuch es noch einmal.';
   @override
   String get appNeedsBrowser =>
       'Xiaomi verlangt eine Prüfung, die Nikki nicht zeigen kann. Melde dich einmal im Browser auf account.xiaomi.com an und versuch es dann hier wieder.';
@@ -1317,9 +1317,15 @@ class TranslationsDe extends Translations
   @override
   String get emailAddress => 'E-Mail-Adresse';
   @override
-  String get xiaomiUser => 'E-Mail-Adresse, Telefonnummer oder Xiaomi-ID';
+  String get xiaomiUser => 'Xiaomi-Konto';
+  @override
+  String get xiaomiUserHint => 'E-Mail, Telefonnummer oder ID';
   @override
   String get password => 'Passwort';
+  @override
+  String get showPassword => 'Passwort anzeigen';
+  @override
+  String get hidePassword => 'Passwort verbergen';
   @override
   String passwordUsedOnce({required Object app}) =>
       'Dein Passwort geht einmal an ${app} und wird nicht gespeichert. Die Anmeldung bleibt auf diesem Handy und steht in keinem Backup.';
@@ -1333,7 +1339,8 @@ class TranslationsDe extends Translations
   String codeSentTo({required Object target}) =>
       'Xiaomi hat einen Code an ${target} geschickt.';
   @override
-  String get wrongCode => 'Dieser Code war nicht richtig';
+  String get wrongCode =>
+      'Dieser Code ist falsch oder abgelaufen. Brich ab und melde dich noch einmal an, dann kommt ein neuer.';
   @override
   String signOutOfApp({required Object app}) => 'Bei ${app} abmelden?';
   @override
@@ -2240,7 +2247,7 @@ extension on TranslationsDe {
           'bodyColumnUnit' => 'Einheit',
           'bodyColumnSource' => 'Quelle',
           'energyEaten' => 'Gegessene Energie',
-          'energyGoal' => 'Energieziel',
+          'energyGoal' => 'Kalorienziel',
           'carbs' => 'Kohlenhydrate',
           'protein' => 'Eiweiß',
           'fat' => 'Fett',
@@ -2271,7 +2278,7 @@ extension on TranslationsDe {
           'appBusy' => ({required Object app}) =>
               '${app} hat zu viele Anfragen bekommen. Versuch es in ein paar Stunden wieder.',
           'appWrongPassword' => ({required Object app}) =>
-              '${app} hat diese Adresse oder dieses Passwort nicht angenommen.',
+              '${app} hat diese Adresse oder dieses Passwort nicht angenommen. Prüf beides und versuch es noch einmal.',
           'appNeedsBrowser' =>
             'Xiaomi verlangt eine Prüfung, die Nikki nicht zeigen kann. Melde dich einmal im Browser auf account.xiaomi.com an und versuch es dann hier wieder.',
           'appSignedOut' => ({required Object app}) =>
@@ -2286,8 +2293,11 @@ extension on TranslationsDe {
             'Dieses Handy kann die gespeicherte Anmeldung nicht mehr lesen. Melde dich wieder an, dein Tagebuch ist noch da.',
           'signInToApp' => ({required Object app}) => 'Bei ${app} anmelden',
           'emailAddress' => 'E-Mail-Adresse',
-          'xiaomiUser' => 'E-Mail-Adresse, Telefonnummer oder Xiaomi-ID',
+          'xiaomiUser' => 'Xiaomi-Konto',
+          'xiaomiUserHint' => 'E-Mail, Telefonnummer oder ID',
           'password' => 'Passwort',
+          'showPassword' => 'Passwort anzeigen',
+          'hidePassword' => 'Passwort verbergen',
           'passwordUsedOnce' => ({required Object app}) =>
               'Dein Passwort geht einmal an ${app} und wird nicht gespeichert. Die Anmeldung bleibt auf diesem Handy und steht in keinem Backup.',
           'enterCode' => 'Code eingeben',
@@ -2295,7 +2305,8 @@ extension on TranslationsDe {
           'codeSent' => 'Xiaomi hat dir einen Code geschickt.',
           'codeSentTo' => ({required Object target}) =>
               'Xiaomi hat einen Code an ${target} geschickt.',
-          'wrongCode' => 'Dieser Code war nicht richtig',
+          'wrongCode' =>
+            'Dieser Code ist falsch oder abgelaufen. Brich ab und melde dich noch einmal an, dann kommt ein neuer.',
           'signOutOfApp' => ({required Object app}) => 'Bei ${app} abmelden?',
           'signOutOfAppQuestion' => ({required Object app}) =>
               'Was ${app} in dein Tagebuch gebracht hat, kann bleiben oder mit verschwinden. Werte, die du selbst eingetippt oder korrigiert hast, bleiben immer.',

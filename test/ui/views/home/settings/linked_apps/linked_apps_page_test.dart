@@ -1,4 +1,9 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -21,12 +26,14 @@ class _App implements LinkedApp {
 
   AppProblem? problem;
   AppReport report = (leftOut: 0, skippedDays: 0);
+  Future<void>? held;
 
   _App(this.id, this.name, this.source);
 
   @override
   Future<Map<String, String>?> signIn(String user, String password,
       {required AskCode askCode}) async {
+    await held;
     if (password == 'wrong') throw AppProblem.wrongPassword;
     if (source != 'scale') return {'access': 'a'};
     final first = await askCode('m***@example.org', again: false);
@@ -38,8 +45,10 @@ class _App implements LinkedApp {
 
   @override
   Future<AppReport> sync(Tokens tokens, FetchedDays days,
-          {void Function(int done, int total)? onProgress}) async =>
-      problem == null ? report : throw problem!;
+      {void Function(int done, int total)? onProgress}) async {
+    await held;
+    return problem == null ? report : throw problem!;
+  }
 }
 
 /// @agent claude-opus-5-6
@@ -120,6 +129,16 @@ void main() {
       final password = tester
           .widget<TextField>(find.byKey(const ValueKey('appPasswordField')));
       expect(password.obscureText, isTrue);
+      expect(password.autofillHints, [AutofillHints.password]);
+      expect(find.byType(AutofillGroup), findsOneWidget);
+      await tester.tap(find.byTooltip(t.showPassword));
+      await tester.pump();
+      expect(
+          tester
+              .widget<TextField>(find.byKey(const ValueKey('appPasswordField')))
+              .obscureText,
+          isFalse);
+      expect(find.byTooltip(t.hidePassword), findsOneWidget);
 
       await tester.enterText(
           find.byKey(const ValueKey('appPasswordField')), 'right');
@@ -159,4 +178,87 @@ void main() {
     expect(find.byKey(const ValueKey('appSignInButton')), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
   });
+
+  testWidgets('leaving the page cancels the sign-in', (tester) async {
+    await open(tester, AppLocale.en);
+    final answer = Completer<void>();
+    yazio.held = answer.future;
+    await signIn(tester, 'yazio', 'right');
+    await tester.tap(find.byType(CloseButton));
+    await settle(tester);
+    answer.complete();
+    await settle(tester);
+    expect(find.byKey(const ValueKey('yazioSignIn'), skipOffstage: false),
+        findsOneWidget);
+    expect(find.byKey(const ValueKey('yazioSignOut'), skipOffstage: false),
+        findsNothing);
+  });
+
+  testWidgets('signing out shows that it is busy', (tester) async {
+    await open(tester, AppLocale.en);
+    await signIn(tester, 'yazio', 'right');
+    final answer = Completer<void>();
+    yazio.held = answer.future;
+    await tap(tester, 'yazioSync');
+    await tap(tester, 'yazioSignOut');
+    await tester.tap(find.byKey(const ValueKey('signOutKeepData')));
+    await settle(tester);
+    final signOut =
+        find.byKey(const ValueKey('yazioSignOut'), skipOffstage: false);
+    expect(
+        find.descendant(
+            of: signOut,
+            matching:
+                find.byType(CircularProgressIndicator, skipOffstage: false),
+            skipOffstage: false),
+        findsOneWidget);
+    answer.complete();
+    await settle(tester);
+    expect(signOut, findsNothing);
+  });
+
+  for (final locale in [AppLocale.en, AppLocale.de]) {
+    testWidgets('no ${locale.languageCode} text of a field is cut',
+        (tester) async {
+      await tester.runAsync(() async {
+        final font = File('${Platform.environment['FLUTTER_ROOT']}'
+                '/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf')
+            .readAsBytesSync();
+        await (FontLoader('Roboto')
+              ..addFont(Future.value(ByteData.sublistView(font))))
+            .load();
+      });
+      List<String> cut() => [
+            for (final element in find
+                .descendant(
+                    of: find.byType(TextField), matching: find.byType(RichText))
+                .evaluate())
+              if (element.renderObject case final RenderParagraph text
+                  when text.didExceedMaxLines)
+                text.text.toPlainText(),
+          ];
+      await open(tester, locale);
+      await tap(tester, 'mi_fitSignIn');
+      expect(find.text(t.xiaomiUserHint), findsOneWidget);
+      expect(cut(), isEmpty);
+      await tester.enterText(
+          find.byKey(const ValueKey('appUserField')), 'me@example.org');
+      await tester.enterText(
+          find.byKey(const ValueKey('appPasswordField')), 'right');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('appSignInButton')));
+      await settle(tester);
+      final code = find.byKey(const ValueKey('codeField'));
+      expect(tester.widget<TextField>(code).autofillHints,
+          [AutofillHints.oneTimeCode]);
+      await tester.enterText(code, '111');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('codeConfirm')));
+      await settle(tester);
+      expect(find.text(t.wrongCode), findsOneWidget);
+      expect(cut(), isEmpty);
+      await tester.tap(find.text(t.cancel));
+      await settle(tester);
+    });
+  }
 }

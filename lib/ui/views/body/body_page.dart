@@ -41,8 +41,11 @@ class _BodyPageState extends State<BodyPage> {
 
   @override
   Widget build(BuildContext context) {
-    final hasLinkedApp = context.select(
-      (LinkedAppProvider p) => p.links.any((link) => link.isSignedIn),
+    final (hasLinkedApp, hasProblem) = context.select(
+      (LinkedAppProvider p) => (
+        p.links.any((link) => link.isSignedIn),
+        p.links.any((link) => link.localizedProblem != null),
+      ),
     );
     final (isLoading, measurements) = context.select(
       (MeasurementProvider p) => (p.isLoading, p.measurements),
@@ -69,39 +72,41 @@ class _BodyPageState extends State<BodyPage> {
 
     return MainPageWrapper(
       isLoading: isLoading,
-      isEmpty: measurements.isEmpty,
+      isEmpty: measurements.isEmpty && !hasLinkedApp && !hasProblem,
       emptyMessage: t.bodyEmpty,
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: borderPadding,
-              vertical: 8,
-            ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: M3EToggleButtonGroup(
-                key: const ValueKey('bodySectionToggle'),
-                type: M3EButtonGroupType.connected,
-                size: M3EButtonSize.xs,
-                selectedIndex: _sectionIndex,
-                onSelectedIndexChanged: (index) {
-                  if (index != null) setState(() => _sectionIndex = index);
-                },
-                actions: [
-                  M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
-                  M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
-                  M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
-                ],
+          if (measurements.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: borderPadding,
+                vertical: 8,
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: M3EToggleButtonGroup(
+                  key: const ValueKey('bodySectionToggle'),
+                  type: M3EButtonGroupType.connected,
+                  size: M3EButtonSize.xs,
+                  selectedIndex: _sectionIndex,
+                  onSelectedIndexChanged: (index) {
+                    if (index != null) setState(() => _sectionIndex = index);
+                  },
+                  actions: [
+                    M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
+                    M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
+                    M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
+                  ],
+                ),
               ),
             ),
-          ),
           Expanded(
             child: RefreshIndicator(
               notificationPredicate: (notification) =>
                   hasLinkedApp && notification.depth == 0,
               onRefresh: _sync,
-              child: SingleChildScrollView(
+              child: SizedBox.expand(
+                  child: SingleChildScrollView(
                 key: ValueKey('bodySectionScroll_$_sectionIndex'),
                 physics:
                     hasLinkedApp ? const AlwaysScrollableScrollPhysics() : null,
@@ -110,30 +115,34 @@ class _BodyPageState extends State<BodyPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const LinkedAppNotice(),
-                    switch (_sectionIndex) {
-                      0 => BodyOverviewSection(
-                          report: report,
-                          weightUnit: weightUnit,
-                          lengthUnit: lengthUnit,
-                          heightCm: heightCm,
-                          onOpenTape: () => setState(() => _sectionIndex = 1),
-                        ),
-                      1 => BodyTapeSection(
-                          report: report,
-                          measurements: measurements,
-                          lengthUnit: lengthUnit,
-                          navyFormula: navy,
-                          onNavyFormulaChanged:
-                              context.read<PreferencesService>().setNavyFormula,
-                        ),
-                      _ => BodyProgressSection(
-                          report: report,
-                          weightUnit: weightUnit,
-                        ),
-                    },
+                    if (measurements.isEmpty)
+                      Text(t.bodyEmpty, textAlign: TextAlign.center)
+                    else
+                      switch (_sectionIndex) {
+                        0 => BodyOverviewSection(
+                            report: report,
+                            weightUnit: weightUnit,
+                            lengthUnit: lengthUnit,
+                            heightCm: heightCm,
+                            onOpenTape: () => setState(() => _sectionIndex = 1),
+                          ),
+                        1 => BodyTapeSection(
+                            report: report,
+                            measurements: measurements,
+                            lengthUnit: lengthUnit,
+                            navyFormula: navy,
+                            onNavyFormulaChanged: context
+                                .read<PreferencesService>()
+                                .setNavyFormula,
+                          ),
+                        _ => BodyProgressSection(
+                            report: report,
+                            weightUnit: weightUnit,
+                          ),
+                      },
                   ],
                 ),
-              ),
+              )),
             ),
           ),
         ],

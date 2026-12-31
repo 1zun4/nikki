@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+/// @agent claude-opus-5-6
 class FormTextField extends StatelessWidget {
   final TextEditingController controller;
   final TextInputType inputType;
@@ -15,9 +16,12 @@ class FormTextField extends StatelessWidget {
   final bool sensitive;
   final bool obscure;
   final String label;
+  final String? helperText;
   final String? suffixText;
+  final Widget? suffixIcon;
   final String? errorText;
   final String? regexFormatter;
+  final Iterable<String> autofillHints;
 
   /// Key applied to the inner [TextField] (not the outer widget), so e2e tests
   /// can target the input without depending on its (localized) label.
@@ -29,9 +33,12 @@ class FormTextField extends StatelessWidget {
     required this.inputType,
     required this.onChanged,
     required this.label,
+    this.helperText,
     this.suffixText,
+    this.suffixIcon,
     this.errorText,
     this.regexFormatter,
+    this.autofillHints = const [],
     this.readonly = false,
     this.multiline = false,
     this.sensitive = false,
@@ -59,13 +66,18 @@ class FormTextField extends StatelessWidget {
             borderRadius: BorderRadius.all(Radius.circular(24)),
           ),
           labelText: label,
+          helperText: helperText,
+          helperMaxLines: 3,
           suffixText: suffixText,
           errorText: errorText,
-          suffixIcon: errorText != null ? Icon(Symbols.error_rounded) : null,
+          errorMaxLines: 10,
+          suffixIcon:
+              errorText != null ? Icon(Symbols.error_rounded) : suffixIcon,
         ),
         onChanged: (value) => onChanged(),
         readOnly: readonly,
         obscureText: obscure,
+        autofillHints: autofillHints,
         autocorrect: !sensitive,
         enableSuggestions: !sensitive,
         enableIMEPersonalizedLearning: !sensitive,

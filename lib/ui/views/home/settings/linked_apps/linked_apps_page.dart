@@ -13,6 +13,9 @@ import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 class LinkedAppsPage extends StatelessWidget {
+  static const _busy =
+      SizedBox.square(dimension: 24, child: CircularProgressIndicator());
+
   const LinkedAppsPage({super.key});
 
   @override
@@ -73,7 +76,7 @@ class LinkedAppsPage extends StatelessWidget {
           ),
           title: Text(problem),
         ),
-      if (!link.isSignedIn || link.needsSignIn)
+      if (!link.isSignedIn || link.needsSignIn && !link.isSigningOut)
         TappableListTile(
           key: ValueKey('${id}SignIn'),
           title:
@@ -90,17 +93,19 @@ class LinkedAppsPage extends StatelessWidget {
             key: ValueKey('${id}Sync'),
             title: t.fetchNow,
             subtitle: _status(context, link),
-            trailing: link.isRunning
-                ? const SizedBox.square(
-                    dimension: 24, child: CircularProgressIndicator())
+            trailing: link.isRunning && !link.isSigningOut
+                ? _busy
                 : const Icon(Symbols.sync_rounded),
-            onTap: () => provider.sync(link),
+            onTap: link.isSigningOut ? null : () => provider.sync(link),
           ),
         TappableListTile(
           key: ValueKey('${id}SignOut'),
           title: t.signOut,
-          trailing: const Icon(Symbols.logout_rounded),
-          onTap: () => _signOut(context, provider, link),
+          trailing:
+              link.isSigningOut ? _busy : const Icon(Symbols.logout_rounded),
+          onTap: link.isSigningOut
+              ? null
+              : () => _signOut(context, provider, link),
         ),
       ],
     ];

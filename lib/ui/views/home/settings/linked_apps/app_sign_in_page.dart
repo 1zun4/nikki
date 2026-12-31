@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/i18n/helpers/linked_app_l10n.dart';
@@ -25,6 +26,7 @@ class _AppSignInPageState extends State<AppSignInPage> {
   late final _user = TextEditingController(text: widget.link.user);
   final _password = TextEditingController();
   bool _isBusy = false;
+  bool _isPasswordShown = false;
   AppProblem? _problem;
 
   @override
@@ -48,6 +50,7 @@ class _AppSignInPageState extends State<AppSignInPage> {
             _user.text.trim(),
             _password.text,
             askCode: _askCode,
+            isWanted: () => mounted,
           );
     } on AppProblem catch (caught) {
       problem = caught;
@@ -56,6 +59,7 @@ class _AppSignInPageState extends State<AppSignInPage> {
     }
     if (!mounted) return;
     if (isSignedIn) {
+      TextInput.finishAutofillContext();
       Navigator.of(context).pop();
       return;
     }
@@ -78,6 +82,7 @@ class _AppSignInPageState extends State<AppSignInPage> {
   Widget build(BuildContext context) {
     final app = widget.link.app;
     final problem = _problem;
+    final isMiFit = app.source == 'scale';
     return ModelForm(
       title: t.signInToApp(app: app.name),
       submitButtonLabel: t.signIn,
@@ -86,24 +91,45 @@ class _AppSignInPageState extends State<AppSignInPage> {
           !_isBusy && _user.text.trim().isNotEmpty && _password.text.isNotEmpty,
       saveChanges: _signIn,
       fields: [
-        FormTextField(
-          fieldKey: const ValueKey('appUserField'),
-          controller: _user,
-          inputType: TextInputType.emailAddress,
-          onChanged: () => setState(() {}),
-          label: app.source == 'scale' ? t.xiaomiUser : t.emailAddress,
-          readonly: _isBusy,
-          sensitive: true,
-        ),
-        FormTextField(
-          fieldKey: const ValueKey('appPasswordField'),
-          controller: _password,
-          inputType: TextInputType.visiblePassword,
-          onChanged: () => setState(() {}),
-          label: t.password,
-          readonly: _isBusy,
-          sensitive: true,
-          obscure: true,
+        AutofillGroup(
+          onDisposeAction: AutofillContextAction.cancel,
+          child: Column(
+            children: [
+              FormTextField(
+                fieldKey: const ValueKey('appUserField'),
+                controller: _user,
+                inputType: TextInputType.emailAddress,
+                onChanged: () => setState(() {}),
+                label: isMiFit ? t.xiaomiUser : t.emailAddress,
+                helperText: isMiFit ? t.xiaomiUserHint : null,
+                autofillHints: const [
+                  AutofillHints.username,
+                  AutofillHints.email,
+                ],
+                readonly: _isBusy,
+                sensitive: true,
+              ),
+              FormTextField(
+                fieldKey: const ValueKey('appPasswordField'),
+                controller: _password,
+                inputType: TextInputType.visiblePassword,
+                onChanged: () => setState(() {}),
+                label: t.password,
+                autofillHints: const [AutofillHints.password],
+                readonly: _isBusy,
+                sensitive: true,
+                obscure: !_isPasswordShown,
+                suffixIcon: IconButton(
+                  tooltip: _isPasswordShown ? t.hidePassword : t.showPassword,
+                  icon: Icon(_isPasswordShown
+                      ? Symbols.visibility_off_rounded
+                      : Symbols.visibility_rounded),
+                  onPressed: () =>
+                      setState(() => _isPasswordShown = !_isPasswordShown),
+                ),
+              ),
+            ],
+          ),
         ),
         const FormSpacer(),
         if (_isBusy) const LinearProgressIndicator(),
@@ -164,6 +190,7 @@ class _CodeDialogState extends State<_CodeDialog> {
             onChanged: () => setState(() {}),
             label: t.code,
             errorText: widget.again && _code.text.isEmpty ? t.wrongCode : null,
+            autofillHints: const [AutofillHints.oneTimeCode],
             sensitive: true,
           ),
         ],

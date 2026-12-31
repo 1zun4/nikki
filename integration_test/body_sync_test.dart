@@ -82,7 +82,7 @@ void main() {
     await $(const ValueKey('appSignInButton')).tap();
     await $(const ValueKey('codeField')).enterText('000000');
     await $(const ValueKey('codeConfirm')).tap();
-    await $('This code was not right').waitUntilVisible();
+    await $(RegExp('wrong or has expired')).waitUntilVisible();
     await $(const ValueKey('codeField')).enterText('123456');
     await $(const ValueKey('codeConfirm')).tap();
     await $(RegExp('Last sync')).waitUntilVisible();

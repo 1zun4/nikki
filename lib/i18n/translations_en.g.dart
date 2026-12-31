@@ -1807,8 +1807,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Energy eaten'
   String get energyEaten => 'Energy eaten';
 
-  /// en: 'Energy goal'
-  String get energyGoal => 'Energy goal';
+  /// en: 'Calorie goal'
+  String get energyGoal => 'Calorie goal';
 
   /// en: 'Carbohydrates'
   String get carbs => 'Carbohydrates';
@@ -1879,9 +1879,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String appBusy({required Object app}) =>
       '${app} got too many requests. Try again in a few hours.';
 
-  /// en: '{app} did not accept this address or password.'
+  /// en: '{app} did not accept this address or password. Check both and try again.'
   String appWrongPassword({required Object app}) =>
-      '${app} did not accept this address or password.';
+      '${app} did not accept this address or password. Check both and try again.';
 
   /// en: 'Xiaomi asks for a check that Nikki can't show. Sign in once at account.xiaomi.com in your browser, then try again here.'
   String get appNeedsBrowser =>
@@ -1913,11 +1913,20 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Email address'
   String get emailAddress => 'Email address';
 
-  /// en: 'Email address, phone number or Xiaomi ID'
-  String get xiaomiUser => 'Email address, phone number or Xiaomi ID';
+  /// en: 'Xiaomi account'
+  String get xiaomiUser => 'Xiaomi account';
+
+  /// en: 'Email, phone number or ID'
+  String get xiaomiUserHint => 'Email, phone number or ID';
 
   /// en: 'Password'
   String get password => 'Password';
+
+  /// en: 'Show password'
+  String get showPassword => 'Show password';
+
+  /// en: 'Hide password'
+  String get hidePassword => 'Hide password';
 
   /// en: 'Your password goes to {app} once and is not saved. The sign-in stays on this phone and is in no backup.'
   String passwordUsedOnce({required Object app}) =>
@@ -1936,8 +1945,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String codeSentTo({required Object target}) =>
       'Xiaomi sent a code to ${target}.';
 
-  /// en: 'This code was not right'
-  String get wrongCode => 'This code was not right';
+  /// en: 'This code is wrong or has expired. Cancel and sign in again for a new one.'
+  String get wrongCode =>
+      'This code is wrong or has expired. Cancel and sign in again for a new one.';
 
   /// en: 'Sign out of {app}?'
   String signOutOfApp({required Object app}) => 'Sign out of ${app}?';
@@ -2876,7 +2886,7 @@ extension on Translations {
           'bodyColumnUnit' => 'Unit',
           'bodyColumnSource' => 'Source',
           'energyEaten' => 'Energy eaten',
-          'energyGoal' => 'Energy goal',
+          'energyGoal' => 'Calorie goal',
           'carbs' => 'Carbohydrates',
           'protein' => 'Protein',
           'fat' => 'Fat',
@@ -2904,7 +2914,7 @@ extension on Translations {
           'appBusy' => ({required Object app}) =>
               '${app} got too many requests. Try again in a few hours.',
           'appWrongPassword' => ({required Object app}) =>
-              '${app} did not accept this address or password.',
+              '${app} did not accept this address or password. Check both and try again.',
           'appNeedsBrowser' =>
             'Xiaomi asks for a check that Nikki can\'t show. Sign in once at account.xiaomi.com in your browser, then try again here.',
           'appSignedOut' => ({required Object app}) =>
@@ -2919,8 +2929,11 @@ extension on Translations {
             'This phone can\'t read the saved sign-in any more. Sign in again, your diary is still here.',
           'signInToApp' => ({required Object app}) => 'Sign in to ${app}',
           'emailAddress' => 'Email address',
-          'xiaomiUser' => 'Email address, phone number or Xiaomi ID',
+          'xiaomiUser' => 'Xiaomi account',
+          'xiaomiUserHint' => 'Email, phone number or ID',
           'password' => 'Password',
+          'showPassword' => 'Show password',
+          'hidePassword' => 'Hide password',
           'passwordUsedOnce' => ({required Object app}) =>
               'Your password goes to ${app} once and is not saved. The sign-in stays on this phone and is in no backup.',
           'enterCode' => 'Enter code',
@@ -2928,7 +2941,8 @@ extension on Translations {
           'codeSent' => 'Xiaomi sent you a code.',
           'codeSentTo' => ({required Object target}) =>
               'Xiaomi sent a code to ${target}.',
-          'wrongCode' => 'This code was not right',
+          'wrongCode' =>
+            'This code is wrong or has expired. Cancel and sign in again for a new one.',
           'signOutOfApp' => ({required Object app}) => 'Sign out of ${app}?',
           'signOutOfAppQuestion' => ({required Object app}) =>
               'What ${app} brought into your diary can stay or go too. Values you typed or corrected yourself always stay.',
