@@ -44,6 +44,7 @@ path = [
   ".github/workflows/facts.yml",
   ".github/workflows/pages.yml",
   ".github/workflows/release.yml",
+  ".github/workflows/server.yml",
   "AGENTS.md",
   "CLAUDE.md",
   "android/app/src/androidTest/java/com/deliacheminot/mona/TaskClosingRunner.java",

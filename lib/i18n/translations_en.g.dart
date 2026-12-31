@@ -995,60 +995,27 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Cannot exceed total capacity'
   String get cannotExceedTotalCapacity => 'Cannot exceed total capacity';
 
-  /// en: 'Import from another app'
-  String get importFromApp => 'Import from another app';
+  /// en: 'Account'
+  String get account => 'Account';
 
-  /// en: 'Adds a backup of Mona or a measurements CSV to your diary'
-  String get importFromAppDescription =>
-      'Adds a backup of Mona or a measurements CSV to your diary';
+  /// en: 'Account created'
+  String get accountCreated => 'Account created';
 
-  /// en: 'Saved on {date}'
-  String importSavedAt({required Object date}) => 'Saved on ${date}';
+  /// en: 'Account deleted'
+  String get accountDeleted => 'Account deleted';
 
-  /// en: 'New'
-  String get importNew => 'New';
+  /// en: 'That did not work. Try again.'
+  String get accountFailed => 'That did not work. Try again.';
 
-  /// en: 'Different in the file'
-  String get importChanged => 'Different in the file';
+  /// en: 'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.'
+  String get accountIntroduction =>
+      'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.';
 
-  /// en: 'Only what you tick replaces the entry in Nikki.'
-  String get importChangedHint =>
-      'Only what you tick replaces the entry in Nikki.';
+  /// en: 'Off. Nikki works without one.'
+  String get accountOff => 'Off. Nikki works without one.';
 
-  /// en: 'Deleted in Nikki. Tick it to bring it back.'
-  String get importDeleted => 'Deleted in Nikki. Tick it to bring it back.';
-
-  /// en: 'Not in the file'
-  String get importMissing => 'Not in the file';
-
-  /// en: 'Not imported'
-  String get importUnknown => 'Not imported';
-
-  /// en: 'Nikki doesn't know these parts of the file.'
-  String get importUnknownHint =>
-      'Nikki doesn\'t know these parts of the file.';
-
-  /// en: 'Everything in this file is already in Nikki.'
-  String get importNothingNew => 'Everything in this file is already in Nikki.';
-
-  /// en: 'Settings saved'
-  String get importSettingsSaved => 'Settings saved';
-
-  /// en: 'Nikki can't read this file. It reads backups of Mona and measurements CSV files.'
-  String get importUnreadable =>
-      'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.';
-
-  /// en: 'This is a backup of Nikki. Use “Restore” for it.'
-  String get importIsNikkiBackup =>
-      'This is a backup of Nikki. Use “Restore” for it.';
-
-  /// en: 'This backup comes from a newer version of Mona. Update Nikki first.'
-  String get importNewerMona =>
-      'This backup comes from a newer version of Mona. Update Nikki first.';
-
-  /// en: 'This backup is too old. Update Mona, open it once and export again.'
-  String get importOlderMona =>
-      'This backup is too old. Update Mona, open it once and export again.';
+  /// en: 'Key can't be read. Sign in again.'
+  String get accountUnreadable => 'Key can\'t be read. Sign in again.';
 
   /// en: 'Back up'
   String get backUp => 'Back up';
@@ -1060,39 +1027,47 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String backupDamaged({required Object error}) =>
       'The file is damaged: ${error}';
 
-  /// en: 'Restore'
-  String get restore => 'Restore';
+  /// en: 'May only read and write the diary'
+  String get browserMayUseTheDiary => 'May only read and write the diary';
 
-  /// en: 'Go back to a backup of Nikki'
-  String get restoreDescription => 'Go back to a backup of Nikki';
+  /// en: 'Copy'
+  String get copyWords => 'Copy';
 
-  /// en: 'Replace your diary?'
-  String get restoreQuestion => 'Replace your diary?';
+  /// en: 'Create an account'
+  String get createAccount => 'Create an account';
 
-  /// en: 'The backup of {date} replaces everything in Nikki. You can't undo this.'
-  String restoreWarning({required Object date}) =>
-      'The backup of ${date} replaces everything in Nikki. You can\'t undo this.';
+  /// en: 'Have paper or a password manager ready'
+  String get createAccountDescription =>
+      'Have paper or a password manager ready';
 
-  /// en: 'Backup restored'
-  String get restoreDone => 'Backup restored';
+  /// en: 'Nikki scales the curve to the blood tests you add.'
+  String get curveCalibration =>
+      'Nikki scales the curve to the blood tests you add.';
 
-  /// en: 'Nothing was restored. {error}'
-  String restoreFailed({required Object error}) =>
-      'Nothing was restored. ${error}';
+  /// en: 'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.'
+  String get curveCalibrationOff =>
+      'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.';
 
-  /// en: 'This file isn't a backup of Nikki.'
-  String get restoreNoBackup => 'This file isn\'t a backup of Nikki.';
-
-  /// en: 'This is a backup of Mona. Use “Import from another app” for it.'
-  String get restoreIsMonaBackup =>
-      'This is a backup of Mona. Use “Import from another app” for it.';
-
-  /// en: 'This backup comes from a newer version of Nikki. Update Nikki first.'
-  String get restoreNewerNikki =>
-      'This backup comes from a newer version of Nikki. Update Nikki first.';
+  /// en: 'Estimate. Model by WHSAH, injection values made for Mona'
+  String get curveEstimate =>
+      'Estimate. Model by WHSAH, injection values made for Mona';
 
   /// en: 'Daily backup'
   String get dailyBackup => 'Daily backup';
+
+  /// en: 'Choose a folder'
+  String get dailyBackupChooseFolder => 'Choose a folder';
+
+  /// en: 'The daily backup failed'
+  String get dailyBackupFailed => 'The daily backup failed';
+
+  /// en: 'Nikki can't save into “{folder}”. Tap to choose a folder again.'
+  String dailyBackupFailedHint({required Object folder}) =>
+      'Nikki can\'t save into “${folder}”. Tap to choose a folder again.';
+
+  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Anybody who gets one of these files can read your whole diary.'
+  String get dailyBackupHint =>
+      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.';
 
   /// en: 'Into a folder you choose, when you open Nikki'
   String get dailyBackupOff => 'Into a folder you choose, when you open Nikki';
@@ -1109,31 +1084,35 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String dailyBackupWaiting({required Object folder}) =>
       'In “${folder}”, not backed up yet';
 
-  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Anybody who gets one of these files can read your whole diary.'
-  String get dailyBackupHint =>
-      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.';
+  /// en: 'Delete account'
+  String get deleteAccount => 'Delete account';
 
-  /// en: 'Choose a folder'
-  String get dailyBackupChooseFolder => 'Choose a folder';
+  /// en: 'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.'
+  String get deleteAccountExplanation =>
+      'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.';
 
-  /// en: 'The daily backup failed'
-  String get dailyBackupFailed => 'The daily backup failed';
+  /// en: 'Delete your account?'
+  String get deleteAccountQuestion => 'Delete your account?';
 
-  /// en: 'Nikki can't save into “{folder}”. Tap to choose a folder again.'
-  String dailyBackupFailedHint({required Object folder}) =>
-      'Nikki can\'t save into “${folder}”. Tap to choose a folder again.';
+  /// en: 'Name of this phone'
+  String get deviceName => 'Name of this phone';
 
-  /// en: 'Nikki scales the curve to the blood tests you add.'
-  String get curveCalibration =>
-      'Nikki scales the curve to the blood tests you add.';
+  /// en: 'Android phone'
+  String get deviceNameDefault => 'Android phone';
 
-  /// en: 'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.'
-  String get curveCalibrationOff =>
-      'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.';
+  /// en: 'Devices'
+  String get devices => 'Devices';
 
-  /// en: 'Estimate. Model by WHSAH, injection values made for Mona'
-  String get curveEstimate =>
-      'Estimate. Model by WHSAH, injection values made for Mona';
+  /// en: 'Enter the 24 words'
+  String get enterWords => 'Enter the 24 words';
+
+  /// en: 'Enter your 24 words again, so that you know they are written down correctly.'
+  String get enterWordsAgain =>
+      'Enter your 24 words again, so that you know they are written down correctly.';
+
+  /// en: 'Enter the 24 words you wrote down when you created the account.'
+  String get enterWordsToSignIn =>
+      'Enter the 24 words you wrote down when you created the account.';
 
   /// en: 'Facts and sources'
   String get facts => 'Facts and sources';
@@ -1150,8 +1129,79 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Search'
   String get factsSearch => 'Search';
 
+  /// en: 'Different in the file'
+  String get importChanged => 'Different in the file';
+
+  /// en: 'Only what you tick replaces the entry in Nikki.'
+  String get importChangedHint =>
+      'Only what you tick replaces the entry in Nikki.';
+
+  /// en: 'Deleted in Nikki. Tick it to bring it back.'
+  String get importDeleted => 'Deleted in Nikki. Tick it to bring it back.';
+
+  /// en: 'Import from another app'
+  String get importFromApp => 'Import from another app';
+
+  /// en: 'Adds a backup of Mona or a measurements CSV to your diary'
+  String get importFromAppDescription =>
+      'Adds a backup of Mona or a measurements CSV to your diary';
+
+  /// en: 'This is a backup of Nikki. Use “Restore” for it.'
+  String get importIsNikkiBackup =>
+      'This is a backup of Nikki. Use “Restore” for it.';
+
+  /// en: 'Not in the file'
+  String get importMissing => 'Not in the file';
+
+  /// en: 'New'
+  String get importNew => 'New';
+
+  /// en: 'This backup comes from a newer version of Mona. Update Nikki first.'
+  String get importNewerMona =>
+      'This backup comes from a newer version of Mona. Update Nikki first.';
+
+  /// en: 'Everything in this file is already in Nikki.'
+  String get importNothingNew => 'Everything in this file is already in Nikki.';
+
+  /// en: 'This backup is too old. Update Mona, open it once and export again.'
+  String get importOlderMona =>
+      'This backup is too old. Update Mona, open it once and export again.';
+
+  /// en: 'Saved on {date}'
+  String importSavedAt({required Object date}) => 'Saved on ${date}';
+
+  /// en: 'Settings saved'
+  String get importSettingsSaved => 'Settings saved';
+
+  /// en: 'Not imported'
+  String get importUnknown => 'Not imported';
+
+  /// en: 'Nikki doesn't know these parts of the file.'
+  String get importUnknownHint =>
+      'Nikki doesn\'t know these parts of the file.';
+
+  /// en: 'Nikki can't read this file. It reads backups of Mona and measurements CSV files.'
+  String get importUnreadable =>
+      'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.';
+
+  /// en: 'Invitation'
+  String get invitation => 'Invitation';
+
+  /// en: 'This invitation is unknown or already used'
+  String get invitationNeeded => 'This invitation is unknown or already used';
+
+  /// en: 'This phone can't read its key any more. Sign in again with the 24 words. Your diary is still here.'
+  String get keyUnreadable =>
+      'This phone can\'t read its key any more. Sign in again with the 24 words. Your diary is still here.';
+
+  /// en: 'Last used {time}'
+  String lastUsed({required Object time}) => 'Last used ${time}';
+
   /// en: 'Open {source}'
   String openSource({required Object source}) => 'Open ${source}';
+
+  /// en: 'May do everything'
+  String get phoneMayDoEverything => 'May do everything';
 
   /// en: 'Quote checked by hand, {date}'
   String quoteCheckedByHand({required Object date}) =>
@@ -1160,6 +1210,137 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Quote compared with {service}, {date}'
   String quoteCompared({required Object service, required Object date}) =>
       'Quote compared with ${service}, ${date}';
+
+  /// en: 'Restore'
+  String get restore => 'Restore';
+
+  /// en: 'Go back to a backup of Nikki'
+  String get restoreDescription => 'Go back to a backup of Nikki';
+
+  /// en: 'Backup restored'
+  String get restoreDone => 'Backup restored';
+
+  /// en: 'Nothing was restored. {error}'
+  String restoreFailed({required Object error}) =>
+      'Nothing was restored. ${error}';
+
+  /// en: 'This is a backup of Mona. Use “Import from another app” for it.'
+  String get restoreIsMonaBackup =>
+      'This is a backup of Mona. Use “Import from another app” for it.';
+
+  /// en: 'This backup comes from a newer version of Nikki. Update Nikki first.'
+  String get restoreNewerNikki =>
+      'This backup comes from a newer version of Nikki. Update Nikki first.';
+
+  /// en: 'This file isn't a backup of Nikki.'
+  String get restoreNoBackup => 'This file isn\'t a backup of Nikki.';
+
+  /// en: 'Replace your diary?'
+  String get restoreQuestion => 'Replace your diary?';
+
+  /// en: 'The backup of {date} replaces everything in Nikki. You can't undo this.'
+  String restoreWarning({required Object date}) =>
+      'The backup of ${date} replaces everything in Nikki. You can\'t undo this.';
+
+  /// en: 'Confirm your screen lock'
+  String get screenLockHint => 'Confirm your screen lock';
+
+  /// en: 'Unlock to change your account'
+  String get screenLockReason => 'Unlock to change your account';
+
+  /// en: 'Is it you?'
+  String get screenLockTitle => 'Is it you?';
+
+  /// en: 'Server'
+  String get server => 'Server';
+
+  /// en: 'Server address'
+  String get serverAddress => 'Server address';
+
+  /// en: 'Enter an address like nikki.example.org'
+  String get serverAddressInvalid => 'Enter an address like nikki.example.org';
+
+  /// en: 'Addresses with umlauts or special letters are not supported'
+  String get serverAddressNoUmlauts =>
+      'Addresses with umlauts or special letters are not supported';
+
+  /// en: '{server} is busy. Try again later.'
+  String serverBusy({required Object server}) =>
+      '${server} is busy. Try again later.';
+
+  /// en: '{server} could not do that. Try again later.'
+  String serverFailed({required Object server}) =>
+      '${server} could not do that. Try again later.';
+
+  /// en: '{server} is not a Nikki server'
+  String serverIsNotNikki({required Object server}) =>
+      '${server} is not a Nikki server';
+
+  /// en: 'Your IP address, when you use your account and the names you give your devices'
+  String get serverLearns =>
+      'Your IP address, when you use your account and the names you give your devices';
+
+  /// en: 'Never your 24 words and nothing from your diary'
+  String get serverNeverLearns =>
+      'Never your 24 words and nothing from your diary';
+
+  /// en: '{server} can't be reached'
+  String serverUnreachable({required Object server}) =>
+      '${server} can\'t be reached';
+
+  /// en: 'Sign in'
+  String get signIn => 'Sign in';
+
+  /// en: 'Sign in again'
+  String get signInAgain => 'Sign in again';
+
+  /// en: 'Sign in with 24 words'
+  String get signInWithWords => 'Sign in with 24 words';
+
+  /// en: 'If you already have an account'
+  String get signInWithWordsDescription => 'If you already have an account';
+
+  /// en: 'Sign out'
+  String get signOut => 'Sign out';
+
+  /// en: 'Sign out anyway'
+  String get signOutAnyway => 'Sign out anyway';
+
+  /// en: 'It needs your phone to sign in again.'
+  String get signOutBrowserExplanation =>
+      'It needs your phone to sign in again.';
+
+  /// en: 'Sign out {name}?'
+  String signOutDevice({required Object name}) => 'Sign out ${name}?';
+
+  /// en: 'It keeps its diary and its key. Whoever can unlock it can sign in again.'
+  String get signOutPhoneExplanation =>
+      'It keeps its diary and its key. Whoever can unlock it can sign in again.';
+
+  /// en: 'Sign out on this phone'
+  String get signOutThisPhone => 'Sign out on this phone';
+
+  /// en: 'Your diary stays on this phone. To sign in again you need the 24 words.'
+  String get signOutThisPhoneExplanation =>
+      'Your diary stays on this phone. To sign in again you need the 24 words.';
+
+  /// en: 'If you sign out anyway, this phone stays in the list of devices until another one signs it out.'
+  String get signOutWithoutServer =>
+      'If you sign out anyway, this phone stays in the list of devices until another one signs it out.';
+
+  /// en: '{server} takes no new accounts at the moment'
+  String signUpClosed({required Object server}) =>
+      '${server} takes no new accounts at the moment';
+
+  /// en: 'Signed in'
+  String get signedIn => 'Signed in';
+
+  /// en: 'This phone is signed out'
+  String get signedOutElsewhere => 'This phone is signed out';
+
+  /// en: 'The server does not know its session any more, for example because another device signed it out. Your diary is still here.'
+  String get signedOutElsewhereExplanation =>
+      'The server does not know its session any more, for example because another device signed it out. Your diary is still here.';
 
   /// en: 'Community model, {name}'
   String sourceCommunityModel({required Object name}) =>
@@ -1183,6 +1364,63 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Study, {who}'
   String sourceStudy({required Object who}) => 'Study, ${who}';
+
+  /// en: 'This phone'
+  String get thisPhone => 'This phone';
+
+  /// en: 'Too many tries. Wait a minute.'
+  String get tooManyRequests => 'Too many tries. Wait a minute.';
+
+  /// en: 'Too many devices are signed in. Sign one out first.'
+  String get tooManySessions =>
+      'Too many devices are signed in. Sign one out first.';
+
+  /// en: 'Try again'
+  String get tryAgain => 'Try again';
+
+  /// en: '{server} has no account with these words'
+  String unknownAccount({required Object server}) =>
+      '${server} has no account with these words';
+
+  /// en: 'What nobody can restore'
+  String get whatNobodyCanRestore => 'What nobody can restore';
+
+  /// en: 'What the server learns'
+  String get whatTheServerLearns => 'What the server learns';
+
+  /// en: 'Whoever has the 24 words has the account. Never send them to anybody.'
+  String get whoeverHasTheWords =>
+      'Whoever has the 24 words has the account. Never send them to anybody.';
+
+  /// en: '{count} of 24'
+  String wordCount({required Object count}) => '${count} of 24';
+
+  /// en: '“{word}” is not one of the words'
+  String wordUnknown({required Object word}) =>
+      '“${word}” is not one of the words';
+
+  /// en: 'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.'
+  String get wordsAreTheOnlyWayIn =>
+      'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.';
+
+  /// en: 'Copied. Other apps can read the clipboard.'
+  String get wordsCopied => 'Copied. Other apps can read the clipboard.';
+
+  /// en: 'These are not the words from the page before'
+  String get wordsDiffer => 'These are not the words from the page before';
+
+  /// en: '24 words'
+  String get wordsField => '24 words';
+
+  /// en: 'A word is wrong or in the wrong place'
+  String get wordsWrong => 'A word is wrong or in the wrong place';
+
+  /// en: 'Your 24 words'
+  String get yourWords => 'Your 24 words';
+
+  /// en: 'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.'
+  String get yourWordsIntroduction =>
+      'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.';
 
   /// en: 'Body'
   String get nav_body => 'Body';
@@ -1767,6 +2005,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: 'sprays',
       );
 
+  /// en: '(one) {{count} entry imported} (other) {{count} entries imported}'
+  String importDone({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} entry imported',
+        other: '${count} entries imported',
+      );
+
   /// en: '(one) {{count} entry is already in Nikki} (other) {{count} entries are already in Nikki}'
   String importPresent({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1782,14 +2028,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: '1 line could not be read: ${lines}',
         other: '${count} lines could not be read: ${lines}',
       );
-
-  /// en: '(one) {{count} entry imported} (other) {{count} entries imported}'
-  String importDone({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: '${count} entry imported',
-        other: '${count} entries imported',
-      );
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -1800,738 +2038,847 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 extension on Translations {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Nikki',
-      'nav_home' => 'Nikki',
-      'nav_intakes' => 'Intakes',
-      'nav_levels' => 'Levels',
-      'nav_supplies' => 'Supplies',
-      'takeAnIntake' => 'Take an intake',
-      'addAnItem' => 'Add an item',
-      'empty_home' => 'Start by adding a schedule in Settings',
-      'allDone' => 'All done!',
-      'noIntakesDue' => 'No intakes due today',
-      'upcoming' => 'Upcoming',
-      'asNeeded' => 'As needed',
-      'taken' => 'Taken',
-      'yesterday' => 'yesterday',
-      'tomorrow' => 'tomorrow',
-      'lastTaken' => 'Last taken',
-      'neverTakenYet' => 'Never taken yet',
-      'scheduleFrequencyDaily' => 'Daily',
-      'scheduleFrequencyDailyDescription' => 'Every day, at specific times',
-      'scheduleFrequencyInterval' => 'Interval',
-      'scheduleFrequencyIntervalDescription' => 'Every few days',
-      'scheduleFrequencyWeekly' => 'Weekly',
-      'scheduleFrequencyWeeklyDescription' => 'Certain days of the week',
-      'scheduleFrequencyMonthly' => 'Monthly',
-      'scheduleFrequencyMonthlyDescription' => 'The same day every month',
-      'scheduleFrequencyAsNeeded' => 'As needed',
-      'scheduleFrequencyAsNeededDescription' => 'No fixed schedule',
-      'newUpdateAvailable' => 'A new update is available!',
-      'goToSettings' => 'Go to Settings',
-      'settingsTitle' => 'Settings',
-      'notifications' => 'Notifications',
-      'schedulesAndNotifications' => 'Schedules & notifications',
-      'general' => 'General',
-      'schedules' => 'Schedules',
-      'noSchedules' => 'No schedules',
-      'language' => 'Language',
-      'languageFollowDevice' => 'Follow device language',
-      'enableNotifications' => 'Enable notifications',
-      'enableNotificationsDescription' => 'Send reminders',
-      'anchorToLastIntake' => 'Recalculate based on last intake',
-      'anchorToLastIntakeDescription' =>
-        'Schedules the next intake a full interval after you last took it',
-      'notificationsDisabledTitle' => 'Notifications are disabled',
-      'clickToOpenSettings' => 'Click to open settings',
-      'exactRemindersDisabled' => 'Exact reminder times are disabled',
-      'remindersDelayed' =>
-        'Reminders may be slightly delayed. Tap to open settings.',
-      'medicalSettings' => 'Medical settings',
-      'theme' => 'Theme',
-      'themeCustomizeColors' => 'Customize the app colors',
-      'customThemeEnabled' => 'Custom theme',
-      'themeGenerate' => 'Generate',
-      'themeVariant' => 'Variant',
-      'themeContrast' => 'Contrast',
-      'themeContrastStandard' => 'Standard',
-      'themeContrastMedium' => 'Medium',
-      'themeContrastHigh' => 'High',
-      'autoUpdate' => 'Auto-Update',
-      'autoUpdateDescription' =>
-        'Automatically check new updates when app is launched',
-      'checkForUpdates' => 'Check for Updates',
-      'checkForUpdatesDescription' =>
-        'Check for the latest version manually\nThis will connect you to Internet\n(No data will be sent)',
-      'appVersion' => ({required Object version}) =>
-          'Nikki ${version}, a modified version of Mona',
-      'getInvolved' => 'Get involved',
-      'reportBug' => 'Report a bug',
-      'reportBugDescription' => 'Open an issue on GitHub',
-      'translateApp' => 'Translate the app',
-      'translateAppDescription' => 'Help translate Mona on Weblate',
-      'missingTranslation' => 'Is a translation missing?',
-      'donate' => 'Donate',
-      'donateDescription' => 'Support Mona on Ko-fi',
-      'backupSaved' => 'Backup saved',
-      'exportFailed' => ({required Object error}) =>
-          'Failed to export: ${error}',
-      'importDataTitle' => 'Import Data',
-      'importDataSubtitle' => 'Restore data from a JSON backup',
-      'importDataOverwriteWarning' =>
-        'This will overwrite all your current data with the backup. This action cannot be undone. Do you want to continue?',
-      'importConfirm' => 'Import',
-      'importSuccessfulTitle' => 'Import Successful',
-      'importRestartRequired' =>
-        'Please restart the app to apply the restored data.',
-      'closeApp' => 'Close App',
-      'importFailed' => ({required Object error}) =>
-          'Failed to import: ${error}',
-      'updates' => 'Updates',
-      'dataManagement' => 'Data Management',
-      'exportDataTitle' => 'Export Data',
-      'exportDataSubtitle' => 'Save your data to a JSON file',
-      'units' => 'Units',
-      'updateNoCompatibleApk' => 'No compatible update found for your device.',
-      'updateAppUpToDate' => 'Your app is up to date!',
-      'updateCheckNetworkError' => 'Could not check for updates right now.',
-      'updateDialogTitle' => 'Update Available',
-      'updateDialogBody' => (
-              {required Object latest, required Object current}) =>
-          'Version ${latest} is available! (Current: ${current})\n\nAn update compatible with your device is ready to be installed.',
-      'updateDownloadAndInstall' => 'Download & Install',
-      'updateInstallPermissionRequired' =>
-        'Permission is required to install updates.',
-      'updateDownloadingTitle' => 'Downloading Update...',
-      'updateFailedOpenInstaller' => ({required Object message}) =>
-          'Failed to open installer: ${message}',
-      'updateDownloadFailed' =>
-        'Download failed. Please check your connection.',
-      'secretSettings' => 'Secret settings',
-      'slimeMode' => 'Slime mode',
-      'notificationMedicationReminderTitle' =>
-        ({required Object scheduleName}) => 'Time to take ${scheduleName}',
-      'notificationMedicationReminderBodyDate' => ({required Object date}) =>
-          'Scheduled for ${date}',
-      'notificationMedicationReminderBodyTime' => ({required Object time}) =>
-          'Scheduled for ${time}',
-      'notificationMedicationReminderBodyWeekday' =>
-        ({required Object weekday}) => 'Scheduled for ${weekday}',
-      'addSchedule' => 'Add a schedule',
-      'addScheduleToGetStarted' => 'Add a schedule to get started.',
-      'newSchedule' => 'New schedule',
-      'every' => 'Every',
-      'days' => 'days',
-      'dayOfMonth' => 'Day of the month',
-      'months' => 'months',
-      'startDate' => 'Start date',
-      'pickATime' => 'Pick a time',
-      'addIntakeTime' => 'Add a time',
-      'editScheduleInfo' => 'Edit schedule info',
-      'scheduling' => 'Scheduling',
-      'editSchedule' => 'Edit schedule',
-      'deleteSchedule' => ({required Object name}) => 'Delete ${name}?',
-      'addNotification' => 'Add a notification',
-      'empty_intakes' => 'Taken intakes will appear here',
-      'LevelsCalibration' => 'Calibration',
-      'LevelsCalibrationDescription' =>
-        'Calibrate simulator based on blood tests',
-      'HrtCounter' => 'Time on HRT',
-      'HrtCounterDescription' =>
-        'Show how long you\'ve been on HRT and your total intakes',
-      'hrtStartDate' => 'HRT start date',
-      'hrtStartDateDefault' => 'Date of your first intake',
-      'hrtWidgetPlaceholder' => 'Open Nikki to log your first intake',
-      'hrtWidgetPreviewSample' => 'On HRT for 8 months',
-      'hrtWidgetPreviewIntakeSample' => '16 intakes logged',
-      'startOfDay' => 'Start of day',
-      'startOfDayDescription' => ({required Object time}) =>
-          'Time before ${time} counts toward the previous day',
-      'chooseSchedule' => 'Choose a schedule',
-      'addSchedulesFirst' => 'Add schedules first.',
-      'editIntake' => 'Edit intake',
-      'date' => 'Date',
-      'amount' => 'Amount',
-      'takenAmount' => 'Taken amount',
-      'wastedAmount' => 'Wasted amount',
-      'addWastedAmount' => 'Add wasted amount',
-      'none' => 'None',
-      'clear' => 'Clear',
-      'supplyItem' => 'Supply item',
-      'chooseItem' => 'Choose an item',
-      'noItemsToAdd' => 'No items available',
-      'injectionSide' => 'Injection side',
-      'deleteIntake' => 'Delete this intake?',
-      'takeMedication' => ({required Object scheduleName}) =>
-          'Take ${scheduleName}',
-      'takeIntake' => 'Take intake',
-      'intakeRecorded' => 'Intake recorded',
-      'deadSpace' => 'Dead space',
-      'addDeadSpace' => 'Add dead space',
-      'suggested' => 'Suggested',
-      'deadSpaceStandard' => 'Standard',
-      'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
-      'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
-      'deadSpaceFixedNeedle' => 'Fixed needle syringe',
-      'deadSpaceCustom' => 'Custom',
-      'enterDeadSpace' => 'Enter a dead space',
-      'notes' => 'Notes',
-      'injectionType' => 'Injection type',
-      'intramuscular' => 'Intramuscular',
-      'subcutaneous' => 'Subcutaneous',
-      'microliters' => 'μL',
-      'milliliters' => 'mL',
-      'empty_levels' =>
-        'Add a blood test or log an estradiol injection to get started',
-      'bloodTestsTitle' => 'Blood Tests',
-      'estradiolLevelsTitle' => 'Estradiol levels',
-      'week' => 'W',
-      'twoWeeks' => '2 W',
-      'threeMonths' => '3 M',
-      'sixMonths' => '6 M',
-      'month' => 'M',
-      'year' => 'Y',
-      'empty_blood_tests' =>
-        'Taken blood tests will appear here. Start by using the Add button!',
-      'addBloodTest' => 'Add a blood test',
-      'editBloodTest' => 'Edit blood test',
-      'newBloodTest' => 'New blood test',
-      'deleteBloodTest' => 'Delete this blood test?',
-      'estradiolLevelLabel' => 'Estradiol level',
-      'testosteroneLevelLabel' => 'Testosterone level',
-      'bloodTestDateLabel' => 'Test date',
-      'chartNowConcentration' => ({required Object value}) => 'Now ${value}',
-      'chartBloodTestLevelTooltip' =>
-        ({required Object date, required Object level}) => '${date}: ${level}',
-      'chartLevelTooltip' => ({required Object date, required Object level}) =>
-          '${date}: ${level}',
-      'empty_supplies' => 'No supplies. Add an item to get started.',
-      'newItem' => 'New item',
-      'adminRoute' => 'Administration route',
-      'totalAmount' => 'Total amount',
-      'concentration' => 'Concentration',
-      'dosePerUnitLabel' => ({required Object unit}) => 'Dose per ${unit}',
-      'editItem' => 'Edit item',
-      'usedAmount' => 'Used amount',
-      'deleteItem' => ({required Object name}) => 'Delete ${name}?',
-      'allItemsFilter' => 'All',
-      'medicationItemsFilter' => 'Medication',
-      'genericItems' => 'Consumables',
-      'medicationItemType' => 'Medication',
-      'genericItemType' => 'Consumable',
-      'supplyType' => 'Type',
-      'syringe' => 'Syringes',
-      'wipe' => 'Wipes',
-      'needle' => 'Needles',
-      'gloves' => 'Gloves',
-      'bandage' => 'Bandages',
-      'syringeType' => 'Syringe type',
-      'needleType' => 'Needle type',
-      'notSpecified' => 'Not specified',
-      'syringeTypeStandard' => 'Standard',
-      'syringeTypeLowDeadSpace' => 'Low dead space',
-      'syringeTypeFixedNeedle' => 'Fixed needle',
-      'needleTypeStandard' => 'Standard',
-      'needleTypeLowDeadSpace' => 'Low dead space',
-      'add' => 'Add',
-      'save' => 'Save',
-      'cancel' => 'Cancel',
-      'ok' => 'OK',
-      'next' => 'Next',
-      'delete' => 'Delete',
-      'deleteElement' => 'Delete this item?',
-      'irreversibleAction' => 'This action can\'t be undone.',
-      'name' => 'Name',
-      'molecule' => 'Molecule',
-      'ester' => 'Ester',
-      'estradiol' => 'Estradiol',
-      'progesterone' => 'Progesterone',
-      'testosterone' => 'Testosterone',
-      'nandrolone' => 'Nandrolone',
-      'dihydrotestosterone' => 'Dihydrotestosterone',
-      'spironolactone' => 'Spironolactone',
-      'cyproteroneAcetate' => 'Cyproterone acetate',
-      'leuprorelinAcetate' => 'Leuprorelin acetate',
-      'bicalutamide' => 'Bicalutamide',
-      'decapeptyl' => 'Decapeptyl',
-      'raloxifene' => 'Raloxifene',
-      'tamoxifen' => 'Tamoxifen',
-      'finasteride' => 'Finasteride',
-      'dutasteride' => 'Dutasteride',
-      'minoxidil' => 'Minoxidil',
-      'pioglitazone' => 'Pioglitazone',
-      'enanthate' => 'Enanthate',
-      'valerate' => 'Valerate',
-      'cypionate' => 'Cypionate',
-      'undecylate' => 'Undecylate',
-      'benzoate' => 'Benzoate',
-      'cypionateSuspension' => 'Cypionate suspension',
-      'medicationEstradiolEnanthate' => 'Estradiol enanthate',
-      'medicationEstradiolValerate' => 'Estradiol valerate',
-      'medicationEstradiolCypionate' => 'Estradiol cypionate',
-      'medicationEstradiolUndecylate' => 'Estradiol undecylate',
-      'medicationEstradiolBenzoate' => 'Estradiol benzoate',
-      'medicationEstradiolCypionateSuspension' =>
-        'Estradiol cypionate suspension',
-      'medicationTestosteroneEnanthate' => 'Testosterone enanthate',
-      'medicationTestosteroneValerate' => 'Testosterone valerate',
-      'medicationTestosteroneCypionate' => 'Testosterone cypionate',
-      'medicationTestosteroneUndecylate' => 'Testosterone undecylate',
-      'medicationTestosteroneBenzoate' => 'Testosterone benzoate',
-      'medicationTestosteroneCypionateSuspension' =>
-        'Testosterone cypionate suspension',
-      'injection' => 'Injection',
-      'oral' => 'Oral',
-      'sublingual' => 'Sublingual',
-      'patch' => 'Patch',
-      'gel' => 'Gel',
-      'implant' => 'Implant',
-      'suppository' => 'Suppository',
-      'transdermalSpray' => 'Transdermal spray',
-      'transdermalDrops' => 'Transdermal drops',
-      'deliveryForm' => 'Form',
-      'deliveryFormPump' => 'Pump',
-      'deliveryFormSachet' => 'Sachet',
-      'deliveryFormGram' => 'Tube',
-      'unitMilligram' => 'mg',
-      'unitMicrogramPerDay' => 'µg/day',
-      'unitPgPerMl' => 'pg/mL',
-      'unitPmolPerL' => 'pmol/L',
-      'unitNgPerDl' => 'ng/dL',
-      'unitNmolPerL' => 'nmol/L',
-      'unitNgPerMl' => 'ng/mL',
-      'unitNgPerL' => 'ng/L',
-      'unitMicrogramPerL' => 'µg/L',
-      'valueComparisonEqual' => 'Equal to',
-      'valueComparisonBelow' => 'At or below',
-      'valueComparisonAbove' => 'At or above',
-      'injectionSideLeft' => 'Left',
-      'injectionSideRight' => 'Right',
-      'placementLeft' => 'Left side',
-      'placementRight' => 'Right side',
-      'placementLeftThigh' => 'Left thigh',
-      'placementRightThigh' => 'Right thigh',
-      'placementLeftArm' => 'Left arm',
-      'placementRightArm' => 'Right arm',
-      'placementLeftButtock' => 'Left buttock',
-      'placementRightButtock' => 'Right buttock',
-      'placementLeftAbdomen' => 'Left abdomen',
-      'placementRightAbdomen' => 'Right abdomen',
-      'applicationSites' => 'Application sites',
-      'applicationSitesDescription' => 'Manage the sites you rotate between',
-      'applicationSitesInstructions' =>
-        'Manage the sites you rotate between. Sites are suggested based on your intakes history. Long press to reorder.',
-      'addApplicationSite' => 'Add site',
-      'customSiteLabel' => 'Custom site name',
-      'noApplicationSitesYet' => 'No sites yet',
-      'addSiteToGetStarted' => 'Add a site below to get started.',
-      'placementSuggestionPerScheduleTitle' => 'Suggest per schedule',
-      'placementSuggestionPerScheduleDescription' =>
-        'Base the next-site suggestion on this schedule\'s history only.',
-      'requiredField' => 'Required field',
-      'mustBePositiveNumber' => 'Must be a positive number',
-      'mustBeBetween1And28' => 'Must be between 1 and 28',
-      'mustBeAtMost' => ({required Object max}) => 'Must be at most ${max}',
-      'invalidTotalAmount' => 'Invalid total amount',
-      'cannotExceedTotalCapacity' => 'Cannot exceed total capacity',
-      'importFromApp' => 'Import from another app',
-      'importFromAppDescription' =>
-        'Adds a backup of Mona or a measurements CSV to your diary',
-      'importSavedAt' => ({required Object date}) => 'Saved on ${date}',
-      'importNew' => 'New',
-      'importChanged' => 'Different in the file',
-      'importChangedHint' => 'Only what you tick replaces the entry in Nikki.',
-      'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
-      'importMissing' => 'Not in the file',
-      'importUnknown' => 'Not imported',
-      'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
-      'importNothingNew' => 'Everything in this file is already in Nikki.',
-      'importSettingsSaved' => 'Settings saved',
-      'importUnreadable' =>
-        'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.',
-      'importIsNikkiBackup' =>
-        'This is a backup of Nikki. Use “Restore” for it.',
-      'importNewerMona' =>
-        'This backup comes from a newer version of Mona. Update Nikki first.',
-      'importOlderMona' =>
-        'This backup is too old. Update Mona, open it once and export again.',
-      'backUp' => 'Back up',
-      'backUpDescription' => 'Save your whole diary to a file',
-      'backupDamaged' => ({required Object error}) =>
-          'The file is damaged: ${error}',
-      'restore' => 'Restore',
-      'restoreDescription' => 'Go back to a backup of Nikki',
-      'restoreQuestion' => 'Replace your diary?',
-      'restoreWarning' => ({required Object date}) =>
-          'The backup of ${date} replaces everything in Nikki. You can\'t undo this.',
-      'restoreDone' => 'Backup restored',
-      'restoreFailed' => ({required Object error}) =>
-          'Nothing was restored. ${error}',
-      'restoreNoBackup' => 'This file isn\'t a backup of Nikki.',
-      'restoreIsMonaBackup' =>
-        'This is a backup of Mona. Use “Import from another app” for it.',
-      'restoreNewerNikki' =>
-        'This backup comes from a newer version of Nikki. Update Nikki first.',
-      'dailyBackup' => 'Daily backup',
-      'dailyBackupOff' => 'Into a folder you choose, when you open Nikki',
-      'dailyBackupOn' => ({required Object folder, required Object date}) =>
-          'In “${folder}”, last on ${date}',
-      'dailyBackupSaving' => ({required Object folder}) =>
-          'Saving into “${folder}”…',
-      'dailyBackupWaiting' => ({required Object folder}) =>
-          'In “${folder}”, not backed up yet',
-      'dailyBackupHint' =>
-        'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.',
-      'dailyBackupChooseFolder' => 'Choose a folder',
-      'dailyBackupFailed' => 'The daily backup failed',
-      'dailyBackupFailedHint' => ({required Object folder}) =>
-          'Nikki can\'t save into “${folder}”. Tap to choose a folder again.',
-      'curveCalibration' =>
-        'Nikki scales the curve to the blood tests you add.',
-      'curveCalibrationOff' =>
-        'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.',
-      'curveEstimate' =>
-        'Estimate. Model by WHSAH, injection values made for Mona',
-      'facts' => 'Facts and sources',
-      'factsDescription' => 'Everything Nikki states, with its source',
-      'factsNoMatch' => 'No entry matches',
-      'factsOtherStudies' => 'Other studies found something else',
-      'factsSearch' => 'Search',
-      'openSource' => ({required Object source}) => 'Open ${source}',
-      'quoteCheckedByHand' => ({required Object date}) =>
-          'Quote checked by hand, ${date}',
-      'quoteCompared' => ({required Object service, required Object date}) =>
-          'Quote compared with ${service}, ${date}',
-      'sourceCommunityModel' => ({required Object name}) =>
-          'Community model, ${name}',
-      'sourceGuideline' => ({required Object name}) => 'Guideline, ${name}',
-      'sourceMedicineLabel' => ({required Object name}) =>
-          'Medicine label, ${name}',
-      'sourceReport' => ({required Object name}) => 'Report, ${name}',
-      'sourceReview' => 'Review',
-      'sourceReviewOf' => ({required Object who}) => 'Review, ${who}',
-      'sourceStudy' => ({required Object who}) => 'Study, ${who}',
-      'nav_body' => 'Body',
-      'bodyOverview' => 'Overview',
-      'bodyTape' => 'Tape',
-      'bodyProgress' => 'Progress',
-      'bodyEmpty' =>
-        'No body values yet. Tap + to add a weight or tape measurement.',
-      'bodyAddTitle' => 'Add measurement',
-      'bodyAddWeight' => 'Weight and scale',
-      'bodyAddWeightSubtitle' => 'Weight and optional scale values',
-      'bodyAddTape' => 'Tape measurements',
-      'bodyAddTapeSubtitle' => 'Body circumferences',
-      'bodyEditTape' => 'Edit tape',
-      'bodySettings' => 'Body settings',
-      'bodyHistory' => 'Entries',
-      'bodyHistoryEmpty' => 'No measurements recorded yet.',
-      'bodyWeight' => 'Weight',
-      'bodyTrendWeight' => 'Trend weight',
-      'bodyTrendSubtitle' =>
-        'Smoothed over about 10 days, so that daily ups and downs even out',
-      'bodyLastWeighed' => ({required Object value}) =>
-          'Last weighed: ${value}',
-      'bodyBelowPeak' => ({required Object diff}) =>
-          '${diff} below the highest weight',
-      'bodyDiffToTrend' => 'Difference to the trend',
-      'bodyChange7d' => 'Change in 7 days',
-      'bodyChange30d' => 'Change in 30 days',
-      'bodyAvgLast8Weeks' => ({required Object rate}) =>
-          'Average of the last 8 weeks: ${rate} per week',
-      'bodyHighestWeight' => 'Highest weight',
-      'bodyWeeksMode' => 'Weeks',
-      'bodyTrendMode' => 'Trend',
-      'bodyRange4w' => '4W',
-      'bodyRange12w' => '12W',
-      'bodyRange6m' => '6M',
-      'bodyRange1y' => '1Y',
-      'bodyGoalWeight' => 'Goal weight',
-      'bodyGoalLegend' => ({required Object value}) => 'Goal ${value}',
-      'bodyGoalProgress' => (
-              {required Object pct, required Object remaining}) =>
-          '${pct}% reached, ${remaining} left',
-      'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
-      'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
-      'bodyGoalTarget' => ({required Object value}) => 'Goal ${value}',
-      'bodyHeight' => 'Height',
-      'bodyHeightMissing' =>
-        'Add your height in Body settings to calculate BMI and tape body fat.',
-      'bodyBmi' => 'BMI',
-      'bodyBmi25' => 'BMI 25',
-      'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
-      'bodyScaleValues' => 'Scale values',
-      'bodyComposition' => 'Body composition',
-      'bodyCompositionMass' => 'Mass',
-      'bodyCompositionPercent' => 'Percent',
-      'bodyFatPct' => 'Body fat',
-      'bodyFatMass' => 'Fat mass',
-      'bodyLeanMass' => 'Lean mass',
-      'bodyMuscle' => 'Muscle',
-      'bodyWaterPct' => 'Body water',
-      'bodyVisceralFat' => 'Visceral fat',
-      'bodyBone' => 'Bone mass',
-      'bodyBust' => 'Bust',
-      'bodyUnderBust' => 'Under bust',
-      'bodyWaistNavel' => 'Waist at navel',
-      'bodyWaistNavelHint' => 'At the navel (US Navy men\'s formula)',
-      'bodyWaistNarrowest' => 'Narrowest waist',
-      'bodyWaistNarrowestHint' =>
-        'At the narrowest place (US Navy women\'s formula)',
-      'bodyWaistWho' => 'Waist (WHO)',
-      'bodyWaistWhoHint' =>
-        'Halfway between lowest rib and hip bone (WHO ratio)',
-      'bodyHip' => 'Hip',
-      'bodyHipHint' => 'At the widest point of the buttocks',
-      'bodyThigh' => 'Thigh',
-      'bodyArm' => 'Arm',
-      'bodyNeck' => 'Neck',
-      'bodyNeckHint' => 'Just below the larynx',
-      'bodyWhr' => 'Waist-to-hip ratio',
-      'bodyWhrMissing' =>
-        'Add waist (WHO) and hip to calculate waist-to-hip ratio.',
-      'bodyNavyTitle' => 'Body fat from tape (US Navy)',
-      'bodyNavyBoth' => 'Both',
-      'bodyNavyWomen' => 'Women\'s',
-      'bodyNavyMen' => 'Men\'s',
-      'bodyNavyWomenLabel' => 'Women\'s formula (NHRC 84-29)',
-      'bodyNavyMenLabel' => 'Men\'s formula (NHRC 84-11)',
-      'bodyNavyRange' => ({required Object low, required Object high}) =>
-          '${low}–${high} %',
-      'bodyNavyInputError' =>
-        'Values are outside the valid range (0–100%). Check your measurements.',
-      'bodyNavyMissing' => ({required Object fields}) =>
-          'Still needed: ${fields}',
-      'bodyTapeEmpty' => 'No tape measurements yet.',
-      'bodyPhases' => 'Phases of loss',
-      'bodyPhasesHint' => 'Loss since each phase\'s peak weight',
-      'bodyPhaseCurrent' => 'Current phase',
-      'bodyPhasePrevious' => 'Previous phase',
-      'bodyPhaseSummary' => ({required Object weeks, required Object start}) =>
-          '${weeks} wk · from ${start}',
-      'bodyPhaseRange' => (
-              {required Object weeks,
-              required Object start,
-              required Object end}) =>
-          '${weeks} wk · ${start} – ${end}',
-      'bodyWeekTick' => ({required Object week}) => 'W${week}',
-      'bodyMilestones' => 'Milestones',
-      'bodyMilestoneReached' => ({required Object date}) => 'Reached ${date}',
-      'bodyMilestoneRemaining' => ({required Object remaining}) =>
-          '${remaining} left',
-      'bodyCoverage' => 'Days with data per year',
-      'bodyCoverageYear' => 'Year',
-      'bodyCoverageWeight' => 'Weight',
-      'bodyCoverageScale' => 'Scale',
-      'bodyCoverageTape' => 'Tape',
-      'bodySingleMetric' => 'Single metric',
-      'bodyChartSummary' => (
-              {required Object title,
-              required Object start,
-              required Object end,
-              required Object first,
-              required Object last}) =>
-          '${title} from ${start} to ${end}: from ${first} to ${last}',
-      'bodyChartSingleSummary' => (
-              {required Object title,
-              required Object date,
-              required Object value}) =>
-          '${title} on ${date}: ${value}',
-      'bodyPhasesChartSummary' => (
-              {required Object weeks, required Object loss}) =>
-          'Phases of loss over ${weeks} weeks: ${loss}',
-      'bodyWeightUnit' => 'Weight unit',
-      'bodyLengthUnit' => 'Length unit',
-      'bodyUnitKg' => 'kg',
-      'bodyUnitLb' => 'lb',
-      'bodyUnitCm' => 'cm',
-      'bodyUnitIn' => 'in',
-      'bodyMaxPercent' => 'Enter a number up to 100',
-      'bodyDeleteMeasurement' => 'Delete measurement?',
-      'bodyDeleteMeasurementConfirm' =>
-        'This entry will be removed from your diary.',
-      'measurementsCsv' => 'Measurements CSV',
-      'exportMeasurementsCsv' => 'Export measurements (CSV)',
-      'exportMeasurementsCsvDescription' =>
-        'Save your weight, scale and tape entries as CSV',
-      'exportMeasurementsCsvEmpty' => 'No measurements to export.',
-      'exportMeasurementsCsvDone' => 'Measurements exported',
-      'bodyValuesTable' => 'Body values',
-      'bodyColumnTime' => 'Time',
-      'bodyColumnKind' => 'Kind',
-      'bodyColumnValue' => 'Value',
-      'bodyColumnUnit' => 'Unit',
-      'bodyColumnSource' => 'Source',
-      'daysAgoCount' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '${count} day ago',
-            other: '${count} days ago',
-          ),
-      'inDaysCount' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'in ${count} day',
-            other: 'in ${count} days',
-          ),
-      'scheduleFrequencyEveryNDays' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'Every day',
-            other: 'Every ${count} days',
-          ),
-      'scheduleFrequencyOnDayEveryNMonths' => (
-              {required num count, required Object day}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'Day ${day}, every month',
-            other: 'Day ${day}, every ${count} months',
-          ),
-      'schedulesCreated' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '${count} created',
-            other: '${count} created',
-          ),
-      'onHrtForDays' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'On HRT for 1 day',
-            other: 'On HRT for ${count} days',
-          ),
-      'onHrtForWeeks' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'On HRT for 1 week',
-            other: 'On HRT for ${count} weeks',
-          ),
-      'onHrtForMonths' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'On HRT for 1 month',
-            other: 'On HRT for ${count} months',
-          ),
-      'onHrtForYears' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'On HRT for 1 year',
-            other: 'On HRT for ${count} years',
-          ),
-      'intakesLoggedCount' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '1 intake logged',
-            other: '${count} intakes logged',
-          ),
-      'remaining' => ({required num count, required Object unit}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '${count} ${unit} remaining',
-            other: '${count} ${unit} remaining',
-          ),
-      'syringeRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '1 syringe remaining',
-            other: '${count} syringes remaining',
-          ),
-      'wipeRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '1 wipe remaining',
-            other: '${count} wipes remaining',
-          ),
-      'needleRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '1 needle remaining',
-            other: '${count} needles remaining',
-          ),
-      'glovesRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '1 glove remaining',
-            other: '${count} gloves remaining',
-          ),
-      'bandageRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '1 bandage remaining',
-            other: '${count} bandages remaining',
-          ),
-      'administrationRouteUnitMl' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'ml',
-            other: 'ml',
-          ),
-      'administrationRouteUnitPill' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'pill',
-            other: 'pills',
-          ),
-      'administrationRouteUnitPatch' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'patch',
-            other: 'patches',
-          ),
-      'administrationRouteUnitPump' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'pump',
-            other: 'pumps',
-          ),
-      'administrationRouteUnitSachet' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'sachet',
-            other: 'sachets',
-          ),
-      'administrationRouteUnitGram' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'gram',
-            other: 'grams',
-          ),
-      'administrationRouteUnitImplant' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'implant',
-            other: 'implants',
-          ),
-      'administrationRouteUnitSuppository' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'suppository',
-            other: 'suppositories',
-          ),
-      'administrationRouteUnitSpray' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: 'spray',
-            other: 'sprays',
-          ),
-      'importPresent' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '${count} entry is already in Nikki',
-            other: '${count} entries are already in Nikki',
-          ),
-      'importSkippedLines' => ({required num count, required Object lines}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '1 line could not be read: ${lines}',
-            other: '${count} lines could not be read: ${lines}',
-          ),
-      'importDone' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-            count,
-            one: '${count} entry imported',
-            other: '${count} entries imported',
-          ),
-      _ => null,
-    };
+          'appTitle' => 'Nikki',
+          'nav_home' => 'Nikki',
+          'nav_intakes' => 'Intakes',
+          'nav_levels' => 'Levels',
+          'nav_supplies' => 'Supplies',
+          'takeAnIntake' => 'Take an intake',
+          'addAnItem' => 'Add an item',
+          'empty_home' => 'Start by adding a schedule in Settings',
+          'allDone' => 'All done!',
+          'noIntakesDue' => 'No intakes due today',
+          'upcoming' => 'Upcoming',
+          'asNeeded' => 'As needed',
+          'taken' => 'Taken',
+          'yesterday' => 'yesterday',
+          'tomorrow' => 'tomorrow',
+          'lastTaken' => 'Last taken',
+          'neverTakenYet' => 'Never taken yet',
+          'scheduleFrequencyDaily' => 'Daily',
+          'scheduleFrequencyDailyDescription' => 'Every day, at specific times',
+          'scheduleFrequencyInterval' => 'Interval',
+          'scheduleFrequencyIntervalDescription' => 'Every few days',
+          'scheduleFrequencyWeekly' => 'Weekly',
+          'scheduleFrequencyWeeklyDescription' => 'Certain days of the week',
+          'scheduleFrequencyMonthly' => 'Monthly',
+          'scheduleFrequencyMonthlyDescription' => 'The same day every month',
+          'scheduleFrequencyAsNeeded' => 'As needed',
+          'scheduleFrequencyAsNeededDescription' => 'No fixed schedule',
+          'newUpdateAvailable' => 'A new update is available!',
+          'goToSettings' => 'Go to Settings',
+          'settingsTitle' => 'Settings',
+          'notifications' => 'Notifications',
+          'schedulesAndNotifications' => 'Schedules & notifications',
+          'general' => 'General',
+          'schedules' => 'Schedules',
+          'noSchedules' => 'No schedules',
+          'language' => 'Language',
+          'languageFollowDevice' => 'Follow device language',
+          'enableNotifications' => 'Enable notifications',
+          'enableNotificationsDescription' => 'Send reminders',
+          'anchorToLastIntake' => 'Recalculate based on last intake',
+          'anchorToLastIntakeDescription' =>
+            'Schedules the next intake a full interval after you last took it',
+          'notificationsDisabledTitle' => 'Notifications are disabled',
+          'clickToOpenSettings' => 'Click to open settings',
+          'exactRemindersDisabled' => 'Exact reminder times are disabled',
+          'remindersDelayed' =>
+            'Reminders may be slightly delayed. Tap to open settings.',
+          'medicalSettings' => 'Medical settings',
+          'theme' => 'Theme',
+          'themeCustomizeColors' => 'Customize the app colors',
+          'customThemeEnabled' => 'Custom theme',
+          'themeGenerate' => 'Generate',
+          'themeVariant' => 'Variant',
+          'themeContrast' => 'Contrast',
+          'themeContrastStandard' => 'Standard',
+          'themeContrastMedium' => 'Medium',
+          'themeContrastHigh' => 'High',
+          'autoUpdate' => 'Auto-Update',
+          'autoUpdateDescription' =>
+            'Automatically check new updates when app is launched',
+          'checkForUpdates' => 'Check for Updates',
+          'checkForUpdatesDescription' =>
+            'Check for the latest version manually\nThis will connect you to Internet\n(No data will be sent)',
+          'appVersion' => ({required Object version}) =>
+              'Nikki ${version}, a modified version of Mona',
+          'getInvolved' => 'Get involved',
+          'reportBug' => 'Report a bug',
+          'reportBugDescription' => 'Open an issue on GitHub',
+          'translateApp' => 'Translate the app',
+          'translateAppDescription' => 'Help translate Mona on Weblate',
+          'missingTranslation' => 'Is a translation missing?',
+          'donate' => 'Donate',
+          'donateDescription' => 'Support Mona on Ko-fi',
+          'backupSaved' => 'Backup saved',
+          'exportFailed' => ({required Object error}) =>
+              'Failed to export: ${error}',
+          'importDataTitle' => 'Import Data',
+          'importDataSubtitle' => 'Restore data from a JSON backup',
+          'importDataOverwriteWarning' =>
+            'This will overwrite all your current data with the backup. This action cannot be undone. Do you want to continue?',
+          'importConfirm' => 'Import',
+          'importSuccessfulTitle' => 'Import Successful',
+          'importRestartRequired' =>
+            'Please restart the app to apply the restored data.',
+          'closeApp' => 'Close App',
+          'importFailed' => ({required Object error}) =>
+              'Failed to import: ${error}',
+          'updates' => 'Updates',
+          'dataManagement' => 'Data Management',
+          'exportDataTitle' => 'Export Data',
+          'exportDataSubtitle' => 'Save your data to a JSON file',
+          'units' => 'Units',
+          'updateNoCompatibleApk' =>
+            'No compatible update found for your device.',
+          'updateAppUpToDate' => 'Your app is up to date!',
+          'updateCheckNetworkError' => 'Could not check for updates right now.',
+          'updateDialogTitle' => 'Update Available',
+          'updateDialogBody' => (
+                  {required Object latest, required Object current}) =>
+              'Version ${latest} is available! (Current: ${current})\n\nAn update compatible with your device is ready to be installed.',
+          'updateDownloadAndInstall' => 'Download & Install',
+          'updateInstallPermissionRequired' =>
+            'Permission is required to install updates.',
+          'updateDownloadingTitle' => 'Downloading Update...',
+          'updateFailedOpenInstaller' => ({required Object message}) =>
+              'Failed to open installer: ${message}',
+          'updateDownloadFailed' =>
+            'Download failed. Please check your connection.',
+          'secretSettings' => 'Secret settings',
+          'slimeMode' => 'Slime mode',
+          'notificationMedicationReminderTitle' =>
+            ({required Object scheduleName}) => 'Time to take ${scheduleName}',
+          'notificationMedicationReminderBodyDate' =>
+            ({required Object date}) => 'Scheduled for ${date}',
+          'notificationMedicationReminderBodyTime' =>
+            ({required Object time}) => 'Scheduled for ${time}',
+          'notificationMedicationReminderBodyWeekday' =>
+            ({required Object weekday}) => 'Scheduled for ${weekday}',
+          'addSchedule' => 'Add a schedule',
+          'addScheduleToGetStarted' => 'Add a schedule to get started.',
+          'newSchedule' => 'New schedule',
+          'every' => 'Every',
+          'days' => 'days',
+          'dayOfMonth' => 'Day of the month',
+          'months' => 'months',
+          'startDate' => 'Start date',
+          'pickATime' => 'Pick a time',
+          'addIntakeTime' => 'Add a time',
+          'editScheduleInfo' => 'Edit schedule info',
+          'scheduling' => 'Scheduling',
+          'editSchedule' => 'Edit schedule',
+          'deleteSchedule' => ({required Object name}) => 'Delete ${name}?',
+          'addNotification' => 'Add a notification',
+          'empty_intakes' => 'Taken intakes will appear here',
+          'LevelsCalibration' => 'Calibration',
+          'LevelsCalibrationDescription' =>
+            'Calibrate simulator based on blood tests',
+          'HrtCounter' => 'Time on HRT',
+          'HrtCounterDescription' =>
+            'Show how long you\'ve been on HRT and your total intakes',
+          'hrtStartDate' => 'HRT start date',
+          'hrtStartDateDefault' => 'Date of your first intake',
+          'hrtWidgetPlaceholder' => 'Open Nikki to log your first intake',
+          'hrtWidgetPreviewSample' => 'On HRT for 8 months',
+          'hrtWidgetPreviewIntakeSample' => '16 intakes logged',
+          'startOfDay' => 'Start of day',
+          'startOfDayDescription' => ({required Object time}) =>
+              'Time before ${time} counts toward the previous day',
+          'chooseSchedule' => 'Choose a schedule',
+          'addSchedulesFirst' => 'Add schedules first.',
+          'editIntake' => 'Edit intake',
+          'date' => 'Date',
+          'amount' => 'Amount',
+          'takenAmount' => 'Taken amount',
+          'wastedAmount' => 'Wasted amount',
+          'addWastedAmount' => 'Add wasted amount',
+          'none' => 'None',
+          'clear' => 'Clear',
+          'supplyItem' => 'Supply item',
+          'chooseItem' => 'Choose an item',
+          'noItemsToAdd' => 'No items available',
+          'injectionSide' => 'Injection side',
+          'deleteIntake' => 'Delete this intake?',
+          'takeMedication' => ({required Object scheduleName}) =>
+              'Take ${scheduleName}',
+          'takeIntake' => 'Take intake',
+          'intakeRecorded' => 'Intake recorded',
+          'deadSpace' => 'Dead space',
+          'addDeadSpace' => 'Add dead space',
+          'suggested' => 'Suggested',
+          'deadSpaceStandard' => 'Standard',
+          'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
+          'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
+          'deadSpaceFixedNeedle' => 'Fixed needle syringe',
+          'deadSpaceCustom' => 'Custom',
+          'enterDeadSpace' => 'Enter a dead space',
+          'notes' => 'Notes',
+          'injectionType' => 'Injection type',
+          'intramuscular' => 'Intramuscular',
+          'subcutaneous' => 'Subcutaneous',
+          'microliters' => 'μL',
+          'milliliters' => 'mL',
+          'empty_levels' =>
+            'Add a blood test or log an estradiol injection to get started',
+          'bloodTestsTitle' => 'Blood Tests',
+          'estradiolLevelsTitle' => 'Estradiol levels',
+          'week' => 'W',
+          'twoWeeks' => '2 W',
+          'threeMonths' => '3 M',
+          'sixMonths' => '6 M',
+          'month' => 'M',
+          'year' => 'Y',
+          'empty_blood_tests' =>
+            'Taken blood tests will appear here. Start by using the Add button!',
+          'addBloodTest' => 'Add a blood test',
+          'editBloodTest' => 'Edit blood test',
+          'newBloodTest' => 'New blood test',
+          'deleteBloodTest' => 'Delete this blood test?',
+          'estradiolLevelLabel' => 'Estradiol level',
+          'testosteroneLevelLabel' => 'Testosterone level',
+          'bloodTestDateLabel' => 'Test date',
+          'chartNowConcentration' => ({required Object value}) =>
+              'Now ${value}',
+          'chartBloodTestLevelTooltip' => (
+                  {required Object date, required Object level}) =>
+              '${date}: ${level}',
+          'chartLevelTooltip' => (
+                  {required Object date, required Object level}) =>
+              '${date}: ${level}',
+          'empty_supplies' => 'No supplies. Add an item to get started.',
+          'newItem' => 'New item',
+          'adminRoute' => 'Administration route',
+          'totalAmount' => 'Total amount',
+          'concentration' => 'Concentration',
+          'dosePerUnitLabel' => ({required Object unit}) => 'Dose per ${unit}',
+          'editItem' => 'Edit item',
+          'usedAmount' => 'Used amount',
+          'deleteItem' => ({required Object name}) => 'Delete ${name}?',
+          'allItemsFilter' => 'All',
+          'medicationItemsFilter' => 'Medication',
+          'genericItems' => 'Consumables',
+          'medicationItemType' => 'Medication',
+          'genericItemType' => 'Consumable',
+          'supplyType' => 'Type',
+          'syringe' => 'Syringes',
+          'wipe' => 'Wipes',
+          'needle' => 'Needles',
+          'gloves' => 'Gloves',
+          'bandage' => 'Bandages',
+          'syringeType' => 'Syringe type',
+          'needleType' => 'Needle type',
+          'notSpecified' => 'Not specified',
+          'syringeTypeStandard' => 'Standard',
+          'syringeTypeLowDeadSpace' => 'Low dead space',
+          'syringeTypeFixedNeedle' => 'Fixed needle',
+          'needleTypeStandard' => 'Standard',
+          'needleTypeLowDeadSpace' => 'Low dead space',
+          'add' => 'Add',
+          'save' => 'Save',
+          'cancel' => 'Cancel',
+          'ok' => 'OK',
+          'next' => 'Next',
+          'delete' => 'Delete',
+          'deleteElement' => 'Delete this item?',
+          'irreversibleAction' => 'This action can\'t be undone.',
+          'name' => 'Name',
+          'molecule' => 'Molecule',
+          'ester' => 'Ester',
+          'estradiol' => 'Estradiol',
+          'progesterone' => 'Progesterone',
+          'testosterone' => 'Testosterone',
+          'nandrolone' => 'Nandrolone',
+          'dihydrotestosterone' => 'Dihydrotestosterone',
+          'spironolactone' => 'Spironolactone',
+          'cyproteroneAcetate' => 'Cyproterone acetate',
+          'leuprorelinAcetate' => 'Leuprorelin acetate',
+          'bicalutamide' => 'Bicalutamide',
+          'decapeptyl' => 'Decapeptyl',
+          'raloxifene' => 'Raloxifene',
+          'tamoxifen' => 'Tamoxifen',
+          'finasteride' => 'Finasteride',
+          'dutasteride' => 'Dutasteride',
+          'minoxidil' => 'Minoxidil',
+          'pioglitazone' => 'Pioglitazone',
+          'enanthate' => 'Enanthate',
+          'valerate' => 'Valerate',
+          'cypionate' => 'Cypionate',
+          'undecylate' => 'Undecylate',
+          'benzoate' => 'Benzoate',
+          'cypionateSuspension' => 'Cypionate suspension',
+          'medicationEstradiolEnanthate' => 'Estradiol enanthate',
+          'medicationEstradiolValerate' => 'Estradiol valerate',
+          'medicationEstradiolCypionate' => 'Estradiol cypionate',
+          'medicationEstradiolUndecylate' => 'Estradiol undecylate',
+          'medicationEstradiolBenzoate' => 'Estradiol benzoate',
+          'medicationEstradiolCypionateSuspension' =>
+            'Estradiol cypionate suspension',
+          'medicationTestosteroneEnanthate' => 'Testosterone enanthate',
+          'medicationTestosteroneValerate' => 'Testosterone valerate',
+          'medicationTestosteroneCypionate' => 'Testosterone cypionate',
+          'medicationTestosteroneUndecylate' => 'Testosterone undecylate',
+          'medicationTestosteroneBenzoate' => 'Testosterone benzoate',
+          'medicationTestosteroneCypionateSuspension' =>
+            'Testosterone cypionate suspension',
+          'injection' => 'Injection',
+          'oral' => 'Oral',
+          'sublingual' => 'Sublingual',
+          'patch' => 'Patch',
+          'gel' => 'Gel',
+          'implant' => 'Implant',
+          'suppository' => 'Suppository',
+          'transdermalSpray' => 'Transdermal spray',
+          'transdermalDrops' => 'Transdermal drops',
+          'deliveryForm' => 'Form',
+          'deliveryFormPump' => 'Pump',
+          'deliveryFormSachet' => 'Sachet',
+          'deliveryFormGram' => 'Tube',
+          'unitMilligram' => 'mg',
+          'unitMicrogramPerDay' => 'µg/day',
+          'unitPgPerMl' => 'pg/mL',
+          'unitPmolPerL' => 'pmol/L',
+          'unitNgPerDl' => 'ng/dL',
+          'unitNmolPerL' => 'nmol/L',
+          'unitNgPerMl' => 'ng/mL',
+          'unitNgPerL' => 'ng/L',
+          'unitMicrogramPerL' => 'µg/L',
+          'valueComparisonEqual' => 'Equal to',
+          'valueComparisonBelow' => 'At or below',
+          'valueComparisonAbove' => 'At or above',
+          'injectionSideLeft' => 'Left',
+          'injectionSideRight' => 'Right',
+          'placementLeft' => 'Left side',
+          'placementRight' => 'Right side',
+          'placementLeftThigh' => 'Left thigh',
+          'placementRightThigh' => 'Right thigh',
+          'placementLeftArm' => 'Left arm',
+          'placementRightArm' => 'Right arm',
+          'placementLeftButtock' => 'Left buttock',
+          'placementRightButtock' => 'Right buttock',
+          'placementLeftAbdomen' => 'Left abdomen',
+          'placementRightAbdomen' => 'Right abdomen',
+          'applicationSites' => 'Application sites',
+          'applicationSitesDescription' =>
+            'Manage the sites you rotate between',
+          'applicationSitesInstructions' =>
+            'Manage the sites you rotate between. Sites are suggested based on your intakes history. Long press to reorder.',
+          'addApplicationSite' => 'Add site',
+          'customSiteLabel' => 'Custom site name',
+          'noApplicationSitesYet' => 'No sites yet',
+          'addSiteToGetStarted' => 'Add a site below to get started.',
+          'placementSuggestionPerScheduleTitle' => 'Suggest per schedule',
+          'placementSuggestionPerScheduleDescription' =>
+            'Base the next-site suggestion on this schedule\'s history only.',
+          'requiredField' => 'Required field',
+          'mustBePositiveNumber' => 'Must be a positive number',
+          'mustBeBetween1And28' => 'Must be between 1 and 28',
+          'mustBeAtMost' => ({required Object max}) => 'Must be at most ${max}',
+          'invalidTotalAmount' => 'Invalid total amount',
+          'cannotExceedTotalCapacity' => 'Cannot exceed total capacity',
+          'account' => 'Account',
+          'accountCreated' => 'Account created',
+          'accountDeleted' => 'Account deleted',
+          'accountFailed' => 'That did not work. Try again.',
+          'accountIntroduction' =>
+            'Everything in Nikki works without an account. An account is the base for using your diary on several devices. That sync is still being built, so for now nothing from your diary is sent.',
+          'accountOff' => 'Off. Nikki works without one.',
+          'accountUnreadable' => 'Key can\'t be read. Sign in again.',
+          'backUp' => 'Back up',
+          'backUpDescription' => 'Save your whole diary to a file',
+          'backupDamaged' => ({required Object error}) =>
+              'The file is damaged: ${error}',
+          'browserMayUseTheDiary' => 'May only read and write the diary',
+          'copyWords' => 'Copy',
+          'createAccount' => 'Create an account',
+          'createAccountDescription' =>
+            'Have paper or a password manager ready',
+          'curveCalibration' =>
+            'Nikki scales the curve to the blood tests you add.',
+          'curveCalibrationOff' =>
+            'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.',
+          'curveEstimate' =>
+            'Estimate. Model by WHSAH, injection values made for Mona',
+          'dailyBackup' => 'Daily backup',
+          'dailyBackupChooseFolder' => 'Choose a folder',
+          'dailyBackupFailed' => 'The daily backup failed',
+          'dailyBackupFailedHint' => ({required Object folder}) =>
+              'Nikki can\'t save into “${folder}”. Tap to choose a folder again.',
+          'dailyBackupHint' =>
+            'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.',
+          'dailyBackupOff' => 'Into a folder you choose, when you open Nikki',
+          'dailyBackupOn' => ({required Object folder, required Object date}) =>
+              'In “${folder}”, last on ${date}',
+          'dailyBackupSaving' => ({required Object folder}) =>
+              'Saving into “${folder}”…',
+          'dailyBackupWaiting' => ({required Object folder}) =>
+              'In “${folder}”, not backed up yet',
+          'deleteAccount' => 'Delete account',
+          'deleteAccountExplanation' =>
+            'The server deletes your account and everything in it at once and signs out every device. Backups of the server lose it within six months. The diary on this phone stays.',
+          'deleteAccountQuestion' => 'Delete your account?',
+          'deviceName' => 'Name of this phone',
+          'deviceNameDefault' => 'Android phone',
+          'devices' => 'Devices',
+          'enterWords' => 'Enter the 24 words',
+          'enterWordsAgain' =>
+            'Enter your 24 words again, so that you know they are written down correctly.',
+          'enterWordsToSignIn' =>
+            'Enter the 24 words you wrote down when you created the account.',
+          'facts' => 'Facts and sources',
+          'factsDescription' => 'Everything Nikki states, with its source',
+          'factsNoMatch' => 'No entry matches',
+          'factsOtherStudies' => 'Other studies found something else',
+          'factsSearch' => 'Search',
+          'importChanged' => 'Different in the file',
+          'importChangedHint' =>
+            'Only what you tick replaces the entry in Nikki.',
+          'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
+          'importFromApp' => 'Import from another app',
+          'importFromAppDescription' =>
+            'Adds a backup of Mona or a measurements CSV to your diary',
+          'importIsNikkiBackup' =>
+            'This is a backup of Nikki. Use “Restore” for it.',
+          'importMissing' => 'Not in the file',
+          'importNew' => 'New',
+          'importNewerMona' =>
+            'This backup comes from a newer version of Mona. Update Nikki first.',
+          'importNothingNew' => 'Everything in this file is already in Nikki.',
+          'importOlderMona' =>
+            'This backup is too old. Update Mona, open it once and export again.',
+          'importSavedAt' => ({required Object date}) => 'Saved on ${date}',
+          'importSettingsSaved' => 'Settings saved',
+          'importUnknown' => 'Not imported',
+          'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
+          'importUnreadable' =>
+            'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.',
+          'invitation' => 'Invitation',
+          'invitationNeeded' => 'This invitation is unknown or already used',
+          'keyUnreadable' =>
+            'This phone can\'t read its key any more. Sign in again with the 24 words. Your diary is still here.',
+          'lastUsed' => ({required Object time}) => 'Last used ${time}',
+          'openSource' => ({required Object source}) => 'Open ${source}',
+          'phoneMayDoEverything' => 'May do everything',
+          'quoteCheckedByHand' => ({required Object date}) =>
+              'Quote checked by hand, ${date}',
+          'quoteCompared' => (
+                  {required Object service, required Object date}) =>
+              'Quote compared with ${service}, ${date}',
+          'restore' => 'Restore',
+          'restoreDescription' => 'Go back to a backup of Nikki',
+          'restoreDone' => 'Backup restored',
+          'restoreFailed' => ({required Object error}) =>
+              'Nothing was restored. ${error}',
+          'restoreIsMonaBackup' =>
+            'This is a backup of Mona. Use “Import from another app” for it.',
+          'restoreNewerNikki' =>
+            'This backup comes from a newer version of Nikki. Update Nikki first.',
+          'restoreNoBackup' => 'This file isn\'t a backup of Nikki.',
+          'restoreQuestion' => 'Replace your diary?',
+          'restoreWarning' => ({required Object date}) =>
+              'The backup of ${date} replaces everything in Nikki. You can\'t undo this.',
+          'screenLockHint' => 'Confirm your screen lock',
+          'screenLockReason' => 'Unlock to change your account',
+          'screenLockTitle' => 'Is it you?',
+          'server' => 'Server',
+          'serverAddress' => 'Server address',
+          'serverAddressInvalid' => 'Enter an address like nikki.example.org',
+          'serverAddressNoUmlauts' =>
+            'Addresses with umlauts or special letters are not supported',
+          'serverBusy' => ({required Object server}) =>
+              '${server} is busy. Try again later.',
+          'serverFailed' => ({required Object server}) =>
+              '${server} could not do that. Try again later.',
+          'serverIsNotNikki' => ({required Object server}) =>
+              '${server} is not a Nikki server',
+          'serverLearns' =>
+            'Your IP address, when you use your account and the names you give your devices',
+          'serverNeverLearns' =>
+            'Never your 24 words and nothing from your diary',
+          'serverUnreachable' => ({required Object server}) =>
+              '${server} can\'t be reached',
+          'signIn' => 'Sign in',
+          'signInAgain' => 'Sign in again',
+          'signInWithWords' => 'Sign in with 24 words',
+          'signInWithWordsDescription' => 'If you already have an account',
+          'signOut' => 'Sign out',
+          'signOutAnyway' => 'Sign out anyway',
+          'signOutBrowserExplanation' =>
+            'It needs your phone to sign in again.',
+          'signOutDevice' => ({required Object name}) => 'Sign out ${name}?',
+          'signOutPhoneExplanation' =>
+            'It keeps its diary and its key. Whoever can unlock it can sign in again.',
+          'signOutThisPhone' => 'Sign out on this phone',
+          'signOutThisPhoneExplanation' =>
+            'Your diary stays on this phone. To sign in again you need the 24 words.',
+          'signOutWithoutServer' =>
+            'If you sign out anyway, this phone stays in the list of devices until another one signs it out.',
+          'signUpClosed' => ({required Object server}) =>
+              '${server} takes no new accounts at the moment',
+          'signedIn' => 'Signed in',
+          'signedOutElsewhere' => 'This phone is signed out',
+          'signedOutElsewhereExplanation' =>
+            'The server does not know its session any more, for example because another device signed it out. Your diary is still here.',
+          'sourceCommunityModel' => ({required Object name}) =>
+              'Community model, ${name}',
+          'sourceGuideline' => ({required Object name}) => 'Guideline, ${name}',
+          'sourceMedicineLabel' => ({required Object name}) =>
+              'Medicine label, ${name}',
+          'sourceReport' => ({required Object name}) => 'Report, ${name}',
+          'sourceReview' => 'Review',
+          'sourceReviewOf' => ({required Object who}) => 'Review, ${who}',
+          'sourceStudy' => ({required Object who}) => 'Study, ${who}',
+          'thisPhone' => 'This phone',
+          'tooManyRequests' => 'Too many tries. Wait a minute.',
+          'tooManySessions' =>
+            'Too many devices are signed in. Sign one out first.',
+          'tryAgain' => 'Try again',
+          'unknownAccount' => ({required Object server}) =>
+              '${server} has no account with these words',
+          'whatNobodyCanRestore' => 'What nobody can restore',
+          'whatTheServerLearns' => 'What the server learns',
+          'whoeverHasTheWords' =>
+            'Whoever has the 24 words has the account. Never send them to anybody.',
+          'wordCount' => ({required Object count}) => '${count} of 24',
+          'wordUnknown' => ({required Object word}) =>
+              '“${word}” is not one of the words',
+          'wordsAreTheOnlyWayIn' =>
+            'There is no email address, no password and no reset. Without the 24 words and without a phone that is signed in, nobody gets back in.',
+          'wordsCopied' => 'Copied. Other apps can read the clipboard.',
+          'wordsDiffer' => 'These are not the words from the page before',
+          'wordsField' => '24 words',
+          'wordsWrong' => 'A word is wrong or in the wrong place',
+          'yourWords' => 'Your 24 words',
+          'yourWordsIntroduction' =>
+            'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.',
+          'nav_body' => 'Body',
+          'bodyOverview' => 'Overview',
+          'bodyTape' => 'Tape',
+          'bodyProgress' => 'Progress',
+          'bodyEmpty' =>
+            'No body values yet. Tap + to add a weight or tape measurement.',
+          'bodyAddTitle' => 'Add measurement',
+          'bodyAddWeight' => 'Weight and scale',
+          'bodyAddWeightSubtitle' => 'Weight and optional scale values',
+          'bodyAddTape' => 'Tape measurements',
+          'bodyAddTapeSubtitle' => 'Body circumferences',
+          'bodyEditTape' => 'Edit tape',
+          'bodySettings' => 'Body settings',
+          'bodyHistory' => 'Entries',
+          'bodyHistoryEmpty' => 'No measurements recorded yet.',
+          'bodyWeight' => 'Weight',
+          'bodyTrendWeight' => 'Trend weight',
+          'bodyTrendSubtitle' =>
+            'Smoothed over about 10 days, so that daily ups and downs even out',
+          'bodyLastWeighed' => ({required Object value}) =>
+              'Last weighed: ${value}',
+          'bodyBelowPeak' => ({required Object diff}) =>
+              '${diff} below the highest weight',
+          'bodyDiffToTrend' => 'Difference to the trend',
+          'bodyChange7d' => 'Change in 7 days',
+          'bodyChange30d' => 'Change in 30 days',
+          'bodyAvgLast8Weeks' => ({required Object rate}) =>
+              'Average of the last 8 weeks: ${rate} per week',
+          'bodyHighestWeight' => 'Highest weight',
+          'bodyWeeksMode' => 'Weeks',
+          'bodyTrendMode' => 'Trend',
+          'bodyRange4w' => '4W',
+          'bodyRange12w' => '12W',
+          'bodyRange6m' => '6M',
+          'bodyRange1y' => '1Y',
+          'bodyGoalWeight' => 'Goal weight',
+          'bodyGoalLegend' => ({required Object value}) => 'Goal ${value}',
+          'bodyGoalProgress' => (
+                  {required Object pct, required Object remaining}) =>
+              '${pct}% reached, ${remaining} left',
+          'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
+          'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
+          'bodyGoalTarget' => ({required Object value}) => 'Goal ${value}',
+          'bodyHeight' => 'Height',
+          'bodyHeightMissing' =>
+            'Add your height in Body settings to calculate BMI and tape body fat.',
+          'bodyBmi' => 'BMI',
+          'bodyBmi25' => 'BMI 25',
+          'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
+          'bodyScaleValues' => 'Scale values',
+          'bodyComposition' => 'Body composition',
+          'bodyCompositionMass' => 'Mass',
+          'bodyCompositionPercent' => 'Percent',
+          'bodyFatPct' => 'Body fat',
+          'bodyFatMass' => 'Fat mass',
+          'bodyLeanMass' => 'Lean mass',
+          'bodyMuscle' => 'Muscle',
+          'bodyWaterPct' => 'Body water',
+          'bodyVisceralFat' => 'Visceral fat',
+          'bodyBone' => 'Bone mass',
+          'bodyBust' => 'Bust',
+          'bodyUnderBust' => 'Under bust',
+          'bodyWaistNavel' => 'Waist at navel',
+          'bodyWaistNavelHint' => 'At the navel (US Navy men\'s formula)',
+          'bodyWaistNarrowest' => 'Narrowest waist',
+          'bodyWaistNarrowestHint' =>
+            'At the narrowest place (US Navy women\'s formula)',
+          'bodyWaistWho' => 'Waist (WHO)',
+          'bodyWaistWhoHint' =>
+            'Halfway between lowest rib and hip bone (WHO ratio)',
+          'bodyHip' => 'Hip',
+          'bodyHipHint' => 'At the widest point of the buttocks',
+          'bodyThigh' => 'Thigh',
+          'bodyArm' => 'Arm',
+          'bodyNeck' => 'Neck',
+          'bodyNeckHint' => 'Just below the larynx',
+          'bodyWhr' => 'Waist-to-hip ratio',
+          'bodyWhrMissing' =>
+            'Add waist (WHO) and hip to calculate waist-to-hip ratio.',
+          'bodyNavyTitle' => 'Body fat from tape (US Navy)',
+          'bodyNavyBoth' => 'Both',
+          'bodyNavyWomen' => 'Women\'s',
+          'bodyNavyMen' => 'Men\'s',
+          'bodyNavyWomenLabel' => 'Women\'s formula (NHRC 84-29)',
+          'bodyNavyMenLabel' => 'Men\'s formula (NHRC 84-11)',
+          'bodyNavyRange' => ({required Object low, required Object high}) =>
+              '${low}–${high} %',
+          'bodyNavyInputError' =>
+            'Values are outside the valid range (0–100%). Check your measurements.',
+          'bodyNavyMissing' => ({required Object fields}) =>
+              'Still needed: ${fields}',
+          'bodyTapeEmpty' => 'No tape measurements yet.',
+          'bodyPhases' => 'Phases of loss',
+          'bodyPhasesHint' => 'Loss since each phase\'s peak weight',
+          'bodyPhaseCurrent' => 'Current phase',
+          'bodyPhasePrevious' => 'Previous phase',
+          _ => null,
+        } ??
+        switch (path) {
+          'bodyPhaseSummary' => (
+                  {required Object weeks, required Object start}) =>
+              '${weeks} wk · from ${start}',
+          'bodyPhaseRange' => (
+                  {required Object weeks,
+                  required Object start,
+                  required Object end}) =>
+              '${weeks} wk · ${start} – ${end}',
+          'bodyWeekTick' => ({required Object week}) => 'W${week}',
+          'bodyMilestones' => 'Milestones',
+          'bodyMilestoneReached' => ({required Object date}) =>
+              'Reached ${date}',
+          'bodyMilestoneRemaining' => ({required Object remaining}) =>
+              '${remaining} left',
+          'bodyCoverage' => 'Days with data per year',
+          'bodyCoverageYear' => 'Year',
+          'bodyCoverageWeight' => 'Weight',
+          'bodyCoverageScale' => 'Scale',
+          'bodyCoverageTape' => 'Tape',
+          'bodySingleMetric' => 'Single metric',
+          'bodyChartSummary' => (
+                  {required Object title,
+                  required Object start,
+                  required Object end,
+                  required Object first,
+                  required Object last}) =>
+              '${title} from ${start} to ${end}: from ${first} to ${last}',
+          'bodyChartSingleSummary' => (
+                  {required Object title,
+                  required Object date,
+                  required Object value}) =>
+              '${title} on ${date}: ${value}',
+          'bodyPhasesChartSummary' => (
+                  {required Object weeks, required Object loss}) =>
+              'Phases of loss over ${weeks} weeks: ${loss}',
+          'bodyWeightUnit' => 'Weight unit',
+          'bodyLengthUnit' => 'Length unit',
+          'bodyUnitKg' => 'kg',
+          'bodyUnitLb' => 'lb',
+          'bodyUnitCm' => 'cm',
+          'bodyUnitIn' => 'in',
+          'bodyMaxPercent' => 'Enter a number up to 100',
+          'bodyDeleteMeasurement' => 'Delete measurement?',
+          'bodyDeleteMeasurementConfirm' =>
+            'This entry will be removed from your diary.',
+          'measurementsCsv' => 'Measurements CSV',
+          'exportMeasurementsCsv' => 'Export measurements (CSV)',
+          'exportMeasurementsCsvDescription' =>
+            'Save your weight, scale and tape entries as CSV',
+          'exportMeasurementsCsvEmpty' => 'No measurements to export.',
+          'exportMeasurementsCsvDone' => 'Measurements exported',
+          'bodyValuesTable' => 'Body values',
+          'bodyColumnTime' => 'Time',
+          'bodyColumnKind' => 'Kind',
+          'bodyColumnValue' => 'Value',
+          'bodyColumnUnit' => 'Unit',
+          'bodyColumnSource' => 'Source',
+          'daysAgoCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} day ago',
+                other: '${count} days ago',
+              ),
+          'inDaysCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'in ${count} day',
+                other: 'in ${count} days',
+              ),
+          'scheduleFrequencyEveryNDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Every day',
+                other: 'Every ${count} days',
+              ),
+          'scheduleFrequencyOnDayEveryNMonths' => (
+                  {required num count, required Object day}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Day ${day}, every month',
+                other: 'Day ${day}, every ${count} months',
+              ),
+          'schedulesCreated' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} created',
+                other: '${count} created',
+              ),
+          'onHrtForDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'On HRT for 1 day',
+                other: 'On HRT for ${count} days',
+              ),
+          'onHrtForWeeks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'On HRT for 1 week',
+                other: 'On HRT for ${count} weeks',
+              ),
+          'onHrtForMonths' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'On HRT for 1 month',
+                other: 'On HRT for ${count} months',
+              ),
+          'onHrtForYears' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'On HRT for 1 year',
+                other: 'On HRT for ${count} years',
+              ),
+          'intakesLoggedCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 intake logged',
+                other: '${count} intakes logged',
+              ),
+          'remaining' => ({required num count, required Object unit}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} ${unit} remaining',
+                other: '${count} ${unit} remaining',
+              ),
+          'syringeRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 syringe remaining',
+                other: '${count} syringes remaining',
+              ),
+          'wipeRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 wipe remaining',
+                other: '${count} wipes remaining',
+              ),
+          'needleRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 needle remaining',
+                other: '${count} needles remaining',
+              ),
+          'glovesRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 glove remaining',
+                other: '${count} gloves remaining',
+              ),
+          'bandageRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 bandage remaining',
+                other: '${count} bandages remaining',
+              ),
+          'administrationRouteUnitMl' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'ml',
+                other: 'ml',
+              ),
+          'administrationRouteUnitPill' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'pill',
+                other: 'pills',
+              ),
+          'administrationRouteUnitPatch' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'patch',
+                other: 'patches',
+              ),
+          'administrationRouteUnitPump' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'pump',
+                other: 'pumps',
+              ),
+          'administrationRouteUnitSachet' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'sachet',
+                other: 'sachets',
+              ),
+          'administrationRouteUnitGram' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'gram',
+                other: 'grams',
+              ),
+          'administrationRouteUnitImplant' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'implant',
+                other: 'implants',
+              ),
+          'administrationRouteUnitSuppository' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'suppository',
+                other: 'suppositories',
+              ),
+          'administrationRouteUnitSpray' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'spray',
+                other: 'sprays',
+              ),
+          'importDone' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} entry imported',
+                other: '${count} entries imported',
+              ),
+          'importPresent' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} entry is already in Nikki',
+                other: '${count} entries are already in Nikki',
+              ),
+          'importSkippedLines' => (
+                  {required num count, required Object lines}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '1 line could not be read: ${lines}',
+                other: '${count} lines could not be read: ${lines}',
+              ),
+          _ => null,
+        };
   }
 }

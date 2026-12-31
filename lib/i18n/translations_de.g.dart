@@ -659,44 +659,21 @@ class TranslationsDe extends Translations
   @override
   String get deliveryFormGram => 'Tube';
   @override
-  String get importFromApp => 'Aus einer anderen App importieren';
+  String get account => 'Konto';
   @override
-  String get importFromAppDescription =>
-      'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu';
+  String get accountCreated => 'Konto angelegt';
   @override
-  String importSavedAt({required Object date}) => 'Gespeichert am ${date}';
+  String get accountDeleted => 'Konto gelöscht';
   @override
-  String get importNew => 'Neu';
+  String get accountFailed => 'Das hat nicht geklappt. Versuch es noch einmal.';
   @override
-  String get importChanged => 'Anders in der Datei';
+  String get accountIntroduction =>
+      'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.';
   @override
-  String get importChangedHint =>
-      'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.';
+  String get accountOff => 'Aus. Nikki funktioniert auch ohne.';
   @override
-  String get importDeleted =>
-      'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.';
-  @override
-  String get importMissing => 'Fehlt in der Datei';
-  @override
-  String get importUnknown => 'Wird nicht importiert';
-  @override
-  String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
-  @override
-  String get importNothingNew => 'Alles aus dieser Datei ist schon in Nikki.';
-  @override
-  String get importSettingsSaved => 'Einstellungen gespeichert';
-  @override
-  String get importUnreadable =>
-      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.';
-  @override
-  String get importIsNikkiBackup =>
-      'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
-  @override
-  String get importNewerMona =>
-      'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.';
-  @override
-  String get importOlderMona =>
-      'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.';
+  String get accountUnreadable =>
+      'Schlüssel nicht lesbar. Melde dich wieder an.';
   @override
   String get backUp => 'Backup erstellen';
   @override
@@ -706,29 +683,36 @@ class TranslationsDe extends Translations
   String backupDamaged({required Object error}) =>
       'Die Datei ist beschädigt: ${error}';
   @override
-  String get restore => 'Wiederherstellen';
+  String get browserMayUseTheDiary =>
+      'Darf nur das Tagebuch lesen und schreiben';
   @override
-  String get restoreDescription => 'Zu einem Backup von Nikki zurückkehren';
+  String get copyWords => 'Kopieren';
   @override
-  String get restoreQuestion => 'Tagebuch ersetzen?';
+  String get createAccount => 'Konto anlegen';
   @override
-  String restoreWarning({required Object date}) =>
-      'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.';
+  String get createAccountDescription =>
+      'Halte Papier oder einen Passwortmanager bereit';
   @override
-  String get restoreDone => 'Backup wiederhergestellt';
+  String get curveCalibration =>
+      'Nikki passt die Kurve an die Blutwerte an, die du einträgst.';
   @override
-  String restoreFailed({required Object error}) =>
-      'Nichts wurde wiederhergestellt. ${error}';
+  String get curveCalibrationOff =>
+      'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.';
   @override
-  String get restoreNoBackup => 'Diese Datei ist kein Backup von Nikki.';
-  @override
-  String get restoreIsMonaBackup =>
-      'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.';
-  @override
-  String get restoreNewerNikki =>
-      'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.';
+  String get curveEstimate =>
+      'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt';
   @override
   String get dailyBackup => 'Tägliches Backup';
+  @override
+  String get dailyBackupChooseFolder => 'Ordner auswählen';
+  @override
+  String get dailyBackupFailed => 'Das tägliche Backup ist fehlgeschlagen';
+  @override
+  String dailyBackupFailedHint({required Object folder}) =>
+      'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.';
+  @override
+  String get dailyBackupHint =>
+      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
   @override
   String get dailyBackupOff =>
       'In einen Ordner deiner Wahl, wenn du Nikki öffnest';
@@ -742,28 +726,26 @@ class TranslationsDe extends Translations
   String dailyBackupWaiting({required Object folder}) =>
       'In „${folder}“, noch kein Backup';
   @override
-  String get dailyBackupHint =>
-      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
+  String get deleteAccount => 'Konto löschen';
   @override
-  String get dailyBackupChooseFolder => 'Ordner auswählen';
+  String get deleteAccountExplanation =>
+      'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.';
   @override
-  String get dailyBackupFailed => 'Das tägliche Backup ist fehlgeschlagen';
+  String get deleteAccountQuestion => 'Dein Konto löschen?';
   @override
-  String dailyBackupFailedHint({required Object folder}) =>
-      'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.';
+  String get deviceName => 'Name dieses Handys';
   @override
-  String get hrtStartDate => 'Beginn der HET';
+  String get deviceNameDefault => 'Android-Handy';
   @override
-  String get hrtStartDateDefault => 'Datum deiner ersten Einnahme';
+  String get devices => 'Geräte';
   @override
-  String get curveCalibration =>
-      'Nikki passt die Kurve an die Blutwerte an, die du einträgst.';
+  String get enterWords => '24 Wörter eingeben';
   @override
-  String get curveCalibrationOff =>
-      'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.';
+  String get enterWordsAgain =>
+      'Gib deine 24 Wörter noch einmal ein. So weißt du, dass sie richtig aufgeschrieben sind.';
   @override
-  String get curveEstimate =>
-      'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt';
+  String get enterWordsToSignIn =>
+      'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.';
   @override
   String get facts => 'Fakten und Quellen';
   @override
@@ -775,13 +757,162 @@ class TranslationsDe extends Translations
   @override
   String get factsSearch => 'Suchen';
   @override
+  String get hrtStartDate => 'Beginn der HET';
+  @override
+  String get hrtStartDateDefault => 'Datum deiner ersten Einnahme';
+  @override
+  String get importChanged => 'Anders in der Datei';
+  @override
+  String get importChangedHint =>
+      'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.';
+  @override
+  String get importDeleted =>
+      'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.';
+  @override
+  String get importFromApp => 'Aus einer anderen App importieren';
+  @override
+  String get importFromAppDescription =>
+      'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu';
+  @override
+  String get importIsNikkiBackup =>
+      'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
+  @override
+  String get importMissing => 'Fehlt in der Datei';
+  @override
+  String get importNew => 'Neu';
+  @override
+  String get importNewerMona =>
+      'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.';
+  @override
+  String get importNothingNew => 'Alles aus dieser Datei ist schon in Nikki.';
+  @override
+  String get importOlderMona =>
+      'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.';
+  @override
+  String importSavedAt({required Object date}) => 'Gespeichert am ${date}';
+  @override
+  String get importSettingsSaved => 'Einstellungen gespeichert';
+  @override
+  String get importUnknown => 'Wird nicht importiert';
+  @override
+  String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
+  @override
+  String get importUnreadable =>
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.';
+  @override
+  String get invitation => 'Einladung';
+  @override
+  String get invitationNeeded =>
+      'Diese Einladung ist unbekannt oder schon benutzt';
+  @override
+  String get keyUnreadable =>
+      'Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.';
+  @override
+  String lastUsed({required Object time}) => 'Zuletzt benutzt: ${time}';
+  @override
   String openSource({required Object source}) => '${source} öffnen';
+  @override
+  String get phoneMayDoEverything => 'Darf alles';
   @override
   String quoteCheckedByHand({required Object date}) =>
       'Zitat von Hand geprüft, ${date}';
   @override
   String quoteCompared({required Object service, required Object date}) =>
       'Zitat mit ${service} verglichen, ${date}';
+  @override
+  String get restore => 'Wiederherstellen';
+  @override
+  String get restoreDescription => 'Zu einem Backup von Nikki zurückkehren';
+  @override
+  String get restoreDone => 'Backup wiederhergestellt';
+  @override
+  String restoreFailed({required Object error}) =>
+      'Nichts wurde wiederhergestellt. ${error}';
+  @override
+  String get restoreIsMonaBackup =>
+      'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.';
+  @override
+  String get restoreNewerNikki =>
+      'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.';
+  @override
+  String get restoreNoBackup => 'Diese Datei ist kein Backup von Nikki.';
+  @override
+  String get restoreQuestion => 'Tagebuch ersetzen?';
+  @override
+  String restoreWarning({required Object date}) =>
+      'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.';
+  @override
+  String get screenLockHint => 'Bestätige deine Bildschirmsperre';
+  @override
+  String get screenLockReason => 'Entsperre, um dein Konto zu ändern';
+  @override
+  String get screenLockTitle => 'Bist du es?';
+  @override
+  String get server => 'Server';
+  @override
+  String get serverAddress => 'Adresse des Servers';
+  @override
+  String get serverAddressInvalid =>
+      'Gib eine Adresse wie nikki.example.org ein';
+  @override
+  String get serverAddressNoUmlauts =>
+      'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt';
+  @override
+  String serverBusy({required Object server}) =>
+      '${server} ist ausgelastet. Versuch es später noch einmal.';
+  @override
+  String serverFailed({required Object server}) =>
+      '${server} konnte das nicht tun. Versuch es später noch einmal.';
+  @override
+  String serverIsNotNikki({required Object server}) =>
+      '${server} ist kein Nikki-Server';
+  @override
+  String get serverLearns =>
+      'Deine IP-Adresse, wann du dein Konto benutzt und welche Namen du deinen Geräten gibst';
+  @override
+  String get serverNeverLearns =>
+      'Nie deine 24 Wörter und nichts aus deinem Tagebuch';
+  @override
+  String serverUnreachable({required Object server}) =>
+      '${server} ist nicht erreichbar';
+  @override
+  String get signIn => 'Anmelden';
+  @override
+  String get signInAgain => 'Wieder anmelden';
+  @override
+  String get signInWithWords => 'Mit 24 Wörtern anmelden';
+  @override
+  String get signInWithWordsDescription => 'Wenn du schon ein Konto hast';
+  @override
+  String get signOut => 'Abmelden';
+  @override
+  String get signOutAnyway => 'Trotzdem abmelden';
+  @override
+  String get signOutBrowserExplanation =>
+      'Zum Anmelden braucht er dann wieder dein Handy.';
+  @override
+  String signOutDevice({required Object name}) => '${name} abmelden?';
+  @override
+  String get signOutPhoneExplanation =>
+      'Es behält sein Tagebuch und seinen Schlüssel. Wer es entsperren kann, kann es wieder anmelden.';
+  @override
+  String get signOutThisPhone => 'Auf diesem Handy abmelden';
+  @override
+  String get signOutThisPhoneExplanation =>
+      'Dein Tagebuch bleibt auf diesem Handy. Um dich wieder anzumelden, brauchst du die 24 Wörter.';
+  @override
+  String get signOutWithoutServer =>
+      'Wenn du dich trotzdem abmeldest, steht dieses Handy in der Liste der Geräte, bis ein anderes es abmeldet.';
+  @override
+  String signUpClosed({required Object server}) =>
+      '${server} nimmt gerade keine neuen Konten an';
+  @override
+  String get signedIn => 'Angemeldet';
+  @override
+  String get signedOutElsewhere => 'Dieses Handy ist abgemeldet';
+  @override
+  String get signedOutElsewhereExplanation =>
+      'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.';
   @override
   String sourceCommunityModel({required Object name}) =>
       'Community-Modell, ${name}';
@@ -798,6 +929,48 @@ class TranslationsDe extends Translations
   String sourceReviewOf({required Object who}) => 'Übersichtsarbeit, ${who}';
   @override
   String sourceStudy({required Object who}) => 'Studie, ${who}';
+  @override
+  String get thisPhone => 'Dieses Handy';
+  @override
+  String get tooManyRequests => 'Zu viele Versuche. Warte eine Minute.';
+  @override
+  String get tooManySessions =>
+      'Zu viele Geräte sind angemeldet. Melde zuerst eines ab.';
+  @override
+  String get tryAgain => 'Noch einmal versuchen';
+  @override
+  String unknownAccount({required Object server}) =>
+      '${server} kennt kein Konto mit diesen Wörtern';
+  @override
+  String get whatNobodyCanRestore => 'Was niemand wiederherstellen kann';
+  @override
+  String get whatTheServerLearns => 'Was der Server erfährt';
+  @override
+  String get whoeverHasTheWords =>
+      'Wer die 24 Wörter hat, hat das Konto. Schick sie niemandem.';
+  @override
+  String wordCount({required Object count}) => '${count} von 24';
+  @override
+  String wordUnknown({required Object word}) =>
+      '„${word}“ gehört nicht zu den Wörtern';
+  @override
+  String get wordsAreTheOnlyWayIn =>
+      'Es gibt keine E-Mail-Adresse, kein Passwort und kein Zurücksetzen. Ohne die 24 Wörter und ohne ein angemeldetes Handy kommt niemand mehr hinein.';
+  @override
+  String get wordsCopied =>
+      'Kopiert. Andere Apps können die Zwischenablage lesen.';
+  @override
+  String get wordsDiffer => 'Das sind nicht die Wörter von der Seite davor';
+  @override
+  String get wordsField => '24 Wörter';
+  @override
+  String get wordsWrong =>
+      'Ein Wort ist falsch oder steht an der falschen Stelle';
+  @override
+  String get yourWords => 'Deine 24 Wörter';
+  @override
+  String get yourWordsIntroduction =>
+      'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.';
   @override
   String get nav_body => 'Körper';
   @override
@@ -1242,6 +1415,13 @@ class TranslationsDe extends Translations
         other: 'Beutel',
       );
   @override
+  String importDone({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Eintrag importiert',
+        other: '${count} Einträge importiert',
+      );
+  @override
   String importPresent({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1255,13 +1435,6 @@ class TranslationsDe extends Translations
         one: '1 Zeile konnte nicht gelesen werden: ${lines}',
         other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
       );
-  @override
-  String importDone({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: '${count} Eintrag importiert',
-        other: '${count} Einträge importiert',
-      );
 }
 
 /// The flat map containing all translations for locale <de>.
@@ -1272,727 +1445,849 @@ class TranslationsDe extends Translations
 extension on TranslationsDe {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Nikki',
-      'nav_home' => 'Nikki',
-      'nav_intakes' => 'Einnahmen',
-      'nav_levels' => 'Werte',
-      'nav_supplies' => 'Vorräte',
-      'takeAnIntake' => 'Eine Einnahme erfassen',
-      'addAnItem' => 'Eintrag hinzufügen',
-      'empty_home' =>
-        'Beginne, indem du einen Zeitplan in den Einstellungen erstellst',
-      'allDone' => 'Alles erledigt!',
-      'noIntakesDue' => 'Heute sind keine Einnahmen fällig',
-      'upcoming' => 'Bevorstehend',
-      'taken' => 'Genommen',
-      'yesterday' => 'gestern',
-      'tomorrow' => 'morgen',
-      'lastTaken' => 'Zuletzt genommen',
-      'neverTakenYet' => 'Noch nie genommen',
-      'scheduleFrequencyDaily' => 'Täglich',
-      'scheduleFrequencyInterval' => 'Intervall',
-      'scheduleFrequencyWeekly' => 'Wöchentlich',
-      'newUpdateAvailable' => 'Ein neues Update ist verfügbar!',
-      'goToSettings' => 'Zu den Einstellungen',
-      'settingsTitle' => 'Einstellungen',
-      'notifications' => 'Benachrichtigungen',
-      'schedulesAndNotifications' => 'Zeitpläne und Benachrichtigungen',
-      'general' => 'Allgemein',
-      'schedules' => 'Zeitpläne',
-      'noSchedules' => 'Keine Zeitpläne',
-      'language' => 'Sprache',
-      'languageFollowDevice' => 'Gerätesprache verwenden',
-      'enableNotifications' => 'Benachrichtigungen aktivieren',
-      'enableNotificationsDescription' => 'Erinnerungen senden',
-      'notificationsDisabledTitle' => 'Benachrichtigungen sind deaktiviert',
-      'clickToOpenSettings' => 'Tippe, um die Einstellungen zu öffnen',
-      'exactRemindersDisabled' => 'Exakte Erinnerungszeiten sind deaktiviert',
-      'remindersDelayed' =>
-        'Erinnerungen können sich leicht verzögern. Tippe, um die Einstellungen zu öffnen.',
-      'autoUpdate' => 'Automatische Updates',
-      'autoUpdateDescription' =>
-        'Beim Start der App automatisch nach Updates suchen',
-      'checkForUpdates' => 'Nach Updates suchen',
-      'checkForUpdatesDescription' =>
-        'Manuell nach der neuesten Version suchen\nDies stellt eine Internetverbindung her\n(Es werden keine Daten gesendet)',
-      'appVersion' => ({required Object version}) =>
-          'Nikki ${version}, eine veränderte Fassung von Mona',
-      'exportFailed' => ({required Object error}) =>
-          'Export fehlgeschlagen: ${error}',
-      'importDataTitle' => 'Daten importieren',
-      'importDataSubtitle' => 'Daten aus einer JSON-Sicherung wiederherstellen',
-      'importDataOverwriteWarning' =>
-        'Dadurch werden alle aktuellen Daten durch das Backup überschrieben. Diese Aktion kann nicht rückgängig gemacht werden. Möchtest du fortfahren?',
-      'importConfirm' => 'Importieren',
-      'importSuccessfulTitle' => 'Import erfolgreich',
-      'importRestartRequired' =>
-        'Bitte starte die App neu, um die wiederhergestellten Daten zu übernehmen.',
-      'closeApp' => 'App schließen',
-      'importFailed' => ({required Object error}) =>
-          'Import fehlgeschlagen: ${error}',
-      'updates' => 'Aktualisierungen',
-      'dataManagement' => 'Datenverwaltung',
-      'exportDataTitle' => 'Daten exportieren',
-      'exportDataSubtitle' => 'Daten in einer JSON-Datei speichern',
-      'units' => 'Einheiten',
-      'updateNoCompatibleApk' =>
-        'Keine kompatible Aktualisierung für dein Gerät gefunden.',
-      'updateAppUpToDate' => 'Deine App ist auf dem neuesten Stand!',
-      'updateCheckNetworkError' =>
-        'Aktualisierungen konnten gerade nicht geprüft werden.',
-      'updateDialogTitle' => 'Aktualisierung verfügbar',
-      'updateDialogBody' => (
-              {required Object latest, required Object current}) =>
-          'Version ${latest} ist verfügbar! (Aktuell: ${current})\n\nEine mit deinem Gerät kompatible Aktualisierung kann installiert werden.',
-      'updateDownloadAndInstall' => 'Herunterladen & installieren',
-      'updateInstallPermissionRequired' =>
-        'Zum Installieren von Aktualisierungen ist eine Berechtigung erforderlich.',
-      'updateDownloadingTitle' => 'Aktualisierung wird heruntergeladen …',
-      'updateFailedOpenInstaller' => ({required Object message}) =>
-          'Installer konnte nicht geöffnet werden: ${message}',
-      'updateDownloadFailed' =>
-        'Download fehlgeschlagen. Bitte prüfe deine Verbindung.',
-      'notificationMedicationReminderTitle' =>
-        ({required Object scheduleName}) => 'Zeit, ${scheduleName} einzunehmen',
-      'notificationMedicationReminderBodyDate' => ({required Object date}) =>
-          'Geplant für den ${date}',
-      'notificationMedicationReminderBodyTime' => ({required Object time}) =>
-          'Geplant für ${time}',
-      'notificationMedicationReminderBodyWeekday' =>
-        ({required Object weekday}) => 'Geplant für ${weekday}',
-      'addSchedule' => 'Zeitplan hinzufügen',
-      'addScheduleToGetStarted' => 'Füge einen Zeitplan hinzu, um zu beginnen.',
-      'newSchedule' => 'Neuer Zeitplan',
-      'every' => 'Alle',
-      'days' => 'Tage',
-      'startDate' => 'Startdatum',
-      'pickATime' => 'Uhrzeit auswählen',
-      'addIntakeTime' => 'Uhrzeit hinzufügen',
-      'editScheduleInfo' => 'Zeitplaninformation bearbeiten',
-      'scheduling' => 'Zeitplanung',
-      'editSchedule' => 'Zeitplan bearbeiten',
-      'deleteSchedule' => ({required Object name}) => '${name} löschen?',
-      'addNotification' => 'Benachrichtigung hinzufügen',
-      'empty_intakes' => 'Erfasste Einnahmen werden hier angezeigt',
-      'chooseSchedule' => 'Zeitplan auswählen',
-      'addSchedulesFirst' => 'Erstelle zuerst Zeitpläne.',
-      'editIntake' => 'Einnahme bearbeiten',
-      'date' => 'Datum',
-      'amount' => 'Menge',
-      'takenAmount' => 'Eingenommene Menge',
-      'wastedAmount' => 'Verworfene Menge',
-      'none' => 'Keine',
-      'supplyItem' => 'Vorratselement',
-      'injectionSide' => 'Injektionsseite',
-      'deleteIntake' => 'Diese Einnahme löschen?',
-      'takeMedication' => ({required Object scheduleName}) =>
-          '${scheduleName} einnehmen',
-      'takeIntake' => 'Einnahme erfassen',
-      'intakeRecorded' => 'Einnahme erfasst',
-      'deadSpace' => 'Totraum',
-      'notes' => 'Notizen',
-      'microliters' => 'μL',
-      'milliliters' => 'mL',
-      'bloodTestsTitle' => 'Bluttests',
-      'empty_blood_tests' =>
-        'Erfasste Bluttests werden hier angezeigt. Starte mit der Schaltfläche „Hinzufügen“!',
-      'addBloodTest' => 'Bluttest hinzufügen',
-      'editBloodTest' => 'Bluttest bearbeiten',
-      'newBloodTest' => 'Neuer Bluttest',
-      'deleteBloodTest' => 'Diesen Bluttest löschen?',
-      'estradiolLevelLabel' => 'Östradiolspiegel',
-      'testosteroneLevelLabel' => 'Testosteronspiegel',
-      'bloodTestDateLabel' => 'Testdatum',
-      'chartNowConcentration' => ({required Object value}) => 'Jetzt ${value}',
-      'chartBloodTestLevelTooltip' =>
-        ({required Object date, required Object level}) => '${date}: ${level}',
-      'chartLevelTooltip' => ({required Object date, required Object level}) =>
-          '${date}: ${level}',
-      'empty_supplies' =>
-        'Keine Vorräte. Füge einen Eintrag hinzu, um zu beginnen.',
-      'newItem' => 'Neuer Eintrag',
-      'adminRoute' => 'Anwendungsart',
-      'totalAmount' => 'Gesamtmenge',
-      'concentration' => 'Konzentration',
-      'editItem' => 'Eintrag bearbeiten',
-      'usedAmount' => 'Verwendete Menge',
-      'deleteItem' => ({required Object name}) => '${name} löschen?',
-      'supplyType' => 'Typ',
-      'syringe' => 'Spritzen',
-      'wipe' => 'Tupfer',
-      'needle' => 'Nadeln',
-      'gloves' => 'Handschuhe',
-      'bandage' => 'Pflaster',
-      'add' => 'Hinzufügen',
-      'save' => 'Speichern',
-      'cancel' => 'Abbrechen',
-      'next' => 'Weiter',
-      'delete' => 'Löschen',
-      'deleteElement' => 'Diesen Eintrag löschen?',
-      'irreversibleAction' =>
-        'Diese Aktion kann nicht rückgängig gemacht werden.',
-      'name' => 'Name',
-      'molecule' => 'Wirkstoff',
-      'ester' => 'Ester',
-      'estradiol' => 'Estradiol',
-      'progesterone' => 'Progesteron',
-      'testosterone' => 'Testosteron',
-      'nandrolone' => 'Nandrolon',
-      'dihydrotestosterone' => 'Dihydrotestosteron',
-      'spironolactone' => 'Spironolacton',
-      'cyproteroneAcetate' => 'Cyproteronacetat',
-      'leuprorelinAcetate' => 'Leuprorelinacetat',
-      'bicalutamide' => 'Bicalutamid',
-      'decapeptyl' => 'Decapeptyl',
-      'raloxifene' => 'Raloxifen',
-      'tamoxifen' => 'Tamoxifen',
-      'finasteride' => 'Finasterid',
-      'dutasteride' => 'Dutasterid',
-      'minoxidil' => 'Minoxidil',
-      'pioglitazone' => 'Pioglitazon',
-      'enanthate' => 'Enanthat',
-      'valerate' => 'Valerat',
-      'cypionate' => 'Cypionat',
-      'undecylate' => 'Undecylat',
-      'benzoate' => 'Benzoat',
-      'cypionateSuspension' => 'Cypionat-Suspension',
-      'medicationEstradiolEnanthate' => 'Estradiolenantat',
-      'medicationEstradiolValerate' => 'Estradiolvalerat',
-      'medicationEstradiolCypionate' => 'Estradiolcypionat',
-      'medicationEstradiolUndecylate' => 'Estradiolundecylat',
-      'medicationEstradiolBenzoate' => 'Estradiolbenzoat',
-      'medicationEstradiolCypionateSuspension' =>
-        'Estradiolcypionat-Suspension',
-      'medicationTestosteroneEnanthate' => 'Testosteronenantat',
-      'medicationTestosteroneValerate' => 'Testosteronvalerat',
-      'medicationTestosteroneCypionate' => 'Testosteroncypionat',
-      'medicationTestosteroneUndecylate' => 'Testosteronundecylat',
-      'medicationTestosteroneBenzoate' => 'Testosteronbenzoat',
-      'medicationTestosteroneCypionateSuspension' =>
-        'Testosteroncypionat-Suspension',
-      'injection' => 'Injektion',
-      'oral' => 'Oral',
-      'sublingual' => 'Sublingual',
-      'patch' => 'Pflaster',
-      'gel' => 'Gel',
-      'implant' => 'Implantat',
-      'suppository' => 'Zäpfchen',
-      'transdermalSpray' => 'Transdermales Spray',
-      'transdermalDrops' => 'Transdermale Tropfen',
-      'unitMilligram' => 'mg',
-      'unitPgPerMl' => 'pg/mL',
-      'unitPmolPerL' => 'pmol/L',
-      'unitNgPerDl' => 'ng/dL',
-      'unitNmolPerL' => 'nmol/L',
-      'injectionSideLeft' => 'Links',
-      'injectionSideRight' => 'Rechts',
-      'placementLeft' => 'Linke Seite',
-      'placementRight' => 'Rechte Seite',
-      'requiredField' => 'Pflichtfeld',
-      'mustBePositiveNumber' => 'Muss eine positive Zahl sein',
-      'invalidTotalAmount' => 'Ungültige Gesamtmenge',
-      'cannotExceedTotalCapacity' =>
-        'Darf die Gesamtkapazität nicht überschreiten',
-      'allItemsFilter' => 'Alle',
-      'medicationItemsFilter' => 'Medikamente',
-      'genericItems' => 'Verbrauchsmaterialien',
-      'medicationItemType' => 'Medikament',
-      'genericItemType' => 'Verbrauchsmaterial',
-      'medicalSettings' => 'Medizinische Einstellungen',
-      'theme' => 'Design',
-      'themeVariant' => 'Variante',
-      'themeContrast' => 'Kontrast',
-      'themeContrastStandard' => 'Standard',
-      'themeContrastHigh' => 'Hoch',
-      'themeGenerate' => 'Generieren',
-      'themeContrastMedium' => 'Mittel',
-      'themeCustomizeColors' => 'App-Farben anpassen',
-      'customThemeEnabled' => 'Eigenes Design',
-      'placementLeftThigh' => 'Linker Oberschenkel',
-      'placementRightThigh' => 'Rechter Oberschenkel',
-      'placementLeftArm' => 'Linker Arm',
-      'placementRightArm' => 'Rechter Arm',
-      'placementLeftAbdomen' => 'Linker Bauch',
-      'placementRightAbdomen' => 'Rechter Bauch',
-      'addApplicationSite' => 'Stelle hinzufügen',
-      'customSiteLabel' => 'Eigener Stellenname',
-      'noApplicationSitesYet' => 'Noch keine Stellen',
-      'addSiteToGetStarted' => 'Füge eine Stelle hinzu, um zu beginnen.',
-      'placementLeftButtock' => 'Linkes Gesäß',
-      'placementRightButtock' => 'Rechtes Gesäß',
-      'scheduleFrequencyMonthly' => 'Monatlich',
-      'anchorToLastIntake' => 'Anhand der letzten Einnahme neu berechnen',
-      'anchorToLastIntakeDescription' =>
-        'Plant die nächste Einnahme ein volles Intervall nach der letzten Einnahme',
-      'dayOfMonth' => 'Tag des Monats',
-      'months' => 'Monate',
-      'HrtCounter' => 'Zeit auf HET',
-      'HrtCounterDescription' =>
-        'Zeigt, wie lange du schon HET nimmst, sowie die Gesamtzahl deiner Einnahmen',
-      'hrtWidgetPlaceholder' =>
-        'Öffne Nikki, um deine erste Einnahme zu erfassen',
-      'hrtWidgetPreviewSample' => 'Seit 8 Monaten auf HET',
-      'hrtWidgetPreviewIntakeSample' => '16 Einnahmen erfasst',
-      'startOfDay' => 'Tagesbeginn',
-      'startOfDayDescription' => ({required Object time}) =>
-          'Zeit vor ${time} zählt zum vorherigen Tag',
-      'chooseItem' => 'Eintrag auswählen',
-      'noItemsToAdd' => 'Keine Einträge verfügbar',
-      'dosePerUnitLabel' => ({required Object unit}) => 'Dosis pro ${unit}',
-      'applicationSitesDescription' =>
-        'Verwalte die Stellen, zwischen denen du wechselst',
-      'placementSuggestionPerScheduleTitle' => 'Pro Zeitplan vorschlagen',
-      'placementSuggestionPerScheduleDescription' =>
-        'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen.',
-      'mustBeBetween1And28' => 'Muss zwischen 1 und 28 liegen',
-      'asNeeded' => 'Nach Bedarf',
-      'scheduleFrequencyDailyDescription' => 'Täglich, zu bestimmten Zeiten',
-      'scheduleFrequencyIntervalDescription' => 'Alle paar Tage',
-      'scheduleFrequencyWeeklyDescription' => 'Bestimmte Tage der Woche',
-      'scheduleFrequencyMonthlyDescription' => 'Jeden Monat am selben Tag',
-      'scheduleFrequencyAsNeeded' => 'Nach Bedarf',
-      'empty_levels' =>
-        'Trage eine Blutuntersuchung oder Estradiol-Injektion ein, um loszulegen',
-      'estradiolLevelsTitle' => 'Estradiol-Werte',
-      'unitNgPerMl' => 'ng/mL',
-      'scheduleFrequencyAsNeededDescription' => 'Kein festgelegter Zeitplan',
-      'getInvolved' => 'Mach mit',
-      'reportBug' => 'Melde Fehler',
-      'reportBugDescription' => 'Öffne einen Fehler auf GitHub',
-      'translateApp' => 'Die App übersetzen',
-      'translateAppDescription' => 'Hilf Mona auf Weblate zu Übersetzen',
-      'missingTranslation' => 'Fehlt eine Übersetzung?',
-      'donate' => 'Spenden',
-      'donateDescription' => 'Mona auf Ko-fi unterstützen',
-      'backupSaved' => 'Backup gespeichert',
-      'secretSettings' => 'Geheime Einstellungen',
-      'slimeMode' => 'Schleim-Modus',
-      'injectionType' => 'Injektionstyp',
-      'intramuscular' => 'Intramuskulär',
-      'subcutaneous' => 'Subkutan',
-      'week' => 'W',
-      'twoWeeks' => '2 W',
-      'threeMonths' => '3 M',
-      'sixMonths' => '6 M',
-      'month' => 'M',
-      'year' => 'J',
-      'unitMicrogramPerDay' => 'µg/Tag',
-      'unitNgPerL' => 'ng/L',
-      'unitMicrogramPerL' => 'µg/L',
-      'valueComparisonEqual' => 'Ist gleich',
-      'valueComparisonBelow' => 'Kleiner oder gleich',
-      'valueComparisonAbove' => 'Größer oder gleich',
-      'applicationSites' => 'Anwendungsstellen',
-      'applicationSitesInstructions' =>
-        'Verwalte die Stellen, zwischen denen du wechselst. Stellen werden basierend auf deinen vorherigen Einnahmen vorgeschlagen. Gedrückt halten zum Umsortieren.',
-      'mustBeAtMost' => ({required Object max}) => 'Darf maximal ${max} sein',
-      'deliveryForm' => 'Anwendungsform',
-      'deliveryFormPump' => 'Pumpe',
-      'deliveryFormSachet' => 'Beutel',
-      'deliveryFormGram' => 'Tube',
-      'importFromApp' => 'Aus einer anderen App importieren',
-      'importFromAppDescription' =>
-        'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu',
-      'importSavedAt' => ({required Object date}) => 'Gespeichert am ${date}',
-      'importNew' => 'Neu',
-      'importChanged' => 'Anders in der Datei',
-      'importChangedHint' =>
-        'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.',
-      'importDeleted' =>
-        'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
-      'importMissing' => 'Fehlt in der Datei',
-      'importUnknown' => 'Wird nicht importiert',
-      'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
-      'importNothingNew' => 'Alles aus dieser Datei ist schon in Nikki.',
-      'importSettingsSaved' => 'Einstellungen gespeichert',
-      'importUnreadable' =>
-        'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.',
-      'importIsNikkiBackup' =>
-        'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
-      'importNewerMona' =>
-        'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.',
-      'importOlderMona' =>
-        'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.',
-      'backUp' => 'Backup erstellen',
-      'backUpDescription' => 'Dein ganzes Tagebuch in einer Datei speichern',
-      'backupDamaged' => ({required Object error}) =>
-          'Die Datei ist beschädigt: ${error}',
-      'restore' => 'Wiederherstellen',
-      'restoreDescription' => 'Zu einem Backup von Nikki zurückkehren',
-      'restoreQuestion' => 'Tagebuch ersetzen?',
-      'restoreWarning' => ({required Object date}) =>
-          'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.',
-      'restoreDone' => 'Backup wiederhergestellt',
-      'restoreFailed' => ({required Object error}) =>
-          'Nichts wurde wiederhergestellt. ${error}',
-      'restoreNoBackup' => 'Diese Datei ist kein Backup von Nikki.',
-      'restoreIsMonaBackup' =>
-        'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.',
-      'restoreNewerNikki' =>
-        'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.',
-      'dailyBackup' => 'Tägliches Backup',
-      'dailyBackupOff' => 'In einen Ordner deiner Wahl, wenn du Nikki öffnest',
-      'dailyBackupOn' => ({required Object folder, required Object date}) =>
-          'In „${folder}“, zuletzt am ${date}',
-      'dailyBackupSaving' => ({required Object folder}) =>
-          'Speichert in „${folder}“…',
-      'dailyBackupWaiting' => ({required Object folder}) =>
-          'In „${folder}“, noch kein Backup',
-      'dailyBackupHint' =>
-        'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
-      'dailyBackupChooseFolder' => 'Ordner auswählen',
-      'dailyBackupFailed' => 'Das tägliche Backup ist fehlgeschlagen',
-      'dailyBackupFailedHint' => ({required Object folder}) =>
-          'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.',
-      'hrtStartDate' => 'Beginn der HET',
-      'hrtStartDateDefault' => 'Datum deiner ersten Einnahme',
-      'curveCalibration' =>
-        'Nikki passt die Kurve an die Blutwerte an, die du einträgst.',
-      'curveCalibrationOff' =>
-        'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.',
-      'curveEstimate' =>
-        'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt',
-      'facts' => 'Fakten und Quellen',
-      'factsDescription' => 'Alles, was Nikki behauptet, mit Quelle',
-      'factsNoMatch' => 'Kein Eintrag passt',
-      'factsOtherStudies' => 'Andere Studien fanden etwas anderes',
-      'factsSearch' => 'Suchen',
-      'openSource' => ({required Object source}) => '${source} öffnen',
-      'quoteCheckedByHand' => ({required Object date}) =>
-          'Zitat von Hand geprüft, ${date}',
-      'quoteCompared' => ({required Object service, required Object date}) =>
-          'Zitat mit ${service} verglichen, ${date}',
-      'sourceCommunityModel' => ({required Object name}) =>
-          'Community-Modell, ${name}',
-      'sourceGuideline' => ({required Object name}) => 'Leitlinie, ${name}',
-      'sourceMedicineLabel' => ({required Object name}) =>
-          'Fachinformation, ${name}',
-      'sourceReport' => ({required Object name}) => 'Bericht, ${name}',
-      'sourceReview' => 'Übersichtsarbeit',
-      'sourceReviewOf' => ({required Object who}) => 'Übersichtsarbeit, ${who}',
-      'sourceStudy' => ({required Object who}) => 'Studie, ${who}',
-      'nav_body' => 'Körper',
-      'bodyOverview' => 'Übersicht',
-      'bodyTape' => 'Maßband',
-      'bodyProgress' => 'Fortschritt',
-      'bodyEmpty' =>
-        'Noch keine Körperwerte. Tippe auf +, um Gewicht oder Maßband einzutragen.',
-      'bodyAddTitle' => 'Messwert eintragen',
-      'bodyAddWeight' => 'Gewicht und Waage',
-      'bodyAddWeightSubtitle' => 'Gewicht und optionale Waagenwerte',
-      'bodyAddTape' => 'Maßband',
-      'bodyAddTapeSubtitle' => 'Körperumfänge',
-      'bodyEditTape' => 'Maßband bearbeiten',
-      'bodySettings' => 'Körpereinstellungen',
-      'bodyHistory' => 'Einträge',
-      'bodyHistoryEmpty' => 'Noch keine Messwerte eingetragen.',
-      'bodyWeight' => 'Gewicht',
-      'bodyTrendWeight' => 'Trend-Gewicht',
-      'bodyTrendSubtitle' =>
-        'Über etwa 10 Tage geglättet, damit sich das tägliche Auf und Ab ausgleicht',
-      'bodyLastWeighed' => ({required Object value}) =>
-          'Zuletzt gewogen: ${value}',
-      'bodyBelowPeak' => ({required Object diff}) =>
-          '${diff} unter dem höchsten Gewicht',
-      'bodyDiffToTrend' => 'Abstand zum Trend',
-      'bodyChange7d' => 'Änderung in 7 Tagen',
-      'bodyChange30d' => 'Änderung in 30 Tagen',
-      'bodyAvgLast8Weeks' => ({required Object rate}) =>
-          'Schnitt der letzten 8 Wochen: ${rate} pro Woche',
-      'bodyHighestWeight' => 'Höchstes Gewicht',
-      'bodyWeeksMode' => 'Wochen',
-      'bodyTrendMode' => 'Trend',
-      'bodyRange4w' => '4 W',
-      'bodyRange12w' => '12 W',
-      'bodyRange6m' => '6 M',
-      'bodyRange1y' => '1 J',
-      'bodyGoalWeight' => 'Zielgewicht',
-      'bodyGoalLegend' => ({required Object value}) => 'Ziel ${value}',
-      'bodyGoalProgress' => (
-              {required Object pct, required Object remaining}) =>
-          '${pct} % geschafft, noch ${remaining}',
-      'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
-      'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
-      'bodyGoalTarget' => ({required Object value}) => 'Ziel ${value}',
-      'bodyHeight' => 'Körpergröße',
-      'bodyHeightMissing' =>
-        'Trag deine Größe in den Körpereinstellungen ein, um BMI und Maßband-Körperfett zu berechnen.',
-      'bodyBmi' => 'BMI',
-      'bodyBmi25' => 'BMI 25',
-      'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
-      'bodyScaleValues' => 'Waagenwerte',
-      'bodyComposition' => 'Körperzusammensetzung',
-      'bodyCompositionMass' => 'Masse',
-      'bodyCompositionPercent' => 'Prozent',
-      'bodyFatPct' => 'Körperfett',
-      'bodyFatMass' => 'Fettmasse',
-      'bodyLeanMass' => 'Magermasse',
-      'bodyMuscle' => 'Muskel',
-      'bodyWaterPct' => 'Wasser',
-      'bodyVisceralFat' => 'Viszeralfett',
-      'bodyBone' => 'Knochenmasse',
-      'bodyBust' => 'Brust',
-      'bodyUnderBust' => 'Unterbrust',
-      'bodyWaistNavel' => 'Taille am Bauchnabel',
-      'bodyWaistNavelHint' => 'Am Bauchnabel (US-Navy-Formel für Männer)',
-      'bodyWaistNarrowest' => 'Schmalste Taille',
-      'bodyWaistNarrowestHint' =>
-        'An der schmalsten Stelle (US-Navy-Formel für Frauen)',
-      'bodyWaistWho' => 'Taille (WHO)',
-      'bodyWaistWhoHint' =>
-        'Mittig zwischen unterster Rippe und Hüftknochen (WHO-Verhältnis)',
-      'bodyHip' => 'Hüfte',
-      'bodyHipHint' => 'An der breitesten Stelle des Gesäßes',
-      'bodyThigh' => 'Oberschenkel',
-      'bodyArm' => 'Arm',
-      'bodyNeck' => 'Hals',
-      'bodyNeckHint' => 'Direkt unter dem Kehlkopf',
-      'bodyWhr' => 'Taille-Hüft-Verhältnis',
-      'bodyWhrMissing' =>
-        'Trag Taille (WHO) und Hüfte ein, um das Verhältnis zu berechnen.',
-      'bodyNavyTitle' => 'Körperfett per Maßband (US Navy)',
-      'bodyNavyBoth' => 'Beide',
-      'bodyNavyWomen' => 'Frauen',
-      'bodyNavyMen' => 'Männer',
-      'bodyNavyWomenLabel' => 'Frauenformel (NHRC 84-29)',
-      'bodyNavyMenLabel' => 'Männerformel (NHRC 84-11)',
-      'bodyNavyRange' => ({required Object low, required Object high}) =>
-          '${low}–${high} %',
-      'bodyNavyInputError' =>
-        'Werte außerhalb des gültigen Bereichs (0–100 %). Prüfe deine Maße.',
-      'bodyNavyMissing' => ({required Object fields}) =>
-          'Dafür fehlt noch: ${fields}',
-      'bodyTapeEmpty' => 'Noch keine Maßband-Einträge.',
-      'bodyPhases' => 'Abnehmphasen',
-      'bodyPhasesHint' => 'Verlust ab dem jeweiligen Höchstwert',
-      'bodyPhaseCurrent' => 'Aktuelle Phase',
-      'bodyPhasePrevious' => 'Vorherige Phase',
-      'bodyPhaseSummary' => ({required Object weeks, required Object start}) =>
-          '${weeks} Wo · ab ${start}',
-      'bodyPhaseRange' => (
-              {required Object weeks,
-              required Object start,
-              required Object end}) =>
-          '${weeks} Wo · ${start} – ${end}',
-      'bodyWeekTick' => ({required Object week}) => 'Wo ${week}',
-      'bodyMilestones' => 'Meilensteine',
-      'bodyMilestoneReached' => ({required Object date}) =>
-          'Erreicht am ${date}',
-      'bodyMilestoneRemaining' => ({required Object remaining}) =>
-          'noch ${remaining}',
-      'bodyCoverage' => 'Tage mit Daten pro Jahr',
-      'bodyCoverageYear' => 'Jahr',
-      'bodyCoverageWeight' => 'Gewicht',
-      'bodyCoverageScale' => 'Waage',
-      'bodyCoverageTape' => 'Maßband',
-      'bodySingleMetric' => 'Einzelwert',
-      'bodyChartSummary' => (
-              {required Object title,
-              required Object start,
-              required Object end,
-              required Object first,
-              required Object last}) =>
-          '${title} von ${start} bis ${end}: von ${first} auf ${last}',
-      'bodyChartSingleSummary' => (
-              {required Object title,
-              required Object date,
-              required Object value}) =>
-          '${title} am ${date}: ${value}',
-      'bodyPhasesChartSummary' => (
-              {required Object weeks, required Object loss}) =>
-          'Abnehmphasen über ${weeks} Wochen: ${loss}',
-      'bodyWeightUnit' => 'Gewichtseinheit',
-      'bodyLengthUnit' => 'Längeneinheit',
-      'bodyUnitKg' => 'kg',
-      'bodyUnitLb' => 'lb',
-      'bodyUnitCm' => 'cm',
-      'bodyUnitIn' => 'in',
-      'bodyMaxPercent' => 'Gib eine Zahl bis 100 ein',
-      'bodyDeleteMeasurement' => 'Messwert löschen?',
-      'bodyDeleteMeasurementConfirm' =>
-        'Dieser Eintrag wird aus deinem Tagebuch entfernt.',
-      'measurementsCsv' => 'Messwerte-CSV',
-      'exportMeasurementsCsv' => 'Messwerte exportieren (CSV)',
-      'exportMeasurementsCsvDescription' =>
-        'Gewicht, Waagenwerte und Maßband als CSV speichern',
-      'exportMeasurementsCsvEmpty' => 'Keine Messwerte zum Exportieren.',
-      'exportMeasurementsCsvDone' => 'Messwerte exportiert',
-      'bodyValuesTable' => 'Körperwerte',
-      'bodyColumnTime' => 'Zeitpunkt',
-      'bodyColumnKind' => 'Art',
-      'bodyColumnValue' => 'Wert',
-      'bodyColumnUnit' => 'Einheit',
-      'bodyColumnSource' => 'Quelle',
-      'daysAgoCount' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'vor einem Tag',
-            other: 'vor ${count} Tagen',
-          ),
-      'inDaysCount' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'in ${count} Tag',
-            other: 'in ${count} Tagen',
-          ),
-      'scheduleFrequencyEveryNDays' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Jeden Tag',
-            other: 'Alle ${count} Tage',
-          ),
-      'schedulesCreated' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '${count} erstellt',
-            other: '${count} erstellt',
-          ),
-      'remaining' => ({required num count, required Object unit}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '${count} ${unit} verbleibend',
-            other: '${count} ${unit} verbleibend',
-          ),
-      'syringeRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '1 Spritze verbleibend',
-            other: '${count} Spritzen verbleibend',
-          ),
-      'wipeRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '1 Tupfer verbleibend',
-            other: '${count} Tupfer verbleibend',
-          ),
-      'needleRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '1 Nadel verbleibend',
-            other: '${count} Nadeln verbleibend',
-          ),
-      'glovesRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '1 Handschuh verbleibend',
-            other: '${count} Handschuhe verbleibend',
-          ),
-      'bandageRemaining' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '1 Pflaster verbleibend',
-            other: '${count} Pflaster verbleibend',
-          ),
-      'administrationRouteUnitMl' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'ml',
-            other: 'ml',
-          ),
-      'administrationRouteUnitPill' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Tablette',
-            other: 'Tabletten',
-          ),
-      'administrationRouteUnitPatch' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Pflaster',
-            other: 'Pflaster',
-          ),
-      'administrationRouteUnitPump' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Hub',
-            other: 'Hübe',
-          ),
-      'administrationRouteUnitImplant' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Implantat',
-            other: 'Implantate',
-          ),
-      'administrationRouteUnitSuppository' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Zäpfchen',
-            other: 'Zäpfchen',
-          ),
-      'administrationRouteUnitSpray' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Spray',
-            other: 'Sprays',
-          ),
-      'scheduleFrequencyOnDayEveryNMonths' => (
-              {required num count, required Object day}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Tag ${day}, jeden Monat',
-            other: 'Tag ${day}, alle ${count} Monate',
-          ),
-      'onHrtForDays' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Seit 1 Tag auf HET',
-            other: 'Seit ${count} Tagen auf HET',
-          ),
-      'onHrtForWeeks' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Seit 1 Woche auf HET',
-            other: 'Seit ${count} Wochen auf HET',
-          ),
-      'onHrtForMonths' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Seit 1 Monat auf HET',
-            other: 'Seit ${count} Monaten auf HET',
-          ),
-      'onHrtForYears' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Seit 1 Jahr auf HET',
-            other: 'Seit ${count} Jahren auf HET',
-          ),
-      'intakesLoggedCount' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '1 Einnahme erfasst',
-            other: '${count} Einnahmen erfasst',
-          ),
-      'administrationRouteUnitGram' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Gramm',
-            other: 'Gramm',
-          ),
-      'administrationRouteUnitSachet' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: 'Beutel',
-            other: 'Beutel',
-          ),
-      'importPresent' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '${count} Eintrag ist schon in Nikki',
-            other: '${count} Einträge sind schon in Nikki',
-          ),
-      'importSkippedLines' => ({required num count, required Object lines}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '1 Zeile konnte nicht gelesen werden: ${lines}',
-            other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
-          ),
-      'importDone' => ({required num count}) =>
-          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-            count,
-            one: '${count} Eintrag importiert',
-            other: '${count} Einträge importiert',
-          ),
-      _ => null,
-    };
+          'appTitle' => 'Nikki',
+          'nav_home' => 'Nikki',
+          'nav_intakes' => 'Einnahmen',
+          'nav_levels' => 'Werte',
+          'nav_supplies' => 'Vorräte',
+          'takeAnIntake' => 'Eine Einnahme erfassen',
+          'addAnItem' => 'Eintrag hinzufügen',
+          'empty_home' =>
+            'Beginne, indem du einen Zeitplan in den Einstellungen erstellst',
+          'allDone' => 'Alles erledigt!',
+          'noIntakesDue' => 'Heute sind keine Einnahmen fällig',
+          'upcoming' => 'Bevorstehend',
+          'taken' => 'Genommen',
+          'yesterday' => 'gestern',
+          'tomorrow' => 'morgen',
+          'lastTaken' => 'Zuletzt genommen',
+          'neverTakenYet' => 'Noch nie genommen',
+          'scheduleFrequencyDaily' => 'Täglich',
+          'scheduleFrequencyInterval' => 'Intervall',
+          'scheduleFrequencyWeekly' => 'Wöchentlich',
+          'newUpdateAvailable' => 'Ein neues Update ist verfügbar!',
+          'goToSettings' => 'Zu den Einstellungen',
+          'settingsTitle' => 'Einstellungen',
+          'notifications' => 'Benachrichtigungen',
+          'schedulesAndNotifications' => 'Zeitpläne und Benachrichtigungen',
+          'general' => 'Allgemein',
+          'schedules' => 'Zeitpläne',
+          'noSchedules' => 'Keine Zeitpläne',
+          'language' => 'Sprache',
+          'languageFollowDevice' => 'Gerätesprache verwenden',
+          'enableNotifications' => 'Benachrichtigungen aktivieren',
+          'enableNotificationsDescription' => 'Erinnerungen senden',
+          'notificationsDisabledTitle' => 'Benachrichtigungen sind deaktiviert',
+          'clickToOpenSettings' => 'Tippe, um die Einstellungen zu öffnen',
+          'exactRemindersDisabled' =>
+            'Exakte Erinnerungszeiten sind deaktiviert',
+          'remindersDelayed' =>
+            'Erinnerungen können sich leicht verzögern. Tippe, um die Einstellungen zu öffnen.',
+          'autoUpdate' => 'Automatische Updates',
+          'autoUpdateDescription' =>
+            'Beim Start der App automatisch nach Updates suchen',
+          'checkForUpdates' => 'Nach Updates suchen',
+          'checkForUpdatesDescription' =>
+            'Manuell nach der neuesten Version suchen\nDies stellt eine Internetverbindung her\n(Es werden keine Daten gesendet)',
+          'appVersion' => ({required Object version}) =>
+              'Nikki ${version}, eine veränderte Fassung von Mona',
+          'exportFailed' => ({required Object error}) =>
+              'Export fehlgeschlagen: ${error}',
+          'importDataTitle' => 'Daten importieren',
+          'importDataSubtitle' =>
+            'Daten aus einer JSON-Sicherung wiederherstellen',
+          'importDataOverwriteWarning' =>
+            'Dadurch werden alle aktuellen Daten durch das Backup überschrieben. Diese Aktion kann nicht rückgängig gemacht werden. Möchtest du fortfahren?',
+          'importConfirm' => 'Importieren',
+          'importSuccessfulTitle' => 'Import erfolgreich',
+          'importRestartRequired' =>
+            'Bitte starte die App neu, um die wiederhergestellten Daten zu übernehmen.',
+          'closeApp' => 'App schließen',
+          'importFailed' => ({required Object error}) =>
+              'Import fehlgeschlagen: ${error}',
+          'updates' => 'Aktualisierungen',
+          'dataManagement' => 'Datenverwaltung',
+          'exportDataTitle' => 'Daten exportieren',
+          'exportDataSubtitle' => 'Daten in einer JSON-Datei speichern',
+          'units' => 'Einheiten',
+          'updateNoCompatibleApk' =>
+            'Keine kompatible Aktualisierung für dein Gerät gefunden.',
+          'updateAppUpToDate' => 'Deine App ist auf dem neuesten Stand!',
+          'updateCheckNetworkError' =>
+            'Aktualisierungen konnten gerade nicht geprüft werden.',
+          'updateDialogTitle' => 'Aktualisierung verfügbar',
+          'updateDialogBody' => (
+                  {required Object latest, required Object current}) =>
+              'Version ${latest} ist verfügbar! (Aktuell: ${current})\n\nEine mit deinem Gerät kompatible Aktualisierung kann installiert werden.',
+          'updateDownloadAndInstall' => 'Herunterladen & installieren',
+          'updateInstallPermissionRequired' =>
+            'Zum Installieren von Aktualisierungen ist eine Berechtigung erforderlich.',
+          'updateDownloadingTitle' => 'Aktualisierung wird heruntergeladen …',
+          'updateFailedOpenInstaller' => ({required Object message}) =>
+              'Installer konnte nicht geöffnet werden: ${message}',
+          'updateDownloadFailed' =>
+            'Download fehlgeschlagen. Bitte prüfe deine Verbindung.',
+          'notificationMedicationReminderTitle' => (
+                  {required Object scheduleName}) =>
+              'Zeit, ${scheduleName} einzunehmen',
+          'notificationMedicationReminderBodyDate' =>
+            ({required Object date}) => 'Geplant für den ${date}',
+          'notificationMedicationReminderBodyTime' =>
+            ({required Object time}) => 'Geplant für ${time}',
+          'notificationMedicationReminderBodyWeekday' =>
+            ({required Object weekday}) => 'Geplant für ${weekday}',
+          'addSchedule' => 'Zeitplan hinzufügen',
+          'addScheduleToGetStarted' =>
+            'Füge einen Zeitplan hinzu, um zu beginnen.',
+          'newSchedule' => 'Neuer Zeitplan',
+          'every' => 'Alle',
+          'days' => 'Tage',
+          'startDate' => 'Startdatum',
+          'pickATime' => 'Uhrzeit auswählen',
+          'addIntakeTime' => 'Uhrzeit hinzufügen',
+          'editScheduleInfo' => 'Zeitplaninformation bearbeiten',
+          'scheduling' => 'Zeitplanung',
+          'editSchedule' => 'Zeitplan bearbeiten',
+          'deleteSchedule' => ({required Object name}) => '${name} löschen?',
+          'addNotification' => 'Benachrichtigung hinzufügen',
+          'empty_intakes' => 'Erfasste Einnahmen werden hier angezeigt',
+          'chooseSchedule' => 'Zeitplan auswählen',
+          'addSchedulesFirst' => 'Erstelle zuerst Zeitpläne.',
+          'editIntake' => 'Einnahme bearbeiten',
+          'date' => 'Datum',
+          'amount' => 'Menge',
+          'takenAmount' => 'Eingenommene Menge',
+          'wastedAmount' => 'Verworfene Menge',
+          'none' => 'Keine',
+          'supplyItem' => 'Vorratselement',
+          'injectionSide' => 'Injektionsseite',
+          'deleteIntake' => 'Diese Einnahme löschen?',
+          'takeMedication' => ({required Object scheduleName}) =>
+              '${scheduleName} einnehmen',
+          'takeIntake' => 'Einnahme erfassen',
+          'intakeRecorded' => 'Einnahme erfasst',
+          'deadSpace' => 'Totraum',
+          'notes' => 'Notizen',
+          'microliters' => 'μL',
+          'milliliters' => 'mL',
+          'bloodTestsTitle' => 'Bluttests',
+          'empty_blood_tests' =>
+            'Erfasste Bluttests werden hier angezeigt. Starte mit der Schaltfläche „Hinzufügen“!',
+          'addBloodTest' => 'Bluttest hinzufügen',
+          'editBloodTest' => 'Bluttest bearbeiten',
+          'newBloodTest' => 'Neuer Bluttest',
+          'deleteBloodTest' => 'Diesen Bluttest löschen?',
+          'estradiolLevelLabel' => 'Östradiolspiegel',
+          'testosteroneLevelLabel' => 'Testosteronspiegel',
+          'bloodTestDateLabel' => 'Testdatum',
+          'chartNowConcentration' => ({required Object value}) =>
+              'Jetzt ${value}',
+          'chartBloodTestLevelTooltip' => (
+                  {required Object date, required Object level}) =>
+              '${date}: ${level}',
+          'chartLevelTooltip' => (
+                  {required Object date, required Object level}) =>
+              '${date}: ${level}',
+          'empty_supplies' =>
+            'Keine Vorräte. Füge einen Eintrag hinzu, um zu beginnen.',
+          'newItem' => 'Neuer Eintrag',
+          'adminRoute' => 'Anwendungsart',
+          'totalAmount' => 'Gesamtmenge',
+          'concentration' => 'Konzentration',
+          'editItem' => 'Eintrag bearbeiten',
+          'usedAmount' => 'Verwendete Menge',
+          'deleteItem' => ({required Object name}) => '${name} löschen?',
+          'supplyType' => 'Typ',
+          'syringe' => 'Spritzen',
+          'wipe' => 'Tupfer',
+          'needle' => 'Nadeln',
+          'gloves' => 'Handschuhe',
+          'bandage' => 'Pflaster',
+          'add' => 'Hinzufügen',
+          'save' => 'Speichern',
+          'cancel' => 'Abbrechen',
+          'next' => 'Weiter',
+          'delete' => 'Löschen',
+          'deleteElement' => 'Diesen Eintrag löschen?',
+          'irreversibleAction' =>
+            'Diese Aktion kann nicht rückgängig gemacht werden.',
+          'name' => 'Name',
+          'molecule' => 'Wirkstoff',
+          'ester' => 'Ester',
+          'estradiol' => 'Estradiol',
+          'progesterone' => 'Progesteron',
+          'testosterone' => 'Testosteron',
+          'nandrolone' => 'Nandrolon',
+          'dihydrotestosterone' => 'Dihydrotestosteron',
+          'spironolactone' => 'Spironolacton',
+          'cyproteroneAcetate' => 'Cyproteronacetat',
+          'leuprorelinAcetate' => 'Leuprorelinacetat',
+          'bicalutamide' => 'Bicalutamid',
+          'decapeptyl' => 'Decapeptyl',
+          'raloxifene' => 'Raloxifen',
+          'tamoxifen' => 'Tamoxifen',
+          'finasteride' => 'Finasterid',
+          'dutasteride' => 'Dutasterid',
+          'minoxidil' => 'Minoxidil',
+          'pioglitazone' => 'Pioglitazon',
+          'enanthate' => 'Enanthat',
+          'valerate' => 'Valerat',
+          'cypionate' => 'Cypionat',
+          'undecylate' => 'Undecylat',
+          'benzoate' => 'Benzoat',
+          'cypionateSuspension' => 'Cypionat-Suspension',
+          'medicationEstradiolEnanthate' => 'Estradiolenantat',
+          'medicationEstradiolValerate' => 'Estradiolvalerat',
+          'medicationEstradiolCypionate' => 'Estradiolcypionat',
+          'medicationEstradiolUndecylate' => 'Estradiolundecylat',
+          'medicationEstradiolBenzoate' => 'Estradiolbenzoat',
+          'medicationEstradiolCypionateSuspension' =>
+            'Estradiolcypionat-Suspension',
+          'medicationTestosteroneEnanthate' => 'Testosteronenantat',
+          'medicationTestosteroneValerate' => 'Testosteronvalerat',
+          'medicationTestosteroneCypionate' => 'Testosteroncypionat',
+          'medicationTestosteroneUndecylate' => 'Testosteronundecylat',
+          'medicationTestosteroneBenzoate' => 'Testosteronbenzoat',
+          'medicationTestosteroneCypionateSuspension' =>
+            'Testosteroncypionat-Suspension',
+          'injection' => 'Injektion',
+          'oral' => 'Oral',
+          'sublingual' => 'Sublingual',
+          'patch' => 'Pflaster',
+          'gel' => 'Gel',
+          'implant' => 'Implantat',
+          'suppository' => 'Zäpfchen',
+          'transdermalSpray' => 'Transdermales Spray',
+          'transdermalDrops' => 'Transdermale Tropfen',
+          'unitMilligram' => 'mg',
+          'unitPgPerMl' => 'pg/mL',
+          'unitPmolPerL' => 'pmol/L',
+          'unitNgPerDl' => 'ng/dL',
+          'unitNmolPerL' => 'nmol/L',
+          'injectionSideLeft' => 'Links',
+          'injectionSideRight' => 'Rechts',
+          'placementLeft' => 'Linke Seite',
+          'placementRight' => 'Rechte Seite',
+          'requiredField' => 'Pflichtfeld',
+          'mustBePositiveNumber' => 'Muss eine positive Zahl sein',
+          'invalidTotalAmount' => 'Ungültige Gesamtmenge',
+          'cannotExceedTotalCapacity' =>
+            'Darf die Gesamtkapazität nicht überschreiten',
+          'allItemsFilter' => 'Alle',
+          'medicationItemsFilter' => 'Medikamente',
+          'genericItems' => 'Verbrauchsmaterialien',
+          'medicationItemType' => 'Medikament',
+          'genericItemType' => 'Verbrauchsmaterial',
+          'medicalSettings' => 'Medizinische Einstellungen',
+          'theme' => 'Design',
+          'themeVariant' => 'Variante',
+          'themeContrast' => 'Kontrast',
+          'themeContrastStandard' => 'Standard',
+          'themeContrastHigh' => 'Hoch',
+          'themeGenerate' => 'Generieren',
+          'themeContrastMedium' => 'Mittel',
+          'themeCustomizeColors' => 'App-Farben anpassen',
+          'customThemeEnabled' => 'Eigenes Design',
+          'placementLeftThigh' => 'Linker Oberschenkel',
+          'placementRightThigh' => 'Rechter Oberschenkel',
+          'placementLeftArm' => 'Linker Arm',
+          'placementRightArm' => 'Rechter Arm',
+          'placementLeftAbdomen' => 'Linker Bauch',
+          'placementRightAbdomen' => 'Rechter Bauch',
+          'addApplicationSite' => 'Stelle hinzufügen',
+          'customSiteLabel' => 'Eigener Stellenname',
+          'noApplicationSitesYet' => 'Noch keine Stellen',
+          'addSiteToGetStarted' => 'Füge eine Stelle hinzu, um zu beginnen.',
+          'placementLeftButtock' => 'Linkes Gesäß',
+          'placementRightButtock' => 'Rechtes Gesäß',
+          'scheduleFrequencyMonthly' => 'Monatlich',
+          'anchorToLastIntake' => 'Anhand der letzten Einnahme neu berechnen',
+          'anchorToLastIntakeDescription' =>
+            'Plant die nächste Einnahme ein volles Intervall nach der letzten Einnahme',
+          'dayOfMonth' => 'Tag des Monats',
+          'months' => 'Monate',
+          'HrtCounter' => 'Zeit auf HET',
+          'HrtCounterDescription' =>
+            'Zeigt, wie lange du schon HET nimmst, sowie die Gesamtzahl deiner Einnahmen',
+          'hrtWidgetPlaceholder' =>
+            'Öffne Nikki, um deine erste Einnahme zu erfassen',
+          'hrtWidgetPreviewSample' => 'Seit 8 Monaten auf HET',
+          'hrtWidgetPreviewIntakeSample' => '16 Einnahmen erfasst',
+          'startOfDay' => 'Tagesbeginn',
+          'startOfDayDescription' => ({required Object time}) =>
+              'Zeit vor ${time} zählt zum vorherigen Tag',
+          'chooseItem' => 'Eintrag auswählen',
+          'noItemsToAdd' => 'Keine Einträge verfügbar',
+          'dosePerUnitLabel' => ({required Object unit}) => 'Dosis pro ${unit}',
+          'applicationSitesDescription' =>
+            'Verwalte die Stellen, zwischen denen du wechselst',
+          'placementSuggestionPerScheduleTitle' => 'Pro Zeitplan vorschlagen',
+          'placementSuggestionPerScheduleDescription' =>
+            'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen.',
+          'mustBeBetween1And28' => 'Muss zwischen 1 und 28 liegen',
+          'asNeeded' => 'Nach Bedarf',
+          'scheduleFrequencyDailyDescription' =>
+            'Täglich, zu bestimmten Zeiten',
+          'scheduleFrequencyIntervalDescription' => 'Alle paar Tage',
+          'scheduleFrequencyWeeklyDescription' => 'Bestimmte Tage der Woche',
+          'scheduleFrequencyMonthlyDescription' => 'Jeden Monat am selben Tag',
+          'scheduleFrequencyAsNeeded' => 'Nach Bedarf',
+          'empty_levels' =>
+            'Trage eine Blutuntersuchung oder Estradiol-Injektion ein, um loszulegen',
+          'estradiolLevelsTitle' => 'Estradiol-Werte',
+          'unitNgPerMl' => 'ng/mL',
+          'scheduleFrequencyAsNeededDescription' =>
+            'Kein festgelegter Zeitplan',
+          'getInvolved' => 'Mach mit',
+          'reportBug' => 'Melde Fehler',
+          'reportBugDescription' => 'Öffne einen Fehler auf GitHub',
+          'translateApp' => 'Die App übersetzen',
+          'translateAppDescription' => 'Hilf Mona auf Weblate zu Übersetzen',
+          'missingTranslation' => 'Fehlt eine Übersetzung?',
+          'donate' => 'Spenden',
+          'donateDescription' => 'Mona auf Ko-fi unterstützen',
+          'backupSaved' => 'Backup gespeichert',
+          'secretSettings' => 'Geheime Einstellungen',
+          'slimeMode' => 'Schleim-Modus',
+          'injectionType' => 'Injektionstyp',
+          'intramuscular' => 'Intramuskulär',
+          'subcutaneous' => 'Subkutan',
+          'week' => 'W',
+          'twoWeeks' => '2 W',
+          'threeMonths' => '3 M',
+          'sixMonths' => '6 M',
+          'month' => 'M',
+          'year' => 'J',
+          'unitMicrogramPerDay' => 'µg/Tag',
+          'unitNgPerL' => 'ng/L',
+          'unitMicrogramPerL' => 'µg/L',
+          'valueComparisonEqual' => 'Ist gleich',
+          'valueComparisonBelow' => 'Kleiner oder gleich',
+          'valueComparisonAbove' => 'Größer oder gleich',
+          'applicationSites' => 'Anwendungsstellen',
+          'applicationSitesInstructions' =>
+            'Verwalte die Stellen, zwischen denen du wechselst. Stellen werden basierend auf deinen vorherigen Einnahmen vorgeschlagen. Gedrückt halten zum Umsortieren.',
+          'mustBeAtMost' => ({required Object max}) =>
+              'Darf maximal ${max} sein',
+          'deliveryForm' => 'Anwendungsform',
+          'deliveryFormPump' => 'Pumpe',
+          'deliveryFormSachet' => 'Beutel',
+          'deliveryFormGram' => 'Tube',
+          'account' => 'Konto',
+          'accountCreated' => 'Konto angelegt',
+          'accountDeleted' => 'Konto gelöscht',
+          'accountFailed' => 'Das hat nicht geklappt. Versuch es noch einmal.',
+          'accountIntroduction' =>
+            'In Nikki funktioniert alles ohne Konto. Ein Konto ist die Grundlage, um dein Tagebuch auf mehreren Geräten zu nutzen. Dieser Abgleich wird noch gebaut, bis dahin wird nichts aus deinem Tagebuch gesendet.',
+          'accountOff' => 'Aus. Nikki funktioniert auch ohne.',
+          'accountUnreadable' =>
+            'Schlüssel nicht lesbar. Melde dich wieder an.',
+          'backUp' => 'Backup erstellen',
+          'backUpDescription' =>
+            'Dein ganzes Tagebuch in einer Datei speichern',
+          'backupDamaged' => ({required Object error}) =>
+              'Die Datei ist beschädigt: ${error}',
+          'browserMayUseTheDiary' =>
+            'Darf nur das Tagebuch lesen und schreiben',
+          'copyWords' => 'Kopieren',
+          'createAccount' => 'Konto anlegen',
+          'createAccountDescription' =>
+            'Halte Papier oder einen Passwortmanager bereit',
+          'curveCalibration' =>
+            'Nikki passt die Kurve an die Blutwerte an, die du einträgst.',
+          'curveCalibrationOff' =>
+            'Die Kalibrierung ist aus. Schalte sie in den Einstellungen ein, dann passt Nikki die Kurve an die Blutwerte an, die du einträgst.',
+          'curveEstimate' =>
+            'Schätzung. Modell von WHSAH, Injektionswerte für Mona erstellt',
+          'dailyBackup' => 'Tägliches Backup',
+          'dailyBackupChooseFolder' => 'Ordner auswählen',
+          'dailyBackupFailed' => 'Das tägliche Backup ist fehlgeschlagen',
+          'dailyBackupFailedHint' => ({required Object folder}) =>
+              'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.',
+          'dailyBackupHint' =>
+            'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
+          'dailyBackupOff' =>
+            'In einen Ordner deiner Wahl, wenn du Nikki öffnest',
+          'dailyBackupOn' => ({required Object folder, required Object date}) =>
+              'In „${folder}“, zuletzt am ${date}',
+          'dailyBackupSaving' => ({required Object folder}) =>
+              'Speichert in „${folder}“…',
+          'dailyBackupWaiting' => ({required Object folder}) =>
+              'In „${folder}“, noch kein Backup',
+          'deleteAccount' => 'Konto löschen',
+          'deleteAccountExplanation' =>
+            'Der Server löscht dein Konto und alles darin sofort und meldet jedes Gerät ab. Aus den Sicherungen des Servers verschwindet es innerhalb von sechs Monaten. Das Tagebuch auf diesem Handy bleibt.',
+          'deleteAccountQuestion' => 'Dein Konto löschen?',
+          'deviceName' => 'Name dieses Handys',
+          'deviceNameDefault' => 'Android-Handy',
+          'devices' => 'Geräte',
+          'enterWords' => '24 Wörter eingeben',
+          'enterWordsAgain' =>
+            'Gib deine 24 Wörter noch einmal ein. So weißt du, dass sie richtig aufgeschrieben sind.',
+          'enterWordsToSignIn' =>
+            'Gib die 24 Wörter ein, die du beim Anlegen des Kontos aufgeschrieben hast.',
+          'facts' => 'Fakten und Quellen',
+          'factsDescription' => 'Alles, was Nikki behauptet, mit Quelle',
+          'factsNoMatch' => 'Kein Eintrag passt',
+          'factsOtherStudies' => 'Andere Studien fanden etwas anderes',
+          'factsSearch' => 'Suchen',
+          'hrtStartDate' => 'Beginn der HET',
+          'hrtStartDateDefault' => 'Datum deiner ersten Einnahme',
+          'importChanged' => 'Anders in der Datei',
+          'importChangedHint' =>
+            'Nur was du ankreuzt, ersetzt den Eintrag in Nikki.',
+          'importDeleted' =>
+            'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
+          'importFromApp' => 'Aus einer anderen App importieren',
+          'importFromAppDescription' =>
+            'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu',
+          'importIsNikkiBackup' =>
+            'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
+          'importMissing' => 'Fehlt in der Datei',
+          'importNew' => 'Neu',
+          'importNewerMona' =>
+            'Dieses Backup kommt aus einer neueren Version von Mona. Aktualisiere zuerst Nikki.',
+          'importNothingNew' => 'Alles aus dieser Datei ist schon in Nikki.',
+          'importOlderMona' =>
+            'Dieses Backup ist zu alt. Aktualisiere Mona, öffne die App einmal und exportiere noch mal.',
+          'importSavedAt' => ({required Object date}) =>
+              'Gespeichert am ${date}',
+          'importSettingsSaved' => 'Einstellungen gespeichert',
+          'importUnknown' => 'Wird nicht importiert',
+          'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
+          'importUnreadable' =>
+            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.',
+          'invitation' => 'Einladung',
+          'invitationNeeded' =>
+            'Diese Einladung ist unbekannt oder schon benutzt',
+          'keyUnreadable' =>
+            'Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.',
+          'lastUsed' => ({required Object time}) => 'Zuletzt benutzt: ${time}',
+          'openSource' => ({required Object source}) => '${source} öffnen',
+          'phoneMayDoEverything' => 'Darf alles',
+          'quoteCheckedByHand' => ({required Object date}) =>
+              'Zitat von Hand geprüft, ${date}',
+          'quoteCompared' => (
+                  {required Object service, required Object date}) =>
+              'Zitat mit ${service} verglichen, ${date}',
+          'restore' => 'Wiederherstellen',
+          'restoreDescription' => 'Zu einem Backup von Nikki zurückkehren',
+          'restoreDone' => 'Backup wiederhergestellt',
+          'restoreFailed' => ({required Object error}) =>
+              'Nichts wurde wiederhergestellt. ${error}',
+          'restoreIsMonaBackup' =>
+            'Das ist ein Backup von Mona. Nimm dafür „Aus einer anderen App importieren“.',
+          'restoreNewerNikki' =>
+            'Dieses Backup kommt aus einer neueren Version von Nikki. Aktualisiere zuerst Nikki.',
+          'restoreNoBackup' => 'Diese Datei ist kein Backup von Nikki.',
+          'restoreQuestion' => 'Tagebuch ersetzen?',
+          'restoreWarning' => ({required Object date}) =>
+              'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.',
+          'screenLockHint' => 'Bestätige deine Bildschirmsperre',
+          'screenLockReason' => 'Entsperre, um dein Konto zu ändern',
+          'screenLockTitle' => 'Bist du es?',
+          'server' => 'Server',
+          'serverAddress' => 'Adresse des Servers',
+          'serverAddressInvalid' =>
+            'Gib eine Adresse wie nikki.example.org ein',
+          'serverAddressNoUmlauts' =>
+            'Adressen mit Umlauten oder Sonderzeichen werden nicht unterstützt',
+          'serverBusy' => ({required Object server}) =>
+              '${server} ist ausgelastet. Versuch es später noch einmal.',
+          'serverFailed' => ({required Object server}) =>
+              '${server} konnte das nicht tun. Versuch es später noch einmal.',
+          'serverIsNotNikki' => ({required Object server}) =>
+              '${server} ist kein Nikki-Server',
+          'serverLearns' =>
+            'Deine IP-Adresse, wann du dein Konto benutzt und welche Namen du deinen Geräten gibst',
+          'serverNeverLearns' =>
+            'Nie deine 24 Wörter und nichts aus deinem Tagebuch',
+          'serverUnreachable' => ({required Object server}) =>
+              '${server} ist nicht erreichbar',
+          'signIn' => 'Anmelden',
+          'signInAgain' => 'Wieder anmelden',
+          'signInWithWords' => 'Mit 24 Wörtern anmelden',
+          'signInWithWordsDescription' => 'Wenn du schon ein Konto hast',
+          'signOut' => 'Abmelden',
+          'signOutAnyway' => 'Trotzdem abmelden',
+          'signOutBrowserExplanation' =>
+            'Zum Anmelden braucht er dann wieder dein Handy.',
+          'signOutDevice' => ({required Object name}) => '${name} abmelden?',
+          'signOutPhoneExplanation' =>
+            'Es behält sein Tagebuch und seinen Schlüssel. Wer es entsperren kann, kann es wieder anmelden.',
+          'signOutThisPhone' => 'Auf diesem Handy abmelden',
+          'signOutThisPhoneExplanation' =>
+            'Dein Tagebuch bleibt auf diesem Handy. Um dich wieder anzumelden, brauchst du die 24 Wörter.',
+          'signOutWithoutServer' =>
+            'Wenn du dich trotzdem abmeldest, steht dieses Handy in der Liste der Geräte, bis ein anderes es abmeldet.',
+          'signUpClosed' => ({required Object server}) =>
+              '${server} nimmt gerade keine neuen Konten an',
+          'signedIn' => 'Angemeldet',
+          'signedOutElsewhere' => 'Dieses Handy ist abgemeldet',
+          'signedOutElsewhereExplanation' =>
+            'Der Server kennt seine Sitzung nicht mehr, zum Beispiel weil ein anderes Gerät es abgemeldet hat. Dein Tagebuch ist noch da.',
+          'sourceCommunityModel' => ({required Object name}) =>
+              'Community-Modell, ${name}',
+          'sourceGuideline' => ({required Object name}) => 'Leitlinie, ${name}',
+          'sourceMedicineLabel' => ({required Object name}) =>
+              'Fachinformation, ${name}',
+          'sourceReport' => ({required Object name}) => 'Bericht, ${name}',
+          'sourceReview' => 'Übersichtsarbeit',
+          'sourceReviewOf' => ({required Object who}) =>
+              'Übersichtsarbeit, ${who}',
+          'sourceStudy' => ({required Object who}) => 'Studie, ${who}',
+          'thisPhone' => 'Dieses Handy',
+          'tooManyRequests' => 'Zu viele Versuche. Warte eine Minute.',
+          'tooManySessions' =>
+            'Zu viele Geräte sind angemeldet. Melde zuerst eines ab.',
+          'tryAgain' => 'Noch einmal versuchen',
+          'unknownAccount' => ({required Object server}) =>
+              '${server} kennt kein Konto mit diesen Wörtern',
+          'whatNobodyCanRestore' => 'Was niemand wiederherstellen kann',
+          'whatTheServerLearns' => 'Was der Server erfährt',
+          'whoeverHasTheWords' =>
+            'Wer die 24 Wörter hat, hat das Konto. Schick sie niemandem.',
+          'wordCount' => ({required Object count}) => '${count} von 24',
+          'wordUnknown' => ({required Object word}) =>
+              '„${word}“ gehört nicht zu den Wörtern',
+          'wordsAreTheOnlyWayIn' =>
+            'Es gibt keine E-Mail-Adresse, kein Passwort und kein Zurücksetzen. Ohne die 24 Wörter und ohne ein angemeldetes Handy kommt niemand mehr hinein.',
+          'wordsCopied' =>
+            'Kopiert. Andere Apps können die Zwischenablage lesen.',
+          'wordsDiffer' => 'Das sind nicht die Wörter von der Seite davor',
+          'wordsField' => '24 Wörter',
+          'wordsWrong' =>
+            'Ein Wort ist falsch oder steht an der falschen Stelle',
+          'yourWords' => 'Deine 24 Wörter',
+          'yourWordsIntroduction' =>
+            'Schreib sie in dieser Reihenfolge auf Papier oder in einen Passwortmanager. Sie werden nur jetzt gezeigt. Auf der nächsten Seite gibst du sie noch einmal ein.',
+          'nav_body' => 'Körper',
+          'bodyOverview' => 'Übersicht',
+          'bodyTape' => 'Maßband',
+          'bodyProgress' => 'Fortschritt',
+          'bodyEmpty' =>
+            'Noch keine Körperwerte. Tippe auf +, um Gewicht oder Maßband einzutragen.',
+          'bodyAddTitle' => 'Messwert eintragen',
+          'bodyAddWeight' => 'Gewicht und Waage',
+          'bodyAddWeightSubtitle' => 'Gewicht und optionale Waagenwerte',
+          'bodyAddTape' => 'Maßband',
+          'bodyAddTapeSubtitle' => 'Körperumfänge',
+          'bodyEditTape' => 'Maßband bearbeiten',
+          'bodySettings' => 'Körpereinstellungen',
+          'bodyHistory' => 'Einträge',
+          'bodyHistoryEmpty' => 'Noch keine Messwerte eingetragen.',
+          'bodyWeight' => 'Gewicht',
+          'bodyTrendWeight' => 'Trend-Gewicht',
+          'bodyTrendSubtitle' =>
+            'Über etwa 10 Tage geglättet, damit sich das tägliche Auf und Ab ausgleicht',
+          'bodyLastWeighed' => ({required Object value}) =>
+              'Zuletzt gewogen: ${value}',
+          'bodyBelowPeak' => ({required Object diff}) =>
+              '${diff} unter dem höchsten Gewicht',
+          'bodyDiffToTrend' => 'Abstand zum Trend',
+          'bodyChange7d' => 'Änderung in 7 Tagen',
+          'bodyChange30d' => 'Änderung in 30 Tagen',
+          'bodyAvgLast8Weeks' => ({required Object rate}) =>
+              'Schnitt der letzten 8 Wochen: ${rate} pro Woche',
+          'bodyHighestWeight' => 'Höchstes Gewicht',
+          'bodyWeeksMode' => 'Wochen',
+          'bodyTrendMode' => 'Trend',
+          'bodyRange4w' => '4 W',
+          'bodyRange12w' => '12 W',
+          'bodyRange6m' => '6 M',
+          'bodyRange1y' => '1 J',
+          'bodyGoalWeight' => 'Zielgewicht',
+          'bodyGoalLegend' => ({required Object value}) => 'Ziel ${value}',
+          'bodyGoalProgress' => (
+                  {required Object pct, required Object remaining}) =>
+              '${pct} % geschafft, noch ${remaining}',
+          'bodyGoalStart' => ({required Object value}) => 'Start ${value}',
+          'bodyGoalTrend' => ({required Object value}) => 'Trend ${value}',
+          'bodyGoalTarget' => ({required Object value}) => 'Ziel ${value}',
+          'bodyHeight' => 'Körpergröße',
+          'bodyHeightMissing' =>
+            'Trag deine Größe in den Körpereinstellungen ein, um BMI und Maßband-Körperfett zu berechnen.',
+          'bodyBmi' => 'BMI',
+          'bodyBmi25' => 'BMI 25',
+          'bodyBmi25Legend' => ({required Object value}) => 'BMI 25 = ${value}',
+          'bodyScaleValues' => 'Waagenwerte',
+          'bodyComposition' => 'Körperzusammensetzung',
+          'bodyCompositionMass' => 'Masse',
+          'bodyCompositionPercent' => 'Prozent',
+          'bodyFatPct' => 'Körperfett',
+          'bodyFatMass' => 'Fettmasse',
+          'bodyLeanMass' => 'Magermasse',
+          'bodyMuscle' => 'Muskel',
+          'bodyWaterPct' => 'Wasser',
+          'bodyVisceralFat' => 'Viszeralfett',
+          'bodyBone' => 'Knochenmasse',
+          'bodyBust' => 'Brust',
+          'bodyUnderBust' => 'Unterbrust',
+          'bodyWaistNavel' => 'Taille am Bauchnabel',
+          'bodyWaistNavelHint' => 'Am Bauchnabel (US-Navy-Formel für Männer)',
+          'bodyWaistNarrowest' => 'Schmalste Taille',
+          'bodyWaistNarrowestHint' =>
+            'An der schmalsten Stelle (US-Navy-Formel für Frauen)',
+          'bodyWaistWho' => 'Taille (WHO)',
+          'bodyWaistWhoHint' =>
+            'Mittig zwischen unterster Rippe und Hüftknochen (WHO-Verhältnis)',
+          'bodyHip' => 'Hüfte',
+          'bodyHipHint' => 'An der breitesten Stelle des Gesäßes',
+          'bodyThigh' => 'Oberschenkel',
+          'bodyArm' => 'Arm',
+          'bodyNeck' => 'Hals',
+          'bodyNeckHint' => 'Direkt unter dem Kehlkopf',
+          'bodyWhr' => 'Taille-Hüft-Verhältnis',
+          'bodyWhrMissing' =>
+            'Trag Taille (WHO) und Hüfte ein, um das Verhältnis zu berechnen.',
+          'bodyNavyTitle' => 'Körperfett per Maßband (US Navy)',
+          'bodyNavyBoth' => 'Beide',
+          'bodyNavyWomen' => 'Frauen',
+          'bodyNavyMen' => 'Männer',
+          'bodyNavyWomenLabel' => 'Frauenformel (NHRC 84-29)',
+          'bodyNavyMenLabel' => 'Männerformel (NHRC 84-11)',
+          'bodyNavyRange' => ({required Object low, required Object high}) =>
+              '${low}–${high} %',
+          'bodyNavyInputError' =>
+            'Werte außerhalb des gültigen Bereichs (0–100 %). Prüfe deine Maße.',
+          'bodyNavyMissing' => ({required Object fields}) =>
+              'Dafür fehlt noch: ${fields}',
+          'bodyTapeEmpty' => 'Noch keine Maßband-Einträge.',
+          'bodyPhases' => 'Abnehmphasen',
+          'bodyPhasesHint' => 'Verlust ab dem jeweiligen Höchstwert',
+          'bodyPhaseCurrent' => 'Aktuelle Phase',
+          'bodyPhasePrevious' => 'Vorherige Phase',
+          'bodyPhaseSummary' => (
+                  {required Object weeks, required Object start}) =>
+              '${weeks} Wo · ab ${start}',
+          'bodyPhaseRange' => (
+                  {required Object weeks,
+                  required Object start,
+                  required Object end}) =>
+              '${weeks} Wo · ${start} – ${end}',
+          'bodyWeekTick' => ({required Object week}) => 'Wo ${week}',
+          'bodyMilestones' => 'Meilensteine',
+          'bodyMilestoneReached' => ({required Object date}) =>
+              'Erreicht am ${date}',
+          'bodyMilestoneRemaining' => ({required Object remaining}) =>
+              'noch ${remaining}',
+          'bodyCoverage' => 'Tage mit Daten pro Jahr',
+          'bodyCoverageYear' => 'Jahr',
+          'bodyCoverageWeight' => 'Gewicht',
+          'bodyCoverageScale' => 'Waage',
+          'bodyCoverageTape' => 'Maßband',
+          'bodySingleMetric' => 'Einzelwert',
+          'bodyChartSummary' => (
+                  {required Object title,
+                  required Object start,
+                  required Object end,
+                  required Object first,
+                  required Object last}) =>
+              '${title} von ${start} bis ${end}: von ${first} auf ${last}',
+          'bodyChartSingleSummary' => (
+                  {required Object title,
+                  required Object date,
+                  required Object value}) =>
+              '${title} am ${date}: ${value}',
+          'bodyPhasesChartSummary' => (
+                  {required Object weeks, required Object loss}) =>
+              'Abnehmphasen über ${weeks} Wochen: ${loss}',
+          'bodyWeightUnit' => 'Gewichtseinheit',
+          'bodyLengthUnit' => 'Längeneinheit',
+          'bodyUnitKg' => 'kg',
+          'bodyUnitLb' => 'lb',
+          'bodyUnitCm' => 'cm',
+          'bodyUnitIn' => 'in',
+          _ => null,
+        } ??
+        switch (path) {
+          'bodyMaxPercent' => 'Gib eine Zahl bis 100 ein',
+          'bodyDeleteMeasurement' => 'Messwert löschen?',
+          'bodyDeleteMeasurementConfirm' =>
+            'Dieser Eintrag wird aus deinem Tagebuch entfernt.',
+          'measurementsCsv' => 'Messwerte-CSV',
+          'exportMeasurementsCsv' => 'Messwerte exportieren (CSV)',
+          'exportMeasurementsCsvDescription' =>
+            'Gewicht, Waagenwerte und Maßband als CSV speichern',
+          'exportMeasurementsCsvEmpty' => 'Keine Messwerte zum Exportieren.',
+          'exportMeasurementsCsvDone' => 'Messwerte exportiert',
+          'bodyValuesTable' => 'Körperwerte',
+          'bodyColumnTime' => 'Zeitpunkt',
+          'bodyColumnKind' => 'Art',
+          'bodyColumnValue' => 'Wert',
+          'bodyColumnUnit' => 'Einheit',
+          'bodyColumnSource' => 'Quelle',
+          'daysAgoCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'vor einem Tag',
+                other: 'vor ${count} Tagen',
+              ),
+          'inDaysCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'in ${count} Tag',
+                other: 'in ${count} Tagen',
+              ),
+          'scheduleFrequencyEveryNDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Jeden Tag',
+                other: 'Alle ${count} Tage',
+              ),
+          'schedulesCreated' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} erstellt',
+                other: '${count} erstellt',
+              ),
+          'remaining' => ({required num count, required Object unit}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} ${unit} verbleibend',
+                other: '${count} ${unit} verbleibend',
+              ),
+          'syringeRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Spritze verbleibend',
+                other: '${count} Spritzen verbleibend',
+              ),
+          'wipeRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Tupfer verbleibend',
+                other: '${count} Tupfer verbleibend',
+              ),
+          'needleRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Nadel verbleibend',
+                other: '${count} Nadeln verbleibend',
+              ),
+          'glovesRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Handschuh verbleibend',
+                other: '${count} Handschuhe verbleibend',
+              ),
+          'bandageRemaining' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Pflaster verbleibend',
+                other: '${count} Pflaster verbleibend',
+              ),
+          'administrationRouteUnitMl' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'ml',
+                other: 'ml',
+              ),
+          'administrationRouteUnitPill' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Tablette',
+                other: 'Tabletten',
+              ),
+          'administrationRouteUnitPatch' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Pflaster',
+                other: 'Pflaster',
+              ),
+          'administrationRouteUnitPump' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Hub',
+                other: 'Hübe',
+              ),
+          'administrationRouteUnitImplant' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Implantat',
+                other: 'Implantate',
+              ),
+          'administrationRouteUnitSuppository' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Zäpfchen',
+                other: 'Zäpfchen',
+              ),
+          'administrationRouteUnitSpray' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Spray',
+                other: 'Sprays',
+              ),
+          'scheduleFrequencyOnDayEveryNMonths' => (
+                  {required num count, required Object day}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Tag ${day}, jeden Monat',
+                other: 'Tag ${day}, alle ${count} Monate',
+              ),
+          'onHrtForDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Seit 1 Tag auf HET',
+                other: 'Seit ${count} Tagen auf HET',
+              ),
+          'onHrtForWeeks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Seit 1 Woche auf HET',
+                other: 'Seit ${count} Wochen auf HET',
+              ),
+          'onHrtForMonths' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Seit 1 Monat auf HET',
+                other: 'Seit ${count} Monaten auf HET',
+              ),
+          'onHrtForYears' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Seit 1 Jahr auf HET',
+                other: 'Seit ${count} Jahren auf HET',
+              ),
+          'intakesLoggedCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Einnahme erfasst',
+                other: '${count} Einnahmen erfasst',
+              ),
+          'administrationRouteUnitGram' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Gramm',
+                other: 'Gramm',
+              ),
+          'administrationRouteUnitSachet' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Beutel',
+                other: 'Beutel',
+              ),
+          'importDone' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Eintrag importiert',
+                other: '${count} Einträge importiert',
+              ),
+          'importPresent' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Eintrag ist schon in Nikki',
+                other: '${count} Einträge sind schon in Nikki',
+              ),
+          'importSkippedLines' => (
+                  {required num count, required Object lines}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '1 Zeile konnte nicht gelesen werden: ${lines}',
+                other: '${count} Zeilen konnten nicht gelesen werden: ${lines}',
+              ),
+          _ => null,
+        };
   }
 }

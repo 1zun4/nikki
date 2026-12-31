@@ -12,6 +12,7 @@ class FormTextField extends StatelessWidget {
   final VoidCallback onChanged;
   final bool readonly;
   final bool multiline;
+  final bool sensitive;
   final String label;
   final String? suffixText;
   final String? errorText;
@@ -32,6 +33,7 @@ class FormTextField extends StatelessWidget {
     this.regexFormatter,
     this.readonly = false,
     this.multiline = false,
+    this.sensitive = false,
     this.fieldKey,
   });
 
@@ -61,6 +63,9 @@ class FormTextField extends StatelessWidget {
         ),
         onChanged: (value) => onChanged(),
         readOnly: readonly,
+        autocorrect: !sensitive,
+        enableSuggestions: !sensitive,
+        enableIMEPersonalizedLearning: !sensitive,
         maxLines: multiline ? null : 1,
         minLines: multiline ? 3 : null,
       ),

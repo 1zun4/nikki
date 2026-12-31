@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -277,6 +279,7 @@ void main() {
     late MedicationScheduleProvider schedules;
     late MeasurementProvider measurements;
     await tester.runAsync(() async {
+      FlutterSecureStorage.setMockInitialValues({});
       SharedPreferences.setMockInitialValues({'notifications_enabled': false});
       preferences = await PreferencesService.init();
       final db = await AppDatabase.getInstance().database;
@@ -292,6 +295,7 @@ void main() {
         ChangeNotifierProvider.value(value: daily),
         ChangeNotifierProvider.value(value: schedules),
         ChangeNotifierProvider.value(value: measurements),
+        ChangeNotifierProvider(create: (_) => AccountProvider(preferences)),
       ],
       child: const MaterialApp(home: SettingsPage()),
     ));

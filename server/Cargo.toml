@@ -1,0 +1,57 @@
+[package]
+name = "nikki-server"
+version = "0.1.0"
+edition = "2024"
+authors = ["Izuna Seikatsu <izuna.seikatsu@ccbluex.net>"]
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+aide = { version = "0.15", features = ["axum"] }
+aide-doc = "0.1"
+anyhow = "1"
+axum = "0.8"
+data-encoding = "2.12"
+ed25519-dalek = "3"
+figment = { version = "0.10", default-features = false, features = ["env"] }
+governor = "0.10"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["http1", "server", "server-graceful", "service", "tokio"] }
+ipnet = { version = "2.12", features = ["serde"] }
+moka = { version = "0.12", features = ["sync"] }
+nutype = { version = "0.8", features = ["serde"] }
+rand = "0.10"
+schemars = { version = "0.9", features = ["uuid1"] }
+sea-orm = { version = "2.0.4", default-features = false, features = [
+    "macros",
+    "runtime-tokio",
+    "sqlx-mysql",
+    "with-time",
+    "with-uuid",
+] }
+sea-orm-migration = { version = "2.0.4", default-features = false, features = ["runtime-tokio", "sqlx-mysql"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+socket2 = "0.6"
+subtle = "2.6"
+thiserror = "2"
+time = { version = "0.3", features = ["formatting", "serde"] }
+tokio = { version = "1.55", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["timeout"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
+uuid = { version = "1", features = ["serde", "v4"] }
+
+[dev-dependencies]
+curve25519-dalek = "5"
+figment = { version = "0.10", default-features = false, features = ["test"] }
+rstest = "0.29"
+tokio = { version = "1.55", features = ["test-util"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

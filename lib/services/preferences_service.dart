@@ -15,6 +15,7 @@ import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/person_settings.dart';
+import 'package:mona/services/server.dart';
 import 'package:mona/theme/custom_theme_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
@@ -62,6 +63,9 @@ class PreferencesService extends ChangeNotifier {
   static const _customThemeSettingsKey = 'custom_theme_settings';
   static const bool defaultCustomThemeEnabled = false;
 
+  static const _serverAddressKey = 'server_address';
+  static const defaultServerAddress = 'https://nikki.ccbluex.net';
+
   static const _diaryKeys = {
     _customMoleculesKey,
     _estradiolUnitKey,
@@ -88,6 +92,7 @@ class PreferencesService extends ChangeNotifier {
     _slimeModeEnabledKey: bool,
     _customThemeEnabledKey: bool,
     _customThemeSettingsKey: String,
+    _serverAddressKey: String,
   };
 
   late final SharedPreferences _prefs;
@@ -375,6 +380,15 @@ class PreferencesService extends ChangeNotifier {
     } else {
       await _settings.setString(_hrtStartDateKey, date.toString());
     }
+    notifyListeners();
+  }
+
+  Uri get serverAddress =>
+      Server.addressIn(_prefs.getString(_serverAddressKey) ?? '') ??
+      Uri.parse(defaultServerAddress);
+
+  Future<void> setServerAddress(Uri address) async {
+    await _prefs.setString(_serverAddressKey, address.toString());
     notifyListeners();
   }
 
