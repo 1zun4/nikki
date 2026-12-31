@@ -116,6 +116,18 @@ void main() {
         (data) =>
             data['medication_intakes'][0]['consumableSupplyItemIds'] = '7',
       ),
+      (
+        'a supply with zero totalDose',
+        (data) => data['supply_items'][0]['totalDose'] = '0',
+      ),
+      (
+        'a supply with negative totalDose',
+        (data) => data['supply_items'][0]['totalDose'] = '-10',
+      ),
+      (
+        'a supply with zero dosePerUnit',
+        (data) => data['supply_items'][0]['dosePerUnit'] = '0',
+      ),
     ]) {
       test('$name in a damaged file', () {
         final backup = monaBackup(27);
@@ -139,6 +151,7 @@ void main() {
         {'id': 1},
         {'id': 2},
       ]
+      ..['extra_meta'] = {'foo': 'bar'}
       ..['empty'] = null;
     rowOf(backup, 'medication_intakes', firstDose)['mood'] = 'good';
     rowOf(backup, 'medication_intakes', lateDose)['mood'] = null;
@@ -149,16 +162,18 @@ void main() {
       'preferences': 1,
       'metadata.device': 1,
       'cycles': 2,
+      'extra_meta': 1,
       'empty': 0,
       'medication_intakes.mood': 2,
     });
   });
 
   test('drops links to rows the file does not have', () async {
-    final backup = monaBackup(14);
+    final backup = monaBackup(27);
     rowOf(backup, 'medication_intakes', firstDose)
       ..['scheduleId'] = 5
-      ..['supplyItemId'] = 6;
+      ..['medicationSupplyItemId'] = 6
+      ..['consumableSupplyItemIds'] = '[3]';
 
     final row = (await read(asFile(backup)))!
         .rows
@@ -166,6 +181,7 @@ void main() {
 
     expect(row.values['scheduleId'], isNull);
     expect(row.values['medicationSupplyItemId'], isNull);
+    expect(row.values['consumableSupplyItemIds'], isEmpty);
   });
 
   test('lists a row after the rows it links to', () async {

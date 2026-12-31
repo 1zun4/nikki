@@ -4,6 +4,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
@@ -18,6 +19,7 @@ import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/i18n/helpers/merge_row_l10n.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
 import 'package:mona/services/demo_data.dart';
@@ -35,6 +37,7 @@ import '../../fixtures.dart';
 import 'mona_backups.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   tzdata.initializeTimeZones();
@@ -394,9 +397,104 @@ void main() {
 
       addDose(backup);
       rowOf(backup, 'supply_items', vial)['usedDose'] = '400';
-      await import(backup);
+      final merge = await import(backup);
 
+      expect(states(merge), {MergeState.present: 8, MergeState.added: 1});
       expect((await left()).$1, Decimal.zero);
+    });
+
+    test('notices a manual stock change even when usedDose matches Nikki',
+        () async {
+      await import(monaBackup(27));
+      final (:schedules, :intakes, :supplies, bloodTests: _) =
+          await db.providers(preferences);
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .takeMedication(
+        takenDose: Decimal.fromInt(10),
+        takenDateTime: DateTime.utc(2026, 1, 12),
+        medicationItem: supplies.medicationItems.single,
+        schedule: schedules.getScheduleById(injections)!,
+      );
+      final backup = monaBackup(27);
+      rowOf(backup, 'supply_items', vial)['usedDose'] = '60';
+
+      final merge = await import(backup);
+
+      final row = merge.rows.singleWhere((r) => r.id == vial);
+      expect(row.state, MergeState.changed);
+      expect(row.values['usedDose'], '70');
+      expect((await left()).$1, Decimal.fromInt(340));
+    });
+
+    test('keeps the stock right when restoring a deleted vial and dose',
+        () async {
+      await import(monaBackup(27));
+      await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
+      await db.delete('medication_intakes',
+          where: 'id = ?', whereArgs: [firstDose]);
+
+      await import(monaBackup(27), tick: (_) => true);
+
+      expect((await left()).$1, Decimal.fromInt(350));
+      final doses = await db.intakes();
+      expect(doses[firstDose]!.medicationSupplyItemId, vial);
+      expect(doses[lateDose]!.medicationSupplyItemId, vial);
+    });
+
+    test('does not duplicate adjustments across two sources', () async {
+      final incoming = (await const MonaBackup()
+          .read(asFile(monaBackup(27)), dayStart: 240))!;
+      await (await Merge.prepare(db, 'sourceA', incoming.rows))
+          .apply({}, preferences);
+      await (await Merge.prepare(db, 'sourceB', incoming.rows))
+          .apply({}, preferences);
+
+      expect(
+        await db.query('nikki_supply_adjustments',
+            where: 'supplyItemId = ?', whereArgs: [vial]),
+        hasLength(1),
+      );
+    });
+
+    test('keeps a renamed vial quiet when Mona only took a dose', () async {
+      await import(monaBackup(27));
+      await db.update('supply_items', {'name': 'Fridge vial'},
+          where: 'id = ?', whereArgs: [vial]);
+      final backup = monaBackup(27);
+      addDose(backup);
+
+      final merge = await prepare(backup);
+
+      expect(merge.rows.singleWhere((r) => r.id == vial).state,
+          MergeState.present);
+    });
+
+    test('stays present when both sides end at zero', () async {
+      final backup = monaBackup(27);
+      rowOf(backup, 'supply_items', vial)['usedDose'] = '400';
+      await import(backup);
+      rowOf(backup, 'supply_items', vial)['usedDose'] = '395';
+      await db.update('supply_items', {'usedDose': '400'},
+          where: 'id = ?', whereArgs: [vial]);
+      addDose(backup);
+      rowOf(backup, 'supply_items', vial)['usedDose'] = '400';
+
+      final merge = await prepare(backup);
+      final row = merge.rows.singleWhere((r) => r.id == vial);
+
+      expect(row.state, MergeState.present);
+    });
+
+    test('previews the final usedDose when concentration changes', () async {
+      await import(monaBackup(27));
+      final backup = monaBackup(27);
+      rowOf(backup, 'supply_items', vial)['dosePerUnit'] = '20';
+
+      final merge = await prepare(backup);
+      final row = merge.rows.singleWhere((r) => r.id == vial);
+
+      expect(row.state, MergeState.changed);
+      expect(row.values['usedDose'], '50');
     });
   });
 
@@ -610,6 +708,276 @@ void main() {
       expect((await db.bloodTests()).keys, [bloodTest]);
       expect(tests.bloodTestsSortedDesc, isEmpty);
       expect(await db.query('nikki_owners'), hasLength(6));
+    });
+  });
+
+  group('rules and edge cases', () {
+    test('formats dosePerUnit with concentration unit and empty notes visibly',
+        () async {
+      await import(monaBackup(27));
+      final b2 = monaBackup(27);
+      rowOf(b2, 'supply_items', vial)['dosePerUnit'] = '20';
+      rowOf(b2, 'medication_intakes', lateDose)['notes'] = '';
+
+      final merge = await prepare(b2);
+      final vialRow = merge.rows.singleWhere((r) => r.id == vial);
+      final doseRow = merge.rows.singleWhere((r) => r.id == lateDose);
+
+      expect(vialRow.localizedChange(DateFormat.yMMMd()),
+          'Concentration: 40 mg/ml → 20 mg/ml');
+      expect(doseRow.localizedChange(DateFormat.yMMMd()), 'Notes: None → ""');
+    });
+
+    test('dangling consumable id in Mona backup does not touch Nikki supply',
+        () async {
+      await db.insert('supply_items', {
+        ...rowOf(monaBackup(27), 'supply_items', syringes),
+        'id': 3,
+        'name': 'My Wipes',
+        'amount': 50,
+      });
+      final backup = monaBackup(27);
+      rowOf(backup, 'medication_intakes', firstDose)[
+          'consumableSupplyItemIds'] = '[3]';
+
+      await import(backup);
+
+      expect(((await db.supplies())[3] as ConsumableSupplyItem).amount, 50);
+    });
+
+    test('non-Mona table with plain text molecule and atomic settings apply',
+        () async {
+      await db.execute(
+          'CREATE TABLE nikki_test_compounds(id INTEGER PRIMARY KEY, molecule TEXT NOT NULL)');
+      final merge = await Merge.prepare(db, 'pt', [
+        const IncomingRow(
+          table: 'nikki_test_compounds',
+          key: 'bpc',
+          values: {'molecule': 'BPC-157'},
+        ),
+      ]);
+
+      await merge.apply(
+        {},
+        preferences,
+        hrtStart: Date(year: 2025, month: 3, day: 15),
+        updateHrtStart: true,
+        dayStart: const TimeOfDay(hour: 5, minute: 30),
+      );
+
+      expect(await db.query('nikki_test_compounds'), hasLength(1));
+      expect(preferences.hrtStartDate, Date(year: 2025, month: 3, day: 15));
+      expect(preferences.logicalDayStart, const TimeOfDay(hour: 5, minute: 30));
+    });
+
+    test('child of deleted NOT NULL parent follows parent decision', () async {
+      const supply = RowLink('supply_items', 'v1');
+      final supplyRow = IncomingRow(
+        table: supply.table,
+        key: supply.key,
+        values: {
+          ...rowOf(monaBackup(27), 'supply_items', syringes)..remove('id')
+        },
+      );
+      await (await Merge.prepare(db, 'pt', [supplyRow])).apply({}, preferences);
+      final supplyId = idFor('pt/0/supply_items', 'v1');
+      await db.delete('supply_items', where: 'id = ?', whereArgs: [supplyId]);
+
+      final childRow = const IncomingRow(
+        table: 'nikki_supply_adjustments',
+        key: 'a1',
+        values: {
+          'supplyItemId': supply,
+          'change': '-1',
+          'reason': 'spill',
+          'dateTime': '2026-01-21T18:30:00.000Z',
+        },
+      );
+
+      final skipped = await Merge.prepare(db, 'pt', [supplyRow, childRow]);
+      expect(skipped.rows.last.followsParent, isTrue);
+      await skipped.apply({}, preferences);
+      expect(await db.query('nikki_supply_adjustments'), isEmpty);
+
+      final restored = await Merge.prepare(db, 'pt', [supplyRow, childRow]);
+      await restored.apply({restored.rows.first}, preferences);
+      expect(await db.supplies(), contains(supplyId));
+      expect(
+        await db.query('nikki_supply_adjustments',
+            where: 'reason = ?', whereArgs: ['spill']),
+        hasLength(1),
+      );
+    });
+
+    test('rejects duplicate key and forward link with key in error message',
+        () async {
+      final row = IncomingRow(
+        table: 'medication_schedules',
+        key: 'dup-sched',
+        values: {
+          ...rowOf(monaBackup(27), 'medication_schedules', injections)
+            ..remove('id'),
+        },
+      );
+      await expectLater(
+        Merge.prepare(db, 'pt', [row, row]),
+        throwsA(isA<FormatException>()
+            .having((e) => e.message, 'message', contains('dup-sched'))),
+      );
+
+      final intakeFirst = IncomingRow(
+        table: 'medication_intakes',
+        key: 'dose-1',
+        values: {
+          ...rowOf(monaBackup(27), 'medication_intakes', firstDose)
+            ..remove('id')
+            ..['scheduleId'] =
+                const RowLink('medication_schedules', 'late-sched')
+            ..['medicationSupplyItemId'] = null
+            ..['consumableSupplyItemIds'] = const <Object>[],
+        },
+      );
+      final lateSchedule = IncomingRow(
+        table: 'medication_schedules',
+        key: 'late-sched',
+        values: {
+          ...rowOf(monaBackup(27), 'medication_schedules', injections)
+            ..remove('id'),
+        },
+      );
+      await expectLater(
+        Merge.prepare(db, 'pt', [intakeFirst, lateSchedule]),
+        throwsA(isA<FormatException>()
+            .having((e) => e.message, 'message', contains('late-sched'))),
+      );
+    });
+
+    test('a column a source does not name is no difference', () async {
+      await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+      final merge = await Merge.prepare(db, 'pt', const [
+        IncomingRow(table: 'nikki_people', key: '7', id: 7, values: {}),
+      ]);
+
+      expect(merge.rows.single.state, MergeState.present);
+      expect(merge.rows.single.differences, isEmpty);
+    });
+
+    test('remembers hash for present rows whose content now matches Nikki',
+        () async {
+      await import(monaBackup(27));
+      await db.update('medication_schedules', {'name': 'Weekly'},
+          where: 'id = ?', whereArgs: [injections]);
+
+      final b2 = monaBackup(27);
+      rowOf(b2, 'medication_schedules', injections)['name'] = 'Weekly';
+      final first = await import(b2);
+      expect(first.rows.singleWhere((r) => r.id == injections).state,
+          MergeState.present);
+
+      await db.update('medication_schedules', {'name': 'My Weekly'},
+          where: 'id = ?', whereArgs: [injections]);
+      final second = await prepare(b2);
+      expect(second.rows.singleWhere((r) => r.id == injections).state,
+          MergeState.present);
+    });
+
+    test('keeps other adjustments in preview and settle, and clears zero rest',
+        () async {
+      await import(monaBackup(27));
+      await db.update('supply_items', {'usedDose': '70'},
+          where: 'id = ?', whereArgs: [vial]);
+
+      final b2 = monaBackup(27);
+      rowOf(b2, 'supply_items', vial)['usedDose'] = '60';
+      final merge = await prepare(b2);
+      final row = merge.rows.singleWhere((r) => r.id == vial);
+      expect(row.state, MergeState.changed);
+      expect(row.values['usedDose'], '80');
+
+      await merge.apply({row}, preferences);
+      expect((await db.supplies())[vial]!.left, Decimal.fromInt(320));
+
+      final b3 = monaBackup(27);
+      rowOf(b3, 'supply_items', vial)['usedDose'] = '14';
+      final m3 = await prepare(b3);
+      final r3 = m3.rows.singleWhere((r) => r.id == vial);
+      expect(r3.state, MergeState.changed);
+      await m3.apply({r3}, preferences);
+      expect(
+        await db.query('nikki_supply_adjustments',
+            where: 'supplyItemId = ? AND reason = ?',
+            whereArgs: [vial, 'import']),
+        isEmpty,
+      );
+    });
+
+    test('strips deletedHere link in preview and restores it when ticked',
+        () async {
+      await import(monaBackup(27));
+      await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
+      final b2 = monaBackup(27);
+      rowsOf(b2, 'medication_intakes').add({
+        ...rowOf(b2, 'medication_intakes', lateDose),
+        'id': lateDose + 1000,
+        'takenDateTime': '2026-01-11T19:00:00.000Z',
+        'takenDose': '10',
+      });
+      final item = rowOf(b2, 'supply_items', vial);
+      item['usedDose'] = '${int.parse(item['usedDose'] as String) + 10}';
+
+      final merge = await prepare(b2);
+      final newDose = merge.rows.singleWhere((r) => r.id == lateDose + 1000);
+      expect(newDose.values['medicationSupplyItemId'], isNull);
+
+      final vialRow = merge.rows.singleWhere((r) => r.id == vial);
+      await merge.apply({vialRow}, preferences);
+      final intakes = await db.intakes();
+      expect(intakes[lateDose + 1000]!.medicationSupplyItemId, vial);
+      expect(intakes[firstDose]!.medicationSupplyItemId, vial);
+    });
+
+    test('Stock.withLeft clamps between zero and startedWith', () async {
+      await import(monaBackup(27));
+      final item = (await db.supplies())[vial] as MedicationSupplyItem;
+
+      expect(item.withLeft(Decimal.fromInt(999)).left, item.startedWith);
+      expect(item.withLeft(Decimal.fromInt(-5)).left, Decimal.zero);
+    });
+
+    test('52-bit idFor is not matched as a creation-time id', () async {
+      final id = idFor('other', 'sched-1');
+      await db.insert('medication_schedules', {
+        ...rowOf(monaBackup(27), 'medication_schedules', injections),
+        'id': id,
+        'name': 'Mine',
+      });
+      final b = monaBackup(27);
+      rowOf(b, 'medication_schedules', injections)['id'] = id;
+
+      final merge = await prepare(b);
+
+      expect(
+        merge.rows.firstWhere((r) => r.values['name'] == 'Injection').state,
+        MergeState.added,
+      );
+    });
+
+    test('imports 10,000 doses in under 3 seconds', () async {
+      final backup = monaBackup(27);
+      final base = rowOf(backup, 'medication_intakes', firstDose);
+      (backup['data'] as Map)['medication_intakes'] = [
+        for (var i = 0; i < 10000; i++) {...base, 'id': 1767225600000 + i},
+      ];
+
+      final sw = Stopwatch()..start();
+      final incoming =
+          await const MonaBackup().read(asFile(backup), dayStart: 240);
+      final merge = await Merge.prepare(db, 'mona', incoming!.rows);
+      await merge.apply({}, preferences);
+      sw.stop();
+
+      expect(await db.intakes(), hasLength(10000));
+      expect(sw.elapsedMilliseconds, lessThan(3000));
     });
   });
 }
