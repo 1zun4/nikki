@@ -250,6 +250,57 @@ void main() {
 
     expect(await db.dump(), before);
     expect(stored(), [file.fileName]);
+
+    await backups.restore(BackupService.restorable(backup));
+    expect(await db.dump(), before);
+    expect(stored(), [file.fileName]);
+  });
+
+  test('a report outlives a change of its test and needs one', () async {
+    final test = _test(1, 1);
+    await bloodTests.add(test, labResults: [_result('glucose', '90')]);
+    await Future.wait([
+      attach(1),
+      bloodTests.updateBloodTest(test.copyWith(notes: 'Fasting'),
+          labResults: [_result('glucose', '91')]),
+    ]);
+    expect(stored(), hasLength(1));
+    expect(supplies.filesOf(FileHolder.bloodTest, 1), hasLength(1));
+    expect(await values(), ['91']);
+
+    await bloodTests.deleteBloodTest(test);
+    await expectLater(attach(1), throwsA(isA<DatabaseException>()));
+    expect(stored(), isEmpty);
+    expect(await db.query('nikki_files'), isEmpty);
+  });
+
+  test('the same backup of Mona twice adds nothing, for any person', () async {
+    await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+    selectedPerson = 7;
+    addTearDown(() => selectedPerson = yourself);
+    final rows = (await const MonaBackup().read(
+      utf8.encode(jsonEncode(monaBackup(currentDatabaseVersion))),
+      dayStart: 240,
+    ))!
+        .rows;
+    await (await Merge.prepare(db, 'mona', rows)).apply({}, preferences);
+    await bloodTests.fetchBloodTests();
+    final test = bloodTests.bloodTestsSortedDesc.first;
+    await bloodTests
+        .updateBloodTest(test, labResults: [_result('glucose', '90')]);
+    final before = await db.dump();
+
+    await (await Merge.prepare(db, 'mona', rows)).apply({}, preferences);
+
+    final after = await db.dump();
+    for (final table in ['blood_tests', 'nikki_lab_results', 'nikki_owners']) {
+      expect(after[table], before[table], reason: table);
+    }
+    await bloodTests.fetchBloodTests();
+    expect(bloodTests.labEntriesSortedDesc.keys, ['glucose']);
+    selectedPerson = yourself;
+    await bloodTests.fetchBloodTests();
+    expect(bloodTests.labEntriesSortedDesc, isEmpty);
   });
 
   test("a backup of Mona keeps the values of a blood test it changes",
