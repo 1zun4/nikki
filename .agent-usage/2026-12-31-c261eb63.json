@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "fix: reminders due while planning",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 36, "cachedInput": 6684221, "cacheWrite": 57882, "output": 15816 },
+      "usd": 2.12
+    }
+  ]
+}

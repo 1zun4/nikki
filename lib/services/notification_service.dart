@@ -346,7 +346,7 @@ class NotificationService {
       final scheduledTime =
           (payload[_scheduledTimeKey] as String?)?.toDateTimeOrNull;
       if (scheduledTime == null) return false;
-      return scheduledTime.isBefore(clock.now());
+      return !scheduledTime.isAfter(clock.now());
     }).toList();
   }
 

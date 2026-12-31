@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
@@ -66,7 +67,10 @@ class NotificationScheduler {
       while (_queuedLocale != null) {
         final locale = _queuedLocale!;
         _queuedLocale = null;
-        await _regenerateOnce(locale);
+        await withClock(
+          Clock.fixed(clock.now()),
+          () => _regenerateOnce(locale),
+        );
       }
     } finally {
       _inFlight = null;
