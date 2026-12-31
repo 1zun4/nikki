@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:mona/data/providers/account_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -54,6 +55,7 @@ void main() {
 
     late PreferencesService preferences;
     late DailyBackup daily;
+    late MeasurementProvider measurements;
     await tester.runAsync(() async {
       SharedPreferences.setMockInitialValues({
         'daily_backup_folder': 'content://folder',
@@ -65,6 +67,7 @@ void main() {
       final db = await AppDatabase.getInstance().database;
       await db.insert(
           'medication_schedules', aMedicationSchedule(id: 1).toMap());
+      measurements = (await db.providers(preferences)).measurements;
       daily = DailyBackup(BackupService(preferences));
       await Future<void>.delayed(const Duration(milliseconds: 300));
     });
@@ -73,6 +76,7 @@ void main() {
       providers: [
         ChangeNotifierProvider.value(value: preferences),
         ChangeNotifierProvider.value(value: daily),
+        ChangeNotifierProvider.value(value: measurements),
       ],
       child: const MaterialApp(
         home: Scaffold(body: DataManagement(showDailyBackup: true)),
@@ -105,6 +109,7 @@ void main() {
 
     late PreferencesService preferences;
     late DailyBackup daily;
+    late MeasurementProvider measurements;
     await tester.runAsync(() async {
       SharedPreferences.setMockInitialValues({
         'daily_backup_folder': 'content://folder',
@@ -114,6 +119,7 @@ void main() {
       final db = await AppDatabase.getInstance().database;
       await db.insert(
           'medication_schedules', aMedicationSchedule(id: 1).toMap());
+      measurements = (await db.providers(preferences)).measurements;
       daily = DailyBackup(BackupService(preferences));
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
@@ -122,6 +128,7 @@ void main() {
       providers: [
         ChangeNotifierProvider.value(value: preferences),
         ChangeNotifierProvider.value(value: daily),
+        ChangeNotifierProvider.value(value: measurements),
       ],
       child: const MaterialApp(
         home: Scaffold(body: DataManagement(showDailyBackup: true)),
@@ -270,12 +277,15 @@ void main() {
     late PreferencesService preferences;
     late DailyBackup daily;
     late MedicationScheduleProvider schedules;
+    late MeasurementProvider measurements;
     await tester.runAsync(() async {
       FlutterSecureStorage.setMockInitialValues({});
       SharedPreferences.setMockInitialValues({'notifications_enabled': false});
       preferences = await PreferencesService.init();
       final db = await AppDatabase.getInstance().database;
-      schedules = (await db.providers(preferences)).schedules;
+      final lists = await db.providers(preferences);
+      schedules = lists.schedules;
+      measurements = lists.measurements;
       daily = DailyBackup(BackupService(preferences));
     });
 
@@ -284,6 +294,7 @@ void main() {
         ChangeNotifierProvider.value(value: preferences),
         ChangeNotifierProvider.value(value: daily),
         ChangeNotifierProvider.value(value: schedules),
+        ChangeNotifierProvider.value(value: measurements),
         ChangeNotifierProvider(create: (_) => AccountProvider(preferences)),
       ],
       child: const MaterialApp(home: SettingsPage()),

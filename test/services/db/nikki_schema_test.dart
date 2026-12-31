@@ -79,6 +79,7 @@ void main() {
         'nikki_settings',
         'nikki_imported_rows',
         'nikki_supply_adjustments',
+        'nikki_measurements',
         'nikki_compounds',
         'nikki_schedule_states',
       ]),
@@ -126,6 +127,15 @@ void main() {
         'change': '-36',
         'reason': 'import',
         'dateTime': '2026-01-20T18:30:00.000Z',
+      });
+      await db.insert('nikki_measurements', {
+        'id': 5,
+        'time': '2026-01-20T08:00:00.000',
+        'kind': 'weight',
+        'value': 74.5,
+        'unit': 'kg',
+        'source': 'manual',
+        'key': null,
       });
       await db.insert('nikki_compounds', {
         'id': 5,

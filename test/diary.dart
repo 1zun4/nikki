@@ -1,8 +1,10 @@
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -12,6 +14,7 @@ import 'package:mona/services/repository.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 extension Diary on Database {
   Future<Map<int, MedicationSchedule>> schedules() async => {
         for (final row in await query('medication_schedules'))
@@ -31,6 +34,11 @@ extension Diary on Database {
   Future<Map<int, BloodTest>> bloodTests() async => {
         for (final row in await query('blood_tests'))
           row['id'] as int: BloodTestMapper.fromMap(row),
+      };
+
+  Future<Map<int, Measurement>> measurements() async => {
+        for (final row in await query('nikki_measurements'))
+          row['id'] as int: Measurement.fromMap(row),
       };
 
   Future<Map<String, List<Map<String, Object?>>>> dump() async => {
@@ -66,12 +74,20 @@ extension Diary on Database {
         fromMap: BloodTestMapper.fromMap,
       );
 
+  Repository<Measurement> get measurementRepository => Repository(
+        db: this,
+        tableName: 'nikki_measurements',
+        toMap: (it) => it.toMap(),
+        fromMap: Measurement.fromMap,
+      );
+
   Future<
       ({
         MedicationScheduleProvider schedules,
         MedicationIntakeProvider intakes,
         SupplyItemProvider supplies,
         BloodTestProvider bloodTests,
+        MeasurementProvider measurements,
       })> providers(PreferencesService preferences) async {
     final lists = (
       schedules: MedicationScheduleProvider(
@@ -79,11 +95,13 @@ extension Diary on Database {
       intakes: MedicationIntakeProvider(repository: intakeRepository),
       supplies: SupplyItemProvider(repository: supplyRepository),
       bloodTests: BloodTestProvider(repository: bloodTestRepository),
+      measurements: MeasurementProvider(repository: measurementRepository),
     );
     await lists.schedules.fetchSchedules();
     await lists.intakes.fetchIntakes();
     await lists.supplies.fetchItems();
     await lists.bloodTests.fetchBloodTests();
+    await lists.measurements.fetchMeasurements();
     return lists;
   }
 }

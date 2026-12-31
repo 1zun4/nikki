@@ -11,6 +11,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/notification_service.dart';
@@ -196,7 +197,7 @@ class _SettingsPageState extends State<SettingsPage>
               TappableListTile(
                 title: t.units,
                 subtitle:
-                    '${preferencesService.estradiolUnit.localizedName} & ${preferencesService.testosteroneUnit.localizedName}',
+                    '${preferencesService.estradiolUnit.localizedName} · ${preferencesService.testosteroneUnit.localizedName} · ${preferencesService.weightUnit.localizedName} · ${preferencesService.lengthUnit.localizedName}',
                 trailing: const Icon(Symbols.chevron_right_rounded),
                 onTap: () {
                   Navigator.of(context).push(MaterialPageRoute<void>(

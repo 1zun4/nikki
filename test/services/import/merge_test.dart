@@ -354,7 +354,7 @@ void main() {
 
     test('counts the doses that only Nikki has', () async {
       await import(monaBackup(27));
-      final (:schedules, :intakes, :supplies, bloodTests: _) =
+      final (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
           await db.providers(preferences);
       await MedicationIntakeManager(intakes, supplies, preferences)
           .takeMedication(
@@ -407,7 +407,7 @@ void main() {
     test('notices a manual stock change even when usedDose matches Nikki',
         () async {
       await import(monaBackup(27));
-      final (:schedules, :intakes, :supplies, bloodTests: _) =
+      final (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
           await db.providers(preferences);
       await MedicationIntakeManager(intakes, supplies, preferences)
           .takeMedication(

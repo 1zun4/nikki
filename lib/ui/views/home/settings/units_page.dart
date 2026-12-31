@@ -3,12 +3,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:flutter/material.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/units.dart';
+import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:provider/provider.dart';
 
+/// @agent gemini-4-neon
 class UnitsPage extends StatelessWidget {
   const UnitsPage({super.key});
 
@@ -53,6 +56,42 @@ class UnitsPage extends StatelessWidget {
               children: [
                 for (final unit in TestosteroneUnit.values)
                   RadioListTile<TestosteroneUnit>(
+                    title: Text(unit.localizedName),
+                    value: unit,
+                  ),
+              ],
+            ),
+          ),
+          ListTile(
+            title: Text(t.bodyWeightUnit),
+          ),
+          RadioGroup<WeightUnit>(
+            groupValue: preferencesService.weightUnit,
+            onChanged: (value) {
+              if (value != null) preferencesService.setWeightUnit(value);
+            },
+            child: Column(
+              children: [
+                for (final unit in WeightUnit.values)
+                  RadioListTile<WeightUnit>(
+                    title: Text(unit.localizedName),
+                    value: unit,
+                  ),
+              ],
+            ),
+          ),
+          ListTile(
+            title: Text(t.bodyLengthUnit),
+          ),
+          RadioGroup<LengthUnit>(
+            groupValue: preferencesService.lengthUnit,
+            onChanged: (value) {
+              if (value != null) preferencesService.setLengthUnit(value);
+            },
+            child: Column(
+              children: [
+                for (final unit in LengthUnit.values)
+                  RadioListTile<LengthUnit>(
                     title: Text(unit.localizedName),
                     value: unit,
                   ),

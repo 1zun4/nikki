@@ -17,6 +17,9 @@ class MonaBackup implements Source {
   String get name => 'Mona';
 
   @override
+  bool get usesDayStart => true;
+
+  @override
   Future<Incoming?> read(Uint8List file, {required int dayStart}) async {
     final backup = await BackupFile.parseAsync(file);
     if (backup == null) return null;
