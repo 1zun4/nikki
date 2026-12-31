@@ -46,7 +46,7 @@
   "importDone_one": "{{count}} entry imported",
   "importDone_other": "{{count}} entries imported",
   "importFromApp": "Import from another app",
-  "importFromAppDescription": "Adds a backup of Mona or a measurements CSV to your diary",
+  "importFromAppDescription": "Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary",
   "importIsNikkiBackup": "This is a backup of Nikki. Use “Restore” for it.",
   "importMissing": "Not in the file",
   "importNew": "New",
@@ -61,7 +61,7 @@
   "importSkippedLines_other": "{{count}} lines could not be read: {{lines}}",
   "importUnknown": "Not imported",
   "importUnknownHint": "Nikki doesn't know these parts of the file.",
-  "importUnreadable": "Nikki can't read this file. It reads backups of Mona and measurements CSV files.",
+  "importUnreadable": "Nikki can't read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.",
   "invitation": "Invitation",
   "invitationNeeded": "This invitation is unknown or already used",
   "keyUnreadable": "This phone can't read its key any more. Sign in again with the 24 words. Your diary is still here.",
@@ -256,5 +256,8 @@
   "fat": "Fat",
   "water": "Water",
   "steps": "Steps",
-  "activeEnergy": "Active energy"
+  "activeEnergy": "Active energy",
+  "meals": "Meals",
+  "meal": "Meal",
+  "nutrients": "Nutrients"
 }

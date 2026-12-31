@@ -48,7 +48,7 @@
   "importDone_one": "{{count}} Eintrag importiert",
   "importDone_other": "{{count}} Einträge importiert",
   "importFromApp": "Aus einer anderen App importieren",
-  "importFromAppDescription": "Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu",
+  "importFromAppDescription": "Fügt ein Backup von Mona, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu",
   "importIsNikkiBackup": "Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.",
   "importMissing": "Fehlt in der Datei",
   "importNew": "Neu",
@@ -63,7 +63,7 @@
   "importSkippedLines_other": "{{count}} Zeilen konnten nicht gelesen werden: {{lines}}",
   "importUnknown": "Wird nicht importiert",
   "importUnknownHint": "Diese Teile der Datei kennt Nikki nicht.",
-  "importUnreadable": "Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.",
+  "importUnreadable": "Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.",
   "invitation": "Einladung",
   "invitationNeeded": "Diese Einladung ist unbekannt oder schon benutzt",
   "keyUnreadable": "Dieses Handy kann seinen Schlüssel nicht mehr lesen. Melde dich mit den 24 Wörtern wieder an. Dein Tagebuch ist noch da.",
@@ -258,5 +258,8 @@
   "fat": "Fett",
   "water": "Wasser",
   "steps": "Schritte",
-  "activeEnergy": "Aktive Energie"
+  "activeEnergy": "Aktive Energie",
+  "meals": "Mahlzeiten",
+  "meal": "Mahlzeit",
+  "nutrients": "Nährstoffe"
 }

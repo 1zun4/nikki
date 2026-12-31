@@ -772,7 +772,7 @@ class TranslationsDe extends Translations
   String get importFromApp => 'Aus einer anderen App importieren';
   @override
   String get importFromAppDescription =>
-      'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu';
+      'Fügt ein Backup von Mona, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu';
   @override
   String get importIsNikkiBackup =>
       'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
@@ -798,7 +798,7 @@ class TranslationsDe extends Translations
   String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
   @override
   String get importUnreadable =>
-      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.';
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.';
   @override
   String get invitation => 'Einladung';
   @override
@@ -1254,6 +1254,12 @@ class TranslationsDe extends Translations
   String get steps => 'Schritte';
   @override
   String get activeEnergy => 'Aktive Energie';
+  @override
+  String get meals => 'Mahlzeiten';
+  @override
+  String get meal => 'Mahlzeit';
+  @override
+  String get nutrients => 'Nährstoffe';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -1856,7 +1862,7 @@ extension on TranslationsDe {
             'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
           'importFromApp' => 'Aus einer anderen App importieren',
           'importFromAppDescription' =>
-            'Fügt ein Backup von Mona oder eine Messwerte-CSV zu deinem Tagebuch hinzu',
+            'Fügt ein Backup von Mona, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu',
           'importIsNikkiBackup' =>
             'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
           'importMissing' => 'Fehlt in der Datei',
@@ -1872,7 +1878,7 @@ extension on TranslationsDe {
           'importUnknown' => 'Wird nicht importiert',
           'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
           'importUnreadable' =>
-            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona und Messwerte-CSV-Dateien.',
+            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.',
           'invitation' => 'Einladung',
           'invitationNeeded' =>
             'Diese Einladung ist unbekannt oder schon benutzt',
@@ -2141,6 +2147,9 @@ extension on TranslationsDe {
           'water' => 'Wasser',
           'steps' => 'Schritte',
           'activeEnergy' => 'Aktive Energie',
+          'meals' => 'Mahlzeiten',
+          'meal' => 'Mahlzeit',
+          'nutrients' => 'Nährstoffe',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

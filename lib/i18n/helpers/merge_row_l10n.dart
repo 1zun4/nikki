@@ -99,6 +99,29 @@ final List<MergeTableDisplay> mergeTables = [
     columnLabels: _measurementLabels,
     formatValue: _measurementPlain,
   ),
+  MergeTableDisplay(
+    table: 'nikki_meals',
+    icon: Symbols.restaurant_rounded,
+    label: () => t.meals,
+    rowTitle: (values, format) =>
+        '${format.format(DateTime.parse(values['day'] as String))}\n'
+        '${values['name'] ?? t.meal}',
+    groupSummary: (rows, format) {
+      final days = [for (final row in rows) row.values['day'] as String]
+        ..sort();
+      return {
+        for (final day in [days.first, days.last])
+          format.format(DateTime.parse(day)),
+      }.join(' – ');
+    },
+    columnLabels: _mealLabels,
+    formatValue: (column, row, format) => switch ((column, row[column])) {
+      ('nutrients', _) => null,
+      (_, final num value) =>
+        formatTrimmedDecimal(value.toDouble(), format.locale),
+      (_, final value) => value == null ? t.none : '$value',
+    },
+  ),
 ];
 
 final Map<String, MergeTableDisplay> _mergeTableByName = {
@@ -289,6 +312,12 @@ final _measurementLabels = <String, String Function()>{
   'value': () => t.bodyColumnValue,
   'unit': () => t.bodyColumnUnit,
   'source': () => t.bodyColumnSource,
+};
+
+final _mealLabels = <String, String Function()>{
+  'name': () => t.name,
+  'amount': () => t.amount,
+  'nutrients': () => t.nutrients,
 };
 
 final _monaLabels = <String, String Function()>{

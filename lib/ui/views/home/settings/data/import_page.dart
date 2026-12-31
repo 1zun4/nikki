@@ -78,7 +78,8 @@ class _ImportPageState extends State<ImportPage> {
       return (
         source: source,
         incoming: incoming,
-        merge: await Merge.prepare(db, source.id, incoming.rows),
+        merge: await Merge.prepare(db, source.id, incoming.rows,
+            onlyMissingDays: incoming.onlyMissingDays),
       );
     }
     throw FormatException(t.importUnreadable);
@@ -435,7 +436,7 @@ class _Preview {
     final added = <MergeRow>[];
     final byTable = <String, List<MergeRow>>{};
     final changed = <MergeRow>[];
-    var present = 0;
+    var present = merge.alreadyFilled;
 
     for (final row in merge.rows) {
       if (row.state == MergeState.present) {

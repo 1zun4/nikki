@@ -1142,9 +1142,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Import from another app'
   String get importFromApp => 'Import from another app';
 
-  /// en: 'Adds a backup of Mona or a measurements CSV to your diary'
+  /// en: 'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary'
   String get importFromAppDescription =>
-      'Adds a backup of Mona or a measurements CSV to your diary';
+      'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary';
 
   /// en: 'This is a backup of Nikki. Use “Restore” for it.'
   String get importIsNikkiBackup =>
@@ -1180,9 +1180,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importUnknownHint =>
       'Nikki doesn\'t know these parts of the file.';
 
-  /// en: 'Nikki can't read this file. It reads backups of Mona and measurements CSV files.'
+  /// en: 'Nikki can't read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.'
   String get importUnreadable =>
-      'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.';
+      'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.';
 
   /// en: 'Invitation'
   String get invitation => 'Invitation';
@@ -1828,6 +1828,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Active energy'
   String get activeEnergy => 'Active energy';
 
+  /// en: 'Meals'
+  String get meals => 'Meals';
+
+  /// en: 'Meal'
+  String get meal => 'Meal';
+
+  /// en: 'Nutrients'
+  String get nutrients => 'Nutrients';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2461,7 +2470,7 @@ extension on Translations {
           'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
           'importFromApp' => 'Import from another app',
           'importFromAppDescription' =>
-            'Adds a backup of Mona or a measurements CSV to your diary',
+            'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary',
           'importIsNikkiBackup' =>
             'This is a backup of Nikki. Use “Restore” for it.',
           'importMissing' => 'Not in the file',
@@ -2476,7 +2485,7 @@ extension on Translations {
           'importUnknown' => 'Not imported',
           'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
           'importUnreadable' =>
-            'Nikki can\'t read this file. It reads backups of Mona and measurements CSV files.',
+            'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.',
           'invitation' => 'Invitation',
           'invitationNeeded' => 'This invitation is unknown or already used',
           'keyUnreadable' =>
@@ -2740,6 +2749,9 @@ extension on Translations {
           'water' => 'Water',
           'steps' => 'Steps',
           'activeEnergy' => 'Active energy',
+          'meals' => 'Meals',
+          'meal' => 'Meal',
+          'nutrients' => 'Nutrients',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
