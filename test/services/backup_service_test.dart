@@ -8,6 +8,9 @@ import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/site_group.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -70,6 +73,19 @@ void main() {
       ).toMap(),
     );
     await db.insert('nikki_intake_details', {'id': pill, 'extraDoseCounts': 1});
+    final group = SiteGroup(name: 'Belly', sites: const [
+      PresetPlacement(PlacementPreset.leftAbdomen),
+      CustomPlacement('Navel'),
+    ]);
+    await db.insert('nikki_site_groups', group.toMap());
+    await db.insert('nikki_owners', {
+      'id': 2,
+      'tableName': 'nikki_site_groups',
+      'rowId': group.id,
+      'person': 7
+    });
+    await db.insert('nikki_schedule_states',
+        ScheduleState(scheduleId: pills, siteGroup: group.id).toMap());
     await preferences.setHrtStartDate(Date(year: 2024, month: 2));
     await preferences.setLogicalDayStart(const TimeOfDay(hour: 6, minute: 0));
   });
@@ -83,6 +99,7 @@ void main() {
 
   Future<void> writeSomethingElse() async {
     await db.delete('nikki_skipped_doses');
+    await db.delete('nikki_site_groups');
     await db.delete('medication_intakes');
     await db.delete('supply_items', where: 'id = ?', whereArgs: [vial]);
     await db.insert('medication_schedules', {

@@ -382,6 +382,7 @@ void main() {
       'scripts/update_test/medication_intakes.sql',
       'scripts/update_test/nikki_skipped_doses.sql',
       'scripts/update_test/nikki_intake_details.sql',
+      'scripts/update_test/nikki_site_groups.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);
@@ -394,6 +395,7 @@ void main() {
       'nikki_schedule_changes',
       'nikki_skipped_doses',
       'nikki_intake_details',
+      'nikki_site_groups',
     ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);
@@ -438,6 +440,7 @@ void main() {
         (0, false, false, null),
       ],
     );
+    expect(states.regimenOf(schedules[25]!).siteGroup?.name, 'Legs');
     expect(schedules[930001]!.scheduling, isA<WashoutSchedule>());
 
     await db.delete('medication_schedules', where: 'id = ?', whereArgs: [56]);

@@ -276,6 +276,11 @@ class _EditIntakePageState extends State<EditIntakePage> {
           widget.intake.ester,
         );
 
+        final placementOptions = {
+          ...preferencesService.placementsList,
+          ...widget.intake.placements,
+        }.toList();
+
         return ModelForm(
           title: t.editIntake,
           avatar: widget.intake.administrationRoute.icon,
@@ -340,9 +345,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),
               ),
             FormSpacer(),
-            if (_usesPlacements && preferencesService.placementsList.isNotEmpty)
+            if (_usesPlacements && placementOptions.isNotEmpty)
               PlacementPicker(
-                options: preferencesService.placementsList,
+                options: placementOptions,
                 selected: _selectedPlacements,
                 onChanged: _onPlacementChanged,
               ),
@@ -352,8 +357,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 onChanged: _onInjectionTypeChanged,
               ),
             if (_isInjection ||
-                (_usesPlacements &&
-                    preferencesService.placementsList.isNotEmpty))
+                (_usesPlacements && placementOptions.isNotEmpty))
               FormSpacer(),
             if (_isMeasured)
               IntakeSupplyPicker(

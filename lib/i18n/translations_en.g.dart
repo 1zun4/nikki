@@ -973,9 +973,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Suggest per schedule'
   String get placementSuggestionPerScheduleTitle => 'Suggest per schedule';
 
-  /// en: 'Base the next-site suggestion on this schedule's history only.'
+  /// en: 'Base the next-site suggestion on this schedule's history only. Schedules with a group always count every dose.'
   String get placementSuggestionPerScheduleDescription =>
-      'Base the next-site suggestion on this schedule\'s history only.';
+      'Base the next-site suggestion on this schedule\'s history only. Schedules with a group always count every dose.';
 
   /// en: 'Required field'
   String get requiredField => 'Required field';
@@ -2158,6 +2158,93 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get ownAmountsKeepUnit =>
       'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.';
 
+  /// en: 'Groups'
+  String get siteGroups => 'Groups';
+
+  /// en: 'New group'
+  String get newSiteGroup => 'New group';
+
+  /// en: 'Edit group'
+  String get editSiteGroup => 'Edit group';
+
+  /// en: 'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.'
+  String get siteGroupsHint =>
+      'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.';
+
+  /// en: 'Choose at least one site.'
+  String get siteGroupNoSite => 'Choose at least one site.';
+
+  /// en: 'Schedules with this group go back to all sites. Past doses stay.'
+  String get siteGroupDeleteHint =>
+      'Schedules with this group go back to all sites. Past doses stay.';
+
+  /// en: 'There is already a group with this name.'
+  String get siteGroupTaken => 'There is already a group with this name.';
+
+  /// en: 'Sites'
+  String get siteRotation => 'Sites';
+
+  /// en: 'All sites'
+  String get siteRotationAll => 'All sites';
+
+  /// en: 'Other sites'
+  String get siteRotationOther => 'Other sites';
+
+  /// en: 'Suggested'
+  String get siteSuggested => 'Suggested';
+
+  /// en: 'Never used'
+  String get siteNeverUsed => 'Never used';
+
+  /// en: 'Last used: {when}'
+  String siteLastUse({required Object when}) => 'Last used: ${when}';
+
+  /// en: 'Rename site'
+  String get siteRename => 'Rename site';
+
+  /// en: 'Past doses get the new name too.'
+  String get siteRenameHint => 'Past doses get the new name too.';
+
+  /// en: 'There is already a site with this name.'
+  String get siteTaken => 'There is already a site with this name.';
+
+  /// en: 'Delete site'
+  String get siteDelete => 'Delete site';
+
+  /// en: 'It is no longer suggested. Past doses keep it.'
+  String get siteDeleteHint => 'It is no longer suggested. Past doses keep it.';
+
+  /// en: 'Bring back'
+  String get siteBringBack => 'Bring back';
+
+  /// en: 'Deleted, but in past doses'
+  String get sitesEarlier => 'Deleted, but in past doses';
+
+  /// en: 'Start with twelve sites'
+  String get sitesTwelve => 'Start with twelve sites';
+
+  /// en: 'Pick which ones to add. You can rename and delete them.'
+  String get sitesTwelveHint =>
+      'Pick which ones to add. You can rename and delete them.';
+
+  /// en: 'Upper left abdomen'
+  String get siteUpperLeftAbdomen => 'Upper left abdomen';
+
+  /// en: 'Upper right abdomen'
+  String get siteUpperRightAbdomen => 'Upper right abdomen';
+
+  /// en: 'Lower left abdomen'
+  String get siteLowerLeftAbdomen => 'Lower left abdomen';
+
+  /// en: 'Lower right abdomen'
+  String get siteLowerRightAbdomen => 'Lower right abdomen';
+
+  /// en: 'Left hip'
+  String get siteLeftHip => 'Left hip';
+
+  /// en: 'Right hip'
+  String get siteRightHip => 'Right hip';
+
   /// en: 'Sign in'
   String get signIn => 'Sign in';
 
@@ -2882,6 +2969,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: '${count} doses left',
       );
 
+  /// en: '(one) {{count} dose} (other) {{count} doses}'
+  String siteUses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose',
+        other: '${count} doses',
+      );
+
   /// en: '(one) {{count} value made no sense and was left out} (other) {{count} values made no sense and were left out}'
   String appLeftOut({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -3319,7 +3414,7 @@ extension on Translations {
           'addSiteToGetStarted' => 'Add a site below to get started.',
           'placementSuggestionPerScheduleTitle' => 'Suggest per schedule',
           'placementSuggestionPerScheduleDescription' =>
-            'Base the next-site suggestion on this schedule\'s history only.',
+            'Base the next-site suggestion on this schedule\'s history only. Schedules with a group always count every dose.',
           'requiredField' => 'Required field',
           'mustBePositiveNumber' => 'Must be a positive number',
           'mustBeBetween1And28' => 'Must be between 1 and 28',
@@ -3769,6 +3864,37 @@ extension on Translations {
               'The end date ${date} is dropped.',
           'ownAmountsKeepUnit' =>
             'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.',
+          'siteGroups' => 'Groups',
+          'newSiteGroup' => 'New group',
+          'editSiteGroup' => 'Edit group',
+          'siteGroupsHint' =>
+            'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.',
+          'siteGroupNoSite' => 'Choose at least one site.',
+          'siteGroupDeleteHint' =>
+            'Schedules with this group go back to all sites. Past doses stay.',
+          'siteGroupTaken' => 'There is already a group with this name.',
+          'siteRotation' => 'Sites',
+          'siteRotationAll' => 'All sites',
+          'siteRotationOther' => 'Other sites',
+          'siteSuggested' => 'Suggested',
+          'siteNeverUsed' => 'Never used',
+          'siteLastUse' => ({required Object when}) => 'Last used: ${when}',
+          'siteRename' => 'Rename site',
+          'siteRenameHint' => 'Past doses get the new name too.',
+          'siteTaken' => 'There is already a site with this name.',
+          'siteDelete' => 'Delete site',
+          'siteDeleteHint' => 'It is no longer suggested. Past doses keep it.',
+          'siteBringBack' => 'Bring back',
+          'sitesEarlier' => 'Deleted, but in past doses',
+          'sitesTwelve' => 'Start with twelve sites',
+          'sitesTwelveHint' =>
+            'Pick which ones to add. You can rename and delete them.',
+          'siteUpperLeftAbdomen' => 'Upper left abdomen',
+          'siteUpperRightAbdomen' => 'Upper right abdomen',
+          'siteLowerLeftAbdomen' => 'Lower left abdomen',
+          'siteLowerRightAbdomen' => 'Lower right abdomen',
+          'siteLeftHip' => 'Left hip',
+          'siteRightHip' => 'Right hip',
           'signIn' => 'Sign in',
           'signInAgain' => 'Sign in again',
           'signOut' => 'Sign out',
@@ -4175,6 +4301,12 @@ extension on Translations {
                 count,
                 one: '${count} dose left',
                 other: '${count} doses left',
+              ),
+          'siteUses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose',
+                other: '${count} doses',
               ),
           'appLeftOut' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

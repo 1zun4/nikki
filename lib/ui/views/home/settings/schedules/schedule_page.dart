@@ -15,9 +15,11 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
+import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/dose_calendar_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
@@ -96,6 +98,14 @@ class SchedulePage extends StatelessWidget {
                   title: regimen.localizedSummary,
                   subtitle: regimen.localizedFrequency,
                 ),
+                if (regimen.siteGroup case final group?
+                    when schedule.administrationRoute.usesPlacements)
+                  TappableListTile(
+                    leading: const Icon(Symbols.workspaces_rounded),
+                    title: group.name,
+                    subtitle: group.localizedSites(
+                        context.watch<PreferencesService>().placementsList),
+                  ),
                 if (regimen.localizedStatus(
                         DateFormat.yMMMd(context.intlLanguageTag))
                     case final status?)
