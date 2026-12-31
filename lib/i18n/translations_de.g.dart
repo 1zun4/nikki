@@ -1706,6 +1706,8 @@ class TranslationsDe extends Translations
   @override
   String get splitVials => 'Aus zwei Vials genommen';
   @override
+  String get deletedVial => 'Gelöschtes Vial';
+  @override
   String get splitTooSmall => 'Kleiner als das, was aus dem anderen Vial kam';
   @override
   String get strengthWrongTitle => 'Was ist mit der Stärke?';
@@ -2987,6 +2989,7 @@ extension on TranslationsDe {
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
           'splitVials' => 'Aus zwei Vials genommen',
+          'deletedVial' => 'Gelöschtes Vial',
           'splitTooSmall' => 'Kleiner als das, was aus dem anderen Vial kam',
           'strengthWrongTitle' => 'Was ist mit der Stärke?',
           'strengthWrongFromStart' => 'Sie war von Anfang an falsch',

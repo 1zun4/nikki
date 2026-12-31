@@ -258,6 +258,16 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<(_i8.MedicationSupplyItem, _i12.VialStep)>);
 
   @override
+  List<_i10.IntakeSupply> deletedVialsOfDose(int? intakeId) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #deletedVialsOfDose,
+          [intakeId],
+        ),
+        returnValue: <_i10.IntakeSupply>[],
+      ) as List<_i10.IntakeSupply>);
+
+  @override
   _i10.VialStage stageOf(_i8.MedicationSupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #stageOf,

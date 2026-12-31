@@ -461,6 +461,70 @@ void main() {
     });
   });
 
+  testWidgets('a dose larger than the rest is announced and can be saved',
+      (tester) async {
+    await run(tester, () => addVial(aVial(amount: '3')), () async {
+      const warning = 'The vial does not hold that much';
+      await show(tester, TakeMedicationPage(schedule));
+      expect(find.text(warning), findsNothing);
+      await tester.enterText(find.widgetWithText(TextField, '2'), '3.5');
+      await tester.pumpAndSettle();
+      expect(find.text(warning), findsOneWidget);
+      await tapKey(tester, 'takeIntakeSubmit');
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(intakes.takenIntakes.single.takenDose, mg('3.5'));
+
+      await show(tester, EditIntakePage(intakes.takenIntakes.single));
+      expect(find.text(warning), findsOneWidget);
+      await tester.enterText(find.widgetWithText(TextField, '3.5'), '3');
+      await tester.pumpAndSettle();
+      expect(find.text(warning), findsNothing);
+      await tester.enterText(find.widgetWithText(TextField, '3'), '4');
+      await tester.pumpAndSettle();
+      expect(find.text(warning), findsOneWidget);
+      await tapKey(tester, 'editIntakeSave');
+      expect(intakes.takenIntakes.single.takenDose, mg('4'));
+      expect(supplies.medicationItems.single.remainingDose, mg('0'));
+    });
+  });
+
+  testWidgets('a dose keeps the part of a deleted vial', (tester) async {
+    await run(tester, () async {
+      await addVial(aVial(name: 'Old', amount: '1'));
+      await addVial(aVial(name: 'New', strength: '10'));
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .takeMedication(
+        takenDose: mg('2'),
+        takenDateTime: now.toUtc(),
+        medicationItem: vialNamed('New'),
+        schedule: schedule,
+        otherVials: {vialNamed('Old').id: mg('1')},
+      );
+      await supplies.deleteItem(vialNamed('Old'));
+    }, () async {
+      await show(tester, EditIntakePage(intakes.takenIntakes.single));
+      expect(find.text('30 units'), findsOneWidget);
+      expect(find.text('1. Deleted vial • 1 mg'), findsOneWidget);
+      expect(find.text('20 units (0.2 mL)'), findsOneWidget);
+      expect(find.text('2. New • 1 mg'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(2), '0.5');
+      await tester.pumpAndSettle();
+      expect(find.text('Smaller than what came from the other vial'),
+          findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(2), '3');
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'editIntakeSave');
+      expect(vialNamed('New').remainingDose, mg('8'));
+
+      await show(tester, EditIntakePage(intakes.takenIntakes.single));
+      await tapKey(tester, 'onlyOneVial');
+      expect(find.textContaining('Deleted vial'), findsNothing);
+      await tapKey(tester, 'editIntakeSave');
+      expect(vialNamed('New').remainingDose, mg('7'));
+    });
+  });
+
   testWidgets('a dose smaller than the part of the other vial cannot be saved',
       (tester) async {
     await run(tester, () async {

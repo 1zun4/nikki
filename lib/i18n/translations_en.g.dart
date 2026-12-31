@@ -2499,6 +2499,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Taken from two vials'
   String get splitVials => 'Taken from two vials';
 
+  /// en: 'Deleted vial'
+  String get deletedVial => 'Deleted vial';
+
   /// en: 'Smaller than what came from the other vial'
   String get splitTooSmall => 'Smaller than what came from the other vial';
 
@@ -3844,6 +3847,7 @@ extension on Translations {
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
           'splitVials' => 'Taken from two vials',
+          'deletedVial' => 'Deleted vial',
           'splitTooSmall' => 'Smaller than what came from the other vial',
           'strengthWrongTitle' => 'What happened to the strength?',
           'strengthWrongFromStart' => 'It was wrong from the start',

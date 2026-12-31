@@ -53,6 +53,7 @@ import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
+import 'package:rational/rational.dart';
 
 class EditIntakePage extends StatefulWidget {
   final MedicationIntake intake;
@@ -104,15 +105,27 @@ class _EditIntakePageState extends State<EditIntakePage> {
   List<(MedicationSupplyItem, VialDose)> _otherVials(
           SupplyItemProvider supplies) =>
       [
-        if (!_endsSplit && _selectedSupplyItem is MedicationSupplyItem)
+        if (_keepsOtherVials(supplies))
           for (final (item, step) in supplies.vialsOfDose(widget.intake.id))
             if (step.dose!.id != widget.intake.id &&
-                item.id != _selectedSupplyItem!.id)
+                item.id != _selectedSupplyItem?.id)
               (item, step.dose!),
       ];
 
-  Decimal _fromMain(SupplyItemProvider supplies) => _otherVials(supplies)
-      .fold(_takenDose, (left, part) => left - part.$2.amount);
+  List<IntakeSupply> _deletedVials(SupplyItemProvider supplies) =>
+      _keepsOtherVials(supplies)
+          ? supplies.deletedVialsOfDose(widget.intake.id)
+          : const [];
+
+  bool _keepsOtherVials(SupplyItemProvider supplies) =>
+      !_endsSplit &&
+      (_selectedSupplyItem is MedicationSupplyItem ||
+          supplies.getItemById(widget.intake.medicationSupplyItemId) == null);
+
+  Decimal _fromMain(SupplyItemProvider supplies) => [
+        for (final (_, dose) in _otherVials(supplies)) dose.amount,
+        for (final part in _deletedVials(supplies)) part.amount,
+      ].fold(_takenDose, (left, amount) => left - amount);
 
   Map<int, VialDose> _dosesAfter(SupplyItemProvider supplies) {
     final time = _takenAt.toUtc();
@@ -160,7 +173,22 @@ class _EditIntakePageState extends State<EditIntakePage> {
 
   Widget _drawCard(SupplyItemProvider supplies, MedicationSupplyItem vial) {
     final syringe = _syringeOf(supplies, vial.id);
-    final others = _otherVials(supplies);
+    final deleted = _deletedVials(supplies);
+    final others = [
+      for (final (item, dose) in _otherVials(supplies))
+        (
+          item.name,
+          supplies
+              .contentsAt(item, _takenAt, withoutIntake: widget.intake.id)
+              .withAmount(dose.amount),
+        ),
+      for (final part in deleted)
+        (
+          t.deletedVial,
+          VialContents.ofStrength(
+              part.amount, part.strength?.toRational() ?? Rational.zero),
+        ),
+    ];
     final fromMain = _fromMain(supplies);
     final contents =
         supplies.contentsAt(vial, _takenAt, withoutIntake: widget.intake.id);
@@ -169,11 +197,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
       unit: _displayUnit,
       draw: switch (others) {
         [] => contents.draw(_takenDose, lost: _lost, syringe: syringe),
-        [(final item, final part)] when fromMain > Decimal.zero => SplitDraw(
+        [(_, final first)] when fromMain > Decimal.zero => SplitDraw(
             _takenDose,
-            first: supplies
-                .contentsAt(item, _takenAt, withoutIntake: widget.intake.id)
-                .withAmount(part.amount),
+            first: first,
             second: contents,
             lost: _lost,
             syringe: syringe,
@@ -187,13 +213,11 @@ class _EditIntakePageState extends State<EditIntakePage> {
       }),
       sources: [
         if (others.isNotEmpty) ...[
-          for (final (item, part) in others)
+          for (final (name, contents) in others)
             (
-              name: item.name,
-              amount: part.amount,
-              draw: supplies
-                  .contentsAt(item, _takenAt, withoutIntake: widget.intake.id)
-                  .draw(part.amount),
+              name: name,
+              amount: contents.amount,
+              draw: contents.draw(contents.amount),
             ),
           if (fromMain > Decimal.zero)
             (
@@ -204,12 +228,14 @@ class _EditIntakePageState extends State<EditIntakePage> {
         ],
       ],
       parts: partsOfDose([
-        if (fromMain > Decimal.zero)
-          if (supplies.historyOf(vial.id) case final history?)
-            (history, fromMain),
-        for (final (item, part) in others)
-          if (supplies.historyOf(item.id) case final history?)
-            (history, part.amount),
+        if (deleted.isEmpty) ...[
+          if (fromMain > Decimal.zero)
+            if (supplies.historyOf(vial.id) case final history?)
+              (history, fromMain),
+          for (final (item, dose) in _otherVials(supplies))
+            if (supplies.historyOf(item.id) case final history?)
+              (history, dose.amount),
+        ],
       ]),
       actions: [
         if (others.isNotEmpty)
@@ -299,7 +325,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
       consumableItems: _selectedConsumables,
       injectionType: _injectionType,
       notes: notes,
-      otherVials: _endsSplit ? const {} : null,
+      otherVials: _keepsOtherVials(supplyItemProvider) ? null : const {},
     );
     if (_hasChosenSyringe) await states?.setSyringe(intake.id, _syringe);
     if (_extraDoseCounts case final counts?) {
@@ -323,10 +349,10 @@ class _EditIntakePageState extends State<EditIntakePage> {
       return;
     }
     _isSaving = true;
-    MedicationIntakeManager(
+    await MedicationIntakeManager(
             medicationIntakeProvider, supplyItemProvider, preferencesService)
         .deleteIntake(intake);
-    if (ModalRoute.of(context)?.isCurrent != true) return;
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
     Navigator.of(context).pop();
   }
 

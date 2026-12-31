@@ -504,6 +504,7 @@
   "firstVial": "1. {{name}}",
   "secondVial": "2. {{name}}",
   "splitVials": "Taken from two vials",
+  "deletedVial": "Deleted vial",
   "splitTooSmall": "Smaller than what came from the other vial",
   "strengthWrongTitle": "What happened to the strength?",
   "strengthWrongFromStart": "It was wrong from the start",

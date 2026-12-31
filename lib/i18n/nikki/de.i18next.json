@@ -506,6 +506,7 @@
   "firstVial": "1. {{name}}",
   "secondVial": "2. {{name}}",
   "splitVials": "Aus zwei Vials genommen",
+  "deletedVial": "Gelöschtes Vial",
   "splitTooSmall": "Kleiner als das, was aus dem anderen Vial kam",
   "strengthWrongTitle": "Was ist mit der Stärke?",
   "strengthWrongFromStart": "Sie war von Anfang an falsch",

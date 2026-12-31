@@ -24,6 +24,7 @@ class SupplyItemProvider extends ChangeNotifier {
   List<Vial> _powders = [];
   List<(MixingLiquid, Rational)> _bottles = [];
   Map<int, VialHistory> _histories = {};
+  List<IntakeSupply> _partsOfDeletedVials = [];
   bool _isLoading = true;
   final Repository<SupplyItem> repository;
 
@@ -107,6 +108,11 @@ class SupplyItemProvider extends ChangeNotifier {
       ]..sort((a, b) => (a.$2.dose!.id == intakeId ? 1 : 0)
           .compareTo(b.$2.dose!.id == intakeId ? 1 : 0));
 
+  List<IntakeSupply> deletedVialsOfDose(int intakeId) => [
+        for (final part in _partsOfDeletedVials)
+          if (part.intakeId == intakeId) part,
+      ];
+
   VialStage stageOf(MedicationSupplyItem item) {
     final stage = historyOf(item.id)?.vial?.stage ?? VialStage.inUse;
     return stage != VialStage.discarded &&
@@ -150,6 +156,7 @@ class SupplyItemProvider extends ChangeNotifier {
       for (final bottle in await store.bottles())
         (bottle, await store.leftIn(bottle)),
     ];
+    final partsOfDeletedVials = await store.partsOfDeletedVials();
     final injected = {
       for (final item in items.whereType<MedicationSupplyItem>())
         if (item.administrationRoute == AdministrationRoute.injection) item.id,
@@ -166,6 +173,7 @@ class SupplyItemProvider extends ChangeNotifier {
     ];
     _bottles = bottles;
     _histories = histories;
+    _partsOfDeletedVials = partsOfDeletedVials;
   }
 
   Future<VialProblem?> changeVials(
