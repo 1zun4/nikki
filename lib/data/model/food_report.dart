@@ -52,8 +52,13 @@ class FoodDay {
 class FoodAverages {
   final int loggedDays;
   final Map<MeasurementKind, double> values;
+  final Map<MeasurementKind, int> daysWithValue;
 
-  const FoodAverages({required this.loggedDays, required this.values});
+  const FoodAverages({
+    required this.loggedDays,
+    required this.values,
+    required this.daysWithValue,
+  });
 
   double? operator [](MeasurementKind kind) => values[kind];
 }

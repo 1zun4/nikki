@@ -167,6 +167,14 @@ MacroShares? macroSharesOf({double? carbsG, double? proteinG, double? fatG}) {
 }
 
 /// @agent claude-opus-5-6
+MacroShares? sharesOfTotals(double? Function(MeasurementKind kind) valueOf) =>
+    macroSharesOf(
+      carbsG: valueOf(MeasurementKind.carbs),
+      proteinG: valueOf(MeasurementKind.protein),
+      fatG: valueOf(MeasurementKind.fat),
+    );
+
+/// @agent claude-opus-5-6
 FoodAverages averagesOf(Iterable<FoodDay> days) {
   final values = <MeasurementKind, List<double>>{};
   for (final day in days) {
@@ -179,6 +187,7 @@ FoodAverages averagesOf(Iterable<FoodDay> days) {
   return FoodAverages(
     loggedDays: days.where((day) => day.isLogged).length,
     values: values.map((kind, list) => MapEntry(kind, list.average)),
+    daysWithValue: values.map((kind, list) => MapEntry(kind, list.length)),
   );
 }
 

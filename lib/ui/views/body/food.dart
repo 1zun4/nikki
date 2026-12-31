@@ -73,8 +73,8 @@ class BodyFoodSection extends StatelessWidget {
             onTap: () => open(DayPage(latest.date)),
           ),
           if (report.averages.loggedDays > 0) _AverageCard(report),
-          if (_hasShares((kind) => latest[kind]) ||
-              _hasShares((kind) => report.averages[kind]))
+          if (sharesOfTotals((kind) => latest[kind]) != null ||
+              sharesOfTotals((kind) => report.averages[kind]) != null)
             const FactsCard(factIds: ['energy_of_macros']),
           tiles([
             TappableListTile(
@@ -124,15 +124,6 @@ class BodyFoodSection extends StatelessWidget {
 }
 
 /// @agent claude-opus-5-6
-bool _hasShares(double? Function(MeasurementKind kind) valueOf) =>
-    macroSharesOf(
-      carbsG: valueOf(MeasurementKind.carbs),
-      proteinG: valueOf(MeasurementKind.protein),
-      fatG: valueOf(MeasurementKind.fat),
-    ) !=
-    null;
-
-/// @agent claude-opus-5-6
 String _periodOf(List<FoodDay> window, String locale) =>
     formatPeriod(window.first.date, window.last.date, locale);
 
@@ -161,15 +152,21 @@ class _AverageCard extends StatelessWidget {
         const SizedBox(height: 8),
         MacroBar((kind) => averages[kind]),
         for (final (name, value) in [
+          if (averages[MeasurementKind.energyGoal] case final goal?)
+            (t.energyGoal, formatKcal(goal, locale)),
+          if (report.goalDays case (:final within, :final days))
+            (t.upToGoal, t.upToGoalDays(within: within, days: days)),
           for (final kind in const [
-            MeasurementKind.energyGoal,
             MeasurementKind.water,
             MeasurementKind.steps,
           ])
             if (averages[kind] case final value?)
-              (kind.localizedName, kind.formatTotal(value, locale)),
-          if (report.goalDays case (:final within, :final days))
-            (t.upToGoal, t.upToGoalDays(within: within, days: days)),
+              (
+                t.averageOfValues(
+                    name: kind.localizedName,
+                    count: averages.daysWithValue[kind]!),
+                kind.formatTotal(value, locale),
+              ),
         ])
           Padding(
             padding: const EdgeInsets.only(top: 8),

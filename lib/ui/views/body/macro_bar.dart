@@ -16,11 +16,7 @@ class MacroBar extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final locale = context.intlLanguageTag;
-    final shares = macroSharesOf(
-      carbsG: valueOf(MeasurementKind.carbs),
-      proteinG: valueOf(MeasurementKind.protein),
-      fatG: valueOf(MeasurementKind.fat),
-    );
+    final shares = sharesOfTotals(valueOf);
     final macros = [
       (MeasurementKind.carbs, shares?.carbs, colorScheme.primary),
       (MeasurementKind.protein, shares?.protein, colorScheme.tertiary),

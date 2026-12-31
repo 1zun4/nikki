@@ -15,6 +15,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/titled_card.dart';
 import 'package:mona/ui/views/body/weeks_page.dart';
+import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -45,11 +46,7 @@ String summaryText(
   ];
 
   final averages = food.averages;
-  final shares = macroSharesOf(
-    carbsG: averages[MeasurementKind.carbs],
-    proteinG: averages[MeasurementKind.protein],
-    fatG: averages[MeasurementKind.fat],
-  );
+  final shares = sharesOfTotals((kind) => averages[kind]);
   final eaten = [
     if (averages.loggedDays > 0) ...[
       '${t.averageOfDays(count: averages.loggedDays)}, '
@@ -60,8 +57,6 @@ String summaryText(
         (MeasurementKind.carbs, shares?.carbs),
         (MeasurementKind.protein, shares?.protein),
         (MeasurementKind.fat, shares?.fat),
-        (MeasurementKind.water, null),
-        (MeasurementKind.steps, null),
       ])
         if (averages[kind] case final value?)
           [
@@ -71,6 +66,10 @@ String summaryText(
       if (food.goalDays case (:final within, :final days))
         '${t.upToGoal}: ${t.upToGoalDays(within: within, days: days)}',
     ],
+    for (final kind in const [MeasurementKind.water, MeasurementKind.steps])
+      if (averages[kind] case final value?)
+        '${t.averageOfValues(name: kind.localizedName, count: averages.daysWithValue[kind]!)}: '
+            '${kind.formatTotal(value, locale)}',
     if (food.mealShares.isNotEmpty)
       '${t.mealShares}: ${[
         for (final it in food.mealShares)
@@ -131,9 +130,10 @@ class SummaryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final food = context.watchFoodReport();
     final text = summaryText(
       context.watchBodyReport(),
-      context.watchFoodReport(),
+      food,
       weightUnit: context.select((PreferencesService p) => p.weightUnit),
       locale: context.intlLanguageTag,
     );
@@ -169,6 +169,17 @@ class SummaryPage extends StatelessWidget {
                     label: Text(t.shareText),
                     onPressed: () => _share(context, text),
                   ),
+                ),
+                const SizedBox(height: 8),
+                FactsCard(
+                  factIds: [
+                    if (sharesOfTotals((kind) => food.averages[kind]) != null)
+                      'energy_of_macros',
+                    if (food.energy?.balance != null) ...[
+                      'energy_of_weight_change',
+                      'weight_change_fat_and_lean',
+                    ],
+                  ],
                 ),
               ],
             ],

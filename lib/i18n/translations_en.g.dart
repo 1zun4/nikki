@@ -2039,8 +2039,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Goal {value}'
   String goalOfDay({required Object value}) => 'Goal ${value}';
 
-  /// en: 'Up to the goal'
-  String get upToGoal => 'Up to the goal';
+  /// en: 'No more than the calorie goal'
+  String get upToGoal => 'No more than the calorie goal';
 
   /// en: '{within} of {days} days'
   String upToGoalDays({required Object within, required Object days}) =>
@@ -2151,6 +2151,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Calculated from your entries, not measured. It says nothing about how much you should eat.'
   String get energyMeaning =>
       'Calculated from your entries, not measured. It says nothing about how much you should eat.';
+
+  /// en: 'With few weigh-ins the estimate can be off by a good deal.'
+  String get energySpread =>
+      'With few weigh-ins the estimate can be off by a good deal.';
 
   /// en: 'Still needed for an estimate'
   String get energyMissing => 'Still needed for an estimate';
@@ -2518,6 +2522,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'Average of 1 logged day',
         other: 'Average of ${count} logged days',
+      );
+
+  /// en: '(one) {{name}, average of 1 day with a value} (other) {{name}, average of {count} days with a value}'
+  String averageOfValues({required num count, required Object name}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${name}, average of 1 day with a value',
+        other: '${name}, average of ${count} days with a value',
+      );
+
+  /// en: '(one) {{value} on 1 day} (other) {{value} on {count} days}'
+  String valueOnDays({required num count, required Object value}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${value} on 1 day',
+        other: '${value} on ${count} days',
       );
 
   /// en: '(one) {1 logged day} (other) {{count} logged days}'
@@ -3314,7 +3334,7 @@ extension on Translations {
           'unnamedFood' => 'Without a name',
           'soFarToday' => 'Today so far',
           'goalOfDay' => ({required Object value}) => 'Goal ${value}',
-          'upToGoal' => 'Up to the goal',
+          'upToGoal' => 'No more than the calorie goal',
           'upToGoalDays' => ({required Object within, required Object days}) =>
               '${within} of ${days} days',
           'foodWeeks' => 'Weeks',
@@ -3355,6 +3375,8 @@ extension on Translations {
           'energyEstimate' => 'Estimate from food, weight and body fat',
           'energyMeaning' =>
             'Calculated from your entries, not measured. It says nothing about how much you should eat.',
+          'energySpread' =>
+            'With few weigh-ins the estimate can be off by a good deal.',
           'energyMissing' => 'Still needed for an estimate',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -3615,6 +3637,18 @@ extension on Translations {
                 count,
                 one: 'Average of 1 logged day',
                 other: 'Average of ${count} logged days',
+              ),
+          'averageOfValues' => ({required num count, required Object name}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${name}, average of 1 day with a value',
+                other: '${name}, average of ${count} days with a value',
+              ),
+          'valueOnDays' => ({required num count, required Object value}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${value} on 1 day',
+                other: '${value} on ${count} days',
               ),
           'loggedDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

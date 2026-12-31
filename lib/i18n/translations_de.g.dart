@@ -1393,7 +1393,7 @@ class TranslationsDe extends Translations
   @override
   String goalOfDay({required Object value}) => 'Ziel ${value}';
   @override
-  String get upToGoal => 'Bis zum Ziel';
+  String get upToGoal => 'Nicht mehr als das Kalorienziel';
   @override
   String upToGoalDays({required Object within, required Object days}) =>
       '${within} von ${days} Tagen';
@@ -1469,6 +1469,9 @@ class TranslationsDe extends Translations
   @override
   String get energyMeaning =>
       'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.';
+  @override
+  String get energySpread =>
+      'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.';
   @override
   String get energyMissing => 'Für eine Schätzung fehlt noch';
   @override
@@ -1781,6 +1784,20 @@ class TranslationsDe extends Translations
         count,
         one: 'Durchschnitt aus 1 Tag mit Einträgen',
         other: 'Durchschnitt aus ${count} Tagen mit Einträgen',
+      );
+  @override
+  String averageOfValues({required num count, required Object name}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${name}, Durchschnitt aus 1 Tag mit Wert',
+        other: '${name}, Durchschnitt aus ${count} Tagen mit Wert',
+      );
+  @override
+  String valueOnDays({required num count, required Object value}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${value} an 1 Tag',
+        other: '${value} an ${count} Tagen',
       );
   @override
   String loggedDays({required num count}) =>
@@ -2574,7 +2591,7 @@ extension on TranslationsDe {
           'unnamedFood' => 'Ohne Namen',
           'soFarToday' => 'Heute bisher',
           'goalOfDay' => ({required Object value}) => 'Ziel ${value}',
-          'upToGoal' => 'Bis zum Ziel',
+          'upToGoal' => 'Nicht mehr als das Kalorienziel',
           'upToGoalDays' => ({required Object within, required Object days}) =>
               '${within} von ${days} Tagen',
           'foodWeeks' => 'Wochen',
@@ -2616,6 +2633,8 @@ extension on TranslationsDe {
           'energyEstimate' => 'Schätzung aus Essen, Gewicht und Körperfett',
           'energyMeaning' =>
             'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.',
+          'energySpread' =>
+            'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.',
           'energyMissing' => 'Für eine Schätzung fehlt noch',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -2878,6 +2897,18 @@ extension on TranslationsDe {
                 count,
                 one: 'Durchschnitt aus 1 Tag mit Einträgen',
                 other: 'Durchschnitt aus ${count} Tagen mit Einträgen',
+              ),
+          'averageOfValues' => ({required num count, required Object name}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${name}, Durchschnitt aus 1 Tag mit Wert',
+                other: '${name}, Durchschnitt aus ${count} Tagen mit Wert',
+              ),
+          'valueOnDays' => ({required num count, required Object value}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${value} an 1 Tag',
+                other: '${value} an ${count} Tagen',
               ),
           'loggedDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

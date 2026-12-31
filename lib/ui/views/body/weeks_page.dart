@@ -28,11 +28,15 @@ class FoodWeekTile extends StatelessWidget {
           MeasurementKind.carbs,
           MeasurementKind.protein,
           MeasurementKind.fat,
-          MeasurementKind.water,
-          MeasurementKind.steps,
         ])
           if (week.averages[kind] case final value?)
             '${kind.localizedName} ${kind.formatTotal(value, locale)}',
+        for (final kind in const [MeasurementKind.water, MeasurementKind.steps])
+          if (week.averages[kind] case final value?)
+            t.valueOnDays(
+              value: '${kind.localizedName} ${kind.formatTotal(value, locale)}',
+              count: week.averages.daysWithValue[kind]!,
+            ),
         if (week.weightKg case final kg?) unit.format(kg, locale),
       ].join(' · ');
 

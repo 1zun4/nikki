@@ -8,7 +8,6 @@ import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/food_report.dart';
 import 'package:mona/data/model/meal.dart';
-import 'package:mona/data/model/measurement.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/food_l10n.dart';
@@ -104,12 +103,7 @@ class _DayPageState extends State<DayPage> {
                       case final meals when meals.isNotEmpty)
                     _MealCard(daytime: daytime, meals: meals),
                 _FurtherNutrients(food.meals),
-                if (macroSharesOf(
-                      carbsG: food[MeasurementKind.carbs],
-                      proteinG: food[MeasurementKind.protein],
-                      fatG: food[MeasurementKind.fat],
-                    ) !=
-                    null)
+                if (sharesOfTotals((kind) => food[kind]) != null)
                   const FactsCard(factIds: ['energy_of_macros']),
               ],
               if (body != null) _BodyValues(body),
