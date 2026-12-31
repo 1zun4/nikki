@@ -64,7 +64,11 @@ void main() {
     await $.see('7,200');
     await $.see('1,250 ml');
 
-    await $(const ValueKey('stepsCard')).$('Steps').first.tap();
+    await $(const ValueKey('stepsCard'))
+        .$('Steps')
+        .first
+        .scrollTo(scrollDirection: AxisDirection.up)
+        .tap();
     await $(const ValueKey('editDayValues')).tap();
     await $(const ValueKey('stepsField')).scrollTo().enterText('9100');
     await $(const ValueKey('saveDayValuesButton')).tap();
