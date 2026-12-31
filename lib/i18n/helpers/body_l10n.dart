@@ -45,6 +45,13 @@ extension WeightUnitL10n on WeightUnit {
   String format(double kg, String localeTag, {int decimals = 1}) =>
       '${formatDecimal(fromKg(kg), localeTag, decimals: decimals)} $localizedName';
 
+  /// @agent claude-opus-5-6
+  String formatRange(double lowKg, double highKg, String localeTag) {
+    final low = formatDecimal(fromKg(lowKg), localeTag);
+    final high = formatDecimal(fromKg(highKg), localeTag);
+    return low == high ? '$low $localizedName' : '$low – $high $localizedName';
+  }
+
   String formatSigned(double deltaKg, String localeTag, {int decimals = 1}) =>
       '${formatDecimal(fromKg(deltaKg), localeTag, decimals: decimals, signed: true)} $localizedName';
 }
