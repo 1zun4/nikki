@@ -133,4 +133,25 @@ void main() {
             .length,
         lessThan(1000));
   });
+
+  test('doses in any order, one of them where the curve begins', () {
+    final noon = DateTime.utc(2026, 6, 12, 12);
+    final elimination = Elimination(24, [
+      (time: noon, amount: 1),
+      (time: noon.subtract(const Duration(days: 1)), amount: 4),
+    ]);
+    final points = elimination.between(noon, noon.add(const Duration(days: 1)),
+        samples: 1);
+
+    expect(points.map((it) => it.amount),
+        [closeTo(3, 1e-12), closeTo(1.5, 1e-12)]);
+  });
+
+  test('later doses in any order', () {
+    final points = Elimination(24, [dose(48, 1), dose(24, 4)])
+        .between(after(0), after(48), samples: 2);
+
+    expect(points.map((it) => it.amount),
+        [0, 0, 4, closeTo(2, 1e-12), closeTo(3, 1e-12)]);
+  });
 }

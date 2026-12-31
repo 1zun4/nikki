@@ -296,6 +296,33 @@ void main() {
     );
   });
 
+  test('estradiol counts neither alone nor in a blend', () {
+    final estradiol =
+        intake(1, june(10), '5', molecule: KnownMolecules.estradiol);
+    final curves = curvesOf(
+      [intake(1, june(10), '4', molecule: _blend)],
+      vials: [
+        blendVial(5, [('Estradiol', '1'), ('Zinc', '3')], doses: {1: '4'}),
+      ],
+    );
+
+    expect(hasCompoundCurve(estradiol), isFalse);
+    expect(amounts(curves), {
+      'zinc': [3]
+    });
+  });
+
+  test('a dose logged for later is not the last one yet', () {
+    final curve = curvesOf([
+      intake(1, june(20), '2'),
+      intake(2, june(11), '1'),
+    ]).single;
+
+    expect(curve.lastDoseAt(now)!.amount, 1);
+    expect(curve.lastDoseAt(june(21))!.amount, 2);
+    expect(curve.lastDoseAt(june(1)), isNull);
+  });
+
   test('a half-life comes from the person, then from a fact', () {
     final doses = [intake(1, june(10), '1')];
     final sourced = curvesOf(doses, facts: [
