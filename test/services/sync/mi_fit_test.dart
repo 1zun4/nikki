@@ -1,0 +1,283 @@
+import 'dart:convert';
+
+import 'package:clock/clock.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/measurement.dart';
+import 'package:mona/data/model/person.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/sync/linked_app.dart';
+import 'package:mona/services/sync/mi_fit.dart';
+import 'package:mona/services/sync/synced_days.dart';
+import 'package:sqflite/sqflite.dart';
+
+import '../../diary.dart';
+import 'fake_apps.dart';
+
+/// @agent claude-opus-5-6
+void main() {
+  late FakeApps fake;
+  late MiFit miFit;
+  late Database db;
+  late SyncedDays days;
+
+  setUp(() async {
+    fake = await FakeApps.start();
+    addTearDown(fake.stop);
+    miFit =
+        MiFit(account: fake.address, login: fake.address, data: fake.address);
+    db = await AppDatabase.getInstance().database;
+    days = SyncedDays(db, miFit.source);
+  });
+
+  Future<String?> noCode(String sentTo, {required bool again}) =>
+      fail('no code was asked for');
+
+  Future<Tokens> signedIn({List<Map<String, String>>? saved}) async => Tokens(
+        (await miFit.signIn('me@example.org', fake.password, askCode: noCode))!,
+        save: (tokens) async => saved?.add(tokens),
+      );
+
+  Future<SyncReport> sync(Tokens tokens, {DateTime? now}) => withClock(
+      Clock.fixed(now ?? DateTime(2026, 6, 3, 20)),
+      () => miFit.sync(tokens, days));
+
+  Future<List<(String, String, double)>> stored() async => [
+        for (final m in (await db.measurements()).values.toList()
+          ..sort((a, b) =>
+              '${a.time}${a.kind.index}'.compareTo('${b.time}${b.kind.index}')))
+          ('${m.time}'.substring(0, 16), m.kind.dbName, m.value),
+      ];
+
+  group('signs in', () {
+    test('without a code', () async {
+      final tokens =
+          await miFit.signIn('me@example.org', fake.password, askCode: noCode);
+      expect(tokens, containsPair('app', fake.appToken));
+      expect(tokens, containsPair('host', 'api-mifit-de2.zepp.com'));
+      expect('$tokens', isNot(contains(fake.password)));
+    });
+
+    test('with a code, asking again when it was wrong', () async {
+      fake.codeWanted = '123456';
+      final asked = <(String, bool)>[];
+      final tokens = await miFit.signIn('me@example.org', fake.password,
+          askCode: (sentTo, {required again}) async {
+        asked.add((sentTo, again));
+        return again ? ' 123456 ' : '000000';
+      });
+      expect(asked, [('m***@example.org', false), ('m***@example.org', true)]);
+      expect(tokens, containsPair('app', fake.appToken));
+      expect(fake.count('sendEmailTicket'), 1);
+    });
+
+    test('not when the code is cancelled', () async {
+      fake.codeWanted = '123456';
+      expect(
+        await miFit.signIn('me@example.org', fake.password,
+            askCode: (_, {required again}) async => null),
+        isNull,
+      );
+    });
+
+    test('not with a wrong password or behind a picture puzzle', () async {
+      await expectLater(
+          miFit.signIn('me@example.org', 'wrong', askCode: noCode),
+          throwsA(SyncProblem.wrongPassword));
+      fake.wantsPuzzle = true;
+      await expectLater(
+          miFit.signIn('me@example.org', fake.password, askCode: noCode),
+          throwsA(SyncProblem.needsBrowser));
+    });
+
+    test('and never sends its cookies or the code to another host', () async {
+      fake.breakWith('/oauth2/authorize',
+          '{"data":{"oauthLoginUrl":"https://evil.example.org/login"}}');
+      await expectLater(
+          miFit.signIn('me@example.org', fake.password, askCode: noCode),
+          throwsA(SyncProblem.nonsense));
+    });
+  });
+
+  test('stores every page of weigh-ins on its local day', () async {
+    fake
+      ..pageSize = 2
+      ..weighIns = [
+        weighIn(DateTime.utc(2026, 6, 2, 22, 30), 74.004,
+            {'fatRate': 24.1, 'muscleRate': 53.2, 'bodyWaterRate': 0}),
+        weighIn(DateTime(2026, 6, 2, 7), 74.4, {'boneMass': '2.9'}),
+        weighIn(DateTime(2026, 6, 2, 6), '75'),
+        {...weighIn(DateTime(2026, 6, 1, 12), 999), 'weightType': 3},
+        weighIn(DateTime(2026, 6, 1, 6), 75.2),
+      ];
+    final report = await sync(await signedIn());
+    expect(report, (leftOut: 0, skippedDays: 0));
+    expect(fake.count('weightRecords'), 3);
+    expect(await stored(), [
+      ('2026-06-01 06:00', 'weight', 75.2),
+      ('2026-06-02 06:00', 'weight', 75.0),
+      ('2026-06-02 07:00', 'weight', 74.4),
+      ('2026-06-02 07:00', 'bone', 2.9),
+      ('2026-06-03 00:30', 'weight', 74.0),
+      ('2026-06-03 00:30', 'fat_pct', 24.1),
+      ('2026-06-03 00:30', 'muscle', 53.2),
+    ]);
+  });
+
+  test('leaves out and counts what makes no sense', () async {
+    final items = [
+      weighIn(DateTime(2026, 6, 2, 7), 74.4,
+          {'fatRate': 140, 'muscleRate': 'much', 'visceralFat': null}),
+      weighIn(DateTime(2026, 6, 2, 8), -3),
+      weighIn(DateTime(2026, 6, 2, 9), null),
+      weighIn(DateTime(2030), 70),
+      weighIn(DateTime(1999), 70),
+      {'weightType': 0, 'generatedTime': 'soon', 'summary': <String, Object>{}},
+      'text',
+      null,
+    ];
+    fake.breakWith('weightRecords', jsonEncode({'items': items}));
+    expect((await sync(await signedIn())).leftOut, 9);
+    expect(await stored(), [('2026-06-02 07:00', 'weight', 74.4)]);
+  });
+
+  test('twice in a row and at the same time doubles nothing', () async {
+    fake.weighIns = [weighIn(DateTime(2026, 6, 2, 7), 74.4)];
+    final tokens = await signedIn();
+    await Future.wait([sync(tokens), sync(tokens)]);
+    final before = await db.dump();
+    await sync(tokens);
+    expect(await db.dump(), before);
+    expect(await stored(), hasLength(1));
+  });
+
+  test('a day that changed or went away in Mi Fit follows', () async {
+    fake.weighIns = [
+      weighIn(DateTime(2026, 6, 3, 7), 74.0),
+      weighIn(DateTime(2026, 6, 2, 8), 74.2),
+      weighIn(DateTime(2026, 6, 2, 7), 74.4),
+      weighIn(DateTime(2026, 6, 1, 7), 74.6),
+    ];
+    final tokens = await signedIn();
+    await sync(tokens);
+    fake.weighIns
+      ..removeAt(1)
+      ..removeAt(0)
+      ..insert(0, weighIn(DateTime(2026, 6, 3, 9), 73.8));
+    await sync(tokens);
+    expect(await stored(), [
+      ('2026-06-01 07:00', 'weight', 74.6),
+      ('2026-06-02 07:00', 'weight', 74.4),
+      ('2026-06-03 09:00', 'weight', 73.8),
+    ]);
+
+    fake.weighIns = [weighIn(DateTime(2026, 6, 3, 9), 73.8)];
+    await sync(tokens);
+    expect(await stored(), hasLength(3),
+        reason: 'an answer that ends earlier removes nothing');
+    fake.weighIns = [];
+    await sync(tokens);
+    expect(await stored(), hasLength(3));
+  });
+
+  test('a corrected value stays, a deleted one stays away', () async {
+    fake.weighIns = [
+      weighIn(DateTime(2026, 6, 2, 7), 174.4),
+      weighIn(DateTime(2026, 6, 1, 7), 30),
+    ];
+    final tokens = await signedIn();
+    await sync(tokens);
+    final all = await db.measurements();
+    final wrong = all.values.firstWhere((m) => m.value == 174.4);
+    await db.measurementRepository
+        .update(wrong.copyWith(value: 74.4, source: 'manual'), wrong.id);
+    await db.measurementRepository
+        .delete(all.values.firstWhere((m) => m.value == 30).id);
+    await sync(tokens);
+    fake.weighIns.insert(0, weighIn(DateTime(2026, 6, 2, 9), 74.3));
+    await sync(tokens);
+    expect(await stored(), [
+      ('2026-06-02 07:00', 'weight', 74.4),
+      ('2026-06-02 09:00', 'weight', 74.3),
+    ]);
+  });
+
+  test('a known weigh-in keeps its day when the phone travels', () async {
+    final time = DateTime(2026, 6, 2, 7);
+    fake.weighIns = [weighIn(time, 74.4)];
+    final tokens = await signedIn();
+    await sync(tokens);
+    await db.update('nikki_measurements', {'time': '2026-06-01T22:00:00.000'});
+    await db.delete('nikki_imported_rows');
+    await sync(tokens);
+    expect(await stored(), [('2026-06-01 22:00', 'weight', 74.4)]);
+  });
+
+  test('the values belong to the owner, whoever is selected', () async {
+    await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+    selectedPerson = 7;
+    await db.measurementRepository.insert(Measurement(
+      time: DateTime(2026, 6, 2, 6),
+      kind: MeasurementKind.weight,
+      value: 60,
+      unit: 'kg',
+      source: 'scale',
+    ));
+    fake.weighIns = [weighIn(DateTime(2026, 6, 2, 7), 74.4)];
+    await sync(await signedIn());
+    expect((await db.measurementRepository.getAll()).single.value, 60);
+    selectedPerson = yourself;
+    expect((await db.measurementRepository.getAll()).single.value, 74.4);
+    await days.forget(withData: true);
+    expect((await stored()).single.$3, 60);
+  });
+
+  group('a rejected token', () {
+    test('is renewed once and saved', () async {
+      final saved = <Map<String, String>>[];
+      final tokens = await signedIn(saved: saved);
+      fake
+        ..rejectTokens()
+        ..weighIns = [weighIn(DateTime(2026, 6, 2, 7), 74.4)];
+      await sync(tokens);
+      expect(await stored(), hasLength(1));
+      expect(saved.single['app'], fake.appToken);
+      expect(saved.single['xiaomiPass'], 'pass-token-secret');
+    });
+
+    test('that cannot be renewed asks to sign in again', () async {
+      final tokens = await signedIn();
+      fake
+        ..rejectTokens()
+        ..knowsXiaomiPass = false;
+      await expectLater(sync(tokens), throwsA(SyncProblem.signedOut));
+    });
+  });
+
+  for (final (body, status, problem) in [
+    ('', 200, SyncProblem.nonsense),
+    ('<html>', 200, SyncProblem.nonsense),
+    ('[]', 200, SyncProblem.nonsense),
+    ('{"items":{}}', 200, SyncProblem.nonsense),
+    ('{"items":"${'x' * 11000000}"}', 200, SyncProblem.nonsense),
+    ('', 500, SyncProblem.failed),
+    ('', 429, SyncProblem.busy),
+  ]) {
+    test(
+        'an answer of ${body.length} bytes "${body.substring(0, body.length.clamp(0, 12))}" '
+        'with $status is $problem and changes nothing', () async {
+      fake.weighIns = [weighIn(DateTime(2026, 6, 2, 7), 74.4)];
+      final tokens = await signedIn();
+      await sync(tokens);
+      final before = await db.dump();
+      fake.breakWith('weightRecords', body, status: status);
+      await expectLater(sync(tokens), throwsA(problem));
+      expect(await db.dump(), before);
+    });
+  }
+
+  test('no server at all is unreachable', () async {
+    final tokens = await signedIn();
+    await fake.stop();
+    await expectLater(sync(tokens), throwsA(SyncProblem.unreachable));
+  });
+}

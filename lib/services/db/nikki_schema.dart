@@ -6,6 +6,7 @@ const Map<String, List<String>> nikkiSteps = {
   'imported rows': [_createImportedRows],
   'supply adjustments': [_createSupplyAdjustments],
   'measurements': [_createMeasurements, _createMeasurementsIndex],
+  'meals': [_createFoods, _createMeals, _createMealsIndex],
 };
 
 const _createPeople = '''
@@ -79,6 +80,43 @@ const _createMeasurements = '''
 const _createMeasurementsIndex = '''
     CREATE INDEX nikki_measurements_kind_time
     ON nikki_measurements(kind, time)
+    ''';
+
+const _createFoods = '''
+    CREATE TABLE nikki_foods(
+      id INTEGER PRIMARY KEY,
+      source TEXT NOT NULL,
+      key TEXT NOT NULL,
+      name TEXT,
+      producer TEXT,
+      unit TEXT,
+      nutrients TEXT NOT NULL,
+      UNIQUE (source, key)
+    )
+    ''';
+
+const _createMeals = '''
+    CREATE TABLE nikki_meals(
+      id INTEGER PRIMARY KEY,
+      day TEXT NOT NULL,
+      time TEXT,
+      daytime TEXT NOT NULL,
+      food TEXT,
+      name TEXT,
+      producer TEXT,
+      amount REAL,
+      unit TEXT,
+      serving TEXT,
+      servingQuantity REAL,
+      nutrients TEXT NOT NULL,
+      source TEXT NOT NULL,
+      key TEXT NOT NULL
+    )
+    ''';
+
+const _createMealsIndex = '''
+    CREATE INDEX nikki_meals_day
+    ON nikki_meals(day)
     ''';
 
 /// @agent claude-opus-5-6

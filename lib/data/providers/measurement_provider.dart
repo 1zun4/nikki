@@ -3,6 +3,7 @@ import 'package:mona/data/model/measurement.dart';
 import 'package:mona/services/repository.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class MeasurementProvider extends ChangeNotifier {
   List<Measurement> _measurements = [];
   bool _isLoading = true;
@@ -53,17 +54,19 @@ class MeasurementProvider extends ChangeNotifier {
   }
 
   Future<void> fetchMeasurements() async {
-    _measurements = (await repository.getAll())
-      ..sort((a, b) => b.time.compareTo(a.time));
+    _measurements = await _bodyValues();
     notifyListeners();
   }
 
   Future<void> _init() async {
-    _measurements = (await repository.getAll())
-      ..sort((a, b) => b.time.compareTo(a.time));
+    _measurements = await _bodyValues();
     _isLoading = false;
     notifyListeners();
   }
+
+  Future<List<Measurement>> _bodyValues() async =>
+      (await repository.getAll()).where((m) => m.kind.isBody).toList()
+        ..sort((a, b) => b.time.compareTo(a.time));
 
   static final _measurementRepository = Repository<Measurement>(
     tableName: 'nikki_measurements',

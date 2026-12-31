@@ -8,16 +8,20 @@ const _tables = [
   'medication_intakes',
   'blood_tests',
   'nikki_measurements',
+  'nikki_meals',
 ];
 
 const _shared = {'supply_items'};
 
 /// @agent claude-opus-5-6
-String visibleRows(String table) => 'COALESCE('
-    "(SELECT person FROM nikki_owners WHERE tableName = '$table' "
-    'AND rowId = $table.id), '
-    '${_shared.contains(table) ? selectedPerson : yourself}'
-    ') = $selectedPerson';
+String visibleRows(String table, {int? person}) {
+  final reader = person ?? selectedPerson;
+  return 'COALESCE('
+      "(SELECT person FROM nikki_owners WHERE tableName = '$table' "
+      'AND rowId = $table.id), '
+      '${_shared.contains(table) ? reader : yourself}'
+      ') = $reader';
+}
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon

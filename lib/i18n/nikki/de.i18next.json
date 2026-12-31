@@ -250,5 +250,13 @@
   "bodyColumnKind": "Art",
   "bodyColumnValue": "Wert",
   "bodyColumnUnit": "Einheit",
-  "bodyColumnSource": "Quelle"
+  "bodyColumnSource": "Quelle",
+  "energyEaten": "Gegessene Energie",
+  "energyGoal": "Energieziel",
+  "carbs": "Kohlenhydrate",
+  "protein": "Eiweiß",
+  "fat": "Fett",
+  "water": "Wasser",
+  "steps": "Schritte",
+  "activeEnergy": "Aktive Energie"
 }

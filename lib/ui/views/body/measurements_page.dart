@@ -47,6 +47,7 @@ Future<void> exportMeasurementsCsv(BuildContext context) async {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class MeasurementsPage extends StatelessWidget {
   const MeasurementsPage({super.key});
 
@@ -137,7 +138,10 @@ class MeasurementsPage extends StatelessWidget {
                         for (final m in entry.value)
                           TappableListTile(
                             title: m.kind.localizedName,
-                            subtitle: timeFormat.format(m.time),
+                            subtitle: [
+                              timeFormat.format(m.time),
+                              if (m.syncedFrom case final app?) app,
+                            ].join(' · '),
                             trailing: Text(
                               _displayValue(m, weightUnit, lengthUnit, locale),
                               style: Theme.of(context).textTheme.titleMedium,

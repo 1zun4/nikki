@@ -1804,6 +1804,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Source'
   String get bodyColumnSource => 'Source';
 
+  /// en: 'Energy eaten'
+  String get energyEaten => 'Energy eaten';
+
+  /// en: 'Energy goal'
+  String get energyGoal => 'Energy goal';
+
+  /// en: 'Carbohydrates'
+  String get carbs => 'Carbohydrates';
+
+  /// en: 'Protein'
+  String get protein => 'Protein';
+
+  /// en: 'Fat'
+  String get fat => 'Fat';
+
+  /// en: 'Water'
+  String get water => 'Water';
+
+  /// en: 'Steps'
+  String get steps => 'Steps';
+
+  /// en: 'Active energy'
+  String get activeEnergy => 'Active energy';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2708,6 +2732,14 @@ extension on Translations {
           'bodyColumnValue' => 'Value',
           'bodyColumnUnit' => 'Unit',
           'bodyColumnSource' => 'Source',
+          'energyEaten' => 'Energy eaten',
+          'energyGoal' => 'Energy goal',
+          'carbs' => 'Carbohydrates',
+          'protein' => 'Protein',
+          'fat' => 'Fat',
+          'water' => 'Water',
+          'steps' => 'Steps',
+          'activeEnergy' => 'Active energy',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

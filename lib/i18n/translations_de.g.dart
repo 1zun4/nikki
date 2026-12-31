@@ -1239,6 +1239,22 @@ class TranslationsDe extends Translations
   @override
   String get bodyColumnSource => 'Quelle';
   @override
+  String get energyEaten => 'Gegessene Energie';
+  @override
+  String get energyGoal => 'Energieziel';
+  @override
+  String get carbs => 'Kohlenhydrate';
+  @override
+  String get protein => 'Eiweiß';
+  @override
+  String get fat => 'Fett';
+  @override
+  String get water => 'Wasser';
+  @override
+  String get steps => 'Schritte';
+  @override
+  String get activeEnergy => 'Aktive Energie';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -2117,6 +2133,14 @@ extension on TranslationsDe {
           'bodyColumnValue' => 'Wert',
           'bodyColumnUnit' => 'Einheit',
           'bodyColumnSource' => 'Quelle',
+          'energyEaten' => 'Gegessene Energie',
+          'energyGoal' => 'Energieziel',
+          'carbs' => 'Kohlenhydrate',
+          'protein' => 'Eiweiß',
+          'fat' => 'Fett',
+          'water' => 'Wasser',
+          'steps' => 'Schritte',
+          'activeEnergy' => 'Aktive Energie',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

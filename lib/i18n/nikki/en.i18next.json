@@ -248,5 +248,13 @@
   "bodyColumnKind": "Kind",
   "bodyColumnValue": "Value",
   "bodyColumnUnit": "Unit",
-  "bodyColumnSource": "Source"
+  "bodyColumnSource": "Source",
+  "energyEaten": "Energy eaten",
+  "energyGoal": "Energy goal",
+  "carbs": "Carbohydrates",
+  "protein": "Protein",
+  "fat": "Fat",
+  "water": "Water",
+  "steps": "Steps",
+  "activeEnergy": "Active energy"
 }

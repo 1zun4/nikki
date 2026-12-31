@@ -699,4 +699,32 @@ void main() {
       expect(formatDecimal(-0.72, 'de', decimals: 2, signed: true), '-0,72');
     });
   });
+
+  test('one source per day and value counts, never their sum or average', () {
+    Measurement of(String source, double value,
+            {int day = 2,
+            MeasurementKind kind = MeasurementKind.weight,
+            String unit = 'kg'}) =>
+        Measurement(
+          time: DateTime(2026, 6, day, 7),
+          kind: kind,
+          value: value,
+          unit: unit,
+          source: source,
+        );
+    final report = buildBodyReport([
+      of('yazio', 80),
+      of('scale', 74),
+      of('scale', 75),
+      of('csv', 90),
+      of('yazio', 30, kind: MeasurementKind.fatPct, unit: '%'),
+      of('scale', 74, day: 3),
+      of('manual', 73, day: 3),
+      of('yazio', 72, day: 4),
+      of('csv', 71, day: 4),
+      of('yazio', 1800, day: 5, kind: MeasurementKind.energy, unit: 'kcal'),
+    ]);
+    expect([for (final day in report.days) (day.weightKg, day.fatPct)],
+        [(74.5, 30.0), (73.0, null), (71.0, null)]);
+  });
 }

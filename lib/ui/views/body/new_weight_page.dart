@@ -29,6 +29,7 @@ class NewWeightPage extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _NewWeightPageState extends State<NewWeightPage> {
   late final TextEditingController _weightController;
   late final TextEditingController _fatPctController;
@@ -159,8 +160,11 @@ class _NewWeightPageState extends State<NewWeightPage> {
         if (mounted) Navigator.pop(context);
         return;
       }
-      await provider
-          .update(existing.copyWith(time: _dateTime, value: nextValue));
+      await provider.update(existing.copyWith(
+        time: _dateTime,
+        value: nextValue,
+        source: existing.syncedFrom != null ? 'manual' : null,
+      ));
       if (!mounted) return;
       Navigator.pop(context);
       return;
