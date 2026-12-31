@@ -2266,9 +2266,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Choose values'
   String get healthConnectChoose => 'Choose values';
 
-  /// en: 'Nikki only reads, only what you tick, and nothing leaves this phone. A value from Health Connect counts only on days on which no other source has it.'
+  /// en: 'Nikki only reads, only what you tick, and sends it to nobody. A value from Health Connect counts only on days on which no other source has it.'
   String get healthConnectChooseHint =>
-      'Nikki only reads, only what you tick, and nothing leaves this phone. A value from Health Connect counts only on days on which no other source has it.';
+      'Nikki only reads, only what you tick, and sends it to nobody. A value from Health Connect counts only on days on which no other source has it.';
 
   /// en: 'Allow and read'
   String get healthConnectAllow => 'Allow and read';
@@ -2382,6 +2382,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Last on {date}'
   String lastOn({required Object date}) => 'Last on ${date}';
+
+  /// en: 'Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect.'
+  String get healthConnectReasons =>
+      'Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -3559,7 +3563,7 @@ extension on Translations {
             'Sleep, heart rate, blood pressure, steps and more from other apps on this phone',
           'healthConnectChoose' => 'Choose values',
           'healthConnectChooseHint' =>
-            'Nikki only reads, only what you tick, and nothing leaves this phone. A value from Health Connect counts only on days on which no other source has it.',
+            'Nikki only reads, only what you tick, and sends it to nobody. A value from Health Connect counts only on days on which no other source has it.',
           'healthConnectAllow' => 'Allow and read',
           'healthConnectOpen' => 'Open Health Connect',
           'healthConnectOpenHint' =>
@@ -3607,6 +3611,8 @@ extension on Translations {
           'sleepMinutes' => 'Sleep, minutes',
           'valueTooHigh' => ({required Object highest}) => 'At most ${highest}',
           'lastOn' => ({required Object date}) => 'Last on ${date}',
+          'healthConnectReasons' =>
+            'Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

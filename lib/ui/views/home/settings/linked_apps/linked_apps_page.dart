@@ -190,8 +190,8 @@ class LinkedAppsPage extends StatelessWidget {
     );
     if (withData == null) return;
     try {
-      await provider.signOut(link, withData: withData);
       await healthConnect?.records.giveBack();
+      await provider.signOut(link, withData: withData);
     } on Exception {
       messenger.showSnackBar(SnackBar(
           content: Text(

@@ -486,7 +486,7 @@ void main() {
     expect(preferences.navyFormula, NavyFormulaChoice.women);
   });
 
-  test('restores a v0.2.0 backup without measurements and rejects bad kind',
+  test('restores a v0.2.0 backup without measurements and rejects a bad row',
       () async {
     final content = await backup();
     (content['metadata']['nikki_schema'] as List).remove('measurements');
@@ -503,7 +503,23 @@ void main() {
       unit: 'kg',
     ));
     final bad = await backup();
-    ((bad['data'] as Map)['nikki_measurements'] as List)[0]['kind'] = 'bogus';
+    ((bad['data'] as Map)['nikki_measurements'] as List)[0]['time'] = 'bogus';
     await expectLater(restore(bad), throwsA(isA<FormatException>()));
+  });
+
+  test('keeps a measurement of a kind that only a newer Nikki knows', () async {
+    await db.measurementRepository.insert(Measurement(
+      id: 903,
+      time: DateTime(2026, 10, 12, 7, 15),
+      kind: MeasurementKind.weight,
+      value: 74.6,
+      unit: 'kg',
+    ));
+    final newer = await backup();
+    ((newer['data'] as Map)['nikki_measurements'] as List)[0]['kind'] =
+        'of_tomorrow';
+    await restore(newer);
+    expect(
+        (await db.query('nikki_measurements')).single['kind'], 'of_tomorrow');
   });
 }

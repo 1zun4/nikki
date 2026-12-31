@@ -1555,7 +1555,7 @@ class TranslationsDe extends Translations
   String get healthConnectChoose => 'Werte wählen';
   @override
   String get healthConnectChooseHint =>
-      'Nikki liest nur, nur was du ankreuzt, und nichts verlässt dieses Handy. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.';
+      'Nikki liest nur, nur was du ankreuzt, und schickt es niemandem. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.';
   @override
   String get healthConnectAllow => 'Erlauben und lesen';
   @override
@@ -1637,6 +1637,9 @@ class TranslationsDe extends Translations
   String valueTooHigh({required Object highest}) => 'Höchstens ${highest}';
   @override
   String lastOn({required Object date}) => 'Zuletzt am ${date}';
+  @override
+  String get healthConnectReasons =>
+      'Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -2776,7 +2779,7 @@ extension on TranslationsDe {
             'Schlaf, Puls, Blutdruck, Schritte und mehr aus anderen Apps auf diesem Handy',
           'healthConnectChoose' => 'Werte wählen',
           'healthConnectChooseHint' =>
-            'Nikki liest nur, nur was du ankreuzt, und nichts verlässt dieses Handy. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.',
+            'Nikki liest nur, nur was du ankreuzt, und schickt es niemandem. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.',
           'healthConnectAllow' => 'Erlauben und lesen',
           'healthConnectOpen' => 'Health Connect öffnen',
           'healthConnectOpenHint' =>
@@ -2826,6 +2829,8 @@ extension on TranslationsDe {
           'valueTooHigh' => ({required Object highest}) =>
               'Höchstens ${highest}',
           'lastOn' => ({required Object date}) => 'Zuletzt am ${date}',
+          'healthConnectReasons' =>
+            'Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

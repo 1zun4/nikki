@@ -420,7 +420,7 @@
   "hoursAndMinutes": "{{hours}} Std. {{minutes}} Min.",
   "healthConnectDescription": "Schlaf, Puls, Blutdruck, Schritte und mehr aus anderen Apps auf diesem Handy",
   "healthConnectChoose": "Werte wählen",
-  "healthConnectChooseHint": "Nikki liest nur, nur was du ankreuzt, und nichts verlässt dieses Handy. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.",
+  "healthConnectChooseHint": "Nikki liest nur, nur was du ankreuzt, und schickt es niemandem. Ein Wert aus Health Connect zählt nur an Tagen, an denen keine andere Quelle ihn hat.",
   "healthConnectAllow": "Erlauben und lesen",
   "healthConnectOpen": "Health Connect öffnen",
   "healthConnectOpenHint": "Dort siehst und änderst du, was jede App lesen darf",
@@ -453,5 +453,6 @@
   "sleepHours": "Schlaf, Stunden",
   "sleepMinutes": "Schlaf, Minuten",
   "valueTooHigh": "Höchstens {{highest}}",
-  "lastOn": "Zuletzt am {{date}}"
+  "lastOn": "Zuletzt am {{date}}",
+  "healthConnectReasons": "Nikki liest nur die Werte, die du ankreuzt, und zeigt sie in deinem Tagebuch. Sie werden Teil deines Tagebuchs und seiner Backups. Nikki schickt sie niemandem und schreibt nichts in Health Connect."
 }
