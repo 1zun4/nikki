@@ -1,0 +1,42 @@
+{
+  "title": {
+    "en": "Potassium",
+    "de": "Kalium"
+  },
+  "facts": [
+    {
+      "id": "potassium_spironolactone",
+      "text": {
+        "en": "Spironolactone can cause high blood potassium (hyperkalemia). Taking potassium supplements or potassium-containing salt substitutes at the same time increases that risk.",
+        "de": "Spironolacton kann einen hohen Kaliumspiegel im Blut (Hyperkaliämie) verursachen. Gleichzeitige Kaliumpräparate oder kaliumhaltige Salzersatzstoffe erhöhen dieses Risiko."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Aldactone (spironolactone)",
+          "setId": "0fed2822-3a03-4b64-9857-c682fcd462bc",
+          "quote": "ALDACTONE can cause hyperkalemia. This risk is increased by impaired renal function or concomitant potassium supplementation, potassium-containing salt substitutes or drugs that increase potassium",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "potassium_meals_split",
+      "text": {
+        "en": "Oral potassium chloride powder is labeled to be diluted in cold water and taken with meals or right after eating. For daily doses of 40 to 100 mEq, the prescribing label splits them into 2 to 5 doses of at most 40 mEq each.",
+        "de": "Orales Kaliumchlorid-Pulver ist laut Fachinformation in kaltem Wasser aufzulösen und zu den Mahlzeiten oder direkt nach dem Essen einzunehmen. Bei Tagesdosen von 40 bis 100 mEq sieht die Fachinformation 2 bis 5 Einzeldosen mit höchstens 40 mEq pro Dosis vor."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Pokonza (potassium chloride)",
+          "setId": "0700c19e-abca-4527-8944-e4440a32e3af",
+          "quote": "Dilute the contents of 1 pouch of POKONZA ® in at least 4 ounces of cold water […] Take with meals or immediately after eating. […] Daily dose range from 40 to 100 mEq. Give in 2 to 5 divided doses: limit doses to 40 mEq per dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

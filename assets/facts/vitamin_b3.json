@@ -1,0 +1,71 @@
+{
+  "title": {
+    "en": "Vitamin B3 (niacin)",
+    "de": "Vitamin B3 (Niacin)"
+  },
+  "facts": [
+    {
+      "id": "vitamin_b3_meal_bedtime",
+      "text": {
+        "en": "Prescription extended-release niacin is labeled to be taken at bedtime after a low-fat snack; avoiding an empty stomach reduces flushing and stomach upset, while alcohol, hot drinks or spicy foods may increase flushing. Compared with immediate-release niacin three times a day, extended-release niacin once daily at bedtime caused 76% fewer flushing events over 8 weeks.",
+        "de": "Verschreibungspflichtiges Retard-Niacin ist laut Fachinformation zur Einnahme abends nach einer fettarmen Kleinigkeit vorgesehen; ein nicht leerer Magen verringert Hitzewallungen und Magenbeschwerden, während Alkohol, heiße Getränke oder scharfe Speisen sie verstärken können. Verglichen mit dreimal täglichem schnellfreisetzendem Niacin führte abendliches Retard-Niacin zu 76 % weniger Hitzewallungen über 8 Wochen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Niacin extended-release",
+          "setId": "249e27ac-e1e7-42dc-84f6-cd32fd1d9dee",
+          "quote": "Niacin Extended-release Tablets, USP should be taken at bedtime, after a low-fat snack […] Flushing, pruritus, and gastrointestinal distress are also greatly reduced by slowly increasing the dose of niacin and avoiding administration on an empty stomach. Concomitant alcoholic, hot drinks or spicy foods may increase the side effects",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "review",
+          "who": {
+            "en": "333 patients across 4 randomized trials",
+            "de": "333 Patientinnen und Patienten aus 4 randomisierten Studien"
+          },
+          "pmid": "21291799",
+          "doi": "10.1016/j.jacl.2009.02.003",
+          "quote": "pools previously unpublished data on flushing and related side effects from four randomized, double-blind studies of niacin ER […] Among 333 patients treated with niacin ER (once daily at bedtime) for 3 to 6 months, 83% reported at least one flushing episode […] In an 8-week comparison of niacin ER once daily at bedtime with immediate-release niacin three times daily at equivalent total daily doses, the total number of flushing events was 76% lower in the niacin ER group.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_b3_lab_tests",
+      "text": {
+        "en": "High-dose niacin may cause false-high results in some fluorometric blood or urine catecholamine tests and false-positive urine glucose results with Benedict's reagent.",
+        "de": "Hochdosiertes Niacin kann bei manchen fluorometrischen Blut- oder Urintests auf Katecholamine falsch hohe Werte und bei Urinzuckertests mit Benedict-Reagenz falsch positive Ergebnisse verursachen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Niacin extended-release",
+          "setId": "249e27ac-e1e7-42dc-84f6-cd32fd1d9dee",
+          "quote": "Niacin may produce false elevations in some fluorometric determinations of plasma or urinary catecholamines. Niacin may also give false-positive reactions with cupric sulfate solution (Benedict’s reagent) in urine glucose tests.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_b3_bile_acid_sequestrants",
+      "text": {
+        "en": "Bile acid sequestrants have a high niacin-binding capacity. The prescribing label specifies taking them at least 4 to 6 hours before extended-release niacin.",
+        "de": "Gallensäurebinder haben eine hohe Bindungskapazität für Niacin. Die Fachinformation sieht vor, sie mindestens 4 bis 6 Stunden vor Retard-Niacin einzunehmen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Niacin extended-release",
+          "setId": "249e27ac-e1e7-42dc-84f6-cd32fd1d9dee",
+          "quote": "Bile acid sequestrants have a high niacin-binding capacity and should be taken at least 4 to 6 hours before niacin extended-release administration.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

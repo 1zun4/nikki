@@ -1,0 +1,107 @@
+{
+  "title": {
+    "en": "Vitamin K",
+    "de": "Vitamin K"
+  },
+  "facts": [
+    {
+      "id": "vitamin_k_fat",
+      "text": {
+        "en": "After 1 mg of vitamin K1, blood levels were 24.3 times lower from spinach without fat and 7.5 times lower from spinach with butter than from a pharmaceutical preparation. With vegetable salads, vitamin K1 absorption rose across 0 to 32 g of soybean oil and was highest at 32 g.",
+        "de": "Nach 1 mg Vitamin K1 lagen die Blutwerte aus Spinat ohne Fett um das 24,3-Fache und aus Spinat mit Butter um das 7,5-Fache niedriger als nach einem Arzneipräparat. Bei Gemüsesalaten stieg die Aufnahme von Vitamin K1 über 0 bis 32 g Sojaöl an und war bei 32 g am höchsten."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 healthy volunteers",
+            "de": "5 gesunde Freiwillige"
+          },
+          "pmid": "8813897",
+          "doi": "10.1079/bjn19960027",
+          "quote": "The experimental group consisted of five healthy volunteers who received phylloquinone after an overnight fast. […] participants consumed 1 mg (2.2 mumol) phylloquinone, either in the form of a pharmaceutical preparation (Konakion), or in the form of spinach + butter, or as spinach without added fat. Circulating phylloquinone levels after spinach with and without butter were substantially lower (7.5- and 24.3-fold respectively) than those after taking the pharmaceutical concentrate.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "12 women",
+            "de": "12 Frauen"
+          },
+          "pmid": "28814399",
+          "doi": "10.3945/ajcn.117.153635",
+          "quote": "Women (n = 12) each consumed 5 vegetable salads with salad dressings containing 0, 2, 4, 8, or 32 g soybean oil. […] Across the entire 0-32-g range, soybean oil was linearly related to the chylomicron AUC and Cmax values for α-carotene, lycopene, phylloquinone, and retinyl palmitate. […] Absorption of all carotenoids and fat-soluble vitamins was highest with 32 g oil (P < 0.002).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Between a meal with 30% and a meal with 45% of energy from fat, phylloquinone absorption from broccoli or romaine lettuce did not differ.",
+            "de": "Zwischen einer Mahlzeit mit 30 % und einer mit 45 % Energie aus Fett unterschied sich die Aufnahme von Phyllochinon aus Brokkoli oder Römersalat nicht."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "8 adults for the tablet, 3 for spinach",
+                "de": "8 Erwachsene für die Tablette, 3 für Spinat"
+              },
+              "pmid": "10356087",
+              "doi": "10.1093/jn/129.6.1201",
+              "quote": "after the consumption of a 500- microgram phylloquinone tablet [27.55 +/- 10.08 nmol/(L. h), n = 8] than after the ingestion of 495 microgram phylloquinone as 150 g of raw spinach [4.79 +/- 1.11 nmol/(L. h), n = 3]. […] There was no difference in phylloquinone absorption from fresh or cooked broccoli or from fresh romaine lettuce consumed with a meal containing 30 or 45% energy as fat.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitamin_k_warfarin",
+      "text": {
+        "en": "Vitamin K acts as a competitive antagonist to the blood thinner warfarin. In a crossover study cited by EFSA, menaquinone-7 (MK-7) was about 2.5 times stronger than phylloquinone at countering the related drug acenocoumarol (130 against 315 µg a day).",
+        "de": "Vitamin K wirkt als kompetitiver Gegenspieler des Blutverdünners Warfarin. In einer von der EFSA angeführten Crossover-Studie wirkte Menachinon-7 (MK-7) etwa 2,5-mal stärker als Phyllochinon gegen das verwandte Acenocoumarol (130 gegenüber 315 µg am Tag)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Jantoven (warfarin)",
+          "setId": "19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+          "quote": "Pharmacodynamic mechanisms for drug interactions with JANTOVEN are synergism (impaired hemostasis, reduced clotting factor synthesis), competitive antagonism (vitamin K), and alteration of the physiologic control loop for vitamin K metabolism",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "report",
+          "name": "EFSA NDA Panel (2017)",
+          "pmid": "32625486",
+          "doi": "10.2903/j.efsa.2017.4780",
+          "quote": "Another cross‐over study in the same paper (n = 12), which used the vitamin K γ‐carboxylation antagonist acenocoumarol with weekly‐increasing oral doses of either phylloquinone or MK‐7 as supplements (0–500 and 0–285 μg/day, respectively, with a wash‐out period of 2 weeks), showed that MK‐7 was about 2.5 times more potent than phylloquinone to counter‐act the effect of acenocoumarol (i.e. 130 vs 315 μg/day, respectively, to obtain a comparable effect).",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_k_forms",
+      "text": {
+        "en": "Phylloquinone and menaquinones (such as MK-7) are both absorbed with dietary fat, and MK-7 is cleared from the blood more slowly than phylloquinone. EFSA notes that human absorption data for menaquinones remain limited.",
+        "de": "Phyllochinon und Menachinone (wie MK-7) werden beide mit Nahrungsfett aufgenommen, und MK-7 wird langsamer aus dem Blut abgebaut als Phyllochinon. Die EFSA vermerkt, dass die menschlichen Aufnahmedaten für Menachinone noch begrenzt sind."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "EFSA NDA Panel (2017)",
+          "pmid": "32625486",
+          "doi": "10.2903/j.efsa.2017.4780",
+          "quote": "Phylloquinone is absorbed in the intestine in the presence of dietary fat. […] The data for absorption of some dietary menaquinones (MK‐4, MK‐7 or MK‐9) in comparison with phylloquinone are also limited. […] The clearance of MK‐7 and MK‐9 from serum/plasma is slower than for phylloquinone.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

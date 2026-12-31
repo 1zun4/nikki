@@ -1,0 +1,68 @@
+{
+  "title": {
+    "en": "Vitamin B6",
+    "de": "Vitamin B6"
+  },
+  "facts": [
+    {
+      "id": "vitamin_b6_bedtime",
+      "text": {
+        "en": "Taking 240 mg of vitamin B6 (pyridoxine hydrochloride) before bed for 5 days increased how much dream content participants recalled without significantly changing dream vividness or sleep quality. A B-complex group reported lower sleep quality and higher tiredness on waking.",
+        "de": "240 mg Vitamin B6 (Pyridoxinhydrochlorid) vor dem Schlafen über 5 Tage erhöhten die erinnerte Traummenge, veränderten Traumintensität oder Schlafqualität aber nicht signifikant. Eine B-Komplex-Gruppe berichtete von schlechterer Schlafqualität und stärkerer Müdigkeit beim Aufwachen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "100 adults",
+            "de": "100 Erwachsene"
+          },
+          "pmid": "29665762",
+          "doi": "10.1177/0031512518770326",
+          "quote": "sample of 100 participants from across Australia. […] ingesting 240 mg vitamin B6 (pyridoxine hydrochloride) before bed for five consecutive days. We also included an exploratory condition involving a B complex preparation containing a range of B vitamins. We found that vitamin B6 significantly increased the amount of dream content participants recalled but did not significantly affect dream vividness, bizarreness, or color, nor did it significantly affect other sleep-related variables. In contrast, participants in the B complex group showed significantly lower self-rated sleep quality and significantly higher tiredness on waking.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "100 mg of pyridoxine taken in the evening did not change night-time melatonin, core body temperature or sleep architecture.",
+            "de": "100 mg Pyridoxin am Abend veränderten weder das nächtliche Melatonin noch die Körperkerntemperatur oder die Schlafarchitektur."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "12 healthy men",
+                "de": "12 gesunde Männer"
+              },
+              "pmid": "12080281",
+              "quote": "Twelve healthy men were given orally pyridoxine (100 mg) or placebo at 1700h. […] Sleep amount and architecture were similar after the two treatments. […] In adult man, the oral administration of 100 mg-pyridoxine during the evening hours has no effect on melatonin secretion nor does it alter CBT or sleep quality.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitamin_b6_bioavailability",
+      "text": {
+        "en": "Vitamin B6 is absorbed in the small intestine by unsaturable passive diffusion. Bioavailability is estimated at about 95% for pyridoxine from supplements compared with about 75% from a mixed diet.",
+        "de": "Vitamin B6 wird im Dünndarm durch nicht sättigbare passive Diffusion aufgenommen. Die Bioverfügbarkeit wird für Pyridoxin aus Präparaten auf etwa 95 % geschätzt, gegenüber etwa 75 % aus einer gemischten Kost."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "EFSA NDA Panel (2016)",
+          "pmid": "40007837",
+          "doi": "10.2903/j.efsa.2016.4485",
+          "quote": "The absorption of the ingested vitamin B6 occurs in the jejunum through unsaturable passive diffusion (Hamm et al., 1979). […] The Panel considers that the bioavailability of vitamin B6 from a mixed diet is around 75%. Bioavailability of PN from supplements is considered to be almost complete and is estimated to be 95%.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

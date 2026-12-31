@@ -1,0 +1,102 @@
+{
+  "title": {
+    "en": "Omega-3",
+    "de": "Omega-3"
+  },
+  "facts": [
+    {
+      "id": "omega_3_fat_form",
+      "text": {
+        "en": "After a 4 g dose of omega-3 ethyl esters, 72-hour EPA plus DHA exposure was 25 times higher and peak levels 11 times higher with a high-fat meal than fasting, against 1.7 times higher for a phospholipid and free fatty acid form. On a low-fat diet, free fatty acid exposure was 4.0 times higher than ethyl esters (2,650.2 against 662.0 nmol·h/mL), against 1.3 times on a high-fat diet.",
+        "de": "Nach einer Dosis von 4 g Omega-3-Ethylestern war die 72-Stunden-Aufnahme von EPA plus DHA mit einer fettreichen Mahlzeit 25-mal und der Höchstwert 11-mal höher als nüchtern, gegenüber dem 1,7-Fachen bei einer Phospholipid- und freien Fettsäureform. Bei fettarmer Kost war die Aufnahme freier Fettsäuren 4,0-mal höher als bei Ethylestern (2.650,2 gegenüber 662,0 nmol·h/mL), gegenüber dem 1,3-Fachen bei fettreicher Kost."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "56 healthy adults",
+            "de": "56 gesunde Erwachsene"
+          },
+          "pmid": "30799231",
+          "doi": "10.1016/j.clinthera.2019.01.017",
+          "quote": "conducted in 56 healthy adults who were randomly assigned to receive a single 4-g dose of OM3-PL/FFA or OM3-EE in the fasted and fed (high-fat meal) states. […] On administration of OM3-EE, the AUC0-72 and Cmax of EPA + DHA were 25- and 11-fold higher, respectively, in the fed versus the fasted state. A much lower increase (1.7-fold) in the AUC0-72 of EPA + DHA was observed on administration of OM3-PL/FFA in the fed versus the fasted state",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "54 overweight adults",
+            "de": "54 übergewichtige Erwachsene"
+          },
+          "pmid": "23312053",
+          "doi": "10.1016/j.jacl.2012.01.002",
+          "quote": "single 4-gram doses of OM-3 FFA and a prescription OM-3 EE […] administered during periods of low-fat and high-fat consumption to 54 overweight adults. […] baseline-adjusted AUC(0-t) for total EPA + DHA during the low-fat period was 4.0-fold greater with OM-3 FFA compared with OM-3 EE (2650.2 vs 662.0 nmol·h/mL, respectively; P < .0001). During the high-fat period, AUC(0-t) for OM-3 FFA was approximately 1.3-fold greater than OM-3 EE (P < .0001).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Over 4 weeks on a low-fat diet, pre-dose fasting EPA plus DHA rose by similar amounts (+735 to +768 nmol/mL) for 4 g of ethyl esters and 2 g or 4 g of free fatty acids despite larger single-dose differences.",
+            "de": "Über 4 Wochen mit fettarmer Kost stiegen die Nüchternwerte von EPA plus DHA vor der Einnahme ähnlich stark an (+735 bis +768 nmol/mL), sowohl bei 4 g Ethylestern als auch bei 2 g oder 4 g freien Fettsäuren, trotz größerer Unterschiede bei Einzeldosen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "15 patients with severe hypertriglyceridemia",
+                "de": "15 Patientinnen und Patienten mit schwerer Hypertriglyceridämie"
+              },
+              "pmid": "32473640",
+              "doi": "10.1186/s12944-020-01295-7",
+              "quote": "15 patients with SHTG and previous AP were instructed to take OM3-CA (2 g or 4 g) and OM3-EE 4 g once daily for 4 weeks, while adhering to a low-fat diet. […] At week 4, mean pre-dose fasting plasma EPA + DHA concentrations increased by similar amounts (+ 735 - + 768 nmol/mL) for each treatment.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omega_3_anticoagulants",
+      "text": {
+        "en": "In a trial of 8,179 patients taking prescription EPA ethyl ester (Vascepa), bleeding occurred in 12% against 10% on placebo (serious bleeding in 3% against 2%), with higher rates alongside aspirin, clopidogrel or warfarin.",
+        "de": "In einer Studie mit 8.179 Personen unter verschreibungspflichtigem EPA-Ethylester (Vascepa) traten Blutungen bei 12 % gegenüber 10 % unter Placebo auf (schwere Blutungen bei 3 % gegenüber 2 %), häufiger zusammen mit Aspirin, Clopidogrel oder Warfarin."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vascepa (icosapent ethyl)",
+          "setId": "9c1a2828-1583-4414-ab22-a60480e8e508",
+          "quote": "In a double-blind, placebo-controlled cardiovascular outcomes trial of 8,179 patients, 482 (12%) patients receiving VASCEPA experienced a bleeding event compared to 404 (10%) patients receiving placebo. Serious bleeding events occurred in 111 (3%) of patients on VASCEPA vs. 85 (2%) of patients receiving placebo. The incidence of bleeding was greater in patients receiving concomitant antithrombotic medications, such as aspirin, clopidogrel, or warfarin.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In healthy volunteers, 4 g of omega-3 carboxylic acids a day did not change warfarin exposure or INR, nor did it alter platelet activation with 81 mg of aspirin.",
+            "de": "Bei gesunden Freiwilligen veränderten 4 g Omega-3-Carbonsäuren am Tag weder Warfarin-Spiegel noch INR und beeinflussten die Blutplättchenaktivierung unter 81 mg Aspirin nicht."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "26 healthy adults for warfarin, 52 for aspirin",
+                "de": "26 gesunde Erwachsene für Warfarin, 52 für Aspirin"
+              },
+              "pmid": "28197979",
+              "doi": "10.1007/s40256-017-0217-4",
+              "quote": "26 participants received warfarin 25 mg on days 1 and 22 and OM3-CA 4 g once daily from day 8 to day 28. In OM-EPA-007 (NCT01486433), 52 participants received simvastatin 40 mg plus ASA 81 mg once daily for 14 days, with or without OM3-CA 4 g. […] OM3-CA did not affect the pharmacokinetics or pharmacodynamics of warfarin or the pharmacodynamic effects of ASA. OM3-CA did not affect platelet function when co-administered with ASA.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

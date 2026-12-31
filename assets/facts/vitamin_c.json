@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Vitamin C",
+    "de": "Vitamin C"
+  },
+  "facts": [
+    {
+      "id": "vitamin_c_dose_limit",
+      "text": {
+        "en": "Bioavailability was complete for a single dose of 200 mg of vitamin C. At single doses of 500 mg and higher, bioavailability declined and the absorbed excess was excreted in urine, with complete plasma saturation at 1,000 mg a day.",
+        "de": "Bei einer Einzeldosis von 200 mg Vitamin C war die Bioverfügbarkeit vollständig. Ab Einzeldosen von 500 mg sank die Bioverfügbarkeit und der aufgenommene Überschuss wurde im Urin ausgeschieden, mit vollständiger Plasmasättigung bei 1.000 mg am Tag."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "7 healthy volunteers",
+            "de": "7 gesunde Freiwillige"
+          },
+          "pmid": "8623000",
+          "doi": "10.1073/pnas.93.8.3704",
+          "quote": "Seven healthy volunteers were hospitalized for 4-6 months […] complete plasma saturation occurred at 1000 mg daily. […] Bioavailability was complete for 200 mg of vitamin C as a single dose. […] At single doses of 500 mg and higher, bioavailability declined and the absorbed amount was excreted.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

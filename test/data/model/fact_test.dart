@@ -267,11 +267,22 @@ void _expectOnlyKeys(
 }
 
 const _words = {
+  'one': 1,
   'two': 2,
   'three': 3,
   'four': 4,
   'five': 5,
+  'six': 6,
+  'seven': 7,
   'eight': 8,
+  'nine': 9,
+  'ten': 10,
+  'twelve': 12,
+  'sixteen': 16,
+  'nineteen': 19,
+  'twenty-one': 21,
+  'twenty-five': 25,
+  'fifty': 50,
   'sixty-two': 62,
 };
 
@@ -281,6 +292,8 @@ List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
     .replaceAllMapped(RegExp('\\b(${_words.keys.join('|')})\\b'),
         (match) => '${_words[match[0]]}')
+    .replaceAll('·', '.')
+    .replaceAll('₂', '2')
     .replaceAll('₃', '3'));
 
 /// @agent claude-opus-5-6

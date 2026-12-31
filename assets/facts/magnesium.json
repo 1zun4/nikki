@@ -1,0 +1,101 @@
+{
+  "title": {
+    "en": "Magnesium",
+    "de": "Magnesium"
+  },
+  "facts": [
+    {
+      "id": "magnesium_split_doses",
+      "text": {
+        "en": "From 126 mg of magnesium in mineral water, 7 smaller servings spread across the day gave 50.7% absorption and 47.5% retention against 32.4% and 29.0% when taken in 2 larger servings.",
+        "de": "Aus 126 mg Magnesium in Mineralwasser führten 7 kleinere Portionen über den Tag zu 50,7 % Aufnahme und 47,5 % Einbehalt gegenüber 32,4 % und 29,0 % in 2 größeren Portionen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "12 healthy men",
+            "de": "12 gesunde Männer"
+          },
+          "pmid": "21473800",
+          "doi": "10.1017/S0007114511001139",
+          "quote": "comparing the same nutritional Mg amount (126 mg). Using a 2 d cross-over design, twelve healthy men were asked to drink 1·5 litres Mg-rich mineral water either as 2 × 750 ml or 7 × 212 ml throughout the day. […] Higher Mg absorption (50·7 (SD 12·7) v. 32·4 (SD 8·1) %; P = 0·0007) and retention (47·5 (SD 12·9) v. 29·0 (SD 7·5) %; P = 0·0008) from Mg-rich mineral water were observed when it was consumed in seven servings compared with larger servings.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "magnesium_meal",
+      "text": {
+        "en": "From magnesium-rich mineral water (110 mg/L), absorption was 52.3% and retention 41.5% with a meal against 45.7% and 37.4% when drunk alone.",
+        "de": "Aus magnesiumreichem Mineralwasser (110 mg/L) lagen die Aufnahme bei 52,3 % und der Einbehalt bei 41,5 % zu einer Mahlzeit gegenüber 45,7 % und 37,4 % allein getrunken."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 healthy women",
+            "de": "10 gesunde Frauen"
+          },
+          "pmid": "11756061",
+          "doi": "10.1093/ajcn/75.1.65",
+          "quote": "magnesium bioavailability from magnesium-rich (110 mg/L) mineral water […] Magnesium bioavailability was measured in 10 healthy women with the use of a crossover design. […] magnesium absorption from mineral water consumed alone was 45.7 +/- 4.6% (range: 40.2-55.5%) and was significantly greater (P = 0.0001) when it was consumed with a meal (52.3 +/- 3.9%; 46.2-60.2%) […] Magnesium retention also was significantly greater (P = 0.0004) when mineral water was consumed with a meal (41.5 +/- 4.2%; 35.2-50.6%) than when consumed alone (37.4 +/- 4.0%; 33.1-47.0%)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "With meals high in oxalate, apparent magnesium absorption was lower from a meal with 300 g of spinach (26.7%) than from a meal with 300 g of low-oxalate kale (36.5%).",
+            "de": "Bei oxalatreichen Mahlzeiten war die scheinbare Magnesiumaufnahme aus einer Mahlzeit mit 300 g Spinat (26,7 %) niedriger als aus einer mit 300 g oxalatarmem Grünkohl (36,5 %)."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "9 healthy adults",
+                "de": "9 gesunde Erwachsene"
+              },
+              "pmid": "15035687",
+              "doi": "10.1079/BJN20031081",
+              "quote": "Nine healthy adults participated in the study. The test meals were based on 100 g phytate-free white bread, served with 300 g spinach (6.6 mmol oxalate; 0.7 mmol (25)Mg label added, 5.0 mmol total Mg) or 300 g kale (0.1 mmol oxalate; 1.2 mmol (26)Mg label added, 4.8 mmol total Mg). […] apparent Mg absorption was significantly lower from the meal served with spinach (26.7 (sd 10.4) %) than the meal served with kale (36.5 (sd 11.8) %) (P=0.01).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnesium_antibiotics",
+      "text": {
+        "en": "An aluminum-magnesium antacid cut exposure to the fluoroquinolone antibiotic gatifloxacin by 64% when taken together, by 42% 2 hours before and by 18% 2 hours after, but had no effect 4 hours after. Magnesium-containing antacids also impair absorption of tetracycline antibiotics.",
+        "de": "Ein Aluminium-Magnesium-Antazidum senkte die Aufnahme des Fluorchinolon-Antibiotikums Gatifloxacin bei gemeinsamer Einnahme um 64 %, um 42 % 2 Stunden vorher und um 18 % 2 Stunden danach, hatte 4 Stunden danach aber keinen Effekt. Magnesiumhaltige Antazida verringern auch die Aufnahme von Tetrazyklin-Antibiotika."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "24 healthy volunteers",
+            "de": "24 gesunde Freiwillige"
+          },
+          "pmid": "10223915",
+          "doi": "10.1128/AAC.43.5.1067",
+          "quote": "influence of the antacid aluminum magnesium hydroxide (20 ml of Maalox 70) on the bioavailability of gatifloxacin in 24 healthy volunteers were assessed. […] AUC0-infinity was significantly reduced from 33.5 +/- 5.9 to 19.4 +/- 6.9 microgram. h/ml (by 42%) or even to 11.9 +/- 3.3 microgram. h/ml (by 64%) (P < 0. 01). If aluminum magnesium hydroxide was given 2 h after gatifloxacin (treatment E), there was no significant reduction of concentration in serum but AUC0-infinity was significantly reduced from 31.4 +/- 3.4 to 25.9 +/- 5.3 microgram. h/ml (18%) (P < 0.01). Aluminum magnesium hydroxide given 4 h after gatifloxacin (treatment F) showed no influence on the gatifloxacin pharmacokinetics.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Acticlate (doxycycline)",
+          "setId": "5e96d473-63dd-4446-88cf-eef2cd3339f0",
+          "quote": "Absorption of tetracyclines, including ACTICLATE and ACTICLATE CAP is impaired by antacids containing aluminum, calcium, or magnesium, bismuth subsalicylate, and iron-containing preparations.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

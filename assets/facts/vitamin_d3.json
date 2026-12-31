@@ -109,6 +109,23 @@
           ]
         }
       ]
+    },
+    {
+      "id": "vitamin_d3_units",
+      "text": {
+        "en": "1 IU of vitamin D equals 0.025 µg, and 1 µg equals 40 IU. The same conversion applies to vitamin D2 (ergocalciferol) and vitamin D3 (cholecalciferol).",
+        "de": "1 IE Vitamin D entspricht 0,025 µg, und 1 µg entspricht 40 IE. Dieselbe Umrechnung gilt für Vitamin D2 (Ergocalciferol) und Vitamin D3 (Cholecalciferol)."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2019)",
+          "url": "https://www.fda.gov/media/129863/download",
+          "quote": "One IU of vitamin D has been previously defined as the activity of 0.025 mcg of cholecalciferol (Vitamin D3) in bioassays with rats and chicks (Ref. 9): 1 mcg cholecalciferol = 40 IU vitamin D […] The two major forms of vitamin D, vitamin D2 (ergocalciferol) and vitamin D3 (cholecalciferol), have been reported to exhibit identical responses in the body (Ref. 9), so for the purpose of converting from IU to mcg, we consider them to be bioequivalent.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

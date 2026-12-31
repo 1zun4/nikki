@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Folate and folic acid",
+    "de": "Folat und Folsäure"
+  },
+  "facts": [
+    {
+      "id": "folate_food_and_dfe",
+      "text": {
+        "en": "Folic acid is about 85% bioavailable compared with about 50% for natural food folate, a factor of 1.7. Under US labeling definitions, 1 µg DFE equals 1 µg of food folate, 0.6 µg of folic acid with food, or 0.5 µg of folic acid on an empty stomach.",
+        "de": "Folsäure hat eine Bioverfügbarkeit von etwa 85 % gegenüber etwa 50 % bei natürlichem Nahrungsfolat, ein Faktor von 1,7. Nach den US-Kennzeichnungsdefinitionen entspricht 1 µg DFE 1 µg Nahrungsfolat, 0,6 µg Folsäure mit Essen oder 0,5 µg Folsäure auf nüchternen Magen."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2019)",
+          "url": "https://www.fda.gov/media/129863/download",
+          "quote": "Because folic acid is 85 percent bioavailable, but naturally occurring folate is only about 50 percent bioavailable, folic acid is 1.7 (85 ÷ 50) times more bioavailable.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "report",
+          "name": "FDA (2016, 81 FR 33742)",
+          "url": "https://www.federalregister.gov/documents/2016/05/27/2016-11867/food-labeling-revision-of-the-nutrition-and-supplement-facts-labels",
+          "quote": "The IOM defined DFE as follows: 1 mcg DFE = 1 mcg food folate; 1 mcg DFE = 0.6 mcg folic acid from fortified foods or dietary supplements consumed with foods; 1 mcg DFE = 0.5 mcg folic acid from dietary supplements taken on an empty stomach.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
