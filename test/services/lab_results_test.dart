@@ -27,13 +27,17 @@ import '../diary.dart';
 import '../fixtures.dart';
 import 'import/mona_backups.dart';
 
-BloodTest _test(int id, int day, {String? estradiol}) => BloodTest(
+BloodTest _test(int id, int day, {String? estradiol, String? testosterone}) =>
+    BloodTest(
       id: id,
       dateTime: DateTime.utc(2026, 3, day, 8),
       timeZone: 'Europe/Berlin',
       estradiolLevels: estradiol == null
           ? null
           : UnitValue(Decimal.parse(estradiol), EstradiolUnit.pg_mL),
+      testosteroneLevels: testosterone == null
+          ? null
+          : UnitValue(Decimal.parse(testosterone), TestosteroneUnit.ng_dL),
     );
 
 LabResult _result(
@@ -233,6 +237,36 @@ void main() {
           Hormone.estradiol, EstradiolUnit.pg_mL, TestosteroneUnit.ng_dL),
       hasLength(1),
     );
+  });
+
+  test("each of Mona's two values counts once, with or without the other",
+      () async {
+    final tests = [
+      _test(1, 1, estradiol: '100', testosterone: '20'),
+      _test(2, 2, estradiol: '110'),
+      _test(3, 3, testosterone: '30'),
+      _test(4, 4),
+    ];
+    for (final test in tests) {
+      await bloodTests.add(test, labResults: [_result('Estradiol', '999')]);
+    }
+    List<String> levels(Hormone hormone) => [
+          for (final entry in bloodTests.levelEntries(
+              hormone, EstradiolUnit.pg_mL, TestosteroneUnit.ng_dL))
+            '${entry.value.value}',
+        ];
+    void expectAll() {
+      expect(bloodTests.bloodTestsSortedDesc, tests.reversed);
+      expect(levels(Hormone.estradiol), ['110', '100']);
+      expect(levels(Hormone.testosterone), ['30', '20']);
+      expect(bloodTests.labEntriesSortedDesc['estradiol'], hasLength(4));
+    }
+
+    expectAll();
+    final backup = await (await backups.writeBackup('backup')).readAsBytes();
+    await backups.restore(BackupService.restorable(backup));
+    await bloodTests.fetchBloodTests();
+    expectAll();
   });
 
   test('a backup brings values and report back', () async {
