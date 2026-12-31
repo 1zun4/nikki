@@ -76,7 +76,7 @@ class BodyOverviewSection extends StatelessWidget {
         ],
         if (report.latestScaleDay != null) ...[
           ScaleValues(
-            report: report,
+            days: report.days,
             unit: weightUnit,
             locale: locale,
             onTap: () => Navigator.of(context).push(

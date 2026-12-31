@@ -19,6 +19,7 @@ import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
@@ -80,6 +81,7 @@ void main() {
   late Database db;
   late PreferencesService prefs;
   late MeasurementProvider measurements;
+  late MealProvider meals;
   late FactProvider facts;
 
   setUpAll(() async {
@@ -94,6 +96,8 @@ void main() {
       prefs = await PreferencesService.init();
       measurements = MeasurementProvider(repository: db.measurementRepository);
       await measurements.fetchMeasurements();
+      meals = MealProvider(repository: db.mealRepository);
+      await meals.fetchMeals();
       facts = FactProvider();
       while (facts.isLoading) {
         await Future<void>.delayed(const Duration(milliseconds: 5));
@@ -123,6 +127,8 @@ void main() {
           ChangeNotifierProvider<PreferencesService>.value(value: prefs),
           ChangeNotifierProvider<MeasurementProvider>.value(
               value: measurements),
+          ChangeNotifierProvider<MealProvider>.value(value: meals),
+          ChangeNotifierProvider(create: (_) => TodayProvider()),
           ChangeNotifierProvider<FactProvider>.value(value: facts),
           ChangeNotifierProvider(
               create: (_) =>

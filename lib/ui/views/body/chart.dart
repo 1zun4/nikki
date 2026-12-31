@@ -524,3 +524,59 @@ bool _isAligned(double value, double minY, double interval) {
   final steps = (value - minY) / interval;
   return (steps - steps.round()).abs() < 1e-3;
 }
+
+/// @agent claude-opus-5-6
+class DatedChart extends StatelessWidget {
+  final List<BodyChartSeries> series;
+  final Date origin;
+  final String locale;
+
+  const DatedChart({
+    super.key,
+    required this.series,
+    required this.origin,
+    required this.locale,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Date dateOf(FlSpot spot) => origin.add(Duration(days: spot.x.round()));
+    String valueOf(BodyChartSeries s, FlSpot spot) =>
+        '${formatDecimal(spot.y, locale, decimals: s.decimals)} ${s.unit}'
+            .trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (series.length >= 2) ...[
+          BodyChartLegend(
+            items: [
+              for (final s in series)
+                (label: s.label, color: s.color, style: s.style),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+        SizedBox(
+          height: 230,
+          child: BodyLineChart(
+            series: series,
+            origin: origin,
+            locale: locale,
+            semanticsLabel: [
+              for (final s in series)
+                if (s.spots.isNotEmpty)
+                  chartSummaryText(
+                    title: s.label,
+                    start: dateOf(s.spots.first),
+                    end: dateOf(s.spots.last),
+                    firstValue: valueOf(s, s.spots.first),
+                    lastValue: valueOf(s, s.spots.last),
+                    locale: locale,
+                  ),
+            ].join('\n'),
+          ),
+        ),
+      ],
+    );
+  }
+}
