@@ -1053,6 +1053,8 @@
   "labAllMarkers": "Alle",
   "labOwnField": "Estradiol und Testosteron haben im Bluttest eigene Felder.",
   "labValue": "Wert",
+  "labThousands": "Schreib die Zahl ohne Tausendertrennzeichen und mit „{{separator}}“ vor den Nachkommastellen.",
+  "labOnlyNumber": "Nur die Zahl, mit höchstens 15 Ziffern. Die Einheit hat ein eigenes Feld.",
   "labUnit": "Einheit",
   "labOtherUnit": "Andere Einheit",
   "labUnitHint": "Wie auf dem Befund. Nikki rechnet sie nicht um.",

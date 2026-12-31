@@ -8,6 +8,8 @@ const _noBreak = '\u00A0';
 
 final _notInName = RegExp(r'[^\p{L}\p{N}]', unicode: true);
 final _beside = RegExp('17(beta|β|b)|e2|gesamt|total');
+final _oneSeparator = RegExp(r'^\s*[1-9]\d{0,2}([.,])\d{3}\s*$');
+final _severalSeparators = RegExp(r'^\s*\d+[.,](\d+[.,])+\d+\s*$');
 
 /// @agent claude-opus-5-6
 extension LabMarkerL10n on LabMarker {
@@ -106,6 +108,19 @@ extension LabResultL10n on LabResult {
 
   String get localizedValue =>
       [localizedNumberWithBound, if (unit.isNotEmpty) unit].join(_noBreak);
+}
+
+/// @agent claude-opus-5-6
+String? labValueError(String typed) {
+  if (typed.trim().isEmpty) return null;
+  final separator = _oneSeparator.firstMatch(typed)?[1];
+  final isUnclear = separator != null &&
+      const {'.', ','}.contains(decimalSeparator) &&
+      separator != decimalSeparator;
+  if (isUnclear || _severalSeparators.hasMatch(typed)) {
+    return t.labThousands(separator: decimalSeparator);
+  }
+  return LabResult.valueFrom(typed) == null ? t.labOnlyNumber : null;
 }
 
 /// @agent claude-opus-5-6

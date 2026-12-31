@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/lab_marker.dart';
 import 'package:mona/data/model/lab_result.dart';
+import 'package:mona/i18n/helpers/half_life_l10n.dart';
 import 'package:mona/i18n/helpers/lab_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 
@@ -29,8 +30,46 @@ void main() {
     expect(LabResult.valueFrom('5,0'), '5.0');
     expect(LabResult.valueFrom(' 0.60 '), '0.60');
     expect(LabResult.valueFrom('0'), '0');
+    expect(LabResult.valueFrom('0.000000010'), '0.000000010');
+    expect(LabResult.valueFrom('٢٫٥٠'), '2.50');
+    expect(LabResult.valueFrom('۱۸'), '18');
+    expect(LabResult.valueFrom('9' * 15), '9' * 15);
+    expect(LabResult.valueFrom('9' * 16), isNull);
+    expect(LabResult.valueFrom('1.${'0' * 15}'), isNull);
     for (final typed in ['', '-1', '1.234,5', '5,', ',5', '<5', '1e3', 'x']) {
       expect(LabResult.valueFrom(typed), isNull, reason: typed);
+    }
+  });
+
+  test('a shown value can be typed again in every language', () {
+    for (final locale in AppLocale.values) {
+      LocaleSettings.setLocaleSync(locale);
+      for (final value in ['0.60', '1.234', '1234.5', '1234', '0']) {
+        final shown = _result(value: value).localizedNumber;
+        expect(labValueError(shown), isNull, reason: '$locale $shown');
+        expect(LabResult.valueFrom(shown), value, reason: '$locale $shown');
+      }
+    }
+  });
+
+  test('a number that could mean two things is not taken', () {
+    for (final (language, unclear, clear) in [
+      ('en', ['1,234', '1,234.5', '1,234,567'], ['1.234', '0,123', '12,5']),
+      ('de', ['1.234', '1.234,5', '1.234.567'], ['1,234', '0.123', '12.5']),
+    ]) {
+      LocaleSettings.setLocaleRawSync(language);
+      for (final typed in unclear) {
+        expect(
+            labValueError(typed), t.labThousands(separator: decimalSeparator),
+            reason: '$language $typed');
+      }
+      for (final typed in clear) {
+        expect(labValueError(typed), isNull, reason: '$language $typed');
+      }
+      for (final typed in ['10 mg/dL', '1e3', '-5', '12-15', '9' * 16]) {
+        expect(labValueError(typed), t.labOnlyNumber, reason: typed);
+      }
+      expect(labValueError(' '), isNull);
     }
   });
 
@@ -143,6 +182,7 @@ void main() {
     expect(LabResult.fromMap(row).toMap(), {...row}..remove('position'));
     for (final broken in [
       {'value': 'five'},
+      {'value': '9' * 16},
       {'bound': 'around'},
       {'marker': ' '},
     ]) {

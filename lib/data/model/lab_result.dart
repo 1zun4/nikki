@@ -3,7 +3,9 @@ import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/lab_marker.dart';
 import 'package:mona/util/ids.dart';
 
-final _number = RegExp(r'^\d+(\.\d+)?$');
+final _number = RegExp(r'^(?=(\.?\d){1,15}$)\d+(\.\d+)?$');
+final _arabicDigit = RegExp('[٠-٩۰-۹]');
+final _decimalSeparator = RegExp('[,٫]');
 final _spaces = RegExp(r'\s+');
 final _slash = RegExp(r'\s*/\s*');
 final _litre = RegExp(r'(^|/|\s)([dcmµnpf]?)l(?![a-zA-Zµ])');
@@ -59,7 +61,10 @@ class LabResult {
   }
 
   static String? valueFrom(String typed) {
-    final number = typed.trim().replaceAll(',', '.');
+    final number = typed
+        .trim()
+        .replaceAllMapped(_arabicDigit, (it) => '${it[0]!.codeUnitAt(0) & 0xF}')
+        .replaceAll(_decimalSeparator, '.');
     return _number.hasMatch(number) ? number : null;
   }
 

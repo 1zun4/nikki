@@ -1050,6 +1050,8 @@
   "labAllMarkers": "All",
   "labOwnField": "Estradiol and testosterone have fields of their own in the blood test.",
   "labValue": "Value",
+  "labThousands": "Write the number without a thousands separator, and “{{separator}}” before the decimals.",
+  "labOnlyNumber": "Only the number, with at most 15 digits. The unit has its own field.",
   "labUnit": "Unit",
   "labOtherUnit": "Another unit",
   "labUnitHint": "As on the report. Nikki does not convert it.",

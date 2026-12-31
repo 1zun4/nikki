@@ -4170,6 +4170,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Value'
   String get labValue => 'Value';
 
+  /// en: 'Write the number without a thousands separator, and “{separator}” before the decimals.'
+  String labThousands({required Object separator}) =>
+      'Write the number without a thousands separator, and “${separator}” before the decimals.';
+
+  /// en: 'Only the number, with at most 15 digits. The unit has its own field.'
+  String get labOnlyNumber =>
+      'Only the number, with at most 15 digits. The unit has its own field.';
+
   /// en: 'Unit'
   String get labUnit => 'Unit';
 
@@ -6293,6 +6301,10 @@ extension on Translations {
           'labOwnField' =>
             'Estradiol and testosterone have fields of their own in the blood test.',
           'labValue' => 'Value',
+          'labThousands' => ({required Object separator}) =>
+              'Write the number without a thousands separator, and “${separator}” before the decimals.',
+          'labOnlyNumber' =>
+            'Only the number, with at most 15 digits. The unit has its own field.',
           'labUnit' => 'Unit',
           'labOtherUnit' => 'Another unit',
           'labUnitHint' => 'As on the report. Nikki does not convert it.',

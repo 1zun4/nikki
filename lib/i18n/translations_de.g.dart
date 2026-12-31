@@ -2879,6 +2879,12 @@ class TranslationsDe extends Translations
   @override
   String get labValue => 'Wert';
   @override
+  String labThousands({required Object separator}) =>
+      'Schreib die Zahl ohne Tausendertrennzeichen und mit „${separator}“ vor den Nachkommastellen.';
+  @override
+  String get labOnlyNumber =>
+      'Nur die Zahl, mit höchstens 15 Ziffern. Die Einheit hat ein eigenes Feld.';
+  @override
   String get labUnit => 'Einheit';
   @override
   String get labOtherUnit => 'Andere Einheit';
@@ -4947,6 +4953,10 @@ extension on TranslationsDe {
           'labOwnField' =>
             'Estradiol und Testosteron haben im Bluttest eigene Felder.',
           'labValue' => 'Wert',
+          'labThousands' => ({required Object separator}) =>
+              'Schreib die Zahl ohne Tausendertrennzeichen und mit „${separator}“ vor den Nachkommastellen.',
+          'labOnlyNumber' =>
+            'Nur die Zahl, mit höchstens 15 Ziffern. Die Einheit hat ein eigenes Feld.',
           'labUnit' => 'Einheit',
           'labOtherUnit' => 'Andere Einheit',
           'labUnitHint' => 'Wie auf dem Befund. Nikki rechnet sie nicht um.',

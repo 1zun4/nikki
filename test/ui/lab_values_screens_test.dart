@@ -345,7 +345,7 @@ void main() {
       await show(tester, const LabResultPage(marker: 'crp'));
       expect(await canSave(), isFalse);
       await type(tester, 'labValue', '1.234,5');
-      expect(find.text(t.mustBePositiveNumber), findsOneWidget);
+      expect(find.text(t.labThousands(separator: '.')), findsOneWidget);
       expect(await canSave(), isFalse);
       await type(tester, 'labValue', '5');
       await type(tester, 'labUnit', ' ');
@@ -357,6 +357,51 @@ void main() {
       await show(tester, const LabResultPage(marker: 'INR'));
       await type(tester, 'labValue', '1,1');
       expect(await canSave(), isTrue);
+    });
+  });
+
+  testWidgets('a pasted value keeps its sign and is never put together',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await show(tester, NewBloodTestPage());
+      await addMarker(tester, 'crp', '< 0.60');
+      await addMarker(tester, 'psa', '>100');
+      expect(find.text('<\u00A00.60\u00A0mg/L'), findsOneWidget);
+      expect(find.text('>\u00A0100\u00A0ng/mL'), findsOneWidget);
+
+      await addMarker(tester, 'egfr', '90 mL/min/1.73 m²');
+      expect(find.byType(LabResultPage), findsOneWidget);
+      expect(find.text(t.labOnlyNumber), findsOneWidget);
+      await type(tester, 'labValue', '90');
+      await tapKey(tester, 'saveLabResult');
+      expect(find.text('90\u00A0mL/min/1.73 m²'), findsOneWidget);
+    });
+  });
+
+  testWidgets('values of any size are drawn', (tester) async {
+    sized(tester, const Size(320, 3200));
+    await run(() async {
+      for (final values in [
+        ['9' * 15],
+        ['9' * 15, '1'],
+        ['0.${'0' * 13}1'],
+        ['0'],
+      ]) {
+        await tester.runAsync(() => db.delete('blood_tests'));
+        for (final (index, value) in values.indexed) {
+          await addTest(tester, index, DateTime(2026, 6, index + 1, 9),
+              [_result(index + 1, 'crp', value, 'mg/L')]);
+        }
+        await show(tester, const LabMarkerPage('crp'));
+        expect(tester.takeException(), isNull);
+        final chart = chartOf(tester);
+        expect(chart.lineBarsData.single.spots.map((it) => it.y),
+            values.map(double.parse));
+        for (final spot in chart.lineBarsData.single.spots) {
+          expect(spot.y, inInclusiveRange(chart.minY, chart.maxY));
+        }
+      }
     });
   });
 

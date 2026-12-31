@@ -6,8 +6,9 @@ import 'package:mona/i18n/helpers/lab_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
-import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/validators.dart';
+
+final _typedBound = RegExp(r'^\s*([<>])');
 
 /// @agent claude-opus-5-6
 class LabResultPage extends StatefulWidget {
@@ -51,10 +52,16 @@ class _LabResultPageState extends State<LabResultPage> {
 
   String get _unit => _chosenUnit ?? _typedUnit.text.trim();
 
-  String? get _valueError =>
-      _value.text.trim().isEmpty || LabResult.valueFrom(_value.text) != null
-          ? null
-          : t.mustBePositiveNumber;
+  String? get _valueError => labValueError(_value.text);
+
+  bool get _hasValue => _value.text.trim().isNotEmpty && _valueError == null;
+
+  void _takeBoundFromValue() => setState(() {
+        final match = _typedBound.firstMatch(_value.text);
+        if (match == null) return;
+        _bound = LabBound.values.firstWhere((it) => it.symbol == match[1]);
+        _value.text = _value.text.substring(match.end).trimLeft();
+      });
 
   String? get _unitError => _known == null ? null : requiredString(_unit);
 
@@ -74,9 +81,8 @@ class _LabResultPageState extends State<LabResultPage> {
 
   @override
   Widget build(BuildContext context) => ModelForm(
-        title: _known?.localizedName ?? widget.marker,
-        isFormValid:
-            LabResult.valueFrom(_value.text) != null && _unitError == null,
+        title: _known?.shortName ?? widget.marker,
+        isFormValid: _hasValue && _unitError == null,
         saveChanges: _done,
         submitButtonLabel: t.labDone,
         submitButtonKey: const ValueKey('saveLabResult'),
@@ -104,10 +110,9 @@ class _LabResultPageState extends State<LabResultPage> {
                   fieldKey: const ValueKey('labValue'),
                   controller: _value,
                   label: t.labValue,
-                  onChanged: () => setState(() {}),
+                  onChanged: _takeBoundFromValue,
                   inputType:
                       const TextInputType.numberWithOptions(decimal: true),
-                  regexFormatter: RegexPatterns.floatNumber,
                   errorText: _valueError,
                 ),
               ),
