@@ -49,6 +49,8 @@ extension on PatrolIntegrationTester {
     await this('Injection').last.tap();
     await type('newScheduleAmount', '1');
     await tapKey('newScheduleNext');
+    await tapKey('addNotificationTile');
+    await this('OK').last.tap();
     await tapKey('newScheduleSave');
     await this(ListTile).containing('Daily shot').waitUntilVisible();
     await leavePage();
