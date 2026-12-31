@@ -62,13 +62,11 @@ class ScaleValues extends StatelessWidget {
       ),
       (Symbols.skeleton_rounded, t.bodyBone, (day) => mass(day.boneKg)),
     ];
-    final onTap = this.onTap;
 
     return M3ESegmentedColumn(
       padding: EdgeInsets.zero,
       margin: const EdgeInsets.symmetric(vertical: 8),
       color: theme.colorScheme.surface,
-      onTap: onTap == null ? null : (_) => onTap(),
       children: [
         for (final (icon, label, value) in values)
           if (days.lastWhereOrNull((day) => value(day) != null) case final day?)
@@ -79,6 +77,7 @@ class ScaleValues extends StatelessWidget {
                   ? null
                   : day.date.format(DateFormat.yMMMd(locale)),
               trailing: Text(value(day)!, style: theme.textTheme.titleMedium),
+              onTap: onTap,
             ),
       ],
     );

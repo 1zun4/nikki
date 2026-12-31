@@ -43,22 +43,27 @@ class BodyOverviewSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (report.trend != null)
-          M3ESegmentedColumn(
-            padding: const EdgeInsets.only(top: 16),
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            color: colorScheme.surface,
-            onTap: (_) => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const WeightChartPage(),
+          MergeSemantics(
+            child: Semantics(
+              button: true,
+              child: M3ESegmentedColumn(
+                padding: const EdgeInsets.only(top: 16),
+                margin: const EdgeInsets.symmetric(vertical: 8),
+                color: colorScheme.surface,
+                onTap: (_) => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const WeightChartPage(),
+                  ),
+                ),
+                children: [
+                  _WeightGraphTile(
+                    report: report,
+                    unit: weightUnit,
+                    locale: locale,
+                  ),
+                ],
               ),
             ),
-            children: [
-              _WeightGraphTile(
-                report: report,
-                unit: weightUnit,
-                locale: locale,
-              ),
-            ],
           ),
         if (report.goalProgress case final gp?)
           _GoalProgressCard(progress: gp, unit: weightUnit, locale: locale),
