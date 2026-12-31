@@ -137,14 +137,26 @@ void main() {
     expect(contents().single.path, photos.fileOf(aPhoto(1, 3))!.path);
   });
 
-  test('a picture left behind by the camera goes when Nikki opens', () async {
+  test('what the last run left in the cache goes when Nikki opens', () async {
     final cache = (await getTemporaryDirectory()).path;
-    final left = File('$cache/CAP123.jpg')..writeAsBytesSync(plainJpeg);
-    final other = File('$cache/other.jpg')..writeAsBytesSync(plainJpeg);
+    File left(String path) => File('$cache/$path')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(plainJpeg);
+    final photos = [
+      left('CAP123.jpg'),
+      left('0b1c2d3e-4f50-3a6b-8c7d-9e0f1a2b3c4d/IMG_Sam.jpg'),
+      left('0b1c2d3e-4f50-3a6b-8c7d-9e0f1a2b3c4d5678.jpg'),
+      left('picked_backup'),
+      left('backup_backup/nikki_backup.zip'),
+      left('backup_daily/nikki_daily.zip'),
+      left('backup_restored/1.jpg'),
+      left('share_plus/nikki_backup.zip'),
+    ];
+    final other = left('nikki-update.apk');
 
-    await PhotoProvider(db: db).fetchPhotos();
+    await FileStore.deleteCopies();
 
-    expect(left.existsSync(), isFalse);
+    expect(photos.where((it) => it.existsSync()), isEmpty);
     expect(other.existsSync(), isTrue);
   });
 

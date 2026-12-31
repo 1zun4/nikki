@@ -106,6 +106,23 @@ class FileStore {
     if (isWithin(cache, path) && file.existsSync()) await file.delete();
   }
 
+  static final _copies = RegExp(r'^(CAP.*\.jpg$|picked_backup$|share_plus$'
+      r'|backup_(backup|daily|restored)$'
+      r'|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})');
+
+  static Future<void> deleteCopies() async {
+    final cache = await getTemporaryDirectory();
+    try {
+      for (final left in cache.listSync()) {
+        if (_copies.hasMatch(basename(left.path))) {
+          left.deleteSync(recursive: true);
+        }
+      }
+    } on FileSystemException {
+      return;
+    }
+  }
+
   Future<void> hashFiles() async {
     for (final file in await files()) {
       final path = on(file).path;

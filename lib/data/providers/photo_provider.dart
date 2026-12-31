@@ -7,8 +7,6 @@ import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/file_store.dart';
 import 'package:mona/services/repository.dart';
-import 'package:path/path.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 /// @agent claude-opus-5-6
@@ -56,16 +54,8 @@ class PhotoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<FileStore> _store() async {
-    if (_fileStore case final store?) return store;
-    final store = _fileStore = await FileStore.open(await _repository.database);
-    final cache = await getTemporaryDirectory();
-    for (final file in cache.listSync().whereType<File>()) {
-      final name = basename(file.path);
-      if (name.startsWith('CAP') && name.endsWith('.jpg')) file.deleteSync();
-    }
-    return store;
-  }
+  Future<FileStore> _store() async =>
+      _fileStore ??= await FileStore.open(await _repository.database);
 
   Future<bool> add(Photo photo, {required String path}) async {
     final file = await (await _store()).add(
