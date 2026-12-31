@@ -270,7 +270,6 @@ void main() {
         'bicalutamide': (139.2, 139.2, 'oral'),
         'bremelanotide': (2.7, 2.7, 'injection'),
         'cagrilintide': (159, 195, 'injection'),
-        'cagrisema': (159, 195, 'injection'),
         'ciprofloxacin': (4, 4, 'oral'),
         'cjc-1295 dac': (139.2, 194.4, 'injection'),
         'cyproterone acetate': (54, 54, 'oral'),

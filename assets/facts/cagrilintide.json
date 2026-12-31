@@ -7,8 +7,7 @@
     {
       "id": "cagrilintide_half_life",
       "compounds": [
-        "cagrilintide",
-        "cagrisema"
+        "cagrilintide"
       ],
       "aspect": "halfLife",
       "halfLife": {
