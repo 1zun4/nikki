@@ -1424,38 +1424,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'All facts on {name}'
   String allFactsOn({required Object name}) => 'All facts on ${name}';
 
+  /// en: 'All facts on its ingredients'
+  String get allFactsOnIngredients => 'All facts on its ingredients';
+
   /// en: 'µg'
   String get unitMicrogram => 'µg';
 
   /// en: 'IU'
   String get unitIu => 'IU';
-
-  /// en: 'pieces'
-  String get unitPieces => 'pieces';
-
-  /// en: 'Form'
-  String get iuForm => 'Form';
-
-  /// en: 'Cholecalciferol / Ergocalciferol (0.025 µg/IU)'
-  String get iuFormVitaminD => 'Cholecalciferol / Ergocalciferol (0.025 µg/IU)';
-
-  /// en: 'Retinol or supplement beta-carotene (0.3 µg/IU)'
-  String get iuFormVitaminARetinol =>
-      'Retinol or supplement beta-carotene (0.3 µg/IU)';
-
-  /// en: 'Beta-carotene from food (0.05 µg/IU)'
-  String get iuFormVitaminADietary => 'Beta-carotene from food (0.05 µg/IU)';
-
-  /// en: 'Natural, RRR-alpha-tocopherol (0.67 mg/IU)'
-  String get iuFormVitaminENatural =>
-      'Natural, RRR-alpha-tocopherol (0.67 mg/IU)';
-
-  /// en: 'Synthetic, all-rac-alpha-tocopherol (0.45 mg/IU)'
-  String get iuFormVitaminESynthetic =>
-      'Synthetic, all-rac-alpha-tocopherol (0.45 mg/IU)';
-
-  /// en: 'Choose a form to convert IU'
-  String get iuFormRequired => 'Choose a form to convert IU';
 
   /// en: 'Meal timing'
   String get mealTiming => 'Meal timing';
@@ -1475,8 +1451,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Just taken'
   String get justTaken => 'Just taken';
 
-  /// en: 'Mark {name} as just taken'
-  String justTakenFor({required Object name}) => 'Mark ${name} as just taken';
+  /// en: 'Enter {name} as taken'
+  String enterAsTaken({required Object name}) => 'Enter ${name} as taken';
+
+  /// en: 'You entered one at {time}'
+  String existingIntakeNotice({required Object time}) =>
+      'You entered one at ${time}';
 
   /// en: '{name} taken at {time}'
   String takenAt({required Object name, required Object time}) =>
@@ -1484,6 +1464,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Undo'
   String get undo => 'Undo';
+
+  /// en: 'All'
+  String get filterAll => 'All';
 
   /// en: 'Compounds'
   String get compounds => 'Compounds';
@@ -1506,6 +1489,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Edit compound'
   String get editCompound => 'Edit compound';
 
+  /// en: 'New multi-nutrient tablet'
+  String get newMultiNutrientTablet => 'New multi-nutrient tablet';
+
+  /// en: 'Edit multi-nutrient tablet'
+  String get editMultiNutrientTablet => 'Edit multi-nutrient tablet';
+
+  /// en: 'Add another ingredient'
+  String get addAnotherIngredient => 'Add another ingredient';
+
+  /// en: 'Other ingredients'
+  String get extraIngredients => 'Other ingredients';
+
   /// en: 'Delete {name}?'
   String deleteCompound({required Object name}) => 'Delete ${name}?';
 
@@ -1518,32 +1513,26 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Hormones'
   String get compoundCategoryHormones => 'Hormones';
 
-  /// en: 'Vitamins and minerals'
-  String get compoundCategoryVitamins => 'Vitamins and minerals';
+  /// en: 'Vitamins'
+  String get compoundCategoryVitamins => 'Vitamins';
 
   /// en: 'Medicines'
   String get compoundCategoryMedicines => 'Medicines';
 
-  /// en: 'Library'
-  String get compoundCategoryLibrary => 'Library';
+  /// en: 'Peptides and more'
+  String get compoundCategoryLibrary => 'Peptides and more';
 
-  /// en: 'Own compounds'
-  String get compoundCategoryCustom => 'Own compounds';
+  /// en: 'Own'
+  String get compoundCategoryCustom => 'Own';
 
   /// en: 'Synonyms'
   String get compoundSynonyms => 'Synonyms';
 
-  /// en: 'Separated by commas'
-  String get compoundSynonymsHint => 'Separated by commas';
+  /// en: 'separated by commas'
+  String get compoundSynonymsHint => 'separated by commas';
 
   /// en: 'Unit'
   String get compoundUnit => 'Unit';
-
-  /// en: 'Ingredients'
-  String get compoundParts => 'Ingredients';
-
-  /// en: 'Add ingredient'
-  String get addPart => 'Add ingredient';
 
   /// en: 'Half-life'
   String get halfLife => 'Half-life';
@@ -1575,6 +1564,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Vitamin B3'
   String get compoundVitaminB3 => 'Vitamin B3';
 
+  /// en: 'Vitamin B6'
+  String get compoundVitaminB6 => 'Vitamin B6';
+
   /// en: 'Biotin'
   String get compoundBiotin => 'Biotin';
 
@@ -1583,6 +1575,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Vitamin B12'
   String get compoundVitaminB12 => 'Vitamin B12';
+
+  /// en: 'Pantothenic acid'
+  String get compoundPantothenicAcid => 'Pantothenic acid';
 
   /// en: 'Vitamin C'
   String get compoundVitaminC => 'Vitamin C';
@@ -1608,11 +1603,35 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Zinc'
   String get compoundZinc => 'Zinc';
 
+  /// en: 'Copper'
+  String get compoundCopper => 'Copper';
+
   /// en: 'Selenium'
   String get compoundSelenium => 'Selenium';
 
   /// en: 'Potassium'
   String get compoundPotassium => 'Potassium';
+
+  /// en: 'Chloride'
+  String get compoundChloride => 'Chloride';
+
+  /// en: 'Phosphorus'
+  String get compoundPhosphorus => 'Phosphorus';
+
+  /// en: 'Manganese'
+  String get compoundManganese => 'Manganese';
+
+  /// en: 'Fluoride'
+  String get compoundFluoride => 'Fluoride';
+
+  /// en: 'Chromium'
+  String get compoundChromium => 'Chromium';
+
+  /// en: 'Molybdenum'
+  String get compoundMolybdenum => 'Molybdenum';
+
+  /// en: 'Iodine'
+  String get compoundIodine => 'Iodine';
 
   /// en: 'Omega-3'
   String get compoundOmega3 => 'Omega-3';
@@ -1637,161 +1656,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Doxycycline'
   String get compoundDoxycycline => 'Doxycycline';
-
-  /// en: 'Vitamin D3 and fat (peak)'
-  String get factLabelVitaminD3FatPeak => 'Vitamin D3 and fat (peak)';
-
-  /// en: 'Vitamin D3 and fat (25(OH)D)'
-  String get factLabelVitaminD3Fat25OhD => 'Vitamin D3 and fat (25(OH)D)';
-
-  /// en: 'Vitamin D3 units (IU / µg)'
-  String get factLabelVitaminD3Units => 'Vitamin D3 units (IU / µg)';
-
-  /// en: 'Vitamin A units (IU / µg)'
-  String get factLabelVitaminAUnits => 'Vitamin A units (IU / µg)';
-
-  /// en: 'Beta-carotene and fat'
-  String get factLabelBetaCaroteneFat => 'Beta-carotene and fat';
-
-  /// en: 'Vitamin A and isotretinoin'
-  String get factLabelVitaminAIsotretinoin => 'Vitamin A and isotretinoin';
-
-  /// en: 'Vitamin B1 single dose'
-  String get factLabelVitaminB1DoseLimit => 'Vitamin B1 single dose';
-
-  /// en: 'Vitamin B2 single dose'
-  String get factLabelVitaminB2DoseLimit => 'Vitamin B2 single dose';
-
-  /// en: 'Vitamin B3 and meals'
-  String get factLabelVitaminB3Flushing => 'Vitamin B3 and meals';
-
-  /// en: 'Vitamin B12 single dose'
-  String get factLabelVitaminB12DoseLimit => 'Vitamin B12 single dose';
-
-  /// en: 'Vitamin B12 and metformin'
-  String get factLabelVitaminB12Metformin => 'Vitamin B12 and metformin';
-
-  /// en: 'Biotin and lab tests'
-  String get factLabelBiotinLabTests => 'Biotin and lab tests';
-
-  /// en: 'Biotin, estradiol and testosterone'
-  String get factLabelBiotinEstradiolTestosterone =>
-      'Biotin, estradiol and testosterone';
-
-  /// en: 'Folate and meals'
-  String get factLabelFolateEmptyStomach => 'Folate and meals';
-
-  /// en: 'Vitamin C single dose'
-  String get factLabelVitaminCDoseLimit => 'Vitamin C single dose';
-
-  /// en: 'Vitamin E units (IU / mg)'
-  String get factLabelVitaminEUnits => 'Vitamin E units (IU / mg)';
-
-  /// en: 'Vitamin E and fat'
-  String get factLabelVitaminEFat => 'Vitamin E and fat';
-
-  /// en: 'Vitamin K and fat'
-  String get factLabelVitaminKFat => 'Vitamin K and fat';
-
-  /// en: 'Vitamin K and warfarin'
-  String get factLabelVitaminKWarfarin => 'Vitamin K and warfarin';
-
-  /// en: 'Iron and coffee'
-  String get factLabelIronCoffee => 'Iron and coffee';
-
-  /// en: 'Iron and tea'
-  String get factLabelIronTeaTiming => 'Iron and tea';
-
-  /// en: 'Multivitamin with iron and meals'
-  String get factLabelIronMultivitaminMeal =>
-      'Multivitamin with iron and meals';
-
-  /// en: 'Iron and calcium'
-  String get factLabelIronCalciumSupplement => 'Iron and calcium';
-
-  /// en: 'Iron and daily calcium'
-  String get factLabelIronCalciumDaily => 'Iron and daily calcium';
-
-  /// en: 'Iron daily vs. alternate day'
-  String get factLabelIronAlternateDay => 'Iron daily vs. alternate day';
-
-  /// en: 'Iron and vitamin C'
-  String get factLabelIronVitaminC => 'Iron and vitamin C';
-
-  /// en: 'Calcium single dose'
-  String get factLabelCalciumDoseLimit => 'Calcium single dose';
-
-  /// en: 'Calcium carbonate, citrate and meals'
-  String get factLabelCalciumCarbonateCitrateMeal =>
-      'Calcium carbonate, citrate and meals';
-
-  /// en: 'Calcium and magnesium'
-  String get factLabelCalciumMagnesium => 'Calcium and magnesium';
-
-  /// en: 'Magnesium single dose'
-  String get factLabelMagnesiumSplitDoses => 'Magnesium single dose';
-
-  /// en: 'Magnesium and meals'
-  String get factLabelMagnesiumMeal => 'Magnesium and meals';
-
-  /// en: 'Zinc and milk'
-  String get factLabelZincMilk => 'Zinc and milk';
-
-  /// en: 'Zinc and iron'
-  String get factLabelZincIron => 'Zinc and iron';
-
-  /// en: 'Zinc and copper'
-  String get factLabelZincCopper => 'Zinc and copper';
-
-  /// en: 'Selenium and vitamin C'
-  String get factLabelSeleniumSeleniteVitaminC => 'Selenium and vitamin C';
-
-  /// en: 'Potassium and spironolactone'
-  String get factLabelPotassiumSpironolactone => 'Potassium and spironolactone';
-
-  /// en: 'Potassium and meals'
-  String get factLabelPotassiumMeal => 'Potassium and meals';
-
-  /// en: 'Omega-3 and fat'
-  String get factLabelOmega3FatForm => 'Omega-3 and fat';
-
-  /// en: 'Omega-3 and bleeding'
-  String get factLabelOmega3Bleeding => 'Omega-3 and bleeding';
-
-  /// en: 'Multivitamin and meals'
-  String get factLabelMultivitaminMealB12Folate => 'Multivitamin and meals';
-
-  /// en: 'Levothyroxine and iron'
-  String get factLabelLevothyroxineIron => 'Levothyroxine and iron';
-
-  /// en: 'Levothyroxine and calcium'
-  String get factLabelLevothyroxineCalcium => 'Levothyroxine and calcium';
-
-  /// en: 'Levothyroxine and magnesium'
-  String get factLabelLevothyroxineMagnesium => 'Levothyroxine and magnesium';
-
-  /// en: 'Antibiotics and minerals'
-  String get factLabelAntibioticsMinerals => 'Antibiotics and minerals';
-
-  /// en: 'Ciprofloxacin, iron and multivitamins'
-  String get factLabelAntibioticsIronMultivitamin =>
-      'Ciprofloxacin, iron and multivitamins';
-
-  /// en: 'Tirzepatide and oral medicines'
-  String get factLabelTirzepatideOralMedicines =>
-      'Tirzepatide and oral medicines';
-
-  /// en: 'Tirzepatide half-life'
-  String get factLabelTirzepatideHalfLife => 'Tirzepatide half-life';
-
-  /// en: 'IGF-I and oral estrogen'
-  String get factLabelIgf1OralEstrogen => 'IGF-I and oral estrogen';
-
-  /// en: 'IGF-I and estrogen'
-  String get factLabelIgf1TransWomen => 'IGF-I and estrogen';
-
-  /// en: 'IGF-I and estrogen patches'
-  String get factLabelIgf1Patches => 'IGF-I and estrogen patches';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -2008,6 +1872,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} entry is already in Nikki',
         other: '${count} entries are already in Nikki',
+      );
+
+  /// en: '(one) {{count} more fact} (other) {{count} more facts}'
+  String moreFacts({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} more fact',
+        other: '${count} more facts',
+      );
+
+  /// en: '(one) {piece} (other) {pieces}'
+  String unitPieces({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'piece',
+        other: 'pieces',
       );
 }
 
@@ -2533,30 +2413,23 @@ extension on Translations {
           'yourWordsIntroduction' =>
             'Write them down in this order, on paper or in a password manager. They are only shown now. On the next page you enter them again.',
           'allFactsOn' => ({required Object name}) => 'All facts on ${name}',
+          'allFactsOnIngredients' => 'All facts on its ingredients',
           'unitMicrogram' => 'µg',
           'unitIu' => 'IU',
-          'unitPieces' => 'pieces',
-          'iuForm' => 'Form',
-          'iuFormVitaminD' => 'Cholecalciferol / Ergocalciferol (0.025 µg/IU)',
-          'iuFormVitaminARetinol' =>
-            'Retinol or supplement beta-carotene (0.3 µg/IU)',
-          'iuFormVitaminADietary' => 'Beta-carotene from food (0.05 µg/IU)',
-          'iuFormVitaminENatural' =>
-            'Natural, RRR-alpha-tocopherol (0.67 mg/IU)',
-          'iuFormVitaminESynthetic' =>
-            'Synthetic, all-rac-alpha-tocopherol (0.45 mg/IU)',
-          'iuFormRequired' => 'Choose a form to convert IU',
           'mealTiming' => 'Meal timing',
           'mealBefore' => 'Before a meal',
           'mealWith' => 'With a meal',
           'mealAfter' => 'After a meal',
           'mealIndependent' => 'Independent of meals',
           'justTaken' => 'Just taken',
-          'justTakenFor' => ({required Object name}) =>
-              'Mark ${name} as just taken',
+          'enterAsTaken' => ({required Object name}) =>
+              'Enter ${name} as taken',
+          'existingIntakeNotice' => ({required Object time}) =>
+              'You entered one at ${time}',
           'takenAt' => ({required Object name, required Object time}) =>
               '${name} taken at ${time}',
           'undo' => 'Undo',
+          'filterAll' => 'All',
           'compounds' => 'Compounds',
           'compoundsDescription' => 'Own compounds and multi-nutrient tablets',
           'chooseCompound' => 'Choose compound',
@@ -2564,19 +2437,21 @@ extension on Translations {
           'addCompound' => 'Add compound',
           'newCompound' => 'New compound',
           'editCompound' => 'Edit compound',
+          'newMultiNutrientTablet' => 'New multi-nutrient tablet',
+          'editMultiNutrientTablet' => 'Edit multi-nutrient tablet',
+          'addAnotherIngredient' => 'Add another ingredient',
+          'extraIngredients' => 'Other ingredients',
           'deleteCompound' => ({required Object name}) => 'Delete ${name}?',
           'compoundInUse' => 'Used by a schedule, intake, supply or tablet',
           'compoundDuplicate' => 'A compound with this name already exists',
           'compoundCategoryHormones' => 'Hormones',
-          'compoundCategoryVitamins' => 'Vitamins and minerals',
+          'compoundCategoryVitamins' => 'Vitamins',
           'compoundCategoryMedicines' => 'Medicines',
-          'compoundCategoryLibrary' => 'Library',
-          'compoundCategoryCustom' => 'Own compounds',
+          'compoundCategoryLibrary' => 'Peptides and more',
+          'compoundCategoryCustom' => 'Own',
           'compoundSynonyms' => 'Synonyms',
-          'compoundSynonymsHint' => 'Separated by commas',
+          'compoundSynonymsHint' => 'separated by commas',
           'compoundUnit' => 'Unit',
-          'compoundParts' => 'Ingredients',
-          'addPart' => 'Add ingredient',
           'halfLife' => 'Half-life',
           'unitHours' => 'h',
           'noOwnCompounds' => 'No own compounds yet.',
@@ -2587,9 +2462,11 @@ extension on Translations {
           'compoundVitaminB1' => 'Vitamin B1',
           'compoundVitaminB2' => 'Vitamin B2',
           'compoundVitaminB3' => 'Vitamin B3',
+          'compoundVitaminB6' => 'Vitamin B6',
           'compoundBiotin' => 'Biotin',
           'compoundFolate' => 'Folate',
           'compoundVitaminB12' => 'Vitamin B12',
+          'compoundPantothenicAcid' => 'Pantothenic acid',
           'compoundVitaminC' => 'Vitamin C',
           'compoundVitaminE' => 'Vitamin E',
           'compoundVitaminK1' => 'Vitamin K1',
@@ -2598,8 +2475,16 @@ extension on Translations {
           'compoundCalcium' => 'Calcium',
           'compoundMagnesium' => 'Magnesium',
           'compoundZinc' => 'Zinc',
+          'compoundCopper' => 'Copper',
           'compoundSelenium' => 'Selenium',
           'compoundPotassium' => 'Potassium',
+          'compoundChloride' => 'Chloride',
+          'compoundPhosphorus' => 'Phosphorus',
+          'compoundManganese' => 'Manganese',
+          'compoundFluoride' => 'Fluoride',
+          'compoundChromium' => 'Chromium',
+          'compoundMolybdenum' => 'Molybdenum',
+          'compoundIodine' => 'Iodine',
           'compoundOmega3' => 'Omega-3',
           'compoundMultivitamin' => 'Multivitamin (A–Z)',
           'compoundIsotretinoin' => 'Isotretinoin',
@@ -2608,63 +2493,6 @@ extension on Translations {
           'compoundLevothyroxine' => 'Levothyroxine',
           'compoundCiprofloxacin' => 'Ciprofloxacin',
           'compoundDoxycycline' => 'Doxycycline',
-          'factLabelVitaminD3FatPeak' => 'Vitamin D3 and fat (peak)',
-          'factLabelVitaminD3Fat25OhD' => 'Vitamin D3 and fat (25(OH)D)',
-          'factLabelVitaminD3Units' => 'Vitamin D3 units (IU / µg)',
-          'factLabelVitaminAUnits' => 'Vitamin A units (IU / µg)',
-          'factLabelBetaCaroteneFat' => 'Beta-carotene and fat',
-          'factLabelVitaminAIsotretinoin' => 'Vitamin A and isotretinoin',
-          'factLabelVitaminB1DoseLimit' => 'Vitamin B1 single dose',
-          'factLabelVitaminB2DoseLimit' => 'Vitamin B2 single dose',
-          'factLabelVitaminB3Flushing' => 'Vitamin B3 and meals',
-          'factLabelVitaminB12DoseLimit' => 'Vitamin B12 single dose',
-          'factLabelVitaminB12Metformin' => 'Vitamin B12 and metformin',
-          _ => null,
-        } ??
-        switch (path) {
-          'factLabelBiotinLabTests' => 'Biotin and lab tests',
-          'factLabelBiotinEstradiolTestosterone' =>
-            'Biotin, estradiol and testosterone',
-          'factLabelFolateEmptyStomach' => 'Folate and meals',
-          'factLabelVitaminCDoseLimit' => 'Vitamin C single dose',
-          'factLabelVitaminEUnits' => 'Vitamin E units (IU / mg)',
-          'factLabelVitaminEFat' => 'Vitamin E and fat',
-          'factLabelVitaminKFat' => 'Vitamin K and fat',
-          'factLabelVitaminKWarfarin' => 'Vitamin K and warfarin',
-          'factLabelIronCoffee' => 'Iron and coffee',
-          'factLabelIronTeaTiming' => 'Iron and tea',
-          'factLabelIronMultivitaminMeal' => 'Multivitamin with iron and meals',
-          'factLabelIronCalciumSupplement' => 'Iron and calcium',
-          'factLabelIronCalciumDaily' => 'Iron and daily calcium',
-          'factLabelIronAlternateDay' => 'Iron daily vs. alternate day',
-          'factLabelIronVitaminC' => 'Iron and vitamin C',
-          'factLabelCalciumDoseLimit' => 'Calcium single dose',
-          'factLabelCalciumCarbonateCitrateMeal' =>
-            'Calcium carbonate, citrate and meals',
-          'factLabelCalciumMagnesium' => 'Calcium and magnesium',
-          'factLabelMagnesiumSplitDoses' => 'Magnesium single dose',
-          'factLabelMagnesiumMeal' => 'Magnesium and meals',
-          'factLabelZincMilk' => 'Zinc and milk',
-          'factLabelZincIron' => 'Zinc and iron',
-          'factLabelZincCopper' => 'Zinc and copper',
-          'factLabelSeleniumSeleniteVitaminC' => 'Selenium and vitamin C',
-          'factLabelPotassiumSpironolactone' => 'Potassium and spironolactone',
-          'factLabelPotassiumMeal' => 'Potassium and meals',
-          'factLabelOmega3FatForm' => 'Omega-3 and fat',
-          'factLabelOmega3Bleeding' => 'Omega-3 and bleeding',
-          'factLabelMultivitaminMealB12Folate' => 'Multivitamin and meals',
-          'factLabelLevothyroxineIron' => 'Levothyroxine and iron',
-          'factLabelLevothyroxineCalcium' => 'Levothyroxine and calcium',
-          'factLabelLevothyroxineMagnesium' => 'Levothyroxine and magnesium',
-          'factLabelAntibioticsMinerals' => 'Antibiotics and minerals',
-          'factLabelAntibioticsIronMultivitamin' =>
-            'Ciprofloxacin, iron and multivitamins',
-          'factLabelTirzepatideOralMedicines' =>
-            'Tirzepatide and oral medicines',
-          'factLabelTirzepatideHalfLife' => 'Tirzepatide half-life',
-          'factLabelIgf1OralEstrogen' => 'IGF-I and oral estrogen',
-          'factLabelIgf1TransWomen' => 'IGF-I and estrogen',
-          'factLabelIgf1Patches' => 'IGF-I and estrogen patches',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -2690,6 +2518,9 @@ extension on Translations {
                 one: 'Day ${day}, every month',
                 other: 'Day ${day}, every ${count} months',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'schedulesCreated' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -2827,6 +2658,18 @@ extension on Translations {
                 count,
                 one: '${count} entry is already in Nikki',
                 other: '${count} entries are already in Nikki',
+              ),
+          'moreFacts' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} more fact',
+                other: '${count} more facts',
+              ),
+          'unitPieces' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'piece',
+                other: 'pieces',
               ),
           _ => null,
         };

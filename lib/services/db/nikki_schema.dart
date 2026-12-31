@@ -70,13 +70,12 @@ const _createCompounds = '''
       id INTEGER PRIMARY KEY,
       name TEXT NOT NULL,
       normalizedName TEXT NOT NULL UNIQUE,
+      moleculeName TEXT,
       synonyms TEXT NOT NULL,
       unit TEXT NOT NULL,
       displayUnit TEXT,
-      iuForm TEXT,
       parts TEXT NOT NULL,
       halfLifeHours TEXT,
-      halfLifeFactId TEXT,
       notes TEXT,
       rateUnit TEXT
     )

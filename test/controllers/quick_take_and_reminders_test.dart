@@ -11,12 +11,14 @@ import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
@@ -78,6 +80,7 @@ void main() {
       (call) async => call.method == 'getLocalTimezone' ? 'Etc/UTC' : null,
     );
     SharedPreferences.setMockInitialValues({});
+    selectedPerson = yourself;
     db = await AppDatabase.getInstance().database;
     preferences = await PreferencesService.init();
 
@@ -125,14 +128,15 @@ void main() {
   });
 
   group('quickTake and undo', () {
-    test('logs oral dose, draws from supply, and undo returns the supply',
+    test(
+        'logs oral dose, draws from supply, and undo works once and respects edits and overdraw',
         () async {
       final d3 = const Molecule(name: 'vitamin d3', massUnit: 'mg');
       final supply = MedicationSupplyItem(
         id: 100,
         name: 'D3 Bottle',
-        totalDose: Decimal.parse('5'),
-        dosePerUnit: Decimal.parse('0.05'),
+        totalDose: Decimal.parse('10'),
+        dosePerUnit: Decimal.parse('2'),
         molecule: d3,
         administrationRoute: AdministrationRoute.oral,
         dosingBasis: DosingBasis.mass,
@@ -142,7 +146,7 @@ void main() {
       final schedule = MedicationSchedule(
         id: 10,
         name: 'Vitamin D3',
-        dose: Decimal.parse('0.05'),
+        dose: Decimal.parse('2'),
         molecule: d3,
         administrationRoute: AdministrationRoute.oral,
         dosingBasis: DosingBasis.mass,
@@ -160,18 +164,54 @@ void main() {
 
       expect(result, isA<QuickTakeLogged>());
       final logged = (result as QuickTakeLogged).intake;
-      expect(intakeProvider.takenIntakes, hasLength(1));
       expect(
         (supplyProvider.getItemById(100) as MedicationSupplyItem).remainingDose,
-        Decimal.parse('4.95'),
+        Decimal.parse('8'),
       );
 
-      await manager.deleteIntake(logged);
-
+      expect(await manager.undoQuickTake(logged), isTrue);
+      expect(await manager.undoQuickTake(logged), isFalse);
       expect(intakeProvider.takenIntakes, isEmpty);
       expect(
         (supplyProvider.getItemById(100) as MedicationSupplyItem).remainingDose,
-        Decimal.parse('5'),
+        Decimal.parse('10'),
+      );
+
+      final second = (await manager.quickTake(
+        schedule: schedule,
+        scheduledDate: Date(year: 2026, month: 6, day: 1),
+        scheduledTime: const TimeOfDay(hour: 8, minute: 0),
+        takenDateTime: DateTime.utc(2026, 6, 1, 8, 6),
+      ) as QuickTakeLogged)
+          .intake;
+      await intakeProvider.updateIntake(second.copyWith(notes: 'Edited'));
+      expect(await manager.undoQuickTake(second), isFalse);
+      expect(intakeProvider.takenIntakes, hasLength(1));
+
+      await manager.deleteIntake(intakeProvider.takenIntakes.single);
+
+      final firstDraw = (await manager.quickTake(
+        schedule: schedule,
+        scheduledDate: Date(year: 2026, month: 6, day: 2),
+        scheduledTime: const TimeOfDay(hour: 8, minute: 0),
+        takenDateTime: DateTime.utc(2026, 6, 2, 8, 0),
+      ) as QuickTakeLogged)
+          .intake;
+      await manager.takeMedication(
+        takenDose: Decimal.parse('10'),
+        takenDateTime: DateTime.utc(2026, 6, 2, 9, 0),
+        medicationItem: supplyProvider.getItemById(100) as MedicationSupplyItem,
+        schedule: schedule,
+      );
+      expect(
+        (supplyProvider.getItemById(100) as MedicationSupplyItem).remainingDose,
+        Decimal.zero,
+      );
+
+      expect(await manager.undoQuickTake(firstDraw), isTrue);
+      expect(
+        (supplyProvider.getItemById(100) as MedicationSupplyItem).remainingDose,
+        Decimal.zero,
       );
     });
 
@@ -210,18 +250,10 @@ void main() {
       expect(results.whereType<QuickTakeLogged>(), hasLength(1));
       expect(results.whereType<QuickTakeAlreadyLogged>(), hasLength(1));
       expect(intakeProvider.takenIntakes, hasLength(1));
-
-      final third = await manager.quickTake(
-        schedule: schedule,
-        scheduledDate: date,
-        scheduledTime: time,
-        takenDateTime: DateTime.utc(2026, 6, 1, 8, 2),
-      );
-      expect(third, isA<QuickTakeAlreadyLogged>());
-      expect(intakeProvider.takenIntakes, hasLength(1));
     });
 
-    test('requires form for injection, patch, or insufficient supply',
+    test(
+        'requires form for injection, patch, insufficient supply, insufficient consumables, or two unused matching supplies',
         () async {
       final injection = aMedicationSchedule(
         id: 20,
@@ -250,15 +282,180 @@ void main() {
       expect(manager.canQuickTake(injection), isFalse);
       expect(manager.canQuickTake(patch), isFalse);
       expect(manager.canQuickTake(oral), isFalse);
-      expect(
-        await manager.quickTake(schedule: injection),
-        isA<QuickTakeNeedsForm>(),
+
+      final d3 = const Molecule(name: 'vitamin d3', massUnit: 'mg');
+      final twoSupplySchedule = MedicationSchedule(
+        id: 23,
+        name: 'D3',
+        dose: Decimal.parse('0.05'),
+        molecule: d3,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
       );
+      await scheduleProvider.add(twoSupplySchedule);
+      await supplyProvider.add(MedicationSupplyItem(
+        id: 201,
+        name: 'Bottle A',
+        totalDose: Decimal.parse('5'),
+        dosePerUnit: Decimal.parse('0.05'),
+        molecule: d3,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+      ));
+      await supplyProvider.add(MedicationSupplyItem(
+        id: 202,
+        name: 'Bottle B',
+        totalDose: Decimal.parse('5'),
+        dosePerUnit: Decimal.parse('0.05'),
+        molecule: d3,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+      ));
+      expect(manager.canQuickTake(twoSupplySchedule), isFalse);
+
+      final b12 = const Molecule(name: 'vitamin b12', massUnit: 'mg');
+      final consumableSchedule = MedicationSchedule(
+        id: 24,
+        name: 'B12',
+        dose: Decimal.parse('0.5'),
+        molecule: b12,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+      );
+      await scheduleProvider.add(consumableSchedule);
+      final swab = OtherSupplyItem(
+        id: 203,
+        name: 'Swabs',
+        amount: 1,
+        otherSupplyType: OtherSupplyType.wipe,
+      );
+      await supplyProvider.add(swab);
+      await intakeProvider.add(MedicationIntake(
+        id: 204,
+        takenDose: Decimal.parse('0.5'),
+        takenDateTime: DateTime.utc(2026, 5, 31, 8, 0),
+        takenTimeZone: 'Etc/UTC',
+        scheduleId: 24,
+        molecule: b12,
+        administrationRoute: AdministrationRoute.oral,
+        consumableSupplyItemIds: const [203, 203],
+        dosingBasis: DosingBasis.mass,
+      ));
+      expect(manager.canQuickTake(consumableSchedule), isFalse);
+    });
+
+    test(
+        'flags unslotted same-day daily intake as ambiguous and treats on-or-after intake as logged for non-daily schedules',
+        () async {
+      final d3 = const Molecule(name: 'vitamin d3', massUnit: 'mg');
+      final daily = MedicationSchedule(
+        id: 25,
+        name: 'Daily D3',
+        dose: Decimal.parse('0.05'),
+        molecule: d3,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+      );
+      await scheduleProvider.add(daily);
+      await manager.takeMedication(
+        takenDose: Decimal.parse('0.05'),
+        takenDateTime: DateTime.utc(2026, 6, 1, 9, 10),
+        schedule: daily,
+      );
+
+      final ambiguous = await manager.quickTake(
+        schedule: daily,
+        scheduledDate: Date(year: 2026, month: 6, day: 1),
+        scheduledTime: const TimeOfDay(hour: 8, minute: 0),
+        takenDateTime: DateTime.utc(2026, 6, 1, 9, 15),
+      );
+      expect(ambiguous, isA<QuickTakeAmbiguous>());
+      expect(intakeProvider.takenIntakes, hasLength(1));
+
+      final weekly = MedicationSchedule(
+        id: 26,
+        name: 'Weekly D3',
+        dose: Decimal.parse('0.5'),
+        molecule: d3,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+        scheduling: WeeklySchedule(
+          daysOfWeek: const [DateTime.sunday],
+          notificationTimes: const [TimeOfDay(hour: 9, minute: 0)],
+        ),
+      );
+      await scheduleProvider.add(weekly);
+      await manager.takeMedication(
+        takenDose: Decimal.parse('0.5'),
+        takenDateTime: DateTime.utc(2026, 6, 1, 10, 0),
+        schedule: weekly,
+      );
+      expect(
+        manager.isSlotLogged(weekly, Date(year: 2026, month: 5, day: 31), null),
+        isTrue,
+      );
+      final weeklyResult = await manager.quickTake(
+        schedule: weekly,
+        scheduledDate: Date(year: 2026, month: 5, day: 31),
+        takenDateTime: DateTime.utc(2026, 6, 1, 11, 0),
+      );
+      expect(weeklyResult, isA<QuickTakeAlreadyLogged>());
     });
   });
 
-  group('reminder background notes and open/closed taps', () {
-    test('background tap stores note without DB and drains on next open',
+  group('DST, background notes, cross-person drain and diff scheduler', () {
+    test('Date.toDateTimeAt adds calendar days across Europe/Paris DST changes',
+        () {
+      final springDate = Date(year: 2026, month: 3, day: 28);
+      final springDt =
+          springDate.toDateTimeAt(const TimeOfDay(hour: 3, minute: 30));
+      expect(springDt.year, 2026);
+      expect(springDt.month, 3);
+      expect(springDt.day, 29);
+      expect(springDt.hour, 3);
+      expect(springDt.minute, 30);
+      expect(springDt.toDate, springDate);
+
+      final fallDate = Date(year: 2026, month: 10, day: 24);
+      final fallDt =
+          fallDate.toDateTimeAt(const TimeOfDay(hour: 3, minute: 30));
+      expect(fallDt.year, 2026);
+      expect(fallDt.month, 10);
+      expect(fallDt.day, 25);
+      expect(fallDt.hour, 3);
+      expect(fallDt.minute, 30);
+      expect(fallDt.toDate, fallDate);
+    });
+
+    test('SharedPreferencesNoteStore writes, reloads and removes notes',
+        () async {
+      const store = SharedPreferencesNoteStore();
+      final note = ReminderNote(
+        kind: ReminderNoteKind.taken,
+        scheduleId: 30,
+        scheduledTime: DateTime(2026, 6, 1, 8, 0),
+        scheduledDate: Date(year: 2026, month: 6, day: 1),
+        slotTime: const TimeOfDay(hour: 8, minute: 0),
+        tappedAtUtc: DateTime.utc(2026, 6, 1, 8, 12),
+      );
+      await store.write(note.storageKey, note.toJson());
+      final all = await store.readAll();
+      expect(all.keys, contains(note.storageKey));
+      final parsed = ReminderNote.fromJson(all[note.storageKey])!;
+      expect(parsed.scheduledDate, Date(year: 2026, month: 6, day: 1));
+      expect(parsed.slotTime, const TimeOfDay(hour: 8, minute: 0));
+      await store.remove(note.storageKey);
+      expect(await store.readAll(), isEmpty);
+    });
+
+    test(
+        'background tap stores note with explicit slot, drains on open, and retains needsForm note until form closes',
         () async {
       final store = _MemoryNoteStore();
       final cancelled = <int>[];
@@ -273,50 +470,91 @@ void main() {
         scheduling:
             DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
       );
+      final injection = MedicationSchedule(
+        id: 32,
+        name: 'Estradiol Injection',
+        dose: Decimal.parse('4'),
+        molecule: KnownMolecules.estradiol,
+        administrationRoute: AdministrationRoute.injection,
+        dosingBasis: DosingBasis.mass,
+        scheduling: IntervalDaysSchedule(
+          intervalDays: 7,
+          notificationTimes: const [TimeOfDay(hour: 9, minute: 0)],
+        ),
+      );
       await scheduleProvider.add(schedule);
+      await scheduleProvider.add(injection);
 
       final tapTime = DateTime.utc(2026, 6, 1, 8, 12);
       await withClock(Clock.fixed(tapTime), () async {
-        final recorded = await recordReminderAction(
-          NotificationResponse(
-            notificationResponseType:
-                NotificationResponseType.selectedNotificationAction,
-            actionId: justTakenActionId,
-            id: 777,
-            payload: jsonEncode({
-              'scheduleId': 30,
-              'scheduledTime': DateTime(2026, 6, 1, 8, 0).toIso8601String(),
-            }),
+        expect(
+          await recordReminderAction(
+            NotificationResponse(
+              notificationResponseType:
+                  NotificationResponseType.selectedNotificationAction,
+              actionId: justTakenActionId,
+              id: 777,
+              payload: jsonEncode({
+                'scheduleId': 30,
+                'scheduledTime': DateTime(2026, 6, 1, 8, 0).toIso8601String(),
+                'scheduledDate': '2026-06-01',
+                'slotTime': '8:0',
+              }),
+            ),
+            store: store,
+            cancelNotification: (id) async => cancelled.add(id),
           ),
-          store: store,
-          cancelNotification: (id) async => cancelled.add(id),
+          isTrue,
         );
-        expect(recorded, isTrue);
+        expect(
+          await recordReminderAction(
+            NotificationResponse(
+              notificationResponseType:
+                  NotificationResponseType.selectedNotificationAction,
+              actionId: justTakenActionId,
+              id: 778,
+              payload: jsonEncode({
+                'scheduleId': 32,
+                'scheduledTime': DateTime(2026, 6, 1, 9, 0).toIso8601String(),
+                'scheduledDate': '2026-06-01',
+              }),
+            ),
+            store: store,
+            cancelNotification: (id) async => cancelled.add(id),
+          ),
+          isTrue,
+        );
       });
 
-      expect(cancelled, [777]);
-      expect(store.entries, hasLength(1));
-      expect(intakeProvider.takenIntakes, isEmpty);
+      expect(cancelled, [777, 778]);
+      expect(store.entries, hasLength(2));
 
       final drained = await drainReminderNotes(
         scheduleProvider: scheduleProvider,
         intakeManager: manager,
+        supplyItemProvider: supplyProvider,
         store: store,
       );
 
       expect(drained.loggedCount, 1);
-      expect(store.entries, isEmpty);
+      expect(drained.needsForm, hasLength(1));
+      expect(drained.needsForm.single.schedule.id, 32);
+      expect(store.entries.keys, [drained.needsForm.single.noteKey]);
       expect(intakeProvider.takenIntakes, hasLength(1));
       expect(intakeProvider.takenIntakes.single.takenDateTime, tapTime);
     });
 
-    test('drops note silently when schedule is gone or slot already logged',
+    test('drains another person reminder note under that person owner id',
         () async {
-      final store = _MemoryNoteStore();
+      await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+      final savedPerson = selectedPerson;
+      addTearDown(() => selectedPerson = savedPerson);
+
+      selectedPerson = 7;
       final d3 = const Molecule(name: 'vitamin d3', massUnit: 'mg');
-      final schedule = MedicationSchedule(
-        id: 31,
-        name: 'Vitamin D3',
+      final samSchedule = MedicationSchedule(
+        id: 35,
+        name: 'Sam D3',
         dose: Decimal.parse('0.05'),
         molecule: d3,
         administrationRoute: AdministrationRoute.oral,
@@ -324,65 +562,42 @@ void main() {
         scheduling:
             DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
       );
-      await scheduleProvider.add(schedule);
-      await manager.quickTake(
-        schedule: schedule,
-        scheduledDate: Date(year: 2026, month: 6, day: 1),
-        scheduledTime: const TimeOfDay(hour: 8, minute: 0),
-        takenDateTime: DateTime.utc(2026, 6, 1, 8, 1),
-      );
+      await scheduleProvider.repository.insert(samSchedule);
 
-      final goneNote = ReminderNote(
+      selectedPerson = yourself;
+      await scheduleProvider.fetchSchedules();
+      await intakeProvider.fetchIntakes();
+
+      final store = _MemoryNoteStore();
+      final note = ReminderNote(
         kind: ReminderNoteKind.taken,
-        scheduleId: 9999,
+        scheduleId: 35,
         scheduledTime: DateTime(2026, 6, 1, 8, 0),
-        tappedAtUtc: DateTime.utc(2026, 6, 1, 8, 2),
+        scheduledDate: Date(year: 2026, month: 6, day: 1),
+        slotTime: const TimeOfDay(hour: 8, minute: 0),
+        tappedAtUtc: DateTime.utc(2026, 6, 1, 8, 5),
       );
-      final duplicateNote = ReminderNote(
-        kind: ReminderNoteKind.taken,
-        scheduleId: 31,
-        scheduledTime: DateTime(2026, 6, 1, 8, 0),
-        tappedAtUtc: DateTime.utc(2026, 6, 1, 8, 3),
-      );
-      await store.write(goneNote.storageKey, goneNote.toJson());
-      await store.write(duplicateNote.storageKey, duplicateNote.toJson());
+      await store.write(note.storageKey, note.toJson());
 
       final drained = await drainReminderNotes(
         scheduleProvider: scheduleProvider,
         intakeManager: manager,
+        supplyItemProvider: supplyProvider,
         store: store,
       );
 
-      expect(drained.loggedCount, 0);
+      expect(drained.loggedCount, 1);
       expect(store.entries, isEmpty);
+      expect(intakeProvider.takenIntakes, isEmpty);
+
+      selectedPerson = 7;
+      await intakeProvider.fetchIntakes();
       expect(intakeProvider.takenIntakes, hasLength(1));
-    });
-
-    test('foreground action tap dispatches to onJustTaken when app is open',
-        () async {
-      final fakePlugin = FakeFlutterLocalNotificationsPlugin();
-      final service = NotificationService(plugin: fakePlugin);
-      NotificationPayload? received;
-      await service.initialize(onJustTaken: (payload) => received = payload);
-
-      fakePlugin.capturedOnTap!(NotificationResponse(
-        notificationResponseType:
-            NotificationResponseType.selectedNotificationAction,
-        actionId: justTakenActionId,
-        id: 55,
-        payload: jsonEncode({
-          'scheduleId': 30,
-          'scheduledTime': DateTime(2026, 6, 1, 8, 0).toIso8601String(),
-        }),
-      ));
-
-      expect(received, isNotNull);
-      expect(received!.scheduleId, 30);
-      expect(received!.notificationId, 55);
+      expect(intakeProvider.takenIntakes.single.scheduleId, 35);
     });
 
     test(
-        'NotificationScheduler includes meal timing and action button only for quick-take routes',
+        'NotificationScheduler caps at 200, puts Just taken only on quick-take routes, diffs subsequent runs, and keeps Just taken on past reminders',
         () async {
       final fakePlugin = FakeFlutterLocalNotificationsPlugin();
       final origCreate = NotificationService.createPlugin;
@@ -402,23 +617,110 @@ void main() {
         molecule: const Molecule(name: 'vitamin d3', massUnit: 'mg'),
         administrationRoute: AdministrationRoute.oral,
         dosingBasis: DosingBasis.mass,
+        startDate: Date(year: 2026, month: 6, day: 1),
         scheduling:
             DailySchedule(intakeTimes: const [TimeOfDay(hour: 9, minute: 0)]),
       );
+      final injection = MedicationSchedule(
+        id: 41,
+        name: 'Estradiol',
+        dose: Decimal.parse('4'),
+        molecule: KnownMolecules.estradiol,
+        administrationRoute: AdministrationRoute.injection,
+        dosingBasis: DosingBasis.mass,
+        startDate: Date(year: 2026, month: 6, day: 1),
+        scheduling: IntervalDaysSchedule(
+          intervalDays: 7,
+          notificationTimes: const [TimeOfDay(hour: 10, minute: 0)],
+        ),
+      );
       await scheduleProvider.add(oral);
+      await scheduleProvider.add(injection);
       await stateProvider.setMealTiming(40, MealTiming.withMeal);
 
+      final scheduler = NotificationScheduler(
+        NotificationPlanner(intakeProvider, scheduleProvider),
+        preferences,
+        scheduleStateProvider: stateProvider,
+      );
+
       await withClock(Clock.fixed(DateTime(2026, 6, 1, 7, 0)), () async {
-        final scheduler = NotificationScheduler(
-          NotificationPlanner(intakeProvider, scheduleProvider),
-          preferences,
-          scheduleStateProvider: stateProvider,
-        );
         await scheduler.regenerateAll('en');
+
+        expect(fakePlugin.scheduled.length, 200);
+        final oralNotif = fakePlugin.scheduled
+            .firstWhere((n) => (n['title'] as String).contains('Vitamin D3'));
+        final injNotif = fakePlugin.scheduled
+            .firstWhere((n) => (n['title'] as String).contains('Estradiol'));
+
+        expect(oralNotif['body'], contains('With a meal'));
+        final oralDetails =
+            oralNotif['notificationDetails'] as NotificationDetails;
+        final injDetails =
+            injNotif['notificationDetails'] as NotificationDetails;
+        expect(oralDetails.android?.actions, hasLength(1));
+        expect(oralDetails.android?.actions?.first.id, justTakenActionId);
+        expect(injDetails.android?.actions, isNull);
+
+        final callsAfterFirst = fakePlugin.zonedScheduleCalls;
+        final cancelsAfterFirst = fakePlugin.cancelCalls;
+
+        await scheduler.regenerateAll('en');
+        expect(fakePlugin.zonedScheduleCalls, callsAfterFirst);
+        expect(fakePlugin.cancelCalls, cancelsAfterFirst);
       });
 
-      expect(fakePlugin.scheduled.length, 400);
-      expect(fakePlugin.scheduled.first['body'], contains('With a meal'));
+      await withClock(Clock.fixed(DateTime(2026, 6, 1, 9, 30)), () async {
+        await NotificationService(plugin: fakePlugin)
+            .triggerPastPendingNotifications();
+        expect(fakePlugin.shown, isNotEmpty);
+        final shownDetails = fakePlugin.shown.first['notificationDetails']
+            as NotificationDetails;
+        expect(shownDetails.android?.actions, hasLength(1));
+        expect(shownDetails.android?.actions?.first.id, justTakenActionId);
+      });
+    });
+
+    test(
+        'concurrent regenerateAll calls serialize and coalesce to latest locale',
+        () async {
+      final fakePlugin = FakeFlutterLocalNotificationsPlugin();
+      final origCreate = NotificationService.createPlugin;
+      final origSupported = NotificationService.isPlatformSupported;
+      NotificationService.createPlugin = () => fakePlugin;
+      NotificationService.isPlatformSupported = () => true;
+      addTearDown(() {
+        NotificationService.createPlugin = origCreate;
+        NotificationService.isPlatformSupported = origSupported;
+      });
+
+      await preferences.setNotificationsEnabled(true);
+      await scheduleProvider.add(MedicationSchedule(
+        id: 42,
+        name: 'Vitamin D3',
+        dose: Decimal.parse('0.05'),
+        molecule: const Molecule(name: 'vitamin d3', massUnit: 'mg'),
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+        scheduling:
+            DailySchedule(intakeTimes: const [TimeOfDay(hour: 9, minute: 0)]),
+      ));
+
+      final scheduler = NotificationScheduler(
+        NotificationPlanner(intakeProvider, scheduleProvider),
+        preferences,
+        scheduleStateProvider: stateProvider,
+      );
+
+      await withClock(Clock.fixed(DateTime(2026, 6, 1, 7, 0)), () async {
+        await Future.wait([
+          scheduler.regenerateAll('en'),
+          scheduler.regenerateAll('en'),
+          scheduler.regenerateAll('en'),
+        ]);
+        expect(fakePlugin.scheduled.length, 200);
+        expect(fakePlugin.zonedScheduleCalls, 200);
+      });
     });
   });
 

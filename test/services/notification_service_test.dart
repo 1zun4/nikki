@@ -17,6 +17,10 @@ class FakeFlutterLocalNotificationsPlugin
     implements FlutterLocalNotificationsPlugin {
   final List<Map<String, dynamic>> scheduled = [];
   final List<Map<String, dynamic>> shown = [];
+  final List<int> cancelledIds = [];
+  int zonedScheduleCalls = 0;
+  int cancelCalls = 0;
+  int cancelAllPendingCalls = 0;
   void Function(NotificationResponse)? capturedOnTap;
   NotificationAppLaunchDetails? launchDetails;
 
@@ -38,7 +42,13 @@ class FakeFlutterLocalNotificationsPlugin
       String? body,
       NotificationDetails? notificationDetails,
       String? payload}) async {
-    shown.add({'id': id, 'title': title, 'body': body, 'payload': payload});
+    shown.add({
+      'id': id,
+      'title': title,
+      'body': body,
+      'payload': payload,
+      'notificationDetails': notificationDetails,
+    });
   }
 
   @override
@@ -51,12 +61,15 @@ class FakeFlutterLocalNotificationsPlugin
       required AndroidScheduleMode androidScheduleMode,
       DateTimeComponents? matchDateTimeComponents,
       String? payload}) async {
+    zonedScheduleCalls++;
+    scheduled.removeWhere((n) => n['id'] == id);
     scheduled.add({
       'id': id,
       'title': title,
       'body': body,
       'date': scheduledDate,
       'payload': payload,
+      'notificationDetails': notificationDetails,
       'matchDateTimeComponents': matchDateTimeComponents,
     });
   }
@@ -74,6 +87,8 @@ class FakeFlutterLocalNotificationsPlugin
 
   @override
   Future<void> cancel({required int id, String? tag}) async {
+    cancelCalls++;
+    cancelledIds.add(id);
     scheduled.removeWhere((n) => n['id'] == id);
   }
 
@@ -84,6 +99,7 @@ class FakeFlutterLocalNotificationsPlugin
 
   @override
   Future<void> cancelAllPendingNotifications() async {
+    cancelAllPendingCalls++;
     scheduled.clear();
   }
 
@@ -267,6 +283,8 @@ void main() {
       expect(capturedPayload, (
         scheduleId: 5,
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
+        scheduledDate: null,
+        slotTime: null,
         notificationId: 99,
       ));
     });
@@ -294,6 +312,8 @@ void main() {
       expect(payload, (
         scheduleId: 3,
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
+        scheduledDate: null,
+        slotTime: null,
         notificationId: 7,
       ));
     });

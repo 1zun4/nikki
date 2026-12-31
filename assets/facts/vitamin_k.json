@@ -10,6 +10,10 @@
         "vitamin k1",
         "vitamin k2"
       ],
+      "label": {
+        "en": "Vitamin K and fat",
+        "de": "Vitamin K und Fett"
+      },
       "text": {
         "en": "In studies reviewed by EFSA, 13% of vitamin K1 from a supplement in gelatin was absorbed without a meal, and about 80% of a dissolved form with a meal containing fat. From vegetable salads, more vitamin K1 was absorbed the more oil was in the dressing, from 0 to 32 g.",
         "de": "In Studien, die die EFSA ausgewertet hat, wurden 13 % des Vitamins K1 aus einem Präparat in Gelatine ohne Mahlzeit aufgenommen und etwa 80 % einer gelösten Form mit einer fetthaltigen Mahlzeit. Aus Gemüsesalaten wurde umso mehr Vitamin K1 aufgenommen, je mehr Öl im Dressing war, von 0 bis 32 g."
@@ -47,6 +51,10 @@
         "vitamin k1",
         "vitamin k2"
       ],
+      "label": {
+        "en": "Vitamin K and warfarin",
+        "de": "Vitamin K und Warfarin"
+      },
       "text": {
         "en": "Vitamin K works against the blood thinner warfarin. In a study cited by EFSA, 130 µg of vitamin K2 (MK-7) a day had as strong an effect against the related medicine acenocoumarol as 315 µg of vitamin K1.",
         "de": "Vitamin K wirkt dem Blutverdünner Warfarin entgegen. In einer von der EFSA zitierten Studie wirkten 130 µg Vitamin K2 (MK-7) am Tag dem verwandten Mittel Acenocoumarol so stark entgegen wie 315 µg Vitamin K1."

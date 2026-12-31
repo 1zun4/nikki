@@ -2,12 +2,15 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:intl/intl.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/controllers/notification_planner.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/planned_notification.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/distribution.dart';
 import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/notification_service.dart';
@@ -17,12 +20,16 @@ int _notificationIdFor(int scheduleId, DateTime dateTime) {
   return Object.hash(scheduleId, dateTime.millisecondsSinceEpoch) & 0x7fffffff;
 }
 
+/// @agent gemini-4-neon
 class NotificationScheduler {
-  static const int _maxScheduled = 400;
+  static int get maxScheduled => isIOS ? 64 : 200;
 
   final NotificationPlanner planner;
   final PreferencesService preferencesService;
   final ScheduleStateProvider? scheduleStateProvider;
+
+  Future<void>? _inFlight;
+  String? _queuedLocale;
 
   NotificationScheduler(
     this.planner,
@@ -30,33 +37,116 @@ class NotificationScheduler {
     this.scheduleStateProvider,
   });
 
-  Future<void> regenerateAll(String localeName) async {
-    await NotificationService().triggerPastPendingNotifications();
-    await NotificationService().cancelPendingNotifications();
+  Future<void> regenerateAll(String localeName) {
+    _queuedLocale = localeName;
+    _inFlight ??= _runQueue();
+    return _inFlight!;
+  }
+
+  Future<void> _runQueue() async {
+    try {
+      while (_queuedLocale != null) {
+        final locale = _queuedLocale!;
+        _queuedLocale = null;
+        await _regenerateOnce(locale);
+      }
+    } finally {
+      _inFlight = null;
+    }
+  }
+
+  Future<void> _regenerateOnce(String localeName) async {
+    final service = NotificationService();
+    await service.triggerPastPendingNotifications();
+    final pending = await service.pendingNotifications();
 
     if (!preferencesService.notificationsEnabled) {
+      if (pending.isNotEmpty) {
+        await service.cancelAllPendingNotifications();
+      }
       return;
     }
 
-    final plans = planner.planNotifications(maxScheduled: _maxScheduled);
-    await Future.wait(plans.map((plan) => _schedule(plan, localeName)));
+    final plans = planner.planNotifications(maxScheduled: maxScheduled);
+    final desired = <int, _DesiredNotification>{};
+    for (final plan in plans) {
+      final id = _notificationIdFor(plan.schedule.id, plan.dateTime);
+      final canQuickTake = MedicationIntakeManager.routeAllowsQuickTake(
+        plan.schedule.administrationRoute,
+      );
+      final title = t.notificationMedicationReminderTitle(
+        scheduleName: plan.schedule.name,
+      );
+      final body = _body(plan, localeName);
+      final scheduledDate = plan.scheduledDate ?? plan.dateTime.toDate;
+      final slotTime = plan.schedule.scheduling is DailySchedule
+          ? (plan.scheduledTime ?? TimeOfDay.fromDateTime(plan.dateTime))
+          : null;
+      final justTakenLabel = canQuickTake ? t.justTaken : null;
+      final payload = service.encodePayload(
+        scheduleId: plan.schedule.id,
+        scheduledTime: plan.dateTime,
+        scheduledDate: scheduledDate,
+        slotTime: slotTime,
+        showJustTakenAction: canQuickTake,
+        justTakenLabel: justTakenLabel,
+      );
+      desired[id] = _DesiredNotification(
+        id: id,
+        plan: plan,
+        title: title,
+        body: body,
+        scheduledDate: scheduledDate,
+        slotTime: slotTime,
+        showJustTakenAction: canQuickTake,
+        justTakenLabel: justTakenLabel,
+        payload: payload,
+      );
+    }
+
+    final pendingById = {
+      for (final request in pending) request.id: request,
+    };
+
+    for (final request in pending) {
+      final match = desired[request.id];
+      if (match == null || !_matchesPending(request, match)) {
+        await service.cancel(request.id);
+      }
+    }
+
+    final toSchedule = [
+      for (final entry in desired.values)
+        if (pendingById[entry.id] == null ||
+            !_matchesPending(pendingById[entry.id]!, entry))
+          entry,
+    ];
+    if (toSchedule.isEmpty) return;
+
+    final mode = await service.scheduleMode();
+    for (final item in toSchedule) {
+      await service.scheduleNotification(
+        id: item.id,
+        scheduleId: item.plan.schedule.id,
+        title: item.title,
+        body: item.body,
+        scheduledTime: item.plan.dateTime,
+        scheduledDate: item.scheduledDate,
+        slotTime: item.slotTime,
+        showJustTakenAction: item.showJustTakenAction,
+        justTakenLabel: item.justTakenLabel,
+        androidScheduleMode: mode,
+      );
+    }
   }
 
-  Future<void> _schedule(PlannedNotification plan, String localeName) {
-    final canQuickTake = MedicationIntakeManager.routeAllowsQuickTake(
-      plan.schedule.administrationRoute,
-    );
-    return NotificationService().scheduleNotification(
-      id: _notificationIdFor(plan.schedule.id, plan.dateTime),
-      scheduleId: plan.schedule.id,
-      title: t.notificationMedicationReminderTitle(
-          scheduleName: plan.schedule.name),
-      body: _body(plan, localeName),
-      scheduledTime: plan.dateTime,
-      showJustTakenAction: canQuickTake,
-      justTakenLabel: t.justTaken,
-    );
-  }
+  bool _matchesPending(
+    dynamic pending,
+    _DesiredNotification desired,
+  ) =>
+      pending.title == desired.title &&
+      pending.body == desired.body &&
+      pending.payload == desired.payload;
 
   String _body(PlannedNotification plan, String localeName) {
     final base = switch (plan.schedule.scheduling) {
@@ -78,4 +168,29 @@ class NotificationScheduler {
     if (mealTiming == null) return base;
     return '$base • ${mealTiming.localizedName}';
   }
+}
+
+/// @agent gemini-4-neon
+class _DesiredNotification {
+  final int id;
+  final PlannedNotification plan;
+  final String title;
+  final String body;
+  final Date scheduledDate;
+  final TimeOfDay? slotTime;
+  final bool showJustTakenAction;
+  final String? justTakenLabel;
+  final String payload;
+
+  const _DesiredNotification({
+    required this.id,
+    required this.plan,
+    required this.title,
+    required this.body,
+    required this.scheduledDate,
+    required this.slotTime,
+    required this.showJustTakenAction,
+    required this.justTakenLabel,
+    required this.payload,
+  });
 }

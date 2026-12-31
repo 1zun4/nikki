@@ -19,26 +19,32 @@ Compound? activeCompoundFor(Molecule molecule) =>
     CompoundCatalogue.byName(molecule.normalizedName);
 
 /// @agent gemini-4-neon
-void setActiveCompoundsForTesting(Iterable<Compound> compounds) {
+Compound? activeCompoundByKey(String key) {
+  final normalized = key.trim().toLowerCase();
+  return _activeCompounds[normalized] ?? CompoundCatalogue.byName(normalized);
+}
+
+/// @agent gemini-4-neon
+void setActiveCompounds(Iterable<Compound> compounds) {
   _activeCompounds
     ..clear()
-    ..addAll({for (final c in compounds) c.normalizedName: c});
+    ..addAll({for (final c in compounds) c.key: c});
 }
 
 /// @agent gemini-4-neon
 bool isCompoundInUse(
-  String normalizedName, {
+  String key, {
   required Iterable<MedicationSchedule> schedules,
   required Iterable<MedicationIntake> intakes,
   required Iterable<MedicationSupplyItem> supplies,
   required Iterable<Compound> compounds,
 }) {
-  final target = normalizedName.trim().toLowerCase();
+  final target = key.trim().toLowerCase();
   if (schedules.any((s) => s.molecule.normalizedName == target)) return true;
   if (intakes.any((i) => i.molecule.normalizedName == target)) return true;
   if (supplies.any((s) => s.molecule.normalizedName == target)) return true;
   for (final compound in compounds) {
-    if (compound.normalizedName == target) continue;
+    if (compound.key == target) continue;
     if (compound.parts.any((part) => part.normalizedCompound == target)) {
       return true;
     }
@@ -57,74 +63,82 @@ class CompoundStore {
     final rows = await _db.query('nikki_compounds');
     _rows.clear();
     for (final row in rows) {
-      final normalized = (row['normalizedName'] as String).trim().toLowerCase();
-      final catalogue = CompoundCatalogue.byName(normalized);
-      final compound = Compound.fromDbMap(
-        row,
-        category: catalogue?.category ?? CompoundCategory.custom,
-      );
-      _rows[normalized] = catalogue == null
-          ? compound
-          : compound.copyWith(
-              synonyms: compound.synonyms.isEmpty
-                  ? catalogue.synonyms
-                  : compound.synonyms,
-              halfLifeFactId:
-                  compound.halfLifeFactId ?? catalogue.halfLifeFactId,
-            );
+      final key = (row['normalizedName'] as String).trim().toLowerCase();
+      final catalogue = CompoundCatalogue.byName(key);
+      if (catalogue != null) {
+        final display = DoseUnit.fromSymbol(row['displayUnit'] as String?);
+        _rows[key] = catalogue.rawUnit == 'mg' && display != null
+            ? catalogue.copyWith(displayUnit: display)
+            : catalogue;
+      } else {
+        _rows[key] = Compound.fromDbMap(row, category: CompoundCategory.custom);
+      }
     }
-    _syncActive();
   }
 
   Future<void> migrateLegacy(SharedPreferences preferences) async {
-    final incoming = <Molecule>[];
     final prefRaw = preferences.getString(_legacyCustomMoleculesKey);
-    if (prefRaw != null) {
-      incoming.addAll(_decodeMolecules(prefRaw));
-    }
+    final prefParsed =
+        prefRaw == null ? null : _decodeMoleculesPerItem(prefRaw);
     final settingRows = await _db.query(
       'nikki_settings',
       where: 'key = ?',
       whereArgs: [_legacyCustomMoleculesKey],
     );
-    for (final row in settingRows) {
-      incoming.addAll(_decodeMolecules(row['value'] as String));
+    final parsedRows = [
+      for (final row in settingRows)
+        (
+          id: row['id'] as int,
+          parsed: _decodeMoleculesPerItem(row['value'] as String),
+        ),
+    ];
+
+    final allMolecules = <Molecule>[
+      if (prefParsed != null) ...prefParsed.molecules,
+      for (final entry in parsedRows) ...entry.parsed.molecules,
+    ];
+    if (allMolecules.isEmpty &&
+        (prefParsed == null || !prefParsed.allValid) &&
+        parsedRows.every((r) => !r.parsed.allValid)) {
+      return;
     }
 
-    if (incoming.isNotEmpty) {
-      final batch = _db.batch();
-      for (final molecule in incoming) {
-        if (CompoundCatalogue.monaMoleculeNames
-            .contains(molecule.normalizedName)) {
-          continue;
-        }
-        if (_rows.containsKey(molecule.normalizedName)) continue;
-        final compound = Compound.fromMolecule(
-          molecule,
-          category:
-              CompoundCatalogue.byName(molecule.normalizedName)?.category ??
-                  CompoundCategory.custom,
-        );
-        batch.insert(
+    var insertedAny = false;
+    await _db.transaction((txn) async {
+      final existingKeys = {
+        ..._rows.keys,
+        for (final row in await txn.query(
+          'nikki_compounds',
+          columns: ['normalizedName'],
+        ))
+          (row['normalizedName'] as String).trim().toLowerCase(),
+      };
+      for (final molecule in allMolecules) {
+        final key = molecule.normalizedName;
+        if (CompoundCatalogue.contains(key)) continue;
+        if (!existingKeys.add(key)) continue;
+        final compound = Compound.fromMolecule(molecule);
+        await txn.insert(
           'nikki_compounds',
           compound.toDbMap(),
           conflictAlgorithm: ConflictAlgorithm.ignore,
         );
+        insertedAny = true;
       }
-      await batch.commit(noResult: true);
-    }
+      for (final entry in parsedRows) {
+        if (!entry.parsed.allValid) continue;
+        await txn.delete(
+          'nikki_settings',
+          where: 'id = ?',
+          whereArgs: [entry.id],
+        );
+      }
+    });
 
-    if (settingRows.isNotEmpty) {
-      await _db.delete(
-        'nikki_settings',
-        where: 'key = ?',
-        whereArgs: [_legacyCustomMoleculesKey],
-      );
-    }
-    if (prefRaw != null) {
+    if (prefParsed != null && prefParsed.allValid) {
       await preferences.remove(_legacyCustomMoleculesKey);
     }
-    if (incoming.isNotEmpty) await load();
+    if (insertedAny) await load();
   }
 
   List<Compound> get ownCompounds => [
@@ -134,62 +148,120 @@ class CompoundStore {
 
   List<Compound> get allCompounds {
     final merged = <String, Compound>{
-      for (final compound in CompoundCatalogue.all)
-        compound.normalizedName: compound,
+      for (final compound in CompoundCatalogue.all) compound.key: compound,
       for (final entry in _rows.entries) entry.key: entry.value,
     };
     return merged.values.toList();
   }
 
-  Compound? byName(String name) {
-    final normalized = name.trim().toLowerCase();
+  Compound? byKey(String key) {
+    final normalized = key.trim().toLowerCase();
     return _rows[normalized] ?? CompoundCatalogue.byName(normalized);
   }
 
-  Future<void> save(Compound compound, {String? previousNormalizedName}) async {
-    final normalized = compound.normalizedName;
-    final previous = previousNormalizedName?.trim().toLowerCase();
-    if (previous != null && previous != normalized) {
-      await _db.delete(
-        'nikki_compounds',
-        where: 'normalizedName = ?',
-        whereArgs: [previous],
-      );
-      _rows.remove(previous);
+  Compound? byDisplayName(String name) {
+    final normalized = name.trim().toLowerCase();
+    for (final compound in allCompounds) {
+      if (compound.key == normalized ||
+          compound.name.trim().toLowerCase() == normalized) {
+        return compound;
+      }
     }
-    final catalogue = CompoundCatalogue.byName(normalized);
-    final stored = compound.copyWith(
-      category: catalogue?.category ?? CompoundCategory.custom,
-    );
+    return null;
+  }
+
+  Future<bool> isInUse(String key) async {
+    final target = key.trim().toLowerCase();
+    for (final compound in allCompounds) {
+      if (compound.key == target) continue;
+      if (compound.parts.any((part) => part.normalizedCompound == target)) {
+        return true;
+      }
+    }
+    for (final table in const [
+      'medication_schedules',
+      'medication_intakes',
+      'supply_items',
+    ]) {
+      final rows = await _db.query(table, columns: ['molecule']);
+      for (final row in rows) {
+        final raw = row['molecule'];
+        if (raw is! String || raw.isEmpty) continue;
+        try {
+          final decoded = jsonDecode(raw);
+          if (decoded is Map && decoded['name'] is String) {
+            if ((decoded['name'] as String).trim().toLowerCase() == target) {
+              return true;
+            }
+          }
+        } catch (_) {}
+      }
+    }
+    return false;
+  }
+
+  Future<void> save(Compound compound) async {
+    final key = compound.key;
+    final catalogue = CompoundCatalogue.byName(key);
+    if (catalogue != null) {
+      final updated = catalogue.rawUnit == 'mg' && compound.displayUnit != null
+          ? catalogue.copyWith(displayUnit: compound.displayUnit)
+          : catalogue;
+      await _db.insert(
+        'nikki_compounds',
+        updated.toDbMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      _rows[key] = updated;
+      return;
+    }
+
+    for (final part in compound.parts) {
+      if (part.normalizedCompound == key) {
+        throw ArgumentError('A compound cannot contain itself');
+      }
+      final target = byKey(part.normalizedCompound);
+      if (target != null && target.isTablet) {
+        throw ArgumentError('A tablet cannot be an ingredient of another');
+      }
+    }
+
+    final existing = _rows[key];
+    final stored = existing == null
+        ? compound.copyWith(category: CompoundCategory.custom)
+        : compound.copyWith(
+            id: existing.id,
+            key: existing.key,
+            moleculeName: existing.moleculeName,
+            category: CompoundCategory.custom,
+          );
+
     await _db.insert(
       'nikki_compounds',
       stored.toDbMap(),
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
-    _rows[normalized] = stored;
-    _syncActive();
+    _rows[key] = stored;
   }
 
-  Future<void> delete(String name) async {
-    final normalized = name.trim().toLowerCase();
+  Future<void> delete(String key) async {
+    final normalized = key.trim().toLowerCase();
     _rows.remove(normalized);
     await _db.delete(
       'nikki_compounds',
       where: 'normalizedName = ?',
       whereArgs: [normalized],
     );
-    _syncActive();
   }
 
   void batchSaveImported(Batch batch, Iterable<Molecule> molecules) {
     final known = {
-      ...CompoundCatalogue.monaMoleculeNames,
       ..._rows.keys,
     };
     for (final molecule in molecules) {
-      final normalized = molecule.normalizedName;
-      if (!known.add(normalized)) continue;
-      if (CompoundCatalogue.contains(normalized)) continue;
+      final key = molecule.normalizedName;
+      if (CompoundCatalogue.contains(key)) continue;
+      if (!known.add(key)) continue;
       final compound = Compound.fromMolecule(molecule);
       batch.insert(
         'nikki_compounds',
@@ -199,23 +271,37 @@ class CompoundStore {
     }
   }
 
-  void _syncActive() {
-    _activeCompounds
-      ..clear()
-      ..addAll(_rows);
-  }
-
-  List<Molecule> _decodeMolecules(String raw) {
+  ({List<Molecule> molecules, bool allValid}) _decodeMoleculesPerItem(
+    String raw,
+  ) {
+    final Object? decoded;
     try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! List) return const [];
-      return [
-        for (final item in decoded)
-          if (item is Map)
-            MoleculeMapper.fromMap(Map<String, dynamic>.from(item)),
-      ];
+      decoded = jsonDecode(raw);
     } catch (_) {
-      return const [];
+      return (molecules: const [], allValid: false);
     }
+    if (decoded is! List) return (molecules: const [], allValid: false);
+    final result = <Molecule>[];
+    var allValid = true;
+    for (final item in decoded) {
+      try {
+        if (item is! Map) {
+          allValid = false;
+          continue;
+        }
+        final map = Map<String, dynamic>.from(item);
+        if (map['name'] is! String ||
+            (map['name'] as String).trim().isEmpty ||
+            map['massUnit'] is! String ||
+            (map['massUnit'] as String).trim().isEmpty) {
+          allValid = false;
+          continue;
+        }
+        result.add(MoleculeMapper.fromMap(map));
+      } catch (_) {
+        allValid = false;
+      }
+    }
+    return (molecules: result, allValid: allValid);
   }
 }

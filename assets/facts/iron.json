@@ -9,6 +9,10 @@
       "compounds": [
         "iron"
       ],
+      "label": {
+        "en": "Iron and coffee",
+        "de": "Eisen und Kaffee"
+      },
       "text": {
         "en": "Compared with water in the morning, coffee cut the absorption of 100 mg of iron by 54%, a breakfast with coffee and orange juice by 66%.",
         "de": "Verglichen mit Wasser am Morgen senkte Kaffee die Aufnahme von 100 mg Eisen um 54 %, ein Frühstück mit Kaffee und Orangensaft um 66 %."
@@ -33,6 +37,10 @@
       "compounds": [
         "multivitamin"
       ],
+      "label": {
+        "en": "Multivitamin with iron and meals",
+        "de": "Multivitamin mit Eisen und Essen"
+      },
       "text": {
         "en": "From two multivitamins for pregnancy with 27 mg of iron, 5.4 and 4.6 mg were absorbed on an empty stomach, and 2.9 and 2.7 mg with a standardized meal. Measured over 8 hours, without the iron of the meal itself.",
         "de": "Aus zwei Multivitaminpräparaten für die Schwangerschaft mit 27 mg Eisen wurden nüchtern 5,4 und 4,6 mg aufgenommen, mit einer Standardmahlzeit 2,9 und 2,7 mg. Gemessen über 8 Stunden, ohne das Eisen aus der Mahlzeit selbst."
@@ -80,6 +88,10 @@
       "alongside": [
         "calcium"
       ],
+      "label": {
+        "en": "Iron and calcium",
+        "de": "Eisen und Calcium"
+      },
       "text": {
         "en": "Without food, 600 mg of calcium lowered the absorption of 18 mg of iron by 49% as calcium citrate and by 62% as calcium phosphate, but not as calcium carbonate. With food, all three lowered it.",
         "de": "Ohne Essen senkten 600 mg Calcium als Calciumcitrat die Aufnahme von 18 mg Eisen um 49 %, als Calciumphosphat um 62 %, als Calciumcarbonat aber nicht. Mit Essen senkten alle drei die Aufnahme."
@@ -107,6 +119,10 @@
       "alongside": [
         "calcium"
       ],
+      "label": {
+        "en": "Iron and daily calcium",
+        "de": "Eisen und tägliches Calcium"
+      },
       "text": {
         "en": "1,200 mg of calcium a day, as carbonate with meals, lowered the absorption of non-heme iron from food from 15.8% to 4.7%. After 6 months, ferritin had not changed in adults who had enough iron.",
         "de": "1.200 mg Calcium am Tag, als Carbonat zu den Mahlzeiten, senkten die Aufnahme von Nicht-Häm-Eisen aus dem Essen von 15,8 % auf 4,7 %. Nach 6 Monaten hatte sich Ferritin bei Erwachsenen mit genug Eisen nicht verändert."
@@ -149,6 +165,10 @@
       "compounds": [
         "iron"
       ],
+      "label": {
+        "en": "Iron daily vs. alternate day",
+        "de": "Eisen täglich vs. jeden zweiten Tag"
+      },
       "text": {
         "en": "Of 14 doses of 60 mg of iron, women with low iron stores absorbed 21.8% when they took one every other day, and 16.3% when they took one every day.",
         "de": "Von 14 Dosen mit 60 mg Eisen nahmen Frauen mit niedrigen Eisenspeichern 21,8 % auf, wenn sie jeden zweiten Tag eine nahmen, und 16,3 %, wenn sie jeden Tag eine nahmen."
@@ -218,6 +238,10 @@
       "alongside": [
         "vitamin c"
       ],
+      "label": {
+        "en": "Iron and vitamin C",
+        "de": "Eisen und Vitamin C"
+      },
       "text": {
         "en": "With 100 mg of iron in the morning, 80 mg of vitamin C raised the absorption by 30%. 500 mg did not raise it further.",
         "de": "Zu 100 mg Eisen am Morgen steigerten 80 mg Vitamin C die Aufnahme um 30 %. 500 mg steigerten sie nicht weiter."
@@ -264,6 +288,10 @@
       "compounds": [
         "iron"
       ],
+      "label": {
+        "en": "Iron and tea",
+        "de": "Eisen und Tee"
+      },
       "text": {
         "en": "Tea with a porridge that contained 4 mg of iron lowered the absorption by 37.2% compared with water. Tea 1 hour after it lowered it by 18.1%.",
         "de": "Tee zu einem Brei mit 4 mg Eisen senkte die Aufnahme gegenüber Wasser um 37,2 %. Tee 1 Stunde danach senkte sie um 18,1 %."

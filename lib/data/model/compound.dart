@@ -15,7 +15,7 @@ enum DoseUnit {
 
   final String symbol;
 
-  bool get isStoredUnit => this != DoseUnit.ug;
+  String get storedSymbol => this == DoseUnit.ug ? 'mg' : symbol;
 
   static DoseUnit? fromSymbol(String? raw) => switch (raw?.trim()) {
         'mg' => DoseUnit.mg,
@@ -26,81 +26,61 @@ enum DoseUnit {
       };
 }
 
-/// @agent gemini-4-neon
-enum IuForm {
-  vitaminD('0.000025', 'vitamin_d3_units'),
-  vitaminARetinol('0.0003', 'vitamin_a_units'),
-  vitaminADietaryBetaCarotene('0.00005', 'vitamin_a_units'),
-  vitaminENatural('0.67', 'vitamin_e_units'),
-  vitaminESynthetic('0.45', 'vitamin_e_units');
+const vitaminDUnitsFactId = 'vitamin_d3_units';
 
-  const IuForm(this._mgPerIuRaw, this.factId);
-
-  final String _mgPerIuRaw;
-  final String factId;
-
-  Decimal get mgPerIu => Decimal.parse(_mgPerIuRaw);
-}
-
-/// @agent gemini-4-neon
-List<IuForm> iuFormsFor(String normalizedName) =>
-    switch (normalizedName.trim().toLowerCase()) {
-      'vitamin d3' || 'vitamin d2' || 'vitamin d' => const [IuForm.vitaminD],
-      'vitamin a' || 'beta-carotene' => const [
-          IuForm.vitaminARetinol,
-          IuForm.vitaminADietaryBetaCarotene,
-        ],
-      'vitamin e' => const [
-          IuForm.vitaminENatural,
-          IuForm.vitaminESynthetic,
-        ],
-      _ => const [],
-    };
-
+final Decimal vitaminDMgPerIu = Decimal.parse('0.000025');
 final Decimal _thousandDecimal = Decimal.fromInt(1000);
+
+/// @agent gemini-4-neon
+bool supportsVitaminDIu(String compoundKey) =>
+    compoundKey.trim().toLowerCase() == 'vitamin d3';
+
+/// @agent gemini-4-neon
+List<DoseUnit> convertibleUnitsFor(String compoundKey, String storedMassUnit) {
+  if (storedMassUnit != 'mg') return const [];
+  return [
+    DoseUnit.mg,
+    DoseUnit.ug,
+    if (supportsVitaminDIu(compoundKey)) DoseUnit.iu,
+  ];
+}
 
 /// @agent gemini-4-neon
 Decimal toStoredDose(
   Decimal entered, {
   required DoseUnit from,
-  required DoseUnit stored,
-  IuForm? iuForm,
+  required String storedMassUnit,
+  required String compoundKey,
 }) {
-  if (from == stored) return entered;
-  if (stored == DoseUnit.mg) {
-    return switch (from) {
-      DoseUnit.mg => entered,
-      DoseUnit.ug =>
-        (entered.toRational() / _thousandDecimal.toRational()).toDecimal(),
-      DoseUnit.iu => iuForm != null
-          ? entered * iuForm.mgPerIu
-          : throw ArgumentError('IU conversion requires a sourced form'),
-      DoseUnit.pieces => throw ArgumentError('Cannot convert pieces to mg'),
-    };
-  }
-  throw ArgumentError('Cannot convert ${from.symbol} to ${stored.symbol}');
+  if (storedMassUnit != 'mg') return entered;
+  return switch (from) {
+    DoseUnit.mg => entered,
+    DoseUnit.ug =>
+      (entered.toRational() / _thousandDecimal.toRational()).toDecimal(),
+    DoseUnit.iu => supportsVitaminDIu(compoundKey)
+        ? entered * vitaminDMgPerIu
+        : throw ArgumentError('IU conversion is only supported for vitamin D'),
+    DoseUnit.pieces => throw ArgumentError('Cannot convert pieces to mg'),
+  };
 }
 
 /// @agent gemini-4-neon
 Decimal fromStoredDose(
   Decimal storedAmount, {
-  required DoseUnit stored,
+  required String storedMassUnit,
   required DoseUnit to,
-  IuForm? iuForm,
+  required String compoundKey,
 }) {
-  if (to == stored) return storedAmount;
-  if (stored == DoseUnit.mg) {
-    return switch (to) {
-      DoseUnit.mg => storedAmount,
-      DoseUnit.ug => storedAmount * _thousandDecimal,
-      DoseUnit.iu => iuForm != null
-          ? (storedAmount.toRational() / iuForm.mgPerIu.toRational())
-              .toDecimal(scaleOnInfinitePrecision: 4)
-          : throw ArgumentError('IU conversion requires a sourced form'),
-      DoseUnit.pieces => throw ArgumentError('Cannot convert mg to pieces'),
-    };
-  }
-  throw ArgumentError('Cannot convert ${stored.symbol} to ${to.symbol}');
+  if (storedMassUnit != 'mg') return storedAmount;
+  return switch (to) {
+    DoseUnit.mg => storedAmount,
+    DoseUnit.ug => storedAmount * _thousandDecimal,
+    DoseUnit.iu => supportsVitaminDIu(compoundKey)
+        ? (storedAmount.toRational() / vitaminDMgPerIu.toRational())
+            .toDecimal(scaleOnInfinitePrecision: 4)
+        : storedAmount,
+    DoseUnit.pieces => storedAmount,
+  };
 }
 
 /// @agent gemini-4-neon
@@ -110,47 +90,57 @@ enum CompoundCategory { hormone, vitamin, medicine, library, custom }
 class CompoundPart {
   final String compound;
   final Decimal amount;
-  final DoseUnit storedUnit;
-  final DoseUnit displayUnit;
-  final IuForm? iuForm;
+  final String rawUnit;
+  final DoseUnit? displayUnit;
 
   const CompoundPart({
     required this.compound,
     required this.amount,
-    this.storedUnit = DoseUnit.mg,
-    DoseUnit? displayUnit,
-    this.iuForm,
-  }) : displayUnit = displayUnit ?? storedUnit;
+    this.rawUnit = 'mg',
+    this.displayUnit,
+  });
 
   String get normalizedCompound => compound.trim().toLowerCase();
 
-  Decimal get displayAmount => fromStoredDose(
-        amount,
-        stored: storedUnit,
-        to: displayUnit,
-        iuForm: iuForm,
-      );
+  DoseUnit? get effectiveDisplayUnit {
+    if (rawUnit != 'mg') return null;
+    final unit = displayUnit ?? DoseUnit.mg;
+    if (unit == DoseUnit.iu && !supportsVitaminDIu(normalizedCompound)) {
+      return DoseUnit.mg;
+    }
+    if (unit == DoseUnit.pieces) return DoseUnit.mg;
+    return unit;
+  }
+
+  Decimal get displayAmount {
+    final unit = effectiveDisplayUnit;
+    if (unit == null) return amount;
+    return fromStoredDose(
+      amount,
+      storedMassUnit: rawUnit,
+      to: unit,
+      compoundKey: normalizedCompound,
+    );
+  }
+
+  String get displayUnitSymbol => effectiveDisplayUnit?.symbol ?? rawUnit;
 
   Map<String, Object?> toMap() => {
         'compound': compound,
         'amount': amount.toString(),
-        'storedUnit': storedUnit.symbol,
-        'displayUnit': displayUnit.symbol,
-        if (iuForm != null) 'iuForm': iuForm!.name,
+        'storedUnit': rawUnit,
+        if (displayUnit != null) 'displayUnit': displayUnit!.symbol,
       };
 
   factory CompoundPart.fromMap(Map<String, Object?> map) {
-    final storedUnit =
-        DoseUnit.fromSymbol(map['storedUnit'] as String?) ?? DoseUnit.mg;
-    final displayUnit =
-        DoseUnit.fromSymbol(map['displayUnit'] as String?) ?? storedUnit;
-    final iuFormName = map['iuForm'] as String?;
+    final rawUnit = (map['storedUnit'] as String?)?.trim();
+    final unit = (rawUnit == null || rawUnit.isEmpty) ? 'mg' : rawUnit;
+    final display = DoseUnit.fromSymbol(map['displayUnit'] as String?);
     return CompoundPart(
       compound: map['compound'] as String,
       amount: Decimal.parse(map['amount'] as String),
-      storedUnit: storedUnit,
-      displayUnit: displayUnit,
-      iuForm: iuFormName == null ? null : IuForm.values.byName(iuFormName),
+      rawUnit: unit,
+      displayUnit: unit == 'mg' ? (display ?? DoseUnit.mg) : null,
     );
   }
 
@@ -160,26 +150,56 @@ class CompoundPart {
       other is CompoundPart &&
           other.compound == compound &&
           other.amount == amount &&
-          other.storedUnit == storedUnit &&
-          other.displayUnit == displayUnit &&
-          other.iuForm == iuForm;
+          other.rawUnit == rawUnit &&
+          other.displayUnit == displayUnit;
 
   @override
-  int get hashCode =>
-      Object.hash(compound, amount, storedUnit, displayUnit, iuForm);
+  int get hashCode => Object.hash(compound, amount, rawUnit, displayUnit);
 }
+
+const Set<String> euAnnexXiiiCompoundKeys = {
+  'vitamin a',
+  'vitamin d3',
+  'vitamin e',
+  'vitamin k1',
+  'vitamin c',
+  'vitamin b1',
+  'vitamin b2',
+  'vitamin b3',
+  'vitamin b6',
+  'folate',
+  'vitamin b12',
+  'biotin',
+  'pantothenic acid',
+  'potassium',
+  'chloride',
+  'calcium',
+  'phosphorus',
+  'magnesium',
+  'iron',
+  'zinc',
+  'copper',
+  'manganese',
+  'fluoride',
+  'selenium',
+  'chromium',
+  'molybdenum',
+  'iodine',
+};
 
 /// @agent gemini-4-neon
 class Compound {
   final int id;
   final String name;
+  final String key;
+  final String moleculeName;
   final List<String> synonyms;
-  final DoseUnit storedUnit;
-  final DoseUnit displayUnit;
-  final IuForm? iuForm;
+  final String? displaySynonymEn;
+  final String? displaySynonymDe;
+  final String rawUnit;
+  final DoseUnit? displayUnit;
   final List<CompoundPart> parts;
   final Decimal? halfLifeHours;
-  final String? halfLifeFactId;
   final String? notes;
   final String? rateUnit;
   final CompoundCategory category;
@@ -187,56 +207,82 @@ class Compound {
   Compound({
     int? id,
     required this.name,
+    String? key,
+    String? moleculeName,
     this.synonyms = const [],
-    this.storedUnit = DoseUnit.mg,
+    this.displaySynonymEn,
+    this.displaySynonymDe,
+    this.rawUnit = 'mg',
     DoseUnit? displayUnit,
-    this.iuForm,
     this.parts = const [],
     this.halfLifeHours,
-    this.halfLifeFactId,
     this.notes,
     this.rateUnit,
     this.category = CompoundCategory.custom,
-  })  : id = id ?? idFor('nikki_compounds', name.trim().toLowerCase()),
-        displayUnit = displayUnit ?? storedUnit;
+  })  : key = (key ?? name).trim().toLowerCase(),
+        moleculeName = moleculeName ?? name,
+        id = id ?? idFor('nikki_compounds', (key ?? name).trim().toLowerCase()),
+        displayUnit = rawUnit == 'mg' ? (displayUnit ?? DoseUnit.mg) : null;
 
-  String get normalizedName => name.trim().toLowerCase();
+  String get normalizedName => key;
 
   bool get isCustom => category == CompoundCategory.custom;
 
+  bool get isTablet => parts.isNotEmpty;
+
+  bool get countsAsMultivitamin =>
+      parts
+          .map((part) => part.normalizedCompound)
+          .toSet()
+          .intersection(euAnnexXiiiCompoundKeys)
+          .length >=
+      2;
+
+  DoseUnit get effectiveDisplayUnit {
+    if (rawUnit != 'mg') {
+      return DoseUnit.fromSymbol(rawUnit) ?? DoseUnit.mg;
+    }
+    final unit = displayUnit ?? DoseUnit.mg;
+    if (unit == DoseUnit.iu && !supportsVitaminDIu(key)) return DoseUnit.mg;
+    if (unit == DoseUnit.pieces) return DoseUnit.mg;
+    return unit;
+  }
+
+  String get displayUnitSymbol =>
+      rawUnit == 'mg' ? effectiveDisplayUnit.symbol : rawUnit;
+
   Molecule toMolecule() => Molecule(
-        name: name,
-        massUnit: storedUnit.symbol,
+        name: moleculeName,
+        massUnit: rawUnit,
         rateUnit: rateUnit,
       );
 
-  List<DoseUnit> get selectableDisplayUnits => switch (storedUnit) {
-        DoseUnit.mg => [
-            DoseUnit.mg,
-            DoseUnit.ug,
-            if (iuFormsFor(normalizedName).isNotEmpty) DoseUnit.iu,
-          ],
-        _ => [storedUnit],
-      };
+  List<DoseUnit> get selectableDisplayUnits =>
+      convertibleUnitsFor(key, rawUnit);
 
   Set<String> get containedCompounds => {
-        normalizedName,
+        key,
+        for (final part in parts) part.normalizedCompound,
+        if (countsAsMultivitamin) 'multivitamin',
+      };
+
+  Set<String> get ingredientCompounds => {
         for (final part in parts) part.normalizedCompound,
       };
 
   Compound copyWith({
     int? id,
     String? name,
+    String? key,
+    String? moleculeName,
     List<String>? synonyms,
-    DoseUnit? storedUnit,
+    String? displaySynonymEn,
+    String? displaySynonymDe,
+    String? rawUnit,
     DoseUnit? displayUnit,
-    IuForm? iuForm,
-    bool clearIuForm = false,
     List<CompoundPart>? parts,
     Decimal? halfLifeHours,
     bool clearHalfLifeHours = false,
-    String? halfLifeFactId,
-    bool clearHalfLifeFactId = false,
     String? notes,
     bool clearNotes = false,
     String? rateUnit,
@@ -245,16 +291,16 @@ class Compound {
       Compound(
         id: id ?? this.id,
         name: name ?? this.name,
+        key: key ?? this.key,
+        moleculeName: moleculeName ?? this.moleculeName,
         synonyms: synonyms ?? this.synonyms,
-        storedUnit: storedUnit ?? this.storedUnit,
+        displaySynonymEn: displaySynonymEn ?? this.displaySynonymEn,
+        displaySynonymDe: displaySynonymDe ?? this.displaySynonymDe,
+        rawUnit: rawUnit ?? this.rawUnit,
         displayUnit: displayUnit ?? this.displayUnit,
-        iuForm: clearIuForm ? null : (iuForm ?? this.iuForm),
         parts: parts ?? this.parts,
         halfLifeHours:
             clearHalfLifeHours ? null : (halfLifeHours ?? this.halfLifeHours),
-        halfLifeFactId: clearHalfLifeFactId
-            ? null
-            : (halfLifeFactId ?? this.halfLifeFactId),
         notes: clearNotes ? null : (notes ?? this.notes),
         rateUnit: rateUnit ?? this.rateUnit,
         category: category ?? this.category,
@@ -263,14 +309,13 @@ class Compound {
   Map<String, Object?> toDbMap() => {
         'id': id,
         'name': name,
-        'normalizedName': normalizedName,
+        'normalizedName': key,
+        'moleculeName': moleculeName,
         'synonyms': jsonEncode(synonyms),
-        'unit': storedUnit.symbol,
-        'displayUnit': displayUnit.symbol,
-        'iuForm': iuForm?.name,
+        'unit': rawUnit,
+        'displayUnit': displayUnit?.symbol,
         'parts': jsonEncode([for (final part in parts) part.toMap()]),
         'halfLifeHours': halfLifeHours?.toString(),
-        'halfLifeFactId': halfLifeFactId,
         'notes': notes,
         'rateUnit': rateUnit,
       };
@@ -279,23 +324,25 @@ class Compound {
     Map<String, Object?> map, {
     CompoundCategory category = CompoundCategory.custom,
   }) {
-    final storedUnit =
-        DoseUnit.fromSymbol(map['unit'] as String?) ?? DoseUnit.mg;
-    final displayUnit =
-        DoseUnit.fromSymbol(map['displayUnit'] as String?) ?? storedUnit;
-    final iuFormName = map['iuForm'] as String?;
+    final name = map['name'] as String;
+    final key = (map['normalizedName'] as String).trim().toLowerCase();
+    final moleculeName = (map['moleculeName'] as String?) ?? name;
+    final rawUnit = (map['unit'] as String?)?.trim();
+    final unit = (rawUnit == null || rawUnit.isEmpty) ? 'mg' : rawUnit;
+    final displayUnit = DoseUnit.fromSymbol(map['displayUnit'] as String?);
     final rawSynonyms = map['synonyms'] as String?;
     final rawParts = map['parts'] as String?;
     final rawHalfLife = map['halfLifeHours'] as String?;
     return Compound(
       id: map['id'] as int,
-      name: map['name'] as String,
+      name: name,
+      key: key,
+      moleculeName: moleculeName,
       synonyms: rawSynonyms == null
           ? const []
           : (jsonDecode(rawSynonyms) as List).cast<String>(),
-      storedUnit: storedUnit,
-      displayUnit: displayUnit,
-      iuForm: iuFormName == null ? null : IuForm.values.byName(iuFormName),
+      rawUnit: unit,
+      displayUnit: unit == 'mg' ? (displayUnit ?? DoseUnit.mg) : null,
       parts: rawParts == null
           ? const []
           : [
@@ -303,7 +350,6 @@ class Compound {
                 CompoundPart.fromMap(Map<String, Object?>.from(part as Map)),
             ],
       halfLifeHours: rawHalfLife == null ? null : Decimal.parse(rawHalfLife),
-      halfLifeFactId: map['halfLifeFactId'] as String?,
       notes: map['notes'] as String?,
       rateUnit: map['rateUnit'] as String?,
       category: category,
@@ -313,17 +359,14 @@ class Compound {
   factory Compound.fromMolecule(
     Molecule molecule, {
     CompoundCategory category = CompoundCategory.custom,
-  }) {
-    final parsed = DoseUnit.fromSymbol(molecule.massUnit);
-    final stored =
-        parsed == null || !parsed.isStoredUnit ? DoseUnit.mg : parsed;
-    final display = parsed ?? DoseUnit.mg;
-    return Compound(
-      name: molecule.name,
-      storedUnit: stored,
-      displayUnit: display,
-      rateUnit: molecule.rateUnit,
-      category: category,
-    );
-  }
+  }) =>
+      Compound(
+        name: molecule.name,
+        key: molecule.normalizedName,
+        moleculeName: molecule.name,
+        rawUnit: molecule.massUnit,
+        displayUnit: molecule.massUnit == 'mg' ? DoseUnit.mg : null,
+        rateUnit: molecule.rateUnit,
+        category: category,
+      );
 }

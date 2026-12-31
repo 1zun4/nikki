@@ -43,7 +43,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   late TextEditingController _doseController;
   Molecule? _molecule;
   DoseUnit _displayUnit = DoseUnit.mg;
-  IuForm? _iuForm;
+  Decimal? _storedDose;
+  String? _autoFilledName;
   AdministrationRoute? _administrationRoute;
   Ester? _ester;
   DosingBasis _dosingBasis = DosingBasis.mass;
@@ -66,21 +67,13 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   String? get _startDateError =>
       MedicationSchedule.validateStartDate(_startDate);
 
-  bool get _needsIuForm =>
-      _molecule != null &&
-      _dosingBasis == DosingBasis.mass &&
-      _displayUnit == DoseUnit.iu &&
-      _molecule!.storedDoseUnit() == DoseUnit.mg &&
-      _iuForm == null;
-
   bool get _isFormValid =>
       _nameError == null &&
       _doseError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
       _esterError == null &&
-      _startDateError == null &&
-      !_needsIuForm;
+      _startDateError == null;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -98,8 +91,26 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
     if (molecule != null) {
       setState(() {
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit();
-        _iuForm = molecule.displayIuForm();
+        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
+        final compound = _preferencesService.compoundFor(molecule);
+        final currentName = _nameController.text.trim();
+        if (currentName.isEmpty || currentName == _autoFilledName) {
+          final filled = molecule.localizedName;
+          _nameController.text = filled;
+          _autoFilledName = filled;
+        }
+        if (_administrationRoute == null &&
+            compound?.category == CompoundCategory.vitamin) {
+          _administrationRoute = AdministrationRoute.oral;
+        }
+        final entered = _doseController.text.toDecimalOrNull;
+        _storedDose = entered == null
+            ? null
+            : molecule.toStoredAmount(
+                entered,
+                _dosingBasis,
+                unit: _displayUnit,
+              );
         if (!_useEsterField) {
           _ester = null;
         }
@@ -108,6 +119,35 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
         }
       });
     }
+  }
+
+  void _onUnitChanged(DoseUnit next) {
+    final molecule = _molecule;
+    if (molecule == null || next == _displayUnit) return;
+    setState(() {
+      _displayUnit = next;
+      if (_storedDose != null) {
+        _doseController.text = molecule.localizedAmountNumber(
+          _storedDose!,
+          _dosingBasis,
+          unit: next,
+        );
+      }
+    });
+  }
+
+  void _onDoseChanged() {
+    final molecule = _molecule;
+    final entered = _doseController.text.toDecimalOrNull;
+    setState(() {
+      _storedDose = molecule == null || entered == null
+          ? null
+          : molecule.toStoredAmount(
+              entered,
+              _dosingBasis,
+              unit: _displayUnit,
+            );
+    });
   }
 
   void _onAdministrationRouteChanged(AdministrationRoute? administrationRoute) {
@@ -144,23 +184,15 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
     setState(() {});
   }
 
-  Future<void> _next() async {
+  void _next() {
     final name = _nameController.text;
     final molecule = _molecule!;
-    if (_dosingBasis == DosingBasis.mass) {
-      await _preferencesService.setCompoundDisplayUnit(
-        molecule,
-        _displayUnit,
-        iuForm: _iuForm,
-      );
-    }
-    if (!mounted) return;
-    final Decimal dose = molecule.toStoredAmount(
-      _doseController.text.toDecimal,
-      _dosingBasis,
-      unit: _displayUnit,
-      iuForm: _iuForm,
-    );
+    final Decimal dose = _storedDose ??
+        molecule.toStoredAmount(
+          _doseController.text.toDecimal,
+          _dosingBasis,
+          unit: _displayUnit,
+        );
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -172,6 +204,10 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           ester: _ester,
           startDate: _startDate,
           dosingBasis: _dosingBasis,
+          displayUnit:
+              _dosingBasis == DosingBasis.mass && molecule.isConvertibleMass
+                  ? _displayUnit
+                  : null,
         ),
       ),
     );
@@ -231,28 +267,25 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
-        FormTextField(
-          controller: _doseController,
-          label: t.amount,
-          fieldKey: const ValueKey('newScheduleAmount'),
-          suffixText: _molecule == null
-              ? null
-              : _dosingBasis == DosingBasis.releaseRate
-                  ? _molecule!.localizedUnit(_dosingBasis)
-                  : _displayUnit.localizedName,
-          onChanged: _refresh,
-          inputType: TextInputType.numberWithOptions(decimal: true),
-          regexFormatter: RegexPatterns.floatNumber,
-        ),
         if (_molecule != null)
           DoseUnitPicker(
             molecule: _molecule!,
             dosingBasis: _dosingBasis,
             selectedUnit: _displayUnit,
-            selectedIuForm: _iuForm,
-            onUnitChanged: (unit) => setState(() => _displayUnit = unit),
-            onIuFormChanged: (form) => setState(() => _iuForm = form),
+            onUnitChanged: _onUnitChanged,
           ),
+        FormTextField(
+          controller: _doseController,
+          label: t.amount,
+          fieldKey: const ValueKey('newScheduleAmount'),
+          suffixText: _molecule?.localizedDisplayUnit(
+            _dosingBasis,
+            unit: _displayUnit,
+          ),
+          onChanged: _onDoseChanged,
+          inputType: TextInputType.numberWithOptions(decimal: true),
+          regexFormatter: RegexPatterns.floatNumber,
+        ),
         if (_molecule != null && _administrationRoute != null)
           DosingBasisField(
             molecule: _molecule!,

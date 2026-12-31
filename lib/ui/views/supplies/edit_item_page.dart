@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
@@ -48,7 +49,8 @@ class _EditItemPageState extends State<EditItemPage> {
   late TextEditingController _nameController;
   late Molecule _molecule;
   late DoseUnit _displayUnit;
-  IuForm? _iuForm;
+  late Decimal _storedDosePerUnit;
+  bool _dosePerUnitEdited = false;
   late AdministrationRoute _administrationRoute;
   late Ester? _ester;
   late DeliveryForm? _deliveryForm;
@@ -86,12 +88,6 @@ class _EditItemPageState extends State<EditItemPage> {
   String get _dosePerUnitLabel =>
       dosePerUnitFieldLabel(_administrationRoute, _deliveryForm);
 
-  bool get _needsIuForm =>
-      _dosingBasis == DosingBasis.mass &&
-      _displayUnit == DoseUnit.iu &&
-      _molecule.storedDoseUnit() == DoseUnit.mg &&
-      _iuForm == null;
-
   bool get _isFormValid =>
       _nameError == null &&
       _totalAmountError == null &&
@@ -99,8 +95,7 @@ class _EditItemPageState extends State<EditItemPage> {
       _dosePerUnitError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
-      _esterError == null &&
-      !_needsIuForm;
+      _esterError == null;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -113,8 +108,16 @@ class _EditItemPageState extends State<EditItemPage> {
     if (molecule != null) {
       setState(() {
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit();
-        _iuForm = molecule.displayIuForm();
+        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
+        final entered = _dosePerUnitController.text.toDecimalOrNull;
+        if (entered != null) {
+          _storedDosePerUnit = molecule.toStoredAmount(
+            entered,
+            _dosingBasis,
+            unit: _displayUnit,
+          );
+          _dosePerUnitEdited = true;
+        }
 
         if (!_useEsterField) {
           _ester = null;
@@ -125,6 +128,32 @@ class _EditItemPageState extends State<EditItemPage> {
         }
       });
     }
+  }
+
+  void _onUnitChanged(DoseUnit next) {
+    if (next == _displayUnit) return;
+    setState(() {
+      _displayUnit = next;
+      _dosePerUnitController.text = _molecule.localizedAmountNumber(
+        _storedDosePerUnit,
+        _dosingBasis,
+        unit: next,
+      );
+    });
+  }
+
+  void _onDosePerUnitChanged() {
+    final entered = _dosePerUnitController.text.toDecimalOrNull;
+    setState(() {
+      if (entered != null) {
+        _dosePerUnitEdited = true;
+        _storedDosePerUnit = _molecule.toStoredAmount(
+          entered,
+          _dosingBasis,
+          unit: _displayUnit,
+        );
+      }
+    });
   }
 
   void _onAdministrationRouteChanged(AdministrationRoute? administrationRoute) {
@@ -181,20 +210,20 @@ class _EditItemPageState extends State<EditItemPage> {
 
     final ester = _useEsterField ? _ester : null;
     final dosingBasis = _supportsReleaseRate ? _dosingBasis : DosingBasis.mass;
-    if (dosingBasis == DosingBasis.mass) {
+    if (dosingBasis == DosingBasis.mass && _molecule.isConvertibleMass) {
       await _preferencesService.setCompoundDisplayUnit(
         _molecule,
         _displayUnit,
-        iuForm: _iuForm,
       );
     }
     if (!mounted) return;
-    final dosePerUnit = _molecule.toStoredAmount(
-      _dosePerUnitController.text.toDecimal,
-      dosingBasis,
-      unit: _displayUnit,
-      iuForm: _iuForm,
-    );
+    final dosePerUnit = _dosePerUnitEdited
+        ? _molecule.toStoredAmount(
+            _dosePerUnitController.text.toDecimal,
+            dosingBasis,
+            unit: _displayUnit,
+          )
+        : _storedDosePerUnit;
     final totalDose = dosePerUnit * _totalAmountController.text.toDecimal;
     final usedDose = dosePerUnit * _usedAmountController.text.toDecimal;
 
@@ -231,8 +260,8 @@ class _EditItemPageState extends State<EditItemPage> {
   void initState() {
     super.initState();
     _molecule = widget.item.molecule;
-    _displayUnit = _molecule.displayDoseUnit();
-    _iuForm = _molecule.displayIuForm();
+    _displayUnit = _molecule.displayDoseUnit() ?? DoseUnit.mg;
+    _storedDosePerUnit = widget.item.dosePerUnit;
     _administrationRoute = widget.item.administrationRoute;
     _ester = widget.item.ester;
     _deliveryForm = widget.item.deliveryForm;
@@ -245,10 +274,9 @@ class _EditItemPageState extends State<EditItemPage> {
     _usedAmountController = TextEditingController(text: usedAmountText);
     _dosePerUnitController = TextEditingController(
       text: _molecule.localizedAmountNumber(
-        widget.item.dosePerUnit,
+        _storedDosePerUnit,
         _dosingBasis,
         unit: _displayUnit,
-        iuForm: _iuForm,
       ),
     );
     _nameController = TextEditingController(text: widget.item.name);
@@ -330,10 +358,16 @@ class _EditItemPageState extends State<EditItemPage> {
             suffixText: _unitLabel,
             errorText: _usedAmountError,
             regexFormatter: RegexPatterns.floatNumber),
+        DoseUnitPicker(
+          molecule: _molecule,
+          dosingBasis: _dosingBasis,
+          selectedUnit: _displayUnit,
+          onUnitChanged: _onUnitChanged,
+        ),
         FormTextField(
           controller: _dosePerUnitController,
           label: _dosePerUnitLabel,
-          onChanged: _refresh,
+          onChanged: _onDosePerUnitChanged,
           inputType: TextInputType.numberWithOptions(decimal: true),
           suffixText: doseUnitLabel(
             _molecule,
@@ -341,18 +375,9 @@ class _EditItemPageState extends State<EditItemPage> {
             _administrationRoute,
             _deliveryForm,
             unit: _displayUnit,
-            iuForm: _iuForm,
           ),
           errorText: _dosePerUnitError,
           regexFormatter: RegexPatterns.floatNumber,
-        ),
-        DoseUnitPicker(
-          molecule: _molecule,
-          dosingBasis: _dosingBasis,
-          selectedUnit: _displayUnit,
-          selectedIuForm: _iuForm,
-          onUnitChanged: (unit) => setState(() => _displayUnit = unit),
-          onIuFormChanged: (form) => setState(() => _iuForm = form),
         ),
         DosingBasisField(
           molecule: _molecule,

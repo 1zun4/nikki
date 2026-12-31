@@ -33,6 +33,7 @@ class Fact extends Statement with FactMappable {
   final List<String> compounds;
   final List<String> alongside;
   final FactAspect? aspect;
+  final LocalizedText? label;
   final List<Statement> disagreeing;
 
   Fact({
@@ -40,6 +41,7 @@ class Fact extends Statement with FactMappable {
     this.compounds = const [],
     this.alongside = const [],
     this.aspect,
+    this.label,
     required super.text,
     required super.sources,
     this.disagreeing = const [],
@@ -59,6 +61,7 @@ class Fact extends Statement with FactMappable {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 @MappableEnum()
 enum FactAspect {
   status,
@@ -70,6 +73,8 @@ enum FactAspect {
   storage,
   sideEffects,
   warnings,
+  units,
+  labs,
 }
 
 /// @agent claude-opus-5-6

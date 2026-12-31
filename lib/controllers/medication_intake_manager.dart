@@ -10,6 +10,7 @@ import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/supply_item_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
@@ -47,6 +48,13 @@ class QuickTakeNeedsForm extends QuickTakeResult {
 /// @agent gemini-4-neon
 class QuickTakeAlreadyLogged extends QuickTakeResult {
   const QuickTakeAlreadyLogged();
+}
+
+/// @agent gemini-4-neon
+class QuickTakeAmbiguous extends QuickTakeResult {
+  final MedicationIntake existingIntake;
+
+  const QuickTakeAmbiguous(this.existingIntake);
 }
 
 class MedicationIntakeManager {
@@ -132,8 +140,16 @@ class MedicationIntakeManager {
       schedule.administrationRoute,
       schedule.ester,
     );
+    if (options.length > 1) {
+      final lastIntake =
+          _medicationIntakeProvider.getLastTakenIntakeForSchedule(schedule.id);
+      final lastSupplyId = lastIntake?.medicationSupplyItemId;
+      final lastUsedMatches = lastSupplyId != null &&
+          options.any((item) => item.id == lastSupplyId);
+      final usedCount = options.where((item) => item.isUsed).length;
+      if (!lastUsedMatches && usedCount != 1) return false;
+    }
     final suggested = suggestMedicationItem(schedule: schedule);
-    if (suggested == null && options.length > 1) return false;
     if (suggested != null && !suggested.canUseDose(schedule.dose)) return false;
     final consumables = suggestConsumableItems(schedule: schedule);
     for (final group in consumables.groupListsBy((g) => g.id).values) {
@@ -160,10 +176,26 @@ class MedicationIntakeManager {
         .isNotEmpty) {
       return true;
     }
-    return scheduledDate.isToday &&
-        _medicationIntakeProvider
-            .getIntakesForScheduleTakenOn(schedule.id, scheduledDate)
-            .isNotEmpty;
+    return _medicationIntakeProvider
+        .getTakenIntakesDescForSchedule(schedule.id)
+        .any((intake) =>
+            intake.takenLocalDate != null &&
+            !intake.takenLocalDate!.isBefore(scheduledDate));
+  }
+
+  MedicationIntake? existingUnslottedIntakeOn(
+    MedicationSchedule schedule,
+    Date? scheduledDate,
+  ) {
+    if (scheduledDate == null || schedule.scheduling is! DailySchedule) {
+      return null;
+    }
+    return _medicationIntakeProvider
+        .getIntakesForScheduleTakenOn(schedule.id, scheduledDate)
+        .firstWhereOrNull(
+          (intake) =>
+              intake.scheduledDate == null && intake.scheduledTime == null,
+        );
   }
 
   Future<QuickTakeResult> quickTake({
@@ -172,18 +204,26 @@ class MedicationIntakeManager {
     TimeOfDay? scheduledTime,
     DateTime? takenDateTime,
   }) async {
-    if (!canQuickTake(schedule)) return const QuickTakeNeedsForm();
     final key =
         '${schedule.id}/${scheduledDate ?? ''}/${scheduledTime?.hour ?? ''}:${scheduledTime?.minute ?? ''}';
     if (_inFlightSlots.contains(key)) return const QuickTakeAlreadyLogged();
     if (isSlotLogged(schedule, scheduledDate, scheduledTime)) {
       return const QuickTakeAlreadyLogged();
     }
+    final unslotted = existingUnslottedIntakeOn(schedule, scheduledDate);
+    if (unslotted != null) {
+      return QuickTakeAmbiguous(unslotted);
+    }
+    if (!canQuickTake(schedule)) return const QuickTakeNeedsForm();
 
     _inFlightSlots.add(key);
     try {
       if (isSlotLogged(schedule, scheduledDate, scheduledTime)) {
         return const QuickTakeAlreadyLogged();
+      }
+      final unslottedNow = existingUnslottedIntakeOn(schedule, scheduledDate);
+      if (unslottedNow != null) {
+        return QuickTakeAmbiguous(unslottedNow);
       }
       final suggested = suggestMedicationItem(schedule: schedule);
       final consumables = suggestConsumableItems(schedule: schedule);
@@ -209,6 +249,44 @@ class MedicationIntakeManager {
       _inFlightSlots.remove(key);
     }
   }
+
+  Future<bool> undoQuickTake(MedicationIntake logged) async {
+    final db = await _medicationIntakeProvider.repository.database;
+    final rows = await db.query(
+      'medication_intakes',
+      where: 'id = ?',
+      whereArgs: [logged.id],
+    );
+    if (rows.isEmpty) return false;
+    final live =
+        MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(rows.first));
+    if (!_matchesLogged(live, logged)) return false;
+
+    final affectedSupplies = <int>{
+      if (live.medicationSupplyItemId case final id?) id,
+      ...live.consumableSupplyItemIds,
+    };
+
+    await recordUnexplainedStock(db);
+    await _medicationIntakeProvider.deleteIntake(live);
+    await settleStock(db, affectedSupplies);
+    await _supplyItemProvider.fetchItems();
+    return true;
+  }
+
+  bool _matchesLogged(MedicationIntake live, MedicationIntake logged) =>
+      live.takenDose == logged.takenDose &&
+      live.takenDateTime == logged.takenDateTime &&
+      live.scheduledDate == logged.scheduledDate &&
+      live.scheduledTime == logged.scheduledTime &&
+      live.medicationSupplyItemId == logged.medicationSupplyItemId &&
+      const ListEquality<int>().equals(
+        live.consumableSupplyItemIds,
+        logged.consumableSupplyItemIds,
+      ) &&
+      live.wastedAmount == logged.wastedAmount &&
+      live.deadSpace == logged.deadSpace &&
+      live.notes == logged.notes;
 
   Future<void> deleteIntake(MedicationIntake intake) async {
     await _medicationIntakeProvider.deleteIntake(intake);

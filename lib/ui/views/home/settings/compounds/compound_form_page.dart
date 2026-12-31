@@ -1,32 +1,27 @@
-import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/compound.dart';
-import 'package:mona/data/model/dosing_basis.dart';
-import 'package:mona/data/model/molecule.dart';
-import 'package:mona/data/providers/diary.dart';
-import 'package:mona/data/providers/fact_provider.dart';
-import 'package:mona/data/providers/medication_intake_provider.dart';
-import 'package:mona/data/providers/medication_schedule_provider.dart';
-import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
-import 'package:mona/services/compound_store.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
-import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
-import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/ids.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:mona/util/validators.dart';
 import 'package:provider/provider.dart';
+
+const _compoundUnits = [
+  DoseUnit.mg,
+  DoseUnit.ug,
+  DoseUnit.iu,
+  DoseUnit.pieces,
+];
 
 /// @agent gemini-4-neon
 class CompoundFormPage extends StatefulWidget {
@@ -41,14 +36,13 @@ class CompoundFormPage extends StatefulWidget {
 
 /// @agent gemini-4-neon
 class _CompoundFormPageState extends State<CompoundFormPage> {
-  late TextEditingController _nameController;
-  late TextEditingController _synonymsController;
-  late TextEditingController _halfLifeController;
-  late TextEditingController _notesController;
-  late DoseUnit _storedUnit;
-  late DoseUnit _displayUnit;
-  IuForm? _iuForm;
-  late List<CompoundPart> _parts;
+  late final TextEditingController _nameController;
+  late final TextEditingController _synonymsController;
+  late final TextEditingController _halfLifeController;
+  late final TextEditingController _notesController;
+  late String _rawUnit;
+  late DoseUnit _selectedUnit;
+  bool _inUse = true;
 
   bool get _isEditing => widget.compound != null;
 
@@ -63,10 +57,22 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
     _halfLifeController =
         TextEditingController(text: existing?.halfLifeHours?.toString() ?? '');
     _notesController = TextEditingController(text: existing?.notes ?? '');
-    _storedUnit = existing?.storedUnit ?? DoseUnit.mg;
-    _displayUnit = existing?.displayUnit ?? _storedUnit;
-    _iuForm = existing?.iuForm;
-    _parts = [...?existing?.parts];
+    _rawUnit = existing?.rawUnit ?? 'mg';
+    _selectedUnit = existing?.effectiveDisplayUnit ??
+        DoseUnit.fromSymbol(_rawUnit) ??
+        DoseUnit.mg;
+    if (existing != null) {
+      _loadInUse(existing.key);
+    } else {
+      _inUse = false;
+    }
+  }
+
+  Future<void> _loadInUse(String key) async {
+    final preferences = context.read<PreferencesService>();
+    final used = await preferences.isCompoundInUse(key);
+    if (!mounted) return;
+    setState(() => _inUse = used);
   }
 
   @override
@@ -81,9 +87,8 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
   String? _nameError(PreferencesService preferences) {
     final text = _nameController.text.trim();
     if (text.isEmpty) return t.requiredField;
-    final normalized = text.toLowerCase();
-    final original = widget.compound?.normalizedName;
-    if (normalized != original && preferences.compoundByName(text) != null) {
+    final existing = preferences.compoundByName(text);
+    if (existing != null && existing.key != widget.compound?.key) {
       return t.compoundDuplicate;
     }
     return null;
@@ -108,26 +113,34 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
     final halfLifeText = _halfLifeController.text.trim();
     final halfLife = halfLifeText.isEmpty ? null : halfLifeText.toDecimalOrNull;
     final notesText = _notesController.text.trim();
+    final existing = widget.compound;
+    final rawUnit = _isEditing && _inUse
+        ? existing!.rawUnit
+        : switch (_selectedUnit) {
+            DoseUnit.mg || DoseUnit.ug => 'mg',
+            DoseUnit.iu => 'IU',
+            DoseUnit.pieces => 'pieces',
+          };
+    final displayUnit = _isEditing && _inUse
+        ? existing!.displayUnit
+        : rawUnit == 'mg'
+            ? _selectedUnit
+            : null;
     final compound = Compound(
-      id: widget.compound?.id ?? randomId(),
+      id: existing?.id ?? randomId(),
+      key: existing?.key ?? name.toLowerCase(),
+      moleculeName: existing?.moleculeName ?? name,
       name: name,
       synonyms: synonyms,
-      storedUnit: _storedUnit,
-      displayUnit: _storedUnit == DoseUnit.mg ? _displayUnit : _storedUnit,
-      iuForm: _storedUnit == DoseUnit.mg && _displayUnit == DoseUnit.iu
-          ? _iuForm
-          : null,
-      parts: List.unmodifiable(_parts),
+      rawUnit: rawUnit,
+      displayUnit: displayUnit,
+      parts: existing?.parts ?? const [],
       halfLifeHours: halfLife,
-      halfLifeFactId: widget.compound?.halfLifeFactId,
       notes: notesText.isEmpty ? null : notesText,
-      rateUnit: widget.compound?.rateUnit,
-      category: widget.compound?.category ?? CompoundCategory.custom,
+      rateUnit: existing?.rateUnit,
+      category: existing?.category ?? CompoundCategory.custom,
     );
-    await preferences.saveCompound(
-      compound,
-      previousNormalizedName: widget.compound?.normalizedName,
-    );
+    await preferences.saveCompound(compound);
     if (!mounted) return;
     Navigator.of(context).pop(compound);
   }
@@ -140,54 +153,19 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
       title: t.deleteCompound(name: compound.name),
     );
     if (confirmed != true || !mounted) return;
-    await preferences.removeCustomMolecule(compound.normalizedName);
+    await preferences.removeCustomMolecule(compound.key);
     if (!mounted) return;
     Navigator.of(context).pop();
-  }
-
-  Future<void> _addPart(PreferencesService preferences) async {
-    final part = await showDialog<CompoundPart>(
-      context: context,
-      builder: (context) => _AddPartDialog(
-        compounds: preferences.allCompounds
-            .where((c) =>
-                c.normalizedName != _nameController.text.trim().toLowerCase())
-            .toList(),
-      ),
-    );
-    if (part == null || !mounted) return;
-    setState(() {
-      _parts.removeWhere(
-        (existing) => existing.normalizedCompound == part.normalizedCompound,
-      );
-      _parts.add(part);
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     final preferences = context.watch<PreferencesService>();
-    final schedules = context.watch<MedicationScheduleProvider>().schedules;
-    final intakes = context.watch<MedicationIntakeProvider>().intakes;
-    final supplies = context.watch<SupplyItemProvider>().medicationItems;
-    final factProvider = context.watchOrNull<FactProvider>();
-    final halfLifeFact = widget.compound?.halfLifeFactId == null
-        ? null
-        : factProvider?.factById(widget.compound!.halfLifeFactId!);
-
-    final inUse = widget.compound != null &&
-        isCompoundInUse(
-          widget.compound!.normalizedName,
-          schedules: schedules,
-          intakes: intakes,
-          supplies: supplies,
-          compounds: preferences.allCompounds,
-        );
-    final canDelete =
-        _isEditing && (widget.compound?.isCustom ?? false) && !inUse;
-
-    final storedUnits = const [DoseUnit.mg, DoseUnit.iu, DoseUnit.pieces];
-    final storedIndex = storedUnits.indexOf(_storedUnit);
+    final isCustom = widget.compound?.isCustom ?? true;
+    final canDelete = _isEditing && isCustom && !_inUse;
+    final unitLocked = _isEditing && _inUse;
+    final knownUnit = DoseUnit.fromSymbol(_rawUnit) != null;
+    final selectedIndex = _compoundUnits.indexOf(_selectedUnit);
 
     return ModelForm(
       title: _isEditing ? t.editCompound : t.newCompound,
@@ -226,96 +204,42 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: M3EToggleButtonGroup(
-            key: const ValueKey('compoundStoredUnitPicker'),
-            type: M3EButtonGroupType.connected,
-            selectedIndex: storedIndex < 0 ? 0 : storedIndex,
-            onSelectedIndexChanged: (index) {
-              if (index == null) return;
-              final next = storedUnits[index];
-              setState(() {
-                _storedUnit = next;
-                _displayUnit = next;
-                _iuForm = null;
-              });
-            },
-            actions: [
-              for (final unit in storedUnits)
-                M3EToggleButtonGroupAction(
-                  label: Text(
-                    unit.localizedName,
-                    key: ValueKey('compoundUnit_${unit.name}'),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        if (_storedUnit == DoseUnit.mg)
+        if (knownUnit)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: M3EToggleButtonGroup(
-                type: M3EButtonGroupType.connected,
-                selectedIndex: _displayUnit == DoseUnit.ug ? 1 : 0,
-                onSelectedIndexChanged: (index) {
-                  if (index == null) return;
-                  setState(() {
-                    _displayUnit = index == 1 ? DoseUnit.ug : DoseUnit.mg;
-                  });
-                },
-                actions: [
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: M3EToggleButtonGroup(
+              key: const ValueKey('compoundUnitPicker'),
+              type: M3EButtonGroupType.connected,
+              size: M3EButtonSize.md,
+              selectedIndex: selectedIndex < 0 ? 0 : selectedIndex,
+              onSelectedIndexChanged: unitLocked
+                  ? null
+                  : (index) {
+                      if (index == null) return;
+                      setState(() => _selectedUnit = _compoundUnits[index]);
+                    },
+              actions: [
+                for (final unit in _compoundUnits)
                   M3EToggleButtonGroupAction(
-                    label: Text(DoseUnit.mg.localizedName),
+                    label: Text(
+                      unit.localizedName,
+                      key: ValueKey('compoundUnit_${unit.name}'),
+                    ),
                   ),
-                  M3EToggleButtonGroupAction(
-                    label: Text(DoseUnit.ug.localizedName),
-                  ),
-                ],
-              ),
+              ],
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: contentInset,
+              vertical: 8,
+            ),
+            child: Text(
+              localizedUnitString(_rawUnit),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ),
-        FormSpacer(),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: contentInset,
-            vertical: 4,
-          ),
-          child: Text(
-            t.compoundParts,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-        ),
-        M3ESegmentedColumn(
-          padding: EdgeInsets.zero,
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            for (var i = 0; i < _parts.length; i++)
-              ListTile(
-                title: Text(
-                  Molecule(
-                    name: _parts[i].compound,
-                    massUnit: _parts[i].storedUnit.symbol,
-                  ).localizedName,
-                ),
-                subtitle: Text(
-                  '${_parts[i].displayAmount} ${_parts[i].displayUnit.localizedName}',
-                ),
-                trailing: IconButton(
-                  icon: const Icon(Symbols.close_rounded),
-                  onPressed: () => setState(() => _parts.removeAt(i)),
-                ),
-              ),
-            TappableListTile(
-              key: const ValueKey('addCompoundPart'),
-              title: t.addPart,
-              leading: const Icon(Symbols.add_rounded),
-              onTap: () => _addPart(preferences),
-            ),
-          ],
-        ),
         FormSpacer(),
         FormTextField(
           controller: _halfLifeController,
@@ -327,7 +251,6 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
           inputType: const TextInputType.numberWithOptions(decimal: true),
           regexFormatter: RegexPatterns.floatNumber,
         ),
-        if (halfLifeFact != null) CollapsibleFactsCard(facts: [halfLifeFact]),
         FormTextField(
           controller: _notesController,
           label: t.notes,
@@ -336,7 +259,7 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
           inputType: TextInputType.multiline,
           multiline: true,
         ),
-        if (inUse && (widget.compound?.isCustom ?? false))
+        if (_isEditing && _inUse && isCustom)
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: contentInset,
@@ -349,166 +272,6 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
                   ),
             ),
           ),
-      ],
-    );
-  }
-}
-
-/// @agent gemini-4-neon
-class _AddPartDialog extends StatefulWidget {
-  final List<Compound> compounds;
-
-  const _AddPartDialog({required this.compounds});
-
-  @override
-  State<_AddPartDialog> createState() => _AddPartDialogState();
-}
-
-/// @agent gemini-4-neon
-class _AddPartDialogState extends State<_AddPartDialog> {
-  final _searchController = TextEditingController();
-  final _amountController = TextEditingController();
-  Compound? _selected;
-  DoseUnit _unit = DoseUnit.mg;
-  IuForm? _iuForm;
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    _amountController.dispose();
-    super.dispose();
-  }
-
-  bool get _canAdd {
-    final selected = _selected;
-    if (selected == null) return false;
-    final amount = _amountController.text.toDecimalOrNull;
-    if (amount == null || amount <= Decimal.zero) return false;
-    if (_unit == DoseUnit.iu &&
-        selected.storedUnit == DoseUnit.mg &&
-        _iuForm == null) {
-      return false;
-    }
-    return true;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final query = _searchController.text.trim().toLowerCase();
-    final filtered = widget.compounds
-        .where((c) {
-          if (query.isEmpty) return true;
-          final local = c.toMolecule().localizedName.toLowerCase();
-          return local.contains(query) ||
-              c.normalizedName.contains(query) ||
-              c.synonyms.any((s) => s.toLowerCase().contains(query));
-        })
-        .take(25)
-        .toList();
-
-    return AlertDialog(
-      title: Text(t.addPart),
-      content: SizedBox(
-        width: double.maxFinite,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (_selected == null) ...[
-                TextField(
-                  key: const ValueKey('partSearch'),
-                  controller: _searchController,
-                  decoration: InputDecoration(
-                    labelText: t.searchCompounds,
-                    prefixIcon: const Icon(Symbols.search_rounded),
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-                const SizedBox(height: 8),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 220),
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: filtered.length,
-                    itemBuilder: (context, index) {
-                      final compound = filtered[index];
-                      return ListTile(
-                        dense: true,
-                        title: Text(compound.toMolecule().localizedName),
-                        onTap: () => setState(() {
-                          _selected = compound;
-                          _unit = compound.displayUnit;
-                          final forms = iuFormsFor(compound.normalizedName);
-                          _iuForm = compound.iuForm ??
-                              (forms.length == 1 ? forms.single : null);
-                        }),
-                      );
-                    },
-                  ),
-                ),
-              ] else ...[
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(_selected!.toMolecule().localizedName),
-                  trailing: IconButton(
-                    icon: const Icon(Symbols.close_rounded),
-                    onPressed: () => setState(() => _selected = null),
-                  ),
-                ),
-                FormTextField(
-                  controller: _amountController,
-                  label: t.amount,
-                  fieldKey: const ValueKey('partAmount'),
-                  suffixText: _unit.localizedName,
-                  onChanged: () => setState(() {}),
-                  inputType:
-                      const TextInputType.numberWithOptions(decimal: true),
-                  regexFormatter: RegexPatterns.floatNumber,
-                ),
-                DoseUnitPicker(
-                  molecule: _selected!.toMolecule(),
-                  dosingBasis: DosingBasis.mass,
-                  selectedUnit: _unit,
-                  selectedIuForm: _iuForm,
-                  onUnitChanged: (unit) => setState(() => _unit = unit),
-                  onIuFormChanged: (form) => setState(() => _iuForm = form),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(t.cancel),
-        ),
-        FilledButton(
-          key: const ValueKey('confirmAddPart'),
-          onPressed: !_canAdd
-              ? null
-              : () {
-                  final selected = _selected!;
-                  final entered = _amountController.text.toDecimal;
-                  final storedAmount = toStoredDose(
-                    entered,
-                    from: _unit,
-                    stored: selected.storedUnit,
-                    iuForm: _iuForm,
-                  );
-                  Navigator.of(context).pop(
-                    CompoundPart(
-                      compound: selected.name,
-                      amount: storedAmount,
-                      storedUnit: selected.storedUnit,
-                      displayUnit: _unit,
-                      iuForm: _unit == DoseUnit.iu ? _iuForm : null,
-                    ),
-                  );
-                },
-          child: Text(t.add),
-        ),
       ],
     );
   }

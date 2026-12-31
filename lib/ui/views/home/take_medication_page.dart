@@ -14,6 +14,7 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
@@ -47,8 +48,14 @@ class TakeMedicationPage extends StatefulWidget {
   final MedicationSchedule schedule;
   final TimeOfDay? scheduledTime;
   final Date? scheduledDate;
+  final String? existingIntakeNotice;
 
-  TakeMedicationPage(this.schedule, {this.scheduledTime, this.scheduledDate});
+  TakeMedicationPage(
+    this.schedule, {
+    this.scheduledTime,
+    this.scheduledDate,
+    this.existingIntakeNotice,
+  });
 
   @override
   State<TakeMedicationPage> createState() => _TakeMedicationPageState();
@@ -57,6 +64,7 @@ class TakeMedicationPage extends StatefulWidget {
 class _TakeMedicationPageState extends State<TakeMedicationPage> {
   late DateTime _takenDate;
   late TextEditingController _takenDoseController;
+  late final DoseUnit? _displayUnit;
   late Decimal _takenDose;
   late Decimal _wastedAmount;
   List<Placement> _selectedPlacements = [];
@@ -103,7 +111,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       placements: _selectedPlacements,
       deadSpace: isInjection ? _deadSpace : null,
       notes: notes,
-      wastedAmount: _wastedAmount,
+      wastedAmount: isInjection ? _wastedAmount : null,
       injectionType: _injectionType,
     );
 
@@ -141,6 +149,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
         _takenDose = widget.schedule.molecule.toStoredAmount(
           entered,
           widget.schedule.dosingBasis,
+          unit: _displayUnit,
         );
       });
     } else {
@@ -179,6 +188,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   @override
   void initState() {
     super.initState();
+    _displayUnit = widget.schedule.molecule.displayDoseUnit();
     _takenDate = clock.now();
     _takenDose = widget.schedule.dose;
     _wastedAmount = Decimal.zero;
@@ -186,6 +196,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       text: widget.schedule.molecule.localizedAmountNumber(
         widget.schedule.dose,
         widget.schedule.dosingBasis,
+        unit: _displayUnit,
       ),
     );
     _notesController = TextEditingController();
@@ -267,6 +278,28 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                   preferencesService)
               : () {},
           fields: [
+            if (widget.existingIntakeNotice case final notice?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Material(
+                  color: Theme.of(context).colorScheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(16),
+                  child: ListTile(
+                    leading: Icon(
+                      Symbols.info_rounded,
+                      color: Theme.of(context).colorScheme.onSecondaryContainer,
+                    ),
+                    title: Text(
+                      notice,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSecondaryContainer,
+                          ),
+                    ),
+                  ),
+                ),
+              ),
             FormDateTimeField(
               label: t.date,
               datetime: _takenDate,
@@ -277,8 +310,10 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 label: t.takenAmount,
                 onChanged: _onTakenDoseChanged,
                 inputType: TextInputType.numberWithOptions(decimal: true),
-                suffixText: widget.schedule.molecule
-                    .localizedDisplayUnit(widget.schedule.dosingBasis),
+                suffixText: widget.schedule.molecule.localizedDisplayUnit(
+                  widget.schedule.dosingBasis,
+                  unit: _displayUnit,
+                ),
                 errorText: _takenDoseError,
                 regexFormatter: RegexPatterns.floatNumber),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)

@@ -36,7 +36,7 @@ class IntakeTile extends StatelessWidget {
   MedicationSchedule get schedule => slot.schedule;
   ScheduleStatus get status => slot.status;
 
-  void _openPage(BuildContext context) {
+  void _openPage(BuildContext context, {String? existingIntakeNotice}) {
     final intake = slot.intake;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -47,12 +47,13 @@ class IntakeTile extends StatelessWidget {
                 schedule,
                 scheduledTime: slot.time,
                 scheduledDate: slot.date,
+                existingIntakeNotice: existingIntakeNotice,
               ),
       ),
     );
   }
 
-  Future<void> _onLeadingTap(BuildContext context) async {
+  Future<void> _onQuickTake(BuildContext context) async {
     if (status == ScheduleStatus.taken || status == ScheduleStatus.upcoming) {
       _openPage(context);
       return;
@@ -75,6 +76,14 @@ class IntakeTile extends StatelessWidget {
     switch (result) {
       case QuickTakeNeedsForm():
         _openPage(context);
+      case QuickTakeAmbiguous(:final existingIntake):
+        final existingTime = TimeOfDay.fromDateTime(
+          existingIntake.takenLocalDateTime ?? clock.now(),
+        ).format(context);
+        _openPage(
+          context,
+          existingIntakeNotice: t.existingIntakeNotice(time: existingTime),
+        );
       case QuickTakeAlreadyLogged():
         return;
       case QuickTakeLogged(:final intake):
@@ -83,14 +92,18 @@ class IntakeTile extends StatelessWidget {
             TimeOfDay.fromDateTime(intake.takenLocalDateTime ?? clock.now())
                 .format(context);
         final messenger = ScaffoldMessenger.of(context);
+        var undone = false;
         messenger.hideCurrentSnackBar();
         messenger.showSnackBar(
           SnackBar(
+            duration: const Duration(seconds: 8),
             content: Text(t.takenAt(name: schedule.name, time: time)),
             action: SnackBarAction(
               label: t.undo,
               onPressed: () {
-                manager.deleteIntake(intake);
+                if (undone) return;
+                undone = true;
+                manager.undoQuickTake(intake);
               },
             ),
           ),
@@ -128,64 +141,31 @@ class IntakeTile extends StatelessWidget {
       mealTiming: mealTiming,
     );
 
-    final leadingIcon = canQuickTake
-        ? Semantics(
-            button: true,
-            label: t.justTakenFor(name: schedule.name),
-            child: Tooltip(
-              message: t.justTaken,
-              child: InkResponse(
-                key: slot.time == null
-                    ? ValueKey('quickTake_${schedule.id}')
-                    : ValueKey(
-                        'quickTake_${schedule.id}_${slot.time!.hour}_${slot.time!.minute}',
-                      ),
-                radius: 24,
-                onTap: () => _onLeadingTap(context),
-                child: SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: Center(
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        viewModel.tileIcon,
-                        Positioned(
-                          right: -2,
-                          bottom: -2,
-                          child: Container(
-                            width: 18,
-                            height: 18,
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.primary,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: theme.colorScheme.surface,
-                                width: 1.5,
-                              ),
-                            ),
-                            child: Icon(
-                              Symbols.check_rounded,
-                              size: 12,
-                              color: theme.colorScheme.onPrimary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+    final trailingAction = canQuickTake
+        ? IconButton(
+            key: slot.time == null
+                ? ValueKey('quickTake_${schedule.id}')
+                : ValueKey(
+                    'quickTake_${schedule.id}_${slot.time!.hour}_${slot.time!.minute}',
                   ),
-                ),
-              ),
+            tooltip: t.enterAsTaken(name: schedule.name),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: Icon(
+              Symbols.check_circle_rounded,
+              color: theme.colorScheme.primary,
             ),
+            onPressed: () => _onQuickTake(context),
           )
-        : viewModel.tileIcon;
+        : null;
 
     return Material(
       type: MaterialType.transparency,
       child: ListTile(
         onTap: () => _openPage(context),
-        leading: leadingIcon,
+        leading: viewModel.tileIcon,
+        trailing: trailingAction,
         title: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (viewModel.scheduledText != null)
@@ -200,6 +180,7 @@ class IntakeTile extends StatelessWidget {
           ],
         ),
         subtitle: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (status != ScheduleStatus.upcoming) Text(viewModel.intakeInfo),

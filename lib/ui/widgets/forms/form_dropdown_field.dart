@@ -23,6 +23,7 @@ class FormDropdownField<T> extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: 8, bottom: 6),
       child: DropdownButtonFormField<T>(
+        isExpanded: true,
         initialValue: value,
         decoration: InputDecoration(
           labelText: label,

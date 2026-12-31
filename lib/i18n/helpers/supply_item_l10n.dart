@@ -47,12 +47,10 @@ String doseUnitLabel(
   AdministrationRoute route,
   DeliveryForm? deliveryForm, {
   DoseUnit? unit,
-  IuForm? iuForm,
 }) {
   final doseUnit = molecule.localizedDisplayUnit(
     dosingBasis,
     unit: unit,
-    iuForm: iuForm,
   );
   if (isQuantifiable(route, deliveryForm)) return doseUnit;
   return '$doseUnit/${countUnitLabel(route, deliveryForm, 1)}';

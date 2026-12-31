@@ -5,22 +5,18 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
-import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
-import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
-import 'package:mona/services/preferences_service.dart';
-import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/meal_timing_picker.dart';
+import 'package:mona/ui/widgets/schedule_facts_card.dart';
 import 'package:mona/ui/widgets/scheduling_type_picker.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/time_list_card.dart';
@@ -220,31 +216,6 @@ class _EditScheduleSchedulingPageState
 
   @override
   Widget build(BuildContext context) {
-    final factProvider = context.watchOrNull<FactProvider>();
-    final scheduleProvider = context.watch<MedicationScheduleProvider>();
-    final preferences = context.watch<PreferencesService>();
-    final thisCompounds =
-        scheduleCompoundsOf(widget.schedule.molecule, preferences.compoundFor);
-    final activeCompounds = {
-      for (final s in scheduleProvider.schedules)
-        ...scheduleCompoundsOf(s.molecule, preferences.compoundFor),
-      ...thisCompounds,
-    };
-    final scheduleFacts = factProvider == null
-        ? const <Fact>[]
-        : factsForSchedule(
-            allFacts: factProvider.allFacts,
-            scheduleCompounds: thisCompounds,
-            allActiveCompounds: activeCompounds,
-            route: widget.schedule.administrationRoute,
-          );
-    final hasMoreFacts = factProvider != null &&
-        hasMoreFactsForCompounds(
-          allFacts: factProvider.allFacts,
-          compounds: thisCompounds,
-          shownFacts: scheduleFacts,
-        );
-
     return ModelForm(
       title: widget.schedule.name,
       submitButtonLabel: t.save,
@@ -267,13 +238,11 @@ class _EditScheduleSchedulingPageState
           value: _mealTiming,
           onChanged: (timing) => setState(() => _mealTiming = timing),
         ),
-        if (scheduleFacts.isNotEmpty || hasMoreFacts)
-          CollapsibleFactsCard(
-            facts: scheduleFacts,
-            allFactsName:
-                hasMoreFacts ? widget.schedule.molecule.localizedName : null,
-            allFactsCompounds: hasMoreFacts ? thisCompounds : null,
-          ),
+        ScheduleFactsCard(
+          molecule: widget.schedule.molecule,
+          route: widget.schedule.administrationRoute,
+          excludeScheduleId: widget.schedule.id,
+        ),
       ],
     );
   }

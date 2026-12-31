@@ -20,17 +20,28 @@ String visibleRows(String table) => 'COALESCE('
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
-Future<void> setOwner(DatabaseExecutor db, String table, int rowId) async {
+Future<void> setOwner(
+  DatabaseExecutor db,
+  String table,
+  int rowId, {
+  int? person,
+}) async {
   if (_shared.contains(table)) return;
   final batch = db.batch();
-  batchSetOwner(batch, table, rowId);
+  batchSetOwner(batch, table, rowId, person: person);
   await batch.commit(noResult: true);
 }
 
 /// @agent gemini-4-neon
-void batchSetOwner(Batch batch, String table, int rowId) {
+void batchSetOwner(
+  Batch batch,
+  String table,
+  int rowId, {
+  int? person,
+}) {
   if (_shared.contains(table)) return;
-  if (selectedPerson == yourself) {
+  final owner = person ?? selectedPerson;
+  if (owner == yourself) {
     batch.delete(
       'nikki_owners',
       where: 'tableName = ? AND rowId = ?',
@@ -44,7 +55,7 @@ void batchSetOwner(Batch batch, String table, int rowId) {
       'id': idFor('nikki_owners', '$table/$rowId'),
       'tableName': table,
       'rowId': rowId,
-      'person': selectedPerson,
+      'person': owner,
     },
     conflictAlgorithm: ConflictAlgorithm.replace,
   );

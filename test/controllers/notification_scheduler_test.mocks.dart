@@ -57,8 +57,18 @@ class _FakeCustomThemeSettings_0 extends _i1.SmartFake
         );
 }
 
-class _FakeTimeOfDay_1 extends _i1.SmartFake implements _i3.TimeOfDay {
-  _FakeTimeOfDay_1(
+class _FakeUri_1 extends _i1.SmartFake implements Uri {
+  _FakeUri_1(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(
+          parent,
+          parentInvocation,
+        );
+}
+
+class _FakeTimeOfDay_2 extends _i1.SmartFake implements _i3.TimeOfDay {
+  _FakeTimeOfDay_2(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -203,6 +213,19 @@ class MockPreferencesService extends _i1.Mock
       ) as bool);
 
   @override
+  Uri get serverAddress => (super.noSuchMethod(
+        Invocation.getter(#serverAddress),
+        returnValue: _FakeUri_1(
+          this,
+          Invocation.getter(#serverAddress),
+        ),
+        returnValueForMissingStub: _FakeUri_1(
+          this,
+          Invocation.getter(#serverAddress),
+        ),
+      ) as Uri);
+
+  @override
   bool get calibrationEnabled => (super.noSuchMethod(
         Invocation.getter(#calibrationEnabled),
         returnValue: false,
@@ -226,11 +249,11 @@ class MockPreferencesService extends _i1.Mock
   @override
   _i3.TimeOfDay get logicalDayStart => (super.noSuchMethod(
         Invocation.getter(#logicalDayStart),
-        returnValue: _FakeTimeOfDay_1(
+        returnValue: _FakeTimeOfDay_2(
           this,
           Invocation.getter(#logicalDayStart),
         ),
-        returnValueForMissingStub: _FakeTimeOfDay_1(
+        returnValueForMissingStub: _FakeTimeOfDay_2(
           this,
           Invocation.getter(#logicalDayStart),
         ),
@@ -384,6 +407,15 @@ class MockPreferencesService extends _i1.Mock
       ) as _i9.Compound?);
 
   @override
+  _i9.Compound? compoundByKey(String? key) => (super.noSuchMethod(
+        Invocation.method(
+          #compoundByKey,
+          [key],
+        ),
+        returnValueForMissingStub: null,
+      ) as _i9.Compound?);
+
+  @override
   _i9.Compound? compoundByName(String? name) => (super.noSuchMethod(
         Invocation.method(
           #compoundByName,
@@ -393,15 +425,20 @@ class MockPreferencesService extends _i1.Mock
       ) as _i9.Compound?);
 
   @override
-  _i11.Future<void> saveCompound(
-    _i9.Compound? compound, {
-    String? previousNormalizedName,
-  }) =>
-      (super.noSuchMethod(
+  _i11.Future<bool> isCompoundInUse(String? key) => (super.noSuchMethod(
+        Invocation.method(
+          #isCompoundInUse,
+          [key],
+        ),
+        returnValue: _i11.Future<bool>.value(false),
+        returnValueForMissingStub: _i11.Future<bool>.value(false),
+      ) as _i11.Future<bool>);
+
+  @override
+  _i11.Future<void> saveCompound(_i9.Compound? compound) => (super.noSuchMethod(
         Invocation.method(
           #saveCompound,
           [compound],
-          {#previousNormalizedName: previousNormalizedName},
         ),
         returnValue: _i11.Future<void>.value(),
         returnValueForMissingStub: _i11.Future<void>.value(),
@@ -410,9 +447,8 @@ class MockPreferencesService extends _i1.Mock
   @override
   _i11.Future<void> setCompoundDisplayUnit(
     _i8.Molecule? molecule,
-    _i9.DoseUnit? unit, {
-    _i9.IuForm? iuForm,
-  }) =>
+    _i9.DoseUnit? unit,
+  ) =>
       (super.noSuchMethod(
         Invocation.method(
           #setCompoundDisplayUnit,
@@ -420,7 +456,6 @@ class MockPreferencesService extends _i1.Mock
             molecule,
             unit,
           ],
-          {#iuForm: iuForm},
         ),
         returnValue: _i11.Future<void>.value(),
         returnValueForMissingStub: _i11.Future<void>.value(),
@@ -506,6 +541,16 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setHrtStartDate,
           [date],
+        ),
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
+
+  @override
+  _i11.Future<void> setServerAddress(Uri? address) => (super.noSuchMethod(
+        Invocation.method(
+          #setServerAddress,
+          [address],
         ),
         returnValue: _i11.Future<void>.value(),
         returnValueForMissingStub: _i11.Future<void>.value(),

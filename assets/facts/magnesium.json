@@ -9,6 +9,10 @@
       "compounds": [
         "magnesium"
       ],
+      "label": {
+        "en": "Magnesium single dose",
+        "de": "Magnesium Einzeldosis"
+      },
       "text": {
         "en": "Of 126 mg of magnesium in mineral water, 50.7% was absorbed when it was drunk in 7 portions over the day, and 32.4% when it was drunk in 2.",
         "de": "Von 126 mg Magnesium in Mineralwasser wurden 50,7 % aufgenommen, wenn es in 7 Portionen über den Tag getrunken wurde, und 32,4 % bei 2 Portionen."
@@ -33,6 +37,10 @@
       "compounds": [
         "magnesium"
       ],
+      "label": {
+        "en": "Magnesium and meals",
+        "de": "Magnesium und Mahlzeiten"
+      },
       "text": {
         "en": "From mineral water rich in magnesium, 52.3% was absorbed with a meal and 45.7% without.",
         "de": "Aus magnesiumreichem Mineralwasser wurden mit einer Mahlzeit 52,3 % aufgenommen und ohne 45,7 %."

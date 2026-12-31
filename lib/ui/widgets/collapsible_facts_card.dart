@@ -10,48 +10,70 @@ import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
+const _initialFactLimit = 3;
+
 /// @agent gemini-4-neon
-class CollapsibleFactsCard extends StatelessWidget {
+class CollapsibleFactsCard extends StatefulWidget {
   final List<Fact> facts;
-  final String? allFactsName;
+  final String? allFactsLabel;
   final Set<String>? allFactsCompounds;
 
   const CollapsibleFactsCard({
     super.key,
     required this.facts,
-    this.allFactsName,
+    this.allFactsLabel,
     this.allFactsCompounds,
   });
 
   @override
+  State<CollapsibleFactsCard> createState() => _CollapsibleFactsCardState();
+}
+
+/// @agent gemini-4-neon
+class _CollapsibleFactsCardState extends State<CollapsibleFactsCard> {
+  bool _showAll = false;
+
+  @override
   Widget build(BuildContext context) {
-    final hasAllLink = allFactsName != null &&
-        allFactsCompounds != null &&
-        allFactsCompounds!.isNotEmpty;
-    if (facts.isEmpty && !hasAllLink) return const SizedBox.shrink();
+    final hasAllLink = widget.allFactsLabel != null &&
+        widget.allFactsCompounds != null &&
+        widget.allFactsCompounds!.isNotEmpty;
+    if (widget.facts.isEmpty && !hasAllLink) return const SizedBox.shrink();
     final factProvider = context.watchOrNull<FactProvider>();
+    final visibleFacts = _showAll || widget.facts.length <= _initialFactLimit
+        ? widget.facts
+        : widget.facts.take(_initialFactLimit).toList();
+    final remaining = widget.facts.length - visibleFacts.length;
+
     return M3ESegmentedColumn(
       padding: EdgeInsets.zero,
       margin: const EdgeInsets.symmetric(vertical: 8),
       children: [
-        for (final fact in facts)
+        for (final fact in visibleFacts)
           _CollapsibleFactRow(
             key: ValueKey('collapsibleFact_${fact.id}'),
             fact: fact,
             topic: factProvider?.topicForFact(fact),
           ),
+        if (remaining > 0)
+          TappableListTile(
+            key: const ValueKey('showMoreFacts'),
+            title: t.moreFacts(count: remaining),
+            leading: const Icon(Symbols.expand_more_rounded),
+            onTap: () => setState(() => _showAll = true),
+          ),
         if (hasAllLink)
           TappableListTile(
             key: const ValueKey('allFactsOnCompound'),
-            title: t.allFactsOn(name: allFactsName!),
+            title: widget.allFactsLabel!,
             leading: const Icon(Symbols.menu_book_rounded),
             trailing: const Icon(Symbols.chevron_right_rounded),
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => FactsPage(
-                    compounds: allFactsCompounds,
-                    title: t.allFactsOn(name: allFactsName!),
+                    compounds: widget.allFactsCompounds,
+                    title: widget.allFactsLabel!,
                   ),
                 ),
               );

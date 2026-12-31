@@ -10,13 +10,10 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
-import 'package:mona/data/providers/diary.dart';
-import 'package:mona/data/providers/fact_provider.dart';
-import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
-import 'package:mona/ui/widgets/collapsible_facts_card.dart';
+import 'package:mona/ui/widgets/blood_test_biotin_facts_card.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_level_field.dart';
@@ -132,17 +129,6 @@ class _EditBloodTestPageState extends State<EditBloodTestPage> {
 
   @override
   Widget build(BuildContext context) {
-    final factProvider = context.watchOrNull<FactProvider>();
-    final scheduleProvider = context.watchOrNull<MedicationScheduleProvider>();
-    final preferences = context.watch<PreferencesService>();
-    final biotinFacts = factProvider == null || scheduleProvider == null
-        ? const []
-        : factsForBloodTest(
-            allFacts: factProvider.allFacts,
-            testLocalDateTime: _testDateTime,
-            schedules: scheduleProvider.schedules,
-            compoundFor: preferences.compoundFor,
-          );
     return ModelForm(
       title: t.editBloodTest,
       avatar: Symbols.lab_panel_rounded,
@@ -185,8 +171,7 @@ class _EditBloodTestPageState extends State<EditBloodTestPage> {
             _dateTimeChanged = true;
           }),
         ),
-        if (biotinFacts.isNotEmpty)
-          CollapsibleFactsCard(facts: biotinFacts.cast()),
+        BloodTestBiotinFactsCard(testLocalDateTime: _testDateTime),
         FormTextField(
           controller: _notesController,
           label: t.notes,

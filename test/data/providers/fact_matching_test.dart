@@ -29,16 +29,28 @@ void main() {
   });
 
   group('factsForSchedule', () {
-    test('shows single-compound facts at that schedule only', () {
+    test(
+        'shows single-compound facts at that schedule only and excludes units/labs',
+        () {
       final d3Facts = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'vitamin d3'},
-        allActiveCompounds: const {'vitamin d3'},
+        scheduleCompounds: const {'vitamin d3', swallowedAlongsideTag},
+        otherActiveCompounds: const {},
+        compoundKey: 'vitamin d3',
       ).map((f) => f.id);
 
       expect(d3Facts, contains('vitamin_d3_fat_peak'));
       expect(d3Facts, contains('vitamin_d3_fat_25_oh_d'));
+      expect(d3Facts, isNot(contains('vitamin_d3_units')));
       expect(d3Facts, isNot(contains('iron_coffee')));
+
+      final estradiolFacts = factsForSchedule(
+        allFacts: allFacts,
+        scheduleCompounds: const {'estradiol'},
+        otherActiveCompounds: const {},
+        compoundKey: 'estradiol',
+      ).map((f) => f.id);
+      expect(estradiolFacts, isNot(contains('igf1_oral_estrogen')));
     });
 
     test(
@@ -46,21 +58,24 @@ void main() {
         () {
       final ironAlone = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'iron'},
-        allActiveCompounds: const {'iron'},
+        scheduleCompounds: const {'iron', swallowedAlongsideTag},
+        otherActiveCompounds: const {},
+        compoundKey: 'iron',
       ).map((f) => f.id);
       expect(ironAlone, contains('iron_coffee'));
       expect(ironAlone, isNot(contains('iron_calcium_supplement')));
 
       final atIron = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'iron'},
-        allActiveCompounds: const {'iron', 'calcium'},
+        scheduleCompounds: const {'iron', swallowedAlongsideTag},
+        otherActiveCompounds: const {'calcium', swallowedAlongsideTag},
+        compoundKey: 'iron',
       ).map((f) => f.id);
       final atCalcium = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'calcium'},
-        allActiveCompounds: const {'iron', 'calcium'},
+        scheduleCompounds: const {'calcium', swallowedAlongsideTag},
+        otherActiveCompounds: const {'iron', swallowedAlongsideTag},
+        compoundKey: 'calcium',
       ).map((f) => f.id);
 
       expect(atIron, contains('iron_calcium_supplement'));
@@ -70,66 +85,108 @@ void main() {
     test('matches Mona molecules like spironolactone alongside potassium', () {
       final atSpiro = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'spironolactone'},
-        allActiveCompounds: const {'spironolactone', 'potassium'},
+        scheduleCompounds: const {'spironolactone', swallowedAlongsideTag},
+        otherActiveCompounds: const {'potassium', swallowedAlongsideTag},
+        compoundKey: 'spironolactone',
       ).map((f) => f.id);
       final atPotassium = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'potassium'},
-        allActiveCompounds: const {'spironolactone', 'potassium'},
+        scheduleCompounds: const {'potassium', swallowedAlongsideTag},
+        otherActiveCompounds: const {'spironolactone', swallowedAlongsideTag},
+        compoundKey: 'potassium',
       ).map((f) => f.id);
 
       expect(atSpiro, contains('potassium_spironolactone'));
       expect(atPotassium, contains('potassium_spironolactone'));
     });
 
-    test('parts of an A-Z tablet trigger both own and pair facts', () {
+    test(
+        'multi-nutrient tablet suppresses internal pairs, keeps multivitamin facts and pairs against other schedules',
+        () {
       final az = Compound(
         name: 'My A-Z',
-        storedUnit: DoseUnit.pieces,
+        rawUnit: 'pieces',
         parts: [
           CompoundPart(compound: 'iron', amount: Decimal.parse('14')),
+          CompoundPart(compound: 'calcium', amount: Decimal.parse('200')),
           CompoundPart(compound: 'biotin', amount: Decimal.parse('0.05')),
         ],
       );
       final azCompounds = scheduleCompoundsOf(
         az.toMolecule(),
         (m) => m.normalizedName == 'my a-z' ? az : null,
+        route: AdministrationRoute.oral,
       );
 
-      final atAz = factsForSchedule(
+      final azAlone = factsForSchedule(
         allFacts: allFacts,
         scheduleCompounds: azCompounds,
-        allActiveCompounds: {...azCompounds, 'calcium'},
+        otherActiveCompounds: const {},
+        isTablet: true,
+        countsAsMultivitamin: az.countsAsMultivitamin,
+        compoundKey: az.key,
       ).map((f) => f.id);
 
-      expect(atAz, contains('iron_coffee'));
-      expect(atAz, contains('iron_calcium_supplement'));
-      expect(atAz, contains('biotin_lab_tests'));
+      expect(azAlone, contains('multivitamin_meal_b12_folate'));
+      expect(azAlone, isNot(contains('iron_calcium_supplement')));
+      expect(azAlone, isNot(contains('biotin_lab_tests')));
+      expect(azAlone, isNot(contains('iron_coffee')));
+
+      final azWithLevo = factsForSchedule(
+        allFacts: allFacts,
+        scheduleCompounds: azCompounds,
+        otherActiveCompounds: const {'levothyroxine', swallowedAlongsideTag},
+        isTablet: true,
+        countsAsMultivitamin: az.countsAsMultivitamin,
+        compoundKey: az.key,
+      ).map((f) => f.id);
+
+      expect(azWithLevo, contains('levothyroxine_iron'));
+      expect(azWithLevo, contains('levothyroxine_calcium'));
+      expect(azWithLevo, isNot(contains('iron_calcium_supplement')));
     });
 
     test(
-        'shows tirzepatide warning on oral schedules when tirzepatide is active',
+        'tirzepatide_oral_medicines stands at BOTH tirzepatide and oral schedules by the general swallowed rule',
         () {
       final atOral = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'estradiol'},
-        allActiveCompounds: const {'estradiol', 'tirzepatide'},
-        route: AdministrationRoute.oral,
+        scheduleCompounds: scheduleCompoundsOf(
+          KnownMolecules.estradiol,
+          (_) => null,
+          route: AdministrationRoute.oral,
+        ),
+        otherActiveCompounds: const {'tirzepatide'},
+        compoundKey: 'estradiol',
+      ).map((f) => f.id);
+      final atTirzepatide = factsForSchedule(
+        allFacts: allFacts,
+        scheduleCompounds: const {'tirzepatide'},
+        otherActiveCompounds: scheduleCompoundsOf(
+          KnownMolecules.estradiol,
+          (_) => null,
+          route: AdministrationRoute.oral,
+        ),
+        compoundKey: 'tirzepatide',
       ).map((f) => f.id);
       final atInjection = factsForSchedule(
         allFacts: allFacts,
-        scheduleCompounds: const {'estradiol'},
-        allActiveCompounds: const {'estradiol', 'tirzepatide'},
-        route: AdministrationRoute.injection,
+        scheduleCompounds: scheduleCompoundsOf(
+          KnownMolecules.estradiol,
+          (_) => null,
+          route: AdministrationRoute.injection,
+        ),
+        otherActiveCompounds: const {'tirzepatide'},
+        compoundKey: 'estradiol',
       ).map((f) => f.id);
 
       expect(atOral, contains('tirzepatide_oral_medicines'));
+      expect(atTirzepatide, contains('tirzepatide_oral_medicines'));
       expect(atInjection, isNot(contains('tirzepatide_oral_medicines')));
     });
 
     test(
-        'hides non-taking single-compound aspects on schedule, keeps taking and alongside of any aspect',
+        'hides non-taking single-compound aspects on schedule, keeps taking and alongside',
         () {
       Fact makeFact(
         String id, {
@@ -142,6 +199,7 @@ void main() {
             compounds: compounds,
             alongside: alongside,
             aspect: aspect,
+            label: LocalizedText(en: 'Label $id', de: 'Label $id'),
             text: LocalizedText(en: 'Statement $id', de: 'Aussage $id'),
             sources: [
               FactSource(
@@ -161,6 +219,10 @@ void main() {
             compounds: const ['semaglutide'], aspect: FactAspect.taking),
         makeFact('status_fact',
             compounds: const ['semaglutide'], aspect: FactAspect.status),
+        makeFact('units_fact',
+            compounds: const ['semaglutide'], aspect: FactAspect.units),
+        makeFact('labs_fact',
+            compounds: const ['semaglutide'], aspect: FactAspect.labs),
         makeFact('half_life_fact',
             compounds: const ['semaglutide'], aspect: FactAspect.halfLife),
         makeFact('side_effects_fact',
@@ -176,7 +238,8 @@ void main() {
       final shown = factsForSchedule(
         allFacts: facts,
         scheduleCompounds: const {'semaglutide'},
-        allActiveCompounds: const {'semaglutide', 'levothyroxine'},
+        otherActiveCompounds: const {'levothyroxine'},
+        compoundKey: 'semaglutide',
       );
       expect(
         shown.map((f) => f.id),
@@ -190,6 +253,33 @@ void main() {
         ),
         isTrue,
       );
+    });
+
+    test(
+        'every schedule, unit and lab fact has a concise EN and DE label (<= 40 chars)',
+        () {
+      for (final fact in allFacts) {
+        final shownInCard = fact.compounds.isNotEmpty &&
+            (fact.aspect == null ||
+                fact.aspect == FactAspect.taking ||
+                fact.aspect == FactAspect.units ||
+                fact.aspect == FactAspect.labs ||
+                fact.alongside.isNotEmpty);
+        if (!shownInCard) continue;
+        expect(fact.label, isNotNull, reason: 'Missing label on ${fact.id}');
+        expect(fact.label!.en.trim(), isNotEmpty, reason: fact.id);
+        expect(fact.label!.de.trim(), isNotEmpty, reason: fact.id);
+        expect(
+          fact.label!.en.length,
+          lessThanOrEqualTo(40),
+          reason: '${fact.id} EN label too long: ${fact.label!.en}',
+        );
+        expect(
+          fact.label!.de.length,
+          lessThanOrEqualTo(40),
+          reason: '${fact.id} DE label too long: ${fact.label!.de}',
+        );
+      }
     });
 
     test('FactsPage compound filter matches by compound field, not text search',
@@ -237,53 +327,121 @@ void main() {
         for (final topic in filtered) ...topic.facts.map((f) => f.id)
       ];
       expect(
-          ids,
-          unorderedEquals(
-              ['tirzepatide_oral_medicines', 'tirzepatide_half_life']));
+        ids,
+        unorderedEquals(
+            ['tirzepatide_oral_medicines', 'tirzepatide_half_life']),
+      );
       expect(ids, isNot(contains('mentions_tirzepatide_in_text_only')));
     });
   });
 
   group('factsForBloodTest', () {
-    test('shows biotin facts when a biotin schedule is before the blood test',
+    test(
+        'checks 7-day window for daily, weekly, PRN schedules and taken intakes',
         () {
-      final biotinSchedule = aMedicationSchedule(
+      final dailyBiotin = aMedicationSchedule(
         startDate: Date(year: 2026, month: 6, day: 1),
         scheduling:
             DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
       ).copyWith(molecule: const Molecule(name: 'biotin', massUnit: 'mg'));
 
-      final onSameDayAfter = factsForBloodTest(
-        allFacts: allFacts,
-        testLocalDateTime: DateTime(2026, 6, 1, 10, 0),
-        schedules: [biotinSchedule],
-        compoundFor: (_) => null,
-      ).map((f) => f.id);
-      final onSameDayBefore = factsForBloodTest(
-        allFacts: allFacts,
-        testLocalDateTime: DateTime(2026, 6, 1, 7, 0),
-        schedules: [biotinSchedule],
-        compoundFor: (_) => null,
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 1, 10, 0),
+          schedules: [dailyBiotin],
+          compoundFor: (_) => null,
+        ).map((f) => f.id),
+        containsAll(['biotin_lab_tests', 'biotin_estradiol_testosterone']),
       );
-      final onLaterDay = factsForBloodTest(
-        allFacts: allFacts,
-        testLocalDateTime: DateTime(2026, 6, 5, 7, 0),
-        schedules: [biotinSchedule],
-        compoundFor: (_) => null,
-      ).map((f) => f.id);
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 1, 7, 0),
+          schedules: [dailyBiotin],
+          compoundFor: (_) => null,
+        ),
+        isEmpty,
+      );
 
-      expect(onSameDayAfter,
-          containsAll(['biotin_lab_tests', 'biotin_estradiol_testosterone']));
-      expect(onSameDayBefore, isEmpty);
-      expect(onLaterDay,
-          containsAll(['biotin_lab_tests', 'biotin_estradiol_testosterone']));
+      final weeklyMondayEvening = aMedicationSchedule(
+        startDate: Date(year: 2026, month: 6, day: 1),
+        scheduling: WeeklySchedule(
+          daysOfWeek: const [DateTime.monday],
+          notificationTimes: const [TimeOfDay(hour: 20, minute: 0)],
+        ),
+      ).copyWith(molecule: const Molecule(name: 'biotin', massUnit: 'mg'));
+
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 1, 8, 0),
+          schedules: [weeklyMondayEvening],
+          compoundFor: (_) => null,
+        ),
+        isEmpty,
+      );
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 2, 8, 0),
+          schedules: [weeklyMondayEvening],
+          compoundFor: (_) => null,
+        ).map((f) => f.id),
+        contains('biotin_lab_tests'),
+      );
+
+      final prnBiotin = aMedicationSchedule(
+        startDate: Date(year: 2026, month: 5, day: 1),
+        scheduling: AsNeededSchedule(),
+      ).copyWith(molecule: const Molecule(name: 'biotin', massUnit: 'mg'));
+
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 1, 8, 0),
+          schedules: [prnBiotin],
+          compoundFor: (_) => null,
+        ),
+        isEmpty,
+      );
+
+      final takenThreeDaysAgo = aMedicationIntake().copyWith(
+        molecule: const Molecule(name: 'biotin', massUnit: 'mg'),
+        takenDateTime: DateTime(2026, 5, 29, 9, 0).toUtc(),
+      );
+      final takenTenDaysAgo = aMedicationIntake().copyWith(
+        molecule: const Molecule(name: 'biotin', massUnit: 'mg'),
+        takenDateTime: DateTime(2026, 5, 20, 9, 0).toUtc(),
+      );
+
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 1, 8, 0),
+          schedules: [prnBiotin],
+          intakes: [takenThreeDaysAgo],
+          compoundFor: (_) => null,
+        ).map((f) => f.id),
+        contains('biotin_lab_tests'),
+      );
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 1, 8, 0),
+          schedules: [prnBiotin],
+          intakes: [takenTenDaysAgo],
+          compoundFor: (_) => null,
+        ),
+        isEmpty,
+      );
     });
 
     test('shows biotin facts when biotin is an ingredient of an A-Z tablet',
         () {
       final az = Compound(
         name: 'Daily A-Z',
-        storedUnit: DoseUnit.pieces,
+        rawUnit: 'pieces',
         parts: [
           CompoundPart(compound: 'biotin', amount: Decimal.parse('0.05'))
         ],

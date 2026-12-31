@@ -86,7 +86,9 @@ class PreferencesService extends ChangeNotifier {
   final PersonSettings _settings;
   final CompoundStore _compounds;
 
-  PreferencesService._(this._prefs, this._settings, this._compounds);
+  PreferencesService._(this._prefs, this._settings, this._compounds) {
+    setActiveCompounds(_compounds.allCompounds);
+  }
 
   /// @agent claude-opus-5-6
   void selectPerson(int person) {
@@ -101,6 +103,7 @@ class PreferencesService extends ChangeNotifier {
     await _settings.load();
     await _compounds.load();
     await _compounds.migrateLegacy(_prefs);
+    setActiveCompounds(_compounds.allCompounds);
     selectPerson(person);
   }
 
@@ -245,64 +248,65 @@ class PreferencesService extends ChangeNotifier {
   List<Molecule> get customMolecules =>
       [for (final compound in _compounds.ownCompounds) compound.toMolecule()];
 
-  List<Molecule> get allMolecules {
-    const builtIn = KnownMolecules.all;
-    final custom = customMolecules;
-    final Map<String, Molecule> map = {};
+  /// @agent gemini-4-neon
+  List<Molecule> get allMolecules =>
+      [for (final compound in _compounds.allCompounds) compound.toMolecule()];
 
-    for (final m in [...builtIn, ...custom]) {
-      map[m.normalizedName] = m; // remove duplicates
-    }
-
-    return map.values.toList();
-  }
-
+  /// @agent gemini-4-neon
   List<Compound> get allCompounds => _compounds.allCompounds;
 
+  /// @agent gemini-4-neon
   List<Compound> get ownCompounds => _compounds.ownCompounds;
 
+  /// @agent gemini-4-neon
   Compound? compoundFor(Molecule molecule) =>
-      _compounds.byName(molecule.normalizedName);
+      _compounds.byKey(molecule.normalizedName);
 
-  Compound? compoundByName(String name) => _compounds.byName(name);
+  /// @agent gemini-4-neon
+  Compound? compoundByKey(String key) => _compounds.byKey(key);
 
-  Future<void> saveCompound(
-    Compound compound, {
-    String? previousNormalizedName,
-  }) async {
-    await _compounds.save(
-      compound,
-      previousNormalizedName: previousNormalizedName,
-    );
+  /// @agent gemini-4-neon
+  Compound? compoundByName(String name) => _compounds.byDisplayName(name);
+
+  /// @agent gemini-4-neon
+  Future<bool> isCompoundInUse(String key) => _compounds.isInUse(key);
+
+  /// @agent gemini-4-neon
+  Future<void> saveCompound(Compound compound) async {
+    await _compounds.save(compound);
+    setActiveCompounds(_compounds.allCompounds);
     notifyListeners();
   }
 
+  /// @agent gemini-4-neon
   Future<void> setCompoundDisplayUnit(
     Molecule molecule,
-    DoseUnit unit, {
-    IuForm? iuForm,
-  }) async {
-    final existing = _compounds.byName(molecule.normalizedName) ??
+    DoseUnit unit,
+  ) async {
+    if (molecule.massUnit != 'mg') return;
+    final existing = _compounds.byKey(molecule.normalizedName) ??
         Compound.fromMolecule(molecule);
-    await _compounds.save(existing.copyWith(
-      displayUnit: unit,
-      iuForm: unit == DoseUnit.iu ? iuForm : null,
-      clearIuForm: unit != DoseUnit.iu,
-    ));
+    if (existing.rawUnit != 'mg') return;
+    if (unit == DoseUnit.iu && !supportsVitaminDIu(existing.key)) return;
+    if (unit == DoseUnit.pieces) return;
+    await _compounds.save(existing.copyWith(displayUnit: unit));
+    setActiveCompounds(_compounds.allCompounds);
     notifyListeners();
   }
 
   Future<void> addCustomMolecule(Molecule molecule) async {
-    if (allMolecules.any((m) => m.normalizedName == molecule.normalizedName)) {
+    if (_compounds.byKey(molecule.normalizedName) != null) {
       return;
     }
 
     await _compounds.save(Compound.fromMolecule(molecule));
+    setActiveCompounds(_compounds.allCompounds);
     notifyListeners();
   }
 
   Future<void> removeCustomMolecule(String name) async {
     await _compounds.delete(name);
+    setActiveCompounds(_compounds.allCompounds);
     notifyListeners();
   }
 

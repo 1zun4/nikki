@@ -58,4 +58,10 @@ class ScheduleStateProvider extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+  void pruneMissing(Set<int> activeScheduleIds) {
+    final before = _states.length;
+    _states.removeWhere((id, _) => !activeScheduleIds.contains(id));
+    if (_states.length != before) notifyListeners();
+  }
 }

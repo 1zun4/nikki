@@ -224,6 +224,7 @@ void main() {
                 'compounds',
                 'alongside',
                 'aspect',
+                'label',
                 'text',
                 'sources',
                 'disagreeing',

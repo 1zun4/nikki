@@ -4,6 +4,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
@@ -48,7 +49,7 @@ class _NewMedicationItemSpecificsPageState
   late TextEditingController _dosePerUnitController;
   Molecule? _molecule;
   DoseUnit _displayUnit = DoseUnit.mg;
-  IuForm? _iuForm;
+  Decimal? _storedDosePerUnit;
   AdministrationRoute? _administrationRoute;
   Ester? _ester;
   DeliveryForm? _deliveryForm;
@@ -81,20 +82,12 @@ class _NewMedicationItemSpecificsPageState
         : dosePerUnitFieldLabel(route, _deliveryForm);
   }
 
-  bool get _needsIuForm =>
-      _molecule != null &&
-      _dosingBasis == DosingBasis.mass &&
-      _displayUnit == DoseUnit.iu &&
-      _molecule!.storedDoseUnit() == DoseUnit.mg &&
-      _iuForm == null;
-
   bool get _isFormValid =>
       _totalAmountError == null &&
       _dosePerUnitError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
-      _esterError == null &&
-      !_needsIuForm;
+      _esterError == null;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -112,8 +105,20 @@ class _NewMedicationItemSpecificsPageState
     if (molecule != null) {
       setState(() {
         _molecule = molecule;
-        _displayUnit = molecule.displayDoseUnit();
-        _iuForm = molecule.displayIuForm();
+        _displayUnit = molecule.displayDoseUnit() ?? DoseUnit.mg;
+        final compound = _preferencesService.compoundFor(molecule);
+        if (_administrationRoute == null &&
+            compound?.category == CompoundCategory.vitamin) {
+          _administrationRoute = AdministrationRoute.oral;
+        }
+        final entered = _dosePerUnitController.text.toDecimalOrNull;
+        _storedDosePerUnit = entered == null
+            ? null
+            : molecule.toStoredAmount(
+                entered,
+                _dosingBasis,
+                unit: _displayUnit,
+              );
         if (!_useEsterField) {
           _ester = null;
         }
@@ -122,6 +127,35 @@ class _NewMedicationItemSpecificsPageState
         }
       });
     }
+  }
+
+  void _onUnitChanged(DoseUnit next) {
+    final molecule = _molecule;
+    if (molecule == null || next == _displayUnit) return;
+    setState(() {
+      _displayUnit = next;
+      if (_storedDosePerUnit != null) {
+        _dosePerUnitController.text = molecule.localizedAmountNumber(
+          _storedDosePerUnit!,
+          _dosingBasis,
+          unit: next,
+        );
+      }
+    });
+  }
+
+  void _onDosePerUnitChanged() {
+    final molecule = _molecule;
+    final entered = _dosePerUnitController.text.toDecimalOrNull;
+    setState(() {
+      _storedDosePerUnit = molecule == null || entered == null
+          ? null
+          : molecule.toStoredAmount(
+              entered,
+              _dosingBasis,
+              unit: _displayUnit,
+            );
+    });
   }
 
   void _onAdministrationRouteChanged(AdministrationRoute? administrationRoute) {
@@ -177,21 +211,20 @@ class _NewMedicationItemSpecificsPageState
 
   void _addItem() async {
     final molecule = _molecule!;
-    if (_dosingBasis == DosingBasis.mass) {
+    if (_dosingBasis == DosingBasis.mass && molecule.isConvertibleMass) {
       await _preferencesService.setCompoundDisplayUnit(
         molecule,
         _displayUnit,
-        iuForm: _iuForm,
       );
     }
     if (!mounted) return;
     final totalAmount = _totalAmountController.text.toDecimal;
-    final dosePerUnit = molecule.toStoredAmount(
-      _dosePerUnitController.text.toDecimal,
-      _dosingBasis,
-      unit: _displayUnit,
-      iuForm: _iuForm,
-    );
+    final dosePerUnit = _storedDosePerUnit ??
+        molecule.toStoredAmount(
+          _dosePerUnitController.text.toDecimal,
+          _dosingBasis,
+          unit: _displayUnit,
+        );
     final totalDose = dosePerUnit * totalAmount;
 
     final item = MedicationSupplyItem(
@@ -273,11 +306,18 @@ class _NewMedicationItemSpecificsPageState
           suffixText: _unitLabel,
           regexFormatter: RegexPatterns.floatNumber,
         ),
+        if (_molecule != null)
+          DoseUnitPicker(
+            molecule: _molecule!,
+            dosingBasis: _dosingBasis,
+            selectedUnit: _displayUnit,
+            onUnitChanged: _onUnitChanged,
+          ),
         FormTextField(
           controller: _dosePerUnitController,
           label: _dosePerUnitLabel,
           fieldKey: const ValueKey('newMedicationItemConcentration'),
-          onChanged: _refresh,
+          onChanged: _onDosePerUnitChanged,
           inputType: TextInputType.numberWithOptions(decimal: true),
           suffixText: _molecule != null && _administrationRoute != null
               ? doseUnitLabel(
@@ -286,20 +326,10 @@ class _NewMedicationItemSpecificsPageState
                   _administrationRoute!,
                   _deliveryForm,
                   unit: _displayUnit,
-                  iuForm: _iuForm,
                 )
               : null,
           regexFormatter: RegexPatterns.floatNumber,
         ),
-        if (_molecule != null)
-          DoseUnitPicker(
-            molecule: _molecule!,
-            dosingBasis: _dosingBasis,
-            selectedUnit: _displayUnit,
-            selectedIuForm: _iuForm,
-            onUnitChanged: (unit) => setState(() => _displayUnit = unit),
-            onIuFormChanged: (form) => setState(() => _iuForm = form),
-          ),
         if (_molecule != null && _administrationRoute != null)
           DosingBasisField(
             molecule: _molecule!,

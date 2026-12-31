@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -128,15 +129,14 @@ void main() {
       });
       await db.insert('nikki_compounds', {
         'id': 5,
-        'name': 'Copper',
-        'normalizedName': 'copper',
-        'synonyms': '["Cu"]',
+        'name': 'CustomMed',
+        'normalizedName': 'custommed',
+        'moleculeName': 'CustomMed',
+        'synonyms': '["CM"]',
         'unit': 'mg',
         'displayUnit': 'mg',
-        'iuForm': null,
         'parts': '[]',
         'halfLifeHours': null,
-        'halfLifeFactId': null,
         'notes': null,
         'rateUnit': null,
       });
@@ -353,8 +353,8 @@ void main() {
 
     final store = CompoundStore(db);
     await store.load();
-    expect(store.byName('daily a-z')?.parts, hasLength(2));
-    expect(store.byName('vitamin d3')?.iuForm, isNotNull);
+    expect(store.byKey('daily a-z')?.parts, hasLength(2));
+    expect(store.byKey('vitamin d3')?.displayUnit, DoseUnit.iu);
 
     final states = ScheduleStateProvider(db: db);
     await states.fetchStates();
@@ -362,5 +362,15 @@ void main() {
     expect(states.mealTimingOf(582), MealTiming.afterMeal);
     expect(states.mealTimingOf(725), MealTiming.beforeMeal);
     expect(states.mealTimingOf(794), MealTiming.independent);
+
+    await db.delete('medication_schedules', where: 'id = ?', whereArgs: [56]);
+    final remainingStates = await db.query(
+      'nikki_schedule_states',
+      where: 'id = ?',
+      whereArgs: [56],
+    );
+    expect(remainingStates, isEmpty);
+    states.pruneMissing({582, 725, 794});
+    expect(states.mealTimingOf(56), isNull);
   });
 }
