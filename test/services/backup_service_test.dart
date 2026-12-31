@@ -589,4 +589,28 @@ void main() {
     expect(
         (await db.query('nikki_measurements')).single['kind'], 'of_tomorrow');
   });
+
+  test('refuses a broken row even when its kind is unknown', () async {
+    await db.measurementRepository.insert(Measurement(
+      id: 904,
+      time: DateTime(2026, 10, 12, 7, 15),
+      kind: MeasurementKind.weight,
+      value: 74.6,
+      unit: 'kg',
+    ));
+    final before = await db.dump();
+    for (final (field, value) in [
+      ('time', 'bogus'),
+      ('kind', ''),
+      ('kind', 'Not a kind'),
+    ]) {
+      final broken = await backup();
+      (((broken['data'] as Map)['nikki_measurements'] as List)[0] as Map)
+        ..['kind'] = 'of_tomorrow'
+        ..[field] = value;
+      await expectLater(restore(broken), throwsA(isA<FormatException>()),
+          reason: '$field $value');
+    }
+    expect(await db.dump(), before);
+  });
 }

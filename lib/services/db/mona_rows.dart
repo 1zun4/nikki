@@ -13,7 +13,7 @@ Map<String, Object?> asMonaWrites(String table, Map<String, Object?> row) =>
       'supply_items' => SupplyItemMapper.fromMap(row).toMap(),
       'medication_intakes' => MedicationIntakeMapper.fromMap(row).toMap(),
       'blood_tests' => BloodTestMapper.fromMap(row).toMap(),
-      'nikki_measurements' => Measurement.known(row)?.toMap() ?? row,
+      'nikki_measurements' => Measurement.checked(row),
       'nikki_site_groups' => SiteGroup.fromMap(row).toMap(),
       _ => row,
     };

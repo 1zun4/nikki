@@ -192,10 +192,21 @@ class Measurement {
         'key': key,
       };
 
+  static final _kindName = RegExp(r'^[a-z][a-z0-9_]*$');
+
   static Measurement? known(Map<String, Object?> map) =>
       MeasurementKind.fromDbName(map['kind'] as String) == null
           ? null
           : Measurement.fromMap(map);
+
+  static Map<String, Object?> checked(Map<String, Object?> map) {
+    final kind = map['kind'] as String;
+    if (MeasurementKind.fromDbName(kind) != null || !_kindName.hasMatch(kind)) {
+      return Measurement.fromMap(map).toMap();
+    }
+    Measurement.fromMap({...map, 'kind': MeasurementKind.weight.dbName});
+    return map;
+  }
 
   factory Measurement.fromMap(Map<String, Object?> map) {
     final kindRaw = map['kind'] as String;
