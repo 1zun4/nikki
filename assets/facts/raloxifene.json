@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Raloxifene",
+    "de": "Raloxifen"
+  },
+  "facts": [
+    {
+      "id": "raloxifene_half_life",
+      "compounds": [
+        "raloxifene"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 27.7,
+        "unit": "hours"
+      },
+      "label": {
+        "en": "Half-life of raloxifene",
+        "de": "Halbwertszeit von Raloxifen"
+      },
+      "text": {
+        "en": "In healthy women after menopause, the half-life of raloxifene was 27.7 hours on average after a single swallowed dose. It ranged from 10.7 to 273 hours.",
+        "de": "Bei gesunden Frauen nach der Menopause betrug die Halbwertszeit von Raloxifen nach einer einzelnen geschluckten Dosis im Mittel 27,7 Stunden. Sie reichte von 10,7 bis 273 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Raloxifene hydrochloride (USA)",
+          "setId": "0f7d1f81-374f-4ad5-aea0-2f97abbe1dbf",
+          "quote": "thereby prolonging its plasma elimination half-life to 27.7 hours after oral dosing. […] Raloxifene Pharmacokinetic Parameters in the Healthy Postmenopausal Woman […] c Range of observed half-life. Single Dose Mean 0.5 27.7 27.2 44.1 2348 CV a (%) 52 10.7 to 273 c",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "After repeated doses, the average was 32.5 hours, with a range from 15.8 to 86.6 hours.",
+            "de": "Nach wiederholten Dosen waren es im Mittel 32,5 Stunden, mit einer Spanne von 15,8 bis 86,6 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Raloxifene hydrochloride (USA)",
+              "setId": "0f7d1f81-374f-4ad5-aea0-2f97abbe1dbf",
+              "quote": "c Range of observed half-life. […] Multiple Dose Mean 1.36 32.5 24.2 47.4 2853 CV a (%) 37 15.8 to 86.6 c",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "title": {
+    "en": "Isotretinoin",
+    "de": "Isotretinoin"
+  },
+  "facts": [
+    {
+      "id": "isotretinoin_half_life",
+      "compounds": [
+        "isotretinoin"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of isotretinoin",
+        "de": "Halbwertszeit von Isotretinoin"
+      },
+      "text": {
+        "en": "After swallowing 80 mg with food, the half-life of isotretinoin in 74 healthy adults was 21 hours on average (standard deviation 8.2).",
+        "de": "Nach dem Schlucken von 80 mg mit Essen betrug die Halbwertszeit von Isotretinoin bei 74 gesunden Erwachsenen im Mittel 21 Stunden (Standardabweichung 8,2)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Isotretinoin (USA)",
+          "setId": "0114567b-3bac-490d-b9eb-03a6c5d90935",
+          "quote": "After a single 80 mg oral dose of isotretinoin to 74 healthy adult subjects under fed conditions, the mean ±SD elimination half-lives (t 1/2 ) of isotretinoin and 4- oxo -isotretinoin were 21 ± 8.2 hours and 24 ± 5.3 hours, respectively.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "The label of another brand gives 18 hours after a single dose of 40 mg.",
+            "de": "Die Packungsbeilage eines anderen Mittels nennt 18 Stunden nach einer einzelnen Dosis von 40 mg."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Isotretinoin (USA)",
+              "setId": "08529687-26b2-41e5-b6fb-35b4c0d891fe",
+              "quote": "The mean elimination half-lives of isotretinoin and its 4-oxo-isotretinoin metabolite were 18 hours and 38 hours, respectively, after a single oral isotretinoin 40 mg dose.",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

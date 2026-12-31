@@ -1,0 +1,59 @@
+{
+  "title": {
+    "en": "Nandrolone",
+    "de": "Nandrolon"
+  },
+  "facts": [
+    {
+      "id": "nandrolone_half_life",
+      "compounds": [
+        "nandrolone"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of nandrolone decanoate",
+        "de": "Halbwertszeit von Nandrolondecanoat"
+      },
+      "text": {
+        "en": "After an injection of 50 mg of nandrolone decanoate into a muscle, the half-life in 6 healthy men was 8 days.",
+        "de": "Nach einer Spritze von 50 mg Nandrolondecanoat in einen Muskel betrug die Halbwertszeit bei 6 gesunden Männern 8 Tage."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "6 healthy men",
+            "de": "6 gesunde Männer"
+          },
+          "pmid": "4010287",
+          "doi": "10.1016/0022-4731(85)90215-8",
+          "quote": "Pharmacokinetics of 19-nortestosterone esters in normal men. […] 50 mg 19-nortestosterone-decanoate (ND) serum NT increased rapidly to maximal concentrations of 4.6 +/- 3.2 and 2.0 +/- 1.3 nmol/l (+/-SD), respectively, in the 6 volunteers. The half-life time was 8 days for ND and 21 days for NP.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Another study separates two steps: Nandrolone decanoate left the muscle with a half-life of 6 days. For splitting it, spreading in the body and leaving it, the half-life was 4.3 hours.",
+            "de": "Eine andere Studie trennt zwei Schritte: Den Muskel verließ Nandrolondecanoat mit einer Halbwertszeit von 6 Tagen. Für Spaltung, Verteilung und Ausscheidung zusammen betrug sie 4,3 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "Healthy volunteers: women after 100 mg, men after 50 to 200 mg",
+                "de": "Gesunde Freiwillige: Frauen nach 100 mg, Männer nach 50 bis 200 mg"
+              },
+              "pmid": "3865478",
+              "doi": "10.1530/acta.0.109s00019",
+              "quote": "One group of females received one injection of 100 mg and three groups of males received one injection of 200 mg, two repeat injections of 100 mg or four repeat injections of 50 mg respectively. […] a mean half-life of 6 days for the release of the ester from the muscular injection depot into the general circulation; a mean half-life of 4.3 h for the combined processes of hydrolysis of nandrolone decanoate and of distribution and elimination of nandrolone",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

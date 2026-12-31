@@ -9,6 +9,7 @@
       "compounds": [
         "vitamin d3"
       ],
+      "aspect": "taking",
       "label": {
         "en": "Vitamin D3 and fat (peak)",
         "de": "Vitamin D3 und Fett (Spitzenwert)"
@@ -59,6 +60,7 @@
       "compounds": [
         "vitamin d3"
       ],
+      "aspect": "taking",
       "label": {
         "en": "Vitamin D3 and fat (over weeks)",
         "de": "Vitamin D3 und Fett (über Wochen)"
@@ -145,6 +147,39 @@
           "url": "https://www.fda.gov/media/129863/download",
           "quote": "One IU of vitamin D has been previously defined as the activity of 0.025 mcg of cholecalciferol (Vitamin D3) in bioassays with rats and chicks (Ref. 9): 1 mcg cholecalciferol = 40 IU vitamin D […] The two major forms of vitamin D, vitamin D2 (ergocalciferol) and vitamin D3 (cholecalciferol), have been reported to exhibit identical responses in the body (Ref. 9), so for the purpose of converting from IU to mcg, we consider them to be bioequivalent.",
           "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_d3_half_life",
+      "compounds": [
+        "vitamin d3"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of vitamin D3",
+        "de": "Halbwertszeit von Vitamin D3"
+      },
+      "text": {
+        "en": "Vitamin D3 is stored in fat tissue and leaves the body slowly, with a half-life of about 2 months. In the blood it falls faster: after a tablet, the half-life was about 14 hours when the level before was subtracted.",
+        "de": "Vitamin D3 wird im Fettgewebe gespeichert und verlässt den Körper langsam, mit einer Halbwertszeit von etwa 2 Monaten. Im Blut sinkt es schneller: Nach einer Tablette waren es etwa 14 Stunden, wenn der Wert davor abgezogen wurde."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "18689406",
+          "doi": "10.1093/ajcn/88.2.582S",
+          "quote": "The lipophilic nature of vitamin D explains its adipose tissue distribution and its slow turnover in the body (half-life approximately 2 mo).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Fosamax Plus D (USA)",
+          "setId": "10307e7e-9a84-4aa1-8c5c-4b209cffe4d1",
+          "quote": "The mean half-life of baseline adjusted vitamin D 3 in the serum following an oral dose of FOSAMAX PLUS D is approximately 14 hours.",
+          "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
       ]

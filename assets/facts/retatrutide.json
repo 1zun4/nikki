@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Retatrutide",
+    "de": "Retatrutid"
+  },
+  "facts": [
+    {
+      "id": "retatrutide_half_life",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 6,
+        "unit": "days"
+      },
+      "label": {
+        "en": "Half-life of retatrutide",
+        "de": "Halbwertszeit von Retatrutid"
+      },
+      "text": {
+        "en": "According to a review of early trials in people with obesity or type 2 diabetes, the average half-life of retatrutide is about 6 days.",
+        "de": "Laut einer Übersicht früher Studien mit Menschen mit Adipositas oder Typ-2-Diabetes beträgt die mittlere Halbwertszeit von Retatrutid etwa 6 Tage."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "39724554",
+          "doi": "10.1097/CRD.0000000000000793",
+          "quote": "Phase 1 and 2 clinical trials have demonstrated the safety, tolerability, and pharmacokinetics of retatrutide in patients with obesity and/or type 2 diabetes. The pharmacokinetics of retatrutide were dose proportional and its mean half-life of approximately 6 days",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

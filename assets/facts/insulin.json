@@ -1,0 +1,49 @@
+{
+  "title": {
+    "en": "Insulin",
+    "de": "Insulin"
+  },
+  "facts": [
+    {
+      "id": "insulin_half_life",
+      "compounds": [
+        "insulin"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of insulins",
+        "de": "Halbwertszeit von Insulinen"
+      },
+      "text": {
+        "en": "Under the skin, the half-life depends on the kind of insulin: on average 81 minutes for insulin aspart in 24 healthy men, 5 to 7 hours for insulin detemir in people with type 1 diabetes and about 25 hours for insulin degludec with regular use.",
+        "de": "Unter der Haut hängt die Halbwertszeit von der Art des Insulins ab: im Mittel 81 Minuten bei Insulin aspart (24 gesunde Männer), 5 bis 7 Stunden bei Insulin detemir (Typ-1-Diabetes) und etwa 25 Stunden bei Insulin degludec bei regelmäßiger Anwendung."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "NovoLog (USA)",
+          "setId": "13891e5a-e57a-46e8-911c-2f680352b52b",
+          "quote": "After subcutaneous administration in normal male volunteers (n=24), NOVOLOG was eliminated with an average apparent half-life of 81 minutes.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Levemir (USA)",
+          "setId": "82192527-99aa-4b53-8ce9-9173668d309c",
+          "quote": "After subcutaneous administration in patients with type 1 diabetes, insulin detemir has a terminal half-life of 5 to 7 hours depending on dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Tresiba (USA)",
+          "setId": "456c5e87-3dfd-46fa-8ac0-c6128d4c97c6",
+          "quote": "The half-life after subcutaneous administration is determined primarily by the rate of absorption from the subcutaneous tissue. On average, the half-life at steady state is approximately 25 hours independent of dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

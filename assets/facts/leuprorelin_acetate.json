@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Leuprorelin",
+    "de": "Leuprorelin"
+  },
+  "facts": [
+    {
+      "id": "leuprorelin_half_life",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of leuprorelin",
+        "de": "Halbwertszeit von Leuprorelin"
+      },
+      "text": {
+        "en": "After an injection of 1 mg under the skin that is not a depot, the half-life of leuprorelin is 3.6 hours, into a vein 2.9 hours. Depots release it at an even rate over 1, 3 or 4 months.",
+        "de": "Nach einer Spritze von 1 mg unter die Haut, die kein Depot ist, beträgt die Halbwertszeit von Leuprorelin 3,6 Stunden, in eine Vene 2,9 Stunden. Depots geben es über 1, 3 oder 4 Monate gleichmäßig ab."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "12083977",
+          "doi": "10.2165/00003088-200241070-00003",
+          "quote": "The peptide drug is released from these depot formulations at a functionally constant daily rate for 1, 3 or 4 months, depending on the polymer type […] Total body clearance is 9.1 L/h and elimination half-life 3.6 hours after a subcutaneous 1mg injection; corresponding values after intravenous injection are 8.3 L/h and 2.9 hours.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

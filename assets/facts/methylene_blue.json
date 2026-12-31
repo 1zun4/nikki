@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Methylene blue",
+    "de": "Methylenblau"
+  },
+  "facts": [
+    {
+      "id": "methylene_blue_half_life",
+      "compounds": [
+        "methylene blue"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of methylene blue",
+        "de": "Halbwertszeit von Methylenblau"
+      },
+      "text": {
+        "en": "The US label for methylene blue given into a vein names a half-life of about 24 hours in humans.",
+        "de": "Die US-Packungsbeilage für Methylenblau, das in eine Vene gegeben wird, nennt beim Menschen eine Halbwertszeit von etwa 24 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Methylene blue (USA)",
+          "setId": "2566ce72-9d19-42e5-80f9-8fc4612b1eff",
+          "quote": "Methylene blue has a half-life of approximately 24 hours in humans.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

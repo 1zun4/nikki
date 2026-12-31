@@ -1,0 +1,112 @@
+{
+  "title": {
+    "en": "Testosterone",
+    "de": "Testosteron"
+  },
+  "facts": [
+    {
+      "id": "testosterone_half_life",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of testosterone",
+        "de": "Halbwertszeit von Testosteron"
+      },
+      "text": {
+        "en": "The reported half-life of testosterone varies widely: from 10 to 100 minutes.",
+        "de": "Die berichtete Halbwertszeit von Testosteron schwankt stark: von 10 bis 100 Minuten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Testosterone gel (USA)",
+          "setId": "0d84e5a6-11e9-4940-8991-21c611c4c32f",
+          "quote": "There is considerable variation in the half-life of testosterone concentration as reported in the literature, ranging from 10 to 100 minutes.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_undecanoate_half_life",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of testosterone undecanoate",
+        "de": "Halbwertszeit von Testosteronundecanoat"
+      },
+      "text": {
+        "en": "Injected into a muscle in 14 men with low testosterone, testosterone undecanoate in castor oil had an average half-life of 33.9 days. In tea seed oil, in 7 men, it was 20.9 days.",
+        "de": "In einen Muskel gespritzt hatte Testosteronundecanoat in Rizinusöl bei 14 Männern mit Testosteronmangel im Mittel eine Halbwertszeit von 33,9 Tagen. In Teesamenöl waren es bei 7 Männern 20,9 Tage."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "14 and 7 men with low testosterone",
+            "de": "14 und 7 Männer mit Testosteronmangel"
+          },
+          "pmid": "10229906",
+          "doi": "10.1530/eje.0.1400414",
+          "quote": "1000 mg TU in tea seed oil (125 mg/ml) were injected in equal parts into the gluteal muscles of seven hypogonadal men. In study II, 1000 mg TU in castor oil (250 mg/ml) were injected into one gluteal muscle of 14 patients. […] The castor oil preparation had a longer half-life than TU in tea seed oil (33.9+/-4.9 vs 20.9+/-6.0 days (mean pm S.E.M.)).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In another study with 8 men with Klinefelter syndrome, it was 18.3 days after 500 mg and 23.7 days after 1,000 mg. One of them did not get the higher dose.",
+            "de": "In einer anderen Studie mit 8 Männern mit Klinefelter-Syndrom waren es 18,3 Tage nach 500 mg und 23,7 Tage nach 1.000 mg. Einer von ihnen bekam die höhere Dosis nicht."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "8 men with Klinefelter syndrome",
+                "de": "8 Männer mit Klinefelter-Syndrom"
+              },
+              "pmid": "9876028",
+              "quote": "Eight patients with Klinefelter's syndrome received either 500 mg or 1,000 mg of TU by intramuscular injection; 3 months later, the other dose was given to each man (except to one, who did not receive the 1,000-mg dose). […] Pharmacokinetic analysis showed a terminal elimination half-life of 18.3+/-2.3 and 23.7+/-2.7 days",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testosterone_implant_half_life",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of testosterone implants",
+        "de": "Halbwertszeit von Testosteronpellets"
+      },
+      "text": {
+        "en": "With 6 testosterone pellets of 200 mg each under the skin, the half-life in 14 men with low testosterone was 70.8 days on average.",
+        "de": "Mit 6 Testosteron-Pellets zu je 200 mg unter der Haut betrug die Halbwertszeit bei 14 Männern mit Testosteronmangel im Mittel 70,8 Tage."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "14 men with low testosterone",
+            "de": "14 Männer mit Testosteronmangel"
+          },
+          "pmid": "8796140",
+          "doi": "10.1111/j.1365-2265.1996.tb02061.x",
+          "quote": "6 T-pellets, each containing 200 mg of fused crystalline T, were implanted in the subdermal fat tissue of the lower abdominal wall of 14 hypogonadal men. […] Apparent terminal elimination half-life (t1/2) was 70.8 +/- 10.7 days",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

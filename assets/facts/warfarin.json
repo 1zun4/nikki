@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Warfarin",
+    "de": "Warfarin"
+  },
+  "facts": [
+    {
+      "id": "warfarin_half_life",
+      "compounds": [
+        "warfarin"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of warfarin",
+        "de": "Halbwertszeit von Warfarin"
+      },
+      "text": {
+        "en": "After a single dose, the terminal half-life of warfarin is about 1 week. The effective half-life is shorter: 20 to 60 hours, about 40 hours on average.",
+        "de": "Nach einer einzelnen Dosis beträgt die terminale Halbwertszeit von Warfarin etwa 1 Woche. Die effektive Halbwertszeit ist kürzer: 20 bis 60 Stunden, im Mittel etwa 40 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Jantoven (USA)",
+          "setId": "19a69a72-ac5d-45d5-a94d-a5aaecbe4730",
+          "quote": "The terminal half-life of warfarin after a single dose is approximately 1 week; however, the effective half-life ranges from 20 to 60 hours, with a mean of about 40 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

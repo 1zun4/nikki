@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "TA-1 (thymosin alpha-1)",
+    "de": "TA-1 (Thymosin alpha-1)"
+  },
+  "facts": [
+    {
+      "id": "ta_1_half_life",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 2,
+        "unit": "hours"
+      },
+      "label": {
+        "en": "Half-life of TA-1",
+        "de": "Halbwertszeit von TA-1"
+      },
+      "text": {
+        "en": "According to a review, thymosin alpha-1 (TA-1) reaches its peak in the blood within 2 hours and has a half-life of about 2 hours.",
+        "de": "Laut einer Übersicht erreicht Thymosin alpha-1 (TA-1) innerhalb von 2 Stunden seinen Höchstwert im Blut und hat eine Halbwertszeit von etwa 2 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "11381492",
+          "doi": "10.1093/ajhp/58.10.886",
+          "quote": "TA1 is rapidly absorbed, achieving peak serum concentrations within two hours. Blood levels return to baseline within 24 hours, and the serum half-life is approximately 2 hours.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

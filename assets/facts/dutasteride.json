@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Dutasteride",
+    "de": "Dutasterid"
+  },
+  "facts": [
+    {
+      "id": "dutasteride_half_life",
+      "compounds": [
+        "dutasteride"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 5,
+        "unit": "weeks"
+      },
+      "label": {
+        "en": "Half-life of dutasteride",
+        "de": "Halbwertszeit von Dutasterid"
+      },
+      "text": {
+        "en": "With daily use, once the level in the blood is steady, the half-life of dutasteride is about 5 weeks. After stopping, it can be measured in the blood for up to 4 to 6 months.",
+        "de": "Bei täglicher Einnahme beträgt die Halbwertszeit von Dutasterid, sobald der Blutspiegel gleich bleibt, etwa 5 Wochen. Nach dem Absetzen ist es bis zu 4 bis 6 Monate im Blut messbar."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Dutasteride (USA)",
+          "setId": "170f01fe-5048-413c-b4cd-8311e1a2728a",
+          "quote": "The terminal elimination half-life of dutasteride is approximately 5 weeks at steady state. […] Following daily dosing, dutasteride serum concentrations achieve 65% of steady-state concentration after 1 month and approximately 90% after 3 months. Due to the long half-life of dutasteride, serum concentrations remain detectable (greater than 0.1 ng/mL) for up to 4 to 6 months after discontinuation of treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "After a single dose of 5 mg in 36 healthy men, it was shorter and rose with age: about 170 hours at 20 to 49, about 260 hours at 50 to 69 and about 300 hours over 70.",
+            "de": "Nach einer einzelnen Dosis von 5 mg war sie bei 36 gesunden Männern kürzer und stieg mit dem Alter: etwa 170 Stunden mit 20 bis 49, etwa 260 Stunden mit 50 bis 69 und etwa 300 Stunden über 70 Jahren."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Dutasteride (USA)",
+              "setId": "170f01fe-5048-413c-b4cd-8311e1a2728a",
+              "quote": "were evaluated in 36 healthy male subjects aged between 24 and 87 years following administration of a single 5-mg dose of dutasteride. In this single-dose trial, dutasteride half-life increased with age (approximately 170 hours in men aged 20 to 49 years, approximately 260 hours in men aged 50 to 69 years, and approximately 300 hours in men older than 70 years).",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "title": {
+    "en": "Peptides that release growth hormone",
+    "de": "Peptide, die Wachstumshormon freisetzen"
+  },
+  "facts": [
+    {
+      "id": "tesamorelin_half_life",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of tesamorelin",
+        "de": "Halbwertszeit von Tesamorelin"
+      },
+      "text": {
+        "en": "After a single injection of 1.4 mg under the skin (Egrifta SV), the average half-life of tesamorelin was 8 minutes in healthy people.",
+        "de": "Nach einer einzelnen Spritze von 1,4 mg unter die Haut (Egrifta SV) betrug die mittlere Halbwertszeit von Tesamorelin bei Gesunden 8 Minuten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Mean elimination half-life (t 1/2 ) of tesamorelin was 8 minutes in healthy subjects after single dose subcutaneous administration of the 1.4 mg of EGRIFTA SV (2 mg/vial formulation).",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "For Egrifta WR, it was 11 minutes after 1.28 mg.",
+            "de": "Bei Egrifta WR waren es 11 Minuten nach 1,28 mg."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Egrifta WR (USA)",
+              "setId": "839334d3-8c1d-4c26-9036-2ab524a6ea75",
+              "quote": "Mean elimination half-life (t1/2) of tesamorelin was 11 minutes in healthy subjects after single dose subcutaneous administration of the 1.28 mg of EGRIFTA WR (11.6 mg/vial formulation).",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cjc_1295_dac_half_life",
+      "compounds": [
+        "cjc-1295 dac"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of CJC-1295 DAC",
+        "de": "Halbwertszeit von CJC-1295 DAC"
+      },
+      "text": {
+        "en": "After an injection under the skin, the half-life of CJC-1295, which binds to albumin in the blood, was estimated at 5.8 to 8.1 days in healthy adults.",
+        "de": "Nach einer Spritze unter die Haut wurde die Halbwertszeit von CJC-1295, das sich im Blut an Albumin bindet, bei gesunden Erwachsenen auf 5,8 bis 8,1 Tage geschätzt."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Healthy adults aged 21 to 61",
+            "de": "Gesunde Erwachsene von 21 bis 61 Jahren"
+          },
+          "pmid": "16352683",
+          "doi": "10.1210/jc.2005-1536",
+          "quote": "Healthy subjects, ages 21-61 yr, were studied. […] CJC-1295 or placebo was administered sc in one of four ascending single doses in the first study […] The estimated half-life of CJC-1295 was 5.8-8.1 d.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "Healthy men aged 20 to 40",
+            "de": "Gesunde Männer von 20 bis 40 Jahren"
+          },
+          "pmid": "17018654",
+          "doi": "10.1210/jc.2006-1702",
+          "quote": "A synthetic GHRH analog (CJC-1295) that binds permanently to endogenous albumin after injection (half-life = 8 d) […] in healthy 20- to 40-yr-old men",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "ipamorelin_half_life",
+      "compounds": [
+        "ipamorelin"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of ipamorelin",
+        "de": "Halbwertszeit von Ipamorelin"
+      },
+      "text": {
+        "en": "Measured into a vein: After an infusion over 15 minutes, the terminal half-life of ipamorelin was 2 hours in healthy men.",
+        "de": "Gemessen in eine Vene: Nach einer Infusion über 15 Minuten betrug die terminale Halbwertszeit von Ipamorelin bei gesunden Männern 2 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 dose levels with 8 healthy men each",
+            "de": "5 Dosisstufen mit je 8 gesunden Männern"
+          },
+          "pmid": "10496658",
+          "doi": "10.1023/a:1018955126402",
+          "quote": "5 different infusion rates (4.21, 14.02, 42.13, 84.27 and 140.45 nmol/kg over 15 minutes) with eight healthy male subjects at each dose level. […] with a short terminal half-life of 2 hours",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "ghrp_6_half_life",
+      "compounds": [
+        "ghrp-6"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of GHRP-6",
+        "de": "Halbwertszeit von GHRP-6"
+      },
+      "text": {
+        "en": "Measured after an injection into a vein: The half-life of GHRP-6 in 9 healthy men was 2.5 hours on average.",
+        "de": "Gemessen nach einer Spritze in eine Vene: Die Halbwertszeit von GHRP-6 betrug bei 9 gesunden Männern im Mittel 2,5 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "9 healthy men",
+            "de": "9 gesunde Männer"
+          },
+          "pmid": "23099431",
+          "doi": "10.1016/j.ejps.2012.10.006",
+          "quote": "in nine male healthy volunteers after a single intravenous bolus administration of 100, 200 and 400 μg/kg of body weight. […] the distribution and elimination half-life of GHRP-6 were 7.6 ± 1.9 min and 2.5 ± 1.1h, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "sermorelin_half_life",
+      "compounds": [
+        "sermorelin"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of sermorelin",
+        "de": "Halbwertszeit von Sermorelin"
+      },
+      "text": {
+        "en": "Measured after an infusion into a vein: In 10 healthy men, half of the sermorelin had left the blood after 4.3 minutes on average.",
+        "de": "Gemessen nach einer Infusion in eine Vene: Bei 10 gesunden Männern war die Hälfte des Sermorelins im Mittel nach 4,3 Minuten aus dem Blut verschwunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 healthy men",
+            "de": "10 gesunde Männer"
+          },
+          "pmid": "7962295",
+          "doi": "10.1210/jcem.79.4.7962295",
+          "quote": "were administered by constant iv infusion at a rate of 25 ng/kg.min to 10 normal men. […] The disappearance half-time of the D-Ala2 analog was 6.7 +/- 0.5, whereas that of GHRH-(1-29)-NH2 was 4.3 +/- 1.4 min (P < 0.05).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A review gives about 10 to 20 minutes in humans.",
+            "de": "Eine Übersicht nennt etwa 10 bis 20 Minuten beim Menschen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "14499707",
+              "doi": "10.1016/s0169-409x(03)00109-1",
+              "quote": "Synthetically produced GRF1-29 (Sermorelin) has an amino acid composition identical to the N-terminal 29 amino acids sequence of the natural hypothalamic GHRH1-44 […] its short half-life in plasma, about 10-20 min in humans",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
