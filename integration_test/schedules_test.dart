@@ -37,6 +37,7 @@ const _emptyState = 'Add a schedule to get started.';
 // option lists come from shared enum dropdown builders used app-wide, so they
 // are not individually keyed; the dropdowns themselves are opened with a stable
 // typed finder ($(DropdownButtonFormField<Molecule>)).
+const _editSchedule = ValueKey('editSchedule');
 const _routeOral = 'Oral';
 
 void main() {
@@ -45,9 +46,8 @@ void main() {
     await $.openSchedules();
     await _createIntervalSchedule($, name: 'To Delete');
 
-    await $(ListTile)
-        .containing('To Delete')
-        .tap(); // -> EditScheduleMainInfoPage
+    await $(ListTile).containing('To Delete').tap(); // -> SchedulePage
+    await $(_editSchedule).tap(); // -> EditScheduleMainInfoPage
 
     await $(_editScheduleDelete)
         .tap(); // form's Delete button -> confirm dialog
@@ -123,11 +123,10 @@ void main() {
     await $.openSchedules();
     await _createIntervalSchedule($, name: 'Old Name');
 
-    await $(ListTile)
-        .containing('Old Name')
-        .tap(); // -> EditScheduleMainInfoPage
+    await $(ListTile).containing('Old Name').tap(); // -> SchedulePage
+    await $(_editSchedule).tap(); // -> EditScheduleMainInfoPage
     await $(_editScheduleName).enterText('New Name');
-    await $(_editScheduleSave).tap(); // saves and pops back to the list
+    await $(_editScheduleSave).tap(); // saves and pops back to the schedule
 
     await $('New Name').waitUntilVisible();
     expect($('New Name'), findsOneWidget);

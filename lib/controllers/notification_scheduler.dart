@@ -94,6 +94,7 @@ class NotificationScheduler {
           ? (plan.scheduledTime ?? TimeOfDay.fromDateTime(plan.dateTime))
           : null;
       final justTakenLabel = canQuickTake ? t.justTaken : null;
+      final skipLabel = plan.startsPhase == null ? t.skipDose : null;
       final payload = service.encodePayload(
         scheduleId: plan.schedule.id,
         scheduledTime: plan.dateTime,
@@ -101,6 +102,7 @@ class NotificationScheduler {
         slotTime: slotTime,
         showJustTakenAction: canQuickTake,
         justTakenLabel: justTakenLabel,
+        skipLabel: skipLabel,
         isAnnouncement: plan.startsPhase != null,
       );
       desired[id] = _DesiredNotification(
@@ -112,6 +114,7 @@ class NotificationScheduler {
         slotTime: slotTime,
         showJustTakenAction: canQuickTake,
         justTakenLabel: justTakenLabel,
+        skipLabel: skipLabel,
         payload: payload,
       );
     }
@@ -147,6 +150,7 @@ class NotificationScheduler {
         slotTime: item.slotTime,
         showJustTakenAction: item.showJustTakenAction,
         justTakenLabel: item.justTakenLabel,
+        skipLabel: item.skipLabel,
         isAnnouncement: item.plan.startsPhase != null,
         androidScheduleMode: mode,
       );
@@ -207,6 +211,7 @@ class _DesiredNotification {
   final TimeOfDay? slotTime;
   final bool showJustTakenAction;
   final String? justTakenLabel;
+  final String? skipLabel;
   final String payload;
 
   const _DesiredNotification({
@@ -218,6 +223,7 @@ class _DesiredNotification {
     required this.slotTime,
     required this.showJustTakenAction,
     required this.justTakenLabel,
+    required this.skipLabel,
     required this.payload,
   });
 }

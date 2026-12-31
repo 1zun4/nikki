@@ -10,6 +10,7 @@ import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -24,8 +25,11 @@ import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/daily_backup_notice.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
+import 'package:mona/ui/views/home/overdue_doses_page.dart';
 import 'package:mona/ui/views/home/split_by_day.dart';
+import 'package:mona/ui/views/home/week_card.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
@@ -71,11 +75,22 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ...cards,
-              _SectionTitle(_todayTitle(context)),
-              if (occurrences.today.isEmpty)
-                _NoIntakesDueCard()
-              else
-                _IntakeCardList(occurrences.today),
+              if (occurrences.overdue.isNotEmpty) ...[
+                _SectionTitle(t.overdue),
+                _IntakeCardList(occurrences.overdue.take(3).toList()),
+                _OverdueReviewCard(occurrences.overdue.length),
+              ],
+              if (occurrences.today.isNotEmpty ||
+                  occurrences.overdue.isEmpty) ...[
+                _SectionTitle(_todayTitle(context)),
+                if (occurrences.today.isEmpty)
+                  _NoIntakesDueCard()
+                else
+                  _IntakeCardList(occurrences.today),
+              ],
+              if (scheduleProvider.schedules
+                  .any((it) => it.scheduling is! AsNeededSchedule))
+                const WeekCard(),
               if (occurrences.asNeeded.isNotEmpty) ...[
                 _SectionTitle(t.asNeeded),
                 _IntakeCardList(occurrences.asNeeded),
@@ -127,6 +142,34 @@ class _IntakeCardList extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 4),
       color: Theme.of(context).colorScheme.surface,
       children: occurrences.map(IntakeTile.new).toList(),
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+class _OverdueReviewCard extends StatelessWidget {
+  const _OverdueReviewCard(this.count);
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return M3ESegmentedColumn(
+      padding: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      color: Theme.of(context).colorScheme.surface,
+      children: [
+        TappableListTile(
+          key: const ValueKey('overdueReview'),
+          leading: const Icon(Symbols.checklist_rounded),
+          title: t.overdueReview(count: count),
+          subtitle: t.overdueReviewHint,
+          trailing: const Icon(Symbols.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const OverdueDosesPage()),
+          ),
+        ),
+      ],
     );
   }
 }

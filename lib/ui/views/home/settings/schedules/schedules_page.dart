@@ -14,7 +14,7 @@ import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
+import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
@@ -84,7 +84,7 @@ class SchedulesPage extends StatelessWidget {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (context) =>
-                              EditScheduleMainInfoPage(schedule: schedule),
+                              SchedulePage(scheduleId: schedule.id),
                         ),
                       );
                     },

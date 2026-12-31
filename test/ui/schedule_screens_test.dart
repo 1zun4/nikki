@@ -34,6 +34,7 @@ import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedul
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_scheduling_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_main_info_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_scheduling_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/titration_step_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
@@ -363,8 +364,7 @@ void main() {
 
     await withClock(Clock.fixed(now), () async {
       Future<void> showEdit() async {
-        await tester.pumpWidget(wrap(
-            EditScheduleMainInfoPage(schedule: schedules.schedules.single)));
+        await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
         await tester.pump();
       }
 
@@ -410,11 +410,11 @@ void main() {
     );
 
     await withClock(Clock.fixed(now), () async {
-      await tester.pumpWidget(
-          wrap(EditScheduleMainInfoPage(schedule: schedules.schedules.single)));
+      await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
       await tapKey(tester, 'regimen_realign');
       await tapKey(tester, 'confirmChange');
       await flushDb(tester);
+      await tapKey(tester, 'editSchedule');
       await tapKey(tester, 'editScheduleSave');
       await flushDb(tester);
     });
@@ -568,6 +568,7 @@ void main() {
         ChooseSchedulePage.new,
         NewScheduleMainInfoPage.new,
         () => EditScheduleMainInfoPage(schedule: long),
+        () => const SchedulePage(scheduleId: 1),
         () => EditScheduleSchedulingPage(schedule: long),
         () => TitrationStepPage(
               step: titration(2).steps.last,
@@ -589,8 +590,8 @@ void main() {
         }
       }
 
-      await tester.pumpWidget(
-          wrap(EditScheduleMainInfoPage(schedule: long), textScale: 2));
+      await tester
+          .pumpWidget(wrap(const SchedulePage(scheduleId: 1), textScale: 2));
       await tester.pumpAndSettle();
       for (final action in ['pause', 'end', 'realign']) {
         await tapKey(tester, 'regimen_$action');

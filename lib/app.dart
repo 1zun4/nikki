@@ -231,6 +231,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
             _scheduleStateProvider.regimenOf,
           ),
           supplyItemProvider: _supplyItemProvider,
+          scheduleStateProvider: _scheduleStateProvider,
           store: store,
         );
         if (!mounted) return;

@@ -18,6 +18,7 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -28,11 +29,15 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/extensions/dose_state_look.dart';
+import 'package:mona/ui/views/home/dose_answers.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
@@ -42,6 +47,8 @@ import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
+import 'package:mona/ui/widgets/switch_tile.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -52,12 +59,16 @@ class TakeMedicationPage extends StatefulWidget {
   final MedicationSchedule schedule;
   final TimeOfDay? scheduledTime;
   final Date? scheduledDate;
+  final DateTime? takenAt;
+  final bool isExtra;
   final String? existingIntakeNotice;
 
   TakeMedicationPage(
     this.schedule, {
     this.scheduledTime,
     this.scheduledDate,
+    this.takenAt,
+    this.isExtra = false,
     this.existingIntakeNotice,
   });
 
@@ -86,6 +97,21 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   bool _isTaken = false;
   InjectionType? _injectionType;
   bool _hasInitializedInjectionType = false;
+  late bool _fillsDose = !widget.isExtra;
+  bool _extraDoseCounts = false;
+
+  bool get _hasSlot => widget.scheduledDate != null;
+
+  bool get _isAsNeeded => widget.schedule.scheduling is AsNeededSchedule;
+
+  DoseRecord? get _plannedDose => _hasSlot
+      ? context
+          .historyOf(widget.schedule)
+          .doseAt(widget.scheduledDate!, widget.scheduledTime)
+      : context.historyOf(widget.schedule).doseFor(_takenDate);
+
+  bool get _isExtraDose =>
+      !_hasSlot && !_isAsNeeded && !(_fillsDose && _plannedDose != null);
 
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
@@ -94,11 +120,13 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   bool get _isFormValid => !_isMeasured || _takenDoseError == null;
 
-  DueDose _dueDose() => _regimen.doseOn(
+  DueDose _dueDose() =>
+      (_fillsDose ? _plannedDose?.due : null) ??
+      _regimen.doseOn(
         widget.scheduledDate ?? _takenDate.toDate,
-        time: widget.scheduledDate == null
-            ? TimeOfDay.fromDateTime(_takenDate)
-            : widget.scheduledTime,
+        time: _hasSlot
+            ? widget.scheduledTime
+            : TimeOfDay.fromDateTime(_takenDate),
       );
 
   String _amountText(Decimal dose) =>
@@ -120,12 +148,20 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     final bool isInjection =
         widget.schedule.administrationRoute == AdministrationRoute.injection;
 
-    MedicationIntakeManager(
+    final states = context.readOrNull<ScheduleStateProvider>();
+    final isExtraDose = _isExtraDose;
+    final planned = _hasSlot || isExtraDose ? null : _plannedDose;
+
+    setState(() {
+      _isTaken = true;
+    });
+
+    final saving = MedicationIntakeManager(
             medicationIntakeProvider, supplyItemProvider, preferencesService)
         .takeMedication(
       takenDose: _takenDose,
-      scheduledDate: widget.scheduledDate,
-      scheduledTime: widget.scheduledTime,
+      scheduledDate: planned?.date ?? widget.scheduledDate,
+      scheduledTime: planned?.due.time ?? widget.scheduledTime,
       takenDateTime: _takenDate.toUtc(),
       medicationItem: _selectedSupplyItem is MedicationSupplyItem
           ? _selectedSupplyItem as MedicationSupplyItem
@@ -138,10 +174,10 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       wastedAmount: isInjection ? _wastedAmount : null,
       injectionType: _injectionType,
     );
-
-    setState(() {
-      _isTaken = true;
-    });
+    if (isExtraDose) {
+      final intake = await saving;
+      await states?.setExtraDose(intake.id, counts: _extraDoseCounts);
+    }
 
     HapticFeedback.lightImpact();
     await Future.delayed(const Duration(milliseconds: 120));
@@ -215,11 +251,95 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   void _refresh() => setState(() {});
 
+  void _onFillsDoseChanged(bool fillsDose) {
+    _fillsDose = fillsDose;
+    _onTakenDateChanged(_takenDate);
+  }
+
+  Future<void> _skip() async {
+    final hasSkipped = await context.skipDose(
+      widget.schedule,
+      date: widget.scheduledDate!,
+      time: widget.scheduledTime,
+      reason: _plannedDose?.skipped?.reason,
+    );
+    if (hasSkipped && mounted) Navigator.of(context).pop();
+  }
+
+  bool get _canSkip {
+    final date = widget.scheduledDate;
+    if (date == null || _isAsNeeded || _isTaken) return false;
+    return _plannedDose?.state != DoseState.taken &&
+        !(widget.schedule.scheduling is DynamicIntervalSchedule &&
+            date.isAfterToday);
+  }
+
+  Widget? _answerTile() {
+    final dose = _hasSlot && !_isTaken ? _plannedDose : null;
+    if (dose == null) return null;
+    final skipped = dose.skipped;
+    if (skipped == null && dose.state != DoseState.missed) return null;
+    return M3ESegmentedColumn(
+      padding: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      children: [
+        TappableListTile(
+          key: const ValueKey('doseAnswer'),
+          leading: DoseStateAvatar(dose.state),
+          title: skipped?.localizedSummary ?? dose.state.localizedName,
+          subtitle: t.takenAfterAllHint,
+        ),
+        if (skipped != null)
+          TappableListTile(
+            key: const ValueKey('undoSkip'),
+            leading: const Icon(Symbols.undo_rounded),
+            title: t.undo,
+            onTap: () =>
+                context.read<ScheduleStateProvider>().undoSkip(skipped),
+          ),
+      ],
+    );
+  }
+
+  Widget? _plannedDoseTile() {
+    if (_hasSlot ||
+        _isAsNeeded ||
+        _isTaken ||
+        context.readOrNull<ScheduleStateProvider>() == null) {
+      return null;
+    }
+    final dose = _plannedDose;
+    return M3ESegmentedColumn(
+      padding: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      children: [
+        if (dose != null)
+          SwitchTile(
+            key: const ValueKey('fillsPlannedDose'),
+            title: t.fillsPlannedDose,
+            subtitle: t.plannedFor(
+              date: context.doseDate(dose.date, dose.due.time),
+            ),
+            value: _fillsDose,
+            onChanged: _onFillsDoseChanged,
+          ),
+        if (_isExtraDose)
+          SwitchTile(
+            key: const ValueKey('extraDoseCounts'),
+            title: t.extraDoseCounts,
+            subtitle: t.extraDoseCountsHint,
+            value: _extraDoseCounts,
+            onChanged: (value) => setState(() => _extraDoseCounts = value),
+          ),
+      ],
+    );
+  }
+
   @override
   void initState() {
     super.initState();
     _displayUnit = widget.schedule.molecule.displayDoseUnit();
-    _takenDate = clock.now();
+    _takenDate = widget.takenAt ?? clock.now();
     _regimen = context.regimenOf(widget.schedule);
     _due = _dueDose();
     _takenDose = _due.dose;
@@ -242,6 +362,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     final AdministrationRoute route = widget.schedule.administrationRoute;
     final bool isInjection = route == AdministrationRoute.injection;
     final bool usesPlacements = route.usesPlacements;
+    context.watchOrNull<ScheduleStateProvider>();
 
     return Consumer3<MedicationIntakeProvider, SupplyItemProvider,
         PreferencesService>(
@@ -308,7 +429,16 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               ? () => _takeIntake(medicationIntakeProvider, supplyItemProvider,
                   preferencesService)
               : () {},
+          actions: [
+            if (_canSkip && context.readOrNull<ScheduleStateProvider>() != null)
+              TextButton(
+                key: const ValueKey('skipDose'),
+                onPressed: _skip,
+                child: Text(t.skipDose),
+              ),
+          ],
           fields: [
+            if (_answerTile() case final tile?) tile,
             if (widget.existingIntakeNotice case final notice?)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -336,6 +466,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
+            if (_plannedDoseTile() case final tile?) tile,
             if (_isMeasured)
               FormTextField(
                   controller: _takenDoseController,

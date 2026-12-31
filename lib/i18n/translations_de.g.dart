@@ -1548,6 +1548,95 @@ class TranslationsDe extends Translations
   @override
   String get bodyColumnSource => 'Quelle';
   @override
+  String get skipDose => 'Auslassen';
+  @override
+  String skipDoseOf({required Object name}) => '${name} auslassen';
+  @override
+  String skipDoseQuestion({required Object name}) => '${name} auslassen?';
+  @override
+  String get reasonOptional => 'Grund (optional)';
+  @override
+  String get doseSkipped => 'Ausgelassen';
+  @override
+  String get doseMissed => 'Verpasst';
+  @override
+  String get doseOpen => 'Offen';
+  @override
+  String get dosePlanned => 'Geplant';
+  @override
+  String get overdue => 'Überfällig';
+  @override
+  String get overdueDoses => 'Überfällige Dosen';
+  @override
+  String get overdueReviewHint =>
+      'Eine nach der anderen: genommen, ausgelassen oder verpasst';
+  @override
+  String get overdueNone => 'Nichts ist überfällig.';
+  @override
+  String get overdueLaterLeft =>
+      'Was du aufgeschoben hast, wartet auf der Startseite. Nach sieben Tagen zählt eine Dosis als verpasst.';
+  @override
+  String plannedFor({required Object date}) => 'Geplant für ${date}';
+  @override
+  String get decideLater => 'Später entscheiden';
+  @override
+  String get takenOn => 'Genommen am';
+  @override
+  String get fillsPlannedDose => 'Das ist die geplante Dosis';
+  @override
+  String get extraDoseCounts => 'Zählt für die Regelmäßigkeit';
+  @override
+  String get extraDoseCountsHint => 'Sie füllt keine geplante Dosis.';
+  @override
+  String get today => 'heute';
+  @override
+  String get takenAfterAllHint =>
+      'Wenn du sie doch genommen hast, trag sie hier ein.';
+  @override
+  String get adherence => 'Regelmäßigkeit';
+  @override
+  String lastDays({required Object count}) => 'Letzte ${count} Tage';
+  @override
+  String get sinceStart => 'Seit Beginn';
+  @override
+  String get noPastDosesYet => 'Noch keine vergangenen Dosen';
+  @override
+  String get extraDose => 'Zusätzliche Dosis';
+  @override
+  String enteredFor({required Object date}) => 'genommen am ${date}';
+  @override
+  String get doseHistory => 'Verlauf';
+  @override
+  String get doseCalendar => 'Dosiskalender';
+  @override
+  String get enterDose => 'Dosis eintragen';
+  @override
+  String get enterExtraDose => 'Zusätzliche Dosis eintragen';
+  @override
+  String get currentStep => 'aktuell';
+  @override
+  String get whatIsLeft => 'Was noch da ist';
+  @override
+  String get calendarMonth => 'Monat';
+  @override
+  String get calendarList => 'Liste';
+  @override
+  String get schedule => 'Zeitplan';
+  @override
+  String get allSchedules => 'Alle Zeitpläne';
+  @override
+  String get previousMonth => 'Voriger Monat';
+  @override
+  String get nextMonth => 'Nächster Monat';
+  @override
+  String get noDoses => 'Keine Dosen';
+  @override
+  String get thisWeek => 'Diese Woche';
+  @override
+  String get weekStart => 'Wochenbeginn';
+  @override
+  String get weekStartByLanguage => 'Wie in deiner Sprache üblich';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1801,6 +1890,20 @@ class TranslationsDe extends Translations
         count,
         one: '${count} Woche Einnahme',
         other: '${count} Wochen Einnahme',
+      );
+  @override
+  String overdueReview({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis durchgehen',
+        other: '${count} Dosen durchgehen',
+      );
+  @override
+  String overdueLeft({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Noch ${count} Dosis',
+        other: 'Noch ${count} Dosen',
       );
 }
 
@@ -2649,6 +2752,53 @@ extension on TranslationsDe {
           'bodyColumnValue' => 'Wert',
           'bodyColumnUnit' => 'Einheit',
           'bodyColumnSource' => 'Quelle',
+          'skipDose' => 'Auslassen',
+          'skipDoseOf' => ({required Object name}) => '${name} auslassen',
+          'skipDoseQuestion' => ({required Object name}) =>
+              '${name} auslassen?',
+          'reasonOptional' => 'Grund (optional)',
+          'doseSkipped' => 'Ausgelassen',
+          'doseMissed' => 'Verpasst',
+          'doseOpen' => 'Offen',
+          'dosePlanned' => 'Geplant',
+          'overdue' => 'Überfällig',
+          'overdueDoses' => 'Überfällige Dosen',
+          'overdueReviewHint' =>
+            'Eine nach der anderen: genommen, ausgelassen oder verpasst',
+          'overdueNone' => 'Nichts ist überfällig.',
+          'overdueLaterLeft' =>
+            'Was du aufgeschoben hast, wartet auf der Startseite. Nach sieben Tagen zählt eine Dosis als verpasst.',
+          'plannedFor' => ({required Object date}) => 'Geplant für ${date}',
+          'decideLater' => 'Später entscheiden',
+          'takenOn' => 'Genommen am',
+          'fillsPlannedDose' => 'Das ist die geplante Dosis',
+          'extraDoseCounts' => 'Zählt für die Regelmäßigkeit',
+          'extraDoseCountsHint' => 'Sie füllt keine geplante Dosis.',
+          'today' => 'heute',
+          'takenAfterAllHint' =>
+            'Wenn du sie doch genommen hast, trag sie hier ein.',
+          'adherence' => 'Regelmäßigkeit',
+          'lastDays' => ({required Object count}) => 'Letzte ${count} Tage',
+          'sinceStart' => 'Seit Beginn',
+          'noPastDosesYet' => 'Noch keine vergangenen Dosen',
+          'extraDose' => 'Zusätzliche Dosis',
+          'enteredFor' => ({required Object date}) => 'genommen am ${date}',
+          'doseHistory' => 'Verlauf',
+          'doseCalendar' => 'Dosiskalender',
+          'enterDose' => 'Dosis eintragen',
+          'enterExtraDose' => 'Zusätzliche Dosis eintragen',
+          'currentStep' => 'aktuell',
+          'whatIsLeft' => 'Was noch da ist',
+          'calendarMonth' => 'Monat',
+          'calendarList' => 'Liste',
+          'schedule' => 'Zeitplan',
+          'allSchedules' => 'Alle Zeitpläne',
+          'previousMonth' => 'Voriger Monat',
+          'nextMonth' => 'Nächster Monat',
+          'noDoses' => 'Keine Dosen',
+          'thisWeek' => 'Diese Woche',
+          'weekStart' => 'Wochenbeginn',
+          'weekStartByLanguage' => 'Wie in deiner Sprache üblich',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -2869,6 +3019,18 @@ extension on TranslationsDe {
                 count,
                 one: '${count} Woche Einnahme',
                 other: '${count} Wochen Einnahme',
+              ),
+          'overdueReview' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis durchgehen',
+                other: '${count} Dosen durchgehen',
+              ),
+          'overdueLeft' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Noch ${count} Dosis',
+                other: 'Noch ${count} Dosen',
               ),
           _ => null,
         };

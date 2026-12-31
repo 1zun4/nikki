@@ -60,6 +60,7 @@ class QuickTakeAmbiguous extends QuickTakeResult {
   const QuickTakeAmbiguous(this.existingIntake);
 }
 
+/// @agent claude-opus-5-6
 class MedicationIntakeManager {
   static final Set<String> _inFlightSlots = {};
 
@@ -93,7 +94,14 @@ class MedicationIntakeManager {
     final timezone = await FlutterTimezone.getLocalTimezone();
     final tzName = timezone.identifier;
 
+    final usedIds = {for (final it in _medicationIntakeProvider.intakes) it.id};
+    var id = clock.now().millisecondsSinceEpoch;
+    while (usedIds.contains(id)) {
+      id++;
+    }
+
     final intake = MedicationIntake(
+      id: id,
       takenDose: takenDose,
       scheduledDate: scheduledDate,
       scheduledTime: scheduledTime,

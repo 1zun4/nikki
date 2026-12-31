@@ -105,6 +105,7 @@ class NotificationService {
   static const _slotTimeKey = 'slotTime';
   static const _showJustTakenKey = 'showJustTaken';
   static const _justTakenLabelKey = 'justTakenLabel';
+  static const _skipLabelKey = 'skipLabel';
   static const _isAnnouncementKey = 'isAnnouncement';
   static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
@@ -115,6 +116,7 @@ class NotificationService {
     TimeOfDay? slotTime,
     bool showJustTakenAction = false,
     String? justTakenLabel,
+    String? skipLabel,
     bool isAnnouncement = false,
   }) =>
       jsonEncode({
@@ -126,6 +128,7 @@ class NotificationService {
         if (showJustTakenAction) _showJustTakenKey: true,
         if (showJustTakenAction && justTakenLabel != null)
           _justTakenLabelKey: justTakenLabel,
+        if (skipLabel != null) _skipLabelKey: skipLabel,
         if (isAnnouncement) _isAnnouncementKey: true,
       });
 
@@ -164,6 +167,7 @@ class NotificationService {
   NotificationDetails _notificationDetails({
     bool showJustTakenAction = false,
     String? justTakenLabel,
+    String? skipLabel,
   }) {
     return NotificationDetails(
       android: AndroidNotificationDetails(
@@ -172,16 +176,22 @@ class NotificationService {
         channelDescription: 'Notifications for medication intakes',
         importance: Importance.max,
         priority: Priority.max,
-        actions: showJustTakenAction
-            ? [
-                AndroidNotificationAction(
-                  justTakenActionId,
-                  justTakenLabel ?? 'Just taken',
-                  cancelNotification: true,
-                  showsUserInterface: false,
-                ),
-              ]
-            : null,
+        actions: [
+          if (showJustTakenAction)
+            AndroidNotificationAction(
+              justTakenActionId,
+              justTakenLabel ?? 'Just taken',
+              cancelNotification: true,
+              showsUserInterface: false,
+            ),
+          if (skipLabel != null)
+            AndroidNotificationAction(
+              skipActionId,
+              skipLabel,
+              cancelNotification: true,
+              showsUserInterface: false,
+            ),
+        ],
       ),
       iOS: const DarwinNotificationDetails(
         interruptionLevel: InterruptionLevel.timeSensitive,
@@ -240,6 +250,7 @@ class NotificationService {
     String? payload,
     bool showJustTakenAction = false,
     String? justTakenLabel,
+    String? skipLabel,
   }) async {
     id ??= Random().nextInt(1 << 31);
 
@@ -256,6 +267,7 @@ class NotificationService {
       notificationDetails: _notificationDetails(
         showJustTakenAction: showJustTakenAction,
         justTakenLabel: justTakenLabel,
+        skipLabel: skipLabel,
       ),
       payload: payload,
     );
@@ -271,6 +283,7 @@ class NotificationService {
     TimeOfDay? slotTime,
     bool showJustTakenAction = false,
     String? justTakenLabel,
+    String? skipLabel,
     bool isAnnouncement = false,
     AndroidScheduleMode? androidScheduleMode,
   }) async {
@@ -281,6 +294,7 @@ class NotificationService {
       slotTime: slotTime,
       showJustTakenAction: showJustTakenAction,
       justTakenLabel: justTakenLabel,
+      skipLabel: skipLabel,
       isAnnouncement: isAnnouncement,
     );
     final dateTime = tz.TZDateTime(
@@ -299,6 +313,7 @@ class NotificationService {
       notificationDetails: _notificationDetails(
         showJustTakenAction: showJustTakenAction,
         justTakenLabel: justTakenLabel,
+        skipLabel: skipLabel,
       ),
       androidScheduleMode: androidScheduleMode ?? await scheduleMode(),
       payload: payload,
@@ -343,12 +358,15 @@ class NotificationService {
     for (final notification in pastPendingNotifications) {
       var showJustTaken = false;
       String? justTakenLabel;
+      String? skipLabel;
       try {
         final decoded = jsonDecode(notification.payload ?? '{}');
         if (decoded is Map) {
           showJustTaken = decoded[_showJustTakenKey] == true;
           final rawLabel = decoded[_justTakenLabelKey];
           if (rawLabel is String) justTakenLabel = rawLabel;
+          final rawSkipLabel = decoded[_skipLabelKey];
+          if (rawSkipLabel is String) skipLabel = rawSkipLabel;
         }
       } catch (_) {}
       await showNotification(
@@ -357,6 +375,7 @@ class NotificationService {
         payload: notification.payload,
         showJustTakenAction: showJustTaken,
         justTakenLabel: justTakenLabel,
+        skipLabel: skipLabel,
       );
     }
   }

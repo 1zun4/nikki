@@ -2253,6 +2253,136 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Source'
   String get bodyColumnSource => 'Source';
 
+  /// en: 'Skip'
+  String get skipDose => 'Skip';
+
+  /// en: 'Skip {name}'
+  String skipDoseOf({required Object name}) => 'Skip ${name}';
+
+  /// en: 'Skip {name}?'
+  String skipDoseQuestion({required Object name}) => 'Skip ${name}?';
+
+  /// en: 'Reason (optional)'
+  String get reasonOptional => 'Reason (optional)';
+
+  /// en: 'Skipped'
+  String get doseSkipped => 'Skipped';
+
+  /// en: 'Missed'
+  String get doseMissed => 'Missed';
+
+  /// en: 'Open'
+  String get doseOpen => 'Open';
+
+  /// en: 'Planned'
+  String get dosePlanned => 'Planned';
+
+  /// en: 'Overdue'
+  String get overdue => 'Overdue';
+
+  /// en: 'Overdue doses'
+  String get overdueDoses => 'Overdue doses';
+
+  /// en: 'One at a time: taken, skipped or missed'
+  String get overdueReviewHint => 'One at a time: taken, skipped or missed';
+
+  /// en: 'Nothing is overdue.'
+  String get overdueNone => 'Nothing is overdue.';
+
+  /// en: 'What you put off waits on Home. After seven days a dose counts as missed.'
+  String get overdueLaterLeft =>
+      'What you put off waits on Home. After seven days a dose counts as missed.';
+
+  /// en: 'Planned for {date}'
+  String plannedFor({required Object date}) => 'Planned for ${date}';
+
+  /// en: 'Decide later'
+  String get decideLater => 'Decide later';
+
+  /// en: 'Taken on'
+  String get takenOn => 'Taken on';
+
+  /// en: 'This is the planned dose'
+  String get fillsPlannedDose => 'This is the planned dose';
+
+  /// en: 'Counts toward adherence'
+  String get extraDoseCounts => 'Counts toward adherence';
+
+  /// en: 'It fills no planned dose.'
+  String get extraDoseCountsHint => 'It fills no planned dose.';
+
+  /// en: 'today'
+  String get today => 'today';
+
+  /// en: 'If you took it after all, enter it here.'
+  String get takenAfterAllHint => 'If you took it after all, enter it here.';
+
+  /// en: 'Adherence'
+  String get adherence => 'Adherence';
+
+  /// en: 'Last {count} days'
+  String lastDays({required Object count}) => 'Last ${count} days';
+
+  /// en: 'Since the start'
+  String get sinceStart => 'Since the start';
+
+  /// en: 'No past doses yet'
+  String get noPastDosesYet => 'No past doses yet';
+
+  /// en: 'Extra dose'
+  String get extraDose => 'Extra dose';
+
+  /// en: 'taken on {date}'
+  String enteredFor({required Object date}) => 'taken on ${date}';
+
+  /// en: 'History'
+  String get doseHistory => 'History';
+
+  /// en: 'Dose calendar'
+  String get doseCalendar => 'Dose calendar';
+
+  /// en: 'Enter a dose'
+  String get enterDose => 'Enter a dose';
+
+  /// en: 'Enter an extra dose'
+  String get enterExtraDose => 'Enter an extra dose';
+
+  /// en: 'current'
+  String get currentStep => 'current';
+
+  /// en: 'What is left'
+  String get whatIsLeft => 'What is left';
+
+  /// en: 'Month'
+  String get calendarMonth => 'Month';
+
+  /// en: 'List'
+  String get calendarList => 'List';
+
+  /// en: 'Schedule'
+  String get schedule => 'Schedule';
+
+  /// en: 'All schedules'
+  String get allSchedules => 'All schedules';
+
+  /// en: 'Previous month'
+  String get previousMonth => 'Previous month';
+
+  /// en: 'Next month'
+  String get nextMonth => 'Next month';
+
+  /// en: 'No doses'
+  String get noDoses => 'No doses';
+
+  /// en: 'This week'
+  String get thisWeek => 'This week';
+
+  /// en: 'Start of the week'
+  String get weekStart => 'Start of the week';
+
+  /// en: 'As usual in your language'
+  String get weekStartByLanguage => 'As usual in your language';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -2542,6 +2672,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} week on',
         other: '${count} weeks on',
+      );
+
+  /// en: '(one) {Go through {count} dose} (other) {Go through {count} doses}'
+  String overdueReview({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Go through ${count} dose',
+        other: 'Go through ${count} doses',
+      );
+
+  /// en: '(one) {{count} dose left} (other) {{count} doses left}'
+  String overdueLeft({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose left',
+        other: '${count} doses left',
       );
 }
 
@@ -3382,6 +3528,50 @@ extension on Translations {
           'bodyColumnValue' => 'Value',
           'bodyColumnUnit' => 'Unit',
           'bodyColumnSource' => 'Source',
+          'skipDose' => 'Skip',
+          'skipDoseOf' => ({required Object name}) => 'Skip ${name}',
+          'skipDoseQuestion' => ({required Object name}) => 'Skip ${name}?',
+          'reasonOptional' => 'Reason (optional)',
+          'doseSkipped' => 'Skipped',
+          'doseMissed' => 'Missed',
+          'doseOpen' => 'Open',
+          'dosePlanned' => 'Planned',
+          'overdue' => 'Overdue',
+          'overdueDoses' => 'Overdue doses',
+          'overdueReviewHint' => 'One at a time: taken, skipped or missed',
+          'overdueNone' => 'Nothing is overdue.',
+          'overdueLaterLeft' =>
+            'What you put off waits on Home. After seven days a dose counts as missed.',
+          'plannedFor' => ({required Object date}) => 'Planned for ${date}',
+          'decideLater' => 'Decide later',
+          'takenOn' => 'Taken on',
+          'fillsPlannedDose' => 'This is the planned dose',
+          'extraDoseCounts' => 'Counts toward adherence',
+          'extraDoseCountsHint' => 'It fills no planned dose.',
+          'today' => 'today',
+          'takenAfterAllHint' => 'If you took it after all, enter it here.',
+          'adherence' => 'Adherence',
+          'lastDays' => ({required Object count}) => 'Last ${count} days',
+          'sinceStart' => 'Since the start',
+          'noPastDosesYet' => 'No past doses yet',
+          'extraDose' => 'Extra dose',
+          'enteredFor' => ({required Object date}) => 'taken on ${date}',
+          'doseHistory' => 'History',
+          'doseCalendar' => 'Dose calendar',
+          'enterDose' => 'Enter a dose',
+          'enterExtraDose' => 'Enter an extra dose',
+          'currentStep' => 'current',
+          'whatIsLeft' => 'What is left',
+          'calendarMonth' => 'Month',
+          'calendarList' => 'List',
+          'schedule' => 'Schedule',
+          'allSchedules' => 'All schedules',
+          'previousMonth' => 'Previous month',
+          'nextMonth' => 'Next month',
+          'noDoses' => 'No doses',
+          'thisWeek' => 'This week',
+          'weekStart' => 'Start of the week',
+          'weekStartByLanguage' => 'As usual in your language',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -3602,6 +3792,18 @@ extension on Translations {
                 count,
                 one: '${count} week on',
                 other: '${count} weeks on',
+              ),
+          'overdueReview' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Go through ${count} dose',
+                other: 'Go through ${count} doses',
+              ),
+          'overdueLeft' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose left',
+                other: '${count} doses left',
               ),
           _ => null,
         };

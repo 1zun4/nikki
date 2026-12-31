@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -14,12 +15,16 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dead_space.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
@@ -35,6 +40,7 @@ import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
+import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -64,6 +70,22 @@ class _EditIntakePageState extends State<EditIntakePage> {
   bool _hasInitializedSupplyItem = false;
   late TextEditingController _notesController;
   InjectionType? _injectionType;
+  bool? _extraDoseCounts;
+
+  DoseRecord? get _extraDose {
+    final intake = widget.intake;
+    final scheduleId = intake.scheduleId;
+    if (scheduleId == null) return null;
+    final schedule = context
+        .readOrNull<MedicationScheduleProvider>()
+        ?.getScheduleById(scheduleId);
+    final date = intake.scheduledDate ?? intake.takenLocalDate;
+    if (schedule == null || date == null) return null;
+    return context
+        .historyOf(schedule)
+        .between(date, date)
+        .firstWhereOrNull((it) => it.isExtra && it.intake?.id == intake.id);
+  }
 
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
@@ -85,6 +107,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   ) async {
     if (!_isFormValid) return;
     if (!mounted) return;
+    final states = context.readOrNull<ScheduleStateProvider>();
 
     String timezoneIdentifier = intake.takenTimeZone!;
     if (_takenDateChanged) {
@@ -112,6 +135,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
       injectionType: _injectionType,
       notes: notes,
     );
+    if (_extraDoseCounts case final counts?) {
+      await states?.setExtraDose(intake.id, counts: counts);
+    }
 
     if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
     Navigator.of(context).pop();
@@ -279,6 +305,21 @@ class _EditIntakePageState extends State<EditIntakePage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
+            if (_extraDose case final dose?)
+              M3ESegmentedColumn(
+                padding: EdgeInsets.zero,
+                margin: const EdgeInsets.symmetric(vertical: 8),
+                children: [
+                  SwitchTile(
+                    key: const ValueKey('extraDoseCounts'),
+                    title: t.extraDoseCounts,
+                    subtitle: t.extraDoseCountsHint,
+                    value: _extraDoseCounts ?? dose.counts,
+                    onChanged: (value) =>
+                        setState(() => _extraDoseCounts = value),
+                  ),
+                ],
+              ),
             if (_isMeasured)
               FormTextField(
                 controller: _takenDoseController,

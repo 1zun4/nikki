@@ -16,6 +16,7 @@ class ModelForm extends StatelessWidget {
   final List<Widget> fields;
   final VoidCallback? onDelete;
   final VoidCallback? closeAll;
+  final List<Widget> actions;
   final bool isFormValid;
   final VoidCallback saveChanges;
   final String submitButtonLabel;
@@ -32,6 +33,7 @@ class ModelForm extends StatelessWidget {
     required this.fields,
     this.onDelete,
     this.closeAll,
+    this.actions = const [],
     required this.isFormValid,
     required this.saveChanges,
     required this.submitButtonLabel,
@@ -52,6 +54,7 @@ class ModelForm extends StatelessWidget {
         appBar: AppBar(
           title: Text(title),
           actions: [
+            ...actions,
             if (closeAll != null)
               IconButton(
                 icon: const Icon(Symbols.close_rounded),

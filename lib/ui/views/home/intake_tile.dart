@@ -6,26 +6,28 @@
 import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
-import 'package:mona/ui/views/home/take_medication_page.dart';
-import 'package:mona/ui/views/intakes/edit_intake_page.dart';
+import 'package:mona/ui/extensions/dose_state_look.dart';
+import 'package:mona/ui/views/home/dose_answers.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
@@ -38,84 +40,12 @@ class IntakeTile extends StatelessWidget {
   MedicationSchedule get schedule => slot.schedule;
   ScheduleStatus get status => slot.status;
 
-  void _openPage(BuildContext context, {String? existingIntakeNotice}) {
-    final intake = slot.intake;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        fullscreenDialog: true,
-        builder: (context) => intake != null
-            ? EditIntakePage(intake)
-            : TakeMedicationPage(
-                schedule,
-                scheduledTime: slot.time,
-                scheduledDate: slot.date,
-                existingIntakeNotice: existingIntakeNotice,
-              ),
-      ),
-    );
-  }
-
-  Future<void> _onQuickTake(BuildContext context) async {
-    if (status == ScheduleStatus.taken || status == ScheduleStatus.upcoming) {
-      _openPage(context);
-      return;
-    }
-    final intakeProvider = context.read<MedicationIntakeProvider>();
-    final supplyProvider = context.read<SupplyItemProvider>();
-    final preferences = context.read<PreferencesService>();
-    final manager = MedicationIntakeManager(
-      intakeProvider,
-      supplyProvider,
-      preferences,
-      context.regimenOf,
-    );
-    final messenger = ScaffoldMessenger.of(context);
-    final result = await manager.quickTake(
-      schedule: schedule,
-      dose: slot.dose,
-      scheduledDate: slot.date,
-      scheduledTime: slot.time,
-      takenDateTime: clock.now().toUtc(),
-    );
-    switch (result) {
-      case QuickTakeNeedsForm():
-        if (context.mounted) _openPage(context);
-      case QuickTakeAmbiguous(:final existingIntake):
-        if (!context.mounted) return;
-        final existingTime = TimeOfDay.fromDateTime(
-          existingIntake.takenLocalDateTime ?? clock.now(),
-        ).format(context);
-        _openPage(
-          context,
-          existingIntakeNotice: t.existingIntakeNotice(time: existingTime),
-        );
-      case QuickTakeAlreadyLogged():
-        return;
-      case QuickTakeLogged(:final intake):
-        if (!messenger.mounted) return;
-        HapticFeedback.lightImpact();
-        final time =
-            TimeOfDay.fromDateTime(intake.takenLocalDateTime ?? clock.now())
-                .format(messenger.context);
-        var undone = false;
-        messenger.hideCurrentSnackBar();
-        messenger.showSnackBar(
-          SnackBar(
-            duration: const Duration(seconds: 8),
-            persist: false,
-            content: Text(t.takenAt(name: schedule.name, time: time)),
-            action: SnackBarAction(
-              label: t.undo,
-              onPressed: () {
-                if (undone) return;
-                undone = true;
-                manager.undoQuickTake(intake);
-              },
-            ),
-          ),
-        );
-    }
-  }
+  void _openPage(BuildContext context) => context.openDose(
+        schedule,
+        date: slot.date,
+        time: slot.time,
+        intake: slot.intake,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -126,8 +56,14 @@ class IntakeTile extends StatelessWidget {
     final mealTiming =
         context.watchOrNull<ScheduleStateProvider>()?.mealTimingOf(schedule.id);
     final now = clock.now();
-    final canQuickTake = status != ScheduleStatus.taken &&
-        status != ScheduleStatus.upcoming &&
+    final isOpen = switch (status) {
+      ScheduleStatus.taken ||
+      ScheduleStatus.skipped ||
+      ScheduleStatus.upcoming =>
+        false,
+      _ => true,
+    };
+    final canQuickTake = isOpen &&
         MedicationIntakeManager(
           medicationIntakeProvider,
           supplyItemProvider,
@@ -147,9 +83,10 @@ class IntakeTile extends StatelessWidget {
       languageTag: context.intlLanguageTag,
       context: context,
       mealTiming: mealTiming,
+      skipped: slot.skipped,
     );
 
-    final trailingAction = canQuickTake
+    final takeButton = canQuickTake
         ? IconButton(
             key: slot.time == null
                 ? ValueKey('quickTake_${schedule.id}')
@@ -162,16 +99,43 @@ class IntakeTile extends StatelessWidget {
               Symbols.check_circle_rounded,
               color: theme.colorScheme.primary,
             ),
-            onPressed: () => _onQuickTake(context),
+            onPressed: () => context.takeDose(slot),
           )
         : null;
+    final skipButton = isOpen && status != ScheduleStatus.asNeeded
+        ? IconButton(
+            key: ValueKey([
+              'skip',
+              schedule.id,
+              if (slot.time case final time?) ...[time.hour, time.minute],
+              if (status == ScheduleStatus.overdue) slot.date.day,
+            ].join('_')),
+            tooltip: t.skipDoseOf(name: schedule.name),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: Icon(
+              Symbols.skip_next_rounded,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            onPressed: () => context.skipDose(
+              schedule,
+              date: slot.date,
+              time: slot.time,
+            ),
+          )
+        : null;
+    final buttons = [skipButton, takeButton].nonNulls.toList();
+    final isNarrow = MediaQuery.sizeOf(context).width <
+        MediaQuery.textScalerOf(context).scale(360);
+    final buttonRow = buttons.isEmpty
+        ? null
+        : Row(mainAxisSize: MainAxisSize.min, children: buttons);
 
     return Material(
       type: MaterialType.transparency,
       child: ListTile(
         onTap: () => _openPage(context),
         leading: viewModel.tileIcon,
-        trailing: trailingAction,
+        trailing: isNarrow ? null : buttonRow,
         title: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +170,12 @@ class IntakeTile extends StatelessWidget {
                     TextSpan(text: viewModel.warningText!),
                   ],
                 ),
-              )
+              ),
+            if (isNarrow && buttonRow != null)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: buttonRow,
+              ),
           ],
         ),
       ),
@@ -229,6 +198,7 @@ class IntakeTileViewModel {
     required this.languageTag,
     required this.context,
     this.mealTiming,
+    this.skipped,
   });
 
   final MedicationSchedule schedule;
@@ -243,6 +213,7 @@ class IntakeTileViewModel {
   final String languageTag;
   final BuildContext context;
   final MealTiming? mealTiming;
+  final SkippedDose? skipped;
 
   bool get _isDailySlot => slotTime != null;
 
@@ -257,6 +228,7 @@ class IntakeTileViewModel {
     if (status == ScheduleStatus.taken) {
       return t.taken;
     }
+    if (skipped case final skipped?) return skipped.localizedSummary;
 
     final parts = [
       if (dose > Decimal.zero)
@@ -279,8 +251,11 @@ class IntakeTileViewModel {
   String _inDays(int count) =>
       count == 1 ? t.tomorrow : t.inDaysCount(count: count);
 
-  String _daysAgo(int count) =>
-      count == 1 ? t.yesterday : t.daysAgoCount(count: count);
+  String _daysAgo(int count) => count == 0
+      ? t.today
+      : count == 1
+          ? t.yesterday
+          : t.daysAgoCount(count: count);
 
   String? get scheduledText {
     if (status == ScheduleStatus.upcoming) {
@@ -337,14 +312,10 @@ class IntakeTileViewModel {
     final theme = Theme.of(context);
 
     if (status == ScheduleStatus.taken) {
-      return CircleAvatar(
-        backgroundColor: theme.colorScheme.tertiaryContainer,
-        child: Icon(
-          Symbols.check_rounded,
-          color: theme.colorScheme.onTertiaryContainer,
-        ),
-      );
+      return const DoseStateAvatar(DoseState.taken);
     }
+
+    if (skipped case final skipped?) return DoseStateAvatar(skipped.state);
 
     if (status == ScheduleStatus.upcoming) {
       return CircleAvatar(

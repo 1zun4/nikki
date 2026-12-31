@@ -23,7 +23,6 @@ import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_scheduling_page.dart';
-import 'package:mona/ui/views/home/settings/schedules/edit_schedule/regimen_actions.dart';
 import 'package:mona/ui/views/home/settings/schedules/end_date_tile.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
@@ -418,10 +417,6 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
               },
             ),
           ],
-        ),
-        RegimenActions(
-          regimen: regimen,
-          onRealigned: (date) => setState(() => _startDate = date),
         ),
         ScheduleFactsCard(
           molecule: _molecule,

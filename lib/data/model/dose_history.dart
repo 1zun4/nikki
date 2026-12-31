@@ -38,6 +38,9 @@ class DoseRecord {
     this.counts = true,
   });
 
+  bool get isPlannedDose =>
+      !isExtra && schedule.scheduling is! AsNeededSchedule;
+
   bool get isAnswered => intake != null || skipped != null;
 
   bool get isOverdue => state == DoseState.open && date.isBeforeToday;
@@ -376,6 +379,7 @@ class DoseHistory {
   }
 }
 
+/// @agent claude-opus-5-6
 class _Slot {
   final Date date;
   final DueDose due;
@@ -385,6 +389,7 @@ class _Slot {
   _Slot(this.date, this.due);
 }
 
+/// @agent claude-opus-5-6
 extension on MedicationIntake {
   Date get day => scheduledDate ?? takenLocalDate!;
 }

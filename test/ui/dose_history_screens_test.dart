@@ -1,0 +1,436 @@
+import 'package:clock/clock.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
+import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
+import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/data/providers/today_provider.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/backup_service.dart';
+import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/theme/material_ui_theme.dart';
+import 'package:mona/ui/views/home/dose_calendar_page.dart';
+import 'package:mona/ui/views/home/home_page.dart';
+import 'package:mona/ui/views/home/overdue_doses_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
+import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/widgets/dose_tile.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqlite_api.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+import '../diary.dart';
+import '../schedule_table.dart';
+
+const _eight = TimeOfDay(hour: 8, minute: 0);
+const _vitamin = Molecule(name: 'vitamin c', massUnit: 'mg');
+
+Date _june(int day) => Date(year: 2026, month: 6, day: day);
+
+/// @agent claude-opus-5-6
+void main() {
+  tzdata.initializeTimeZones();
+  final now = DateTime(2026, 6, 3, 12);
+
+  late Database db;
+  late PreferencesService preferences;
+  late MedicationScheduleProvider schedules;
+  late MedicationIntakeProvider intakes;
+  late SupplyItemProvider supplies;
+  late ScheduleStateProvider states;
+
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+    await initializeDateFormatting('de');
+  });
+
+  setUp(() async {
+    LocaleSettings.setLocaleRawSync('en');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('flutter_timezone'),
+            (_) async => {'identifier': 'Europe/Paris'});
+    SharedPreferences.setMockInitialValues({});
+    db = await AppDatabase.getInstance().database;
+    preferences = await PreferencesService.init();
+    (:schedules, :intakes, :supplies, bloodTests: _, measurements: _) =
+        await db.providers(preferences);
+    states = ScheduleStateProvider(db: db);
+    await states.fetchStates();
+  });
+
+  tearDown(() => LocaleSettings.setLocaleRawSync('en'));
+
+  MedicationSchedule schedule({
+    int id = 1,
+    String name = 'Morning C',
+    SchedulingStrategy scheduling = const DailySchedule(intakeTimes: [_eight]),
+    Date? startDate,
+  }) =>
+      MedicationSchedule(
+        id: id,
+        name: name,
+        dose: mg('100'),
+        scheduling: scheduling,
+        startDate: startDate ?? _june(1),
+        molecule: _vitamin,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+      );
+
+  Widget wrap(
+    Widget child, {
+    double textScale = 1,
+    Brightness brightness = Brightness.light,
+  }) =>
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: preferences),
+          ChangeNotifierProvider.value(value: schedules),
+          ChangeNotifierProvider.value(value: intakes),
+          ChangeNotifierProvider.value(value: supplies),
+          ChangeNotifierProvider.value(value: states),
+          ChangeNotifierProvider(create: (_) => FactProvider(topics: const [])),
+          ChangeNotifierProvider(create: (_) => TodayProvider()),
+          ChangeNotifierProvider(create: (_) => IntakeTimeProvider(schedules)),
+          ChangeNotifierProvider(
+              create: (_) => DailyBackup(BackupService(preferences))),
+        ],
+        child: MaterialApp(
+          theme: ThemeData(brightness: brightness),
+          builder: (context, inner) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: withMaterialUiTheme(
+              scheme: Theme.of(context).colorScheme,
+              child: inner!,
+            ),
+          ),
+          home: child,
+        ),
+      );
+
+  Future<void> flushDb(WidgetTester tester) async {
+    for (var i = 0; i < 8; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> tapKey(WidgetTester tester, String key) async {
+    final finder = find.byKey(ValueKey(key));
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> type(WidgetTester tester, String key, String text) async {
+    await tester.enterText(find.byKey(ValueKey(key)), text);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> atNoon(Future<void> Function() body) =>
+      withClock(Clock.fixed(now), body);
+
+  Future<void> store(WidgetTester tester, List<MedicationSchedule> all) =>
+      tester.runAsync(() async {
+        for (final schedule in all) {
+          await schedules.add(schedule);
+        }
+      });
+
+  List<String> happened([int id = 1]) {
+    final schedule = schedules.getScheduleById(id)!;
+    return [
+      for (final it in DoseHistory(
+        states.regimenOf(schedule),
+        intakes.getTakenIntakesDescForSchedule(id),
+      ).between(_june(1), _june(3)))
+        '${it.date.day} ${it.isExtra ? 'extra ' : ''}${it.state.name}'
+            '${it.skipped?.reason == null ? '' : ': ${it.skipped!.reason}'}',
+    ];
+  }
+
+  testWidgets('skip on Home with a reason, undo it, take it', (tester) async {
+    await atNoon(() async {
+      await store(tester, [schedule(startDate: _june(3))]);
+      await tester.pumpWidget(wrap(const HomePage()));
+      await flushDb(tester);
+
+      await tapKey(tester, 'skip_1_8_0');
+      await type(tester, 'skipReason', 'Upset stomach');
+      await tapKey(tester, 'confirmSkip');
+      await flushDb(tester);
+
+      expect(happened(), ['3 skipped: Upset stomach']);
+      expect(find.text('Skipped • Upset stomach'), findsOneWidget);
+      expect(find.byKey(const ValueKey('skip_1_8_0')), findsNothing);
+
+      await tester.tap(find.text('Skipped • Upset stomach'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'undoSkip');
+      await flushDb(tester);
+      expect(happened(), ['3 open']);
+
+      await tapKey(tester, 'takeIntakeSubmit');
+      await flushDb(tester);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(happened(), ['3 taken']);
+    });
+  });
+
+  testWidgets('overdue doses, one at a time', (tester) async {
+    await atNoon(() async {
+      await store(tester, [
+        schedule(),
+        schedule(id: 2, name: 'Evening C', startDate: _june(2)),
+      ]);
+      await tester.pumpWidget(wrap(const HomePage()));
+      await flushDb(tester);
+
+      await tapKey(tester, 'overdueReview');
+      expect(find.text('3 doses left'), findsOneWidget);
+      expect(find.text('Planned for Mon, Jun 1, 8:00 AM'), findsOneWidget);
+      await tapKey(tester, 'overdueTaken');
+      await flushDb(tester);
+      expect(happened(), ['1 taken', '2 open', '3 open']);
+      expect(
+        intakes.takenIntakes.single.takenDateTime,
+        DateTime(2026, 6, 1, 8).toUtc(),
+      );
+
+      expect(find.text('2 doses left'), findsOneWidget);
+      await tapKey(tester, 'overdueMissed');
+      await flushDb(tester);
+      expect(find.text('1 dose left'), findsOneWidget);
+      await tapKey(tester, 'overdueLater');
+      expect(find.textContaining('What you put off'), findsOneWidget);
+      expect(
+        [happened(), happened(2)],
+        [
+          ['1 taken', '2 missed', '3 open'],
+          ['2 open', '3 open'],
+        ],
+      );
+    });
+  });
+
+  testWidgets('an entry without a slot is the planned dose or an extra one',
+      (tester) async {
+    await atNoon(() async {
+      final daily = schedule(startDate: _june(3));
+      await store(tester, [daily]);
+      Future<void> enter() async {
+        await tapKey(tester, 'takeIntakeSubmit');
+        await flushDb(tester);
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pumpWidget(const SizedBox());
+      }
+
+      await tester.pumpWidget(wrap(TakeMedicationPage(daily)));
+      await tester.pumpAndSettle();
+      expect(find.text('Planned for Wed, Jun 3, 8:00 AM'), findsOneWidget);
+      expect(find.byKey(const ValueKey('extraDoseCounts')), findsNothing);
+      await enter();
+      expect(happened(), ['3 taken']);
+
+      await tester.pumpWidget(wrap(TakeMedicationPage(daily)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('fillsPlannedDose')), findsNothing);
+      await tapKey(tester, 'extraDoseCounts');
+      await enter();
+      expect(happened(), ['3 taken', '3 extra taken']);
+      expect(states.regimenOf(daily).extraDoses.values, [true]);
+    });
+  });
+
+  testWidgets('the page of a schedule counts, corrects and leads to the rest',
+      (tester) async {
+    await atNoon(() async {
+      await store(tester, [schedule(startDate: Date(year: 2026, month: 5))]);
+      await tester.runAsync(() => states.skip(SkippedDose(
+            scheduleId: 1,
+            date: Date(year: 2026, month: 5, day: 20),
+            time: _eight,
+          )));
+      await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
+      await flushDb(tester);
+
+      expect(find.text('Taken: 0 • Skipped: 1 • Missed: 22'), findsOneWidget);
+      expect(find.text('Taken: 0 • Skipped: 1 • Missed: 26'), findsOneWidget);
+      expect(find.text('0 %'), findsNWidgets(2));
+
+      await tapKey(tester, 'scheduleCalendar');
+      await tapKey(tester, 'previousMonth');
+      await tapKey(tester, 'day_5_20');
+      expect(find.text('Skipped • 100 mg'), findsOneWidget);
+      await tester.tap(find.text('Skipped • 100 mg'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'takeIntakeSubmit');
+      await flushDb(tester);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Taken • 100 mg'), findsOneWidget);
+      expect(find.text('Taken: 1 • Skipped: 0 • Missed: 26'), findsOneWidget);
+      expect(find.text('3 %'), findsOneWidget);
+      expect(
+        intakes.takenIntakes.single.takenDateTime,
+        DateTime(2026, 5, 20, 8).toUtc(),
+      );
+    });
+  });
+
+  testWidgets('the calendar filters and shows two months ahead',
+      (tester) async {
+    tester.view.physicalSize = const Size(412, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await atNoon(() async {
+      await store(tester, [
+        schedule(),
+        schedule(
+          id: 2,
+          name: 'Weekly C',
+          scheduling: const WeeklySchedule(daysOfWeek: [DateTime.monday]),
+        ),
+      ]);
+      await tester.pumpWidget(wrap(const DoseCalendarPage()));
+      await tester.pumpAndSettle();
+      expect(find.byType(DoseTile), findsOneWidget);
+      await tapKey(tester, 'day_6_8');
+      expect(find.byType(DoseTile), findsNWidgets(2));
+
+      await tapKey(tester, 'calendarState_open');
+      expect(find.byType(DoseTile), findsNothing);
+      await tapKey(tester, 'day_6_1');
+      expect(find.byType(DoseTile), findsNWidgets(2));
+
+      await tapKey(tester, 'calendarSchedule');
+      await tester.tap(find.text('Weekly C').last);
+      await tester.pumpAndSettle();
+      expect(find.byType(DoseTile), findsOneWidget);
+      await tapKey(tester, 'calendarState_open');
+
+      await tapKey(tester, 'nextMonth');
+      await tapKey(tester, 'nextMonth');
+      expect(find.text('August 2026'), findsOneWidget);
+      expect(
+        tester
+            .widget<IconButton>(find.byKey(const ValueKey('nextMonth')))
+            .onPressed,
+        isNull,
+      );
+      await tapKey(tester, 'day_8_3');
+      expect(find.byType(DoseTile), findsOneWidget);
+      await tapKey(tester, 'day_8_10');
+      expect(find.byType(DoseTile), findsNothing);
+    });
+  });
+
+  testWidgets('the week starts on the day of the settings', (tester) async {
+    double left(int weekday) =>
+        tester.getTopLeft(find.byKey(ValueKey('week_$weekday'))).dx;
+
+    await atNoon(() async {
+      await store(tester, [schedule()]);
+      await tester.pumpWidget(wrap(const HomePage()));
+      await flushDb(tester);
+      expect(left(DateTime.sunday), lessThan(left(DateTime.monday)));
+
+      await tester.runAsync(() => preferences.setWeekStart(DateTime.monday));
+      await tester.pumpAndSettle();
+      expect(left(DateTime.monday), lessThan(left(DateTime.sunday)));
+      expect(find.text('0/1'), findsNWidgets(7));
+    });
+  });
+
+  testWidgets('everything fits, German, small and dark', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    LocaleSettings.setLocaleRawSync('de');
+
+    await atNoon(() async {
+      final long = schedule(
+        name: 'Multivitamin mit Mineralstoffen für Erwachsene',
+        scheduling: const DailySchedule(intakeTimes: [
+          _eight,
+          TimeOfDay(hour: 22, minute: 30),
+        ]),
+        startDate: Date(year: 2026, month: 5, day: 20),
+      );
+      await store(tester, [long, schedule(id: 2)]);
+      await tester.runAsync(() async {
+        await states.skip(SkippedDose(
+          scheduleId: 1,
+          date: _june(3),
+          time: _eight,
+          reason: 'Übelkeit nach dem Frühstück auf der langen Reise',
+        ));
+        await states.skip(SkippedDose(
+          scheduleId: 1,
+          date: _june(1),
+          time: _eight,
+          state: DoseState.missed,
+        ));
+      });
+      for (final page in <Widget>[
+        const Scaffold(body: HomePage()),
+        const OverdueDosesPage(),
+        const SchedulePage(scheduleId: 1),
+        const DoseCalendarPage(),
+        TakeMedicationPage(long,
+            scheduledDate: _june(3), scheduledTime: _eight),
+        TakeMedicationPage(long),
+        TakeMedicationPage(long, isExtra: true),
+      ]) {
+        for (final (width, textScale) in [
+          (320.0, 1.0),
+          (320.0, 2.0),
+          (412.0, 1.0),
+          (412.0, 2.0),
+        ]) {
+          tester.view.physicalSize = Size(width, 720);
+          await tester.pumpWidget(wrap(
+            page,
+            textScale: textScale,
+            brightness: Brightness.dark,
+          ));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull,
+              reason: '$page $width $textScale');
+          await tester.pumpWidget(const SizedBox());
+        }
+      }
+
+      tester.view.physicalSize = const Size(320, 720);
+      await tester.pumpWidget(wrap(const DoseCalendarPage(), textScale: 2));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Liste').last);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'skip_1_22_30');
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

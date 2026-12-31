@@ -20,6 +20,7 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -31,6 +32,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 const justTakenActionId = 'nikki_just_taken';
+const skipActionId = 'nikki_skip';
 const reminderNotePrefix = 'nikki_reminder_note_';
 const reminderNotePortName = 'nikki_reminder_note_port';
 
@@ -66,7 +68,8 @@ TimeOfDay? parseSlotTime(String? raw) {
 }
 
 /// @agent gemini-4-neon
-enum ReminderNoteKind { taken }
+/// @agent claude-opus-5-6
+enum ReminderNoteKind { taken, skipped }
 
 /// @agent gemini-4-neon
 class ReminderNote {
@@ -179,12 +182,18 @@ Future<void> onBackgroundNotificationResponse(
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 Future<bool> recordReminderAction(
   NotificationResponse response, {
   ReminderNoteStore store = const SharedPreferencesNoteStore(),
   Future<void> Function(int id)? cancelNotification,
 }) async {
-  if (response.actionId != justTakenActionId) return false;
+  final kind = switch (response.actionId) {
+    justTakenActionId => ReminderNoteKind.taken,
+    skipActionId => ReminderNoteKind.skipped,
+    _ => null,
+  };
+  if (kind == null) return false;
   final raw = response.payload;
   if (raw == null || raw.isEmpty) return false;
   final Object? decoded;
@@ -199,7 +208,7 @@ Future<bool> recordReminderAction(
   if (scheduleId is! int || scheduledTime == null) return false;
 
   final note = ReminderNote(
-    kind: ReminderNoteKind.taken,
+    kind: kind,
     scheduleId: scheduleId,
     scheduledTime: scheduledTime,
     scheduledDate: parseSlotDate(decoded['scheduledDate'] as String?),
@@ -252,6 +261,7 @@ Future<ReminderDrainResult> drainReminderNotes({
   required MedicationScheduleProvider scheduleProvider,
   required MedicationIntakeManager intakeManager,
   SupplyItemProvider? supplyItemProvider,
+  ScheduleStateProvider? scheduleStateProvider,
   Database? db,
   ReminderNoteStore store = const SharedPreferencesNoteStore(),
 }) async {
@@ -273,6 +283,7 @@ Future<ReminderDrainResult> drainReminderNotes({
 
   final database = db ?? await scheduleProvider.repository.database;
   var loggedCount = 0;
+  var hasSkipped = false;
   final needsForm = <ReminderNeedsForm>[];
 
   for (final (key, note) in parsed) {
@@ -302,8 +313,12 @@ Future<ReminderDrainResult> drainReminderNotes({
         ? (note.slotTime ?? TimeOfDay.fromDateTime(note.scheduledTime))
         : null;
 
-    if (note.kind != ReminderNoteKind.taken) continue;
     final regimen = await readRegimen(database, schedule);
+    if (note.kind == ReminderNoteKind.skipped) {
+      hasSkipped |= await _skip(database, regimen, date, time);
+      await store.remove(key);
+      continue;
+    }
     final dose = regimen.doseOn(date, time: time).dose;
 
     if (owner == selectedPerson) {
@@ -363,7 +378,36 @@ Future<ReminderDrainResult> drainReminderNotes({
     }
   }
 
+  if (hasSkipped) await scheduleStateProvider?.fetchStates();
   return ReminderDrainResult(loggedCount: loggedCount, needsForm: needsForm);
+}
+
+/// @agent claude-opus-5-6
+Future<bool> _skip(
+  Database db,
+  Regimen regimen,
+  Date date,
+  TimeOfDay? time,
+) async {
+  final schedule = regimen.schedule;
+  final history = DoseHistory(regimen, [
+    for (final row in await db.query(
+      'medication_intakes',
+      where: 'scheduleId = ?',
+      whereArgs: [schedule.id],
+    ))
+      MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(row)),
+  ]);
+  if (schedule.scheduling is AsNeededSchedule ||
+      history.isLogged(date, time) ||
+      history.doseAt(date, time)?.skipped != null) {
+    return false;
+  }
+  await writeSkippedDose(
+    db,
+    SkippedDose(scheduleId: schedule.id, date: date, time: time),
+  );
+  return true;
 }
 
 /// @agent gemini-4-neon

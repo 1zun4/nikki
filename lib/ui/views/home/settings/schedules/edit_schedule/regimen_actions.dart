@@ -51,13 +51,8 @@ enum _Action {
 /// @agent claude-opus-5-6
 class RegimenActions extends StatelessWidget {
   final Regimen regimen;
-  final ValueChanged<Date> onRealigned;
 
-  const RegimenActions({
-    super.key,
-    required this.regimen,
-    required this.onRealigned,
-  });
+  const RegimenActions({super.key, required this.regimen});
 
   bool get _countsFromStart => switch (regimen.schedule.scheduling) {
         CycleSchedule() ||
@@ -95,13 +90,11 @@ class RegimenActions extends StatelessWidget {
       reason: answer.reason,
       symptoms: answer.symptoms,
     );
-    if (action == _Action.realign) onRealigned(answer.startDate);
   }
 
   @override
   Widget build(BuildContext context) {
     final format = DateFormat.yMMMd(context.intlLanguageTag);
-    final status = regimen.localizedStatus(format);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -109,12 +102,6 @@ class RegimenActions extends StatelessWidget {
           padding: EdgeInsets.zero,
           margin: const EdgeInsets.symmetric(vertical: 8),
           children: [
-            if (status != null)
-              TappableListTile(
-                key: const ValueKey('regimenStatus'),
-                leading: const Icon(Symbols.info_rounded),
-                title: status,
-              ),
             for (final action in _actions)
               TappableListTile(
                 key: ValueKey('regimen_${action.name}'),

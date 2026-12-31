@@ -115,6 +115,7 @@ void main() {
     await $(_moleculeField).tap();
     await $(_compoundSearch).enterText('Colecalciferol');
     await $(ListTile).containing('Vitamin D3').tap();
+    await $(const ValueKey('editSchedule')).tap();
 
     await $(_newScheduleAmount).enterText('2000');
     await $(_newScheduleNext).tap();
@@ -224,12 +225,15 @@ void main() {
     await $(_newScheduleSave).tap();
     await expectStored('medication_schedules', 'dose', '0.5');
 
+    await $(ListTile).containing('Vitamin B12').tap();
     for (final (typed, mg) in [('250', '0.25'), ('500', '0.5')]) {
-      await $(ListTile).containing('Vitamin B12').tap();
+      await $(const ValueKey('editSchedule')).tap();
       await $(TextField).at(1).enterText(typed);
       await $(const ValueKey('editScheduleSave')).tap();
       await expectStored('medication_schedules', 'dose', mg);
     }
+    await $.tester.pageBack();
+    await $.pumpAndSettle();
     await $.tester.pageBack();
     await $.pumpAndSettle();
     await $.tester.pageBack();
