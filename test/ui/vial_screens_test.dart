@@ -1279,7 +1279,10 @@ void main() {
       expect(picker.asked, 1);
 
       await tapKey(tester, 'file_${file.id}');
-      expect(find.byType(InteractiveViewer), findsOneWidget);
+      final shown = tester.widget<Image>(find.descendant(
+          of: find.byType(InteractiveViewer), matching: find.byType(Image)));
+      expect(shown.image, isA<ResizeImage>());
+      expect((shown.image as ResizeImage).width, 4096);
       await tester.tap(find.byType(CloseButton));
       await flush(tester);
 
@@ -1299,10 +1302,13 @@ void main() {
     await run(tester, () async {
       await addVial(aVial());
       await addVial(aVial(name: 'Spare', stage: VialStage.reserve));
+      await addVial(aVial(name: 'Old spare', stage: VialStage.reserve)
+          .withColumns({'expiresOn': '${Date(year: 2026, month: 6, day: 1)}'}));
     }, () async {
       await tester.pumpWidget(wrap(const HomePage()));
       await flush(tester);
       expect(find.text('Running low'), findsNothing);
+      expect(find.textContaining('Old spare'), findsNothing);
 
       final id = vialNamed('Tirzepatide 10').id;
       await tester.runAsync(() => supplies.changeVials((store) =>
@@ -1348,6 +1354,7 @@ void main() {
         NotificationService.isPlatformSupported = isSupported;
       });
       await run(tester, () async {
+        await preferences.setNotificationsEnabled(true);
         await addVial(aVial(name: 'Spare', stage: VialStage.reserve));
       }, () async {
         final tap = NotificationResponse(
@@ -1383,6 +1390,17 @@ void main() {
         ));
         await flush(tester);
         if (!isLaunch) {
+          DateTime expiryReminder() => plugin.scheduled
+              .where((it) => '${it['body']}'.startsWith('Expires on'))
+              .single['date'] as DateTime;
+          expect(expiryReminder().toLocal().toDate,
+              Date(year: 2027, month: 1, day: 24));
+          await tester.runAsync(() =>
+              preferences.setStockLimits(const StockLimits(daysBefore: 3)));
+          await flush(tester);
+          expect(expiryReminder().toLocal().toDate,
+              Date(year: 2027, month: 1, day: 28));
+
           expect(find.byType(VialPage), findsNothing);
           plugin.capturedOnTap!(tap);
           await flush(tester);

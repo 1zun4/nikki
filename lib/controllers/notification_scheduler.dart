@@ -208,7 +208,6 @@ class NotificationScheduler {
     final coming = <String, _DesiredNotification>{};
     for (final notice in notices) {
       for (final MapEntry(:key, value: date) in notice.reminders.entries) {
-        if (coming.containsKey(key)) continue;
         final time = _reminderTime(date, daysBefore, shown[key], now);
         if (time == null) continue;
         if (!time.isAfter(now)) {
