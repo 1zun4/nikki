@@ -39,6 +39,7 @@ class MonaBackup implements Source {
     };
     RowLink? link(String table, Object? id) =>
         ids[table]!.contains(id) ? RowLink(table, '$id') : null;
+    final consumablesCache = <String, List<RowLink>>{};
 
     return [
       for (final table in const ['medication_schedules', 'supply_items'])
@@ -51,10 +52,13 @@ class MonaBackup implements Source {
               link('supply_items', row['medicationSupplyItemId']),
           'consumableSupplyItemIds': switch (row['consumableSupplyItemIds']) {
             '[]' => const <RowLink>[],
-            final String raw => [
-                for (final id in jsonDecode(raw) as List)
-                  if (link('supply_items', id) case final target?) target,
-              ],
+            final String raw => consumablesCache.putIfAbsent(
+                raw,
+                () => [
+                  for (final id in jsonDecode(raw) as List)
+                    if (link('supply_items', id) case final target?) target,
+                ],
+              ),
             _ => const <RowLink>[],
           },
         }),

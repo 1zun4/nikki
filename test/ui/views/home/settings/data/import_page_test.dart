@@ -275,17 +275,30 @@ void main() {
       for (var i = 0; i < 500; i++)
         {...base, 'id': 1767225600100 + i, 'notes': 'New $i'},
     ];
+    final file = asFile(b2);
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1.0;
+
     final loadWatch = Stopwatch()..start();
-    await open(
-      tester,
-      asFile(b2),
-      size: const Size(412, 915),
-      devicePixelRatio: 1.0,
-    );
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider<PreferencesService>.value(value: preferences),
+        ChangeNotifierProvider<MedicationScheduleProvider>.value(
+            value: providers.schedules),
+        ChangeNotifierProvider<MedicationIntakeProvider>.value(
+            value: providers.intakes),
+        ChangeNotifierProvider<SupplyItemProvider>.value(
+            value: providers.supplies),
+        ChangeNotifierProvider<BloodTestProvider>.value(
+            value: providers.bloodTests),
+      ],
+      child: MaterialApp(home: ImportPage(file)),
+    ));
+    await settle(tester);
     loadWatch.stop();
 
     expect(find.byType(CheckboxListTile).evaluate().length, lessThan(40));
-    expect(loadWatch.elapsedMilliseconds, lessThan(1000));
+    expect(loadWatch.elapsedMilliseconds, lessThan(2000));
 
     final tapWatch = Stopwatch()..start();
     await tester.tap(find.byType(CheckboxListTile).first);

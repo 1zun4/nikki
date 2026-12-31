@@ -108,6 +108,7 @@ class Merge {
         ),
     };
 
+    final sortedKeysByTable = <String, List<String>>{};
     var processed = 0;
     for (final row in incoming) {
       if (merge._rows.containsKey(row.link)) {
@@ -123,7 +124,12 @@ class Merge {
           ? merge._values(
               row, id, (target) => target.state != MergeState.deletedHere)
           : fullValues;
-      final hash = _contentHash(row.table, fullValues);
+      final cachedKeys = sortedKeysByTable[row.table];
+      final sortedKeys = cachedKeys != null &&
+              cachedKeys.length == fullValues.length
+          ? cachedKeys
+          : (sortedKeysByTable[row.table] = fullValues.keys.toList()..sort());
+      final hash = _contentHash(row.table, fullValues, sortedKeys: sortedKeys);
       final current = rows[id];
       final importedHash = known?['contentHash'] as String?;
       final baseDiffs = current == null
@@ -190,6 +196,12 @@ class Merge {
       final molecules = <Molecule>[];
       final seenPlacements = <String>{};
       final seenMolecules = <String>{};
+      final seenConsumables = <String>{};
+      final newRows = <String, List<Map<String, Object?>>>{};
+      final newOwners = <(String, int)>[];
+      final updates = <(String, Map<String, Object?>, int)>[];
+      final writtenSupplies = <int>[];
+      final remembered = <Map<String, Object?>>[];
 
       for (final row in rows) {
         if (written.contains(row)) {
@@ -202,19 +214,18 @@ class Merge {
                 )
               : row.values;
           if (row.current == null) {
-            batch.insert(row.table, values);
-            batchSetOwner(batch, row.table, row.id);
+            (newRows[row.table] ??= []).add(values);
+            newOwners.add((row.table, row.id));
           } else {
-            batch.update(row.table, values,
-                where: 'id = ?', whereArgs: [row.id]);
+            updates.add((row.table, values, row.id));
           }
-          _batchRemember(batch, row);
+          remembered.add(_rememberRow(row));
           if (row.table == 'supply_items') {
             touchedSupplies.add(row.id);
-            _batchAdjustment(batch, row.id, now);
+            writtenSupplies.add(row.id);
           } else if (row.table == 'medication_intakes') {
-            _collectSupplyIds(row.current, touchedSupplies);
-            _collectSupplyIds(values, touchedSupplies);
+            _collectSupplyIds(row.current, touchedSupplies, seenConsumables);
+            _collectSupplyIds(values, touchedSupplies, seenConsumables);
             if (values['placements'] case final String raw
                 when raw != '[]' && seenPlacements.add(raw)) {
               for (final it in jsonDecode(raw) as List) {
@@ -232,8 +243,7 @@ class Merge {
           if (row.current != null && restored.isNotEmpty) {
             final relinked = _relinkPatch(row, restored);
             if (relinked.isNotEmpty) {
-              batch.update(row.table, relinked,
-                  where: 'id = ?', whereArgs: [row.id]);
+              updates.add((row.table, relinked, row.id));
               if (row.table == 'medication_intakes' &&
                   relinked['medicationSupplyItemId'] is int) {
                 touchedSupplies.add(relinked['medicationSupplyItemId'] as int);
@@ -241,10 +251,29 @@ class Merge {
             }
           }
           if (row.state == MergeState.present && row._isNews) {
-            _batchRemember(batch, row);
+            remembered.add(_rememberRow(row));
           }
         }
       }
+
+      for (final MapEntry(key: table, value: tableRows) in newRows.entries) {
+        if (table != 'nikki_supply_adjustments') {
+          _batchInsertMany(batch, table, tableRows);
+        }
+      }
+      for (final (table, values, id) in updates) {
+        batch.update(table, values, where: 'id = ?', whereArgs: [id]);
+      }
+      for (final (table, id) in newOwners) {
+        batchSetOwner(batch, table, id);
+      }
+      for (final id in writtenSupplies) {
+        _batchAdjustment(batch, id, now);
+      }
+      if (newRows['nikki_supply_adjustments'] case final adjustments?) {
+        _batchInsertMany(batch, 'nikki_supply_adjustments', adjustments);
+      }
+      _batchInsertMany(batch, 'nikki_imported_rows', remembered, replace: true);
 
       preferences.batchSaveImported(
         batch,
@@ -362,22 +391,18 @@ class Merge {
     return row.normalized ? map : asMonaWrites(row.table, map);
   }
 
-  void _batchRemember(Batch batch, MergeRow row) {
+  Map<String, Object?> _rememberRow(MergeRow row) {
     final key = row._incoming.key;
-    batch.insert(
-      'nikki_imported_rows',
-      {
-        'id': idFor('nikki_imported_rows',
-            '$_source/$selectedPerson/${row.table}/$key'),
-        'source': _source,
-        'person': selectedPerson,
-        'tableName': row.table,
-        'key': key,
-        'rowId': row.id,
-        'contentHash': row._hash,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    return {
+      'id': idFor(
+          'nikki_imported_rows', '$_source/$selectedPerson/${row.table}/$key'),
+      'source': _source,
+      'person': selectedPerson,
+      'tableName': row.table,
+      'key': key,
+      'rowId': row.id,
+      'contentHash': row._hash,
+    };
   }
 
   void _batchAdjustment(Batch batch, int supplyItemId, String now) {
@@ -502,11 +527,54 @@ class Merge {
 }
 
 /// @agent gemini-4-neon
-void _collectSupplyIds(Map<String, Object?>? intake, Set<int> out) {
+void _batchInsertMany(
+  Batch batch,
+  String table,
+  List<Map<String, Object?>> rows, {
+  bool replace = false,
+}) {
+  if (rows.isEmpty) return;
+  final groups = <String, (List<String>, List<Map<String, Object?>>)>{};
+  for (final row in rows) {
+    final cols = row.keys.toList();
+    final key = cols.join(',');
+    (groups[key] ??= (cols, [])).$2.add(row);
+  }
+  final verb = replace ? 'INSERT OR REPLACE INTO' : 'INSERT INTO';
+  for (final (cols, group) in groups.values) {
+    final colCount = cols.length;
+    if (colCount == 0) continue;
+    final perChunk = 900 ~/ colCount;
+    final colList = cols.join(',');
+    final placeholders = '(${List.filled(colCount, '?').join(',')})';
+    for (var start = 0; start < group.length; start += perChunk) {
+      final end =
+          start + perChunk < group.length ? start + perChunk : group.length;
+      final count = end - start;
+      final sql =
+          '$verb $table ($colList) VALUES ${List.filled(count, placeholders).join(',')}';
+      final args = <Object?>[];
+      for (var i = start; i < end; i++) {
+        final row = group[i];
+        for (final col in cols) {
+          args.add(row[col]);
+        }
+      }
+      batch.rawInsert(sql, args);
+    }
+  }
+}
+
+/// @agent gemini-4-neon
+void _collectSupplyIds(
+  Map<String, Object?>? intake,
+  Set<int> out,
+  Set<String> seenConsumables,
+) {
   if (intake == null) return;
   if (intake['medicationSupplyItemId'] case final int id) out.add(id);
   if (intake['consumableSupplyItemIds'] case final String raw
-      when raw != '[]') {
+      when raw != '[]' && seenConsumables.add(raw)) {
     for (final id in jsonDecode(raw) as List) {
       if (id is int) out.add(id);
     }
@@ -527,10 +595,15 @@ List<String> _differences(
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
-String _contentHash(String table, Map<String, Object?> values) {
+String _contentHash(
+  String table,
+  Map<String, Object?> values, {
+  List<String>? sortedKeys,
+}) {
   final ignore = table == 'supply_items' ? _stockColumns : const <String>{};
+  final keys = sortedKeys ?? (values.keys.toList()..sort());
   final filled = [
-    for (final column in values.keys.toList()..sort())
+    for (final column in keys)
       if (values[column] case final value?
           when column != 'id' && !ignore.contains(column))
         [column, value],

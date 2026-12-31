@@ -29,6 +29,7 @@ void main() {
   late bool isReachable;
   late bool deleteFails;
   late int written;
+  Completer<void>? writeStarted;
   Completer<void>? writeGate;
   late Map<String, String>? choice;
   late PreferencesService preferences;
@@ -51,6 +52,7 @@ void main() {
     isReachable = true;
     deleteFails = false;
     written = 0;
+    writeStarted = null;
     writeGate = null;
     choice = {'uri': 'content://cloud/nikki', 'name': 'Nikki'};
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -63,6 +65,9 @@ void main() {
           if (!isReachable) throw PlatformException(code: 'backup_folder');
           accessible.remove(call.arguments);
         case 'write':
+          if (writeStarted case final started? when !started.isCompleted) {
+            started.complete();
+          }
           if (writeGate case final gate?) await gate.future;
           final file = call.arguments as Map;
           if (!isReachable || !accessible.contains(file['folder'])) {
@@ -193,11 +198,12 @@ void main() {
 
   test('waits for an in-flight write before giving up the folder', () async {
     final daily = await chooseFolder(1);
+    writeStarted = Completer<void>();
     writeGate = Completer<void>();
 
     await withClock(Clock.fixed(DateTime(2026, 1, 2, 8)), () async {
       daily.didChangeAppLifecycleState(AppLifecycleState.resumed);
-      await pumpEventQueue(times: 50);
+      await writeStarted!.future;
       expect(daily.isWriting, isTrue);
 
       final stopping = daily.stop();
@@ -214,11 +220,12 @@ void main() {
 
   test('disposing while a write runs does not throw', () async {
     final daily = await chooseFolder(1);
+    writeStarted = Completer<void>();
     writeGate = Completer<void>();
 
     await withClock(Clock.fixed(DateTime(2026, 1, 2, 8)), () async {
       daily.didChangeAppLifecycleState(AppLifecycleState.resumed);
-      await pumpEventQueue(times: 50);
+      await writeStarted!.future;
       daily.dispose();
       writeGate!.complete();
       await pumpEventQueue(times: 50);

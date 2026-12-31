@@ -56,6 +56,11 @@ Map<int, Decimal> drawnFromRows(
       item.id: item,
   };
   final drawn = <int, Decimal>{};
+  final decimals = <String, Decimal>{};
+  final deadSpaces = <String, Decimal>{};
+  final consumablesCache = <String, List<int>>{};
+  Decimal parseDecimal(String raw) =>
+      decimals.putIfAbsent(raw, () => Decimal.parse(raw));
   void draw(int id, Decimal amount) =>
       drawn[id] = (drawn[id] ?? Decimal.zero) + amount;
 
@@ -63,15 +68,19 @@ Map<int, Decimal> drawnFromRows(
     final supplyId = row['medicationSupplyItemId'];
     if (supplyId is int) {
       if (medication[supplyId] case final item?) {
-        var amount = Decimal.parse(row['takenDose'] as String);
+        var amount = parseDecimal(row['takenDose'] as String);
         final wasted = row['wastedAmount'];
         final deadSpace = row['deadSpace'];
-        var lost = wasted is String ? Decimal.parse(wasted) : Decimal.zero;
+        var lost = wasted is String ? parseDecimal(wasted) : Decimal.zero;
         if (deadSpace is String) {
-          final parsed = DeadSpaceMapper.fromMap(
-            jsonDecode(deadSpace) as Map<String, dynamic>,
+          lost += deadSpaces.putIfAbsent(
+            deadSpace,
+            () =>
+                DeadSpaceMapper.fromMap(
+                  jsonDecode(deadSpace) as Map<String, dynamic>,
+                ).value *
+                microlitersToMilliliters,
           );
-          lost += parsed.value * microlitersToMilliliters;
         }
         if (lost != Decimal.zero) amount += item.getDose(lost);
         draw(item.id, amount);
@@ -79,8 +88,15 @@ Map<int, Decimal> drawnFromRows(
     }
     final consumables = row['consumableSupplyItemIds'];
     if (consumables is String && consumables != '[]') {
-      for (final id in jsonDecode(consumables) as List) {
-        if (id is int) draw(id, Decimal.one);
+      final ids = consumablesCache.putIfAbsent(
+        consumables,
+        () => [
+          for (final id in jsonDecode(consumables) as List)
+            if (id is int) id,
+        ],
+      );
+      for (final id in ids) {
+        draw(id, Decimal.one);
       }
     }
   }
