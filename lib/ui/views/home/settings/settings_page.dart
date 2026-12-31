@@ -4,11 +4,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
@@ -18,7 +16,6 @@ import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/update_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/views/home/settings/account/account_page.dart';
 import 'package:mona/ui/views/home/settings/application_sites_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/compounds_page.dart';
 import 'package:mona/ui/views/home/settings/data/data_management.dart';
@@ -292,8 +289,6 @@ class _SettingsPageState extends State<SettingsPage>
                   );
                 },
               ),
-              if (kDebugMode || context.watch<AccountProvider>().hasAccount)
-                const _AccountTile(),
               TappableListTile(
                 title: t.HrtCounter,
                 subtitle: t.HrtCounterDescription,
@@ -378,29 +373,6 @@ class _SettingsPageState extends State<SettingsPage>
             },
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// @agent claude-opus-5-6
-/// @agent gemini-4-neon
-class _AccountTile extends StatelessWidget {
-  const _AccountTile();
-
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<AccountProvider>();
-
-    return TappableListTile(
-      key: const ValueKey('settingsAccountTile'),
-      title: t.account,
-      subtitle: provider.isUnreadable
-          ? t.accountUnreadable
-          : provider.account?.server.authority ?? t.accountOff,
-      trailing: const Icon(Symbols.chevron_right_rounded),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (context) => const AccountPage()),
       ),
     );
   }
