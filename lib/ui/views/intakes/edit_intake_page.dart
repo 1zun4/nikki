@@ -23,6 +23,7 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -166,9 +167,19 @@ class _EditIntakePageState extends State<EditIntakePage> {
     return DrawCard(
       molecule: vial.molecule,
       unit: _displayUnit,
-      draw: others.isEmpty
-          ? contents.draw(_takenDose, lost: _lost, syringe: syringe)
-          : null,
+      draw: switch (others) {
+        [] => contents.draw(_takenDose, lost: _lost, syringe: syringe),
+        [(final item, final part)] when fromMain > Decimal.zero => SplitDraw(
+            _takenDose,
+            first: supplies
+                .contentsAt(item, _takenAt, withoutIntake: widget.intake.id)
+                .withAmount(part.amount),
+            second: contents,
+            lost: _lost,
+            syringe: syringe,
+          ).draw,
+        _ => null,
+      },
       syringe: syringe,
       onSyringeChanged: (size) => setState(() {
         _syringe = size;

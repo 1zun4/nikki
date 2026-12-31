@@ -447,6 +447,12 @@ void main() {
       await show(tester, EditIntakePage(intake));
       expect(find.text('1. Old • 1 mg'), findsOneWidget);
       expect(find.text('2. New • 1 mg'), findsOneWidget);
+      expect(find.text('30 units'), findsOneWidget);
+      expect(find.text('Does not fit into this syringe'), findsNothing);
+      await tester.enterText(find.byType(TextField).at(2), '9');
+      await tester.pumpAndSettle();
+      expect(find.text('100 units'), findsOneWidget);
+      expect(find.text('Does not fit into this syringe'), findsOneWidget);
       await tapKey(tester, 'editIntakeDelete');
       await tapKey(tester, 'confirmDeleteConfirmButton');
       await flush(tester);
