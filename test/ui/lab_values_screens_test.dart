@@ -294,7 +294,7 @@ void main() {
       await tapKey(tester, 'labMarker_crp');
       expect(find.text('<\u00A00.60\u00A0mg/L'), findsOneWidget);
       expect(
-          find.textContaining('this report: < 5,0\u00A0mg/L'), findsOneWidget);
+          find.textContaining(RegExp(r'this report: < 5,0$')), findsOneWidget);
 
       await tapKey(tester, 'labEntry_${results.first.id}');
       await tapKey(tester, 'labResult_0');

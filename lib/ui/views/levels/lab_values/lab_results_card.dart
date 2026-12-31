@@ -75,7 +75,7 @@ class LabResultsCard extends StatelessWidget {
               fitsTitle: true,
               subtitle: [
                 result.localizedValue,
-                if (result.localizedReferenceRange case final range?)
+                if (result.referenceRange case final range?)
                   t.labReferenceOf(range: range),
               ].join('\n'),
               trailing: const Icon(Symbols.chevron_right_rounded),

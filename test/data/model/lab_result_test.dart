@@ -47,15 +47,6 @@ void main() {
     expect(_result(unit: '').localizedValue, '5,0');
   });
 
-  test('the reference range stays as typed, with the unit of its report', () {
-    LocaleSettings.setLocaleRawSync('de');
-    expect(_result(referenceRange: '15 - 150').localizedReferenceRange,
-        '15 - 150\u00A0µg/L');
-    expect(_result(referenceRange: '< 5.7', unit: '').localizedReferenceRange,
-        '< 5.7');
-    expect(_result().localizedReferenceRange, isNull);
-  });
-
   test('only another spelling of a unit is the same unit', () {
     String key(String unit) => _result(unit: unit).unitKey;
 

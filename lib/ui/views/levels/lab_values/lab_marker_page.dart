@@ -79,7 +79,7 @@ class LabMarkerPage extends StatelessWidget {
         subtitle: [
           entry.test.localDate
               .format(DateFormat.yMMMd(context.intlLanguageTag)),
-          if (entry.result.localizedReferenceRange case final range?)
+          if (entry.result.referenceRange case final range?)
             t.labReferenceOf(range: range),
         ].join('\n'),
         trailing: const Icon(Symbols.chevron_right_rounded),

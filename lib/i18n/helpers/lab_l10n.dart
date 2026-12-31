@@ -105,10 +105,23 @@ extension LabResultL10n on LabResult {
       [localizedNumberWithBound, if (unit.isNotEmpty) unit].join(_noBreak);
 }
 
-  String? get localizedReferenceRange => switch (referenceRange) {
-        final range? => [range, if (unit.isNotEmpty) unit].join(_noBreak),
-        null => null,
-      };
+/// @agent claude-opus-5-6
+Set<String> get _monasHormones => {
+      t.estradiol,
+      t.testosterone,
+      'estradiol',
+      'oestradiol',
+      'östradiol',
+      'testosterone',
+      'testosteron',
+    }.map(_letters).toSet();
+
+/// @agent claude-opus-5-6
+bool isMonasHormone(String typed) {
+  final name = _letters(typed);
+  return name == 'e2' ||
+      _monasHormones.contains(name) ||
+      _monasHormones.contains(name.replaceAll(_beside, ''));
 }
 
 /// @agent claude-opus-5-6
