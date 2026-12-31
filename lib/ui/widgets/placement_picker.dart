@@ -79,6 +79,7 @@ class PlacementPicker extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) => Wrap(
           spacing: _chipPadding,
+          runSpacing: _chipPadding,
           alignment: WrapAlignment.center,
           children: [
             for (final option in options)
