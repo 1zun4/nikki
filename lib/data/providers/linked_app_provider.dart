@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:clock/clock.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/linked_apps/fetched_days.dart';
+import 'package:mona/services/linked_apps/health_connect.dart';
 import 'package:mona/services/linked_apps/linked_app.dart';
 import 'package:mona/services/linked_apps/mi_fit.dart';
 import 'package:mona/services/linked_apps/yazio.dart';
@@ -33,6 +35,8 @@ class AppLink {
   String? get user => _user;
 
   bool get isSignedIn => _tokens != null;
+
+  Tokens get tokens => Tokens(_tokens ?? const {});
 
   bool get isUnreadable => _isUnreadable;
 
@@ -95,7 +99,14 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
   })  : _onStored = onStored,
         _storage = storage,
         links = [
-          for (final app in apps ?? [MiFit(), Yazio()]) AppLink._(app),
+          for (final app in apps ??
+              [
+                MiFit(),
+                Yazio(),
+                if (defaultTargetPlatform == TargetPlatform.android)
+                  const HealthConnect(),
+              ])
+            AppLink._(app),
         ] {
     WidgetsBinding.instance.addObserver(this);
     syncIfDue();
@@ -131,7 +142,8 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<bool> signIn(AppLink link, String user, String password,
       {required AskCode askCode, bool Function()? isWanted}) async {
-    final tokens = await link.app.signIn(user, password, askCode: askCode);
+    final tokens =
+        await (link.app as AccountApp).signIn(user, password, askCode: askCode);
     if (tokens == null) return false;
     link._days?.stop();
     await link._running;
@@ -155,6 +167,28 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
     _notify();
     unawaited(sync(link));
     return true;
+  }
+
+  Future<void> connect(AppLink link, Map<String, String> tokens) async {
+    final (earlier, user) = (link._tokens, link._user);
+    link
+      .._tokens = {...?earlier, ...tokens}
+      .._user = user ?? '';
+    try {
+      if (link._isUnreadable) await _storage.delete(key: link.app.id);
+      await _save(link);
+    } on Object {
+      link
+        .._tokens = earlier
+        .._user = user;
+      _notify();
+      throw AppProblem.notStored;
+    }
+    link
+      .._isUnreadable = false
+      .._problem = null;
+    _notify();
+    unawaited((link._running ?? Future.value()).then((_) => sync(link)));
   }
 
   Future<void> signOut(AppLink link, {required bool withData}) async {
@@ -197,7 +231,7 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
       final days = link._days = await _daysOf(link);
       if (link._isSigningOut) days.stop();
       final tokens = Tokens(link._tokens!, save: (renewed) async {
-        link._tokens = renewed;
+        link._tokens = {...?link._tokens, ...renewed};
         await _save(link);
       });
       link._report =

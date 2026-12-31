@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 
@@ -42,12 +43,32 @@ class _ToggleRowState extends State<ToggleRow> {
     super.dispose();
   }
 
+  double get _padding => MediaQuery.sizeOf(context).width < 360 ? 8 : 16;
+
   void _showSelected() => WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!_scroll.hasClients || widget.labels.length < 2) return;
-        _scroll.jumpTo(_scroll.position.maxScrollExtent *
-            widget.selected /
-            (widget.labels.length - 1));
+        if (!mounted || !_scroll.hasClients) return;
+        final widths = [
+          for (final label in widget.labels) _widthOf(label) + 2 * _padding,
+        ];
+        final before = widths.take(widget.selected).sum;
+        final middle = (before + widths[widget.selected] / 2) / widths.sum;
+        final position = _scroll.position;
+        final whole = position.maxScrollExtent + position.viewportDimension;
+        _scroll.jumpTo((middle * whole - position.viewportDimension / 2)
+            .clamp(0, position.maxScrollExtent));
       });
+
+  double _widthOf(String label) {
+    final painter = TextPainter(
+      text:
+          TextSpan(text: label, style: Theme.of(context).textTheme.labelLarge),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +77,7 @@ class _ToggleRowState extends State<ToggleRow> {
       type: M3EButtonGroupType.connected,
       size: M3EButtonSize.custom(
         height: 48,
-        hPadding: MediaQuery.sizeOf(context).width < 360 ? 8 : 16,
+        hPadding: _padding,
       ),
       selectedIndex: widget.selected,
       onSelectedIndexChanged: (index) {

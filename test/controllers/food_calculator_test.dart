@@ -182,6 +182,42 @@ void main() {
       expect(day.energyKcal, 400);
     });
 
+    test('the meals of one source win against the total of a later one', () {
+      final totals = [
+        _total(0, MeasurementKind.energy, 1750, source: 'health_connect'),
+        _total(0, MeasurementKind.protein, 90, source: 'health_connect'),
+      ];
+      final day = foodDays(totals, [
+        _meal(0, 'lunch', 'Soup', {'energy_kcal': 400}),
+      ]).single;
+      expect(day.energyKcal, 400);
+      expect(day[MeasurementKind.protein], 90);
+      expect(
+          foodDays([
+            ...totals,
+            _total(0, MeasurementKind.energy, 1900, source: 'manual'),
+          ], [
+            _meal(0, 'lunch', 'Soup', {'energy_kcal': 400}),
+          ]).single.energyKcal,
+          1900);
+    });
+
+    test('every value takes the first source that has it', () {
+      const sources = ['health_connect', 'yazio', 'csv', 'scale', 'manual'];
+      for (final kind in MeasurementKind.values.where((it) => !it.isBody)) {
+        for (var count = 1; count <= sources.length; count++) {
+          final rows = [
+            for (final (i, source) in sources.take(count).indexed)
+              _total(0, kind, 10.0 + i, source: source),
+          ];
+          for (final order in [rows, rows.reversed.toList()]) {
+            expect(foodDays(order, []).single[kind], 9.0 + count,
+                reason: '$kind from ${sources[count - 1]}');
+          }
+        }
+      }
+    });
+
     test('a value typed by hand wins', () {
       final day = foodDays([
         _total(0, MeasurementKind.steps, 8000),

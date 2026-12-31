@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -483,6 +485,45 @@ void main() {
       final weekdays = find.byKey(const ValueKey('weekdayToggle'));
       if (scale > 1) {
         expect(tester.getRect(weekdays).height, greaterThanOrEqualTo(48));
+      }
+    }
+  });
+
+  testWidgets('every tab is on the screen once it is chosen', (tester) async {
+    useSize(tester, const Size(320, 900));
+    await fill(tester, days: 30);
+    for (final (locale, language) in [
+      (AppLocale.en, 'en'),
+      (AppLocale.de, 'de'),
+    ]) {
+      await LocaleSettings.setLocale(locale);
+      addTearDown(() => LocaleSettings.setLocale(AppLocale.en));
+      await show(tester, const Scaffold(body: BodyPage()),
+          textScale: 2, locale: Locale(language));
+      for (final name in [
+        t.dayValues,
+        t.bodyFood,
+        t.bodyProgress,
+        t.bodyTape,
+        t.bodyOverview,
+      ]) {
+        final tab = find
+            .descendant(
+              of: find.byKey(const ValueKey('bodySectionToggle')),
+              matching: find.text(name),
+            )
+            .first;
+        await tester.ensureVisible(tab);
+        await tester.pumpAndSettle();
+        await tester.tap(tab);
+        await tester.pumpAndSettle();
+        final rect = tester.getRect(tab);
+        final seen = rect.intersect(const Rect.fromLTRB(8, 0, 312, 900));
+        expect(seen.width, greaterThanOrEqualTo(math.min(rect.width, 296)),
+            reason: name);
+        if (name == t.bodyProgress) {
+          expect(rect.center.dx, closeTo(160, 30), reason: name);
+        }
       }
     }
   });

@@ -93,6 +93,15 @@ extension MonaHelper on PatrolIntegrationTester {
     await this(ListTile).containing(name).first.tap();
   }
 
+  /// @agent claude-opus-5-6
+  Future<void> waitUntilGone(PatrolFinder finder) async {
+    final end = DateTime.now().add(const Duration(seconds: 10));
+    while (finder.exists && DateTime.now().isBefore(end)) {
+      await pump(const Duration(milliseconds: 100));
+    }
+    expect(finder, findsNothing);
+  }
+
   /// Switches to the Intakes tab via the bottom navigation bar.
   Future<void> openIntakes() async {
     await this(_navTabIntakes).tap(); // keyed NavigationDestination

@@ -14,6 +14,8 @@ enum AppProblem implements Exception {
   nonsense,
   failed,
   notStored,
+  notAllowed,
+  needsRestart,
 }
 
 /// @agent claude-opus-5-6
@@ -31,7 +33,7 @@ class Tokens {
 
   Future<void> renew(Map<String, String> renewed) async {
     _values = {..._values, ...renewed};
-    await _save?.call(_values);
+    await _save?.call(renewed);
   }
 }
 
@@ -41,9 +43,12 @@ abstract interface class LinkedApp {
   String get name;
   String get source;
 
-  Future<Map<String, String>?> signIn(String user, String password,
-      {required AskCode askCode});
-
   Future<AppReport> sync(Tokens tokens, FetchedDays days,
       {void Function(int done, int total)? onProgress});
+}
+
+/// @agent claude-opus-5-6
+abstract interface class AccountApp implements LinkedApp {
+  Future<Map<String, String>?> signIn(String user, String password,
+      {required AskCode askCode});
 }

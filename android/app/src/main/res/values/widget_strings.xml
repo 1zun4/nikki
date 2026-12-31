@@ -5,4 +5,5 @@
     <string name="hrt_home_widget_placeholder">Open Nikki to log your first intake</string>
     <string name="hrt_widget_preview_sample">On HRT for 8 months</string>
     <string name="hrt_widget_preview_intake_sample">16 intakes logged</string>
+    <string name="health_connect_reasons">Nikki reads only the values you tick and shows them in your diary. They become part of your diary and of its backups. Nikki sends them to nobody and writes nothing into Health Connect.</string>
 </resources>

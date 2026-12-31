@@ -82,7 +82,7 @@ void main() {
     await $(_deleteConsumable).tap();
     await $(confirmDeleteButton).tap();
     await $('Vial 40 mg/ml').waitUntilVisible();
-    expect($(SupplyItemCard).containing('Syringes'), findsNothing);
+    await $.waitUntilGone($(SupplyItemCard).containing('Syringes'));
 
     await _goHome($);
     await _openSettings($);

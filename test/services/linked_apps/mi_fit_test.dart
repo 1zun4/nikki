@@ -375,7 +375,7 @@ void main() {
       await sync(tokens);
       expect(await stored(), hasLength(1));
       expect(saved.single['app'], fake.appToken);
-      expect(saved.single['xiaomiPass'], 'pass-token-secret');
+      expect(tokens['xiaomiPass'], 'pass-token-secret');
     });
 
     test('that cannot be renewed asks to sign in again', () async {

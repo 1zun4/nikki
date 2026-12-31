@@ -21,6 +21,7 @@ const _stringResourceNames = {
   'hrtWidgetPlaceholder': 'hrt_home_widget_placeholder',
   'hrtWidgetPreviewSample': 'hrt_widget_preview_sample',
   'hrtWidgetPreviewIntakeSample': 'hrt_widget_preview_intake_sample',
+  'healthConnectReasons': 'health_connect_reasons',
 };
 
 void main() {

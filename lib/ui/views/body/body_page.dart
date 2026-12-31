@@ -7,6 +7,7 @@ import 'package:mona/i18n/helpers/linked_app_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/body/day_values.dart';
 import 'package:mona/ui/views/body/food.dart';
 import 'package:mona/ui/views/body/linked_app_notice.dart';
 import 'package:mona/ui/views/body/overview.dart';
@@ -54,9 +55,15 @@ class _BodyPageState extends State<BodyPage> {
       (MeasurementProvider p) => (p.isLoading, p.measurements),
     );
     final isLoadingMeals = context.select((MealProvider p) => p.isLoading);
-    final hasFood = context.watchFoodReport().days.isNotEmpty;
+    final food = context.watchFoodReport();
+    final hasTotals = food.days.isNotEmpty;
     final hasBody = measurements.isNotEmpty;
-    final section = _chosenSection ?? (hasFood && !hasBody ? 3 : 0);
+    final section = _chosenSection ??
+        (hasBody || !hasTotals
+            ? 0
+            : food.hasFood
+                ? 3
+                : 4);
     final (heightCm, goalWeightKg, goalStartKg, weightUnit, lengthUnit, navy) =
         context.select(
       (PreferencesService p) => (
@@ -79,11 +86,11 @@ class _BodyPageState extends State<BodyPage> {
 
     return MainPageWrapper(
       isLoading: isLoading || isLoadingMeals,
-      isEmpty: !hasBody && !hasFood && !hasLinkedApp && !hasProblem,
+      isEmpty: !hasBody && !hasTotals && !hasLinkedApp && !hasProblem,
       emptyMessage: t.bodyEmpty,
       child: Column(
         children: [
-          if (hasBody || hasFood)
+          if (hasBody || hasTotals)
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: borderPadding / 2,
@@ -95,7 +102,8 @@ class _BodyPageState extends State<BodyPage> {
                   t.bodyOverview,
                   t.bodyTape,
                   t.bodyProgress,
-                  t.bodyFood
+                  t.bodyFood,
+                  t.dayValues,
                 ],
                 selected: section,
                 onChanged: (index) => setState(() => _chosenSection = index),
@@ -118,6 +126,8 @@ class _BodyPageState extends State<BodyPage> {
                     const LinkedAppNotice(),
                     if (section == 3)
                       const BodyFoodSection()
+                    else if (section == 4)
+                      const BodyValuesSection()
                     else if (!hasBody)
                       Text(t.bodyEmpty, textAlign: TextAlign.center)
                     else

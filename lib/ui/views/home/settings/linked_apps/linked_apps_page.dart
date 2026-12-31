@@ -6,8 +6,10 @@ import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/linked_app_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/linked_apps/health_connect.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/linked_apps/app_sign_in_page.dart';
+import 'package:mona/ui/views/home/settings/linked_apps/health_connect_page.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
@@ -53,8 +55,29 @@ class LinkedAppsPage extends StatelessWidget {
       BuildContext context, LinkedAppProvider provider, AppLink link) {
     final id = link.app.id;
     final problem = link.localizedProblem;
+    final healthConnect = switch (link.app) {
+      final HealthConnect app => app,
+      _ => null,
+    };
     return [
-      if (link.isSignedIn)
+      if (healthConnect != null)
+        TappableListTile(
+          key: ValueKey('${id}Choose'),
+          title: t.healthConnectChoose,
+          subtitle: link.isSignedIn
+              ? [
+                  for (final value in healthConnect.chosenIn(link.tokens))
+                    value.localizedName,
+                ].join(', ')
+              : t.healthConnectDescription,
+          trailing: const Icon(Symbols.chevron_right_rounded),
+          onTap: link.isSigningOut
+              ? null
+              : () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => HealthConnectPage(link, healthConnect),
+                  )),
+        )
+      else if (link.isSignedIn)
         ListTile(
           leading: const Icon(Symbols.person_rounded),
           title: Text(t.signedInAs),
@@ -76,7 +99,8 @@ class LinkedAppsPage extends StatelessWidget {
           ),
           title: Text(problem),
         ),
-      if (!link.isSignedIn || link.needsSignIn && !link.isSigningOut)
+      if (healthConnect == null &&
+          (!link.isSignedIn || link.needsSignIn && !link.isSigningOut))
         TappableListTile(
           key: ValueKey('${id}SignIn'),
           title:
@@ -100,12 +124,12 @@ class LinkedAppsPage extends StatelessWidget {
           ),
         TappableListTile(
           key: ValueKey('${id}SignOut'),
-          title: t.signOut,
+          title: healthConnect == null ? t.signOut : t.disconnect,
           trailing:
               link.isSigningOut ? _busy : const Icon(Symbols.logout_rounded),
           onTap: link.isSigningOut
               ? null
-              : () => _signOut(context, provider, link),
+              : () => _signOut(context, provider, link, healthConnect),
         ),
       ],
     ];
@@ -131,15 +155,17 @@ class LinkedAppsPage extends StatelessWidget {
     ].join('\n');
   }
 
-  Future<void> _signOut(
-      BuildContext context, LinkedAppProvider provider, AppLink link) async {
+  Future<void> _signOut(BuildContext context, LinkedAppProvider provider,
+      AppLink link, HealthConnect? healthConnect) async {
     final app = link.app.name;
     final messenger = ScaffoldMessenger.of(context);
     final withData = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: Text(t.signOutOfApp(app: app)),
+        title: Text(healthConnect == null
+            ? t.signOutOfApp(app: app)
+            : t.disconnectApp(app: app)),
         content: Text(t.signOutOfAppQuestion(app: app)),
         actions: [
           TextButton(
@@ -164,9 +190,12 @@ class LinkedAppsPage extends StatelessWidget {
     );
     if (withData == null) return;
     try {
+      await healthConnect?.records.giveBack();
       await provider.signOut(link, withData: withData);
     } on Exception {
-      messenger.showSnackBar(SnackBar(content: Text(t.signOutFailed)));
+      messenger.showSnackBar(SnackBar(
+          content: Text(
+              healthConnect == null ? t.signOutFailed : t.disconnectFailed)));
     }
   }
 }

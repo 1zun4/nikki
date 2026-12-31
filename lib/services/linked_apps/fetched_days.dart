@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:crypto/crypto.dart';
 import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
@@ -11,6 +12,7 @@ import 'package:sqflite/sqlite_api.dart';
 
 const _measurements = 'nikki_measurements';
 const _meals = 'nikki_meals';
+const _readings = 'readings';
 
 /// @agent claude-opus-5-6
 String contentOf(Object? content) =>
@@ -51,6 +53,21 @@ class FetchedDays {
 
   Future<Map<String, String>> eaten() => _contents(_meals);
 
+  Future<Map<String, String>> readings() => _contents(_readings);
+
+  Future<void> rememberReadings(Map<String, String> readings) async {
+    if (_isStopped) throw AppProblem.signedOut;
+    final batch = _db.batch();
+    for (final MapEntry(key: name, value: content) in readings.entries) {
+      _remember(batch, _readings, name, content);
+    }
+    try {
+      await batch.commit(noResult: true);
+    } on DatabaseException {
+      throw AppProblem.notStored;
+    }
+  }
+
   Future<Map<int, DateTime>> weighInTimes() async => {
         for (final row in await _db.query(
           _measurements,
@@ -86,16 +103,20 @@ class FetchedDays {
             row['key'],
         };
         final remembered = await _remembered(txn, _measurements);
-        final stored = {
-          for (final row
-              in await txn.query(_measurements, columns: ['id', 'kind']))
-            row['id']: MeasurementKind.fromDbName(row['kind'] as String),
+        final incoming = {
+          for (final day in days)
+            for (final it in day.measurements) _idOf(_measurements, it.key!),
         };
-        final deleted = {
+        final brought = {
           for (final day in remembered.values)
             for (final id in day.ids)
-              if (!stored.containsKey(id)) id,
+              if (incoming.contains(id)) id,
         };
+        final stored = await _kindsOf(txn, {
+          ...brought,
+          for (final day in days) ...?remembered[day.day]?.ids,
+        });
+        final deleted = brought.difference({...stored.keys});
         final batch = txn.batch();
         for (final food in foods) {
           batch.insert('nikki_foods', food.toMap(),
@@ -162,6 +183,18 @@ class FetchedDays {
                 'AND nikki_meals.food = nikki_foods.key)',
             whereArgs: [_source]);
       });
+
+  Future<Map<int, MeasurementKind?>> _kindsOf(
+          DatabaseExecutor db, Set<int> ids) async =>
+      {
+        for (final some in ids.slices(500))
+          for (final row in await db.query(
+            _measurements,
+            columns: ['id', 'kind'],
+            where: 'id IN (${some.join(', ')})',
+          ))
+            row['id'] as int: MeasurementKind.fromDbName(row['kind'] as String),
+      };
 
   Future<Map<String, String>> _contents(String table) async =>
       (await _remembered(_db, table))

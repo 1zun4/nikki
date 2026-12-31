@@ -57,6 +57,8 @@ class _DaysPageState extends State<DaysPage> {
         if (day.body?.weightKg case final kg?) unit.format(kg, locale),
         if (day.food?[MeasurementKind.steps] case final steps?)
           '${t.steps} ${MeasurementKind.steps.formatTotal(steps, locale)}',
+        if (day.food?[MeasurementKind.sleep] case final sleep?)
+          '${t.sleep} ${MeasurementKind.sleep.formatTotal(sleep, locale)}',
         if (day.body?.hasTapeValues ?? false) t.bodyTape,
         if (day.doses.isNotEmpty) t.doseCount(count: day.doses.length),
       ].join(' · ');
