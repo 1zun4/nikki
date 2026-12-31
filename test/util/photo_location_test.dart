@@ -1,8 +1,12 @@
+import 'dart:math';
 import 'dart:typed_data';
+import 'dart:ui';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/util/photo_location.dart';
+
+import '../photos.dart';
 
 const _latitude = [52, 1, 22, 1, 33, 1];
 
@@ -94,5 +98,104 @@ void main() {
         Uint8List.fromList([0x49, 0x49, 42, 0, 0xFF, 0xFF, 0xFF, 0xFF]);
     eraseLocation(short);
     expect(short.last, 0xFF);
+  });
+
+  group('a progress photo keeps only its picture', () {
+    Future<(int, int, List<int>)> drawn(Uint8List photo) async {
+      final codec = await instantiateImageCodec(photo);
+      final image = (await codec.getNextFrame()).image;
+      return (
+        image.width,
+        image.height,
+        (await image.toByteData())!.buffer.asUint8List(),
+      );
+    }
+
+    for (final (name, picture) in [
+      ('baseline', plainJpeg),
+      ('progressive', progressiveJpeg),
+    ]) {
+      for (final endian in [Endian.little, Endian.big]) {
+        test('$name, $endian', () async {
+          final photo = jpegWithSecrets(picture: picture, endian: endian);
+          expect(secretsIn(photo), secrets);
+
+          final kept = withoutMetadata(photo)!;
+
+          expect(secretsIn(kept), isEmpty);
+          expect(String.fromCharCodes(kept), isNot(contains('SAMS')));
+          expect(String.fromCharCodes(kept), contains('ICC_PROFILE'));
+          final (width, height, pixels) = await drawn(kept);
+          expect((width, height), (8, 16));
+          expect(pixels, (await drawn(photo)).$3);
+        });
+      }
+    }
+
+    test('without an orientation there is no Exif left', () async {
+      final kept = withoutMetadata(jpegWithSecrets(orientation: 1))!;
+
+      expect(String.fromCharCodes(kept), isNot(contains('Exif')));
+      final (width, height, _) = await drawn(kept);
+      expect((width, height), (16, 8));
+    });
+
+    test('an orientation that does not exist is dropped', () {
+      final kept = withoutMetadata(jpegWithSecrets(orientation: 9))!;
+      expect(String.fromCharCodes(kept), isNot(contains('Exif')));
+    });
+
+    test('a profile in pieces is dropped', () {
+      final photo = jpegWithSecrets();
+      final at = String.fromCharCodes(photo).indexOf('ICC_PROFILE');
+      photo[at + 13] = 2;
+      final kept = withoutMetadata(photo)!;
+      expect(String.fromCharCodes(kept), isNot(contains('ICC_PROFILE')));
+    });
+
+    test('a cut or broken photo never throws and never leaks', () {
+      final photo = jpegWithSecrets();
+      final random = Random(16);
+      for (var end = 0; end < photo.length; end++) {
+        final kept = withoutMetadata(Uint8List.sublistView(photo, 0, end));
+        expect(secretsIn(kept ?? const []), isEmpty, reason: 'cut at $end');
+      }
+      for (var i = 0; i < 3000; i++) {
+        final broken = Uint8List.fromList(photo)
+          ..[random.nextInt(photo.length)] = random.nextInt(256);
+        withoutMetadata(broken);
+      }
+    });
+
+    test('other kinds are drawn anew', () async {
+      final png = (await redrawn(jpegWithSecrets()))!;
+      expect(secretsIn(png), isEmpty);
+      final (width, height, _) = await drawn(png);
+      expect((width, height), (8, 16));
+      final marked = Uint8List.fromList([
+        ...png.take(33),
+        ...[0, 0, 0, 14, ...'tEXtSam\x00Hanover...'.codeUnits],
+        ...[0, 0, 0, 0],
+        ...png.skip(33),
+      ]);
+      final again = await redrawn(marked);
+      expect(secretsIn(again ?? const []), isEmpty);
+    });
+
+    test('a huge picture is drawn smaller', () async {
+      final recorder = PictureRecorder();
+      Canvas(recorder).drawColor(const Color(0xFF336699), BlendMode.src);
+      final image = await recorder.endRecording().toImage(3000, 1500);
+      final png = (await image.toByteData(format: ImageByteFormat.png))!;
+
+      final (width, height, _) =
+          await drawn((await redrawn(png.buffer.asUint8List()))!);
+
+      expect((width, height), (2400, 1200));
+    });
+
+    test('what is no picture is not drawn', () async {
+      expect(await redrawn(Uint8List.fromList('no picture'.codeUnits)), isNull);
+    });
   });
 }

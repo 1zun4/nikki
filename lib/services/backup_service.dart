@@ -120,15 +120,15 @@ class BackupService {
     final db = await AppDatabase.getInstance().database;
     final files = await FileStore.open(db);
     final path = join(await _emptyFolder(kind), fileName(kind));
-    await db.transaction((txn) async {
+    final attached = <String, String>{};
+    final json = await db.transaction((txn) async {
       final rows = await _rowsIn(txn);
-      final attached = {
-        for (final row in rows['nikki_files']!)
-          if (StoredFile.fromMap(row) case final file)
-            file.fileName: files.on(file).path,
-      };
-      await writeBackupZip(path, await _jsonOf(txn, rows), attached);
+      for (final file in _filesIn(rows['nikki_files']!)) {
+        attached[file.fileName] = files.on(file).path;
+      }
+      return _jsonOf(txn, rows);
     });
+    await writeBackupZip(path, json, attached);
     return File(path);
   }
 

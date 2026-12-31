@@ -31,7 +31,7 @@ class _PrivateScreenState extends State<PrivateScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final allowsScreenshots =
-        context.select((PreferencesService p) => p.allowsPhotoScreenshots);
+        context.watch<PreferencesService>().allowsPhotoScreenshots;
     if (allowsScreenshots == _allowsScreenshots) return;
     _allowsScreenshots = allowsScreenshots;
     _update().then((_) {

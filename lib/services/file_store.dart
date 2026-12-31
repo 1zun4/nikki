@@ -51,7 +51,7 @@ class FileStore {
       name: name,
       type: type,
       addedOn: Date.today(),
-      hash: await Isolate.run(() => '${sha256.convert(content)}'),
+      hash: await _hash(content),
     );
     try {
       await _db.transaction((txn) async {
@@ -76,24 +76,29 @@ class FileStore {
     final type = StoredFileType.of(Uint8List.fromList(start));
     if (type == null) return null;
     if (holder != FileHolder.photo) {
-      return (
-        type,
-        await Isolate.run(() {
-          final content = File(path).readAsBytesSync();
-          if (type.isPhoto) eraseLocation(content);
-          return content;
-        }),
-      );
+      return (type, await _withoutLocation(path, type));
     }
     if (!type.isPhoto) return null;
     if (type == StoredFileType.jpg) {
-      final photo = await Isolate.run(
-          () => withoutMetadata(File(path).readAsBytesSync()));
+      final photo = await _withoutMetadata(path);
       if (photo != null) return (type, photo);
     }
     final photo = await redrawn(await File(path).readAsBytes());
     return photo == null ? null : (StoredFileType.png, photo);
   }
+
+  static Future<Uint8List> _withoutLocation(String path, StoredFileType type) =>
+      Isolate.run(() {
+        final content = File(path).readAsBytesSync();
+        if (type.isPhoto) eraseLocation(content);
+        return content;
+      });
+
+  static Future<Uint8List?> _withoutMetadata(String path) =>
+      Isolate.run(() => withoutMetadata(File(path).readAsBytesSync()));
+
+  static Future<String> _hash(Uint8List content) =>
+      Isolate.run(() => '${sha256.convert(content)}');
 
   static Future<void> deletePicked(String path) async {
     final cache = (await getTemporaryDirectory()).path;
