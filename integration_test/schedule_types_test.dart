@@ -6,8 +6,10 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/notification_service.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:patrol/patrol.dart';
+import 'package:provider/provider.dart';
 
 import 'support/helpers.dart';
 
@@ -68,25 +70,25 @@ void main() {
     await $.launchApp();
     await $.openSchedules();
 
-    await $.startSchedule('Cycle', amount: '2', type: 'scheduleTypeCycle');
+    await $.startSchedule('Five on', amount: '2', type: 'scheduleTypeCycle');
     await $.type('cycleDaysOn', '5');
     await $.type('cycleDaysOff', '2');
     await $.addTime();
     await $(find.byIcon(AdministrationRoute.oral.icon)).last.scrollTo().tap();
     await $(const ValueKey('doseAmount')).enterText('0.5');
     await $(const ValueKey('doseDialogOk')).tap();
-    await $.save('Cycle');
+    await $.save('Five on');
 
-    await $.startSchedule('Blocks', amount: '3', type: 'scheduleTypeBlocks');
+    await $.startSchedule('Weekdays', amount: '3', type: 'scheduleTypeBlocks');
     await $.tapKey('addBlock');
     await $(FilterChip)
         .containing(DateFormat.E('en').format(Date.today().toDateTime()))
         .tap();
     await $.addTime();
     await $.tapKey('blockSave');
-    await $.save('Blocks');
+    await $.save('Weekdays');
 
-    await $.startSchedule('Steps', amount: '4', type: 'scheduleTypeTitration');
+    await $.startSchedule('Rising', amount: '4', type: 'scheduleTypeTitration');
     await $.tapKey('addStep');
     await $.addTime('addNotificationTile');
     await $.tapKey('stepSave');
@@ -97,21 +99,21 @@ void main() {
     await $.tapKey('breaksSwitch');
     await $.type('weeksOn', '12');
     await $.type('weeksOff', '4');
-    await $.save('Steps');
+    await $.save('Rising');
 
-    await $.startSchedule('Check');
+    await $.startSchedule('Remind me');
     await $.addTime('addNotificationTile');
-    await $.save('Check');
+    await $.save('Remind me');
 
     await $.goHome();
-    await $.tileOf('Cycle', '0.5 mg').waitUntilVisible();
-    await $.tileOf('Blocks', '3 mg').scrollTo();
-    await $.tileOf('Steps', '4 mg').scrollTo();
-    await $(IntakeTile).containing('Check').scrollTo();
-    expect($.tileOf('Check', 'mg'), findsNothing);
-
-    await $(find.byTooltip('Enter Cycle as taken')).scrollTo().tap();
+    await $.tileOf('Five on', '0.5 mg').waitUntilVisible();
+    await $(find.byTooltip('Enter Five on as taken')).tap();
     await $('Undo').waitUntilVisible();
+    await $.tileOf('Weekdays', '3 mg').scrollTo();
+    await $.tileOf('Rising', '4 mg').scrollTo();
+    await $(IntakeTile).containing('Remind me').scrollTo();
+    expect($.tileOf('Remind me', 'mg'), findsNothing);
+
     final db = await AppDatabase.getInstance().database;
     final doses = await db.query('medication_intakes');
     expect(doses.single['takenDose'], '0.5');
@@ -121,12 +123,16 @@ void main() {
   patrolTest('a paused schedule leaves Home and the reminders, then returns',
       ($) async {
     await $.launchApp();
+    await $.tester
+        .element(find.byIcon(Symbols.settings_rounded))
+        .read<PreferencesService>()
+        .setNotificationsEnabled(true);
     await $.openSchedules();
-    await $.startSchedule('Cycle', amount: '2', type: 'scheduleTypeCycle');
+    await $.startSchedule('Five on', amount: '2', type: 'scheduleTypeCycle');
     await $.type('cycleDaysOn', '3');
     await $.type('cycleDaysOff', '1');
     await $.addTime();
-    await $.save('Cycle');
+    await $.save('Five on');
 
     Future<void> waitForReminders({required bool any}) async {
       for (var i = 0; i < 40; i++) {
@@ -139,7 +145,7 @@ void main() {
 
     await waitForReminders(any: true);
 
-    await $(ListTile).containing('Cycle').tap();
+    await $(ListTile).containing('Five on').tap();
     await $.tapKey('regimen_pause');
     await $(const ValueKey('changeReason')).enterText('Travel');
     await $(const ValueKey('confirmChange')).tap();
@@ -153,13 +159,13 @@ void main() {
     expect($(IntakeTile), findsNothing);
 
     await $.openSchedules();
-    await $(ListTile).containing('Cycle').tap();
+    await $(ListTile).containing('Five on').tap();
     await $.tapKey('regimen_resume');
     await $(const ValueKey('confirmChange')).tap();
     await $.tester.pageBack();
     await $.pumpAndSettle();
     await $.goHome();
-    await $.tileOf('Cycle', '2 mg').waitUntilVisible();
+    await $.tileOf('Five on', '2 mg').waitUntilVisible();
     await waitForReminders(any: true);
   });
 }
