@@ -102,9 +102,7 @@ void main() {
           final file = call.arguments as Map;
           File(file['uri'] as String).copySync(file['path'] as String);
         case 'delete':
-          if (call.arguments == staysForever) {
-            throw PlatformException(code: 'backup_folder');
-          }
+          if (call.arguments == staysForever) return false;
           File(call.arguments as String).deleteSync();
       }
       return true;

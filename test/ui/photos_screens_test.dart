@@ -22,8 +22,10 @@ import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/photos/camera_page.dart';
 import 'package:mona/ui/views/photos/compare_photos_page.dart';
 import 'package:mona/ui/views/photos/edit_photo_page.dart';
+import 'package:mona/ui/views/photos/photo_grid.dart';
 import 'package:mona/ui/views/photos/photo_settings_page.dart';
 import 'package:mona/ui/views/photos/photos_page.dart';
+import 'package:mona/ui/widgets/private_screen.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -325,6 +327,36 @@ void main() {
     });
   });
 
+  testWidgets('a day that has not come yet is not saved', (tester) async {
+    await run(() async {
+      await fill(tester);
+      await show(tester, EditPhotoPage(photo: aPhoto(1, 21, month: 6)));
+      await tapKey(tester, 'savePhoto');
+      expect(photos.photoById(1)!.takenOn.month, 3);
+
+      await show(tester, EditPhotoPage(photo: aPhoto(1, 20, month: 6)));
+      await save(tester);
+      expect(photos.photoById(1)!.takenOn.month, 6);
+    });
+  });
+
+  testWidgets('choosing again deletes the first copy', (tester) async {
+    await run(() async {
+      final cache = (await tester.runAsync(getTemporaryDirectory))!.path;
+      final copies = [
+        for (final name in ['first', 'second'])
+          File('$cache/$name.jpg')..writeAsBytesSync(plainJpeg),
+      ];
+      await show(tester, const EditPhotoPage());
+      for (final copy in copies) {
+        FileSelectorPlatform.instance = _Picker(copy.path);
+        await tapKey(tester, 'choosePhoto');
+      }
+
+      expect(copies.map((it) => it.existsSync()), [false, true]);
+    });
+  });
+
   testWidgets('what is no photo is said and not saved', (tester) async {
     await run(() async {
       FileSelectorPlatform.instance =
@@ -412,6 +444,11 @@ void main() {
       final file = photos.fileOf(photos.photoById(2)!)!;
       await tapKey(tester, 'photo_2');
       expect(find.byType(InteractiveViewer), findsOneWidget);
+      expect(
+          find.ancestor(
+              of: find.byType(InteractiveViewer),
+              matching: find.byType(PrivateScreen)),
+          findsOneWidget);
       await tapKey(tester, 'editPhoto');
       expect(key('choosePhoto'), findsNothing);
       await tapKey(tester, 'pose_back');
@@ -448,6 +485,10 @@ void main() {
       expect(sides, [205, 205]);
 
       await tapKey(tester, 'changePhoto_1');
+      expect(
+          find.ancestor(
+              of: find.byType(PhotoGrid), matching: find.byType(PrivateScreen)),
+          findsOneWidget);
       await tapKey(tester, 'photo_2');
 
       expect(find.text('May 14, 2026'), findsOneWidget);
@@ -567,6 +608,28 @@ void main() {
     });
   });
 
+  testWidgets('every page that shows a photo is private', (tester) async {
+    await run(() async {
+      await fill(tester);
+      CameraPlatform.instance = _Camera('taken.jpg');
+      final pages = {
+        'photos': const PhotosPage(),
+        'compare': const ComparePhotosPage(),
+        'add': const EditPhotoPage(),
+        'edit': EditPhotoPage(photo: photos.photos.first),
+        'camera': CameraPage(choose: () async => null),
+      };
+      for (final MapEntry(key: name, value: page) in pages.entries) {
+        windows.clear();
+        await show(tester, page);
+        expect(windows.last['isPrivate'], isTrue, reason: name);
+        await tester.pumpWidget(const SizedBox());
+        await flush(tester);
+        expect(windows.last['isPrivate'], isFalse, reason: name);
+      }
+    });
+  });
+
   testWidgets('no photo is drawn before the window is private', (tester) async {
     await run(() async {
       await fill(tester);
@@ -637,6 +700,27 @@ void main() {
 
       await tapKey(tester, 'shutter');
 
+      expect(taken, ['taken.jpg']);
+      expect(camera.disposed, [1, 2]);
+    });
+
+    testWidgets('is let go while Nikki is away and comes back with it',
+        (tester) async {
+      const permissions =
+          MethodChannel('flutter.baseflow.com/permissions/methods');
+      messenger.setMockMethodCallHandler(permissions, (_) async => 1);
+      addTearDown(() => messenger.setMockMethodCallHandler(permissions, null));
+      final camera = CameraPlatform.instance = _Camera('taken.jpg');
+      final taken = await open(tester);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await flush(tester);
+      expect(camera.disposed, [1]);
+      expect(key('shutter'), findsNothing);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await flush(tester);
+      await tapKey(tester, 'shutter');
       expect(taken, ['taken.jpg']);
       expect(camera.disposed, [1, 2]);
     });

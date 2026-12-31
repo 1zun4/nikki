@@ -299,7 +299,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final choice in ['chooseBesides', 'restoreWithoutFiles', 'daily']) {
+  for (final choice in [
+    'chooseBesides',
+    'restoreWithoutFiles',
+    'daily',
+    'switched off',
+  ]) {
+    final isOff = choice == 'switched off';
     testWidgets('photos beside a backup are looked for: $choice',
         (tester) async {
       final folder = Directory.systemTemp.createTempSync('chosen');
@@ -346,13 +352,13 @@ void main() {
         measurements = lists.measurements as MeasurementProvider;
         photos = PhotoProvider(db: db);
         await photos.fetchPhotos();
-        await preferences.setPhotosInBackups(true);
+        await preferences.setPhotosInBackups(!isOff);
         await photos.add(aPhoto(1, 3), path: aPickedPhoto().path);
         daily = DailyBackup(BackupService(preferences));
         await daily.running;
         await daily.chooseFolder();
         if (choice != 'daily') await daily.stop();
-        await photos.deleteAll();
+        if (!isOff) await photos.deleteAll();
       });
       calls.clear();
       final backup =
@@ -393,9 +399,10 @@ void main() {
       final confirm = find.byKey(const ValueKey('confirmDeleteConfirmButton'));
       await tester.tap(find.byKey(const ValueKey('restoreTile')));
       await flush(confirm);
-      expect(find.text(t.restoreKeepsPhotos), findsNothing);
+      expect(find.textContaining(t.restoreKeepsPhotos),
+          isOff ? findsOneWidget : findsNothing);
       await tester.tap(confirm);
-      if (choice != 'daily') {
+      if (choice != 'daily' && !isOff) {
         await flush(find.byKey(ValueKey(choice)));
         expect(find.text(t.besidesHint(count: 1)), findsOneWidget);
         await tester.tap(find.byKey(ValueKey(choice)));
