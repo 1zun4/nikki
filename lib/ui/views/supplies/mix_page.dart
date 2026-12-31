@@ -3,14 +3,20 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/stock_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
+import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
+import 'package:mona/ui/views/supplies/stage_tiles.dart';
 import 'package:mona/ui/views/supplies/vial_contents_card.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
@@ -94,6 +100,7 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
   Widget build(BuildContext context) {
     final supplies = context.watch<SupplyItemProvider>();
     final powder = _powderOf(supplies);
+    final part = StockedPowder(powder);
     final molecule = powder.molecule!;
     final contents = _areComplete
         ? _liquids.fold(
@@ -109,7 +116,8 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
       submitButtonIcon: Symbols.water_drop_rounded,
       submitButtonKey: const ValueKey('mixVial'),
       deleteButtonKey: const ValueKey('deletePowder'),
-      isFormValid: !isSaving && _areComplete,
+      isFormValid:
+          !isSaving && _areComplete && powder.stage == VialStage.powder,
       saveChanges: _mix,
       onDelete: _delete,
       actions: [
@@ -134,7 +142,7 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
               padding: const EdgeInsets.all(16),
               child: LargeValue(
                 label: '${molecule.localizedNameWithEster(powder.ester)}'
-                    ' • ${t.stagePowder}',
+                    ' • ${powder.stage.localizedName}',
                 value: molecule.localizedMass(powder.amount ?? Decimal.zero),
               ),
             ),
@@ -149,7 +157,7 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
           ],
         ),
         for (final (index, (controller, bottleId)) in _liquids.indexed) ...[
-          if (supplies.bottles.isNotEmpty)
+          if (supplies.bottlesToMixWith.isNotEmpty)
             BottleField(
               key: ObjectKey(controller),
               value: bottleId,
@@ -201,6 +209,25 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
             contents: contents,
             title: t.mixedResult,
           ),
+        if (part.localizedDue(context.intlLanguageTag) case final due?)
+          TitledCard(children: [
+            TappableListTile(
+              leading: const Icon(Symbols.event_rounded),
+              title: due,
+            ),
+          ]),
+        if (powder.batchId case final batchId?)
+          TitledCard(children: [BatchTile(id: batchId)]),
+        TitledCard(
+          children: stageTiles(
+            part,
+            (change) => save((store) async {
+              await change(store);
+              return null;
+            }, closes: false),
+          ),
+        ),
+        FilesCard(holder: part.holder, id: part.id),
       ],
     );
   }
@@ -215,7 +242,13 @@ class BottleField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottles = context.watch<SupplyItemProvider>().bottles;
+    final supplies = context.watch<SupplyItemProvider>();
+    final bottles = [
+      for (final (bottle, left) in supplies.bottles)
+        if (bottle.id == value ||
+            supplies.bottlesToMixWith.any((it) => it.id == bottle.id))
+          (bottle, left),
+    ];
     return FormDropdownField<int?>(
       value: bottles.any((it) => it.$1.id == value) ? value : null,
       label: t.bottle,

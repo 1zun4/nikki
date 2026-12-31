@@ -128,7 +128,7 @@ class MedicationIntakeManager {
         ...intake.consumableSupplyItemIds,
       };
       await recordUnexplainedStock(txn, touched);
-      await _putInUse(txn, touched);
+      await openVials(txn, touched, on: takenDateTime.toLocal().toDate);
       await _medicationIntakeProvider.repository.insert(intake, txn: txn);
       await _writeParts(txn, intake, parts);
       await settleStock(txn, touched);
@@ -179,14 +179,6 @@ class MedicationIntakeManager {
         throw ArgumentError.value(id, 'otherVials');
       }
     }
-  }
-
-  Future<void> _putInUse(Transaction txn, Set<int> supplyIds) async {
-    await txn.update(
-      'nikki_vials',
-      {'stage': VialStage.inUse.name},
-      where: "stage = 'reserve' AND supplyItemId IN (${supplyIds.join(',')})",
-    );
   }
 
   List<IntakeSupply> _partsFrom(int intakeId, Map<int, Decimal> vials) => [
@@ -523,7 +515,8 @@ class MedicationIntakeManager {
       };
       final strengths = await _keptStrengths(txn, intake, takenDateTime, parts);
       await recordUnexplainedStock(txn, {...before, ...after});
-      await _putInUse(txn, after.difference(before));
+      await openVials(txn, after.difference(before),
+          on: takenDateTime.toLocal().toDate);
       await _medicationIntakeProvider.repository
           .update(edited, edited.id, txn: txn);
       await _writeParts(

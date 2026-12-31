@@ -94,6 +94,8 @@ void main() {
         'nikki_mixing_liquids',
         'nikki_vial_liquids',
         'nikki_intake_supplies',
+        'nikki_batches',
+        'nikki_files',
         'nikki_symptom_checks',
         'nikki_symptoms',
       ]),
@@ -194,6 +196,15 @@ void main() {
         'startStrength': '40',
       });
       await db.insert('nikki_mixing_liquids', {'id': 8, 'volume': '30'});
+      await db.insert('nikki_batches', {'id': 10, 'name': 'March order'});
+      await db.update('nikki_vials', {'batchId': 10});
+      await db.insert('nikki_files', {
+        'id': 11,
+        'supplyItemId': vial,
+        'name': 'certificate.pdf',
+        'type': 'pdf',
+        'addedOn': '2026-01-21T00:00:00.000Z',
+      });
       await db.insert('nikki_vial_liquids', {
         'id': 9,
         'vialId': vial,
@@ -504,11 +515,13 @@ void main() {
       'scripts/update_test/medication_intakes.sql',
       'scripts/update_test/nikki_skipped_doses.sql',
       'scripts/update_test/nikki_intake_details.sql',
+      'scripts/update_test/nikki_batches.sql',
       'scripts/update_test/nikki_site_groups.sql',
       'scripts/update_test/nikki_vials.sql',
       'scripts/update_test/nikki_mixing_liquids.sql',
       'scripts/update_test/nikki_vial_liquids.sql',
       'scripts/update_test/nikki_intake_supplies.sql',
+      'scripts/update_test/nikki_files.sql',
       'scripts/update_test/nikki_symptom_checks.sql',
       'scripts/update_test/nikki_symptoms.sql',
     ]) {
@@ -528,6 +541,8 @@ void main() {
       'nikki_mixing_liquids',
       'nikki_vial_liquids',
       'nikki_intake_supplies',
+      'nikki_batches',
+      'nikki_files',
       'nikki_symptom_checks',
       'nikki_symptoms',
     ]) {

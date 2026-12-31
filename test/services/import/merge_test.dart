@@ -784,6 +784,42 @@ void main() {
       expect(preferences.logicalDayStart, const TimeOfDay(hour: 5, minute: 30));
     });
 
+    test('a batch comes with its owner and its texts', () async {
+      await initializeDateFormatting('en');
+      final merge = await Merge.prepare(db, 'pt', [
+        const IncomingRow(
+          table: 'nikki_batches',
+          key: 'march',
+          values: {
+            'name': 'March order',
+            'boughtOn': '2026-03-01T00:00:00.000Z',
+          },
+        ),
+      ]);
+      final format = DateFormat.yMMMd('en');
+      expect(merge.rows.single.title(format), 'March order');
+      expect(mergeTableFor('nikki_batches')!.label(), 'Packs');
+
+      await merge.apply({}, preferences);
+
+      final row = (await db.query('nikki_batches')).single;
+      expect(row['name'], 'March order');
+      final again = await Merge.prepare(db, 'pt', [
+        const IncomingRow(
+          table: 'nikki_batches',
+          key: 'march',
+          values: {'name': 'April order', 'boughtOn': null},
+        ),
+      ]);
+      expect(
+        again.rows.single.localizedChange(format).split('\n').toSet(),
+        {
+          'Name: March order → April order',
+          'Bought on: Mar 1, 2026 → None',
+        },
+      );
+    });
+
     test('child of deleted NOT NULL parent follows parent decision', () async {
       const supply = RowLink('supply_items', 'v1');
       final supplyRow = IncomingRow(

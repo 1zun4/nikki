@@ -15,6 +15,7 @@ import 'package:mona/data/model/forecast.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/services/compound_store.dart';
 import 'package:mona/services/db/app_database.dart';
@@ -46,6 +47,7 @@ class PreferencesService extends ChangeNotifier {
   static const _goalWeightKgKey = 'goal_weight_kg';
   static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
+  static const _stockLimitsKey = 'stock_limits';
   static const _forecastPlanKey = 'forecast_plan';
   static const _symptomQuestionKey = 'symptom_question';
 
@@ -84,6 +86,7 @@ class PreferencesService extends ChangeNotifier {
     _goalWeightKgKey,
     _goalStartKgKey,
     _navyFormulaKey,
+    _stockLimitsKey,
     _forecastPlanKey,
     _symptomQuestionKey,
   };
@@ -562,6 +565,16 @@ class PreferencesService extends ChangeNotifier {
   }
 
   /// @agent claude-opus-5-6
+  StockLimits get stockLimits =>
+      StockLimits.parse(_settings.getString(_stockLimitsKey));
+
+  /// @agent claude-opus-5-6
+  Future<void> setStockLimits(StockLimits limits) async {
+    if (limits == stockLimits) return;
+    await _settings.setString(_stockLimitsKey, '$limits');
+    notifyListeners();
+  }
+
   ForecastPlan? get forecastPlan {
     final raw = _settings.getString(_forecastPlanKey);
     return raw == null ? null : ForecastPlan.parse(raw);

@@ -111,7 +111,7 @@ class NotificationService {
   static const _isRepeatingKey = 'isRepeating'; // TODO: remove
 
   String encodePayload({
-    required int scheduleId,
+    required int? scheduleId,
     required DateTime scheduledTime,
     Date? scheduledDate,
     TimeOfDay? slotTime,
@@ -122,7 +122,7 @@ class NotificationService {
     AndroidScheduleMode? androidScheduleMode,
   }) =>
       jsonEncode({
-        _scheduleIdKey: scheduleId,
+        if (scheduleId != null) _scheduleIdKey: scheduleId,
         _scheduledTimeKey: scheduledTime.toIso8601String(),
         if (scheduledDate != null)
           _scheduledDateKey: formatSlotDate(scheduledDate),
@@ -279,7 +279,7 @@ class NotificationService {
 
   Future<void> scheduleNotification({
     required int id,
-    required int scheduleId,
+    required int? scheduleId,
     required String title,
     required String body,
     required DateTime scheduledTime,

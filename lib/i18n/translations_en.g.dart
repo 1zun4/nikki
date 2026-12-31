@@ -2762,6 +2762,131 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Signing out did not work. Try again.'
   String get signOutFailed => 'Signing out did not work. Try again.';
 
+  /// en: 'Take into use'
+  String get takeIntoUse => 'Take into use';
+
+  /// en: 'Open'
+  String get openPart => 'Open';
+
+  /// en: 'Notes today as the day it was opened'
+  String get openPartHint => 'Notes today as the day it was opened';
+
+  /// en: 'Mark as empty'
+  String get markEmpty => 'Mark as empty';
+
+  /// en: 'Sets what is left to zero'
+  String get markEmptyHint => 'Sets what is left to zero';
+
+  /// en: 'Bring back'
+  String get bringBack => 'Bring back';
+
+  /// en: 'Pack'
+  String get batch => 'Pack';
+
+  /// en: 'Packs'
+  String get batches => 'Packs';
+
+  /// en: 'Group as a pack'
+  String get batchSwitch => 'Group as a pack';
+
+  /// en: 'Nikki shows how many are still unopened.'
+  String get batchSwitchHint => 'Nikki shows how many are still unopened.';
+
+  /// en: 'Bought on'
+  String get boughtOn => 'Bought on';
+
+  /// en: 'Unopened'
+  String get unopened => 'Unopened';
+
+  /// en: '{count} of {total}'
+  String unopenedOf({required Object count, required Object total}) =>
+      '${count} of ${total}';
+
+  /// en: '{count} of {total} unopened'
+  String unopenedOfSummary({required Object count, required Object total}) =>
+      '${count} of ${total} unopened';
+
+  /// en: 'In this pack'
+  String get batchContents => 'In this pack';
+
+  /// en: 'Nothing is in this pack any more.'
+  String get batchIsEmpty => 'Nothing is in this pack any more.';
+
+  /// en: 'What is in it stays. Its photos and certificates are deleted.'
+  String get deleteBatchHint =>
+      'What is in it stays. Its photos and certificates are deleted.';
+
+  /// en: 'Photos and certificates'
+  String get photosAndCertificates => 'Photos and certificates';
+
+  /// en: 'They stay on this phone and in your backups.'
+  String get photosAndCertificatesHint =>
+      'They stay on this phone and in your backups.';
+
+  /// en: 'Take a photo'
+  String get takePhoto => 'Take a photo';
+
+  /// en: 'Choose a photo or PDF'
+  String get chooseFile => 'Choose a photo or PDF';
+
+  /// en: 'Not on this phone'
+  String get fileMissing => 'Not on this phone';
+
+  /// en: 'Nikki takes photos and PDF files.'
+  String get fileUnsupported => 'Nikki takes photos and PDF files.';
+
+  /// en: 'This did not work: {error}'
+  String fileFailed({required Object error}) => 'This did not work: ${error}';
+
+  /// en: 'No app on this phone opens this file.'
+  String get noAppForFile => 'No app on this phone opens this file.';
+
+  /// en: 'Nikki can't show this photo.'
+  String get photoUnreadable => 'Nikki can\'t show this photo.';
+
+  /// en: 'Running low'
+  String get lowStock => 'Running low';
+
+  /// en: 'Not enough for the dose on {date}'
+  String runsOutOn({required Object date}) =>
+      'Not enough for the dose on ${date}';
+
+  /// en: 'Expired on'
+  String get expiredOn => 'Expired on';
+
+  /// en: 'Low stock'
+  String get stockLimits => 'Low stock';
+
+  /// en: 'From when Nikki points it out'
+  String get stockLimitsDescription => 'From when Nikki points it out';
+
+  /// en: 'An empty field switches it off.'
+  String get stockLimitsHint => 'An empty field switches it off.';
+
+  /// en: 'Vials'
+  String get limitVials => 'Vials';
+
+  /// en: 'Mixing liquids'
+  String get limitBottles => 'Mixing liquids';
+
+  /// en: 'Tablets, patches, needles and the like'
+  String get limitPieces => 'Tablets, patches, needles and the like';
+
+  /// en: 'Before it runs out, expires or is to be discarded'
+  String get limitDays => 'Before it runs out, expires or is to be discarded';
+
+  /// en: 'From {value} % left'
+  String limitVialsValue({required Object value}) => 'From ${value} % left';
+
+  /// en: 'From {value} mL left'
+  String limitBottlesValue({required Object value}) => 'From ${value} mL left';
+
+  /// en: 'Off'
+  String get limitOff => 'Off';
+
+  /// en: 'Only whole numbers up to {max}'
+  String limitWhole({required Object max}) => 'Only whole numbers up to ${max}';
+
   /// en: 'Groups'
   String get siteGroups => 'Groups';
 
@@ -4185,6 +4310,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: '${count} days could not be read and stay as they were',
       );
 
+  /// en: '(one) {From {count} piece left} (other) {From {count} pieces left}'
+  String limitPiecesValue({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'From ${count} piece left',
+        other: 'From ${count} pieces left',
+      );
+
+  /// en: '(one) {{count} day before, on Home and as a reminder} (other) {{count} days before, on Home and as a reminder}'
+  String limitDaysValue({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} day before, on Home and as a reminder',
+        other: '${count} days before, on Home and as a reminder',
+      );
+
   /// en: '(one) {{count} dose} (other) {{count} doses}'
   String siteUses({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -5322,6 +5463,56 @@ extension on Translations {
           'keepAppData' => 'Keep data',
           'deleteAppData' => 'Delete data',
           'signOutFailed' => 'Signing out did not work. Try again.',
+          'takeIntoUse' => 'Take into use',
+          'openPart' => 'Open',
+          'openPartHint' => 'Notes today as the day it was opened',
+          'markEmpty' => 'Mark as empty',
+          'markEmptyHint' => 'Sets what is left to zero',
+          'bringBack' => 'Bring back',
+          'batch' => 'Pack',
+          'batches' => 'Packs',
+          'batchSwitch' => 'Group as a pack',
+          'batchSwitchHint' => 'Nikki shows how many are still unopened.',
+          'boughtOn' => 'Bought on',
+          'unopened' => 'Unopened',
+          'unopenedOf' => ({required Object count, required Object total}) =>
+              '${count} of ${total}',
+          'unopenedOfSummary' => (
+                  {required Object count, required Object total}) =>
+              '${count} of ${total} unopened',
+          'batchContents' => 'In this pack',
+          'batchIsEmpty' => 'Nothing is in this pack any more.',
+          'deleteBatchHint' =>
+            'What is in it stays. Its photos and certificates are deleted.',
+          'photosAndCertificates' => 'Photos and certificates',
+          'photosAndCertificatesHint' =>
+            'They stay on this phone and in your backups.',
+          'takePhoto' => 'Take a photo',
+          'chooseFile' => 'Choose a photo or PDF',
+          'fileMissing' => 'Not on this phone',
+          'fileUnsupported' => 'Nikki takes photos and PDF files.',
+          'fileFailed' => ({required Object error}) =>
+              'This did not work: ${error}',
+          'noAppForFile' => 'No app on this phone opens this file.',
+          'photoUnreadable' => 'Nikki can\'t show this photo.',
+          'lowStock' => 'Running low',
+          'runsOutOn' => ({required Object date}) =>
+              'Not enough for the dose on ${date}',
+          'expiredOn' => 'Expired on',
+          'stockLimits' => 'Low stock',
+          'stockLimitsDescription' => 'From when Nikki points it out',
+          'stockLimitsHint' => 'An empty field switches it off.',
+          'limitVials' => 'Vials',
+          'limitBottles' => 'Mixing liquids',
+          'limitPieces' => 'Tablets, patches, needles and the like',
+          'limitDays' => 'Before it runs out, expires or is to be discarded',
+          'limitVialsValue' => ({required Object value}) =>
+              'From ${value} % left',
+          'limitBottlesValue' => ({required Object value}) =>
+              'From ${value} mL left',
+          'limitOff' => 'Off',
+          'limitWhole' => ({required Object max}) =>
+              'Only whole numbers up to ${max}',
           'siteGroups' => 'Groups',
           'newSiteGroup' => 'New group',
           'editSiteGroup' => 'Edit group',
@@ -5500,6 +5691,9 @@ extension on Translations {
           'healthBloodPressureDescription' =>
             'Both values, the average of each day',
           'healthStepsDescription' => 'The sum of each day',
+          _ => null,
+        } ??
+        switch (path) {
           'healthActiveEnergyDescription' =>
             'What Health Connect counts as burned by moving',
           'healthWeightDescription' => 'The average of each day',
@@ -5552,9 +5746,6 @@ extension on Translations {
           'beganEarlierHint' => 'Before the first day you chose',
           'symptomImpact' => 'How much did it get in the way?',
           'impactNoticed' => 'Noticed it',
-          _ => null,
-        } ??
-        switch (path) {
           'impactGotInTheWay' => 'Got in the way',
           'impactStoppedTheDay' => 'Stopped the day',
           'suspectedCompound' => 'Which one do you suspect?',
@@ -6030,6 +6221,18 @@ extension on Translations {
                 count,
                 one: '${count} day could not be read and stays as it was',
                 other: '${count} days could not be read and stay as they were',
+              ),
+          'limitPiecesValue' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'From ${count} piece left',
+                other: 'From ${count} pieces left',
+              ),
+          'limitDaysValue' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} day before, on Home and as a reminder',
+                other: '${count} days before, on Home and as a reminder',
               ),
           'siteUses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

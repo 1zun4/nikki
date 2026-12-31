@@ -7,15 +7,18 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/slots_builder.dart';
+import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -30,6 +33,7 @@ import 'package:mona/ui/views/home/daily_backup_notice.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/overdue_doses_page.dart';
 import 'package:mona/ui/views/home/split_by_day.dart';
+import 'package:mona/ui/views/home/stock_notices_card.dart';
 import 'package:mona/ui/views/home/symptom_question.dart';
 import 'package:mona/ui/views/home/week_card.dart';
 import 'package:mona/ui/views/symptoms/symptoms_page.dart';
@@ -61,8 +65,19 @@ class HomePage extends StatelessWidget {
           )
         : null;
 
+    final limits = preferences.stockLimits;
+    final notices = context.watchOrNull<SupplyItemProvider>() == null
+        ? const <StockNotice>[]
+        : [
+            for (final notice in context.supplyNotices())
+              if (notice.part.stage == VialStage.inUse &&
+                  notice.isUrgent(limits))
+                notice,
+          ];
+
     final cards = <Widget>[
       if (daily.hasFailed) const DailyBackupNotice(),
+      if (notices.isNotEmpty) StockNoticesCard(notices, limits: limits),
       if (question case (:final firstDay, :final lastDay))
         SymptomQuestion(firstDay: firstDay, lastDay: lastDay),
     ];

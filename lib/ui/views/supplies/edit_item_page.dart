@@ -13,6 +13,7 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
@@ -24,6 +25,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
@@ -402,7 +404,8 @@ class _EditItemPageState extends State<EditItemPage> {
 
     if (confirmed == true) {
       if (!mounted) return;
-      _supplyItemProvider.deleteItem(widget.item);
+      await _supplyItemProvider.deleteItem(widget.item);
+      if (!mounted) return;
       Navigator.of(context).pop();
     }
   }
@@ -544,6 +547,8 @@ class _EditItemPageState extends State<EditItemPage> {
           value: _dosingBasis,
           onChanged: _onDosingBasisChanged,
         ),
+        if (!_isVial)
+          FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
       ],
     );
   }

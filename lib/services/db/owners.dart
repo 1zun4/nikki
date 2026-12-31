@@ -11,12 +11,18 @@ const _tables = [
   'nikki_site_groups',
   'nikki_vials',
   'nikki_mixing_liquids',
+  'nikki_batches',
   'nikki_symptom_checks',
   'nikki_symptoms',
   'nikki_meals',
 ];
 
-const _shared = {'supply_items', 'nikki_vials', 'nikki_mixing_liquids'};
+const _shared = {
+  'supply_items',
+  'nikki_vials',
+  'nikki_mixing_liquids',
+  'nikki_batches',
+};
 
 /// @agent claude-opus-5-6
 String visibleRows(String table, {int? person}) {

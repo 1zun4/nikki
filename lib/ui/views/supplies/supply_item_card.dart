@@ -11,19 +11,18 @@ import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
-import 'package:mona/ui/views/supplies/edit_consumable_item_page.dart'
-    as consumable;
-import 'package:mona/ui/views/supplies/edit_item_page.dart' as medication;
+import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:mona/ui/views/supplies/vial_drawing.dart';
-import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 class SupplyItemCard extends StatelessWidget {
   final SupplyItem item;
   final String? stage;
+  final Widget? notice;
 
-  const SupplyItemCard({super.key, required this.item, this.stage});
+  const SupplyItemCard(
+      {super.key, required this.item, this.stage, this.notice});
 
   @override
   Widget build(BuildContext context) {
@@ -38,20 +37,10 @@ class SupplyItemCard extends StatelessWidget {
       title: item.name,
       stage: stage,
       summary: context.watch<SupplyItemProvider>().localizedSummaryOf(item),
-      page: _page,
+      notice: notice,
+      page: item.page,
     );
   }
-
-  WidgetBuilder? get _page => switch (item) {
-        MedicationSupplyItem(
-          administrationRoute: AdministrationRoute.injection,
-          :final id
-        ) =>
-          (_) => VialPage(id: id),
-        final MedicationSupplyItem m => (_) => medication.EditItemPage(item: m),
-        final ConsumableSupplyItem g => (_) => consumable.EditItemPage(item: g),
-        _ => null,
-      };
 
   Widget _buildHeroIcon(BuildContext context) {
     const size = 100.0;
@@ -83,6 +72,7 @@ class SupplyCard extends StatelessWidget {
   final String title;
   final String? stage;
   final String summary;
+  final Widget? notice;
   final WidgetBuilder? page;
 
   const SupplyCard({
@@ -92,6 +82,7 @@ class SupplyCard extends StatelessWidget {
     required this.title,
     this.stage,
     required this.summary,
+    this.notice,
     required this.page,
   });
 
@@ -130,6 +121,7 @@ class SupplyCard extends StatelessWidget {
                   if (stage case final stage?)
                     Text(stage, style: Theme.of(context).textTheme.labelLarge),
                   Text(summary, style: Theme.of(context).textTheme.bodyMedium),
+                  if (notice case final notice?) notice,
                 ],
               ),
             ),

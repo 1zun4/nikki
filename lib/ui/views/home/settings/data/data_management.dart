@@ -48,9 +48,13 @@ class _DataManagementState extends State<DataManagement> {
     );
   }
 
+  bool _isBackingUp = false;
+
   Future<void> _exportMeasurementsCsv() => exportMeasurementsCsv(context);
 
   Future<void> _backUp() async {
+    if (_isBackingUp) return;
+    _isBackingUp = true;
     try {
       final box = context.findRenderObject() as RenderBox?;
       final origin =
@@ -60,6 +64,8 @@ class _DataManagementState extends State<DataManagement> {
       }
     } catch (e) {
       _say(t.exportFailed(error: e));
+    } finally {
+      _isBackingUp = false;
     }
   }
 

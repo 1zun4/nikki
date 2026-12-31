@@ -47,6 +47,8 @@ class Vial {
   final String? lot;
   final String? pharmacy;
   final SyringeSize? syringe;
+  final int? batchId;
+  final Date? discardOn;
 
   const Vial({
     required this.id,
@@ -67,6 +69,8 @@ class Vial {
     this.lot,
     this.pharmacy,
     this.syringe,
+    this.batchId,
+    this.discardOn,
   });
 
   factory Vial.fromMap(Map<String, Object?> map) => Vial(
@@ -106,6 +110,8 @@ class Vial {
           final String raw => SyringeSize.values.byName(raw),
           _ => null,
         },
+        batchId: map['batchId'] as int?,
+        discardOn: (map['discardOn'] as String?)?.toDate,
       );
 
   Map<String, Object?> toMap() => {
@@ -130,6 +136,8 @@ class Vial {
         'lot': lot,
         'pharmacy': pharmacy,
         'syringe': syringe?.name,
+        'batchId': batchId,
+        'discardOn': discardOn?.toString(),
       };
 
   Vial withColumns(Map<String, Object?> columns) =>
@@ -160,6 +168,9 @@ class MixingLiquid {
   final String? lot;
   final Date? openedOn;
   final Date? discardOn;
+  final Date? expiresOn;
+  final int? batchId;
+  final VialStage stage;
 
   const MixingLiquid({
     required this.id,
@@ -168,6 +179,9 @@ class MixingLiquid {
     this.lot,
     this.openedOn,
     this.discardOn,
+    this.expiresOn,
+    this.batchId,
+    this.stage = VialStage.inUse,
   });
 
   factory MixingLiquid.fromMap(Map<String, Object?> map) => MixingLiquid(
@@ -177,6 +191,9 @@ class MixingLiquid {
         lot: map['lot'] as String?,
         openedOn: (map['openedOn'] as String?)?.toDate,
         discardOn: (map['discardOn'] as String?)?.toDate,
+        expiresOn: (map['expiresOn'] as String?)?.toDate,
+        batchId: map['batchId'] as int?,
+        stage: VialStage.values.byName(map['stage'] as String),
       );
 
   Map<String, Object?> toMap() => {
@@ -186,7 +203,13 @@ class MixingLiquid {
         'lot': lot,
         'openedOn': openedOn?.toString(),
         'discardOn': discardOn?.toString(),
+        'expiresOn': expiresOn?.toString(),
+        'batchId': batchId,
+        'stage': stage.name,
       };
+
+  MixingLiquid withColumns(Map<String, Object?> columns) =>
+      MixingLiquid.fromMap({...toMap(), ...columns});
 }
 
 /// @agent claude-opus-5-6

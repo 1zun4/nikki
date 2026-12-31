@@ -5,6 +5,9 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/stock_limits.dart';
+import 'package:mona/data/model/stocked.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
@@ -20,8 +23,12 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
+import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
+import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
+import 'package:mona/ui/views/supplies/stage_tiles.dart';
+import 'package:mona/ui/views/supplies/stock_notice_lines.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/views/supplies/vial_drawing.dart';
@@ -51,12 +58,6 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
   void _open(Widget page) => Navigator.of(context).push(
         MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => page),
       );
-
-  Future<void> _setStage(VialStage stage) => save((store) async {
-        final vial = (await store.history(widget.id))!.startedVial;
-        await store.saveVial(vial.withColumns({'stage': stage.name}));
-        return null;
-      }, closes: false);
 
   Future<void> _answer(VialStep step, {required bool keepsDraw}) async {
     final intakes = context.read<MedicationIntakeProvider>();
@@ -111,7 +112,8 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
       }
       return const Scaffold();
     }
-    final stage = supplies.stageOf(item);
+    final part = supplies.partOf(FileHolder.supplyItem, item.id)!;
+    final stage = part.stage;
     final vial = history.vial;
     return Scaffold(
       appBar: AppBar(
@@ -132,8 +134,9 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _contents(context, history, stage),
+              _notice(context, part),
               _questions(context, history),
-              _actions(history, stage),
+              _actions(history, part),
               if (vial != null && vial.parts.isNotEmpty)
                 TitledCard(
                   title: t.blendParts,
@@ -149,7 +152,10 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                       ),
                   ],
                 ),
+              if (vial?.batchId case final batchId?)
+                TitledCard(children: [BatchTile(id: batchId)]),
               _details(context, history),
+              FilesCard(holder: part.holder, id: part.id),
               CollapsibleFactsCard(facts: _factsOf(context, history)),
               _history(context, history),
               const SizedBox(height: 32),
@@ -237,6 +243,27 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
     );
   }
 
+  Widget _notice(BuildContext context, Stocked part) {
+    context.watchOrNull<MedicationIntakeProvider>();
+    final limits = context.readOrNull<PreferencesService>()?.stockLimits ??
+        const StockLimits();
+    final notice =
+        context.supplyNotices().firstWhereOrNull((it) => it.part == part);
+    if (notice == null) return const SizedBox.shrink();
+    return TitledCard(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: StockNoticeLines(
+            notice,
+            limits: limits,
+            showsLaterRunOut: true,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _questions(BuildContext context, VialHistory history) {
     final molecule = history.item.molecule;
     final steps = history.dosesWithOtherStrength;
@@ -309,7 +336,8 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
     );
   }
 
-  Widget _actions(VialHistory history, VialStage stage) {
+  Widget _actions(VialHistory history, Stocked part) {
+    final stage = part.stage;
     final isUsable = stage == VialStage.inUse || stage == VialStage.reserve;
     return TitledCard(
       children: [
@@ -329,29 +357,13 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
             subtitle: t.adjustVialHint,
             onTap: () => _open(AdjustVialPage(item: history.item)),
           ),
-        if (stage == VialStage.inUse)
-          TappableListTile(
-            key: const ValueKey('putInReserve'),
-            leading: const Icon(Symbols.inventory_2_rounded),
-            title: t.putInReserve,
-            subtitle: t.vialReserveHint,
-            onTap: () => _setStage(VialStage.reserve),
-          ),
-        if (stage == VialStage.reserve || stage == VialStage.discarded)
-          TappableListTile(
-            key: const ValueKey('putInUse'),
-            leading: const Icon(Symbols.play_arrow_rounded),
-            title: t.putInUse,
-            onTap: () => _setStage(VialStage.inUse),
-          ),
-        if (stage != VialStage.discarded)
-          TappableListTile(
-            key: const ValueKey('discardVial'),
-            leading: const Icon(Symbols.block_rounded),
-            title: t.discardVial,
-            subtitle: t.discardVialHint,
-            onTap: () => _setStage(VialStage.discarded),
-          ),
+        ...stageTiles(
+          part,
+          (change) => save((store) async {
+            await change(store);
+            return null;
+          }, closes: false),
+        ),
       ],
     );
   }
@@ -370,6 +382,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
           ),
           (t.openedOn, vial?.openedOn?.format(format)),
           (t.expiresOn, vial?.expiresOn?.format(format)),
+          (t.discardOn, vial?.discardOn?.format(format)),
           (t.brand, vial?.brand),
           (t.lotNumber, vial?.lot),
           (t.pharmacy, vial?.pharmacy),
