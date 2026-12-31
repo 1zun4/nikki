@@ -33,6 +33,144 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "gnrh_agonists_bone_youth",
+      "compounds": [
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review of 51 studies found that bone density fell in trans teenagers during treatment with GnRH agonists, the group triptorelin belongs to, especially in those assigned male at birth.",
+        "de": "Eine Übersicht über 51 Studien fand, dass bei trans Jugendlichen die Knochendichte während der Behandlung mit GnRH-Agonisten sank, zu denen Triptorelin gehört, vor allem bei denen, die bei der Geburt männlich zugeordnet wurden."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "40438403",
+          "doi": "10.3389/fendo.2025.1555186",
+          "quote": "Eligible studies included adolescents under 18 with gender dysphoria or incongruence treated with GnRHa […] Of the 51 studies, 22 were rated as moderate to high-quality evidence. […] bone mineral density declined during treatment, particularly in AMAB individuals.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Triptodur (USA)",
+          "setId": "f41380e7-b830-432d-a5f5-a872932f107e",
+          "quote": "Triptorelin is a GnRH agonist.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "triptorelin_warnings",
+      "compounds": [
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For triptorelin and similar medicines, the US label names reports of mood swings such as crying, anger and aggression, of seizures, of severe skin reactions, and in children of raised pressure in the skull with headache and blurred vision.",
+        "de": "Für Triptorelin und ähnliche Mittel nennt die US-Fachinformation Berichte über Stimmungsschwankungen wie Weinen, Wut und Aggression, über Krampfanfälle, schwere Hautreaktionen und bei Kindern über erhöhten Druck im Schädel mit Kopfschmerzen und verschwommener Sicht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Triptodur (USA)",
+          "setId": "f41380e7-b830-432d-a5f5-a872932f107e",
+          "quote": "Post-marketing reports with this class of drugs include symptoms of emotional lability, such as crying, irritability, impatience, anger, and aggression. […] Post-marketing reports of convulsions have been observed in patients receiving GnRH agonists, including triptorelin. […] Severe cutaneous adverse reactions (SCARs) have been reported in patients receiving GnRH agonists, including triptorelin products […] Pseudotumor cerebri (idiopathic intracranial hypertension) has been reported in pediatric patients receiving GnRH agonists, including triptorelin. Monitor patients for signs and symptoms of pseudotumor cerebri, including headache, papilledema, blurred vision",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "triptorelin_contraindications",
+      "compounds": [
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label rules triptorelin out with an allergy to it, to another ingredient or to similar medicines (GnRH agonists), and in pregnancy, as it may harm the fetus.",
+        "de": "Die US-Fachinformation schließt Triptorelin aus bei Allergie dagegen, gegen einen anderen Bestandteil oder gegen ähnliche Mittel (GnRH-Agonisten) und in der Schwangerschaft, da es dem Fötus schaden kann."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Triptodur (USA)",
+          "setId": "f41380e7-b830-432d-a5f5-a872932f107e",
+          "quote": "TRIPTODUR is contraindicated in individuals with a known hypersensitivity to triptorelin, any other component of the product, or other GnRH agonists or GnRH […] Pregnancy: TRIPTODUR may cause fetal harm",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "triptorelin_depot_dose",
+      "compounds": [
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For advanced prostate cancer, the US label of Trelstar names 3.75 mg of triptorelin every 4 weeks, 11.25 mg every 12 weeks or 22.5 mg every 24 weeks, injected into a buttock muscle.",
+        "de": "Für fortgeschrittenen Prostatakrebs nennt die US-Fachinformation von Trelstar 3,75 mg Triptorelin alle 4 Wochen, 11,25 mg alle 12 Wochen oder 22,5 mg alle 24 Wochen, gespritzt in einen Gesäßmuskel."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trelstar (USA)",
+          "setId": "b1b84d62-a369-a4b7-5c41-dd1f553a18f3",
+          "quote": "TRELSTAR is administered as a single intramuscular injection in either buttock. […] 3.75 mg every 4 weeks. ( 2.1 ) 11.25 mg every 12 weeks. ( 2.1 ) 22.5 mg every 24 weeks.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "triptorelin_first_rise",
+      "compounds": [
+        "triptorelin",
+        "decapeptyl"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In men with prostate cancer, triptorelin first raised testosterone in the first week; by the end of the second week it was back at the starting level or below. With 3.75 mg, it had fallen to 50 ng/dL or less by day 29 in 91.2% of the men, and by day 57 in 97.7%.",
+        "de": "Bei Männern mit Prostatakrebs erhöhte Triptorelin das Testosteron in der ersten Woche zunächst; am Ende der zweiten Woche lag es wieder beim Ausgangswert oder darunter. Mit 3,75 mg war es auf höchstens 50 ng/dL gefallen, an Tag 29 bei 91,2 % der Männer und an Tag 57 bei 97,7 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trelstar (USA)",
+          "setId": "b1b84d62-a369-a4b7-5c41-dd1f553a18f3",
+          "quote": "Mean testosterone levels increased above baseline during the first week following the initial injection, declining thereafter to baseline levels or below by the end of the second week of treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trelstar (USA)",
+          "setId": "b1b84d62-a369-a4b7-5c41-dd1f553a18f3",
+          "quote": "Castration levels of serum testosterone (≤ 1.735 nmol/L; equivalent to 50 ng/dL) in patients treated with TRELSTAR 3.75 mg were achieved at Day 29 in 125 of 137 (91.2%) patients and at Day 57 in 97.7% of patients.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

@@ -53,6 +53,90 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dutasteride_whole",
+      "compounds": [
+        "dutasteride"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Swallowing dutasteride whole",
+        "de": "Dutasterid ganz schlucken"
+      },
+      "text": {
+        "en": "The US label has dutasteride capsules swallowed whole, with or without food, because the contents can irritate the mouth and throat.",
+        "de": "Laut US-Fachinformation werden Dutasterid-Kapseln ganz geschluckt, mit oder ohne Essen, weil der Inhalt Mund und Rachen reizen kann."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Dutasteride (USA)",
+          "setId": "b32611f3-50ec-45bb-a671-ea10cec7829d",
+          "quote": "The capsules should be swallowed whole and not chewed or opened, as contact with the capsule contents may result in irritation of the oropharyngeal mucosa. Dutasteride capsules may be administered with or without food.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dutasteride_pregnancy",
+      "compounds": [
+        "dutasteride"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules dutasteride out in pregnancy, as it may harm a male fetus. It passes through the skin, so pregnant women should not handle the capsules. It is also ruled out after a serious allergic reaction to it or a similar medicine.",
+        "de": "Die US-Fachinformation schließt Dutasterid in der Schwangerschaft aus, da es einem männlichen Fötus schaden kann. Es geht durch die Haut, daher sollen Schwangere die Kapseln nicht anfassen. Ausgeschlossen ist es auch nach einer schweren allergischen Reaktion darauf oder auf ein ähnliches Mittel."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Dutasteride (USA)",
+          "setId": "b32611f3-50ec-45bb-a671-ea10cec7829d",
+          "quote": "Dutasteride use is contraindicated in women who are pregnant. […] Patients with previously demonstrated clinically significant hypersensitivity (e.g., serious skin reactions, angioedema) to dutasteride or other 5 alpha-reductase inhibitors",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Dutasteride (USA)",
+          "setId": "b32611f3-50ec-45bb-a671-ea10cec7829d",
+          "quote": "Dutasteride capsules should not be handled by women who are pregnant or may be pregnant. Dutasteride can be absorbed through the skin and could result in unintended fetal exposure and potential risk to a male fetus.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "dutasteride_blood_donation",
+      "compounds": [
+        "dutasteride"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules out giving blood until at least 6 months after the last dose of dutasteride, so that no pregnant person receives it with donated blood.",
+        "de": "Die US-Fachinformation schließt Blutspenden bis mindestens 6 Monate nach der letzten Dosis Dutasterid aus, damit keine schwangere Person es mit einer Blutspende bekommt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Dutasteride (USA)",
+          "setId": "b32611f3-50ec-45bb-a671-ea10cec7829d",
+          "quote": "Men being treated with dutasteride should not donate blood until at least 6 months have passed following their last dose. The purpose of this deferred period is to prevent administration of dutasteride to a pregnant female transfusion recipient.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }
