@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' show pow;
 import 'dart:ui' show ImageByteFormat;
 
 import 'package:clock/clock.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/controllers/compound_curves.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -444,6 +446,46 @@ void main() {
 
       expect(find.text('Tirzepatide (Oral)'), findsOneWidget);
       expect(find.text('BPC-157'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a range is drawn as a band between both half-lives',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await fill(tester);
+      await tester
+          .pumpWidget(wrap(CompoundCurvePage(curveKey: _keyOf(_tirzepatide))));
+      await flush(tester);
+
+      final chart = chartOf(tester);
+      final [low, high, _, _] = chart.lineBarsData;
+      expect(low.spots.last.y, closeTo(5 * pow(0.5, 6 / 5), 1e-9));
+      expect(high.spots.last.y, closeTo(2.5, 1e-9));
+      expect([
+        for (final band in chart.betweenBarsData) (band.fromIndex, band.toIndex)
+      ], [
+        (0, 1),
+        (2, 3)
+      ]);
+    });
+  });
+
+  testWidgets('a curve is drawn in the unit of its numbers', (tester) async {
+    sized(tester);
+    await run(() async {
+      await fill(tester);
+      await tester.runAsync(() async {
+        await preferences.setHalfLife(_bpc, mg('24'));
+        await preferences.setCompoundDisplayUnit(_bpc, DoseUnit.ug);
+      });
+      await tester.pumpWidget(wrap(CompoundCurvePage(curveKey: _keyOf(_bpc))));
+      await flush(tester);
+
+      expect(find.text('Left (µg)'), findsOneWidget);
+      expect(find.text('125\u00A0µg'), findsOneWidget);
+      expect(
+          chartOf(tester).lineBarsData.first.spots.last.y, closeTo(125, 1e-9));
     });
   });
 
