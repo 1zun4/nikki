@@ -53,10 +53,8 @@ extension on PatrolIntegrationTester {
   }
 
   Future<void> goHome() async {
-    await tester.pageBack();
-    await pumpAndSettle();
-    await tester.pageBack();
-    await pumpAndSettle();
+    await goBack();
+    await goBack();
     await this(Symbols.settings_rounded).waitUntilVisible();
   }
 
@@ -152,8 +150,7 @@ void main() {
     await $(find.textContaining('Paused since')).waitUntilVisible();
     await $('Travel').scrollTo();
     await waitForReminders(any: false);
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
     await $(find.textContaining('Paused since')).waitUntilVisible();
     await $.goHome();
     expect($(IntakeTile), findsNothing);
@@ -162,8 +159,7 @@ void main() {
     await $(ListTile).containing('Five on').tap();
     await $.tapKey('regimen_resume');
     await $(const ValueKey('confirmChange')).tap();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
     await $.goHome();
     await $.tileOf('Five on', '2 mg').waitUntilVisible();
     await waitForReminders(any: true);

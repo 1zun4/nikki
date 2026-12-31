@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -172,7 +175,7 @@ void main() {
   testWidgets('skip on Home with a reason, undo it, take it', (tester) async {
     await atNoon(() async {
       await store(tester, [schedule(startDate: _june(3))]);
-      await tester.pumpWidget(wrap(const HomePage()));
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
       await flushDb(tester);
 
       await tapKey(tester, 'skip_1_8_0');
@@ -275,8 +278,8 @@ void main() {
       await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
       await flushDb(tester);
 
-      expect(find.text('Taken: 0 • Skipped: 1 • Missed: 22'), findsOneWidget);
-      expect(find.text('Taken: 0 • Skipped: 1 • Missed: 26'), findsOneWidget);
+      expect(find.text('Taken: 0\nSkipped: 1\nMissed: 22'), findsOneWidget);
+      expect(find.text('Taken: 0\nSkipped: 1\nMissed: 26'), findsOneWidget);
       expect(find.text('0 %'), findsNWidgets(2));
 
       await tapKey(tester, 'scheduleCalendar');
@@ -291,7 +294,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Taken • 100 mg'), findsOneWidget);
-      expect(find.text('Taken: 1 • Skipped: 0 • Missed: 26'), findsOneWidget);
+      expect(find.text('Taken: 1\nSkipped: 0\nMissed: 26'), findsOneWidget);
       expect(find.text('3 %'), findsOneWidget);
       expect(
         intakes.takenIntakes.single.takenDateTime,
@@ -342,8 +345,11 @@ void main() {
       );
       await tapKey(tester, 'day_8_3');
       expect(find.byType(DoseTile), findsOneWidget);
-      await tapKey(tester, 'day_8_10');
+      await tapKey(tester, 'day_8_31');
+      expect(find.byType(DoseTile), findsOneWidget);
+      await tapKey(tester, 'day_8_30');
       expect(find.byType(DoseTile), findsNothing);
+      expect(find.text('No doses'), findsOneWidget);
     });
   });
 
@@ -435,7 +441,7 @@ void main() {
     });
   });
 
-  group('review 11a', () {
+  group('answers and days', () {
     Future<void> at412(WidgetTester tester) async {
       tester.view.physicalSize = const Size(412, 1600);
       tester.view.devicePixelRatio = 1;
@@ -535,6 +541,65 @@ void main() {
         await flushDb(tester);
         expect(find.text('Undo'), findsOneWidget);
       });
+    });
+  });
+
+  testWidgets('no word breaks in the middle, German, twice the text size',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    LocaleSettings.setLocaleRawSync('de');
+    await tester.runAsync(() async {
+      final fonts = '${Platform.environment['FLUTTER_ROOT']}'
+          '/bin/cache/artifacts/material_fonts';
+      final loader = FontLoader('Roboto');
+      for (final weight in ['Regular', 'Medium', 'Bold']) {
+        final bytes = await File('$fonts/Roboto-$weight.ttf').readAsBytes();
+        loader.addFont(Future.value(ByteData.sublistView(bytes)));
+      }
+      await loader.load();
+    });
+
+    List<String> brokenWords() => [
+          for (final text
+              in tester.allRenderObjects.whereType<RenderParagraph>())
+            for (final word
+                in RegExp(r'[^\s-]+').allMatches(text.text.toPlainText()))
+              if (text
+                      .getBoxesForSelection(TextSelection(
+                        baseOffset: word.start,
+                        extentOffset: word.end,
+                      ))
+                      .map((box) => box.top.round())
+                      .toSet()
+                      .length >
+                  1)
+                word[0]!,
+        ];
+
+    await atNoon(() async {
+      final daily = schedule(
+        name: 'Plan 1',
+        startDate: Date(year: 2026, month: 5, day: 20),
+      );
+      await store(tester, [daily]);
+      for (final page in <Widget>[
+        const Scaffold(body: HomePage()),
+        const OverdueDosesPage(),
+        const SchedulePage(scheduleId: 1),
+        const DoseCalendarPage(),
+        TakeMedicationPage(daily,
+            scheduledDate: _june(3), scheduledTime: _eight),
+      ]) {
+        for (final width in [320.0, 412.0]) {
+          tester.view.physicalSize = Size(width, 4000);
+          await tester.pumpWidget(wrap(page, textScale: 2));
+          await tester.pumpAndSettle();
+          expect(brokenWords().toSet().difference({'Wednesday,'}), isEmpty,
+              reason: '$page $width');
+          await tester.pumpWidget(const SizedBox());
+        }
+      }
     });
   });
 }

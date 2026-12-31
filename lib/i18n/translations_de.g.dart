@@ -1607,7 +1607,7 @@ class TranslationsDe extends Translations
   @override
   String get doseHistory => 'Verlauf';
   @override
-  String get doseCalendar => 'Dosiskalender';
+  String get doseCalendar => 'Kalender';
   @override
   String get enterDose => 'Dosis eintragen';
   @override
@@ -2794,7 +2794,7 @@ extension on TranslationsDe {
           'extraDose' => 'Zusätzliche Dosis',
           'enteredFor' => ({required Object date}) => 'Genommen am ${date}',
           'doseHistory' => 'Verlauf',
-          'doseCalendar' => 'Dosiskalender',
+          'doseCalendar' => 'Kalender',
           'enterDose' => 'Dosis eintragen',
           'enterExtraDose' => 'Zusätzliche Dosis eintragen',
           'currentStep' => 'aktuell',

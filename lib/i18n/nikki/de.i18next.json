@@ -445,7 +445,7 @@
   "extraDose": "Zusätzliche Dosis",
   "enteredFor": "Genommen am {{date}}",
   "doseHistory": "Verlauf",
-  "doseCalendar": "Dosiskalender",
+  "doseCalendar": "Kalender",
   "enterDose": "Dosis eintragen",
   "enterExtraDose": "Zusätzliche Dosis eintragen",
   "currentStep": "aktuell",

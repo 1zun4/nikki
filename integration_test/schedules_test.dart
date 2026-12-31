@@ -149,7 +149,7 @@ Future<void> _fillMainInfoAndNext(
   await $(DropdownButtonFormField<AdministrationRoute>).tap();
   await $(_routeOral).tap();
 
-  await $(_newScheduleAmount).enterText(dose);
+  await $(_newScheduleAmount).scrollTo().enterText(dose);
 
   await $(_newScheduleNext).tap();
 }

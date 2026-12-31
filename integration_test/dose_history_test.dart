@@ -65,8 +65,7 @@ void main() {
     await $('1 dose left').waitUntilVisible();
     await $.tapKey('overdueMissed');
     await $('Nothing is overdue.').waitUntilVisible();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
     expect($('Overdue'), findsNothing);
 
     await $.tapKey('openCalendar');
@@ -80,13 +79,12 @@ void main() {
     await $(DoseTile)
         .containing(find.textContaining('Taken'))
         .waitUntilExists();
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
 
     await $.openSchedules();
     await $(ListTile).containing('Morning C').tap();
     await $('66 %').waitUntilVisible();
-    expect($('Taken: 2 • Skipped: 1 • Missed: 0'), findsNWidgets(2));
+    expect($('Taken: 2\nSkipped: 1\nMissed: 0'), findsNWidgets(2));
 
     await $.tapKey('logExtraDose');
     await $.tapKey('extraDoseCounts');

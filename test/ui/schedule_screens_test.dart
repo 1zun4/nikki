@@ -528,7 +528,7 @@ void main() {
     expect(find.text('June 5 - in 4 days'), findsOneWidget);
   });
 
-  group('review 9a', () {
+  group('changes and steps', () {
     Date june(int day) => Date(year: 2026, month: 6, day: day);
 
     testWidgets('a new titration step does not carry the own amounts along',
@@ -736,24 +736,6 @@ void main() {
           .dose;
       expect('$own ${saved.molecule.massUnit}', isNot('0.5 IU'));
     });
-  });
-
-  testWidgets('a missed dose names its day across the days off',
-      (tester) async {
-    await store(
-      tester,
-      schedule(
-          BlocksSchedule(blocks: [
-            on([5], [at(8)]),
-          ]),
-          startDate: Date(year: 2026, month: 5, day: 29)),
-    );
-    await withClock(Clock.fixed(now), () async {
-      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
-      await tester.pump();
-    });
-    expect(find.text('8:00 AM - 3 days ago'), findsOneWidget);
-    expect(find.text('June 5 - in 4 days'), findsOneWidget);
   });
 
   testWidgets('every form fits a small phone, German, with large text',

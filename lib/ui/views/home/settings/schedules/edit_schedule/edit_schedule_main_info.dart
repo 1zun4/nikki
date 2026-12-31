@@ -268,10 +268,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       title: t.deleteSchedule(name: widget.schedule.name),
     );
 
-    if (confirmed == true && mounted) {
-      _medicationScheduleProvider.deleteSchedule(widget.schedule);
-      Navigator.pop(context);
-    }
+    if (confirmed != true) return;
+    await _medicationScheduleProvider.deleteSchedule(widget.schedule);
+    if (mounted) Navigator.pop(context);
   }
 
   @override

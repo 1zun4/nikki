@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/narrow_screen.dart';
 
 /// @agent claude-opus-5-6
 class FormDateTimeField extends StatelessWidget {
@@ -60,12 +61,10 @@ class FormDateTimeField extends StatelessWidget {
       readOnly: true,
       onTap: () => _selectTime(context),
     );
-    final isNarrow = MediaQuery.sizeOf(context).width <
-        MediaQuery.textScalerOf(context).scale(360);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: isNarrow
+      child: context.isNarrow
           ? Column(
               children: [date, const SizedBox(height: borderPadding), time],
             )

@@ -59,8 +59,7 @@ void main() {
       containsAll(['Pixel 8', 'Test']),
     );
 
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
     await $(_settingsAccountTile)
         .containing(Uri.parse(_address).authority)
         .scrollTo();
@@ -95,8 +94,7 @@ void main() {
     final own = sessions.singleWhere((session) => session.id != other.session);
     await server.endSession(await _signingKey(secret), own.id);
 
-    await $.tester.pageBack();
-    await $.pumpAndSettle();
+    await $.goBack();
     await $(_settingsAccountTile).scrollTo().tap();
     await $('This phone is signed out').waitUntilVisible();
     await $(_signInAgain).tap();

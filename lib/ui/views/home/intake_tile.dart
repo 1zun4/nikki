@@ -27,6 +27,7 @@ import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/dose_state_look.dart';
+import 'package:mona/ui/extensions/narrow_screen.dart';
 import 'package:mona/ui/views/home/dose_answers.dart';
 import 'package:provider/provider.dart';
 
@@ -124,8 +125,7 @@ class IntakeTile extends StatelessWidget {
           )
         : null;
     final buttons = [skipButton, takeButton].nonNulls.toList();
-    final isNarrow = MediaQuery.sizeOf(context).width <
-        MediaQuery.textScalerOf(context).scale(360);
+    final isNarrow = context.isNarrow;
     final buttonRow = buttons.isEmpty
         ? null
         : Row(mainAxisSize: MainAxisSize.min, children: buttons);
