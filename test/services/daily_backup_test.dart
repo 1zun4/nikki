@@ -91,7 +91,7 @@ void main() {
   Future<DailyBackup> open(int day, {int hour = 8}) =>
       withClock(Clock.fixed(DateTime(2026, 1, day, hour)), () async {
         final daily = DailyBackup(BackupService(preferences));
-        await pumpEventQueue(times: 200);
+        await daily.running;
         return daily;
       });
 
@@ -144,7 +144,7 @@ void main() {
     await withClock(Clock.fixed(DateTime(2026, 1, 2, 7)), () async {
       daily.didChangeAppLifecycleState(AppLifecycleState.resumed);
       daily.didChangeAppLifecycleState(AppLifecycleState.resumed);
-      await pumpEventQueue(times: 200);
+      await daily.running;
     });
 
     expect(folder, hasLength(3));
@@ -243,7 +243,7 @@ void main() {
       await writeStarted!.future;
       daily.dispose();
       writeGate!.complete();
-      await pumpEventQueue(times: 50);
+      await daily.running;
     });
   });
 
@@ -283,7 +283,7 @@ void main() {
     daily.addListener(() => notified = true);
     await withClock(Clock.fixed(DateTime(2026, 1, 2, 9)), () async {
       daily.didChangeAppLifecycleState(AppLifecycleState.resumed);
-      await pumpEventQueue(times: 200);
+      await daily.running;
     });
 
     expect(daily.hasFailed, isFalse);
@@ -344,7 +344,7 @@ void main() {
       daily.addListener(() => notified = true);
       expect(daily.isOn, isFalse);
 
-      await pumpEventQueue(times: 200);
+      await daily.running;
 
       expect(daily.isOn, isTrue);
       expect(notified, isTrue);

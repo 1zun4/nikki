@@ -36,6 +36,9 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
 
   bool get isWriting => _isWriting;
 
+  @visibleForTesting
+  Future<void> get running => _running;
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _run();
