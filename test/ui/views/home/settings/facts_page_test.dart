@@ -87,8 +87,10 @@ void main() {
           'tirzepatide_contraceptive_pill',
           'tirzepatide_contraception',
           'tirzepatide_half_life',
-          'glp_1_pancreas',
+          'glp_1_pancreas_studies',
         ]));
+    expect(matchedIds('pancreas'),
+        containsAll(['glp_1_pancreas_warning', 'glp_1_pancreas_studies']));
     expect(
         matchedIds('semaglutide'),
         containsAll([

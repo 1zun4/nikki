@@ -11,15 +11,15 @@
       ],
       "aspect": "status",
       "text": {
-        "en": "Approved as Mounjaro for type 2 diabetes in adults, in the EU since 2022, and today also from age 10. The US label also names it to lower heart attack, stroke and cardiovascular death in adults with type 2 diabetes.",
-        "de": "Als Mounjaro für Typ-2-Diabetes bei Erwachsenen zugelassen, in der EU seit 2022, heute auch ab 10 Jahren. Die US-Fachinformation nennt es auch gegen Herzinfarkt, Schlaganfall und Tod durch Herz-Kreislauf-Krankheit bei Typ-2-Diabetes."
+        "en": "Approved as Mounjaro for type 2 diabetes in adults, in the EU since 2022, and today also in children and teens from age 10.",
+        "de": "Als Mounjaro für Typ-2-Diabetes bei Erwachsenen zugelassen, in der EU seit 2022, heute auch bei Kindern und Jugendlichen ab 10 Jahren."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Mounjaro (USA)",
           "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
-          "quote": "MOUNJARO ® is indicated: as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction (MI), or non-fatal stroke) in adults with type 2 diabetes mellitus",
+          "quote": "MOUNJARO ® is indicated: as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -35,21 +35,42 @@
       ]
     },
     {
+      "id": "tirzepatide_status_heart",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of Mounjaro also names it to lower the risk of heart attack, stroke and death from them in adults with type 2 diabetes who are at high risk.",
+        "de": "Die US-Fachinformation von Mounjaro nennt es auch, um bei Erwachsenen mit Typ-2-Diabetes und hohem Risiko Herzinfarkt, Schlaganfall und Tod dadurch zu senken."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction (MI), or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
       "id": "tirzepatide_status_weight",
       "compounds": [
         "tirzepatide"
       ],
       "aspect": "status",
       "text": {
-        "en": "Today also approved for losing weight: in the EU as Mounjaro, and in the US as Zepbound. The US label of Zepbound also names it for sleep apnea in adults with obesity.",
-        "de": "Heute auch zum Abnehmen zugelassen: in der EU als Mounjaro und in den USA als Zepbound. Die US-Fachinformation von Zepbound nennt es außerdem für Schlafapnoe bei Erwachsenen mit Adipositas."
+        "en": "Approved for losing weight in adults as Mounjaro in the EU and Zepbound in the US. The US label of Zepbound also names it for moderate to severe obstructive sleep apnea in adults with obesity.",
+        "de": "Zum Abnehmen bei Erwachsenen in der EU als Mounjaro und in den USA als Zepbound zugelassen. Die US-Fachinformation von Zepbound nennt es außerdem für mittelschwere bis schwere obstruktive Schlafapnoe bei Erwachsenen mit Adipositas."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight […] to treat moderate to severe obstructive sleep apnea (OSA) in adults with obesity.",
+          "quote": "to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition. to treat moderate to severe obstructive sleep apnea (OSA) in adults with obesity.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -71,15 +92,15 @@
       ],
       "aspect": "mechanism",
       "text": {
-        "en": "Tirzepatide imitates two hormones of the gut, GIP and GLP-1, and activates both receptors. When blood sugar is high, it raises insulin and lowers glucagon. It also slows stomach emptying and lowers appetite.",
-        "de": "Tirzepatid ahmt zwei Darmhormone nach, GIP und GLP-1, und aktiviert beide Rezeptoren. Bei hohem Blutzucker erhöht es Insulin und senkt Glucagon. Außerdem verzögert es die Magenentleerung und senkt den Appetit."
+        "en": "Tirzepatide activates receptors for two of the body's own hormones, GIP and GLP-1. When blood sugar is high, it raises insulin and lowers glucagon. It slows stomach emptying and lowers calorie intake via appetite.",
+        "de": "Tirzepatid aktiviert Rezeptoren zweier körpereigener Hormone, GIP und GLP-1. Bei hohem Blutzucker erhöht es Insulin und senkt Glucagon. Es verzögert die Magenentleerung und senkt über den Appetit die Kalorienaufnahme."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "Tirzepatide selectively binds to and activates both the GIP and GLP-1 receptors, the targets for native GIP and GLP-1. […] Both GIP receptors and GLP-1 receptors are found in areas of the brain involved in appetite regulation. […] Tirzepatide stimulates insulin secretion in a glucose-dependent manner and reduces glucagon secretion. […] Tirzepatide delays gastric emptying.",
+          "quote": "Tirzepatide selectively binds to and activates both the GIP and GLP-1 receptors, the targets for native GIP and GLP-1. […] Tirzepatide stimulates insulin secretion in a glucose-dependent manner and reduces glucagon secretion. […] Tirzepatide delays gastric emptying. […] Tirzepatide decreases calorie intake. The effects are likely mediated by affecting appetite.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -92,8 +113,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "Over 72 weeks, weekly tirzepatide lowered weight by 15.0% with 5 mg, 19.5% with 10 mg and 20.9% with 15 mg, compared with 3.1% with placebo. The maker supported the study.",
-        "de": "In 72 Wochen senkte wöchentliches Tirzepatid das Gewicht um 15,0 % mit 5 mg, 19,5 % mit 10 mg und 20,9 % mit 15 mg, gegenüber 3,1 % mit Placebo. Der Hersteller unterstützte die Studie."
+        "en": "Over 72 weeks, weekly tirzepatide lowered weight on average in adults without diabetes by 15.0% with 5 mg, 19.5% with 10 mg and 20.9% with 15 mg, with placebo 3.1%. The maker supported the study.",
+        "de": "In 72 Wochen senkte wöchentliches Tirzepatid bei Erwachsenen ohne Diabetes das Gewicht im Schnitt um 15,0 % mit 5 mg, 19,5 % mit 10 mg und 20,9 % mit 15 mg, mit Placebo 3,1 %. Der Hersteller unterstützte die Studie."
       },
       "sources": [
         {
@@ -104,7 +125,7 @@
           },
           "pmid": "35658024",
           "doi": "10.1056/NEJMoa2206038",
-          "quote": "we assigned 2539 adults […] least one weight-related complication, excluding diabetes, in a 1:1:1:1 ratio to receive once-weekly, subcutaneous tirzepatide (5 mg, 10 mg, or 15 mg) or placebo for 72 weeks […] The mean percentage change in weight at week 72 was -15.0% (95% confidence interval [CI], -15.9 to -14.2) with 5-mg weekly doses of tirzepatide, -19.5% (95% CI, -20.4 to -18.5) with 10-mg doses, and -20.9% (95% CI, -21.8 to -19.9) with 15-mg doses and -3.1% (95% CI, -4.3 to -1.9) with placebo […] Supported by Eli Lilly",
+          "quote": "we assigned 2539 adults with a body-mass index […] of 30 or more, or 27 or more and at least one weight-related complication, excluding diabetes, in a 1:1:1:1 ratio to receive once-weekly, subcutaneous tirzepatide (5 mg, 10 mg, or 15 mg) or placebo for 72 weeks […] The mean percentage change in weight at week 72 was -15.0% (95% confidence interval [CI], -15.9 to -14.2) with 5-mg weekly doses of tirzepatide, -19.5% (95% CI, -20.4 to -18.5) with 10-mg doses, and -20.9% (95% CI, -21.8 to -19.9) with 15-mg doses and -3.1% (95% CI, -4.3 to -1.9) with placebo […] Supported by Eli Lilly",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -117,8 +138,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "After losing 20.9% in 36 weeks, people switched to placebo regained 14.0% over 52 weeks. People who stayed on tirzepatide lost another 5.5%.",
-        "de": "Nach 20,9 % Gewichtsverlust in 36 Wochen nahmen Menschen auf Placebo wieder 14,0 % in 52 Wochen zu. Wer bei Tirzepatid blieb, verlor weitere 5,5 %."
+        "en": "People who had lost 20.9% of their weight on average in 36 weeks were switched to placebo for 52 weeks or stayed on tirzepatide. At the end they weighed 9.9% and 25.3% less than at the start. The maker paid.",
+        "de": "Menschen, die im Schnitt 20,9 % ihres Gewichts in 36 Wochen verloren hatten, bekamen 52 Wochen Placebo oder weiter Tirzepatid. Am Ende wogen sie 9,9 % und 25,3 % weniger als zu Beginn. Der Hersteller zahlte."
       },
       "sources": [
         {
@@ -129,8 +150,8 @@
           },
           "pmid": "38078870",
           "doi": "10.1001/jama.2023.24945",
-          "quote": "At week 36, a total of 670 participants were randomized (1:1) to continue receiving tirzepatide (n = 335) or switch to placebo (n = 335) for 52 weeks. […] completed the 36-week lead-in period experienced a mean weight reduction of 20.9%. The mean percent weight change from week 36 to week 88 was -5.5% with tirzepatide vs 14.0% with placebo",
-          "checkedBy": "pubMed",
+          "quote": "included adults with a body mass index greater than or equal to 30 or greater than or equal to 27 and a weight-related complication, excluding diabetes. […] At week 36, a total of 670 participants were randomized (1:1) to continue receiving tirzepatide (n = 335) or switch to placebo (n = 335) for 52 weeks. […] completed the 36-week lead-in period experienced a mean weight reduction of 20.9%. […] The overall mean weight reduction from week 0 to 88 was 25.3% for tirzepatide and 9.9% for placebo. […] This study was sponsored by Eli Lilly and Company.",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -143,8 +164,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In a direct comparison, 12.2% with tirzepatide (up to 15 mg) had a heart attack, a stroke or died from a heart or blood-vessel cause, compared with 13.1% with dulaglutide (1.5 mg); tirzepatide was not better. The maker paid for the study.",
-        "de": "In einem direkten Vergleich hatten 12,2 % mit Tirzepatid (bis 15 mg) einen Herzinfarkt, einen Schlaganfall oder starben an einer Herz-Kreislauf-Ursache, gegenüber 13,1 % mit Dulaglutid (1,5 mg); Tirzepatid war nicht besser. Der Hersteller bezahlte die Studie."
+        "en": "In type 2 diabetes with blood-vessel disease, 12.2% on weekly tirzepatide (up to 15 mg) had a heart attack, stroke or cardiovascular death, with dulaglutide (1.5 mg) 13.1%. Tirzepatide was as good, not shown better. The maker paid.",
+        "de": "Bei Typ-2-Diabetes mit Gefäßkrankheit hatten 12,2 % mit wöchentlichem Tirzepatid (bis 15 mg) Herzinfarkt, Schlaganfall oder Herz-Kreislauf-Tod, mit Dulaglutid (1,5 mg) 13,1 %. Es war ebenso gut, nicht belegt besser. Der Hersteller zahlte."
       },
       "sources": [
         {
@@ -183,21 +204,21 @@
       ]
     },
     {
-      "id": "tirzepatide_dose",
+      "id": "tirzepatide_dose_adults",
       "compounds": [
         "tirzepatide"
       ],
       "aspect": "dose",
       "text": {
-        "en": "The US labels of Mounjaro and Zepbound start with 2.5 mg once a week for at least 4 weeks, then 5 mg, and go up in 2.5 mg steps after at least 4 weeks up to 15 mg (at most 10 mg from age 10 in type 2 diabetes).",
-        "de": "Die US-Fachinformationen von Mounjaro und Zepbound beginnen mit 2,5 mg einmal pro Woche für mindestens 4 Wochen, dann 5 mg, und steigern in 2,5-mg-Schritten nach mindestens 4 Wochen bis 15 mg (höchstens 10 mg ab 10 Jahren bei Typ-2-Diabetes)."
+        "en": "For type 2 diabetes or weight loss in adults, the US labels of Mounjaro and Zepbound start with 2.5 mg once a week for at least 4 weeks and go up in 2.5 mg steps after at least 4 weeks up to 15 mg.",
+        "de": "Für Typ-2-Diabetes oder zum Abnehmen bei Erwachsenen beginnen die US-Fachinformationen von Mounjaro und Zepbound mit 2,5 mg einmal pro Woche für mindestens 4 Wochen und steigern in 2,5-mg-Schritten nach mindestens 4 Wochen bis 15 mg."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "The recommended starting dosage is 2.5 mg injected subcutaneously once weekly. After a minimum of 4 weeks of treatment with the 2.5 mg dosage, recommend increasing the dosage to 5 mg injected subcutaneously once weekly. The dosage may be increased in 2.5 mg increments, after a minimum 4 weeks on each dosage […] The maximum dosage is 15 mg injected subcutaneously once weekly.",
+          "quote": "The recommended starting dosage is 2.5 mg injected subcutaneously once weekly. After a minimum of 4 weeks of treatment with the 2.5 mg dosage […] The dosage may be increased in 2.5 mg increments, after a minimum 4 weeks on each dosage […] The maximum dosage is 15 mg injected subcutaneously once weekly.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -205,8 +226,38 @@
           "kind": "medicineLabel",
           "name": "Mounjaro (USA)",
           "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
-          "quote": "adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. […] Pediatric patients 10 years of age and older: 10 mg subcutaneously once weekly.",
+          "quote": "type 2 diabetes mellitus. […] Maximum dosage ( 2.1 ): Adults: 15 mg subcutaneously once weekly. […] The recommended starting dosage of MOUNJARO is 2.5 mg injected subcutaneously once weekly",
           "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_dose_teens",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "For children and teens from age 10 with type 2 diabetes, the US and EU labels of Mounjaro name a maximum dose of 10 mg once a week.",
+        "de": "Für Kinder und Jugendliche ab 10 Jahren mit Typ-2-Diabetes nennen die US- und EU-Fachinformationen von Mounjaro eine Höchstdosis von 10 mg einmal pro Woche."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "type 2 diabetes mellitus. […] Maximum dosage ( 2.1 ): Adults: 15 mg subcutaneously once weekly. Pediatric patients 10 years of age and older: 10 mg subcutaneously once weekly.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (EU)",
+          "euNumber": "EU/1/22/1685/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/mounjaro-epar-product-information_en.pdf",
+          "quote": "Paediatric population aged 10 years and above (treatment of type 2 diabetes mellitus) […] The maximum dose is 10 mg once weekly.",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -218,8 +269,8 @@
       ],
       "aspect": "taking",
       "text": {
-        "en": "The US labels say: once a week at any time, with or without a meal, under the skin of belly, thigh or back of the upper arm, changing the spot each time.",
-        "de": "Die US-Fachinformationen sagen: einmal pro Woche zu jeder Uhrzeit, mit oder ohne Mahlzeit, unter die Haut von Bauch, Oberschenkel oder Rückseite des Oberarms, jedes Mal an einer anderen Stelle."
+        "en": "The US labels of Mounjaro and Zepbound say: once a week at any time, with or without a meal, under the skin of belly, thigh, or back of the upper arm by another person, changing the spot each time.",
+        "de": "Die US-Fachinformationen von Mounjaro und Zepbound sagen: einmal pro Woche zu jeder Uhrzeit, mit oder ohne Mahlzeit, unter die Haut von Bauch, Oberschenkel oder durch eine andere Person hinten am Oberarm, jedes Mal woanders."
       },
       "sources": [
         {
@@ -227,6 +278,14 @@
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
           "quote": "Administer ZEPBOUND once weekly at any time of day, with or without meals. Inject ZEPBOUND subcutaneously in the abdomen, thigh, or have another person inject ZEPBOUND in the back of the upper arm. Rotate injection sites with each dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "Administer once weekly at any time of day, with or without meals. ( 2.2 ) Inject subcutaneously in the abdomen, thigh, or have another person inject in the back of the upper arm. Rotate injection sites with each dose.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -239,8 +298,8 @@
       ],
       "aspect": "taking",
       "text": {
-        "en": "After a missed dose, the US labels say to inject within 4 days (96 hours), otherwise to skip it. When changing the weekly day, leave at least 3 days (72 hours) between doses.",
-        "de": "Nach einer vergessenen Dosis sagen die US-Fachinformationen: innerhalb von 4 Tagen (96 Stunden) spritzen, sonst auslassen. Bei einem Wechsel des Wochentags müssen mindestens 3 Tage (72 Stunden) dazwischen liegen."
+        "en": "After a missed dose, the US labels of Mounjaro and Zepbound say to inject within 4 days (96 hours), otherwise skip it. When changing the weekly day, leave at least 3 days (72 hours) between doses.",
+        "de": "Nach einer vergessenen Dosis sagen die US-Fachinformationen von Mounjaro und Zepbound: innerhalb von 4 Tagen (96 Stunden) spritzen, sonst auslassen. Bei Wechsel des Wochentags mindestens 3 Tage (72 Stunden) lassen."
       },
       "sources": [
         {
@@ -248,6 +307,35 @@
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
           "quote": "If a dose is missed, instruct patients to administer ZEPBOUND as soon as possible within 4 days (96 hours) after the missed dose. If more than 4 days have passed, skip the missed dose […] The day of weekly administration can be changed, if necessary, as long as the time between the two doses is at least 3 days (72 hours).",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "If a dose is missed, instruct patients to administer MOUNJARO as soon as possible within 4 days (96 hours) after the missed dose. If more than 4 days have passed, skip the missed dose",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_missed_two_doses",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "If 2 or more weekly doses of Zepbound are missed in a row, the US label says to consider restarting at a lower dose to reduce stomach side effects.",
+        "de": "Werden 2 oder mehr Wochendosen Zepbound in Folge verpasst, nennt die US-Fachinformation einen Neustart mit einer niedrigeren Dosis gegen Magen-Darm-Beschwerden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "If two or more consecutive doses are missed, consider reinitiating a lower dosage to reduce the risk of gastrointestinal adverse reactions",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -260,15 +348,15 @@
       ],
       "aspect": "storage",
       "text": {
-        "en": "Unopened pens and vials belong in the carton in the refrigerator at 2°C to 8°C and must not freeze. Single-dose pens and vials can stay unrefrigerated up to 30°C for 21 days in total.",
-        "de": "Ungeöffnete Pens und Ampullen gehören im Karton bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Einzeldosis-Pens und -Ampullen dürfen bis 30 °C insgesamt 21 Tage ungekühlt bleiben."
+        "en": "Unopened pens and vials belong in the carton in the refrigerator at 2°C to 8°C and must not be used if frozen. Single-dose pens and vials can stay unrefrigerated up to 30°C for 21 days in total.",
+        "de": "Ungeöffnete Pens und Fläschchen gehören im Karton bei 2 °C bis 8 °C in den Kühlschrank und dürfen gefroren nicht verwendet werden. Einzeldosis-Pens und -Fläschchen dürfen bis 30 °C insgesamt 21 Tage ungekühlt bleiben."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "Do not freeze ZEPBOUND. […] Store ZEPBOUND in the original carton to protect from light. […] Store ZEPBOUND single-dose pen and single-dose vial in a refrigerator at 2°C to 8°C (36°F to 46°F). If needed, each single-dose pen or single-dose vial can be stored unrefrigerated at temperatures not to exceed 30°C (86°F) for up to a total of 21 days.",
+          "quote": "Do not freeze ZEPBOUND. Do not use ZEPBOUND if frozen. […] Store ZEPBOUND in the original carton to protect from light. […] Store ZEPBOUND single-dose pen and single-dose vial in a refrigerator at 2°C to 8°C (36°F to 46°F). If needed, each single-dose pen or single-dose vial can be stored unrefrigerated at temperatures not to exceed 30°C (86°F) for up to a total of 21 days.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -281,15 +369,15 @@
       ],
       "aspect": "storage",
       "text": {
-        "en": "Opened KwikPens and multi-dose vials keep for 30 days in the refrigerator at 2°C to 8°C or at room temperature up to 30°C, or for 4 weekly doses.",
-        "de": "Geöffnete KwikPens und Mehrdosis-Ampullen halten 30 Tage im Kühlschrank bei 2 °C bis 8 °C oder bei Raumtemperatur bis 30 °C, oder für 4 Wochendosen."
+        "en": "In the US label, opened KwikPens and multi-dose vials stay at 2°C to 8°C or up to 30°C and are thrown away 30 days after opening or after 4 weekly doses, whichever comes first, even if medicine is left.",
+        "de": "Laut US-Fachinformation bleiben geöffnete KwikPens und Mehrdosis-Fläschchen bei 2 °C bis 8 °C oder bis 30 °C und werden 30 Tage nach dem Öffnen oder nach 4 Wochendosen entsorgt, je nachdem was zuerst eintritt, auch mit Rest."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "Store opened (in-use) multi-dose vial or single-patient-use KwikPen in the original carton in the refrigerator at 2°C to 8°C (36°F to 46°F) or at room temperature [up to 30°C (86°F)]. Throw away opened multi-dose vial or single-patient-use KwikPen after a total of 30 days at room temperature, 30 days after first use, or after taking 4 weekly doses",
+          "quote": "Store opened (in-use) multi-dose vial or single-patient-use KwikPen in the original carton in the refrigerator at 2°C to 8°C (36°F to 46°F) or at room temperature [up to 30°C (86°F)]. Throw away opened multi-dose vial or single-patient-use KwikPen after a total of 30 days at room temperature, 30 days after first use, or after taking 4 weekly doses, even if there is medicine left in it.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -302,8 +390,8 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "With 5 to 15 mg of Zepbound, the most frequent side effects were nausea (25% to 29%, with placebo 8%), diarrhea (19% to 23%, 8%), constipation (11% to 17%, 5%) and vomiting (8% to 13%, 2%).",
-        "de": "Bei 5 bis 15 mg Zepbound waren die häufigsten Nebenwirkungen Übelkeit (25 % bis 29 %, mit Placebo 8 %), Durchfall (19 % bis 23 %, 8 %), Verstopfung (11 % bis 17 %, 5 %) und Erbrechen (8 % bis 13 %, 2 %)."
+        "en": "With 5 to 15 mg of Zepbound a week, the most frequent side effects were nausea (25% to 29%, with placebo 8%), diarrhea (19% to 23%, 8%), constipation (11% to 17%, 5%) and vomiting (8% to 13%, 2%).",
+        "de": "Bei 5 bis 15 mg Zepbound pro Woche waren die häufigsten Nebenwirkungen Übelkeit (25 % bis 29 %, mit Placebo 8 %), Durchfall (19 % bis 23 %, 8 %), Verstopfung (11 % bis 17 %, 5 %) und Erbrechen (8 % bis 13 %, 2 %)."
       },
       "sources": [
         {
@@ -317,44 +405,61 @@
       ]
     },
     {
-      "id": "tirzepatide_warnings",
+      "id": "tirzepatide_pregnancy",
       "compounds": [
         "tirzepatide"
       ],
       "aspect": "warnings",
       "text": {
-        "en": "The US labels also warn of acute gallbladder disease and kidney injury after heavy fluid loss.",
-        "de": "Die US-Fachinformationen warnen außerdem vor akuten Gallenblasenproblemen und Nierenschäden nach starkem Flüssigkeitsverlust."
+        "en": "The US label of Zepbound says to stop if pregnancy is recognized. The EU label of Mounjaro says to stop at least 1 month before a planned pregnancy.",
+        "de": "Die US-Fachinformation von Zepbound sagt, bei festgestellter Schwangerschaft abzusetzen. Die EU-Fachinformation von Mounjaro sagt, mindestens 1 Monat vor einer geplanten Schwangerschaft abzusetzen."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "Acute Kidney Injury Due to Volume Depletion: Monitor renal function in patients reporting adverse reactions that could lead to volume depletion. […] Acute Gallbladder Disease: Has been reported in clinical trials.",
+          "quote": "When pregnancy is recognized, discontinue ZEPBOUND.",
           "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (EU)",
+          "euNumber": "EU/1/22/1685/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/mounjaro-epar-product-information_en.pdf",
+          "quote": "Tirzepatide should be discontinued at least 1 month before a planned pregnancy due to the long half-life",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "tirzepatide_cancer_studies",
+      "id": "tirzepatide_breastfeeding",
       "compounds": [
         "tirzepatide"
       ],
       "aspect": "warnings",
       "text": {
-        "en": "In a review of 13 randomized studies lasting 26 to 72 weeks, cancer of any kind did not occur more often with tirzepatide than with comparison treatments.",
-        "de": "In einer Auswertung von 13 randomisierten Studien über 26 bis 72 Wochen trat Krebs jeglicher Art mit Tirzepatid nicht häufiger auf als in den Vergleichsgruppen."
+        "en": "In the EU label of Mounjaro, breast-milk levels after 5 mg were undetectable to very low and use while breastfeeding can be considered. The US label says to weigh the benefits and risks.",
+        "de": "Laut EU-Fachinformation von Mounjaro lagen die Werte in der Muttermilch nach 5 mg unter der Nachweisgrenze oder waren sehr niedrig, sodass eine Anwendung erwogen werden kann. Die US-Fachinformation rät zum Abwägen von Nutzen und Risiko."
       },
       "sources": [
         {
-          "kind": "review",
-          "name": "Review of 13 randomized studies (13,761 participants)",
-          "pmid": "39814031",
-          "doi": "10.3803/EnM.2024.2164",
-          "quote": "Thirteen RCTs with 13,761 participants were analyzed. Over 26 to 72 weeks, the tirzepatide and pooled control groups had identical risks of any cancer (risk ratio, 0.78; 95% confidence interval, 0.53 to 1.16; P=0.22).",
-          "checkedBy": "pubMed",
+          "kind": "medicineLabel",
+          "name": "Mounjaro (EU)",
+          "euNumber": "EU/1/22/1685/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/mounjaro-epar-product-information_en.pdf",
+          "quote": "Following a single 5 mg dose, the concentration of tirzepatide in breast milk was found to be undetectable to very low […] Overall, tirzepatide could be considered for use during breast-feeding.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "health benefits of breastfeeding should be considered along with the mother's clinical need for ZEPBOUND and any potential adverse effects on the breastfed infant",
+          "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -391,8 +496,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "After one dose of 5 mg, the highest value of ethinyl estradiol from a contraceptive pill in the blood was 59% lower, and the total amount in the blood was 20% lower.",
-        "de": "Nach einer Dosis von 5 mg war der Höchstwert von Ethinylestradiol aus einer Verhütungspille im Blut um 59 % niedriger und die Gesamtmenge im Blut um 20 %."
+        "en": "After one 5 mg dose of tirzepatide, the peak in the blood from a contraceptive pill fell by 59% for ethinyl estradiol and 66% for norgestimate, and the total amount by 20% and 21%.",
+        "de": "Nach einer 5-mg-Dosis Tirzepatid sank der Höchstwert im Blut aus einer Verhütungspille um 59 % bei Ethinylestradiol und 66 % bei Norgestimat, die Gesamtmenge um 20 % und 21 %."
       },
       "sources": [
         {
@@ -410,13 +515,10 @@
       "compounds": [
         "tirzepatide"
       ],
-      "alongside": [
-        "ethinyl estradiol"
-      ],
-      "aspect": "warnings",
+      "aspect": "taking",
       "text": {
-        "en": "With contraceptive pills, the US labels say to switch to another method, or to use a barrier method such as a condom in addition, for 4 weeks after starting and for 4 weeks after each dose increase.",
-        "de": "Bei Verhütungspillen sagen die US-Fachinformationen: auf eine andere Methode wechseln oder zusätzlich eine Barrieremethode wie ein Kondom nutzen, 4 Wochen nach dem Start und 4 Wochen nach jeder Dosiserhöhung."
+        "en": "The US labels say to people with contraceptive pills: switch to a method that is not swallowed, or use a condom or another barrier in addition, for 4 weeks after the start and for 4 weeks after each increase.",
+        "de": "Die US-Fachinformationen sagen bei Verhütungspillen: auf eine Methode wechseln, die nicht geschluckt wird, oder zusätzlich ein Kondom oder eine andere Barriere nutzen, 4 Wochen nach dem Start und 4 Wochen nach jeder Erhöhung."
       },
       "sources": [
         {
@@ -424,6 +526,14 @@
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
           "quote": "Advise patients using oral hormonal contraceptives to switch to a non-oral contraceptive method, or add a barrier method of contraception for 4 weeks after initiation with ZEPBOUND and for 4 weeks after each dose escalation.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "Advise patients using oral hormonal contraceptives to switch to a non-oral contraceptive method or add a barrier method of contraception for 4 weeks after initiation and for 4 weeks after each dose escalation with MOUNJARO.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }

@@ -14,8 +14,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "The US labels warn of certain tumors of the thyroid. People who had medullary thyroid cancer, or whose family has it, or who have multiple endocrine neoplasia type 2 must not use these medicines.",
-        "de": "Die US-Fachinformationen warnen vor bestimmten Tumoren der Schilddrüse. Wer medullären Schilddrüsenkrebs hatte oder in der Familie hat oder an multipler endokriner Neoplasie Typ 2 leidet, darf diese Medikamente nicht nehmen."
+        "en": "The US labels warn of certain tumors of the thyroid. People who had medullary thyroid cancer, whose family has it, or who have multiple endocrine neoplasia type 2 must not use these medicines.",
+        "de": "Die US-Fachinformationen warnen vor bestimmten Tumoren der Schilddrüse. Wer medullären Schilddrüsenkrebs hatte oder in der Familie hat oder an multipler endokriner Neoplasie Typ 2 leidet, darf sie nicht nehmen."
       },
       "sources": [
         {
@@ -55,14 +55,13 @@
     {
       "id": "glp_1_thyroid_studies",
       "compounds": [
-        "semaglutide",
         "liraglutide",
         "dulaglutide"
       ],
       "aspect": "warnings",
       "text": {
-        "en": "In a study in Scandinavia, people on these medicines did not get thyroid cancer more often than people on another diabetes medicine, over an average of 3.9 years.",
-        "de": "In einer Studie in Skandinavien bekamen Menschen mit diesen Medikamenten im Schnitt über 3,9 Jahre nicht öfter Schilddrüsenkrebs als Menschen mit einem anderen Diabetesmittel."
+        "en": "In a study in Scandinavia, thyroid cancer was not clearly more frequent with these medicines than with another diabetes medicine over 3.9 years on average. An increase of up to 31% could not be ruled out.",
+        "de": "In einer Studie in Skandinavien war Schilddrüsenkrebs mit diesen Mitteln über durchschnittlich 3,9 Jahre nicht klar häufiger als mit einem anderen Diabetesmittel. Ein Anstieg bis 31 % war nicht ausgeschlossen."
       },
       "sources": [
         {
@@ -73,7 +72,7 @@
           },
           "pmid": "38683947",
           "doi": "10.1136/bmj-2023-078225",
-          "quote": "The mean follow-up time was 3.9 years (standard deviation 3.5 years) in the GLP1 receptor agonist group […] 76 of 145 410 patients […] treated with GLP1 receptor agonists and 184 of 291 667 patients […] treated with DPP4 inhibitors developed thyroid cancer. GLP1 receptor agonist use was not associated with increased risk of thyroid cancer (hazard ratio 0.93, 95% confidence interval 0.66 to 1.31",
+          "quote": "The mean follow-up time was 3.9 years (standard deviation 3.5 years) in the GLP1 receptor agonist group […] 76 of 145 410 patients […] treated with GLP1 receptor agonists and 184 of 291 667 patients […] treated with DPP4 inhibitors developed thyroid cancer. GLP1 receptor agonist use was not associated with increased risk of thyroid cancer (hazard ratio 0.93, 95% confidence interval 0.66 to 1.31 […] the upper limit of the confidence interval was consistent with no more than a 31% increase in relative risk.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -81,8 +80,8 @@
       "disagreeing": [
         {
           "text": {
-            "en": "In a study in France, thyroid cancer was more frequent after 1 to 3 years of use.",
-            "de": "In einer Studie in Frankreich war Schilddrüsenkrebs nach 1 bis 3 Jahren Einnahme häufiger."
+            "en": "In a study in France (2006 to 2018), thyroid cancer was more frequent after 1 to 3 years of use.",
+            "de": "In einer Studie in Frankreich (2006 bis 2018) war Schilddrüsenkrebs nach 1 bis 3 Jahren Einnahme häufiger."
           },
           "sources": [
             {
@@ -93,7 +92,24 @@
               },
               "pmid": "36356111",
               "doi": "10.2337/dc22-1148",
-              "quote": "A total of 2,562 case subjects with thyroid cancers were included in the study and matched with 45,184 control subjects. Use of GLP-1 RA for 1-3 years was associated with increased risk of all thyroid cancer (adjusted hazard ratio [HR] 1.58, 95% CI 1.27-1.95) and medullary thyroid cancer (adjusted HR 1.78, 95% CI 1.04-3.05).",
+              "quote": "Individuals with type 2 diabetes treated with second-line antidiabetes drugs between 2006 and 2018 were included in the cohort. […] A total of 2,562 case subjects with thyroid cancers were included in the study and matched with 45,184 control subjects. Use of GLP-1 RA for 1-3 years was associated with increased risk of all thyroid cancer (adjusted hazard ratio [HR] 1.58, 95% CI 1.27-1.95)",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In a review of 50 randomized studies lasting at least 52 weeks, thyroid cancer occurred more often with these medicines.",
+            "de": "In einer Auswertung von 50 randomisierten Studien über mindestens 52 Wochen trat Schilddrüsenkrebs mit diesen Mitteln häufiger auf."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "name": "Review of 50 randomized studies",
+              "pmid": "40437949",
+              "doi": "10.1111/dom.16489",
+              "quote": "A meta-analysis of randomized controlled trials comparing GLP-1RA to any comparators for diabetes and/or obesity, lasting at least 52 weeks. […] Fifty trials were included. […] We detected an increase in the risk for thyroid cancer (MH-OR 1.55, [1.05, 2.27])",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }
@@ -102,7 +118,7 @@
       ]
     },
     {
-      "id": "glp_1_pancreas",
+      "id": "glp_1_pancreas_warning",
       "compounds": [
         "semaglutide",
         "tirzepatide",
@@ -111,15 +127,15 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "The US labels warn of an inflamed pancreas. In a review of 62 randomized studies, it occurred more often with these medicines, while pancreatic cancer did not.",
-        "de": "Die US-Fachinformationen warnen vor einer Entzündung der Bauchspeicheldrüse. In einer Auswertung von 62 randomisierten Studien trat sie damit häufiger auf, Bauchspeicheldrüsenkrebs jedoch nicht."
+        "en": "The US labels warn of acute inflammation of the pancreas and say to stop the medicine if it is suspected.",
+        "de": "Die US-Fachinformationen warnen vor akuter Entzündung der Bauchspeicheldrüse und sagen, das Medikament bei Verdacht abzusetzen."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "Acute Pancreatitis : Has been observed in patients treated with GLP-1 receptor agonists, including WEGOVY.",
+          "quote": "Acute Pancreatitis : Has been observed in patients treated with GLP-1 receptor agonists, including WEGOVY. Discontinue if pancreatitis is suspected.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -127,7 +143,7 @@
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "Acute Pancreatitis: Has been observed in patients treated with GLP-1 receptor agonists, or ZEPBOUND.",
+          "quote": "Acute Pancreatitis: Has been observed in patients treated with GLP-1 receptor agonists, or ZEPBOUND. Discontinue if pancreatitis is suspected.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -135,7 +151,7 @@
           "kind": "medicineLabel",
           "name": "Saxenda (USA)",
           "setId": "3946d389-0926-4f77-a708-0acb8153b143",
-          "quote": "Acute Pancreatitis : Has been observed in patients treated with GLP-1 receptor agonists, including SAXENDA.",
+          "quote": "Acute Pancreatitis : Has been observed in patients treated with GLP-1 receptor agonists, including SAXENDA. Discontinue if pancreatitis is suspected.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -143,16 +159,32 @@
           "kind": "medicineLabel",
           "name": "Trulicity (USA)",
           "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
-          "quote": "Acute Pancreatitis: Has been observed in patients treated with GLP-1 receptor agonists, including TRULICITY.",
+          "quote": "Acute Pancreatitis: Has been observed in patients treated with GLP-1 receptor agonists, including TRULICITY. Discontinue if pancreatitis is suspected",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
-        },
+        }
+      ]
+    },
+    {
+      "id": "glp_1_pancreas_studies",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide",
+        "dulaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In a review of 62 randomized studies, an inflamed pancreas occurred more often with these medicines.",
+        "de": "In einer Auswertung von 62 randomisierten Studien trat eine Entzündung der Bauchspeicheldrüse mit diesen Medikamenten häufiger auf."
+      },
+      "sources": [
         {
           "kind": "review",
           "name": "Review of 62 randomized studies (66,232 patients)",
           "pmid": "40988099",
           "doi": "10.1002/edm2.70113",
-          "quote": "62 studies utilising dulaglutide, exenatide, liraglutide, semaglutide, beinaglutide, retatrutide, or tirzepatide, with 66,232 patients […] Meta-analysis showed a significantly increased risk of pancreatitis (RR: 1.44, 95% CI 1.09-1.89, p = 0.009) […] Pancreatic cancer and GLP-1 RA use showed no significant association (RR: 1.30, 95% CI 0.86-1.97).",
+          "quote": "62 studies utilising dulaglutide, exenatide, liraglutide, semaglutide, beinaglutide, retatrutide, or tirzepatide, with 66,232 patients […] Meta-analysis showed a significantly increased risk of pancreatitis (RR: 1.44, 95% CI 1.09-1.89, p = 0.009)",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -160,16 +192,16 @@
       "disagreeing": [
         {
           "text": {
-            "en": "In a review of 21 randomized studies of semaglutide, an inflamed pancreas did not occur more often than with placebo.",
-            "de": "In einer Auswertung von 21 randomisierten Studien zu Semaglutid trat eine Entzündung der Bauchspeicheldrüse nicht häufiger auf als mit Placebo."
+            "en": "In a review of 21 randomized studies with 99,599 people over 2.4 years on average, there was no difference.",
+            "de": "In einer Auswertung von 21 randomisierten Studien mit 99.599 Menschen über durchschnittlich 2,4 Jahre gab es keinen Unterschied."
           },
           "sources": [
             {
               "kind": "review",
-              "name": "Review of 21 randomized studies (34,721 patients)",
-              "pmid": "38555109",
-              "doi": "10.1016/j.endien.2024.03.012",
-              "quote": "Twenty-one eligible trials of semaglutide, including 34,721 patients, were identified […] Globally, semaglutide therapy was not associated with an increased risk of acute pancreatitis (OR 0.7; 95% CI 0.5-1.2, I2 0%).",
+              "name": "Review of 21 randomized studies (99,599 patients)",
+              "pmid": "40892610",
+              "doi": "10.1016/j.jacc.2025.08.027",
+              "quote": "A total of 21 trials encompassing 99,599 patients were included. Eight different GLP-1 RAs were used (lixisenatide, liraglutide, exenatide, semaglutide, efpeglenatide, dulaglutide, albiglutide, and tirzepatide) […] Mean follow-up duration was 2.4 years. […] There were no differences in stroke, pancreatitis, or neoplasm between groups.",
               "checkedBy": "pubMed",
               "checkedOn": "2026-12-31"
             }
@@ -187,8 +219,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "The US labels warn of a rare, sudden drop or loss of sight in one eye (NAION).",
-        "de": "Die US-Fachinformationen warnen vor einem seltenen, plötzlichen Nachlassen oder Verlust der Sehkraft auf einem Auge (NAION)."
+        "en": "The US labels warn of a rare, sudden, painless drop or permanent loss of sight in one eye (NAION).",
+        "de": "Die US-Fachinformationen warnen vor einem seltenen, plötzlichen, schmerzlosen Nachlassen oder bleibenden Verlust der Sehkraft auf einem Auge (NAION)."
       },
       "sources": [
         {
@@ -235,15 +267,15 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "Because these medicines slow the emptying of the stomach, the US labels warn that stomach contents can enter the lungs during general anesthesia or deep sedation.",
-        "de": "Weil diese Medikamente die Magenentleerung verzögern, warnen die US-Fachinformationen, dass in Vollnarkose oder tiefer Sedierung Mageninhalt in die Lunge gelangen kann."
+        "en": "Because these medicines slow stomach emptying, the US labels warn of rare cases of stomach contents entering the lungs under anesthesia or deep sedation, even after fasting. Tell doctors before planned procedures.",
+        "de": "Weil diese Mittel die Magenentleerung verzögern, warnen US-Fachinformationen vor seltenen Fällen von Mageninhalt in der Lunge in Narkose oder tiefer Sedierung, auch nach Fasten. Eingriffe vorher angeben."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "WEGOVY delays gastric emptying […] rare postmarketing reports of pulmonary aspiration in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures requiring general anesthesia or deep sedation who had residual gastric contents",
+          "quote": "WEGOVY delays gastric emptying […] rare postmarketing reports of pulmonary aspiration in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures requiring general anesthesia or deep sedation who had residual gastric contents despite reported adherence to preoperative fasting recommendations. […] Instruct patients to inform healthcare providers prior to any planned surgeries or procedures",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -251,7 +283,7 @@
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "Pulmonary Aspiration During General Anesthesia or Deep Sedation: Has been reported in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures.",
+          "quote": "Pulmonary Aspiration During General Anesthesia or Deep Sedation: Has been reported in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures. Instruct patients to inform healthcare providers of any planned surgeries or procedures.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -259,7 +291,7 @@
           "kind": "medicineLabel",
           "name": "Victoza (USA)",
           "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
-          "quote": "Pulmonary Aspiration During General Anesthesia or Deep Sedation : Has been reported in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures.",
+          "quote": "Pulmonary Aspiration During General Anesthesia or Deep Sedation : Has been reported in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures. Instruct patients to inform healthcare providers of any planned surgeries or procedures.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -267,7 +299,410 @@
           "kind": "medicineLabel",
           "name": "Trulicity (USA)",
           "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
-          "quote": "Pulmonary Aspiration During General Anesthesia or Deep Sedation: Has been reported in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures.",
+          "quote": "Pulmonary Aspiration During General Anesthesia or Deep Sedation: Has been reported in patients receiving GLP-1 receptor agonists undergoing elective surgeries or procedures. Instruct patients to inform healthcare providers of any planned surgeries or procedures",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_hypoglycemia",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide",
+        "dulaglutide"
+      ],
+      "alongside": [
+        "insulin",
+        "glimepiride",
+        "glipizide",
+        "glyburide",
+        "gliclazide",
+        "glibenclamide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Together with insulin or sulfonylureas, these medicines raise the risk of low blood sugar, including severe drops. The US labels say a lower dose of insulin or the sulfonylurea may be needed.",
+        "de": "Zusammen mit Insulin oder Sulfonylharnstoffen erhöhen diese Medikamente das Risiko für Unterzuckerung, auch schwere. Laut US-Fachinformationen kann eine niedrigere Dosis von Insulin oder Sulfonylharnstoff nötig sein."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Concomitant use with insulin or an insulin secretagogue may increase the risk of hypoglycemia, including severe hypoglycemia. Reducing the dose of insulin or insulin secretagogue may be necessary. […] insulin or insulin secretagogues (e.g., sulfonylureas).",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "Hypoglycemia: Concomitant use with insulin or an insulin secretagogue may increase the risk of hypoglycemia, including severe hypoglycemia. Reducing dose of insulin or insulin secretagogue may be necessary.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Victoza (USA)",
+          "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+          "quote": "Adult patients taking an insulin secretagogue or insulin may have an increased risk of hypoglycemia, including severe hypoglycemia.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Concomitant use with an insulin secretagogue or insulin may increase the risk of hypoglycemia, including severe hypoglycemia. Reducing the dose of insulin secretagogue or insulin may be necessary […] insulin secretagogues (such as sulfonylureas) or insulin",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_stomach_gastroparesis",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide",
+        "dulaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US labels warn of severe stomach and bowel reactions and do not recommend these medicines with severe gastroparesis (a stomach that hardly empties).",
+        "de": "Die US-Fachinformationen warnen vor schweren Magen-Darm-Beschwerden und empfehlen diese Medikamente nicht bei schwerer Gastroparese (einem Magen, der sich kaum noch entleert)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Use has been associated with gastrointestinal adverse reactions, sometimes severe. WEGOVY is not recommended in patients with severe gastroparesis.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "not recommended in patients with severe gastroparesis.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Victoza (USA)",
+          "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+          "quote": "Use has been associated with gastrointestinal adverse reactions, sometimes severe. VICTOZA is not recommended in patients with severe gastroparesis.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Use may be associated with gastrointestinal adverse reactions, sometimes severe. TRULICITY is not recommended in patients with severe gastroparesis",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_allergy",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide",
+        "dulaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "People who had a severe allergic reaction to the active ingredient or another component of the medicine must not use it, the US labels say.",
+        "de": "Wer auf den Wirkstoff oder einen anderen Bestandteil des Medikaments schwer allergisch reagiert hat, darf es laut US-Fachinformationen nicht nehmen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "A prior serious hypersensitivity reaction to semaglutide or to any of the excipients in WEGOVY injection or WEGOVY tablet. Serious hypersensitivity reactions, including anaphylaxis and angioedema, have been reported",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "Known serious hypersensitivity to tirzepatide or any of the excipients in ZEPBOUND. Serious hypersensitivity reactions, including anaphylaxis and angioedema, have been reported",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Victoza (USA)",
+          "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+          "quote": "serious hypersensitivity reaction to liraglutide or to any of the excipients in VICTOZA. Serious hypersensitivity reactions including anaphylactic reactions and angioedema have been reported",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Serious hypersensitivity reaction to dulaglutide or to any of the product components. Serious hypersensitivity reactions including anaphylactic reactions and angioedema have been reported",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_gallbladder",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide",
+        "dulaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US labels warn of acute gallbladder disease, such as gallstones or an inflamed gallbladder.",
+        "de": "Die US-Fachinformationen warnen vor akuten Gallenblasenerkrankungen wie Gallensteinen oder einer Gallenblasenentzündung."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Acute Gallbladder Disease : Has occurred in clinical trials. If cholelithiasis is suspected, gallbladder studies and clinical follow-up are indicated.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "Acute Gallbladder Disease: Has been reported in clinical trials. If cholecystitis is suspected, gallbladder studies and clinical follow-up are indicated.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Victoza (USA)",
+          "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+          "quote": "Acute Gallbladder Disease : If cholelithiasis or cholecystitis are suspected, gallbladder studies are indicated.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Acute Gallbladder Disease: If cholelithiasis or cholecystitis are suspected, gallbladder studies are indicated",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_kidney_dehydration",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide",
+        "dulaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US labels warn of acute kidney injury after heavy fluid loss from nausea, vomiting or diarrhea.",
+        "de": "Die US-Fachinformationen warnen vor akuten Nierenschäden nach starkem Flüssigkeitsverlust durch Übelkeit, Erbrechen oder Durchfall."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Acute Kidney Injury Due to Volume Depletion : Monitor renal function in patients reporting adverse reactions that could lead to volume depletion.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "Acute Kidney Injury Due to Volume Depletion: Monitor renal function in patients reporting adverse reactions that could lead to volume depletion.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Saxenda (USA)",
+          "setId": "3946d389-0926-4f77-a708-0acb8153b143",
+          "quote": "Acute Kidney Injury Due to Volume Depletion […] gastrointestinal reactions leading to dehydration such as nausea, vomiting, or diarrhea",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Acute Kidney Injury Due to Volume Depletion: Monitor renal function in patients reporting adverse reactions that could lead to volume depletion",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_diabetic_eye",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "dulaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In people with type 2 diabetes who already have diabetic eye disease, the US labels of semaglutide, tirzepatide and dulaglutide warn that it can temporarily worsen and advise monitoring.",
+        "de": "Bei Menschen mit Typ-2-Diabetes, die bereits eine diabetische Augenkrankheit haben, warnen die US-Fachinformationen von Semaglutid, Tirzepatid und Dulaglutid vor einer möglichen Verschlechterung und raten zu Kontrollen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic (USA)",
+          "setId": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+          "quote": "type 2 diabetes mellitus […] Diabetic Retinopathy Complications: Has been reported in a clinical trial. Patients with a history of diabetic retinopathy should be monitored.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "Diabetic Retinopathy Complications in Patients with a History of Diabetic Retinopathy Temporary worsening of diabetic retinopathy has been reported with rapid improvement in glucose control. Patients with a history of diabetic retinopathy should be monitored",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Diabetic Retinopathy Complications: Have been reported in a cardiovascular outcomes trial. Monitor patients with a history of diabetic retinopathy",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_warfarin_narrow",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide",
+        "dulaglutide"
+      ],
+      "alongside": [
+        "warfarin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Because these medicines slow stomach emptying, the labels advise closer monitoring for swallowed medicines where exact blood levels matter, such as warfarin.",
+        "de": "Weil diese Medikamente die Magenentleerung verzögern, raten die Fachinformationen bei geschluckten Medikamenten mit engem Spielraum im Blut, wie Warfarin, zu engeren Kontrollen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Consider increased clinical or laboratory monitoring when used concomitantly with other oral medications that have a narrow therapeutic index or that require clinical monitoring.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic (EU)",
+          "euNumber": "EU/1/17/1251/002",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/ozempic-epar-product-information_en.pdf",
+          "quote": "Upon initiation of semaglutide treatment in patients on warfarin or other coumarin derivatives, frequent monitoring of INR is recommended.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "narrow therapeutic index (e.g., warfarin) when concomitantly administered with ZEPBOUND.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Saxenda (EU)",
+          "euNumber": "EU/1/15/992/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/saxenda-epar-product-information_en.pdf",
+          "quote": "A clinically relevant interaction with active substances with poor solubility or narrow therapeutic index such as warfarin cannot be excluded. Upon initiation of liraglutide treatment in patients on warfarin or other coumarin derivatives, more frequent monitoring of International Normalised Ratio (INR) is recommended.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Monitor drug levels of oral medications with a narrow therapeutic index (e.g., warfarin) when concomitantly administered with TRULICITY.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "glp_1_never_share_pen",
+      "compounds": [
+        "semaglutide",
+        "tirzepatide",
+        "liraglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "A multi-dose pen (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) is for one person only. Never share it, even with a new needle, because blood-borne infections can pass between people.",
+        "de": "Ein Mehrdosis-Pen (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) ist nur für eine Person. Auch mit neuer Nadel darf er nie geteilt werden, da Infektionen über das Blut übertragen werden können."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic (USA)",
+          "setId": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+          "quote": "Never share an OZEMPIC pen between patients , even if the needle is changed.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Never Share WEGOVY FlexTouch Between Patients , even if the needle is changed.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "Never share MOUNJARO KwikPen between patients, even if the pen needle is changed. Sharing poses a risk for transmission of blood-borne pathogens.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Victoza (USA)",
+          "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+          "quote": "VICTOZA pens must never be shared between patients, even if the needle is changed. Pen-sharing poses a risk for transmission of blood-borne pathogens.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Saxenda (USA)",
+          "setId": "3946d389-0926-4f77-a708-0acb8153b143",
+          "quote": "never share a SAXENDA pen with another person, even if the needle is changed. Sharing of the pen between patients may pose a risk of transmission of infection.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }

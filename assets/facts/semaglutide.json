@@ -11,15 +11,15 @@
       ],
       "aspect": "status",
       "text": {
-        "en": "Approved in the EU and the US for type 2 diabetes: as a weekly injection (Ozempic, in the EU since 2018) and as a daily tablet (Rybelsus in the EU since 2020, Ozempic tablets in the US).",
-        "de": "In der EU und den USA für Typ-2-Diabetes zugelassen: als wöchentliche Spritze (Ozempic, in der EU seit 2018) und als tägliche Tablette (Rybelsus in der EU seit 2020, Ozempic-Tabletten in den USA)."
+        "en": "Approved in the EU and the US for type 2 diabetes in adults: as a weekly injection (Ozempic, in the EU since 2018) and as a daily tablet (Rybelsus in the EU since 2020, Ozempic tablets in the US).",
+        "de": "In der EU und den USA für Typ-2-Diabetes bei Erwachsenen zugelassen: als wöchentliche Spritze (Ozempic, in der EU seit 2018) und als tägliche Tablette (Rybelsus in der EU seit 2020, Ozempic-Tabletten in den USA)."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Ozempic (USA)",
           "setId": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
-          "quote": "OZEMPIC is indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.",
+          "quote": "OZEMPIC is indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. […] Administer OZEMPIC once weekly",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -27,7 +27,7 @@
           "kind": "medicineLabel",
           "name": "Ozempic tablets (USA)",
           "setId": "27f15fac-7d98-4114-a2ec-92494a91da98",
-          "quote": "OZEMPIC tablets are indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.",
+          "quote": "OZEMPIC tablets are indicated: • as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus. […] Take OZEMPIC tablets orally once daily",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -58,15 +58,15 @@
       ],
       "aspect": "status",
       "text": {
-        "en": "Approved as Wegovy for losing weight, in the EU since 2022. The US label also names it to lower the risk of heart attack, stroke and cardiovascular death in adults with heart or blood-vessel disease and overweight or obesity.",
-        "de": "Als Wegovy zum Abnehmen zugelassen, in der EU seit 2022. Die US-Fachinformation nennt es auch, um bei Erwachsenen mit Herz-Kreislauf-Krankheit und Übergewicht oder Adipositas das Risiko für Herzinfarkt, Schlaganfall und Tod dadurch zu senken."
+        "en": "Approved as Wegovy for losing weight: as weekly injections in the EU since 2022 (today also for teens from age 12 with obesity) and today also as daily tablets in adults.",
+        "de": "Als Wegovy zum Abnehmen zugelassen: als wöchentliche Spritzen in der EU seit 2022 (heute auch für Jugendliche ab 12 Jahren mit Adipositas) und heute auch als tägliche Tabletten für Erwachsene."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "WEGOVY injection is indicated in combination with a reduced calorie diet and increased physical activity: • To reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight. • To reduce excess body weight and maintain weight reduction long term",
+          "quote": "To reduce excess body weight and maintain weight reduction long term in: • Adults and pediatric patients aged 12 years and older with obesity. […] WEGOVY tablets are indicated […] To reduce excess body weight and maintain weight reduction long term in adults […] Administer WEGOVY injection once weekly […] Take WEGOVY tablets orally once-daily",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -75,8 +75,50 @@
           "name": "Wegovy (EU)",
           "euNumber": "EU/1/21/1608/001",
           "url": "https://www.ema.europa.eu/en/documents/product-information/wegovy-epar-product-information_en.pdf",
-          "quote": "Wegovy is indicated as an adjunct to a reduced-calorie diet and increased physical activity for weight management […] Date of first authorisation: 06 January 2022",
+          "quote": "Wegovy is indicated as an adjunct to a reduced-calorie diet and increased physical activity for weight management […] Adolescents (≥ 12 years of age) […] Date of first authorisation: 06 January 2022",
           "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_status_heart_wegovy",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of Wegovy also names it to lower the risk of heart attack, stroke and death from them in adults with heart or blood-vessel disease and obesity or overweight.",
+        "de": "Die US-Fachinformation von Wegovy nennt es auch, um bei Erwachsenen mit Herz-Kreislauf-Krankheit und Adipositas oder Übergewicht das Risiko für Herzinfarkt, Schlaganfall und Tod dadurch zu senken."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "To reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_status_heart_ozempic",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of Ozempic injections also names it to lower heart attack, stroke and death from them in adults with type 2 diabetes and heart or blood-vessel disease.",
+        "de": "Die US-Fachinformation von Ozempic-Spritzen nennt es auch, um bei Erwachsenen mit Typ-2-Diabetes und Herz-Kreislauf-Krankheit das Risiko für Herzinfarkt, Schlaganfall und Tod dadurch zu senken."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic (USA)",
+          "setId": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+          "quote": "to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease.",
+          "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -88,8 +130,8 @@
       ],
       "aspect": "mechanism",
       "text": {
-        "en": "Semaglutide imitates GLP-1, a hormone of the gut, and is 94% identical to it. When blood sugar is high, it raises insulin and lowers glucagon. It also slows the emptying of the stomach and lowers appetite.",
-        "de": "Semaglutid ahmt GLP-1 nach, ein Hormon des Darms, und ist zu 94 % mit ihm identisch. Bei hohem Blutzucker erhöht es Insulin und senkt Glucagon. Außerdem verzögert es die Magenentleerung und senkt den Appetit."
+        "en": "Semaglutide imitates the body's own hormone GLP-1 and is 94% identical to it. When blood sugar is high, it raises insulin and lowers glucagon. It also slows stomach emptying and lowers appetite.",
+        "de": "Semaglutid ahmt das körpereigene Hormon GLP-1 nach und ist zu 94 % mit ihm identisch. Bei hohem Blutzucker erhöht es Insulin und senkt Glucagon. Außerdem verzögert es die Magenentleerung und senkt den Appetit."
       },
       "sources": [
         {
@@ -102,10 +144,11 @@
         },
         {
           "kind": "medicineLabel",
-          "name": "Wegovy (USA)",
-          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "GLP-1 is a physiological regulator of appetite and caloric intake, and the GLP-1 receptor is present in several areas of the brain involved in appetite regulation.",
-          "checkedBy": "openFda",
+          "name": "Ozempic (EU)",
+          "euNumber": "EU/1/17/1251/002",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/ozempic-epar-product-information_en.pdf",
+          "quote": "Semaglutide reduces body weight and body fat mass through lowered energy intake, involving an overall reduced appetite.",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -117,8 +160,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "With 2.4 mg a week and a changed lifestyle, people lost 14.9% of their weight in 68 weeks, with placebo 2.4%. The maker paid for the study.",
-        "de": "Mit 2,4 mg pro Woche und verändertem Lebensstil verloren die Teilnehmenden 14,9 % ihres Gewichts in 68 Wochen, mit Placebo 2,4 %. Der Hersteller bezahlte die Studie."
+        "en": "With 2.4 mg injected once a week and a changed lifestyle, adults without diabetes lost 14.9% of their weight on average in 68 weeks, with placebo 2.4%. The maker paid for the study.",
+        "de": "Mit 2,4 mg wöchentlich als Spritze und verändertem Lebensstil verloren Erwachsene ohne Diabetes im Schnitt 14,9 % ihres Gewichts in 68 Wochen, mit Placebo 2,4 %. Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
@@ -129,7 +172,7 @@
           },
           "pmid": "33567185",
           "doi": "10.1056/NEJMoa2032183",
-          "quote": "we enrolled 1961 adults with a body-mass index […] who did not have diabetes, and randomly assigned them, in a 2:1 ratio, to 68 weeks of treatment with once-weekly subcutaneous semaglutide (at a dose of 2.4 mg) or placebo, plus lifestyle intervention. […] The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group as compared with -2.4% with placebo […] Funded by Novo Nordisk",
+          "quote": "we enrolled 1961 adults with a body-mass index […] who did not have diabetes, and randomly assigned them, in a 2:1 ratio, to 68 weeks of treatment with once-weekly subcutaneous semaglutide (at a dose of 2.4 mg) or placebo, plus lifestyle intervention. […] The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group as compared with -2.4% with placebo […] In participants with overweight or obesity […] Funded by Novo Nordisk",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -142,20 +185,20 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In an extension of that study, 1 year after stopping 2.4 mg and the lifestyle program, people had regained 11.6 of the 17.3 percentage points they had lost.",
-        "de": "In einer Verlängerung dieser Studie hatten die Teilnehmenden 1 Jahr nach dem Absetzen von 2,4 mg und dem Lebensstilprogramm 11,6 der 17,3 verlorenen Prozentpunkte wieder zugenommen."
+        "en": "1 year after stopping weekly 2.4 mg semaglutide injections and the lifestyle program, people who finished 68 weeks regained 11.6 of 17.3 percentage points on average (placebo: 1.9 of 2.0). The maker paid.",
+        "de": "1 Jahr nach dem Absetzen von wöchentlichen 2,4-mg-Semaglutid-Spritzen und dem Lebensstilprogramm nahmen Teilnehmende nach 68 Wochen im Schnitt 11,6 von 17,3 Prozentpunkten wieder zu (Placebo: 1,9 von 2,0). Der Hersteller zahlte."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "327 participants from that study",
-            "de": "327 Teilnehmende aus dieser Studie"
+            "en": "327 adults with obesity or overweight who finished 68 weeks of semaglutide or placebo",
+            "de": "327 Erwachsene mit Adipositas oder Übergewicht nach 68 Wochen mit Semaglutid oder Placebo"
           },
           "pmid": "35441470",
           "doi": "10.1111/dom.14725",
-          "quote": "Extension analyses included 327 participants. From week 0 to week 68, mean weight loss was 17.3% (SD: 9.3%) with semaglutide and 2.0% (SD: 6.1%) with placebo. Following treatment withdrawal, semaglutide and placebo participants regained 11.6 (SD: 7.7) and 1.9 (SD: 4.8) percentage points of lost weight, respectively, by week 120 […] One year after withdrawal of once-weekly subcutaneous semaglutide 2.4 mg and lifestyle intervention, participants regained two-thirds of their prior weight loss",
-          "checkedBy": "pubMed",
+          "quote": "An off-treatment extension assessed for a further year a representative subset of participants who had completed 68 weeks of treatment. […] Extension analyses included 327 participants. From week 0 to week 68, mean weight loss was 17.3% (SD: 9.3%) with semaglutide and 2.0% (SD: 6.1%) with placebo. Following treatment withdrawal, semaglutide and placebo participants regained 11.6 (SD: 7.7) and 1.9 (SD: 4.8) percentage points of lost weight […] One year after withdrawal of once-weekly subcutaneous semaglutide 2.4 mg and lifestyle intervention […] The STEP 1 trial was funded by Novo Nordisk A/S.",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -168,8 +211,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In a direct comparison over 72 weeks, weight fell by 13.7% with semaglutide and by 20.2% with tirzepatide. The maker of tirzepatide paid for the study.",
-        "de": "In einem direkten Vergleich über 72 Wochen sank das Gewicht mit Semaglutid um 13,7 % und mit Tirzepatid um 20,2 %. Der Hersteller von Tirzepatid bezahlte die Studie."
+        "en": "In a direct open-label comparison over 72 weeks, weight fell by 13.7% on average with weekly semaglutide (1.7 or 2.4 mg) and by 20.2% with tirzepatide (10 or 15 mg). The maker of tirzepatide paid.",
+        "de": "In einem offenen Direktvergleich über 72 Wochen sank das Gewicht im Schnitt um 13,7 % mit wöchentlichem Semaglutid (1,7 oder 2,4 mg) und um 20,2 % mit Tirzepatid (10 oder 15 mg). Der Hersteller von Tirzepatid zahlte."
       },
       "sources": [
         {
@@ -180,7 +223,7 @@
           },
           "pmid": "40353578",
           "doi": "10.1056/NEJMoa2416394",
-          "quote": "receive the maximum tolerated dose of tirzepatide (10 mg or 15 mg) or the maximum tolerated dose of semaglutide (1.7 mg or 2.4 mg) subcutaneously once weekly for 72 weeks. […] A total of 751 participants underwent randomization. The least-squares mean percent change in weight at week 72 was -20.2% (95% confidence interval [CI], -21.4 to -19.1) with tirzepatide and -13.7% (95% CI, -14.9 to -12.6) with semaglutide (P<0.001). […] Funded by Eli Lilly",
+          "quote": "In this phase 3b, open-label, controlled trial […] receive the maximum tolerated dose of tirzepatide (10 mg or 15 mg) or the maximum tolerated dose of semaglutide (1.7 mg or 2.4 mg) subcutaneously once weekly for 72 weeks. […] A total of 751 participants underwent randomization. The least-squares mean percent change in weight at week 72 was -20.2% (95% confidence interval [CI], -21.4 to -19.1) with tirzepatide and -13.7% (95% CI, -14.9 to -12.6) with semaglutide (P<0.001). […] Funded by Eli Lilly",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -193,19 +236,19 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "Over an average of 39.8 months, 6.5% of the people with 2.4 mg a week had a heart attack, a stroke or died from a heart or blood-vessel cause, with placebo 8.0%. The maker paid for the study.",
-        "de": "In durchschnittlich 39,8 Monaten hatten 6,5 % der Menschen mit 2,4 mg pro Woche einen Herzinfarkt, einen Schlaganfall oder starben an einer Herz-Kreislauf-Ursache, mit Placebo 8,0 %. Der Hersteller bezahlte die Studie."
+        "en": "In adults with existing heart or blood-vessel disease and overweight or obesity, over 39.8 months on average, 6.5% with 2.4 mg a week had a heart attack, stroke or cardiovascular death, with placebo 8.0%. The maker paid.",
+        "de": "Bei Erwachsenen mit bestehender Herz-Kreislauf-Krankheit und Übergewicht oder Adipositas hatten in durchschnittlich 39,8 Monaten 6,5 % mit 2,4 mg pro Woche Herzinfarkt, Schlaganfall oder Herz-Kreislauf-Tod, mit Placebo 8,0 %. Der Hersteller zahlte."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "17,604 adults with heart or blood-vessel disease and overweight or obesity without diabetes",
-            "de": "17.604 Erwachsene mit Herz-Kreislauf-Krankheit und Übergewicht oder Adipositas ohne Diabetes"
+            "en": "17,604 adults aged 45 or older with heart or blood-vessel disease and overweight or obesity without diabetes",
+            "de": "17.604 Erwachsene ab 45 Jahren mit Herz-Kreislauf-Krankheit und Übergewicht oder Adipositas ohne Diabetes"
           },
           "pmid": "37952131",
           "doi": "10.1056/NEJMoa2307563",
-          "quote": "receive once-weekly subcutaneous semaglutide at a dose of 2.4 mg or placebo. The primary cardiovascular end point was a composite of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke […] A total of 17,604 patients were enrolled […] mean duration of follow-up was 39.8±9.4 months. A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group […] Funded by Novo Nordisk",
+          "quote": "we enrolled patients 45 years of age or older who had preexisting cardiovascular disease and a body-mass index […] of 27 or greater but no history of diabetes. […] receive once-weekly subcutaneous semaglutide at a dose of 2.4 mg or placebo. The primary cardiovascular end point was a composite of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke […] A total of 17,604 patients were enrolled […] mean duration of follow-up was 39.8±9.4 months. A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group […] Funded by Novo Nordisk",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
@@ -239,8 +282,8 @@
       ],
       "aspect": "halfLife",
       "text": {
-        "en": "Of an injection under the skin about 89% reaches the blood, of a tablet 1% to 2%.",
-        "de": "Von einer Spritze unter die Haut gelangen etwa 89 % ins Blut, von einer Tablette 1 % bis 2 %."
+        "en": "After an injection under the skin about 89% reaches the blood, of newer tablets 1% to 2%, and of older 3, 7 and 14 mg Rybelsus tablets 0.4% to 1%.",
+        "de": "Nach einer Spritze unter die Haut gelangen etwa 89 % ins Blut, von neueren Tabletten 1 % bis 2 % und von älteren Rybelsus-Tabletten mit 3, 7 und 14 mg 0,4 % bis 1 %."
       },
       "sources": [
         {
@@ -248,6 +291,14 @@
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
           "quote": "Absolute bioavailability of semaglutide is 89% following subcutaneous administration. […] Absolute bioavailability of semaglutide is estimated to be approximately 1% to 2% following oral tablet administration.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic tablets (USA)",
+          "setId": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "quote": "0.4% to 1% after oral administration of 3 mg, 7 mg and 14 mg of RYBELSUS. • 1% to 2% after oral administration of 1.5 mg, 4 mg, 9 mg and 25 mg of OZEMPIC tablets.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -260,15 +311,15 @@
       ],
       "aspect": "dose",
       "text": {
-        "en": "The US label of Ozempic starts with 0.25 mg once a week for 4 weeks, then 0.5 mg. If more is needed, it names 1 mg and then 2 mg.",
-        "de": "Die US-Fachinformation von Ozempic beginnt mit 0,25 mg einmal pro Woche für 4 Wochen, dann 0,5 mg. Wenn mehr nötig ist, nennt sie 1 mg und danach 2 mg."
+        "en": "For type 2 diabetes, the US label of Ozempic starts with 0.25 mg once a week for 4 weeks, then 0.5 mg. If more is needed after at least 4 weeks on each step, it names 1 mg and then 2 mg.",
+        "de": "Für Typ-2-Diabetes beginnt die US-Fachinformation von Ozempic mit 0,25 mg einmal pro Woche für 4 Wochen, dann 0,5 mg. Wenn nach je mindestens 4 Wochen mehr nötig ist, nennt sie 1 mg und dann 2 mg."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Ozempic (USA)",
           "setId": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
-          "quote": "Initiate OZEMPIC with a dosage of 0.25 mg injected subcutaneously once weekly for 4 weeks. […] After 4 weeks on the 0.25 mg dosage, increase the dosage to 0.5 mg once weekly. […] The recommended maintenance dosage is 0.5 mg, 1 mg, or 2 mg, injected subcutaneously once weekly, based on glycemic control.",
+          "quote": "type 2 diabetes mellitus. […] Start at 0.25 mg once weekly. After 4 weeks, increase the dosage to 0.5 mg once weekly. […] If additional glycemic control is needed, increase the dosage to 1 mg once weekly after at least 4 weeks on the 0.5 mg dose. […] If additional glycemic control is needed, increase the dosage to 2 mg once weekly after at least 4 weeks on the 1 mg dosage.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -281,36 +332,57 @@
       ],
       "aspect": "dose",
       "text": {
-        "en": "The US label of Wegovy starts with 0.25 mg once a week and goes up every 4 weeks: 0.5 mg, 1 mg, 1.7 mg, 2.4 mg. For weight loss in adults, the highest dose it names is 7.2 mg.",
-        "de": "Die US-Fachinformation von Wegovy beginnt mit 0,25 mg einmal pro Woche und steigert alle 4 Wochen: 0,5 mg, 1 mg, 1,7 mg, 2,4 mg. Zum Abnehmen bei Erwachsenen nennt sie als höchste Dosis 7,2 mg."
+        "en": "For weight loss in adults, the US label of Wegovy injections starts with 0.25 mg once a week and goes up every 4 weeks: 0.5 mg, 1 mg, 1.7 mg and usually 2.4 mg. After at least 4 weeks on 2.4 mg, it names up to 7.2 mg.",
+        "de": "Zum Abnehmen bei Erwachsenen beginnt die US-Fachinformation von Wegovy-Spritzen mit 0,25 mg einmal pro Woche und steigert alle 4 Wochen: 0,5 mg, 1 mg, 1,7 mg und meist 2,4 mg. Nach mindestens 4 Wochen mit 2,4 mg nennt sie bis zu 7,2 mg."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "Initiate at 0.25 mg once weekly for 4 weeks. Then follow the dosage escalation schedule in Table 1, titrating every 4 weeks […] 5 through 8 0.5 mg 9 through 12 1 mg 13 through 16 1.7 mg […] 2.4 mg (recommended) […] Weight Reduction in Adults […] maximum dosage of 7.2 mg subcutaneously once weekly.",
+          "quote": "Initiate at 0.25 mg once weekly for 4 weeks. Then follow the dosage escalation schedule in Table 1, titrating every 4 weeks […] 5 through 8 0.5 mg 9 through 12 1 mg 13 through 16 1.7 mg […] Weight Reduction in Adults • The maintenance dosage of WEGOVY for weight reduction in adults is either 1.7 mg or 2.4 mg (recommended) injected subcutaneously once weekly. • For patients who tolerate the 2.4 mg dosage for at least 4 weeks and additional weight reduction is clinically indicated, the dosage may be increased to a maximum dosage of 7.2 mg subcutaneously once weekly.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "semaglutide_dose_tablets",
+      "id": "semaglutide_dose_wegovy_teens",
       "compounds": [
         "semaglutide"
       ],
       "aspect": "dose",
       "text": {
-        "en": "The US labels of Wegovy and Ozempic tablets start with 1.5 mg a day for 30 days, then 4 mg and 9 mg. The highest dose they name is 25 mg.",
-        "de": "Die US-Fachinformationen der Wegovy- und Ozempic-Tabletten beginnen mit 1,5 mg am Tag für 30 Tage, dann 4 mg und 9 mg. Als höchste Dosis nennen sie 25 mg."
+        "en": "For teens from age 12 with obesity, the US label of Wegovy injections uses the same 4-week steps up to a maintenance dose of 1.7 mg or 2.4 mg once a week.",
+        "de": "Für Jugendliche ab 12 Jahren mit Adipositas nutzt die US-Fachinformation von Wegovy-Spritzen dieselben 4-Wochen-Schritte bis zu einer Erhaltungsdosis von 1,7 mg oder 2,4 mg einmal pro Woche."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "The recommended starting dosage of WEGOVY tablets is 1.5 mg taken orally once daily. […] 1 through 30 1.5 mg Dosage Escalation 31 through 60 4 mg 61 through 90 9 mg Maintenance Dosage 91 and onward 25 mg",
+          "quote": "titrating every 4 weeks […] Weight Reduction in Pediatric Patients Aged 12 Years and Older • The maintenance dosage of WEGOVY injection for weight reduction in pediatric patients aged 12 years and older is either 2.4 mg (recommended), 1.7 mg once weekly.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_dose_tablets_us",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "In the US, Wegovy (weight) and Ozempic (type 2 diabetes) tablets start with 1.5 mg a day and step up after at least 30 days each to 4 mg, 9 mg and at most 25 mg.",
+        "de": "In den USA beginnen Wegovy- (Gewicht) und Ozempic-Tabletten (Typ-2-Diabetes) mit 1,5 mg am Tag und steigern nach je mindestens 30 Tagen auf 4 mg, 9 mg und höchstens 25 mg."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Recommended Dosage of WEGOVY Tablets for Cardiovascular Risk Reduction or Weight Reduction in Adults • The recommended starting dosage of WEGOVY tablets is 1.5 mg taken orally once daily. […] 1 through 30 1.5 mg Dosage Escalation 31 through 60 4 mg 61 through 90 9 mg Maintenance Dosage 91 and onward 25 mg",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         },
@@ -318,7 +390,50 @@
           "kind": "medicineLabel",
           "name": "Ozempic tablets (USA)",
           "setId": "27f15fac-7d98-4114-a2ec-92494a91da98",
-          "quote": "Recommended starting dosage is 1.5 mg orally once daily for 30 days […] Increase the dosage to 4 mg orally once daily. […] increase the dosage to 9 mg orally once daily. […] increase the dosage to 25 mg orally once daily.",
+          "quote": "type 2 diabetes mellitus. […] Recommended starting dosage is 1.5 mg orally once daily for 30 days […] Increase the dosage to 4 mg orally once daily. • After at least 30 days on the 4 mg dosage, if additional glycemic control is needed, increase the dosage to 9 mg orally once daily. • After at least 30 days on the 9 mg dosage, if additional glycemic control is needed, increase the dosage to 25 mg orally once daily. • The maximum dosage of OZEMPIC tablets is 25 mg orally once daily.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_dose_tablets_eu",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "In the EU, Rybelsus tablets for type 2 diabetes start with 1.5 mg a day for one month, then 4 mg, and can go up after at least one month each to 9 mg, 25 mg and at most 50 mg.",
+        "de": "In der EU beginnen Rybelsus-Tabletten für Typ-2-Diabetes mit 1,5 mg am Tag für einen Monat, dann 4 mg, und können nach je mindestens einem Monat auf 9 mg, 25 mg und höchstens 50 mg steigen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Rybelsus (EU)",
+          "euNumber": "EU/1/20/1430/016",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/rybelsus-epar-product-information_en.pdf",
+          "quote": "type 2 diabetes mellitus […] The starting dose of semaglutide is 1.5 mg once daily for one month. After one month, the dose should be increased to a maintenance dose of 4 mg once daily. If needed, the dose can be escalated to the next higher dose after a minimum of one month on the current dose. The recommended single daily maintenance doses are 4 mg, 9 mg, 25 mg and 50 mg. The maximum recommended single daily dose of semaglutide is 50 mg.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_tablets_not_interchangeable",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "Rybelsus tablets with 3, 7 and 14 mg and the newer tablets with 1.5, 4 and 9 mg do not replace each other milligram for milligram, the US label says.",
+        "de": "Rybelsus-Tabletten mit 3, 7 und 14 mg und die neueren Tabletten mit 1,5, 4 und 9 mg ersetzen einander nicht Milligramm für Milligramm, sagt die US-Fachinformation."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic tablets (USA)",
+          "setId": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "quote": "3 mg orally once daily 2 1.5 mg orally once daily 7 mg orally once daily 4 mg orally once daily 14 mg orally once daily 3 9 mg orally once daily 1 RYBELSUS and OZEMPIC tablets are not substitutable on a mg-to-mg basis.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -331,8 +446,8 @@
       ],
       "aspect": "taking",
       "text": {
-        "en": "The labels of Ozempic and Wegovy injections say: once a week on the same day, at any time, with or without a meal, under the skin of belly, thigh or upper arm.",
-        "de": "Die Fachinformationen von Ozempic- und Wegovy-Spritzen sagen: einmal pro Woche am selben Tag, zu jeder Uhrzeit, mit oder ohne Mahlzeit, unter die Haut von Bauch, Oberschenkel oder Oberarm."
+        "en": "The US labels of Ozempic and Wegovy injections say: once a week on the same day, at any time, with or without a meal, under the skin of belly, thigh or upper arm.",
+        "de": "Die US-Fachinformationen von Ozempic- und Wegovy-Spritzen sagen: einmal pro Woche am selben Tag, zu jeder Uhrzeit, mit oder ohne Mahlzeit, unter die Haut von Bauch, Oberschenkel oder Oberarm."
       },
       "sources": [
         {
@@ -354,14 +469,14 @@
       ]
     },
     {
-      "id": "semaglutide_missed_dose",
+      "id": "semaglutide_missed_dose_ozempic",
       "compounds": [
         "semaglutide"
       ],
       "aspect": "taking",
       "text": {
-        "en": "After a missed dose, the US label of Ozempic says to inject within 5 days, otherwise to skip it. The one of Wegovy says to inject if the next dose is more than 2 days away, otherwise to skip it.",
-        "de": "Nach einer vergessenen Dosis sagt die US-Fachinformation von Ozempic: innerhalb von 5 Tagen spritzen, sonst auslassen. Die von Wegovy sagt: spritzen, wenn es bis zur nächsten mehr als 2 Tage sind, sonst auslassen."
+        "en": "After a missed Ozempic injection, the US label says to inject within 5 days, otherwise to skip it.",
+        "de": "Nach einer vergessenen Ozempic-Spritze sagt die US-Fachinformation: innerhalb von 5 Tagen spritzen, sonst auslassen."
       },
       "sources": [
         {
@@ -371,34 +486,138 @@
           "quote": "If a dose is missed, administer OZEMPIC as soon as possible within 5 days after the missed dose. If more than 5 days have passed, skip the missed dose",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
-        },
-        {
-          "kind": "medicineLabel",
-          "name": "Wegovy (USA)",
-          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "If one dose of WEGOVY injection is missed and the next scheduled dose is: • More than 2 days away, administer WEGOVY injection as soon as possible. • Less than 2 days away, do not administer",
-          "checkedBy": "openFda",
-          "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "semaglutide_taking_tablets",
+      "id": "semaglutide_missed_dose_wegovy",
       "compounds": [
         "semaglutide"
       ],
       "aspect": "taking",
       "text": {
-        "en": "The labels of the tablets say: whole, on an empty stomach in the morning, with at most 120 mL of water, then at least 30 minutes without food, drink or other medicines.",
-        "de": "Die Fachinformationen der Tabletten sagen: im Ganzen, morgens nüchtern, mit höchstens 120 ml Wasser, danach mindestens 30 Minuten ohne Essen, Trinken und andere Medikamente."
+        "en": "After a missed Wegovy injection, the US label says to inject if the next dose is more than 2 days away, otherwise skip it. After 2 missed doses in a row, restart at a lower dose.",
+        "de": "Nach einer vergessenen Wegovy-Spritze sagt die US-Fachinformation: spritzen, wenn bis zur nächsten mehr als 2 Tage sind, sonst auslassen. Nach 2 verpassten Dosen in Folge niedriger neu starten."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "Take WEGOVY tablets orally once-daily on an empty stomach in the morning with water […] Swallow tablets whole. […] After taking WEGOVY tablet wait at least 30 minutes before eating food, drinking beverages or taking other oral medications.",
+          "quote": "If one dose of WEGOVY injection is missed and the next scheduled dose is: • More than 2 days away, administer WEGOVY injection as soon as possible. • Less than 2 days away, do not administer […] If 2 or more consecutive doses of WEGOVY injection are missed, reinitiate dosage escalation at a lower dosage",
           "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_missed_dose_tablets",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "After a missed semaglutide tablet, the labels say to skip it and take the next dose the following day.",
+        "de": "Nach einer vergessenen Semaglutid-Tablette sagen die Fachinformationen: auslassen und die nächste Dosis am folgenden Tag nehmen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "If a dose of WEGOVY tablets is missed, skip the missed dose and take the next dose the following day.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Rybelsus (EU)",
+          "euNumber": "EU/1/20/1430/016",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/rybelsus-epar-product-information_en.pdf",
+          "quote": "If a dose is missed, the missed dose should be skipped and the next dose should be taken the following day.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_taking_tablets_eu",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "In the EU, the labels of Rybelsus and Wegovy tablets say: whole, on an empty stomach after at least 8 hours of fasting, with at most 120 mL of water, then at least 30 minutes without food, drink or other oral medicines.",
+        "de": "In der EU sagen die Fachinformationen von Rybelsus und Wegovy-Tabletten: im Ganzen, nüchtern nach mindestens 8 Stunden Fasten, mit höchstens 120 ml Wasser, danach mindestens 30 Minuten ohne Essen, Trinken und andere geschluckte Medikamente."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Rybelsus (EU)",
+          "euNumber": "EU/1/20/1430/016",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/rybelsus-epar-product-information_en.pdf",
+          "quote": "This medicinal product should be taken on an empty stomach after a recommended fasting period of at least 8 hours […] It should be swallowed whole with a sip of water (up to half a glass of water equivalent to 120 mL). […] Patients should wait at least 30 minutes before eating, drinking or taking other oral medicinal products.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy tablets (EU)",
+          "euNumber": "EU/1/21/1608/013",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/wegovy-epar-product-information_en.pdf",
+          "quote": "This medicinal product should be taken on an empty stomach after a recommended fasting period of at least 8 hours […] It should be swallowed whole with a sip of water (up to half a glass of water equivalent to 120 mL). […] Patients should wait at least 30 minutes before eating, drinking or taking other oral medicinal products.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_taking_tablets_us",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "In the US, the labels of Wegovy and Ozempic tablets say: whole, on an empty stomach in the morning with up to 4 ounces of water, then at least 30 minutes without food, drink or other oral medicines.",
+        "de": "In den USA sagen die Fachinformationen von Wegovy- und Ozempic-Tabletten: im Ganzen, morgens nüchtern mit höchstens 4 Unzen Wasser, danach mindestens 30 Minuten ohne Essen, Trinken und andere geschluckte Medikamente."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Take WEGOVY tablets orally once-daily on an empty stomach in the morning with water (up to 4 ounces). […] Swallow tablets whole. […] After taking WEGOVY tablet wait at least 30 minutes before eating food, drinking beverages or taking other oral medications.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic tablets (USA)",
+          "setId": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "quote": "Take OZEMPIC tablets orally once daily on an empty stomach in the morning with water (up to 4 ounces of water) […] Swallow tablets whole. […] After taking OZEMPIC tablets, wait at least 30 minutes before eating food, drinking beverages or taking other oral medications.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_storage_pens_eu",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "In the EU, unopened pens belong in the refrigerator at 2°C to 8°C and must not freeze. An opened 4-dose Ozempic pen or Wegovy FlexTouch pen keeps for 6 weeks, below 30°C or in the refrigerator.",
+        "de": "In der EU gehören ungeöffnete Pens bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Ein geöffneter Ozempic-Pen mit 4 Dosen oder Wegovy-FlexTouch-Pen hält 6 Wochen, unter 30 °C oder im Kühlschrank."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic (EU)",
+          "euNumber": "EU/1/17/1251/002",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/ozempic-epar-product-information_en.pdf",
+          "quote": "Ozempic 0.25 mg, 0.5 mg, 1 mg and 2 mg (4 dose pens) 6 weeks […] Store below 30 °C or in a refrigerator (2 °C–8 °C). Do not freeze Ozempic.",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         },
         {
@@ -406,21 +625,21 @@
           "name": "Wegovy (EU)",
           "euNumber": "EU/1/21/1608/001",
           "url": "https://www.ema.europa.eu/en/documents/product-information/wegovy-epar-product-information_en.pdf",
-          "quote": "It should be swallowed whole with a sip of water (up to half a glass of water equivalent to 120 mL).",
+          "quote": "Pre-filled pen, FlexTouch […] After first use: 6 weeks. Store below 30 °C or in a refrigerator (2 °C to 8 °C). […] Do not freeze.",
           "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "semaglutide_storage_pens",
+      "id": "semaglutide_storage_pens_us",
       "compounds": [
         "semaglutide"
       ],
       "aspect": "storage",
       "text": {
-        "en": "Unopened pens belong in the refrigerator at 2°C to 8°C and must not freeze. An opened Ozempic or Wegovy FlexTouch pen keeps for 56 days, in the refrigerator or at 15°C to 30°C.",
-        "de": "Ungeöffnete Pens gehören bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Ein geöffneter Ozempic- oder Wegovy-FlexTouch-Pen hält 56 Tage, im Kühlschrank oder bei 15 °C bis 30 °C."
+        "en": "In the US, unopened pens belong in the refrigerator at 2°C to 8°C and must not freeze. An opened Ozempic or Wegovy FlexTouch pen keeps for 56 days, at 15°C to 30°C or in the refrigerator.",
+        "de": "In den USA gehören ungeöffnete Pens bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Ein geöffneter Ozempic- oder Wegovy-FlexTouch-Pen hält 56 Tage, bei 15 °C bis 30 °C oder im Kühlschrank."
       },
       "sources": [
         {
@@ -442,22 +661,61 @@
       ]
     },
     {
-      "id": "semaglutide_storage_single_tablets",
+      "id": "semaglutide_storage_single",
       "compounds": [
         "semaglutide"
       ],
       "aspect": "storage",
       "text": {
-        "en": "Single-dose Wegovy pens keep for up to 28 days at 8°C to 30°C. Tablets stay dry in their bottle at 20°C to 25°C, or briefly between 15°C and 30°C.",
-        "de": "Einzeldosis-Pens von Wegovy halten bis zu 28 Tage bei 8 °C bis 30 °C. Tabletten bleiben trocken in ihrer Flasche bei 20 °C bis 25 °C, kurzzeitig auch zwischen 15 °C und 30 °C."
+        "en": "Before removing the cap, unopened single-dose Wegovy pens can stay unrefrigerated for up to 28 days (8°C to 30°C in the US, up to 30°C in the EU).",
+        "de": "Vor dem Abnehmen der Kappe dürfen ungeöffnete Wegovy-Einzeldosis-Pens bis zu 28 Tage ungekühlt bleiben (8 °C bis 30 °C in den USA, bis 30 °C in der EU)."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "the pen can be kept from 8°C to 30°C (46°F to 86°F) up to 28 days. […] Store at 20°C to 25°C (68°F to 77°F); excursions permitted to 15°C to 30°C (59°F to 86°F) […] Store WEGOVY tablet in the original bottle until use to protect tablets from moisture. Store WEGOVY tablets in a dry place away from moisture.",
+          "quote": "If needed, prior to the pen or syringe cap removal, the pen can be kept from 8°C to 30°C (46°F to 86°F) up to 28 days.",
           "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (EU)",
+          "euNumber": "EU/1/21/1608/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/wegovy-epar-product-information_en.pdf",
+          "quote": "Wegovy may be stored unrefrigerated for up to 28 days at a temperature not above 30 °C.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_storage_tablets",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "In the US, semaglutide tablets stay dry in their bottle at 20°C to 25°C (15°C to 30°C permitted). In the EU, blister packs need no special temperature, only protection from light and moisture.",
+        "de": "In den USA bleiben Semaglutid-Tabletten trocken in ihrer Flasche bei 20 °C bis 25 °C (15 °C bis 30 °C erlaubt). In der EU brauchen Blister keine besondere Temperatur, nur Schutz vor Licht und Feuchtigkeit."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Store at 20°C to 25°C (68°F to 77°F); excursions permitted to 15°C to 30°C (59°F to 86°F) […] Store WEGOVY tablet in the original bottle until use to protect tablets from moisture. Store WEGOVY tablets in a dry place away from moisture.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy tablets (EU)",
+          "euNumber": "EU/1/21/1608/013",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/wegovy-epar-product-information_en.pdf",
+          "quote": "Store in the original package in order to protect from moisture and light. This medicinal product does not require any special temperature storage conditions.",
+          "checkedBy": "hand",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -469,15 +727,15 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "With 2.4 mg of Wegovy, the most frequent side effects were nausea (44%, with placebo 16%), diarrhea (30%, 16%), vomiting (24%, 6%), constipation (24%, 11%) and belly pain (20%, 10%).",
-        "de": "Bei 2,4 mg Wegovy waren die häufigsten Nebenwirkungen Übelkeit (44 %, mit Placebo 16 %), Durchfall (30 %, 16 %), Erbrechen (24 %, 6 %), Verstopfung (24 %, 11 %) und Bauchschmerzen (20 %, 10 %)."
+        "en": "With 2.4 mg Wegovy injections a week, the most frequent side effects were nausea (44%, with placebo 16%), diarrhea (30%, 16%), vomiting (24%, 6%), constipation (24%, 11%) and belly pain (20%, 10%).",
+        "de": "Bei 2,4 mg Wegovy-Spritzen pro Woche waren die häufigsten Nebenwirkungen Übelkeit (44 %, mit Placebo 16 %), Durchfall (30 %, 16 %), Erbrechen (24 %, 6 %), Verstopfung (24 %, 11 %) und Bauchschmerzen (20 %, 10 %)."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "WEGOVY Injection (2.4 mg Once Weekly) N=2,116 % Nausea 16 44 Diarrhea 16 30 Vomiting 6 24 Constipation 11 24 Abdominal Pain a 10 20",
+          "quote": "Placebo N=1,261 % WEGOVY Injection (2.4 mg Once Weekly) N=2,116 % Nausea 16 44 Diarrhea 16 30 Vomiting 6 24 Constipation 11 24 Abdominal Pain a 10 20",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -490,36 +748,104 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "At the lower Ozempic doses, nausea happened in 15.8% with 0.5 mg and 20.3% with 1 mg, compared with 6.1% with placebo.",
-        "de": "Bei den niedrigeren Ozempic-Dosen trat Übelkeit bei 15,8 % mit 0,5 mg und 20,3 % mit 1 mg auf, gegenüber 6,1 % mit Placebo."
+        "en": "In type 2 diabetes trials of Ozempic, nausea happened in 15.8% with 0.5 mg and 20.3% with 1 mg a week, compared with 6.1% with placebo.",
+        "de": "In Typ-2-Diabetes-Studien zu Ozempic trat Übelkeit bei 15,8 % mit 0,5 mg und 20,3 % mit 1 mg pro Woche auf, gegenüber 6,1 % mit Placebo."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Ozempic (USA)",
           "setId": "adec4fd2-6858-4c99-91d4-531f5f2a2d79",
-          "quote": "Placebo (N=262) % OZEMPIC 0.5 mg (N=260) % OZEMPIC 1 mg (N=261) % Nausea 6.1 15.8 20.3",
+          "quote": "Patients with Type 2 Diabetes Mellitus […] Placebo (N=262) % OZEMPIC 0.5 mg (N=260) % OZEMPIC 1 mg (N=261) % Nausea 6.1 15.8 20.3",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
       ]
     },
     {
-      "id": "semaglutide_warnings",
+      "id": "semaglutide_heart_rate",
       "compounds": [
         "semaglutide"
       ],
       "aspect": "warnings",
       "text": {
-        "en": "The US labels also warn of gallstones, worsening eye disease in people with type 2 diabetes, and kidney injury after heavy fluid loss.",
-        "de": "Die US-Fachinformationen warnen außerdem vor Gallensteinen, sich verschlechternden Augenschäden bei Typ-2-Diabetes und Nierenschäden nach starkem Flüssigkeitsverlust."
+        "en": "The US label of Wegovy also warns of an increased resting heart rate (1 to 4 beats a minute on average in adult weight trials) and advises regular checks.",
+        "de": "Die US-Fachinformation von Wegovy warnt auch vor einem höheren Ruhepuls (im Schnitt 1 bis 4 Schläge pro Minute in Abnehmstudien bei Erwachsenen) und rät zu regelmäßigen Kontrollen."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "Acute Gallbladder Disease : Has occurred in clinical trials. If cholelithiasis is suspected […] Acute Kidney Injury Due to Volume Depletion […] Diabetic Retinopathy Complications in Patients with Type 2 Diabetes",
+          "quote": "Heart Rate Increase : Monitor heart rate at regular intervals. […] Mean increases in resting heart rate of 1 to 4 beats per minute (bpm) were observed in WEGOVY injection-treated adult patients compared to placebo in clinical trials for weight reduction.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_pregnancy",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Both US and EU labels say to stop semaglutide at least 2 months before a planned pregnancy because it stays in the body so long, and to stop if pregnancy occurs.",
+        "de": "US- und EU-Fachinformationen sagen, Semaglutid mindestens 2 Monate vor einer geplanten Schwangerschaft abzusetzen, weil es so lange im Körper bleibt, und bei Eintritt einer Schwangerschaft abzusetzen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "discontinue WEGOVY when pregnancy is recognized. […] discontinue WEGOVY at least 2 months before a planned pregnancy because of the long half-life of semaglutide.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic (EU)",
+          "euNumber": "EU/1/17/1251/002",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/ozempic-epar-product-information_en.pdf",
+          "quote": "If a patient wishes to become pregnant, or pregnancy occurs, semaglutide should be discontinued. Semaglutide should be discontinued at least 2 months before a planned pregnancy due to the long half-life",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_breastfeeding",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The EU labels say not to use semaglutide while breastfeeding. The US labels of Wegovy and Ozempic tablets also advise against breastfeeding.",
+        "de": "Die EU-Fachinformationen sagen, Semaglutid in der Stillzeit nicht anzuwenden. Auch die US-Fachinformationen der Wegovy- und Ozempic-Tabletten raten vom Stillen ab."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic (EU)",
+          "euNumber": "EU/1/17/1251/002",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/ozempic-epar-product-information_en.pdf",
+          "quote": "semaglutide should not be used during breast-feeding.",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Breastfeeding not recommended during treatment with WEGOVY tablets.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Ozempic tablets (USA)",
+          "setId": "27f15fac-7d98-4114-a2ec-92494a91da98",
+          "quote": "Lactation : Breastfeeding not recommended.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }
@@ -536,8 +862,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "Neither injections nor tablets of semaglutide lowered how much ethinyl estradiol and levonorgestrel from a contraceptive pill reached the blood.",
-        "de": "Weder Spritzen noch Tabletten mit Semaglutid senkten, wie viel Ethinylestradiol und Levonorgestrel aus einer Verhütungspille ins Blut gelangte."
+        "en": "Neither 1 mg weekly injections nor semaglutide tablets lowered how much ethinyl estradiol and levonorgestrel from a contraceptive pill reached the blood.",
+        "de": "Weder 1-mg-Wochenspritzen noch Semaglutid-Tabletten senkten, wie viel Ethinylestradiol und Levonorgestrel aus einer Verhütungspille ins Blut gelangte."
       },
       "sources": [
         {
@@ -548,7 +874,7 @@
           },
           "pmid": "25475122",
           "doi": "10.1002/jcph.443",
-          "quote": "Postmenopausal women with T2D (n = 43) […] Semaglutide did not reduce the bioavailability of ethinylestradiol and levonorgestrel.",
+          "quote": "Postmenopausal women with T2D (n = 43) […] during (steady-state 1.0 mg) semaglutide treatment (subcutaneous once weekly […] Semaglutide did not reduce the bioavailability of ethinylestradiol and levonorgestrel.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         },
@@ -576,15 +902,15 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "Together with tablets of semaglutide, 33% more levothyroxine reached the blood.",
-        "de": "Zusammen mit Tabletten mit Semaglutid gelangte 33 % mehr Levothyroxin ins Blut."
+        "en": "In a single-dose study with semaglutide tablets, 33% more levothyroxine reached the blood overall while its peak did not change. The US label advises closer lab checks.",
+        "de": "In einer Einzeldosis-Studie mit Semaglutid-Tabletten gelangten insgesamt 33 % mehr Levothyroxin ins Blut, während der Höchstwert gleich blieb. Die US-Fachinformation rät zu engeren Laborkontrollen."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Wegovy (USA)",
           "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
-          "quote": "In a drug interaction study with the semaglutide tablet, levothyroxine exposure was increased 33%",
+          "quote": "Consider increased clinical or laboratory monitoring […] AUC of was increased by 33% following administration of a single dose of levothyroxine 600 mcg concomitantly administered with oral semaglutide. Maximum exposure (C max ) was unchanged.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
         }

@@ -302,7 +302,7 @@ void main() {
       }
     });
 
-    test('every fact of a library compound has an aspect', () {
+    test('every fact in a library file names its compounds and aspect', () {
       final library = {
         for (final fact in facts)
           if (fact.aspect != null) ...fact.compounds,
@@ -312,9 +312,13 @@ void main() {
         containsAll(
             ['semaglutide', 'tirzepatide', 'liraglutide', 'dulaglutide']),
       );
-      for (final fact in facts) {
-        if (fact.compounds.any(library.contains)) {
-          expect(fact.aspect, isNotNull, reason: fact.id);
+      for (final MapEntry(key: path, value: topic) in topics.entries) {
+        if (!topic.facts.any((fact) => fact.compounds.any(library.contains))) {
+          continue;
+        }
+        for (final fact in topic.facts) {
+          expect(fact.compounds, isNotEmpty, reason: '$path ${fact.id}');
+          expect(fact.aspect, isNotNull, reason: '$path ${fact.id}');
         }
       }
     });
@@ -376,6 +380,7 @@ const _words = {
   'seventy-three': 73,
   'thirty-seven': 37,
   'twenty-eight': 28,
+  'twenty-two': 22,
   'twenty-one': 21,
   'eight-hour': 8,
   'sixty-two': 62,
