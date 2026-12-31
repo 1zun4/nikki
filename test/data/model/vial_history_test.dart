@@ -416,6 +416,5 @@ void main() {
 
     expect(Vial.fromMap(vial.toMap()).toMap(), vial.toMap());
     expect(Vial.fromMap(vial.toMap()).startStrength, _f('10/3'));
-    expect(vial.holdsOnlyStrength, isFalse);
   });
 }

@@ -8,9 +8,11 @@ const _tables = [
   'medication_intakes',
   'blood_tests',
   'nikki_measurements',
+  'nikki_vials',
+  'nikki_mixing_liquids',
 ];
 
-const _shared = {'supply_items'};
+const _shared = {'supply_items', 'nikki_vials', 'nikki_mixing_liquids'};
 
 /// @agent claude-opus-5-6
 String visibleRows(String table, {int? person}) {

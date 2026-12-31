@@ -18,6 +18,7 @@ enum VialProblem {
   moreThanItHeld,
   syringeTooSmall,
   differentUnits,
+  dosesToAnswer,
 }
 
 typedef Calculated = ({Rational? value, VialProblem? problem});

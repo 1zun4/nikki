@@ -102,6 +102,32 @@ class VialHistory {
         doses: doses ?? this.doses,
       );
 
+  VialHistory withLiquids(List<VialLiquid> liquids) {
+    VialHistory next({required bool keepsStrengths}) {
+      final vial = startedVial;
+      final isMixedAnew =
+          copyWith(liquids: liquids)._mixedVolume != _mixedVolume;
+      final next = copyWith(
+        vial: vial.withStartStrength(
+          isMixedAnew ? null : vial.startStrength,
+          keepsStrengths: keepsStrengths,
+        ),
+        liquids: liquids,
+      );
+      return switch (next.enteredStrength) {
+        final entered? when !next.hasAddedLiquid => next.copyWith(
+            item: item.copyWith(dosePerUnit: entered.stored),
+          ),
+        _ => next,
+      };
+    }
+
+    final after = next(keepsStrengths: true);
+    if (after.hasAddedLiquid) return after;
+    final plain = next(keepsStrengths: false);
+    return !keepsStrengths || plain.drawn == drawn ? plain : after;
+  }
+
   bool isAtMixing(VialLiquid liquid) => switch (vial?.mixedOn) {
         final mixedOn? => !liquid.time.isAfter(mixedOn),
         null => false,
@@ -109,18 +135,31 @@ class VialHistory {
 
   late final bool hasAddedLiquid = !liquids.every(isAtMixing);
 
+  bool get keepsStrengths => hasAddedLiquid || (vial?.keepsStrengths ?? false);
+
   late final Rational? enteredStrength = () {
     if (vial?.startStrength case final strength?) return strength;
-    final mixed = liquids
-        .where(isAtMixing)
-        .fold(Rational.zero, (sum, liquid) => sum + liquid.volume);
-    return mixed > Rational.zero ? item.totalDose.toRational() / mixed : null;
+    return _mixedVolume > Rational.zero
+        ? item.totalDose.toRational() / _mixedVolume
+        : null;
   }();
 
   late final Rational? startStrength =
-      hasAddedLiquid || enteredStrength?.stored == item.dosePerUnit
+      keepsStrengths || enteredStrength?.stored == item.dosePerUnit
           ? enteredStrength
           : item.dosePerUnit.toRational();
+
+  Vial get startedVial {
+    final vial = this.vial ??
+        Vial(id: item.id, supplyItemId: item.id, stage: VialStage.inUse);
+    return startStrength == enteredStrength
+        ? vial
+        : vial.withStartStrength(startStrength);
+  }
+
+  Rational get _mixedVolume => liquids
+      .where(isAtMixing)
+      .fold(Rational.zero, (sum, liquid) => sum + liquid.volume);
 
   late final VialContents start = switch (startStrength) {
     final strength? => VialContents.ofStrength(item.totalDose, strength),
@@ -175,7 +214,7 @@ class VialHistory {
         case final SupplyAdjustment adjustment:
           change = adjustment.change;
         case final VialDose dose:
-          final drawnAt = hasAddedLiquid ? dose.strength ?? strength : strength;
+          final drawnAt = keepsStrengths ? dose.strength ?? strength : strength;
           change = -(dose.amount + dose.lost * (drawnAt ?? Decimal.zero));
       }
       contents = contents.withAmount(contents.amount + change);

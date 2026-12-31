@@ -39,6 +39,7 @@ class Vial {
   final Decimal? amount;
   final List<CompoundPart> parts;
   final Rational? startStrength;
+  final bool keepsStrengths;
   final DateTime? mixedOn;
   final Date? openedOn;
   final Date? expiresOn;
@@ -58,6 +59,7 @@ class Vial {
     this.amount,
     this.parts = const [],
     this.startStrength,
+    this.keepsStrengths = false,
     this.mixedOn,
     this.openedOn,
     this.expiresOn,
@@ -93,6 +95,7 @@ class Vial {
             CompoundPart.fromMap(Map<String, Object?>.from(part as Map)),
         ],
         startStrength: (map['startStrength'] as String?)?.toFraction,
+        keepsStrengths: map['keepsStrengths'] == 1,
         mixedOn: _time(map['mixedOn']),
         openedOn: (map['openedOn'] as String?)?.toDate,
         expiresOn: (map['expiresOn'] as String?)?.toDate,
@@ -119,6 +122,7 @@ class Vial {
         'amount': amount?.toString(),
         'parts': jsonEncode([for (final part in parts) part.toMap()]),
         'startStrength': startStrength?.toString(),
+        'keepsStrengths': keepsStrengths ? 1 : 0,
         'mixedOn': mixedOn?.toUtc().toIso8601String(),
         'openedOn': openedOn?.toString(),
         'expiresOn': expiresOn?.toString(),
@@ -128,19 +132,12 @@ class Vial {
         'syringe': syringe?.name,
       };
 
-  bool get holdsOnlyStrength =>
-      const {
-        'id',
-        'supplyItemId',
-        'stage',
-        'parts',
-        'startStrength',
-      }.containsAll([
-        for (final MapEntry(:key, :value) in toMap().entries)
-          if (value != null) key,
-      ]) &&
-      stage == VialStage.inUse &&
-      parts.isEmpty;
+  Vial withStartStrength(Rational? strength, {bool? keepsStrengths}) =>
+      Vial.fromMap({
+        ...toMap(),
+        'startStrength': strength?.toString(),
+        if (keepsStrengths != null) 'keepsStrengths': keepsStrengths ? 1 : 0,
+      });
 
   List<(CompoundPart, Rational)> partsIn(
     Rational amount, {
@@ -231,7 +228,7 @@ enum AdjustmentReason { spilled, counted, other }
 
 /// @agent claude-opus-5-6
 class SupplyAdjustment {
-  static const _reasonsWithoutTime = {'edited', 'import', 'strength'};
+  static const _reasonsWithoutTime = {'edited', 'import'};
 
   final int id;
   final int supplyItemId;
