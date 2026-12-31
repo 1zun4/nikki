@@ -504,6 +504,59 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as _i3.VialContents);
 
   @override
+  _i3.VialContents contentsAt(
+    _i13.MedicationSupplyItem? item,
+    DateTime? time, {
+    int? withoutIntake,
+  }) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #contentsAt,
+          [
+            item,
+            time,
+          ],
+          {#withoutIntake: withoutIntake},
+        ),
+        returnValue: _FakeVialContents_1(
+          this,
+          Invocation.method(
+            #contentsAt,
+            [
+              item,
+              time,
+            ],
+            {#withoutIntake: withoutIntake},
+          ),
+        ),
+        returnValueForMissingStub: _FakeVialContents_1(
+          this,
+          Invocation.method(
+            #contentsAt,
+            [
+              item,
+              time,
+            ],
+            {#withoutIntake: withoutIntake},
+          ),
+        ),
+      ) as _i3.VialContents);
+
+  @override
+  List<(_i13.MedicationSupplyItem, _i17.VialStep)> vialsOfDose(int? intakeId) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #vialsOfDose,
+          [intakeId],
+        ),
+        returnValue: <(_i13.MedicationSupplyItem, _i17.VialStep)>[],
+        returnValueForMissingStub: <(
+          _i13.MedicationSupplyItem,
+          _i17.VialStep
+        )>[],
+      ) as List<(_i13.MedicationSupplyItem, _i17.VialStep)>);
+
+  @override
   _i15.VialStage stageOf(_i13.MedicationSupplyItem? item) =>
       (super.noSuchMethod(
         Invocation.method(
