@@ -63,6 +63,7 @@ void main() {
     await $('2 doses left').waitUntilVisible();
     await $.tapKey('overdueTaken');
     await $('1 dose left').waitUntilVisible();
+    await $.pump(const Duration(milliseconds: 600));
     await $.tapKey('overdueMissed');
     await $('Nothing is overdue.').waitUntilVisible();
     await $.goBack();
