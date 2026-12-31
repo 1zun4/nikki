@@ -60,7 +60,7 @@ class CountedEntry {
     final strength = start.strength.value;
     final count = start.volume.value;
     final sprayVolume = history.vial?.sprayVolume;
-    final amount = start.countsOnly(history.item.molecule)
+    final amount = molecule.massUnit != history.item.molecule.massUnit
         ? null
         : _isPerCount(start.measure)
             ? strength
