@@ -9,8 +9,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/units.dart';
+import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/person_settings.dart';
 import 'package:mona/theme/custom_theme_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -51,9 +54,63 @@ class PreferencesService extends ChangeNotifier {
   static const _customThemeSettingsKey = 'custom_theme_settings';
   static const bool defaultCustomThemeEnabled = false;
 
-  late final SharedPreferences _prefs;
+  static const _diaryKeys = {
+    _customMoleculesKey,
+    _estradiolUnitKey,
+    _testosteroneUnitKey,
+    _placementsListKey,
+    _scheduleOrderKey,
+    _placementSuggestionPerScheduleKey,
+    _hrtStartDateKey,
+    _logicalDayStartMinutesKey,
+    _calibrationEnabledKey,
+  };
 
-  PreferencesService._(this._prefs);
+  static const _deviceKeys = {
+    _notificationsEnabledKey,
+    _languageTagKey,
+    _autoCheckUpdatesKey,
+    _hrtCounterEnabledKey,
+    _slimeModeEnabledKey,
+    _customThemeEnabledKey,
+    _customThemeSettingsKey,
+  };
+
+  late final SharedPreferences _prefs;
+  final PersonSettings _settings;
+
+  PreferencesService._(this._prefs, this._settings);
+
+  /// @agent claude-opus-5-6
+  void selectPerson(int person) {
+    selectedPerson = person;
+    logicalDayStartMinutes = logicalDayStartMinutesRaw;
+    notifyListeners();
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> reload() async {
+    await _settings.load();
+    selectPerson(yourself);
+  }
+
+  /// @agent claude-opus-5-6
+  Map<String, Object> get deviceSettings => {
+        for (final key in _deviceKeys)
+          if (_prefs.get(key) case final value?) key: value,
+      };
+
+  /// @agent claude-opus-5-6
+  Future<void> setDeviceSettings(Map<String, Object?> settings) async {
+    for (final key in _deviceKeys) {
+      await switch (settings[key]) {
+        final bool value => _prefs.setBool(key, value),
+        final String value => _prefs.setString(key, value),
+        _ => _prefs.remove(key),
+      };
+    }
+    notifyListeners();
+  }
 
   bool get customThemeEnabled =>
       _prefs.getBool(_customThemeEnabledKey) ?? defaultCustomThemeEnabled;
@@ -118,23 +175,23 @@ class PreferencesService extends ChangeNotifier {
     notifyListeners();
   }
 
-  EstradiolUnit get estradiolUnit => EstradiolUnit
-      .values[_prefs.getInt(_estradiolUnitKey) ?? defaultEstradiolUnit.index];
+  EstradiolUnit get estradiolUnit => EstradiolUnit.values[
+      _settings.getInt(_estradiolUnitKey) ?? defaultEstradiolUnit.index];
   TestosteroneUnit get testosteroneUnit => TestosteroneUnit.values[
-      _prefs.getInt(_testosteroneUnitKey) ?? defaultTestosteroneUnit.index];
+      _settings.getInt(_testosteroneUnitKey) ?? defaultTestosteroneUnit.index];
 
   Future<void> setEstradiolUnit(EstradiolUnit unit) async {
-    await _prefs.setInt(_estradiolUnitKey, unit.index);
+    await _settings.setInt(_estradiolUnitKey, unit.index);
     notifyListeners();
   }
 
   Future<void> setTestosteroneUnit(TestosteroneUnit unit) async {
-    await _prefs.setInt(_testosteroneUnitKey, unit.index);
+    await _settings.setInt(_testosteroneUnitKey, unit.index);
     notifyListeners();
   }
 
   List<Molecule> get customMolecules {
-    final jsonString = _prefs.getString(_customMoleculesKey);
+    final jsonString = _settings.getString(_customMoleculesKey);
     if (jsonString == null) return [];
 
     final List<dynamic> decoded = jsonDecode(jsonString);
@@ -165,7 +222,7 @@ class PreferencesService extends ChangeNotifier {
     final updated = [...existing, molecule];
     final jsonString = jsonEncode(updated.map((m) => m.toMap()).toList());
 
-    await _prefs.setString(_customMoleculesKey, jsonString);
+    await _settings.setString(_customMoleculesKey, jsonString);
     notifyListeners();
   }
 
@@ -176,12 +233,12 @@ class PreferencesService extends ChangeNotifier {
 
     final jsonString = jsonEncode(updated.map((m) => m.toMap()).toList());
 
-    await _prefs.setString(_customMoleculesKey, jsonString);
+    await _settings.setString(_customMoleculesKey, jsonString);
     notifyListeners();
   }
 
   List<Placement> get placementsList {
-    final jsonString = _prefs.getString(_placementsListKey);
+    final jsonString = _settings.getString(_placementsListKey);
     if (jsonString == null) return defaultPlacementsList;
 
     final List<dynamic> decoded = jsonDecode(jsonString);
@@ -192,13 +249,22 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setPlacementsList(List<Placement> placements) async {
     final jsonString = jsonEncode(placements.map((p) => p.toMap()).toList());
-    final write = _prefs.setString(_placementsListKey, jsonString);
+    final write = _settings.setString(_placementsListKey, jsonString);
     notifyListeners(); // before await to avoid ui showing old state
     await write;
   }
 
+  /// @agent claude-opus-5-6
+  Future<void> addPlacements(Iterable<Placement> placements) async {
+    final own = _settings.containsKey(_placementsListKey)
+        ? placementsList
+        : const <Placement>[];
+    final all = {...own, ...placements};
+    if (all.length > own.length) await setPlacementsList([...all]);
+  }
+
   List<int> get scheduleOrder {
-    final jsonString = _prefs.getString(_scheduleOrderKey);
+    final jsonString = _settings.getString(_scheduleOrderKey);
     if (jsonString == null) return [];
 
     final List<dynamic> decoded = jsonDecode(jsonString);
@@ -207,17 +273,17 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setScheduleOrder(List<int> order) async {
     final jsonString = jsonEncode(order);
-    final write = _prefs.setString(_scheduleOrderKey, jsonString);
+    final write = _settings.setString(_scheduleOrderKey, jsonString);
     notifyListeners(); // before await to avoid ui showing old state
     await write;
   }
 
   bool get placementSuggestionPerSchedule =>
-      _prefs.getBool(_placementSuggestionPerScheduleKey) ??
+      _settings.getBool(_placementSuggestionPerScheduleKey) ??
       defaultPlacementSuggestionPerSchedule;
 
   Future<void> setPlacementSuggestionPerSchedule(bool isEnabled) async {
-    await _prefs.setBool(_placementSuggestionPerScheduleKey, isEnabled);
+    await _settings.setBool(_placementSuggestionPerScheduleKey, isEnabled);
     notifyListeners();
   }
 
@@ -230,24 +296,24 @@ class PreferencesService extends ChangeNotifier {
   }
 
   Date? get hrtStartDate {
-    final value = _prefs.getString(_hrtStartDateKey);
+    final value = _settings.getString(_hrtStartDateKey);
     return value == null ? null : Date.fromString(value);
   }
 
   Future<void> setHrtStartDate(Date? date) async {
     if (date == null) {
-      await _prefs.remove(_hrtStartDateKey);
+      await _settings.remove(_hrtStartDateKey);
     } else {
-      await _prefs.setString(_hrtStartDateKey, date.toString());
+      await _settings.setString(_hrtStartDateKey, date.toString());
     }
     notifyListeners();
   }
 
   bool get calibrationEnabled =>
-      _prefs.getBool(_calibrationEnabledKey) ?? defaultCalibrationEnabled;
+      _settings.getBool(_calibrationEnabledKey) ?? defaultCalibrationEnabled;
 
   Future<void> setCalibrationEnabled(bool isEnabled) async {
-    await _prefs.setBool(_calibrationEnabledKey, isEnabled);
+    await _settings.setBool(_calibrationEnabledKey, isEnabled);
     notifyListeners();
   }
 
@@ -260,7 +326,7 @@ class PreferencesService extends ChangeNotifier {
   }
 
   int get logicalDayStartMinutesRaw =>
-      _prefs.getInt(_logicalDayStartMinutesKey) ??
+      _settings.getInt(_logicalDayStartMinutesKey) ??
       defaultLogicalDayStartMinutes;
 
   TimeOfDay get logicalDayStart {
@@ -270,7 +336,7 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setLogicalDayStart(TimeOfDay time) async {
     final minutes = time.hour * 60 + time.minute;
-    await _prefs.setInt(_logicalDayStartMinutesKey, minutes);
+    await _settings.setInt(_logicalDayStartMinutesKey, minutes);
     logicalDayStartMinutes = minutes; // keep the Date global in sync
     notifyListeners();
   }
@@ -278,7 +344,10 @@ class PreferencesService extends ChangeNotifier {
   static Future<PreferencesService> init() async {
     final prefs = await SharedPreferences.getInstance();
     await _migrateLegacyUnits(prefs);
-    return PreferencesService._(prefs);
+    final settings = PersonSettings(await AppDatabase.getInstance().database);
+    await settings.load();
+    await settings.takeOver(prefs, _diaryKeys);
+    return PreferencesService._(prefs, settings);
   }
 
   // TODO: remove in later release
