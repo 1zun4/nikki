@@ -72,10 +72,13 @@ List<Fact> factsForSchedule({
   for (final fact in allFacts) {
     if (fact.compounds.isEmpty) continue;
     if (fact.alongside.isEmpty) {
-      if (fact.compounds.any(scheduleCompounds.contains) ||
-          (fact.id == 'tirzepatide_oral_medicines' &&
-              isSwallowed &&
-              active.contains('tirzepatide'))) {
+      final isSwallowedInteraction = fact.id == 'tirzepatide_oral_medicines' &&
+          isSwallowed &&
+          active.contains('tirzepatide');
+      final isTimingAspect =
+          fact.aspect == null || fact.aspect == FactAspect.taking;
+      if ((isTimingAspect && fact.compounds.any(scheduleCompounds.contains)) ||
+          isSwallowedInteraction) {
         matched.add(fact);
       }
       continue;
@@ -87,6 +90,19 @@ List<Fact> factsForSchedule({
     if (forward || reverse) matched.add(fact);
   }
   return matched;
+}
+
+/// @agent gemini-4-neon
+bool hasMoreFactsForCompounds({
+  required Iterable<Fact> allFacts,
+  required Set<String> compounds,
+  required Iterable<Fact> shownFacts,
+}) {
+  final shownIds = {for (final fact in shownFacts) fact.id};
+  return allFacts.any((fact) =>
+      !shownIds.contains(fact.id) &&
+      (fact.compounds.any(compounds.contains) ||
+          fact.alongside.any(compounds.contains)));
 }
 
 /// @agent gemini-4-neon

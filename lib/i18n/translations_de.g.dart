@@ -775,6 +775,8 @@ class TranslationsDe extends Translations
   @override
   String get factsSearch => 'Suchen';
   @override
+  String allFactsOn({required Object name}) => 'Alle Fakten zu ${name}';
+  @override
   String openSource({required Object source}) => '${source} öffnen';
   @override
   String quoteCheckedByHand({required Object date}) =>
@@ -1637,6 +1639,7 @@ extension on TranslationsDe {
       'factsNoMatch' => 'Kein Eintrag passt',
       'factsOtherStudies' => 'Andere Studien fanden etwas anderes',
       'factsSearch' => 'Suchen',
+      'allFactsOn' => ({required Object name}) => 'Alle Fakten zu ${name}',
       'openSource' => ({required Object source}) => '${source} öffnen',
       'quoteCheckedByHand' => ({required Object date}) =>
           'Zitat von Hand geprüft, ${date}',

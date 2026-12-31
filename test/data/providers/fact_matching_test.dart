@@ -10,6 +10,7 @@ import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/ui/views/home/settings/facts_page.dart';
 
 import '../../fixtures.dart';
 
@@ -125,6 +126,121 @@ void main() {
 
       expect(atOral, contains('tirzepatide_oral_medicines'));
       expect(atInjection, isNot(contains('tirzepatide_oral_medicines')));
+    });
+
+    test(
+        'hides non-taking single-compound aspects on schedule, keeps taking and alongside of any aspect',
+        () {
+      Fact makeFact(
+        String id, {
+        required List<String> compounds,
+        List<String> alongside = const [],
+        FactAspect? aspect,
+      }) =>
+          Fact(
+            id: id,
+            compounds: compounds,
+            alongside: alongside,
+            aspect: aspect,
+            text: LocalizedText(en: 'Statement $id', de: 'Aussage $id'),
+            sources: [
+              FactSource(
+                kind: SourceKind.report,
+                name: 'Source',
+                url: 'https://example.org',
+                quote: 'Quote',
+                checkedBy: QuoteCheck.hand,
+                checkedOn: DateTime.utc(2026, 12, 31),
+              ),
+            ],
+          );
+
+      final facts = [
+        makeFact('no_aspect', compounds: const ['semaglutide']),
+        makeFact('taking_fact',
+            compounds: const ['semaglutide'], aspect: FactAspect.taking),
+        makeFact('status_fact',
+            compounds: const ['semaglutide'], aspect: FactAspect.status),
+        makeFact('half_life_fact',
+            compounds: const ['semaglutide'], aspect: FactAspect.halfLife),
+        makeFact('side_effects_fact',
+            compounds: const ['semaglutide'], aspect: FactAspect.sideEffects),
+        makeFact(
+          'alongside_warning',
+          compounds: const ['levothyroxine'],
+          alongside: const ['semaglutide'],
+          aspect: FactAspect.warnings,
+        ),
+      ];
+
+      final shown = factsForSchedule(
+        allFacts: facts,
+        scheduleCompounds: const {'semaglutide'},
+        allActiveCompounds: const {'semaglutide', 'levothyroxine'},
+      );
+      expect(
+        shown.map((f) => f.id),
+        unorderedEquals(['no_aspect', 'taking_fact', 'alongside_warning']),
+      );
+      expect(
+        hasMoreFactsForCompounds(
+          allFacts: facts,
+          compounds: const {'semaglutide'},
+          shownFacts: shown,
+        ),
+        isTrue,
+      );
+    });
+
+    test('FactsPage compound filter matches by compound field, not text search',
+        () {
+      final topics = [
+        for (final file in Directory('assets/facts')
+            .listSync()
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.json')))
+          FactTopicMapper.fromJson(file.readAsStringSync()),
+      ];
+      final withExtraMention = [
+        ...topics,
+        FactTopic(
+          title: LocalizedText(en: 'Unrelated', de: 'Unabhängig'),
+          facts: [
+            Fact(
+              id: 'mentions_tirzepatide_in_text_only',
+              compounds: const ['iron'],
+              text: LocalizedText(
+                en: 'Mentions tirzepatide in prose only.',
+                de: 'Erwähnt Tirzepatid nur im Text.',
+              ),
+              sources: [
+                FactSource(
+                  kind: SourceKind.report,
+                  name: 'Source',
+                  url: 'https://example.org',
+                  quote: 'Quote',
+                  checkedBy: QuoteCheck.hand,
+                  checkedOn: DateTime.utc(2026, 12, 31),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ];
+
+      final filtered = matchingFactTopics(
+        withExtraMention,
+        '',
+        compounds: const {'tirzepatide'},
+      );
+      final ids = [
+        for (final topic in filtered) ...topic.facts.map((f) => f.id)
+      ];
+      expect(
+          ids,
+          unorderedEquals(
+              ['tirzepatide_oral_medicines', 'tirzepatide_half_life']));
+      expect(ids, isNot(contains('mentions_tirzepatide_in_text_only')));
     });
   });
 

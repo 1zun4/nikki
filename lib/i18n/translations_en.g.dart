@@ -1149,6 +1149,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Search'
   String get factsSearch => 'Search';
 
+  /// en: 'All facts on {name}'
+  String allFactsOn({required Object name}) => 'All facts on ${name}';
+
   /// en: 'Open {source}'
   String openSource({required Object source}) => 'Open ${source}';
 
@@ -2174,6 +2177,7 @@ extension on Translations {
       'factsNoMatch' => 'No entry matches',
       'factsOtherStudies' => 'Other studies found something else',
       'factsSearch' => 'Search',
+      'allFactsOn' => ({required Object name}) => 'All facts on ${name}',
       'openSource' => ({required Object source}) => 'Open ${source}',
       'quoteCheckedByHand' => ({required Object date}) =>
           'Quote checked by hand, ${date}',

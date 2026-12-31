@@ -12,8 +12,12 @@ import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class FactsPage extends StatefulWidget {
-  const FactsPage({super.key});
+  const FactsPage({super.key, this.compounds, this.title});
+
+  final Set<String>? compounds;
+  final String? title;
 
   @override
   State<FactsPage> createState() => _FactsPageState();
@@ -33,10 +37,14 @@ class _FactsPageState extends State<FactsPage> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<FactProvider>();
-    final topics = matchingFactTopics(provider.topics, _search.text);
+    final topics = matchingFactTopics(
+      provider.topics,
+      _search.text,
+      compounds: widget.compounds,
+    );
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.facts)),
+      appBar: AppBar(title: Text(widget.title ?? t.facts)),
       body: Column(
         children: [
           Padding(
@@ -103,16 +111,26 @@ class _TopicView extends StatelessWidget {
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 @visibleForTesting
-List<FactTopic> matchingFactTopics(List<FactTopic> topics, String query) {
+List<FactTopic> matchingFactTopics(
+  List<FactTopic> topics,
+  String query, {
+  Set<String>? compounds,
+}) {
   final words = _normalize(query)
       .split(RegExp(r'\s+'))
       .where((word) => word.isNotEmpty)
       .toList();
+  bool namesCompound(Fact fact) =>
+      compounds == null ||
+      fact.compounds.any(compounds.contains) ||
+      fact.alongside.any(compounds.contains);
   return [
     for (final FactTopic(:title, :facts) in topics)
       if ([
         for (final fact in facts)
-          if (words.every(_searchable(title, fact).contains)) fact,
+          if (namesCompound(fact) &&
+              words.every(_searchable(title, fact).contains))
+            fact,
       ]
           case final matched when matched.isNotEmpty)
         FactTopic(title: title, facts: matched),

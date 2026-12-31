@@ -51,6 +51,7 @@
   "factsNoMatch": "Kein Eintrag passt",
   "factsOtherStudies": "Andere Studien fanden etwas anderes",
   "factsSearch": "Suchen",
+  "allFactsOn": "Alle Fakten zu {{name}}",
   "openSource": "{{source}} öffnen",
   "quoteCheckedByHand": "Zitat von Hand geprüft, {{date}}",
   "quoteCompared": "Zitat mit {{service}} verglichen, {{date}}",

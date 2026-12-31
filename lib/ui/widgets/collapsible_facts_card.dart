@@ -5,17 +5,30 @@ import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/i18n/helpers/fact_l10n.dart';
+import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent gemini-4-neon
 class CollapsibleFactsCard extends StatelessWidget {
   final List<Fact> facts;
+  final String? allFactsName;
+  final Set<String>? allFactsCompounds;
 
-  const CollapsibleFactsCard({super.key, required this.facts});
+  const CollapsibleFactsCard({
+    super.key,
+    required this.facts,
+    this.allFactsName,
+    this.allFactsCompounds,
+  });
 
   @override
   Widget build(BuildContext context) {
-    if (facts.isEmpty) return const SizedBox.shrink();
+    final hasAllLink = allFactsName != null &&
+        allFactsCompounds != null &&
+        allFactsCompounds!.isNotEmpty;
+    if (facts.isEmpty && !hasAllLink) return const SizedBox.shrink();
     final factProvider = context.watchOrNull<FactProvider>();
     return M3ESegmentedColumn(
       padding: EdgeInsets.zero,
@@ -26,6 +39,23 @@ class CollapsibleFactsCard extends StatelessWidget {
             key: ValueKey('collapsibleFact_${fact.id}'),
             fact: fact,
             topic: factProvider?.topicForFact(fact),
+          ),
+        if (hasAllLink)
+          TappableListTile(
+            key: const ValueKey('allFactsOnCompound'),
+            title: t.allFactsOn(name: allFactsName!),
+            leading: const Icon(Symbols.menu_book_rounded),
+            trailing: const Icon(Symbols.chevron_right_rounded),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => FactsPage(
+                    compounds: allFactsCompounds,
+                    title: t.allFactsOn(name: allFactsName!),
+                  ),
+                ),
+              );
+            },
           ),
       ],
     );

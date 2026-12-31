@@ -49,6 +49,7 @@
   "factsNoMatch": "No entry matches",
   "factsOtherStudies": "Other studies found something else",
   "factsSearch": "Search",
+  "allFactsOn": "All facts on {{name}}",
   "openSource": "Open {{source}}",
   "quoteCheckedByHand": "Quote checked by hand, {{date}}",
   "quoteCompared": "Quote compared with {{service}}, {{date}}",

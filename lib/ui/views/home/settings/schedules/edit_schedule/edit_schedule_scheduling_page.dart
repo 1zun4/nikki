@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
@@ -12,6 +13,7 @@ import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
@@ -229,13 +231,19 @@ class _EditScheduleSchedulingPageState
       ...thisCompounds,
     };
     final scheduleFacts = factProvider == null
-        ? const []
+        ? const <Fact>[]
         : factsForSchedule(
             allFacts: factProvider.allFacts,
             scheduleCompounds: thisCompounds,
             allActiveCompounds: activeCompounds,
             route: widget.schedule.administrationRoute,
           );
+    final hasMoreFacts = factProvider != null &&
+        hasMoreFactsForCompounds(
+          allFacts: factProvider.allFacts,
+          compounds: thisCompounds,
+          shownFacts: scheduleFacts,
+        );
 
     return ModelForm(
       title: widget.schedule.name,
@@ -259,8 +267,13 @@ class _EditScheduleSchedulingPageState
           value: _mealTiming,
           onChanged: (timing) => setState(() => _mealTiming = timing),
         ),
-        if (scheduleFacts.isNotEmpty)
-          CollapsibleFactsCard(facts: scheduleFacts.cast()),
+        if (scheduleFacts.isNotEmpty || hasMoreFacts)
+          CollapsibleFactsCard(
+            facts: scheduleFacts,
+            allFactsName:
+                hasMoreFacts ? widget.schedule.molecule.localizedName : null,
+            allFactsCompounds: hasMoreFacts ? thisCompounds : null,
+          ),
       ],
     );
   }

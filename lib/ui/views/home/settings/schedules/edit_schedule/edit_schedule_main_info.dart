@@ -10,6 +10,7 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/diary.dart';
@@ -250,13 +251,19 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       ...thisCompounds,
     };
     final scheduleFacts = factProvider == null
-        ? const []
+        ? const <Fact>[]
         : factsForSchedule(
             allFacts: factProvider.allFacts,
             scheduleCompounds: thisCompounds,
             allActiveCompounds: activeCompounds,
             route: _administrationRoute,
           );
+    final hasMoreFacts = factProvider != null &&
+        hasMoreFactsForCompounds(
+          allFacts: factProvider.allFacts,
+          compounds: thisCompounds,
+          shownFacts: scheduleFacts,
+        );
 
     return ModelForm(
       title: t.editSchedule,
@@ -350,8 +357,12 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             ),
           ],
         ),
-        if (scheduleFacts.isNotEmpty)
-          CollapsibleFactsCard(facts: scheduleFacts.cast()),
+        if (scheduleFacts.isNotEmpty || hasMoreFacts)
+          CollapsibleFactsCard(
+            facts: scheduleFacts,
+            allFactsName: hasMoreFacts ? _molecule.localizedName : null,
+            allFactsCompounds: hasMoreFacts ? thisCompounds : null,
+          ),
       ],
     );
   }
