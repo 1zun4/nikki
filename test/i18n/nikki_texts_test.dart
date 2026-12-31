@@ -46,7 +46,7 @@ void main() {
     expect(nikkiTexts(mona), {'appVersion': 'Nikki, based on Mona'});
   });
 
-  test('every own text exists in English and German', () {
+  test('every own text exists in English and German and is not blank', () {
     Map<String, dynamic> load(String path) =>
         jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
     final en = load('lib/i18n/nikki/en.i18next.json');
@@ -57,6 +57,12 @@ void main() {
     expect(en.keys.toSet()..addAll(monaEn.keys), containsAll(de.keys));
     for (final MapEntry(:key, :value) in en.entries) {
       expect(monaEn[key], isNot(value), reason: key);
+    }
+    for (final map in [en, de]) {
+      for (final MapEntry(:key, :value) in map.entries) {
+        expect(value, isA<String>(), reason: key);
+        expect((value as String).trim(), isNotEmpty, reason: key);
+      }
     }
   });
 }

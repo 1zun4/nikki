@@ -1122,6 +1122,67 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String dailyBackupFailedHint({required Object folder}) =>
       'Nikki can\'t save into “${folder}”. Tap to choose a folder again.';
 
+  /// en: 'Nikki scales the curve to the blood tests you add.'
+  String get curveCalibration =>
+      'Nikki scales the curve to the blood tests you add.';
+
+  /// en: 'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.'
+  String get curveCalibrationOff =>
+      'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.';
+
+  /// en: 'Estimate. Model by WHSAH, injection values made for Mona'
+  String get curveEstimate =>
+      'Estimate. Model by WHSAH, injection values made for Mona';
+
+  /// en: 'Facts and sources'
+  String get facts => 'Facts and sources';
+
+  /// en: 'Everything Nikki states, with its source'
+  String get factsDescription => 'Everything Nikki states, with its source';
+
+  /// en: 'No entry matches'
+  String get factsNoMatch => 'No entry matches';
+
+  /// en: 'Other studies found something else'
+  String get factsOtherStudies => 'Other studies found something else';
+
+  /// en: 'Search'
+  String get factsSearch => 'Search';
+
+  /// en: 'Open {source}'
+  String openSource({required Object source}) => 'Open ${source}';
+
+  /// en: 'Quote checked by hand, {date}'
+  String quoteCheckedByHand({required Object date}) =>
+      'Quote checked by hand, ${date}';
+
+  /// en: 'Quote compared with {service}, {date}'
+  String quoteCompared({required Object service, required Object date}) =>
+      'Quote compared with ${service}, ${date}';
+
+  /// en: 'Community model, {name}'
+  String sourceCommunityModel({required Object name}) =>
+      'Community model, ${name}';
+
+  /// en: 'Guideline, {name}'
+  String sourceGuideline({required Object name}) => 'Guideline, ${name}';
+
+  /// en: 'Medicine label, {name}'
+  String sourceMedicineLabel({required Object name}) =>
+      'Medicine label, ${name}';
+
+  /// en: 'Report, {name}'
+  String sourceReport({required Object name}) => 'Report, ${name}';
+
+  /// en: 'Review'
+  String get sourceReview => 'Review';
+
+  /// en: 'Review, {who}'
+  String sourceReviewOf({required Object who}) => 'Review, ${who}';
+
+  /// en: 'Study, {who}'
+  String sourceStudy({required Object who}) => 'Study, ${who}';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1733,6 +1794,31 @@ extension on Translations {
       'dailyBackupFailed' => 'The daily backup failed',
       'dailyBackupFailedHint' => ({required Object folder}) =>
           'Nikki can\'t save into “${folder}”. Tap to choose a folder again.',
+      'curveCalibration' =>
+        'Nikki scales the curve to the blood tests you add.',
+      'curveCalibrationOff' =>
+        'Calibration is off. Switch it on in Settings and Nikki scales the curve to the blood tests you add.',
+      'curveEstimate' =>
+        'Estimate. Model by WHSAH, injection values made for Mona',
+      'facts' => 'Facts and sources',
+      'factsDescription' => 'Everything Nikki states, with its source',
+      'factsNoMatch' => 'No entry matches',
+      'factsOtherStudies' => 'Other studies found something else',
+      'factsSearch' => 'Search',
+      'openSource' => ({required Object source}) => 'Open ${source}',
+      'quoteCheckedByHand' => ({required Object date}) =>
+          'Quote checked by hand, ${date}',
+      'quoteCompared' => ({required Object service, required Object date}) =>
+          'Quote compared with ${service}, ${date}',
+      'sourceCommunityModel' => ({required Object name}) =>
+          'Community model, ${name}',
+      'sourceGuideline' => ({required Object name}) => 'Guideline, ${name}',
+      'sourceMedicineLabel' => ({required Object name}) =>
+          'Medicine label, ${name}',
+      'sourceReport' => ({required Object name}) => 'Report, ${name}',
+      'sourceReview' => 'Review',
+      'sourceReviewOf' => ({required Object who}) => 'Review, ${who}',
+      'sourceStudy' => ({required Object who}) => 'Study, ${who}',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
             count,

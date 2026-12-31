@@ -1,0 +1,42 @@
+{
+  "title": {
+    "en": "Tirzepatide",
+    "de": "Tirzepatid"
+  },
+  "facts": [
+    {
+      "id": "tirzepatide_oral_medicines",
+      "text": {
+        "en": "Tirzepatide delays the emptying of the stomach and can change how medicines taken by mouth are absorbed. The delay is largest after the first dose and fades over time. After one dose of 5 mg, the peak of ethinyl estradiol from a contraceptive pill was 59% lower, and the total amount absorbed (AUC) 20% lower.",
+        "de": "Tirzepatid verzögert die Magenentleerung und kann verändern, wie Medikamente zum Schlucken aufgenommen werden. Nach der ersten Dosis ist die Verzögerung am größten, mit der Zeit lässt sie nach. Nach einer Dosis von 5 mg war der Höchstwert von Ethinylestradiol aus einer Verhütungspille um 59 % niedriger und die insgesamt aufgenommene Menge (AUC) um 20 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "ZEPBOUND delays gastric emptying and thereby has the potential to impact the absorption of concomitantly administered oral medications. […] The delay is largest after the first dose and this effect diminishes over time. […] Following administration of a combined oral contraceptive (0.035 mg ethinyl estradiol and 0.25 mg norgestimate) in the presence of a single dose of tirzepatide 5 mg, mean C max of ethinyl estradiol, norgestimate, and norelgestromin was reduced by 59%, 66%, and 55%, while mean AUC was reduced by 20%, 21%, and 23%, respectively.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_half_life",
+      "text": {
+        "en": "In people with overweight or obesity, the half-life of tirzepatide is about 5 to 6 days.",
+        "de": "Bei Menschen mit Übergewicht oder Adipositas beträgt die Halbwertszeit von Tirzepatid etwa 5 bis 6 Tage."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "The elimination half-life is approximately 5-6 days in patients with overweight or obesity, and in patients with OSA and obesity.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

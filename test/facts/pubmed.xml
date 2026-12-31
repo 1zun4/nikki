@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2025//EN" "https://dtd.nlm.nih.gov/ncbi/pubmed/out/pubmed_250101.dtd">
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">37357807</PMID>
+      <Article PubModel="Print">
+        <ArticleTitle>Effect of dietary factors and time of day on iron absorption from oral iron supplements in iron deficient women.</ArticleTitle>
+        <Abstract>
+          <AbstractText>In iron-depleted women (n&#x2009;=&#x2009;34; median serum ferritin 19.4&#x2009;&#x3bc;g/L), we administered 100&#x2009;mg iron doses labeled with <sup>54</sup> Fe, <sup>57</sup> Fe, or <sup>58</sup> Fe in each of six different conditions with: (1) water (reference) in the morning; (2) 80&#x2009;mg AA; (3) 500&#x2009;mg AA; (4) coffee; (5) breakfast including coffee and orange juice (containing ~90&#x2009;mg AA); and (6) water in the afternoon. Fractional iron absorption (FIA) from these n&#x2009;=&#x2009;204 doses was calculated based on erythrocyte incorporation of multiple isotopic labels. Compared to the reference: 80&#x2009;mg AA increased FIA by 30% (p&#x2009;&lt;&#x2009;.001) but 500&#x2009;mg AA did not further increase FIA (p&#x2009;=&#x2009;.226); coffee decreased FIA by 54% (p&#x2009;=&#x2009;.004); coffee with breakfast decreased FIA by 66% (p&#x2009;&lt;&#x2009;.001) despite the presence of ~90&#x2009;mg of AA.</AbstractText>
+        </Abstract>
+        <PublicationTypeList><PublicationType UI="D016428">Journal Article</PublicationType><PublicationType UI="D013485">Research Support, Non-U.S. Gov't</PublicationType></PublicationTypeList>
+      </Article>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList><ArticleId IdType="pubmed">37357807</ArticleId><ArticleId IdType="doi">10.1002/ajh.26987</ArticleId></ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">40057967</PMID>
+      <Article PubModel="Print">
+        <ArticleTitle>Association between Vitamin D and mortality risk in gout patients.</ArticleTitle>
+        <Abstract>
+          <AbstractText Label="CONCLUSIONS" NlmCategory="CONCLUSIONS">Elevated serum 25(OH)D levels are associated with a reduced likelihood of death in gout patients.</AbstractText>
+        </Abstract>
+        <PublicationTypeList><PublicationType UI="D016428">Journal Article</PublicationType><PublicationType UI="D016441">Retracted Publication</PublicationType></PublicationTypeList>
+      </Article>
+      <CommentsCorrectionsList><CommentsCorrections RefType="RetractionIn"><RefSource>J Public Health (Oxf). 2026 Jun 1;48(2):620. doi: 10.1093/pubmed/fdag027.</RefSource><PMID Version="1">41989301</PMID></CommentsCorrections></CommentsCorrectionsList>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList><ArticleId IdType="pubmed">40057967</ArticleId><ArticleId IdType="doi">10.1093/pubmed/fdaf010</ArticleId><ArticleId IdType="pii">8064713</ArticleId></ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+</PubmedArticleSet>
