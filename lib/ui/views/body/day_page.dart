@@ -110,7 +110,8 @@ class _DayPageState extends State<DayPage> {
                   child: Text(t.dayEmpty, textAlign: TextAlign.center),
                 ),
               if (food != null) ...[
-                if (food.totals.keys.any((kind) => !kind.isVital))
+                if (food.meals.isNotEmpty ||
+                    food.totals.keys.any((kind) => !kind.isVital))
                   FoodDayCard(title: t.bodyFood, day: food),
                 for (final daytime in Daytime.values)
                   if ([
