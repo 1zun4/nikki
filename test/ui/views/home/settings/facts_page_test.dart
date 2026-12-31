@@ -8,7 +8,9 @@ import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
+  tearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
   Future<void> show(WidgetTester tester) async {
     tester.view.physicalSize = const Size(1080, 24000);
     addTearDown(tester.view.reset);
@@ -49,8 +51,20 @@ void main() {
   testWidgets('finds facts by words, topic and source', (tester) async {
     await show(tester);
 
-    await search(tester, 'coffee IRON');
+    await search(tester, 'coffee\u00a0IRON');
     expect(facts(tester), ['iron_coffee']);
+
+    await search(tester, 'coffee\tiron');
+    expect(facts(tester), ['iron_coffee']);
+
+    await search(tester, 'Eisen');
+    expect(facts(tester), contains('iron_coffee'));
+
+    await search(tester, 'μg');
+    final greekMu = facts(tester);
+    await search(tester, 'µg');
+    expect(facts(tester), unorderedEquals(greekMu));
+    expect(greekMu, containsAll(['iron_coffee', 'igf1_oral_estrogen']));
 
     await search(tester, 'tirzepatide');
     expect(
@@ -61,6 +75,19 @@ void main() {
 
     await search(tester, '');
     expect(facts(tester).length, greaterThan(10));
+  });
+
+  testWidgets('finds English terms when the app speaks German', (tester) async {
+    LocaleSettings.setLocaleSync(AppLocale.de);
+    await show(tester);
+
+    await search(tester, 'blood tests');
+    expect(facts(tester),
+        containsAll(['biotin_lab_tests', 'biotin_estradiol_testosterone']));
+
+    await search(tester, 'tirzepatide');
+    expect(
+        facts(tester), ['tirzepatide_oral_medicines', 'tirzepatide_half_life']);
   });
 
   testWidgets('says when nothing matches', (tester) async {

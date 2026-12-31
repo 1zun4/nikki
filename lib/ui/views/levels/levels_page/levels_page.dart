@@ -33,6 +33,7 @@ import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 class LevelsPage extends StatelessWidget {
   const LevelsPage({super.key});
@@ -80,25 +81,22 @@ class LevelsPage extends StatelessWidget {
             padding: pagePadding,
             child: Column(
               children: [
-                if (medicationIntakeProvider.plottableIntakes.isNotEmpty)
+                if (medicationIntakeProvider.plottableIntakes.isNotEmpty) ...[
                   M3ESegmentedColumn(
                     padding: const EdgeInsets.only(top: 16),
                     margin: const EdgeInsets.symmetric(vertical: 8),
                     color: colorScheme.surface,
-                    onTap: (index) {
-                      if (index == 0) {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (context) => ChartPage(),
-                          ),
-                        );
-                      }
-                    },
+                    onTap: (_) => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (context) => ChartPage(),
+                      ),
+                    ),
                     children: const [
                       _GraphTile(),
-                      CurveNote(),
                     ],
                   ),
+                  const CurveLabel(),
+                ],
                 if (levelRows.isNotEmpty)
                   M3ESegmentedColumn(
                     padding: const EdgeInsets.all(16),

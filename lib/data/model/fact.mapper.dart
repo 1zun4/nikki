@@ -366,6 +366,12 @@ class FactSourceMapper extends ClassMapperBase<FactSource> {
     _$doi,
     opt: true,
   );
+  static String? _$erratum(FactSource v) => v.erratum;
+  static const Field<FactSource, String> _f$erratum = Field(
+    'erratum',
+    _$erratum,
+    opt: true,
+  );
   static String? _$setId(FactSource v) => v.setId;
   static const Field<FactSource, String> _f$setId = Field(
     'setId',
@@ -404,6 +410,7 @@ class FactSourceMapper extends ClassMapperBase<FactSource> {
     #name: _f$name,
     #pmid: _f$pmid,
     #doi: _f$doi,
+    #erratum: _f$erratum,
     #setId: _f$setId,
     #euNumber: _f$euNumber,
     #url: _f$url,
@@ -419,6 +426,7 @@ class FactSourceMapper extends ClassMapperBase<FactSource> {
       name: data.dec(_f$name),
       pmid: data.dec(_f$pmid),
       doi: data.dec(_f$doi),
+      erratum: data.dec(_f$erratum),
       setId: data.dec(_f$setId),
       euNumber: data.dec(_f$euNumber),
       url: data.dec(_f$url),

@@ -8,14 +8,16 @@ import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class CurveNote extends StatelessWidget {
   const CurveNote({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final uncertainty =
-        context.watch<FactProvider>().factById('estradiol_curve_uncertainty');
+    final facts = context.watch<FactProvider>();
+    final uncertainty = facts.factById('estradiol_curve_uncertainty');
+    final values = facts.factById('estradiol_curve_values');
     final isCalibrated = context.watch<PreferencesService>().calibrationEnabled;
 
     return Column(
@@ -26,6 +28,7 @@ class CurveNote extends StatelessWidget {
           child: Text(t.curveEstimate, style: theme.textTheme.titleSmall),
         ),
         if (uncertainty != null) FactTile(uncertainty),
+        if (values != null) FactTile(values),
         Padding(
           padding: pagePadding.copyWith(bottom: 16),
           child: Text(
@@ -39,24 +42,39 @@ class CurveNote extends StatelessWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class CurveLabel extends StatelessWidget {
-  const CurveLabel({super.key});
+  const CurveLabel({super.key, this.isCompact = false});
+
+  final bool isCompact;
+
+  void _openNote(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => const SafeArea(
+        child: SingleChildScrollView(child: CurveNote()),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (isCompact) {
+      return IconButton(
+        tooltip: t.curveEstimate,
+        icon: const Icon(Symbols.info_rounded),
+        onPressed: () => _openNote(context),
+      );
+    }
+
     return TextButton.icon(
       style: TextButton.styleFrom(
           textStyle: Theme.of(context).textTheme.labelMedium),
       icon: const Icon(Symbols.info_rounded),
       label: Text(t.curveEstimate),
-      onPressed: () => showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        isScrollControlled: true,
-        builder: (_) => const SafeArea(
-          child: SingleChildScrollView(child: CurveNote()),
-        ),
-      ),
+      onPressed: () => _openNote(context),
     );
   }
 }

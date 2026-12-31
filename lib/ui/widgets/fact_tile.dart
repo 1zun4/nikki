@@ -10,6 +10,7 @@ import 'package:mona/ui/extensions/source_kind_icon.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class FactTile extends StatelessWidget {
   const FactTile(this.fact, {super.key});
 
@@ -32,19 +33,22 @@ class FactTile extends StatelessWidget {
               _StatementView(fact),
               if (fact.disagreeing.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Icon(Symbols.balance_rounded,
-                        size: 20, color: theme.colorScheme.tertiary),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        t.factsOtherStudies,
-                        style: theme.textTheme.titleSmall
-                            ?.copyWith(color: theme.colorScheme.tertiary),
+                Padding(
+                  padding: const EdgeInsets.only(right: contentInset),
+                  child: Row(
+                    children: [
+                      Icon(Symbols.balance_rounded,
+                          size: 20, color: theme.colorScheme.tertiary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          t.factsOtherStudies,
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(color: theme.colorScheme.tertiary),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 4),
                 ...fact.disagreeing.map(_StatementView.new),
@@ -58,6 +62,7 @@ class FactTile extends StatelessWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _StatementView extends StatelessWidget {
   const _StatementView(this.statement);
 
@@ -65,19 +70,19 @@ class _StatementView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          container: true,
+          child: Padding(
             padding: const EdgeInsets.only(right: contentInset),
             child: Text(statement.text.localized,
                 style: Theme.of(context).textTheme.bodyMedium),
           ),
-          ...statement.sources.map(_SourceView.new),
-        ],
-      ),
+        ),
+        ...statement.sources.map(_SourceView.new),
+      ],
     );
   }
 }
@@ -158,6 +163,7 @@ class _SourceViewState extends State<_SourceView> {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _QuoteView extends StatelessWidget {
   const _QuoteView(this.source);
 
@@ -174,24 +180,27 @@ class _QuoteView extends StatelessWidget {
       QuoteCheck.hand => t.quoteCheckedByHand(date: date),
     };
 
-    return Container(
-      margin: const EdgeInsets.only(right: contentInset, bottom: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('“${source.quote}”', style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 8),
-          Text(
-            '${source.reference}\n$check',
-            style: theme.textTheme.bodySmall
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-          ),
-        ],
+    return Semantics(
+      container: true,
+      child: Container(
+        margin: const EdgeInsets.only(right: contentInset, bottom: 12),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('“${source.quote}”', style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 8),
+            Text(
+              '${source.reference}\n$check',
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
       ),
     );
   }

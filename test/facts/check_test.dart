@@ -8,9 +8,10 @@ import 'package:mona/data/model/fact.dart';
 import '../../tool/facts/check.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   late List<http.Request> requests;
-  late Map<String, http.Response Function()> answers;
+  late Map<String, http.Response Function(http.Request request)> answers;
 
   http.Response recorded(String file, {int status = 200}) =>
       http.Response.bytes(File('test/facts/$file').readAsBytesSync(), status);
@@ -18,22 +19,27 @@ void main() {
   setUp(() {
     requests = [];
     answers = {
-      'eutils.ncbi.nlm.nih.gov': () => recorded('pubmed.xml'),
-      'api.fda.gov': () => recorded('zepbound.json'),
+      'eutils.ncbi.nlm.nih.gov': (_) => recorded('pubmed.xml'),
+      'api.fda.gov': (_) => recorded('zepbound.json'),
     };
   });
 
-  Future<FactCheck> check(List<FactSource> sources) async {
+  Future<FactCheck> check(
+    List<FactSource> sources, {
+    List<Statement> disagreeing = const [],
+  }) async {
     final client = MockClient((request) async {
       requests.add(request);
-      return answers[request.url.host]!();
+      return answers[request.url.host]!(request);
     });
     final check = FactCheck(client, pause: Duration.zero);
     await check.run([
       Fact(
-          id: 'fact',
-          text: LocalizedText(en: 'Text', de: 'Text'),
-          sources: sources),
+        id: 'fact',
+        text: LocalizedText(en: 'Text', de: 'Text'),
+        sources: sources,
+        disagreeing: disagreeing,
+      ),
     ]);
     return check;
   }
@@ -42,6 +48,7 @@ void main() {
     String pmid,
     String quote, {
     String? doi,
+    String? erratum,
     QuoteCheck checkedBy = QuoteCheck.pubMed,
   }) =>
       FactSource(
@@ -49,15 +56,20 @@ void main() {
         who: LocalizedText(en: '34 women', de: '34 Frauen'),
         pmid: pmid,
         doi: doi,
+        erratum: erratum,
         quote: quote,
         checkedBy: checkedBy,
         checkedOn: DateTime(2026, 12, 31),
       );
 
-  FactSource label(String quote) => FactSource(
+  FactSource label(
+    String quote, {
+    String setId = '487cd7e7-434c-4925-99fa-aa80b1cc776b',
+  }) =>
+      FactSource(
         kind: SourceKind.medicineLabel,
         name: 'Label',
-        setId: '487cd7e7-434c-4925-99fa-aa80b1cc776b',
+        setId: setId,
         quote: quote,
         checkedBy: QuoteCheck.openFda,
         checkedOn: DateTime(2026, 12, 31),
@@ -70,7 +82,7 @@ void main() {
           'In iron-depleted women (n = 34; median serum ferritin 19.4 μg/L), '
               'we administered 100 mg iron doses labeled with 54 Fe, 57 Fe, '
               'or 58 Fe […] coffee decreased FIA by 54% (p = .004)',
-          doi: '10.1002/ajh.26987'),
+          doi: '10.1002/AJH.26987'),
       label('has the potential to impact the absorption'),
     ]);
 
@@ -81,13 +93,13 @@ void main() {
 
   test('a quote that is gone is a problem', () async {
     final result = await check([
-      paper('37357807', 'coffee decreased FIA by 54% […] by 45%'),
+      paper('37357807', 'coffee decreased FIA by 54% […] decreased FIA by 45%'),
       label('has no impact on the absorption'),
     ]);
 
     expect(result.found, isEmpty);
     expect(result.problems, [
-      'fact: PubMed 37357807 does not say "by 45%"',
+      'fact: PubMed 37357807 does not say "decreased FIA by 45%"',
       contains('does not say "has no impact on the absorption"'),
     ]);
   });
@@ -100,23 +112,117 @@ void main() {
     expect(result.problems.single, endsWith('say "decreased FIA by 54%"'));
   });
 
+  test('refuses matches across fields without ellipsis', () async {
+    final result = await check([
+      paper('37357807', 'iron deficient women. In iron-depleted women'),
+    ]);
+
+    expect(result.found, isEmpty);
+    expect(
+        result.problems.single,
+        contains(
+            'does not say "iron deficient women. In iron-depleted women"'));
+  });
+
+  test('refuses partial number or word matches and short parts', () async {
+    final result = await check([
+      paper('37357807', 'coffee decreased FIA by 5'),
+      paper('37357807', '9.4 μg/L), we administered'),
+      paper('37357807', 'coffee decreased'),
+    ]);
+
+    expect(result.found, isEmpty);
+    expect(result.problems, [
+      'fact: PubMed 37357807 does not say "coffee decreased FIA by 5"',
+      'fact: PubMed 37357807 does not say "9.4 μg/L), we administered"',
+      'fact: PubMed 37357807 has a quote part shorter than 3 words: "coffee decreased"',
+    ]);
+  });
+
   test('a retracted paper is a problem, whoever checked the quote', () async {
     const quote = 'Elevated serum 25(OH)D levels are associated with a '
         'reduced likelihood of death in gout patients.';
 
     final result = await check([
       paper('40057967', quote),
-      paper('40057967', 'Full text', checkedBy: QuoteCheck.hand),
+      paper('40057967', 'Full text quote', checkedBy: QuoteCheck.hand),
     ]);
 
+    expect(result.found, isEmpty);
     expect(result.problems, [
       'fact: PubMed 40057967 was retracted',
       'fact: PubMed 40057967 was retracted',
     ]);
   });
 
+  test('flags expressions of concern, partial retractions and unread errata',
+      () async {
+    answers['eutils.ncbi.nlm.nih.gov'] = (_) => http.Response('''
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>111</PMID>
+      <Article><ArticleTitle>T</ArticleTitle><Abstract><AbstractText>Alpha beta gamma delta.</AbstractText></Abstract></Article>
+      <CommentsCorrectionsList>
+        <CommentsCorrections RefType="ExpressionOfConcernIn"><PMID>991</PMID></CommentsCorrections>
+      </CommentsCorrectionsList>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>222</PMID>
+      <Article><ArticleTitle>T</ArticleTitle><Abstract><AbstractText>Alpha beta gamma delta.</AbstractText></Abstract></Article>
+      <CommentsCorrectionsList>
+        <CommentsCorrections RefType="PartialRetractionIn"><PMID>992</PMID></CommentsCorrections>
+      </CommentsCorrectionsList>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>333</PMID>
+      <Article><ArticleTitle>T</ArticleTitle><Abstract><AbstractText>Alpha beta gamma delta.</AbstractText></Abstract></Article>
+      <CommentsCorrectionsList>
+        <CommentsCorrections RefType="ErratumIn"><PMID>993</PMID></CommentsCorrections>
+      </CommentsCorrectionsList>
+    </MedlineCitation>
+  </PubmedArticle>
+</PubmedArticleSet>
+''', 200);
+
+    final result = await check([
+      paper('111', 'Alpha beta gamma'),
+      paper('222', 'Alpha beta gamma'),
+      paper('333', 'Alpha beta gamma'),
+      paper('333', 'Alpha beta gamma', erratum: '993'),
+    ]);
+
+    expect(result.found, ['fact', 'fact']);
+    expect(result.problems, [
+      'fact: PubMed 111 has an expression of concern',
+      'fact: PubMed 222 was retracted',
+    ]);
+    expect(result.errata, ['fact: PubMed 333 (erratum 993)']);
+  });
+
+  test('checks sources below disagreeing statements', () async {
+    final result = await check(
+      [paper('37357807', 'coffee decreased FIA by 54%')],
+      disagreeing: [
+        Statement(
+          text: LocalizedText(en: 'Other', de: 'Anders'),
+          sources: [paper('37357807', 'coffee increased FIA by 99%')],
+        ),
+      ],
+    );
+
+    expect(result.found, ['fact']);
+    expect(result.problems, [
+      'fact: PubMed 37357807 does not say "coffee increased FIA by 99%"',
+    ]);
+  });
+
   test('a paper that PubMed does not know is a problem', () async {
-    final result = await check([paper('1', 'Any')]);
+    final result = await check([paper('1', 'Any three words')]);
 
     expect(result.problems, ['fact: PubMed 1 is not in PubMed']);
   });
@@ -130,30 +236,35 @@ void main() {
   });
 
   test('a homeopathic label is a problem', () async {
-    answers['api.fda.gov'] = () => recorded('homeopathic.json');
+    answers['api.fda.gov'] = (_) => recorded('homeopathic.json');
 
     final result =
         await check([label('For the temporary relief of symptoms including:')]);
 
+    expect(result.found, isEmpty);
     expect(result.problems.single, endsWith('has no approval number'));
   });
 
   test('a label that openFDA does not know is a problem', () async {
-    answers['api.fda.gov'] = () => http.Response(
+    answers['api.fda.gov'] = (_) => http.Response(
         '{"error":{"code":"NOT_FOUND","message":"No matches found!"}}', 404);
 
-    final result = await check([label('Any')]);
+    final result = await check([label('Any three words')]);
 
     expect(result.problems.single, endsWith('is not in openFDA'));
   });
 
-  test('services that are down only leave warnings', () async {
+  test('services that are down only leave warnings and list unchecked facts',
+      () async {
     answers = {
-      'eutils.ncbi.nlm.nih.gov': () => http.Response('<html>Error', 200),
-      'api.fda.gov': () => http.Response('', 503),
+      'eutils.ncbi.nlm.nih.gov': (_) => http.Response(
+          '<PubmedArticleSet><Error>service error</Error></PubmedArticleSet>',
+          200),
+      'api.fda.gov': (_) => http.Response('', 503),
     };
 
-    final result = await check([paper('37357807', 'Any'), label('Any')]);
+    final result = await check(
+        [paper('37357807', 'Any three words'), label('Any three words')]);
 
     expect(result.problems, isEmpty);
     expect(result.found, isEmpty);
@@ -161,10 +272,33 @@ void main() {
       startsWith('eutils.ncbi.nlm.nih.gov did not answer'),
       startsWith('api.fda.gov did not answer'),
     ]);
+    expect(result.unchecked, [
+      'fact: PubMed 37357807',
+      'fact: DailyMed 487cd7e7-434c-4925-99fa-aa80b1cc776b',
+    ]);
+  });
+
+  test('one failing label does not stop the next label from being checked',
+      () async {
+    const failedSetId = '11111111-1111-1111-1111-111111111111';
+    answers['api.fda.gov'] = (request) =>
+        request.url.queryParameters['search']!.contains(failedSetId)
+            ? http.Response('', 503)
+            : recorded('zepbound.json');
+
+    final result = await check([
+      label('Any three words', setId: failedSetId),
+      label('has the potential to impact the absorption'),
+    ]);
+
+    expect(result.found, ['fact']);
+    expect(result.unchecked, ['fact: DailyMed $failedSetId']);
+    expect(result.warnings, [startsWith('api.fda.gov did not answer')]);
+    expect(result.problems, isEmpty);
   });
 
   test('asks again when a service fails once', () async {
-    answers['eutils.ncbi.nlm.nih.gov'] = () =>
+    answers['eutils.ncbi.nlm.nih.gov'] = (_) =>
         requests.length == 1 ? http.Response('', 502) : recorded('pubmed.xml');
 
     final result = await check([paper('37357807', 'coffee decreased FIA')]);
@@ -175,7 +309,7 @@ void main() {
 
   test('lists what was checked by hand with its date', () async {
     final result = await check([
-      paper('37357807', 'Full text', checkedBy: QuoteCheck.hand),
+      paper('37357807', 'Full text quote', checkedBy: QuoteCheck.hand),
     ]);
 
     expect(result.byHand, ['2026-12-31 fact: PubMed 37357807']);
@@ -184,9 +318,9 @@ void main() {
 
   test('asks once for all papers and says nothing about who asks', () async {
     await check([
-      paper('37357807', 'coffee'),
-      paper('37357807', 'water'),
-      paper('40057967', 'gout'),
+      paper('37357807', 'coffee decreased FIA'),
+      paper('37357807', 'water in the morning'),
+      paper('40057967', 'death in gout patients'),
     ]);
 
     expect(requests.single.url.queryParameters, {

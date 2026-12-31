@@ -1,6 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
 
-import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/fact.dart';
@@ -8,6 +8,8 @@ import 'package:mona/data/model/fact.dart';
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 void main() {
+  const validSetId = '487cd7e7-434c-4925-99fa-aa80b1cc776b';
+
   Map<String, dynamic> source({String kind = 'study'}) => {
         'kind': kind,
         'who': {'en': '50 adults', 'de': '50 Erwachsene'},
@@ -38,6 +40,15 @@ void main() {
     expect(fact.sources.single.who!.de, '50 Erwachsene');
     expect(fact.sources.single.checkedOn, DateTime(2026, 12, 31));
     expect(fact.disagreeing, isEmpty);
+  });
+
+  test('refuses a topic without facts or a fact with a blank id', () {
+    final emptyTopic = topic(source())..['facts'] = <Object>[];
+    final blankId = topic(source());
+    blankId['facts'][0]['id'] = '  ';
+
+    expect(() => FactTopicMapper.fromMap(emptyTopic), rejected);
+    expect(() => FactTopicMapper.fromMap(blankId), rejected);
   });
 
   test('refuses a statement without a source', () {
@@ -73,13 +84,29 @@ void main() {
       ..remove('pmid')
       ..['url'] = 'https://example.org',
     'with a blank PubMed id': source()..['pmid'] = ' ',
+    'with a non-numeric PubMed id': source()..['pmid'] = 'abc',
+    'with a blank PubMed id next to a url': source(kind: 'guideline')
+      ..['pmid'] = ''
+      ..['url'] = 'https://example.org'
+      ..['checkedBy'] = 'hand',
+    'with a blank doi': source()..['doi'] = ' ',
+    'with a non-numeric erratum': source()..['erratum'] = 'abc',
     'compared with a service it is not in': source()..['checkedBy'] = 'openFda',
     'that is a label without a name': source(kind: 'medicineLabel')
       ..remove('name')
-      ..['setId'] = '487cd7e7',
+      ..['setId'] = validSetId,
     'that is a label with a blank name': source(kind: 'medicineLabel')
       ..['name'] = ' '
-      ..['setId'] = '487cd7e7',
+      ..['setId'] = validSetId,
+    'that is a label with a broken setId': source(kind: 'medicineLabel')
+      ..remove('pmid')
+      ..['checkedBy'] = 'openFda'
+      ..['setId'] = 'not-a-uuid',
+    'that is a label with an invalid EU number': source(kind: 'medicineLabel')
+      ..remove('pmid')
+      ..['checkedBy'] = 'hand'
+      ..['euNumber'] = 'none'
+      ..['url'] = 'https://example.org',
     'that is a label without an approval': source(kind: 'medicineLabel')
       ..['url'] = 'https://example.org',
     'that is a guideline without an address': source(kind: 'guideline')
@@ -88,6 +115,14 @@ void main() {
     'that is a guideline with a blank address': source(kind: 'guideline')
       ..remove('pmid')
       ..['url'] = ' '
+      ..['checkedBy'] = 'hand',
+    'with an http address': source(kind: 'guideline')
+      ..remove('pmid')
+      ..['url'] = 'http://example.org'
+      ..['checkedBy'] = 'hand',
+    'with an unparseable address': source(kind: 'guideline')
+      ..remove('pmid')
+      ..['url'] = 'https://[::1'
       ..['checkedBy'] = 'hand',
   };
   for (final MapEntry(key: name, value: source) in spoiled.entries) {
@@ -105,26 +140,56 @@ void main() {
       link(source(kind: 'medicineLabel')
         ..remove('pmid')
         ..['checkedBy'] = 'openFda'
-        ..['setId'] = '487cd7e7'),
-      'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7',
+        ..['setId'] = validSetId),
+      'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=$validSetId',
     );
     expect(
       link(source(kind: 'medicineLabel')
         ..remove('pmid')
         ..['checkedBy'] = 'hand'
-        ..['euNumber'] = 'EU/1/22/1685'
+        ..['euNumber'] = 'EU/1/22/1685/001'
         ..['url'] = 'https://www.ema.europa.eu/label.pdf'),
       'https://www.ema.europa.eu/label.pdf',
     );
   });
 
   group('assets/facts', () {
+    final files = Directory('assets/facts')
+        .listSync()
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.json'))
+        .toList();
     final topics = {
-      for (final file in Directory('assets/facts').listSync().cast<File>())
+      for (final file in files)
         file.path: FactTopicMapper.fromJson(file.readAsStringSync()),
     };
     final facts = topics.values.expand((topic) => topic.facts).toList();
     final statements = facts.expand((fact) => fact.statements).toList();
+
+    test('every file contains only known keys', () {
+      for (final file in files) {
+        final raw = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        _expectOnlyKeys(raw, const {'title', 'facts'}, file.path);
+        _expectOnlyKeys(raw['title'] as Map<String, dynamic>,
+            const {'en', 'de'}, '${file.path} title');
+        for (final fact in raw['facts'] as List<dynamic>) {
+          final factMap = fact as Map<String, dynamic>;
+          _expectOnlyKeys(
+              factMap,
+              const {'id', 'text', 'sources', 'disagreeing'},
+              '${file.path} ${factMap['id']}');
+          _checkStatementKeys(factMap, '${file.path} ${factMap['id']}');
+          for (final other
+              in (factMap['disagreeing'] as List<dynamic>?) ?? const []) {
+            final otherMap = other as Map<String, dynamic>;
+            _expectOnlyKeys(otherMap, const {'text', 'sources'},
+                '${file.path} ${factMap['id']} disagreeing');
+            _checkStatementKeys(
+                otherMap, '${file.path} ${factMap['id']} disagreeing');
+          }
+        }
+      }
+    });
 
     test('every id exists once', () {
       final ids = facts.map((fact) => fact.id).toList();
@@ -132,8 +197,9 @@ void main() {
       expect(ids, unorderedEquals(ids.toSet()));
     });
 
-    test('every number is the same in both languages', () {
+    test('every number is the same in both languages in the same order', () {
       for (final text in [
+        for (final topic in topics.values) topic.title,
         for (final statement in statements) ...[
           statement.text,
           for (final source in statement.sources)
@@ -164,9 +230,53 @@ void main() {
   });
 }
 
-const _words = {'five': 5, 'eight': 8, 'sixty-two': 62};
+/// @agent gemini-4-neon
+void _checkStatementKeys(Map<String, dynamic> statement, String where) {
+  _expectOnlyKeys(statement['text'] as Map<String, dynamic>, const {'en', 'de'},
+      '$where text');
+  for (final source in statement['sources'] as List<dynamic>) {
+    final sourceMap = source as Map<String, dynamic>;
+    _expectOnlyKeys(
+      sourceMap,
+      const {
+        'kind',
+        'who',
+        'name',
+        'pmid',
+        'doi',
+        'erratum',
+        'setId',
+        'euNumber',
+        'url',
+        'quote',
+        'checkedBy',
+        'checkedOn',
+      },
+      '$where source',
+    );
+    if (sourceMap['who'] case final Map<String, dynamic> who) {
+      _expectOnlyKeys(who, const {'en', 'de'}, '$where who');
+    }
+  }
+}
+
+/// @agent gemini-4-neon
+void _expectOnlyKeys(
+    Map<String, dynamic> map, Set<String> allowed, String where) {
+  expect(map.keys.toSet().difference(allowed), isEmpty, reason: where);
+}
+
+const _words = {
+  'two': 2,
+  'three': 3,
+  'four': 4,
+  'five': 5,
+  'eight': 8,
+  'sixty-two': 62,
+};
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
     .replaceAllMapped(RegExp('\\b(${_words.keys.join('|')})\\b'),
@@ -174,10 +284,11 @@ List<num> _quotedNumbers(String quote) => _numbers(quote
     .replaceAll('₃', '3'));
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 List<num> _numbers(String text) => RegExp(r'\d+(?:[.,]\d+)*')
     .allMatches(text)
     .map((match) => num.parse(match[0]!.replaceAll(',', '')))
-    .sorted((a, b) => a.compareTo(b));
+    .toList();
 
 /// @agent claude-opus-5-6
 List<num> _germanNumbers(String text) => _numbers(text.replaceAllMapped(

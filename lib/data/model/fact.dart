@@ -3,12 +3,15 @@ import 'package:dart_mappable/dart_mappable.dart';
 part 'fact.mapper.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 @MappableClass(generateMethods: GenerateMethods.decode)
 class FactTopic with FactTopicMappable {
   final LocalizedText title;
   final List<Fact> facts;
 
-  const FactTopic({required this.title, required this.facts});
+  FactTopic({required this.title, required this.facts}) {
+    if (facts.isEmpty) throw ArgumentError('"${title.en}" has no facts');
+  }
 }
 
 /// @agent claude-opus-5-6
@@ -23,6 +26,7 @@ class Statement with StatementMappable {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 @MappableClass(generateMethods: GenerateMethods.decode)
 class Fact extends Statement with FactMappable {
   final String id;
@@ -33,7 +37,9 @@ class Fact extends Statement with FactMappable {
     required super.text,
     required super.sources,
     this.disagreeing = const [],
-  });
+  }) {
+    if (!_hasText(id)) throw ArgumentError('fact has no id');
+  }
 
   List<Statement> get statements => [this, ...disagreeing];
 }
@@ -62,6 +68,7 @@ class FactSource with FactSourceMappable {
   final String? name;
   final String? pmid;
   final String? doi;
+  final String? erratum;
   final String? setId;
   final String? euNumber;
   final String? url;
@@ -75,6 +82,7 @@ class FactSource with FactSourceMappable {
     this.name,
     this.pmid,
     this.doi,
+    this.erratum,
     this.setId,
     this.euNumber,
     this.url,
@@ -82,25 +90,49 @@ class FactSource with FactSourceMappable {
     required this.checkedBy,
     required this.checkedOn,
   }) {
+    if (name != null && !_hasText(name)) {
+      throw ArgumentError('name is blank');
+    }
+    if (doi != null && !_hasText(doi)) {
+      throw ArgumentError('doi is blank');
+    }
+    if (pmid != null && !_digits.hasMatch(pmid!)) {
+      throw ArgumentError('invalid pmid "$pmid"');
+    }
+    if (erratum != null && !_digits.hasMatch(erratum!)) {
+      throw ArgumentError('invalid erratum "$erratum"');
+    }
+    if (setId != null && !_uuid.hasMatch(setId!)) {
+      throw ArgumentError('invalid setId "$setId"');
+    }
+    if (euNumber != null && !_euApproval.hasMatch(euNumber!)) {
+      throw ArgumentError('invalid euNumber "$euNumber"');
+    }
+    if (url != null) {
+      final parsed = Uri.tryParse(url!);
+      if (parsed == null || parsed.scheme != 'https' || parsed.host.isEmpty) {
+        throw ArgumentError('invalid url "$url"');
+      }
+    }
     if (quoteParts.any((part) => part.trim().isEmpty)) {
       throw ArgumentError('$reference has no quote');
     }
     final isNamed = switch (kind) {
       SourceKind.study => who?.en.contains(RegExp(r'\d')) ?? false,
       SourceKind.review => true,
-      _ => _hasText(name),
+      _ => name != null,
     };
     if (!isNamed) throw ArgumentError('$reference does not say who or what');
     final isFound = switch (kind) {
-      SourceKind.study || SourceKind.review => _hasText(pmid),
+      SourceKind.study || SourceKind.review => pmid != null,
       SourceKind.medicineLabel =>
-        _hasText(setId) || (_hasText(euNumber) && _hasText(url)),
-      _ => _hasText(pmid) || _hasText(url),
+        setId != null || (euNumber != null && url != null),
+      _ => pmid != null || url != null,
     };
     if (!isFound) throw ArgumentError('"$quote" cannot be looked up');
     final isChecked = switch (checkedBy) {
-      QuoteCheck.pubMed => _hasText(pmid),
-      QuoteCheck.openFda => _hasText(setId),
+      QuoteCheck.pubMed => pmid != null,
+      QuoteCheck.openFda => setId != null,
       QuoteCheck.hand => true,
     };
     if (!isChecked) throw ArgumentError('$reference is not in $checkedBy');
@@ -136,6 +168,12 @@ class LocalizedText with LocalizedTextMappable {
     }
   }
 }
+
+final _digits = RegExp(r'^\d+$');
+final _uuid = RegExp(
+  r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+);
+final _euApproval = RegExp(r'^EU/\d/\d{2}/\d{3,4}(?:/\d{3})?$');
 
 /// @agent gemini-4-neon
 bool _hasText(String? value) => value != null && value.trim().isNotEmpty;

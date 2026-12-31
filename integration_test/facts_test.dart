@@ -15,8 +15,10 @@ const _coffeeStudy = 'Study, 34 women with low iron stores';
 const _estradiolLevels = 'Estradiol levels';
 const _estimate = 'Estimate. Model by WHSAH, injection values made for Mona';
 const _model = 'Community model, estrannaise.js';
+const _monaModel = 'Community model, WHSAH (Mona)';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   patrolTest('finds a fact and shows its source', ($) async {
     await $.launchApp();
@@ -41,13 +43,20 @@ void main() {
     await $(_navTabLevels).tap();
 
     await $(_estimate).waitUntilVisible();
-    await $(_model).scrollTo().tap();
+    await $(_estimate).tap();
+    await $(_model).waitUntilVisible();
+    expect($(_monaModel), findsOneWidget);
+    await $(_model).tap();
     await $(find.textContaining('particularly patch models'))
         .waitUntilVisible();
+
+    await $.tester.pageBack();
+    await $.pumpAndSettle();
 
     await $(_estradiolLevels).scrollTo(scrollDirection: AxisDirection.up).tap();
     await $(_estimate).tap();
     await $(_model).waitUntilVisible();
+    expect($(_monaModel), findsOneWidget);
     expect($(find.textContaining('the blood tests you add')), findsOneWidget);
   });
 }

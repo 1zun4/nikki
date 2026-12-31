@@ -8,6 +8,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   FactSource study(int people, String pmid) => FactSource(
         kind: SourceKind.study,
@@ -109,7 +110,34 @@ void main() {
         'Study, 62 adults',
       ],
     );
+
+    await tester.tap(find.text('Study, 50 adults'));
+    await tester.pump();
+
+    final openedLabels = [
+      for (final node in semanticsOf(tester))
+        if (node.label.isNotEmpty) node.label,
+    ];
+    expect(
+      openedLabels.indexOf('Study, 50 adults'),
+      lessThan(openedLabels.indexWhere((l) => l.contains('Quote of 25441954'))),
+    );
+    expect(openedLabels.first, 'Fat helped.');
     semantics.dispose();
+  });
+
+  testWidgets('keeps the right inset on the disagreeing heading',
+      (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await show(tester, disputed);
+
+    expect(
+      tester.getTopRight(find.text(t.factsOtherStudies)).dx,
+      lessThanOrEqualTo(tester.getTopRight(find.text('Fat helped.')).dx),
+    );
   });
 
   testWidgets('speaks German', (tester) async {

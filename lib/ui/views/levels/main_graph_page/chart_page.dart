@@ -25,6 +25,7 @@ class ChartPage extends StatefulWidget {
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _ChartPageState extends State<ChartPage> with MinuteTicker {
   LevelDuration _duration = LevelDuration.twoWeeks;
   DateTime targetDate = clock.now().subtract(const Duration(days: 2));
@@ -40,7 +41,7 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
       child: Scaffold(
         appBar: AppBar(
           title: Text(t.estradiolLevelsTitle),
-          actions: [if (isLandscape) const Flexible(child: CurveLabel())],
+          actions: [if (isLandscape) const CurveLabel(isCompact: true)],
         ),
         body: Consumer<MedicationIntakeProvider>(
             builder: (context, medicationIntakeProvider, child) {
