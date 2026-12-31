@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/measurement.dart';
 
+const kJPerKcal = 4.184;
+
 /// @agent gemini-4-neon
 double? computeBmi(double? weightKg, double? heightCm) {
   if (weightKg == null || heightCm == null) return null;
@@ -109,6 +111,39 @@ NavyEstimate computeNavyWomen({
   }
   return NavyEstimate(status: NavyStatus.valid, bodyFatPct: bf);
 }
+
+/// @agent claude-opus-5-6
+({double fatKg, double leanKg})? splitWeightChange({
+  required double fatKg,
+  required double leanKg,
+  required double changeKg,
+}) {
+  if (!fatKg.isFinite || !leanKg.isFinite || !changeKg.isFinite) return null;
+  if (fatKg <= 0 || leanKg <= 0) return null;
+  const c = 10.4;
+  final target = math.log(fatKg / c) + (fatKg + changeKg) / c;
+  var w = target > 1
+      ? target - math.log(target)
+      : math.exp(target) / (1 + math.exp(target));
+  if (w <= 0) return null;
+  for (var i = 0; i < 50; i++) {
+    final step = (w + math.log(w) - target) / (1 + 1 / w);
+    w -= step;
+    if (step.abs() < 1e-14 * w) break;
+  }
+  final fatChange = c * w - fatKg;
+  final leanChange = changeKg - fatChange;
+  if (leanKg + leanChange <= 0) return null;
+  return (fatKg: fatChange, leanKg: leanChange);
+}
+
+/// @agent claude-opus-5-6
+double energyOfTissueKcal({required double fatKg, required double leanKg}) =>
+    (39500 * fatKg + 7600 * leanKg) / kJPerKcal;
+
+/// @agent claude-opus-5-6
+double restingEnergyKcal({required double leanKg, required double fatKg}) =>
+    (1114 + 90.4 * leanKg + 13.2 * fatKg) / kJPerKcal;
 
 /// @agent gemini-4-neon
 double _log10(double x) => math.log(x) / math.ln10;

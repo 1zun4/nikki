@@ -43,22 +43,27 @@ class BodyOverviewSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (report.trend != null)
-          M3ESegmentedColumn(
-            padding: const EdgeInsets.only(top: 16),
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            color: colorScheme.surface,
-            onTap: (_) => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const WeightChartPage(),
+          MergeSemantics(
+            child: Semantics(
+              button: true,
+              child: M3ESegmentedColumn(
+                padding: const EdgeInsets.only(top: 16),
+                margin: const EdgeInsets.symmetric(vertical: 8),
+                color: colorScheme.surface,
+                onTap: (_) => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const WeightChartPage(),
+                  ),
+                ),
+                children: [
+                  _WeightGraphTile(
+                    report: report,
+                    unit: weightUnit,
+                    locale: locale,
+                  ),
+                ],
               ),
             ),
-            children: [
-              _WeightGraphTile(
-                report: report,
-                unit: weightUnit,
-                locale: locale,
-              ),
-            ],
           ),
         if (report.goalProgress case final gp?)
           _GoalProgressCard(progress: gp, unit: weightUnit, locale: locale),
@@ -76,7 +81,7 @@ class BodyOverviewSection extends StatelessWidget {
         ],
         if (report.latestScaleDay != null) ...[
           ScaleValues(
-            report: report,
+            days: report.days,
             unit: weightUnit,
             locale: locale,
             onTap: () => Navigator.of(context).push(
@@ -184,12 +189,18 @@ class _WeightGraphTile extends StatelessWidget {
                   color: colorScheme.onSurface),
               const SizedBox(width: 8),
               Expanded(
-                child:
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  children: [
                     Text(t.bodyTrendWeight, style: theme.textTheme.titleMedium),
-              ),
-              Text(
-                trend.date.format(DateFormat.MMMd(locale)),
-                style: theme.textTheme.bodyMedium,
+                    Text(
+                      trend.date.format(DateFormat.MMMd(locale)),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(width: 8),
               Icon(Symbols.chevron_right_rounded, color: colorScheme.onSurface),

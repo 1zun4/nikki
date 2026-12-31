@@ -46,8 +46,14 @@ void main() {
         .insert(aBloodTest(id: 14, dateTime: DateTime.utc(2026)));
 
     Future<List<Set<int>>> visible() async {
-      final (:schedules, :intakes, :supplies, :bloodTests, measurements: _) =
-          await db.providers(preferences);
+      final (
+        :schedules,
+        :intakes,
+        :supplies,
+        :bloodTests,
+        measurements: _,
+        meals: _
+      ) = await db.providers(preferences);
       return [
         {for (final it in schedules.schedules) it.id},
         {for (final it in intakes.intakes) it.id},
@@ -100,7 +106,8 @@ void main() {
         :supplies,
         schedules: _,
         bloodTests: _,
-        measurements: _
+        measurements: _,
+        meals: _
       ) = await db.providers(preferences);
       return (
         MedicationIntakeManager(intakes, supplies, preferences)
