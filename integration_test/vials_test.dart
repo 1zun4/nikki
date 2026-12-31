@@ -16,8 +16,9 @@ extension on PatrolIntegrationTester {
       this(ValueKey(key)).scrollTo().enterText(text);
 
   Future<void> goBack() async {
-    await tester.pageBack();
-    await pumpAndSettle();
+    await this(find.byWidgetPredicate(
+      (it) => it is BackButton || it is CloseButton,
+    )).tap();
   }
 
   Future<void> addSchedule() async {
@@ -111,7 +112,7 @@ void main() {
     await $(find.textContaining('Liquid added: +0.4 mL')).scrollTo().tap();
     await $.tapKey('vialLiquidDelete');
     await $.tapKey('confirmStrengthChange');
-    await $('5 mg/mL').waitUntilVisible();
+    await $('5 mg/mL').scrollTo(scrollDirection: AxisDirection.up);
     await $.goBack();
 
     await $.openDose();
