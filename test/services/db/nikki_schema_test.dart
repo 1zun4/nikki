@@ -84,6 +84,8 @@ void main() {
         'nikki_compounds',
         'nikki_schedule_states',
         'nikki_schedule_changes',
+        'nikki_skipped_doses',
+        'nikki_intake_details',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -166,6 +168,14 @@ void main() {
         'dose': '2',
         'scheduling': '{"type":"asNeeded"}',
       });
+      await db.insert('nikki_skipped_doses', {
+        'id': 7,
+        'scheduleId': pills,
+        'date': '2026-01-19T00:00:00.000Z',
+        'state': 'skipped',
+      });
+      await db
+          .insert('nikki_intake_details', {'id': pill, 'extraDoseCounts': 1});
       Future<Map<String, Object?>> own() async => (await db.dump())
         ..removeWhere((table, _) => !table.startsWith('nikki_'));
       final before = await own();
@@ -368,6 +378,10 @@ void main() {
       'scripts/update_test/nikki_compounds.sql',
       'scripts/update_test/nikki_schedule_states.sql',
       'scripts/update_test/nikki_schedule_changes.sql',
+      'scripts/update_test/supply_items.sql',
+      'scripts/update_test/medication_intakes.sql',
+      'scripts/update_test/nikki_skipped_doses.sql',
+      'scripts/update_test/nikki_intake_details.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);
@@ -378,6 +392,8 @@ void main() {
       'nikki_compounds',
       'nikki_schedule_states',
       'nikki_schedule_changes',
+      'nikki_skipped_doses',
+      'nikki_intake_details',
     ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);
@@ -439,6 +455,16 @@ void main() {
       ),
       isEmpty,
     );
+    expect(
+      await db.query(
+        'nikki_skipped_doses',
+        where: 'scheduleId = ?',
+        whereArgs: [56],
+      ),
+      isEmpty,
+    );
+    await db.delete('medication_intakes', where: 'id = ?', whereArgs: [23]);
+    expect(await db.query('nikki_intake_details'), hasLength(1));
     states.pruneMissing({582, 725, 794});
     expect(states.mealTimingOf(56), isNull);
   });

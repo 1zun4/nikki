@@ -96,13 +96,16 @@ void main() {
       ]);
     });
 
-    test('the last missed dose of the old rule waits for the next one', () {
+    test('the unanswered doses of the old rule wait for an answer', () {
       expect(namesOf(slotsAt(DateTime(2026, 6, 10, 12), regimen)), [
         'upcoming 06-11 9:00 2',
+        'overdue 06-05 8:00 1',
         'overdue 06-08 8:00 1',
       ]);
       expect(namesOf(slotsAt(DateTime(2026, 6, 11, 9), regimen)), [
         'today 06-11 9:00 2',
+        'overdue 06-05 8:00 1',
+        'overdue 06-08 8:00 1',
       ]);
     });
 
@@ -180,7 +183,7 @@ void main() {
       expect(namesOf(slotsAt(DateTime(2026, 6, 8, 12), regimen)),
           ['upcoming 06-11 1']);
       expect(namesOf(slotsAt(DateTime(2026, 6, 8, 12), Regimen(interval))),
-          ['overdue 06-06 1']);
+          ['upcoming 06-11 1', 'overdue 06-06 1']);
     });
   });
 
@@ -198,10 +201,10 @@ void main() {
           ['06-01 8:00 1', '06-04 8:00 1', '06-08 8:00 1']);
     });
 
-    test('a missed last dose stays for a day', () {
-      expect(namesOf(slotsAt(DateTime(2026, 6, 9, 7), regimen)),
+    test('an unanswered last dose stays for a week', () {
+      expect(namesOf(slotsAt(DateTime(2026, 6, 14, 12), regimen)),
           ['overdue 06-08 8:00 1']);
-      expect(slotsAt(DateTime(2026, 6, 9, 8), regimen), isEmpty);
+      expect(slotsAt(DateTime(2026, 6, 15, 12), regimen), isEmpty);
     });
 
     test("also ends Mona's types", () {
@@ -235,7 +238,7 @@ void main() {
     });
   });
 
-  test('a missed dose stays across the days off until the next one', () {
+  test('an unanswered dose stays across the days off for a week', () {
     final regimen = Regimen(schedule(BlocksSchedule(blocks: [
       on([1], [at(8), at(20)]),
       on([4], [at(20)]),
@@ -251,8 +254,11 @@ void main() {
       'overdue 06-01 8:00 1',
       'overdue 06-01 20:00 1',
     ]);
-    expect(namesOf(slotsAt(DateTime(2026, 6, 4, 20), regimen)),
-        ['today 06-04 20:00 1']);
+    expect(namesOf(slotsAt(DateTime(2026, 6, 8, 12), regimen)), [
+      'today 06-08 8:00 1',
+      'today 06-08 20:00 1',
+      'overdue 06-04 20:00 1',
+    ]);
   });
 
   test('a dose at 02:30 belongs to the day before until 04:00', () {

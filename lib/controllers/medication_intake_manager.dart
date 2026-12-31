@@ -16,6 +16,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -65,9 +66,11 @@ class MedicationIntakeManager {
   final MedicationIntakeProvider _medicationIntakeProvider;
   final SupplyItemProvider _supplyItemProvider;
   final PreferencesService _preferencesService;
+  final Regimen Function(MedicationSchedule schedule) _regimenOf;
 
   MedicationIntakeManager(this._medicationIntakeProvider,
-      this._supplyItemProvider, this._preferencesService);
+      this._supplyItemProvider, this._preferencesService,
+      [this._regimenOf = Regimen.new]);
 
   Future<MedicationIntake> takeMedication({
     required Decimal takenDose,
@@ -171,21 +174,10 @@ class MedicationIntakeManager {
     if (scheduledDate == null || schedule.scheduling is AsNeededSchedule) {
       return false;
     }
-    if (schedule.scheduling.hasSlots) {
-      return _medicationIntakeProvider
-          .getIntakesForSchedulePlannedOn(schedule.id, scheduledDate)
-          .any((intake) => intake.scheduledTime == scheduledTime);
-    }
-    if (_medicationIntakeProvider
-        .getIntakesForSchedulePlannedOn(schedule.id, scheduledDate)
-        .isNotEmpty) {
-      return true;
-    }
-    return _medicationIntakeProvider
-        .getTakenIntakesDescForSchedule(schedule.id)
-        .any((intake) =>
-            intake.takenLocalDate != null &&
-            !intake.takenLocalDate!.isBefore(scheduledDate));
+    return DoseHistory(
+      _regimenOf(schedule),
+      _medicationIntakeProvider.getTakenIntakesDescForSchedule(schedule.id),
+    ).isLogged(scheduledDate, scheduledTime);
   }
 
   MedicationIntake? existingUnslottedIntakeOn(
@@ -199,7 +191,9 @@ class MedicationIntakeManager {
         .getIntakesForScheduleTakenOn(schedule.id, scheduledDate)
         .firstWhereOrNull(
           (intake) =>
-              intake.scheduledDate == null && intake.scheduledTime == null,
+              intake.scheduledDate == null &&
+              intake.scheduledTime == null &&
+              !_regimenOf(schedule).extraDoses.containsKey(intake.id),
         );
   }
 

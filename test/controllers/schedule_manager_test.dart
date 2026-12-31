@@ -69,7 +69,7 @@ void main() {
   });
 
   MedicationIntakeManager intakeManager() =>
-      MedicationIntakeManager(intakes, supplies, preferences);
+      MedicationIntakeManager(intakes, supplies, preferences, states.regimenOf);
 
   Regimen current() => states.regimenOf(schedules.getScheduleById(1)!);
 

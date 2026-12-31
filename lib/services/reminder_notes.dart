@@ -13,10 +13,12 @@ import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -341,7 +343,7 @@ Future<ReminderDrainResult> drainReminderNotes({
     } else {
       final outcome = await _logForOtherOwner(
         db: database,
-        schedule: schedule,
+        regimen: regimen,
         dose: dose,
         owner: owner,
         scheduledDate: date,
@@ -371,13 +373,14 @@ enum _OtherOwnerOutcome { logged, alreadyLogged, keepForOwner }
 /// @agent claude-opus-5-6
 Future<_OtherOwnerOutcome> _logForOtherOwner({
   required Database db,
-  required MedicationSchedule schedule,
+  required Regimen regimen,
   required Decimal dose,
   required int owner,
   required Date scheduledDate,
   required TimeOfDay? scheduledTime,
   required DateTime tappedAtUtc,
 }) async {
+  final schedule = regimen.schedule;
   final intakeRows = await db.query(
     'medication_intakes',
     where:
@@ -391,28 +394,19 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   final taken = intakes.where((i) => i.isTaken).toList()
     ..sort((a, b) => b.takenDateTime!.compareTo(a.takenDateTime!));
 
-  if (schedule.scheduling.hasSlots) {
-    final slotLogged = taken.any(
-      (i) =>
-          i.scheduledDate == scheduledDate && i.scheduledTime == scheduledTime,
-    );
-    if (slotLogged) return _OtherOwnerOutcome.alreadyLogged;
-    final hasUnslotted = taken.any(
-      (i) =>
-          i.takenLocalDate == scheduledDate &&
-          i.scheduledDate == null &&
-          i.scheduledTime == null,
-    );
-    if (hasUnslotted) return _OtherOwnerOutcome.keepForOwner;
-  } else if (schedule.scheduling is! AsNeededSchedule) {
-    final already = taken.any(
-      (i) =>
-          i.scheduledDate == scheduledDate ||
-          (i.takenLocalDate != null &&
-              !i.takenLocalDate!.isBefore(scheduledDate)),
-    );
-    if (already) return _OtherOwnerOutcome.alreadyLogged;
+  if (schedule.scheduling is! AsNeededSchedule &&
+      DoseHistory(regimen, taken).isLogged(scheduledDate, scheduledTime)) {
+    return _OtherOwnerOutcome.alreadyLogged;
   }
+  final hasUnslotted = schedule.scheduling.hasSlots &&
+      taken.any(
+        (i) =>
+            i.takenLocalDate == scheduledDate &&
+            i.scheduledDate == null &&
+            i.scheduledTime == null &&
+            !regimen.extraDoses.containsKey(i.id),
+      );
+  if (hasUnslotted) return _OtherOwnerOutcome.keepForOwner;
 
   final isMeasured = dose > Decimal.zero;
   if (isMeasured &&

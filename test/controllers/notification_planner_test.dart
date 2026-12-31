@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
@@ -22,6 +23,17 @@ import '../util/test_clock.dart';
 ])
 import 'notification_planner_test.mocks.dart';
 
+MedicationIntake _takenOn(
+  Date date, {
+  TimeOfDay? time,
+  bool scheduled = true,
+}) =>
+    aMedicationIntake(
+      time: time,
+      scheduledDate: scheduled ? date : null,
+      takenDateTime: date.toDateTimeAt(morning).toUtc(),
+    );
+
 void main() {
   late MockMedicationIntakeProvider intakesProvider;
   late MockMedicationScheduleProvider schedulesProvider;
@@ -37,6 +49,10 @@ void main() {
   void withSchedules(List<MedicationSchedule> all) {
     when(schedulesProvider.schedules).thenReturn(all);
   }
+
+  void withTaken(List<MedicationIntake> taken) =>
+      when(intakesProvider.getTakenIntakesDescForSchedule(any))
+          .thenReturn(taken);
 
   group('planNotifications - IntervalDaysSchedule', () {
     test('empty notificationTimes -> no plans', () {
@@ -65,8 +81,6 @@ void main() {
             startDate: Date.today().subtract(const Duration(days: 7)),
           )
         ]);
-        when(intakesProvider.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(null);
         final today = Date.today();
         final nextWeek = today.add(const Duration(days: 7));
         final inTwoWeeks = today.add(const Duration(days: 14));
@@ -112,8 +126,7 @@ void main() {
             startDate: Date.today().subtract(const Duration(days: 7)),
           )
         ]);
-        when(intakesProvider.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(Date.today());
+        withTaken([_takenOn(Date.today())]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -153,8 +166,7 @@ void main() {
             ),
           )
         ]);
-        when(intakesProvider.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(Date.today());
+        withTaken([_takenOn(Date.today())]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 30);
@@ -176,8 +188,7 @@ void main() {
             ),
           )
         ]);
-        when(intakesProvider.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(Date.today().subtract(const Duration(days: 20)));
+        withTaken([_takenOn(Date.today().subtract(const Duration(days: 20)))]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 30);
@@ -199,8 +210,6 @@ void main() {
             startDate: Date.today(),
           )
         ]);
-        when(intakesProvider.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(null);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 30);
@@ -241,8 +250,6 @@ void main() {
             startDate: Date(year: 2026, month: 3, day: 21),
           )
         ]);
-        when(intakesProvider.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(null);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 4);
@@ -289,8 +296,7 @@ void main() {
             startDate: Date(year: 2026, month: 3, day: 21),
           )
         ]);
-        when(intakesProvider.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(Date.today());
+        withTaken([_takenOn(Date.today())]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -391,15 +397,13 @@ void main() {
           )
         ]);
 
-        when(intakesProvider.getIntakesForSchedulePlannedOn(any, yesterday))
-            .thenReturn([
+        withTaken([
           aMedicationIntake(
             time: afternoon,
+            scheduledDate: yesterday,
             takenDateTime: yesterday.toDateTimeAt(afternoon).toUtc(),
           )
         ]);
-        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn(<MedicationIntake>[]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -421,16 +425,13 @@ void main() {
             startDate: Date.today().subtract(const Duration(days: 14)),
           )
         ]);
-        when(intakesProvider.getIntakesForSchedulePlannedOn(any, yesterday))
-            .thenReturn([
+        withTaken([
           aMedicationIntake(
             time: afternoon,
             scheduledDate: yesterday,
             takenDateTime: Date.today().toDateTimeAt(morning).toUtc(),
           )
         ]);
-        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn(<MedicationIntake>[]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -448,8 +449,8 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
           )
         ]);
-        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn([aMedicationIntake(time: afternoon)]);
+        withTaken(
+            [aMedicationIntake(time: afternoon, scheduledDate: Date.today())]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -486,8 +487,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
           )
         ]);
-        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn([aMedicationIntake(time: null)]);
+        withTaken([_takenOn(Date.today(), scheduled: false)]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -505,8 +505,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
           )
         ]);
-        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn([aMedicationIntake(time: morning)]);
+        withTaken([_takenOn(Date.today(), time: morning)]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -634,8 +633,7 @@ void main() {
               scheduling: aWeeklyStrategy(
                   daysOfWeek: const [1], notificationTimes: const [afternoon]))
         ]);
-        when(intakesProvider.getIntakesForScheduleTakenOn(any, Date.today()))
-            .thenReturn([aMedicationIntake(time: morning)]);
+        withTaken([_takenOn(Date.today(), time: morning)]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);
@@ -646,7 +644,7 @@ void main() {
       });
     });
 
-    test('skips today when an overdue dose is logged against a past slot', () {
+    test('an overdue dose logged today leaves the reminder of today', () {
       withFixedClock(() {
         // Arrange
         withSchedules([
@@ -654,8 +652,7 @@ void main() {
               scheduling: aWeeklyStrategy(
                   daysOfWeek: const [1], notificationTimes: const [afternoon]))
         ]);
-        when(intakesProvider.getIntakesForScheduleTakenOn(any, Date.today()))
-            .thenReturn([
+        withTaken([
           aMedicationIntake(
             time: morning,
             scheduledDate: Date.today().subtract(const Duration(days: 3)),
@@ -667,8 +664,7 @@ void main() {
         final plans = planner.planNotifications(maxScheduled: 1);
 
         // Assert
-        expect(plans.single.dateTime,
-            Date.today().add(const Duration(days: 7)).toDateTimeAt(afternoon));
+        expect(plans.single.dateTime, Date.today().toDateTimeAt(afternoon));
       });
     });
 

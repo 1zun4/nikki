@@ -26,6 +26,7 @@ enum ScheduleStatus {
   today,
   upcoming,
   taken,
+  skipped,
   asNeeded,
 }
 

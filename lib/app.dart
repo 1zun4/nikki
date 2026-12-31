@@ -228,6 +228,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
             _medicationIntakeProvider,
             _supplyItemProvider,
             _preferencesService,
+            _scheduleStateProvider.regimenOf,
           ),
           supplyItemProvider: _supplyItemProvider,
           store: store,
@@ -296,6 +297,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _medicationIntakeProvider,
       _supplyItemProvider,
       _preferencesService,
+      _scheduleStateProvider.regimenOf,
     );
     if (manager.isSlotLogged(schedule, date, time)) return;
 

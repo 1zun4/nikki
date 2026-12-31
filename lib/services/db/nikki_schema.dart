@@ -15,6 +15,7 @@ const Map<String, List<String>> nikkiSteps = {
     'ALTER TABLE nikki_schedule_states ADD COLUMN draw TEXT',
     _createScheduleChanges,
   ],
+  'skipped doses': [_createSkippedDoses, _createIntakeDetails],
 };
 
 const _createPeople = '''
@@ -128,6 +129,27 @@ const _createScheduleChanges = '''
       reason TEXT,
       symptoms TEXT,
       FOREIGN KEY (scheduleId) REFERENCES medication_schedules(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createSkippedDoses = '''
+    CREATE TABLE nikki_skipped_doses(
+      id INTEGER PRIMARY KEY,
+      scheduleId INTEGER NOT NULL,
+      date TEXT NOT NULL,
+      time TEXT,
+      state TEXT NOT NULL,
+      reason TEXT,
+      FOREIGN KEY (scheduleId) REFERENCES medication_schedules(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createIntakeDetails = '''
+    CREATE TABLE nikki_intake_details(
+      id INTEGER PRIMARY KEY,
+      extraDoseCounts INTEGER,
+      syringe TEXT,
+      FOREIGN KEY (id) REFERENCES medication_intakes(id) ON DELETE CASCADE
     )
     ''';
 

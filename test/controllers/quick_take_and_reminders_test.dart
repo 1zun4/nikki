@@ -382,6 +382,7 @@ void main() {
       final weekly = MedicationSchedule(
         id: 26,
         name: 'Weekly D3',
+        startDate: Date(year: 2026, month: 5, day: 31),
         dose: Decimal.parse('0.5'),
         molecule: d3,
         administrationRoute: AdministrationRoute.oral,

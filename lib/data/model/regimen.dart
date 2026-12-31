@@ -7,6 +7,7 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 
 const _day = Duration(days: 1);
 const _searchedDays = 1100;
@@ -26,9 +27,16 @@ class Regimen {
   final MedicationSchedule schedule;
   final ScheduleState state;
   final List<ScheduleChange> changes;
+  final List<SkippedDose> skippedDoses;
+  final Map<int, bool> extraDoses;
 
-  Regimen(this.schedule, {ScheduleState? state, this.changes = const []})
-      : state = state ?? ScheduleState(scheduleId: schedule.id);
+  Regimen(
+    this.schedule, {
+    ScheduleState? state,
+    this.changes = const [],
+    this.skippedDoses = const [],
+    this.extraDoses = const {},
+  }) : state = state ?? ScheduleState(scheduleId: schedule.id);
 
   RegimenStatus get status =>
       changes.lastOrNull?.status ?? RegimenStatus.active;
@@ -149,7 +157,10 @@ class Regimen {
   DueDose doseOn(Date date, {TimeOfDay? time}) {
     final rule = ruleOn(date);
     List<DueDose> dosesOn(Date day) => _dosesBy(rule, day);
-    final day = _search(date, -_day, dosesOn) ?? _search(date, _day, dosesOn);
+    final day = switch (rule.scheduling) {
+      AsNeededSchedule() || DynamicIntervalSchedule() => null,
+      _ => _search(date, -_day, dosesOn) ?? _search(date, _day, dosesOn),
+    };
     if (day == null) {
       return (
         time: null,

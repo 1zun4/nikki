@@ -8,6 +8,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 
 /// @agent claude-opus-5-6
 @immutable
@@ -16,6 +17,7 @@ class IntakeSlot {
   final TimeOfDay? time;
   final ScheduleStatus status;
   final MedicationIntake? intake;
+  final SkippedDose? skipped;
   final Date date;
   final Decimal dose;
   final String? draw;
@@ -26,6 +28,7 @@ class IntakeSlot {
     required this.date,
     this.time,
     this.intake,
+    this.skipped,
     Decimal? dose,
     this.draw,
   }) : dose = dose ?? schedule.dose;

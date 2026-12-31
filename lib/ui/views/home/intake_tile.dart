@@ -67,6 +67,7 @@ class IntakeTile extends StatelessWidget {
       intakeProvider,
       supplyProvider,
       preferences,
+      context.regimenOf,
     );
     final messenger = ScaffoldMessenger.of(context);
     final result = await manager.quickTake(
@@ -299,6 +300,7 @@ class IntakeTileViewModel {
       case ScheduleStatus.todayOverdue:
       case ScheduleStatus.todayEarly:
       case ScheduleStatus.taken:
+      case ScheduleStatus.skipped:
         return null;
 
       case ScheduleStatus.overdue:
@@ -315,6 +317,7 @@ class IntakeTileViewModel {
       case ScheduleStatus.today:
       case ScheduleStatus.upcoming:
       case ScheduleStatus.taken:
+      case ScheduleStatus.skipped:
       case ScheduleStatus.overdue:
       case ScheduleStatus.asNeeded:
         return null;
