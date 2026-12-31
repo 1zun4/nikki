@@ -151,7 +151,6 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
           regexFormatter: RegexPatterns.floatNumber,
           onChanged: _onHeightChanged,
           label: '${t.bodyHeight} ($lengthLabel)',
-          suffixText: lengthLabel,
           errorText: _errorFor(_heightController),
         ),
         FormTextField(
@@ -161,7 +160,6 @@ class _BodySettingsPageState extends State<BodySettingsPage> {
           regexFormatter: RegexPatterns.floatNumber,
           onChanged: _onGoalChanged,
           label: '${t.bodyGoalWeight} ($weightLabel)',
-          suffixText: weightLabel,
           errorText: _errorFor(_goalController),
         ),
         const FormSpacer(),
