@@ -41,6 +41,12 @@ class LocaleProvider extends ChangeNotifier {
     }
   }
 
+  /// @agent claude-opus-5-6
+  void reload() {
+    _loadLocale();
+    notifyListeners();
+  }
+
   void _syncSlang() {
     LocaleSettings.setLocaleSync(
       AppLocaleUtils.parse(_locale.toLanguageTag()),
