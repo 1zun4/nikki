@@ -1,4 +1,5 @@
 import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
@@ -7,8 +8,10 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
@@ -18,7 +21,14 @@ class ComingDosesCard extends StatelessWidget {
   final Regimen regimen;
   final DoseUnit? unit;
 
-  const ComingDosesCard({super.key, required this.regimen, this.unit});
+  final Draw? Function(Decimal dose)? drawOf;
+
+  const ComingDosesCard({
+    super.key,
+    required this.regimen,
+    this.unit,
+    this.drawOf,
+  });
 
   List<(Date, DueDose)> _comingDoses() {
     final now = clock.now();
@@ -68,6 +78,8 @@ class ComingDosesCard extends StatelessWidget {
                   if (regimen.schedule.localizedDose(due, unit: unit)
                       case final amount?)
                     amount,
+                  if (drawOf?.call(due.dose) case final draw?)
+                    t.drawAmount(draw: draw.localized()),
                   if (due.draw case final draw?) t.drawAmount(draw: draw),
                 ].join(' • '),
               ),

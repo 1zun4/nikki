@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "change": "feat: injection site groups",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 64, "cachedInput": 7935311, "cacheWrite": 258781, "output": 54350 },
+      "usd": 4.74
+    }
+  ]
+}

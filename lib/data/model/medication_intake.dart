@@ -105,3 +105,20 @@ class MedicationIntake with MedicationIntakeMappable {
   static String? validateDeadSpace(String? value) => positiveDecimal(value);
   // coverage:ignore-end
 }
+
+/// @agent claude-opus-5-6
+extension SiteHistory on List<MedicationIntake> {
+  Map<Placement, MedicationIntake> get lastByPlacement {
+    final last = <Placement, MedicationIntake>{};
+    for (final intake in this) {
+      for (final placement in intake.placements) {
+        final known = last[placement];
+        if (known == null ||
+            intake.takenDateTime!.isAfter(known.takenDateTime!)) {
+          last[placement] = intake;
+        }
+      }
+    }
+    return last;
+  }
+}

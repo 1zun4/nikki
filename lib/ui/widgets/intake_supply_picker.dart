@@ -5,17 +5,22 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 class IntakeSupplyPicker extends StatelessWidget {
   final MedicationSupplyItem? medicationItem;
   final List<ConsumableSupplyItem> consumables;
@@ -37,6 +42,11 @@ class IntakeSupplyPicker extends StatelessWidget {
     required this.onAddMedication,
     required this.onAddConsumable,
   });
+
+  String _summaryOf(BuildContext context, MedicationSupplyItem item) =>
+      item.administrationRoute == AdministrationRoute.injection
+          ? context.read<SupplyItemProvider>().localizedVial(item)
+          : item.localizedConcentrationAndRemaining;
 
   Future<void> _openAddSheet(BuildContext context) async {
     final addableMedications =
@@ -69,7 +79,7 @@ class IntakeSupplyPicker extends StatelessWidget {
                 leading:
                     CircleAvatar(child: Icon(item.administrationRoute.icon)),
                 title: Text(item.name),
-                subtitle: Text(item.localizedConcentrationAndRemaining),
+                subtitle: Text(_summaryOf(context, item)),
                 onTap: () {
                   onAddMedication(item);
                   Navigator.of(sheetContext).pop();
@@ -129,7 +139,7 @@ class IntakeSupplyPicker extends StatelessWidget {
         ListTile(
           leading: CircleAvatar(child: Icon(item.administrationRoute.icon)),
           title: Text(item.name),
-          subtitle: Text(item.localizedConcentrationAndRemaining),
+          subtitle: Text(_summaryOf(context, item)),
           trailing: IconButton(
             style: IconButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,

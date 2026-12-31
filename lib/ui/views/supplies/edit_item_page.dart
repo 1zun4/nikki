@@ -5,6 +5,7 @@
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/delivery_form.dart';
@@ -13,11 +14,17 @@ import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_contents.dart';
+import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
@@ -26,9 +33,12 @@ import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/delivery_form_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
+import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
@@ -42,6 +52,7 @@ class EditItemPage extends StatefulWidget {
   State<EditItemPage> createState() => _EditItemPageState();
 }
 
+/// @agent claude-opus-5-6
 class _EditItemPageState extends State<EditItemPage> {
   late TextEditingController _totalAmountController;
   late TextEditingController _usedAmountController;
@@ -51,6 +62,7 @@ class _EditItemPageState extends State<EditItemPage> {
   late DoseUnit _displayUnit;
   late Decimal _storedDosePerUnit;
   bool _dosePerUnitEdited = false;
+  bool _isSaving = false;
   late AdministrationRoute _administrationRoute;
   late Ester? _ester;
   late DeliveryForm? _deliveryForm;
@@ -95,7 +107,8 @@ class _EditItemPageState extends State<EditItemPage> {
       _dosePerUnitError == null &&
       _moleculeError == null &&
       _administrationRouteError == null &&
-      _esterError == null;
+      _esterError == null &&
+      !_changesUnit;
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
@@ -108,6 +121,8 @@ class _EditItemPageState extends State<EditItemPage> {
     if (molecule != null && molecule != _molecule) {
       final unitBefore =
           _molecule.localizedDisplayUnit(_dosingBasis, unit: _displayUnit);
+      final massUnitBefore = _molecule.massUnit;
+      final basisBefore = _dosingBasis;
       setState(() {
         _displayUnit = molecule.unitFor(
           typed: _dosePerUnitController.text.isEmpty ? null : _displayUnit,
@@ -121,23 +136,21 @@ class _EditItemPageState extends State<EditItemPage> {
           _dosingBasis = DosingBasis.mass;
         }
 
-        if (unitBefore !=
-            molecule.localizedDisplayUnit(
-              _dosingBasis,
-              unit: _displayUnit,
-            )) {
+        if (!_hasAddedLiquid &&
+            unitBefore !=
+                molecule.localizedDisplayUnit(
+                  _dosingBasis,
+                  unit: _displayUnit,
+                )) {
           _dosePerUnitController.clear();
-        }
-        _dosePerUnitEdited = true;
-        final entered = _dosePerUnitController.text.toDecimalOrNull;
-        if (entered != null) {
-          _storedDosePerUnit = molecule.toStoredAmount(
-            entered,
-            _dosingBasis,
-            unit: _displayUnit,
-          );
+          _dosePerUnitEdited = true;
         }
       });
+      if (!_hasAddedLiquid &&
+          (molecule.massUnit != massUnitBefore ||
+              _dosingBasis != basisBefore)) {
+        _onDosePerUnitChanged();
+      }
     }
   }
 
@@ -170,6 +183,7 @@ class _EditItemPageState extends State<EditItemPage> {
 
   void _onAdministrationRouteChanged(AdministrationRoute? administrationRoute) {
     if (administrationRoute != null) {
+      final basisBefore = _dosingBasis;
       setState(() {
         _administrationRoute = administrationRoute;
 
@@ -187,12 +201,12 @@ class _EditItemPageState extends State<EditItemPage> {
           _dosingBasis = DosingBasis.mass;
         }
       });
-      _onDosePerUnitChanged();
+      if (_dosingBasis != basisBefore) _onDosePerUnitChanged();
     }
   }
 
   void _onDosingBasisChanged(DosingBasis? dosingBasis) {
-    if (dosingBasis != null) {
+    if (dosingBasis != null && dosingBasis != _dosingBasis) {
       _dosingBasis = dosingBasis;
       _onDosePerUnitChanged();
     }
@@ -216,9 +230,107 @@ class _EditItemPageState extends State<EditItemPage> {
 
   void _refresh() => setState(() {});
 
+  VialHistory? get _history => _supplyItemProvider.historyOf(widget.item.id);
+
+  bool get _isVial =>
+      _history != null &&
+      widget.item.administrationRoute == AdministrationRoute.injection &&
+      _administrationRoute == AdministrationRoute.injection;
+
+  bool get _hasAddedLiquid => _isVial && _history!.hasAddedLiquid;
+
+  bool get _changesUnit =>
+      (_history?.steps.isNotEmpty ?? false) &&
+      _molecule.massUnit != widget.item.molecule.massUnit;
+
+  Future<bool> _askAboutStrength() async {
+    final wasWrong = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        scrollable: true,
+        title: Text(t.strengthWrongTitle),
+        contentPadding: const EdgeInsets.symmetric(vertical: 16),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TappableListTile(
+              key: const ValueKey('strengthWrongFromStart'),
+              leading: const Icon(Symbols.edit_rounded),
+              title: t.strengthWrongFromStart,
+              subtitle: t.strengthWrongFromStartHint,
+              onTap: () => Navigator.of(dialogContext).pop(true),
+            ),
+            TappableListTile(
+              key: const ValueKey('strengthLiquidAdded'),
+              leading: const Icon(Symbols.water_drop_rounded),
+              title: t.strengthLiquidAdded,
+              subtitle: t.strengthLiquidAddedHint,
+              onTap: () => Navigator.of(dialogContext).pop(false),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(t.cancel),
+          ),
+        ],
+      ),
+    );
+    if (wasWrong == false && mounted) {
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute<void>(
+          fullscreenDialog: true,
+          builder: (_) => VialLiquidPage(vialId: widget.item.id),
+        ),
+      );
+    }
+    return wasWrong ?? false;
+  }
+
+  Future<VialProblem?> _saveVial(MedicationSupplyItem edited) =>
+      _supplyItemProvider.changeVials((store) async {
+        if (edited.totalDose != widget.item.totalDose ||
+            edited.dosePerUnit != widget.item.dosePerUnit) {
+          final problem = await store.correctStart(
+            widget.item.id,
+            totalDose: edited.totalDose,
+            strength: edited.dosePerUnit.toRational(),
+          );
+          if (problem != null) return problem;
+        }
+        if (_usedAmountController.text !=
+            widget.item.getAmount(widget.item.usedDose).toString()) {
+          final problem = await store.adjust(
+            widget.item.id,
+            left: edited.remainingDose,
+            reason: AdjustmentReason.counted,
+          );
+          if (problem != null) return problem;
+        }
+        final settled = (await store.history(widget.item.id))!.item;
+        await _supplyItemProvider.repository.update(
+          settled.copyWith(
+            name: edited.name,
+            molecule: edited.molecule,
+            administrationRoute: edited.administrationRoute,
+            ester: edited.ester,
+          ),
+          settled.id,
+        );
+        return null;
+      });
+
   Future<void> _saveChanges() async {
-    if (!_isFormValid) return;
+    if (!_isFormValid || _isSaving) return;
+    if (_isVial &&
+        _dosePerUnitEdited &&
+        _storedDosePerUnit != widget.item.dosePerUnit &&
+        !await _askAboutStrength()) {
+      return;
+    }
     if (!mounted) return;
+    setState(() => _isSaving = true);
 
     final ester = _useEsterField ? _ester : null;
     final dosingBasis = _supportsReleaseRate ? _dosingBasis : DosingBasis.mass;
@@ -252,8 +364,21 @@ class _EditItemPageState extends State<EditItemPage> {
       deliveryForm: _deliveryForm,
       dosingBasis: dosingBasis,
     );
-    _supplyItemProvider.updateItem(updatedItem);
+    if (_isVial) {
+      final problem = await _saveVial(updatedItem);
+      if (!mounted) return;
+      if (problem != null) {
+        setState(() => _isSaving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(problem.localizedText)),
+        );
+        return;
+      }
+    } else {
+      _supplyItemProvider.updateItem(updatedItem);
+    }
 
+    if (!mounted) return;
     Navigator.of(context).pop();
   }
 
@@ -270,6 +395,9 @@ class _EditItemPageState extends State<EditItemPage> {
     final confirmed = await Dialogs.confirmDeleteDialog(
       context: context,
       title: t.deleteItem(name: widget.item.name),
+      content: _history?.liquids.any((it) => it.bottleId != null) ?? false
+          ? t.deleteMixedVialHint
+          : null,
     );
 
     if (confirmed == true) {
@@ -344,6 +472,11 @@ class _EditItemPageState extends State<EditItemPage> {
           onChanged: _onMoleculeChanged,
           label: t.molecule,
         ),
+        if (_changesUnit)
+          Padding(
+            padding: const EdgeInsets.all(contentInset),
+            child: ProblemText(t.unitWouldChange),
+          ),
         FormDropdownField<AdministrationRoute>(
           value: _administrationRoute,
           items: administrationRouteDropdownMenuItems(),
@@ -365,43 +498,46 @@ class _EditItemPageState extends State<EditItemPage> {
             label: t.ester,
           ),
         FormSpacer(),
-        FormTextField(
-            controller: _totalAmountController,
-            label: t.totalAmount,
-            onChanged: _refresh,
-            inputType: TextInputType.numberWithOptions(decimal: true),
-            suffixText: _unitLabel,
-            errorText: _totalAmountError,
-            regexFormatter: RegexPatterns.floatNumber),
-        FormTextField(
-            controller: _usedAmountController,
-            label: t.usedAmount,
-            onChanged: _refresh,
-            inputType: TextInputType.numberWithOptions(decimal: true),
-            suffixText: _unitLabel,
-            errorText: _usedAmountError,
-            regexFormatter: RegexPatterns.floatNumber),
-        DoseUnitPicker(
-          molecule: _molecule,
-          dosingBasis: _dosingBasis,
-          selectedUnit: _displayUnit,
-          onUnitChanged: _onUnitChanged,
-        ),
-        FormTextField(
-          controller: _dosePerUnitController,
-          label: _dosePerUnitLabel,
-          onChanged: _onDosePerUnitChanged,
-          inputType: TextInputType.numberWithOptions(decimal: true),
-          suffixText: doseUnitLabel(
-            _molecule,
-            _dosingBasis,
-            _administrationRoute,
-            _deliveryForm,
-            unit: _displayUnit,
+        if (_hasAddedLiquid) FormInfoText(infoText: ' ${t.strengthInEntries}'),
+        if (!_hasAddedLiquid) ...[
+          FormTextField(
+              controller: _totalAmountController,
+              label: t.totalAmount,
+              onChanged: _refresh,
+              inputType: TextInputType.numberWithOptions(decimal: true),
+              suffixText: _unitLabel,
+              errorText: _totalAmountError,
+              regexFormatter: RegexPatterns.floatNumber),
+          FormTextField(
+              controller: _usedAmountController,
+              label: t.usedAmount,
+              onChanged: _refresh,
+              inputType: TextInputType.numberWithOptions(decimal: true),
+              suffixText: _unitLabel,
+              errorText: _usedAmountError,
+              regexFormatter: RegexPatterns.floatNumber),
+          DoseUnitPicker(
+            molecule: _molecule,
+            dosingBasis: _dosingBasis,
+            selectedUnit: _displayUnit,
+            onUnitChanged: _onUnitChanged,
           ),
-          errorText: _dosePerUnitError,
-          regexFormatter: RegexPatterns.floatNumber,
-        ),
+          FormTextField(
+            controller: _dosePerUnitController,
+            label: _dosePerUnitLabel,
+            onChanged: _onDosePerUnitChanged,
+            inputType: TextInputType.numberWithOptions(decimal: true),
+            suffixText: doseUnitLabel(
+              _molecule,
+              _dosingBasis,
+              _administrationRoute,
+              _deliveryForm,
+              unit: _displayUnit,
+            ),
+            errorText: _dosePerUnitError,
+            regexFormatter: RegexPatterns.floatNumber,
+          ),
+        ],
         DosingBasisField(
           molecule: _molecule,
           route: _administrationRoute,
