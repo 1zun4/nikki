@@ -418,32 +418,6 @@
           "checkedOn": "2026-12-31"
         }
       ]
-    },
-    {
-      "id": "hormones_acne",
-      "compounds": [
-        "testosterone",
-        "estradiol"
-      ],
-      "aspect": "sideEffects",
-      "text": {
-        "en": "Within 5 years, 15.8% of trans men in US health plans saw a doctor for new acne, against 3.8% of cis men and 10.5% of cis women. Of trans women, it was 6.0%, against 2.9% and 8.4%. Not all of them took hormones.",
-        "de": "Binnen 5 Jahren waren in US-Krankenversicherungen 15,8 % der trans Männer wegen neuer Akne in der Praxis, gegenüber 3,8 % der cis Männer und 10,5 % der cis Frauen. Bei trans Frauen waren es 6,0 % gegenüber 2,9 % und 8,4 %. Nicht alle nahmen Hormone."
-      },
-      "sources": [
-        {
-          "kind": "study",
-          "who": {
-            "en": "11,234 trans men and 9,486 trans women",
-            "de": "11.234 trans Männer und 9.486 trans Frauen"
-          },
-          "pmid": "41563779",
-          "doi": "10.1001/jamadermatol.2025.5597",
-          "quote": "carried out across 4 Kaiser Permanente health plan regions. […] incident acne (first acne-coded visit after the index date). […] including 11 234 transmasculine and 9486 transfeminine individuals […] Of these, 12 156 transgender individuals initiated gender-affirming hormone therapy after the index date. […] Cumulative incidence of acne at 5 years was 15.8% in transmasculine individuals, 3.8% in matched cisgender male individuals, and 10.5% in matched cisgender female individuals and was 6.0% in transfeminine individuals, 2.9% in matched cisgender men, and 8.4% in matched cisgender women.",
-          "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
-        }
-      ]
     }
   ]
 }
