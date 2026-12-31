@@ -43,6 +43,7 @@ import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/intakes/choose_schedule_page.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
+import 'package:mona/ui/widgets/scheduling_type_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
@@ -652,7 +653,13 @@ void main() {
         await pick(tester, 'scheduleTypeTitration');
         await tapKey(tester, 'addStep');
         expect(find.text('50 units'), findsOneWidget);
+        await addTime(tester, 'addNotificationTile');
+        await tapKey(tester, 'stepSave');
+        await tapKey(tester, 'newScheduleSave');
+        await flushDb(tester);
       });
+      final steps = (await stored(tester) as TitrationSchedule).steps;
+      expect(steps.single.draw, '50 units');
     });
 
     testWidgets('reminder only shows no amounts in a titration',
@@ -814,6 +821,12 @@ void main() {
         ]) {
           await tester.pumpWidget(wrap(page));
           await tester.pumpAndSettle();
+          if (page is EditScheduleSchedulingPage) {
+            final picker = tester.widget<SchedulingTypePicker>(
+                find.byType(SchedulingTypePicker));
+            picker.onChanged(picker.value);
+            await tester.pumpAndSettle();
+          }
           await tapKey(tester, save);
           await flushDb(tester);
           await tester.pumpWidget(const SizedBox());
