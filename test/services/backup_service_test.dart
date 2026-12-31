@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart' show listEquals;
@@ -216,7 +217,9 @@ void main() {
           amount: Decimal.fromInt(15),
           startStrength: Rational.parse(strength),
           pen: pen,
-          sprayVolume: pen == null ? Rational.parse('0.1') : null,
+          sprayVolume: route == AdministrationRoute.intranasal
+              ? Rational.parse('0.1')
+              : null,
         )),
         isNull,
       );
@@ -261,8 +264,8 @@ void main() {
         ('clicks', null),
         ('doses', null),
         ('volume', null),
-        (null, '0.1'),
-        (null, '0.1'),
+        (null, '1/10'),
+        (null, null),
       ]),
     );
     final intake = MedicationIntakeMapper.fromMap((await db.query(
@@ -494,6 +497,36 @@ void main() {
 
       expect(
           () => BackupService.restorable(cut), throwsA(isA<FormatException>()));
+    });
+
+    test('a zip broken anywhere is said to be damaged', () async {
+      final whole = await zip();
+      for (var at = whole.length - 300; at < whole.length; at++) {
+        for (final value in [0, 0x7F, 0xFF]) {
+          final broken = Uint8List.fromList(whole)..[at] = value;
+          try {
+            BackupService.restorable(broken);
+          } on FormatException catch (error) {
+            expect(error.message, isNotEmpty);
+          }
+        }
+      }
+    });
+
+    test('nothing is written outside the folder', () async {
+      final json = await backups.backupJson();
+      final evil = Archive()
+        ..addFile(ArchiveFile.string('nikki.json', json))
+        ..addFile(ArchiveFile.string('../x', 'x'))
+        ..addFile(ArchiveFile.string('files/../../x', 'x'));
+
+      await backups.restore(BackupService.restorable(
+          Uint8List.fromList(ZipEncoder().encode(evil))));
+
+      expect(files.folder.listSync().single.path, files.on(file).path);
+      expect(File('${files.folder.parent.path}/x').existsSync(), isFalse);
+      expect(
+          File('${files.folder.parent.parent.path}/x').existsSync(), isFalse);
     });
 
     test('only the newest file waits in the cache', () async {

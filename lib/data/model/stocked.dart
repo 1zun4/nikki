@@ -16,6 +16,8 @@ sealed class Stocked {
 
   int get id;
 
+  String? get name;
+
   FileHolder get holder;
 
   int? get batchId;
@@ -50,6 +52,9 @@ class StockedItem extends Stocked {
   int get id => item.id;
 
   @override
+  String get name => item.name;
+
+  @override
   FileHolder get holder => FileHolder.supplyItem;
 
   @override
@@ -74,6 +79,9 @@ class StockedPowder extends Stocked {
 
   @override
   int get id => vial.id;
+
+  @override
+  String? get name => vial.name;
 
   @override
   FileHolder get holder => FileHolder.vial;
@@ -108,6 +116,9 @@ class StockedBottle extends Stocked {
 
   @override
   int get id => bottle.id;
+
+  @override
+  String? get name => bottle.brand;
 
   @override
   FileHolder get holder => FileHolder.bottle;

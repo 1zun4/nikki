@@ -254,6 +254,21 @@ void main() {
     });
   });
 
+  test('a full bottle that was opened is not unopened', () {
+    StockedBottle full(Date? openedOn) => StockedBottle(
+          MixingLiquid(
+            id: 90,
+            volume: _mg('30'),
+            stage: VialStage.reserve,
+            openedOn: openedOn,
+          ),
+          Rational.fromInt(30),
+        );
+
+    expect(full(null).isUnopened, isTrue);
+    expect(full(_on(3, 1)).isUnopened, isFalse);
+  });
+
   test('says what is due first, and only within the chosen days', () {
     today(() {
       final part = vial(1, '9', expiresOn: _on(4, 1), discardOn: _on(3, 8));

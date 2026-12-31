@@ -42,7 +42,7 @@ Archive? _unzip(Uint8List bytes) {
   if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4B) return null;
   try {
     return ZipDecoder().decodeBytes(bytes);
-  } on Exception {
+  } catch (_) {
     throw FormatException(t.backupDamaged(error: 'zip'));
   }
 }
@@ -52,9 +52,11 @@ Uint8List? _contentOf(Archive zip, String name) {
   final entry = zip.find(name);
   if (entry == null) return null;
   try {
-    final content = entry.content;
+    final output = OutputMemoryStream();
+    entry.writeContent(output);
+    final content = output.getBytes();
     if (getCrc32(content) == entry.crc32) return content;
-  } on Exception {
+  } catch (_) {
     throw FormatException(t.backupDamaged(error: name));
   }
   throw FormatException(t.backupDamaged(error: name));
