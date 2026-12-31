@@ -22,7 +22,7 @@ class TitledCard extends StatelessWidget {
     final theme = Theme.of(context);
     final subtitle = this.subtitle;
     final onTap = this.onTap;
-    return M3ESegmentedColumn(
+    final card = M3ESegmentedColumn(
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.symmetric(vertical: 8),
       color: theme.colorScheme.surface,
@@ -44,6 +44,9 @@ class TitledCard extends StatelessWidget {
         ),
       ],
     );
+    return onTap == null
+        ? card
+        : MergeSemantics(child: Semantics(button: true, child: card));
   }
 }
 

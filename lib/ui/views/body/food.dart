@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/food_calculator.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/food_report.dart';
 import 'package:mona/data/model/measurement.dart';
@@ -21,8 +22,10 @@ import 'package:mona/ui/views/body/macro_bar.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/summary_page.dart';
 import 'package:mona/ui/views/body/titled_card.dart';
+import 'package:mona/ui/views/body/toggle_row.dart';
 import 'package:mona/ui/views/body/tracking_calendar.dart';
 import 'package:mona/ui/views/body/weeks_page.dart';
+import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent claude-opus-5-6
@@ -70,6 +73,9 @@ class BodyFoodSection extends StatelessWidget {
             onTap: () => open(DayPage(latest.date)),
           ),
           if (report.averages.loggedDays > 0) _AverageCard(report),
+          if (sharesOfTotals((kind) => latest[kind]) != null ||
+              sharesOfTotals((kind) => report.averages[kind]) != null)
+            const FactsCard(factIds: ['energy_of_macros']),
           tiles([
             TappableListTile(
               key: const ValueKey('energyTile'),
@@ -146,21 +152,45 @@ class _AverageCard extends StatelessWidget {
         const SizedBox(height: 8),
         MacroBar((kind) => averages[kind]),
         for (final (name, value) in [
+          if (averages[MeasurementKind.energyGoal] case final goal?)
+            (t.energyGoal, formatKcal(goal, locale)),
+          if (report.goalDays case (:final within, :final days))
+            (t.upToGoal, t.upToGoalDays(within: within, days: days)),
           for (final kind in const [
-            MeasurementKind.energyGoal,
             MeasurementKind.water,
             MeasurementKind.steps,
           ])
             if (averages[kind] case final value?)
-              (kind.localizedName, kind.formatTotal(value, locale)),
-          if (report.goalDays case (:final within, :final days))
-            (t.upToGoal, t.upToGoalDays(within: within, days: days)),
+              (
+                t.averageOfValues(
+                    name: kind.localizedName,
+                    count: averages.daysWithValue[kind]!),
+                kind.formatTotal(value, locale),
+              ),
         ])
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: ValueRow(name, value),
           ),
       ],
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+class _WithoutEnergy extends StatelessWidget {
+  final List<FoodDay> days;
+
+  const _WithoutEnergy(this.days);
+
+  @override
+  Widget build(BuildContext context) {
+    final (value: _, :without) =
+        sumOf(days.expand((day) => day.meals), 'energy_kcal');
+    if (without == 0) return const SizedBox.shrink();
+    return Text(
+      t.foodWithoutValue(count: without),
+      style: Theme.of(context).textTheme.bodySmall,
     );
   }
 }
@@ -186,6 +216,7 @@ class _MealShares extends StatelessWidget {
                 count: it.days, kcal: formatKcal(it.averageKcal, locale)),
             fraction: it.sharePct / 100,
           ),
+        _WithoutEnergy(report.patternWindow),
       ],
     );
   }
@@ -229,25 +260,14 @@ class _WeekdayPatternState extends State<_WeekdayPattern> {
       subtitle: _periodOf(widget.report.patternWindow, locale),
       children: [
         if (kinds.length > 1)
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: M3EToggleButtonGroup(
-              key: const ValueKey('weekdayToggle'),
-              type: M3EButtonGroupType.connected,
-              size: M3EButtonSize.xs,
-              selectedIndex: kinds.indexOf(selected),
-              onSelectedIndexChanged: (index) {
-                if (index != null) setState(() => _selected = kinds[index]);
-              },
-              actions: [
-                for (final kind in kinds)
-                  M3EToggleButtonGroupAction(
-                    label: Text(kind == MeasurementKind.energy
-                        ? t.energy
-                        : kind.localizedName),
-                  ),
-              ],
-            ),
+          ToggleRow(
+            toggleKey: const ValueKey('weekdayToggle'),
+            labels: [
+              for (final kind in kinds)
+                kind == MeasurementKind.energy ? t.energy : kind.localizedName,
+            ],
+            selected: kinds.indexOf(selected),
+            onChanged: (index) => setState(() => _selected = kinds[index]),
           ),
         for (final (index, value) in values.indexed)
           if (value != null)
@@ -289,6 +309,7 @@ class _TopFoods extends StatelessWidget {
             ].join(' · '),
             fraction: food.sharePct! / 100,
           ),
+        _WithoutEnergy(report.patternWindow),
       ],
     );
   }

@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/narrow_screen.dart';
 
 /// @agent claude-opus-5-6
 class FormDateTimeField extends StatelessWidget {
@@ -30,52 +31,54 @@ class FormDateTimeField extends StatelessWidget {
         ? DateFormat.Hm(locale)
         : DateFormat.jm(locale);
 
+    final date = TextField(
+      controller: TextEditingController(
+          text: DateFormat.yMMMd(locale).format(datetime)),
+      decoration: InputDecoration(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(24)),
+        ),
+        labelText: label,
+        errorText: errorText,
+        suffixIcon: errorText != null
+            ? Icon(Symbols.error_rounded)
+            : Icon(Symbols.calendar_today_rounded),
+      ),
+      readOnly: true,
+      onTap: () => _selectDate(context),
+    );
+    final time = TextField(
+      controller: TextEditingController(text: timeFormat.format(datetime)),
+      decoration: InputDecoration(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(24)),
+        ),
+        errorText: errorText,
+        suffixIcon: errorText != null
+            ? Icon(Symbols.error_rounded)
+            : Icon(Symbols.access_time_rounded),
+      ),
+      readOnly: true,
+      onTap: () => _selectTime(context),
+    );
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: TextField(
-              controller: TextEditingController(
-                  text: DateFormat.yMMMd(locale).format(datetime)),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(24)),
+      child: context.isNarrow
+          ? Column(
+              children: [date, const SizedBox(height: borderPadding), time],
+            )
+          : Row(
+              children: <Widget>[
+                Expanded(child: date),
+                SizedBox(width: borderPadding),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * 0.45),
+                  child: IntrinsicWidth(child: time),
                 ),
-                labelText: label,
-                errorText: errorText,
-                suffixIcon: errorText != null
-                    ? Icon(Symbols.error_rounded)
-                    : Icon(Symbols.calendar_today_rounded),
-              ),
-              readOnly: true,
-              onTap: () => _selectDate(context),
+              ],
             ),
-          ),
-          SizedBox(width: borderPadding),
-          ConstrainedBox(
-            constraints: BoxConstraints(
-                maxWidth: MediaQuery.sizeOf(context).width * 0.45),
-            child: IntrinsicWidth(
-              child: TextField(
-                controller:
-                    TextEditingController(text: timeFormat.format(datetime)),
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(24)),
-                  ),
-                  errorText: errorText,
-                  suffixIcon: errorText != null
-                      ? Icon(Symbols.error_rounded)
-                      : Icon(Symbols.access_time_rounded),
-                ),
-                readOnly: true,
-                onTap: () => _selectTime(context),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 

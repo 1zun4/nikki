@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 
+/// @agent claude-opus-5-6
 class IntakeTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
   final MedicationScheduleProvider _scheduleProvider;
   Timer? _timer;
@@ -39,9 +40,7 @@ class IntakeTimeProvider extends ChangeNotifier with WidgetsBindingObserver {
     final now = clock.now();
 
     _next = _scheduleProvider.schedules
-        .map((schedule) => schedule.scheduling)
-        .whereType<DailySchedule>()
-        .expand((scheduling) => scheduling.intakeTimes)
+        .expand((schedule) => schedule.scheduling.slotTimes)
         .map((time) => _nextWallClockTime(now, time))
         .minOrNull;
     final next = _next;

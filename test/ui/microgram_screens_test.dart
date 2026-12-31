@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
@@ -16,6 +17,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/fact_provider.dart';
@@ -25,8 +27,8 @@ import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
-import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/merge_row_l10n.dart';
+import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/import/merge.dart';
@@ -178,7 +180,7 @@ void main() {
       );
 
   testWidgets('every screen shows 500 µg instead of 0.5 mg', (tester) async {
-    expect(schedule.localizedSummary, contains('500 µg'));
+    expect(Regimen(schedule).localizedSummary, contains('500 µg'));
     expect(intake.localizedSummary, contains('500 µg'));
     expect(supply.localizedSummary, contains('500 µg'));
     expect(
@@ -254,6 +256,33 @@ void main() {
     await tester.pump();
     expect(find.text('500'), findsOneWidget);
     expect(find.text('µg'), findsWidgets);
+  });
+
+  testWidgets('saving a supply without a change changes nothing in its row',
+      (tester) async {
+    final item = supply.copyWith(
+      totalDose: Decimal.parse('10'),
+      usedDose: Decimal.parse('2'),
+      dosePerUnit: Decimal.parse('3.809523809523809523'),
+    );
+    Future<List<Map<String, Object?>>> rows() async =>
+        (await tester.runAsync(() => db.query('supply_items')))!;
+    await tester.runAsync(() => supplyProvider.updateItem(item));
+    final before = await rows();
+    await tester.pumpWidget(wrap(const SizedBox()));
+    Navigator.of(tester.element(find.byType(SizedBox).first)).push(
+      MaterialPageRoute<void>(builder: (_) => EditItemPage(item: item)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.runAsync(() async {
+      await tester.tap(find.byIcon(Symbols.save_rounded));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.byType(EditItemPage), findsNothing);
+    expect(await rows(), before);
   });
 
   testWidgets('MealTimingPicker never preselects an option', (tester) async {

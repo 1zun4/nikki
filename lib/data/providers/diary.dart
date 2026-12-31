@@ -1,4 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:mona/data/model/dose_history.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
@@ -37,6 +40,17 @@ extension Diary on BuildContext {
       await notes?.release();
     }
   }
+
+  Regimen regimenOf(MedicationSchedule schedule) => regimens(schedule);
+
+  Regimen Function(MedicationSchedule schedule) get regimens =>
+      readOrNull<ScheduleStateProvider>()?.regimenOf ?? Regimen.new;
+
+  DoseHistory historyOf(MedicationSchedule schedule) => DoseHistory(
+        regimenOf(schedule),
+        read<MedicationIntakeProvider>()
+            .getTakenIntakesDescForSchedule(schedule.id),
+      );
 
   T? watchOrNull<T>() {
     try {

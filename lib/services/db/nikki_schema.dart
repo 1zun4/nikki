@@ -9,6 +9,27 @@ const Map<String, List<String>> nikkiSteps = {
   'compounds': [_createCompounds],
   'schedule states': [_createScheduleStates],
   'meals': [_createFoods, _createMeals, _createMealsIndex],
+  'schedule changes': [
+    'ALTER TABLE nikki_schedule_states ADD COLUMN endDate TEXT',
+    'ALTER TABLE nikki_schedule_states '
+        'ADD COLUMN reminderOnly INTEGER NOT NULL DEFAULT 0',
+    'ALTER TABLE nikki_schedule_states ADD COLUMN draw TEXT',
+    _createScheduleChanges,
+  ],
+  'skipped doses': [_createSkippedDoses, _createIntakeDetails],
+  'site groups': [
+    _createSiteGroups,
+    'ALTER TABLE nikki_schedule_states ADD COLUMN siteGroup INTEGER '
+        'REFERENCES nikki_site_groups(id) ON DELETE SET NULL',
+  ],
+  'vials': [
+    _createVials,
+    _createMixingLiquids,
+    _createVialLiquids,
+    _createIntakeSupplies,
+    _createIntakeSuppliesIndex,
+    _fillIntakeSupplies,
+  ],
 };
 
 const _createPeople = '''
@@ -145,6 +166,126 @@ const _createMealsIndex = '''
     ON nikki_meals(day)
     ''';
 
+const _createScheduleChanges = '''
+    CREATE TABLE nikki_schedule_changes(
+      id INTEGER PRIMARY KEY,
+      scheduleId INTEGER NOT NULL,
+      dateTime TEXT NOT NULL,
+      date TEXT NOT NULL,
+      status TEXT NOT NULL,
+      startDate TEXT NOT NULL,
+      endDate TEXT,
+      dose TEXT NOT NULL,
+      draw TEXT,
+      reminderOnly INTEGER NOT NULL DEFAULT 0,
+      scheduling TEXT NOT NULL,
+      reason TEXT,
+      symptoms TEXT,
+      FOREIGN KEY (scheduleId) REFERENCES medication_schedules(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createSkippedDoses = '''
+    CREATE TABLE nikki_skipped_doses(
+      id INTEGER PRIMARY KEY,
+      scheduleId INTEGER NOT NULL,
+      date TEXT NOT NULL,
+      time TEXT,
+      state TEXT NOT NULL,
+      reason TEXT,
+      FOREIGN KEY (scheduleId) REFERENCES medication_schedules(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createIntakeDetails = '''
+    CREATE TABLE nikki_intake_details(
+      id INTEGER PRIMARY KEY,
+      extraDoseCounts INTEGER,
+      syringe TEXT,
+      FOREIGN KEY (id) REFERENCES medication_intakes(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createSiteGroups = '''
+    CREATE TABLE nikki_site_groups(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      sites TEXT NOT NULL
+    )
+    ''';
+
+const _createVials = '''
+    CREATE TABLE nikki_vials(
+      id INTEGER PRIMARY KEY,
+      supplyItemId INTEGER UNIQUE,
+      stage TEXT NOT NULL,
+      name TEXT,
+      molecule TEXT,
+      administrationRoute TEXT,
+      ester TEXT,
+      amount TEXT,
+      parts TEXT NOT NULL,
+      startStrength TEXT,
+      keepsStrengths INTEGER NOT NULL DEFAULT 0,
+      mixedOn TEXT,
+      openedOn TEXT,
+      expiresOn TEXT,
+      brand TEXT,
+      lot TEXT,
+      pharmacy TEXT,
+      syringe TEXT,
+      FOREIGN KEY (supplyItemId) REFERENCES supply_items(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createMixingLiquids = '''
+    CREATE TABLE nikki_mixing_liquids(
+      id INTEGER PRIMARY KEY,
+      volume TEXT NOT NULL,
+      brand TEXT,
+      lot TEXT,
+      openedOn TEXT,
+      discardOn TEXT
+    )
+    ''';
+
+const _createVialLiquids = '''
+    CREATE TABLE nikki_vial_liquids(
+      id INTEGER PRIMARY KEY,
+      vialId INTEGER NOT NULL,
+      bottleId INTEGER,
+      volume TEXT NOT NULL,
+      time TEXT NOT NULL,
+      note TEXT,
+      FOREIGN KEY (vialId) REFERENCES nikki_vials(id) ON DELETE CASCADE,
+      FOREIGN KEY (bottleId) REFERENCES nikki_mixing_liquids(id) ON DELETE SET NULL
+    )
+    ''';
+
+const _createIntakeSupplies = '''
+    CREATE TABLE nikki_intake_supplies(
+      id INTEGER PRIMARY KEY,
+      intakeId INTEGER NOT NULL,
+      supplyItemId INTEGER,
+      amount TEXT NOT NULL,
+      strength TEXT,
+      FOREIGN KEY (intakeId) REFERENCES medication_intakes(id) ON DELETE CASCADE,
+      FOREIGN KEY (supplyItemId) REFERENCES supply_items(id) ON DELETE SET NULL
+    )
+    ''';
+
+const _createIntakeSuppliesIndex = '''
+    CREATE INDEX nikki_intake_supplies_intake
+    ON nikki_intake_supplies(intakeId)
+    ''';
+
+const _fillIntakeSupplies = '''
+    INSERT INTO nikki_intake_supplies(id, intakeId, supplyItemId, amount, strength)
+    SELECT intake.id, intake.id, supply.id, intake.takenDose, supply.dosePerUnit
+    FROM medication_intakes AS intake
+    JOIN supply_items AS supply ON supply.id = intake.medicationSupplyItemId
+    ''';
+
 /// @agent claude-opus-5-6
 Future<void> applyNikkiSteps(Database db, {Iterable<Object?>? only}) =>
     db.transaction((txn) async {
@@ -156,6 +297,10 @@ Future<void> applyNikkiSteps(Database db, {Iterable<Object?>? only}) =>
       for (final MapEntry(key: name, value: statements) in nikkiSteps.entries) {
         if (applied.contains(name) || !(only?.contains(name) ?? true)) continue;
         for (final statement in statements) {
+          if (statement == _fillIntakeSupplies &&
+              (await txn.query('medication_intakes', limit: 1)).isEmpty) {
+            continue;
+          }
           await txn.execute(statement);
         }
         await txn.insert('nikki_schema', {'name': name});

@@ -35,6 +35,7 @@ class PreferencesService extends ChangeNotifier {
   static const _hrtCounterEnabledKey = 'intake_counter_enabled';
   static const _hrtStartDateKey = 'hrt_start_date';
   static const _logicalDayStartMinutesKey = 'logical_day_start_minutes';
+  static const _weekStartKey = 'week_start';
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
   static const _weightUnitKey = 'weight_unit';
@@ -71,6 +72,7 @@ class PreferencesService extends ChangeNotifier {
     _placementSuggestionPerScheduleKey,
     _hrtStartDateKey,
     _logicalDayStartMinutesKey,
+    _weekStartKey,
     _calibrationEnabledKey,
     _weightUnitKey,
     _lengthUnitKey,
@@ -322,10 +324,7 @@ class PreferencesService extends ChangeNotifier {
     final jsonString = _settings.getString(_placementsListKey);
     if (jsonString == null) return defaultPlacementsList;
 
-    final List<dynamic> decoded = jsonDecode(jsonString);
-    return decoded
-        .map((e) => PlacementMapper.fromMap(Map<String, dynamic>.from(e)))
-        .toList();
+    return placementsFromJson(jsonString);
   }
 
   Future<void> setPlacementsList(List<Placement> placements) async {
@@ -336,10 +335,23 @@ class PreferencesService extends ChangeNotifier {
   }
 
   /// @agent claude-opus-5-6
+  static Future<List<Placement>> storedPlacements(Database db) async {
+    final settings = PersonSettings(db);
+    await settings.load();
+    final json = settings.getString(_placementsListKey);
+    return json == null ? defaultPlacementsList : placementsFromJson(json);
+  }
+
+  bool get hasOwnPlacements => _settings.containsKey(_placementsListKey);
+
+  /// @agent claude-opus-5-6
+  void batchSetPlacementsList(Batch batch, List<Placement> placements) =>
+      _settings.batchSet(
+          batch, _placementsListKey, placementsToJson(placements));
+
+  /// @agent claude-opus-5-6
   Future<void> addPlacements(Iterable<Placement> placements) async {
-    final own = _settings.containsKey(_placementsListKey)
-        ? placementsList
-        : const <Placement>[];
+    final own = hasOwnPlacements ? placementsList : const <Placement>[];
     final all = {...own, ...placements};
     if (all.length > own.length) await setPlacementsList([...all]);
   }
@@ -419,6 +431,22 @@ class PreferencesService extends ChangeNotifier {
     final minutes = time.hour * 60 + time.minute;
     await _settings.setInt(_logicalDayStartMinutesKey, minutes);
     logicalDayStartMinutes = minutes; // keep the Date global in sync
+    notifyListeners();
+  }
+
+  /// @agent claude-opus-5-6
+  int? get weekStart => switch (_settings.getInt(_weekStartKey)) {
+        final day? when day >= DateTime.monday && day <= DateTime.sunday => day,
+        _ => null,
+      };
+
+  /// @agent claude-opus-5-6
+  Future<void> setWeekStart(int? weekday) async {
+    if (weekday == null) {
+      await _settings.remove(_weekStartKey);
+    } else {
+      await _settings.setInt(_weekStartKey, weekday);
+    }
     notifyListeners();
   }
 

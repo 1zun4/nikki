@@ -32,10 +32,19 @@ Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focu
 - `Repository` hands out the rows of `selectedPerson`. A row written past it needs `setOwner`. A row without an owner is yours, a supply without one is everybody's.
 - Triggers on Mona's tables are `TEMP` and made in `_onOpen`: they end with the connection, so Mona's upgrades never run under them.
 - What is left of a supply is what it started with plus its `nikki_supply_adjustments` minus its doses (`controllers/draws.dart`: `drawnFrom`, `recordUnexplainedStock`, `settleStock`).
+- `VialHistory` (`data/model/vial_history.dart`) is the only place that works out mg, mL and strength of a vial, at any time. mg are `Decimal`, mL and strength `Rational`; `Rational.stored` turns a strength into the text of a row. Added liquid (`nikki_vial_liquids`) never touches `totalDose` and `usedDose`. `dosePerUnit` is written by `settleStock`.
+- `MedicationIntakeManager` takes, changes and deletes a dose in one transaction that also settles its supplies.
+- `nikki_intake_supplies` holds the strength a dose was drawn with. The row with the id of the dose is the vial in `medicationSupplyItemId`; waste and dead space come out of that one. A supply without liquid counts waste with today's `dosePerUnit`, as Mona does. A part without a supply is from a deleted vial and stays as it is.
+- `nikki_vials` has the id of its supply. A powder has no supply until `VialStore.mix`.
+- Everything shown about a vial comes from its `VialHistory` (`SupplyItemProvider.historyOf`, `contentsAt`), never from `dosePerUnit` or a number on the screen. Vials, bottles and liquids change only through `SupplyItemProvider.changeVials`. Nothing stores that a vial ran empty: `stageOf` works it out.
 - An app to import from is a `Source` in `services/import/sources.dart`. It returns null for a file of another app, lists a row after the rows it links to, and its id never changes. `Merge` compares and writes; it knows no source.
 - A row's `massUnit` is the unit of its amount, and no migration or import converts it. Only `mg` is shown and typed in other units, through `compound_l10n.dart`; IU only for vitamin D. A compound's key never changes, renaming changes `name`.
+- `Regimen` (a schedule with its state and its history, from `ScheduleStateProvider.regimenOf`) says which doses are due on a date, each with its amount and draw. Never take `schedule.dose` for a dose. An amount of zero means "reminder only": no amount on any screen, no supply.
+- Amount, start, end, rule and pause change only through `ScheduleManager.change`. It keeps the old rule in `nikki_schedule_changes`, so past days are judged by the rule of their day; the newest line says whether a schedule is paused or ended.
+- A new kind of schedule is a `DatedSchedule` and a case in `test/schedule_table.dart`, which runs through the rule, Home and the reminders.
 - The button in a reminder runs in a second Flutter engine that must never open the database: sqflite would roll back what the app is writing. It leaves a note (`services/reminder_notes.dart`), and the app takes it in.
 - Whatever replaces rows under the providers runs inside `reloadDiary(after: …)`, so no note is taken in while the lists are old.
+- Only `DoseHistory` (`data/model/dose_history.dart`) says what happened to a dose: taken, skipped, missed, open, planned or extra. An unanswered dose is open for seven days and until the next one is due, then missed without a row.
 - `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
 - Real health data never enters the repository, screenshots or logs. Fixtures are invented.
 
@@ -102,4 +111,4 @@ Without `--style` the check skips Dart and passes.
 
 ## Releases
 
-Push a tag `v<x.y.z>` with the notes as its message. The tag sets the version (code = x × 10000 + y × 100 + z) and the APK is signed with the key from the secrets. Before publishing, the workflow updates the last release with the invented diary in `scripts/update_test/` and compares every row; a new table gets its `<table>.sql` there. Never replace the key. Then add the version to `metadata/net.ccbluex.nikki.yml` and its changelogs in 1zun4/fdroid.
+Push a tag `v<x.y.z>` with the notes as its message. The tag sets the version (code = x × 10000 + y × 100 + z) and the APK is signed with the key from the secrets. Before publishing, the workflow updates the last release with the invented diary in `scripts/update_test/` and compares every row; a new table gets its `<table>.sql` there, which is only read when the last release has the table, so rows in the form of the new version belong into it too. Never replace the key. Then add the version to `metadata/net.ccbluex.nikki.yml` and its changelogs in 1zun4/fdroid.

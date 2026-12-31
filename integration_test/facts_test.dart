@@ -71,8 +71,6 @@ Future<void> _loadDemoData(PatrolIntegrationTester $) async {
   await version.longPress();
   await $('Demo mode').tap();
   await $('Load demo data').tap();
-  await $.tester.pageBack();
-  await $.pumpAndSettle();
-  await $.tester.pageBack();
-  await $.pumpAndSettle();
+  await $.goBack();
+  await $.goBack();
 }

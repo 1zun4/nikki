@@ -7,8 +7,8 @@
     {
       "id": "energy_of_weight_change",
       "text": {
-        "en": "This calculation counts 39.5 MJ for a kg of lost body fat and 7.6 MJ for a kg of lost lean mass. By it, the rule of 3500 kcal per pound fits people who start with more than 30 kg of body fat, and is too high for people with less.",
-        "de": "Diese Rechnung zählt 39,5 MJ für ein kg verlorenes Körperfett und 7,6 MJ für ein kg verlorene Magermasse. Nach ihr passt die Regel von 3500 kcal pro Pfund für Menschen, die mit mehr als 30 kg Körperfett beginnen, und ist bei weniger zu hoch."
+        "en": "This calculation counts 39.5 MJ for a kg of lost body fat and 7.6 MJ for a kg of lost lean mass. By it, the rule of 3500 kcal per pound roughly fits people who start with more than 30 kg of body fat, and is too high for people with less.",
+        "de": "Diese Rechnung zählt 39,5 MJ für ein kg verlorenes Körperfett und 7,6 MJ für ein kg verlorene Magermasse. Nach ihr passt die Regel von 3500 kcal pro Pfund ungefähr für Menschen, die mit mehr als 30 kg Körperfett beginnen, und ist bei weniger zu hoch."
       },
       "sources": [
         {

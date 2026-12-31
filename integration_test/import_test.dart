@@ -143,8 +143,7 @@ Future<void> _openSettings(PatrolIntegrationTester $) =>
 
 /// @agent claude-opus-5-6
 Future<void> _closeSettings(PatrolIntegrationTester $) async {
-  await $.tester.pageBack();
-  await $.pumpAndSettle();
+  await $.goBack();
 }
 
 /// @agent claude-opus-5-6

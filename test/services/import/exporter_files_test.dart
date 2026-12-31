@@ -240,6 +240,27 @@ void main() {
         [('2026-06-03 07:00', 'weight', 74.1, 'manual')]);
   });
 
+  test('a fetched weigh-in corrected and moved comes back with no import',
+      () async {
+    final fake = await FakeApps.start();
+    addTearDown(fake.stop);
+    fake.weighIns = [weighIn(DateTime.utc(2026, 6, 3, 5), 74.1)];
+    final miFit =
+        MiFit(account: fake.address, login: fake.address, data: fake.address);
+    final tokens = Tokens((await miFit.signIn('me', fake.password,
+        askCode: (_, {required again}) async => null))!);
+    await withClock(Clock.fixed(DateTime(2026, 6, 4)),
+        () => miFit.sync(tokens, FetchedDays(db, 'scale')));
+    final wrong = (await db.measurements()).values.single;
+    await db.measurementRepository.update(
+        wrong.copyWith(
+            value: 70, time: DateTime(2026, 6, 3, 7, 5), source: 'manual'),
+        wrong.id);
+    await import(bytes(_readings));
+    expect((await measured()).where((it) => it.$1.startsWith('2026-06-03')),
+        [('2026-06-03 07:05', 'weight', 70, 'manual')]);
+  });
+
   test('reads what a spreadsheet saved with decimal commas', () async {
     await import(bytes('date;energy_kcal;energy_goal_kcal;carbs_g\r\n'
         '2026-06-01;1500,5;2100;180,25\r\n'));

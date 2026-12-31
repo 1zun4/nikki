@@ -37,6 +37,8 @@ class EnergyPage extends StatelessWidget {
         '${formatDecimal(value, locale, decimals: 2, signed: signed)} '
         '${WeightUnit.kg.localizedName}';
     String number(double value) => formatDecimal(value, locale);
+    String kJ(double value) =>
+        '${formatDecimal(value, locale, decimals: 0)} kJ';
 
     final intake = period.intakeKcal;
     final balance = period.balance;
@@ -93,8 +95,8 @@ class EnergyPage extends StatelessWidget {
               fat: kg(balance.fatChangeKg, signed: true),
               lean: kg(balance.leanChangeKg, signed: true),
             ),
-            '(${kg(balance.fatChangeKg)} × ${number(39.5)} MJ + '
-                '${kg(balance.leanChangeKg)} × ${number(7.6)} MJ) ÷ '
+            '(${kg(balance.fatChangeKg)} × ${kJ(39500)} + '
+                '${kg(balance.leanChangeKg)} × ${kJ(7600)}) ÷ '
                 '${formatDecimal(4.184, locale, decimals: 3)} ÷ '
                 '${EnergyPeriod.days} = '
                 '${kcal(balance.kcalPerDay, signed: true)}',
@@ -156,7 +158,12 @@ class EnergyPage extends StatelessWidget {
                   child: Text(
                     [
                       formatPeriod(period.start, period.end, locale),
-                      if (period.balance != null) t.energyEstimate,
+                      if (period.balance != null) ...[
+                        t.energyEstimate,
+                        t.energyMeaning,
+                        t.energySpread,
+                        t.energyUnlogged,
+                      ],
                     ].join('\n'),
                     style: theme.textTheme.bodyMedium,
                   ),

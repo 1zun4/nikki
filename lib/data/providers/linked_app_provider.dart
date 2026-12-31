@@ -144,7 +144,10 @@ class LinkedAppProvider extends ChangeNotifier with WidgetsBindingObserver {
       {required AskCode askCode, bool Function()? isWanted}) async {
     final tokens =
         await (link.app as AccountApp).signIn(user, password, askCode: askCode);
-    if (tokens == null || isWanted?.call() == false) return false;
+    if (tokens == null) return false;
+    link._days?.stop();
+    await link._running;
+    if (isWanted?.call() == false) return false;
     final days = await _daysOf(link);
     if (link._user != user) await days.forget(withData: false);
     final wasUnreadable = link._isUnreadable;

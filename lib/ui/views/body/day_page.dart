@@ -120,12 +120,7 @@ class _DayPageState extends State<DayPage> {
                       case final meals when meals.isNotEmpty)
                     _MealCard(daytime: daytime, meals: meals),
                 _FurtherNutrients(food.meals),
-                if (macroSharesOf(
-                      carbsG: food[MeasurementKind.carbs],
-                      proteinG: food[MeasurementKind.protein],
-                      fatG: food[MeasurementKind.fat],
-                    ) !=
-                    null)
+                if (sharesOfTotals((kind) => food[kind]) != null)
                   const FactsCard(factIds: ['energy_of_macros']),
               ],
               if (food != null) _Vitals(food),

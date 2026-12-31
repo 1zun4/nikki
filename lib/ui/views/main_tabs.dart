@@ -26,16 +26,19 @@ import 'home/settings/settings_page.dart';
 import 'intakes/choose_schedule_page.dart';
 import 'intakes/intakes_page.dart';
 import 'main_tab_config.dart';
+import 'supplies/mixing_calculator_page.dart';
 import 'supplies/new_item_page.dart';
 import 'supplies/pharmacy_page.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 List<MainTabConfig> getMainTabs(BuildContext context) {
   return [
     MainTabConfig(
       title: t.nav_home,
       page: const HomePage(),
       icon: Symbols.home_rounded,
+      navKey: const ValueKey('navTabHome'),
       backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
       buildActions: (context) => [
         IconButton(
@@ -100,6 +103,18 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
       page: const PharmacyPage(),
       icon: Symbols.medication_rounded,
       navKey: const ValueKey('navTabSupplies'),
+      buildActions: (context) => [
+        IconButton(
+          key: const ValueKey('openMixingCalculator'),
+          tooltip: t.mixingCalculator,
+          icon: const Icon(Symbols.calculate_rounded),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => const MixingCalculatorPage(),
+            ),
+          ),
+        ),
+      ],
       buildFab: (context) => FloatingActionButton(
         tooltip: t.addAnItem,
         onPressed: () {

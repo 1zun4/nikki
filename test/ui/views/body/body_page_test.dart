@@ -891,6 +891,16 @@ void main() {
     expect(find.textContaining('74.2'), findsWidgets);
   });
 
+  testWidgets('a sign-in that cannot be read is named on the empty tab',
+      (tester) async {
+    await resetDb(tester);
+    FlutterSecureStorage.setMockInitialValues({'yazio': 'no json'});
+    await tester
+        .pumpWidget(wrap(const Scaffold(body: BodyPage()), apps: [_App()]));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('yazioNotice')), findsOneWidget);
+  });
+
   for (final hasValues in [true, false]) {
     testWidgets(
         'a linked app ${hasValues ? 'beside values' : 'without any value'} '

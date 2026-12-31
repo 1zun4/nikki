@@ -4,26 +4,37 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/planned_notification.dart';
+import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 
+/// @agent claude-opus-5-6
 class NotificationPlanner {
   final MedicationIntakeProvider _medicationIntakeProvider;
   final MedicationScheduleProvider _medicationScheduleProvider;
+  final Regimen Function(MedicationSchedule schedule) _regimenOf;
 
   const NotificationPlanner(
-      this._medicationIntakeProvider, this._medicationScheduleProvider);
+      this._medicationIntakeProvider, this._medicationScheduleProvider,
+      [this._regimenOf = Regimen.new]);
 
   List<PlannedNotification> planNotifications({required int maxScheduled}) {
     final plansPerSchedule = [
       for (final schedule in _medicationScheduleProvider.schedules)
-        if (schedule.scheduling.isNotifiable)
+        if (_regimenOf(schedule) case final regimen
+            when schedule.scheduling.isNotifiable &&
+                regimen.status == RegimenStatus.active)
           _plansForSchedule(
-              schedule, maxScheduled + 1), // + 1 in case today is dropped
+                  regimen, maxScheduled + 1) // + 1 in case today is dropped
+              .where(_isNeeded(regimen))
+              .toList(),
     ];
 
     final plans = <PlannedNotification>[];
@@ -40,21 +51,38 @@ class NotificationPlanner {
     return plans;
   }
 
-  List<PlannedNotification> _plansForSchedule(
-          MedicationSchedule schedule, int daysAhead) =>
-      switch (schedule.scheduling) {
-        IntervalDaysSchedule scheduling =>
-          _intervalPlans(schedule, scheduling, daysAhead),
-        DynamicIntervalSchedule scheduling =>
-          _dynamicIntervalPlans(schedule, scheduling),
-        DailySchedule scheduling =>
-          _dailyPlans(schedule, scheduling, daysAhead),
-        WeeklySchedule scheduling =>
-          _weeklyPlans(schedule, scheduling, daysAhead),
-        MonthlySchedule scheduling =>
-          _monthlyPlans(schedule, scheduling, daysAhead),
-        AsNeededSchedule _ => [],
-      };
+  DoseHistory _historyOf(Regimen regimen) => DoseHistory(
+        regimen,
+        _medicationIntakeProvider
+            .getTakenIntakesDescForSchedule(regimen.schedule.id),
+      );
+
+  bool Function(PlannedNotification plan) _isNeeded(Regimen regimen) {
+    final answered = _historyOf(regimen).answeredFrom(Date.today());
+    final endDate = regimen.state.endDate;
+    return (plan) {
+      final date = plan.scheduledDate ?? plan.dateTime.toDate;
+      if (endDate?.isBefore(date) ?? false) return false;
+      return plan.startsPhase != null ||
+          !answered.contains((date, plan.scheduledTime));
+    };
+  }
+
+  List<PlannedNotification> _plansForSchedule(Regimen regimen, int daysAhead) {
+    final schedule = regimen.schedule;
+    return switch (schedule.scheduling) {
+      IntervalDaysSchedule scheduling =>
+        _intervalPlans(schedule, scheduling, daysAhead),
+      DynamicIntervalSchedule scheduling =>
+        _dynamicIntervalPlans(regimen, scheduling),
+      DailySchedule() || DatedSchedule() => _timedPlans(regimen, daysAhead),
+      WeeklySchedule scheduling =>
+        _weeklyPlans(schedule, scheduling, daysAhead),
+      MonthlySchedule scheduling =>
+        _monthlyPlans(schedule, scheduling, daysAhead),
+      AsNeededSchedule _ => [],
+    };
+  }
 
   List<PlannedNotification> _intervalPlans(
     MedicationSchedule schedule,
@@ -62,15 +90,10 @@ class NotificationPlanner {
     int days,
   ) {
     final now = clock.now();
-    final lastTaken = _medicationIntakeProvider
-        .getLastIntakeLocalDateForSchedule(schedule.id);
-    final takenToday = lastTaken != null && !lastTaken.isBefore(Date.today());
     final dates = scheduling.getNextDates(schedule.startDate, days);
 
     final plans = <PlannedNotification>[];
     for (final date in dates) {
-      if (date.isToday && takenToday) continue;
-
       for (final time in scheduling.notificationTimes) {
         final dateTime = date.toDateTimeAt(time);
         if (!dateTime.isAfter(now)) continue;
@@ -88,13 +111,13 @@ class NotificationPlanner {
   }
 
   List<PlannedNotification> _dynamicIntervalPlans(
-    MedicationSchedule schedule,
+    Regimen regimen,
     DynamicIntervalSchedule scheduling,
   ) {
+    final schedule = regimen.schedule;
     final now = clock.now();
-    final lastTaken = _medicationIntakeProvider
-        .getLastIntakeLocalDateForSchedule(schedule.id);
-    final date = scheduling.intakeDate(schedule.startDate, lastTaken);
+    final date = _historyOf(regimen).nextDynamicDate;
+    if (date == null) return const [];
 
     final plans = <PlannedNotification>[];
     for (final time in scheduling.notificationTimes) {
@@ -112,15 +135,10 @@ class NotificationPlanner {
     int count,
   ) {
     final now = clock.now();
-    final lastTaken = _medicationIntakeProvider
-        .getLastIntakeLocalDateForSchedule(schedule.id);
-    final takenToday = lastTaken != null && !lastTaken.isBefore(Date.today());
     final dates = scheduling.getNextDates(schedule.startDate, count);
 
     final plans = <PlannedNotification>[];
     for (final date in dates) {
-      if (date.isToday && takenToday) continue;
-
       for (final time in scheduling.notificationTimes) {
         final dateTime = date.toDateTimeAt(time);
         if (!dateTime.isAfter(now)) continue;
@@ -137,38 +155,54 @@ class NotificationPlanner {
     return plans;
   }
 
-  List<PlannedNotification> _dailyPlans(
-    MedicationSchedule schedule,
-    DailySchedule scheduling,
-    int days,
-  ) {
+  List<PlannedNotification> _timedPlans(Regimen regimen, int days) {
+    final schedule = regimen.schedule;
     final today = Date.today();
     final now = clock.now();
-    final takenDateTimesToday = _medicationIntakeProvider
-        .getIntakesForSchedulePlannedOn(schedule.id, today)
-        .where((intake) => intake.scheduledTime != null)
-        .map((intake) => Date.today().toDateTimeAt(intake.scheduledTime!))
-        .toSet();
-    final dates = scheduling.getNextDates(schedule.startDate, days);
+    final first =
+        schedule.startDate.isAfter(today) ? schedule.startDate : today;
+    final next = regimen.nextDateFrom(today);
+    final dates = {
+      for (var i = 0; i < days; i++) first.add(Duration(days: i)),
+      if (next != null && !next.isBefore(first.add(Duration(days: days))))
+        for (var i = -1; i < days; i++) next.add(Duration(days: i)),
+    };
 
-    final plans = <PlannedNotification>[];
-    for (final date in dates) {
-      for (final time in scheduling.intakeTimes) {
-        final dateTime = date.toDateTimeAt(time);
-        if (!dateTime.isAfter(now)) continue;
-        if (takenDateTimesToday.contains(dateTime)) continue;
-        plans.add(
-          PlannedNotification(
-            schedule,
-            dateTime: dateTime,
-            scheduledDate: date,
-            scheduledTime: time,
-          ),
-        );
-      }
-    }
+    return [
+      for (final date in dates) ...[
+        for (final due in regimen.dosesOn(date))
+          if (date.toDateTimeAt(due.time!) case final dateTime
+              when dateTime.isAfter(now))
+            PlannedNotification(
+              schedule,
+              dateTime: dateTime,
+              scheduledDate: date,
+              scheduledTime: due.time,
+              dose: due.dose,
+            ),
+        if (_phaseChange(regimen, date) case final change?
+            when change.dateTime.isAfter(now))
+          change,
+      ],
+    ];
+  }
 
-    return plans;
+  PlannedNotification? _phaseChange(Regimen regimen, Date date) {
+    final tomorrow = date.add(const Duration(days: 1));
+    final before = regimen.phasesOn(date);
+    final after = regimen.phasesOn(tomorrow);
+    if (before.isEmpty) return null;
+    final starting = after.whereNotIndexed(
+        (index, phase) => index < before.length && before[index] == phase);
+    if (starting.isEmpty) return null;
+    final time = regimen.dosesOn(date).firstOrNull?.time ??
+        regimen.schedule.scheduling.slotTimes.first;
+    return PlannedNotification(
+      regimen.schedule,
+      dateTime: date.toDateTimeAt(time),
+      scheduledDate: tomorrow,
+      startsPhase: starting.first,
+    );
   }
 
   List<PlannedNotification> _weeklyPlans(
@@ -176,17 +210,11 @@ class NotificationPlanner {
     WeeklySchedule scheduling,
     int days,
   ) {
-    final today = Date.today();
     final now = clock.now();
-    final takenToday = _medicationIntakeProvider
-        .getIntakesForScheduleTakenOn(schedule.id, today)
-        .isNotEmpty;
     final dates = scheduling.getNextDates(schedule.startDate, days);
 
     final plans = <PlannedNotification>[];
     for (final date in dates) {
-      if (date.isToday && takenToday) continue;
-
       for (final time in scheduling.notificationTimes) {
         final dateTime = date.toDateTimeAt(time);
         if (!dateTime.isAfter(now)) continue;

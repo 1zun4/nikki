@@ -3,185 +3,101 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
-import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/intake_slot.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 
+/// @agent claude-opus-5-6
 class SlotsBuilder {
   final MedicationIntakeProvider _medicationIntakeProvider;
   final MedicationScheduleProvider _medicationScheduleProvider;
+  final Regimen Function(MedicationSchedule schedule) _regimenOf;
 
   const SlotsBuilder(
-      this._medicationIntakeProvider, this._medicationScheduleProvider);
+      this._medicationIntakeProvider, this._medicationScheduleProvider,
+      [this._regimenOf = Regimen.new]);
 
-  List<IntakeSlot> intakeSlots() {
-    final slots = <IntakeSlot>[];
+  List<IntakeSlot> intakeSlots() => [
+        for (final schedule in _medicationScheduleProvider.schedules)
+          if (_regimenOf(schedule) case final regimen
+              when regimen.status == RegimenStatus.active)
+            ...switch (schedule.scheduling) {
+              final AsNeededSchedule scheduling =>
+                _asNeeded(regimen, scheduling),
+              _ => _due(regimen),
+            },
+      ];
 
-    for (final schedule in _medicationScheduleProvider.schedules) {
-      switch (schedule.scheduling) {
-        case IntervalDaysSchedule scheduling:
-          slots.add(_interval(schedule, scheduling));
-        case DynamicIntervalSchedule scheduling:
-          slots.add(_dynamicInterval(schedule, scheduling));
-        case DailySchedule scheduling:
-          slots.addAll(_daily(schedule, scheduling));
-        case WeeklySchedule scheduling:
-          slots.add(_weekly(schedule, scheduling));
-        case MonthlySchedule scheduling:
-          slots.add(_monthly(schedule, scheduling));
-        case AsNeededSchedule scheduling:
-          slots.add(_asNeeded(schedule, scheduling));
-      }
-    }
-
-    return slots;
-  }
-
-  IntakeSlot _interval(
-    MedicationSchedule schedule,
-    IntervalDaysSchedule scheduling,
-  ) {
-    final lastTaken = _medicationIntakeProvider
-        .getLastIntakeLocalDateForSchedule(schedule.id);
-    final lastIntake =
-        _medicationIntakeProvider.getLastTakenIntakeForSchedule(schedule.id);
-
-    final status = scheduling.statusFor(
-      startDate: schedule.startDate,
-      lastTaken: lastTaken,
-    );
-    return IntakeSlot(
-      schedule: schedule,
-      status: status,
-      date: status == ScheduleStatus.overdue
-          ? scheduling.previousDate(schedule.startDate)!
-          : scheduling.nextDate(schedule.startDate),
-      intake: status == ScheduleStatus.taken ? lastIntake : null,
-    );
-  }
-
-  IntakeSlot _dynamicInterval(
-    MedicationSchedule schedule,
-    DynamicIntervalSchedule scheduling,
-  ) {
-    final lastTaken = _medicationIntakeProvider
-        .getLastIntakeLocalDateForSchedule(schedule.id);
-    final lastIntake =
-        _medicationIntakeProvider.getLastTakenIntakeForSchedule(schedule.id);
-
-    final status = scheduling.statusFor(
-      startDate: schedule.startDate,
-      lastTaken: lastTaken,
-    );
-    return IntakeSlot(
-      schedule: schedule,
-      status: status,
-      date: scheduling.intakeDate(schedule.startDate, lastTaken),
-      intake: status == ScheduleStatus.taken ? lastIntake : null,
-    );
-  }
-
-  IntakeSlot _monthly(
-    MedicationSchedule schedule,
-    MonthlySchedule scheduling,
-  ) {
-    final lastTaken = _medicationIntakeProvider
-        .getLastIntakeLocalDateForSchedule(schedule.id);
-    final lastIntake =
-        _medicationIntakeProvider.getLastTakenIntakeForSchedule(schedule.id);
-
-    final status = scheduling.statusFor(
-      startDate: schedule.startDate,
-      lastTaken: lastTaken,
-    );
-    return IntakeSlot(
-      schedule: schedule,
-      status: status,
-      date: status == ScheduleStatus.overdue
-          ? scheduling.previousDate(schedule.startDate)!
-          : scheduling.nextDate(schedule.startDate),
-      intake: status == ScheduleStatus.taken ? lastIntake : null,
-    );
-  }
-
-  List<IntakeSlot> _daily(
-    MedicationSchedule schedule,
-    DailySchedule scheduling,
-  ) {
-    final today = Date.today();
-    final yesterday = today.subtract(const Duration(days: 1));
-    final now = clock.now();
-    final takenToday = _medicationIntakeProvider.getIntakesForSchedulePlannedOn(
-        schedule.id, today);
-    final takenYesterday = _medicationIntakeProvider
-        .getIntakesForSchedulePlannedOn(schedule.id, yesterday);
-
+  List<IntakeSlot> _due(Regimen regimen) {
+    final intakes = _medicationIntakeProvider
+        .getTakenIntakesDescForSchedule(regimen.schedule.id);
+    final history = DoseHistory(regimen, intakes);
+    final overdue = history.overdue;
+    final waits = regimen.schedule.scheduling is DynamicIntervalSchedule &&
+        overdue.isNotEmpty;
+    final next = waits ? null : history.nextDateFrom(Date.today());
     return [
-      for (final time in scheduling.intakeTimes)
-        () {
-          final match =
-              takenToday.firstWhereOrNull((it) => it.scheduledTime == time);
-          return IntakeSlot(
-            schedule: schedule,
-            time: time,
-            status: scheduling.statusFor(
-              startDate: schedule.startDate,
-              matchedIntake: match,
-            ),
-            date: scheduling.nextDate(schedule.startDate),
-            intake: match,
-          );
-        }(),
-      if (!schedule.startDate.isAfter(yesterday))
-        for (final time in scheduling.intakeTimes)
-          if (!takenYesterday.any((it) => it.scheduledTime == time) &&
-              now.isBefore(today.toDateTimeAt(time)))
-            IntakeSlot(
-              schedule: schedule,
-              time: time,
-              status: ScheduleStatus.overdue,
-              date: yesterday,
-            ),
+      if (next != null)
+        for (final dose in history.between(next, next))
+          if (!dose.isExtra)
+            _slot(dose, _statusOf(dose, history, intakes.firstOrNull)),
+      for (final dose in overdue) _slot(dose, ScheduleStatus.overdue),
     ];
   }
 
-  IntakeSlot _weekly(
-    MedicationSchedule schedule,
-    WeeklySchedule scheduling,
+  ScheduleStatus _statusOf(
+    DoseRecord dose,
+    DoseHistory history,
+    MedicationIntake? lastIntake,
   ) {
-    final lastTaken = _medicationIntakeProvider
-        .getLastIntakeLocalDateForSchedule(schedule.id);
-    final lastIntake =
-        _medicationIntakeProvider.getLastTakenIntakeForSchedule(schedule.id);
+    if (dose.skipped != null) return ScheduleStatus.skipped;
+    if (dose.date.isAfterToday) return ScheduleStatus.upcoming;
+    if (dose.intake != null) return ScheduleStatus.taken;
+    if (dose.due.time != null) return ScheduleStatus.today;
 
-    final status = scheduling.statusFor(
-      startDate: schedule.startDate,
-      date: Date.today(),
-      lastTaken: lastTaken,
-    );
-    return IntakeSlot(
-      schedule: schedule,
-      status: status,
-      date: status == ScheduleStatus.overdue
-          ? scheduling.previousDate(schedule.startDate)!
-          : scheduling.nextDate(schedule.startDate),
-      intake: status == ScheduleStatus.taken ? lastIntake : null,
-    );
+    final previous =
+        history.lastDateUntil(dose.date.subtract(const Duration(days: 1)));
+    if (previous == null) return ScheduleStatus.today;
+    return switch (history.doseAt(previous, null)?.state) {
+      DoseState.open || DoseState.missed => ScheduleStatus.todayOverdue,
+      DoseState.taken when lastIntake!.takenLocalDate!.isAfter(previous) =>
+        ScheduleStatus.todayEarly,
+      _ => ScheduleStatus.today,
+    };
   }
 
-  IntakeSlot _asNeeded(
-    MedicationSchedule schedule,
-    AsNeededSchedule scheduling,
-  ) {
-    return IntakeSlot(
-      schedule: schedule,
-      status: scheduling.statusFor(startDate: schedule.startDate),
-      date: scheduling.nextDate(schedule.startDate),
-    );
+  IntakeSlot _slot(DoseRecord dose, ScheduleStatus status) => IntakeSlot(
+        schedule: dose.schedule,
+        time: dose.due.time,
+        status: status,
+        date: dose.date,
+        intake: dose.intake,
+        skipped: dose.skipped,
+        dose: dose.due.dose,
+        draw: dose.due.draw,
+      );
+
+  List<IntakeSlot> _asNeeded(Regimen regimen, AsNeededSchedule scheduling) {
+    final schedule = regimen.schedule;
+    final date = scheduling.nextDate(schedule.startDate);
+    final due = regimen.doseOn(date);
+    return [
+      if (!(regimen.state.endDate?.isBefore(date) ?? false))
+        IntakeSlot(
+          schedule: schedule,
+          status: scheduling.statusFor(startDate: schedule.startDate),
+          date: date,
+          dose: due.dose,
+          draw: due.draw,
+        ),
+    ];
   }
 }

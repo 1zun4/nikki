@@ -36,7 +36,7 @@ void main() {
     });
 
     test(
-        'routes upcoming to `upcoming`, asNeeded to `asNeeded`, rest to `today`',
+        'routes overdue, upcoming and asNeeded to their lists, rest to `today`',
         () {
       final a = aMedicationSchedule(id: 1);
       final b = aMedicationSchedule(id: 2);
@@ -52,13 +52,13 @@ void main() {
         occurrence(schedule: e, status: ScheduleStatus.asNeeded),
       ]);
 
-      expect(split.today.map((o) => o.schedule), [d, a, b]);
+      expect(split.overdue.map((o) => o.schedule), [d]);
+      expect(split.today.map((o) => o.schedule), [a, b]);
       expect(split.asNeeded.map((o) => o.schedule), [e]);
       expect(split.upcoming.map((o) => o.schedule), [c]);
     });
 
-    test('places overdue and todayOverdue first within today, preserving order',
-        () {
+    test('places todayOverdue first within today', () {
       final a = aMedicationSchedule(id: 1);
       final b = aMedicationSchedule(id: 2);
       final c = aMedicationSchedule(id: 3);
@@ -69,7 +69,8 @@ void main() {
         occurrence(schedule: c, status: ScheduleStatus.overdue),
       ]);
 
-      expect(split.today.map((o) => o.schedule), [b, c, a]);
+      expect(split.overdue.map((o) => o.schedule), [c]);
+      expect(split.today.map((o) => o.schedule), [b, a]);
     });
 
     test('sorts non-overdue today occurrences by time, with null times first',
@@ -172,7 +173,7 @@ void main() {
       );
 
       // Act
-      final today = splitByDay([yesterday, lastWeek, threeDaysAgo]).today;
+      final today = splitByDay([yesterday, lastWeek, threeDaysAgo]).overdue;
 
       // Assert
       expect(today, [lastWeek, threeDaysAgo, yesterday]);

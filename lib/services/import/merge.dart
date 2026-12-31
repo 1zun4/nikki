@@ -6,18 +6,29 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial_history.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/services/db/mona_rows.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/import/source.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/util/fractions.dart';
 import 'package:mona/util/ids.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 const _stockColumns = {'usedDose', 'amount'};
+const _ruleColumns = {'dose', 'startDate', 'scheduling'};
+const _drawColumns = {
+  'takenDateTime',
+  'takenDose',
+  'medicationSupplyItemId',
+};
 const _measurementIgnoredColumns = {'key', 'source', 'time'};
 const _moleculeTables = {
   'medication_schedules',
@@ -71,9 +82,11 @@ class Merge {
   final String _source;
   final Map<RowLink, MergeRow> _rows = {};
   final Map<int, Decimal> _unexplainedStock = {};
+  final Map<Placement, Placement> _renamedPlacements = {};
+  final VialRecords _records;
   int alreadyFilled = 0;
 
-  Merge._(this._db, this._source);
+  Merge._(this._db, this._source, this._records);
 
   Iterable<MergeRow> get rows => _rows.values;
 
@@ -81,7 +94,7 @@ class Merge {
       Database db, String source, List<IncomingRow> incoming,
       {bool onlyMissingDays = false}) async {
     await recordUnexplainedStock(db);
-    final merge = Merge._(db, source);
+    final merge = Merge._(db, source, await VialRecords.load(db));
     final imported = {
       for (final row in await db.query(
         'nikki_imported_rows',
@@ -142,10 +155,13 @@ class Merge {
           'key': current['key'],
         };
       }
-      final values = merge._hasDeletedTarget(row)
+      final linkedValues = merge._hasDeletedTarget(row)
           ? merge._values(
               row, id, (target) => target.state != MergeState.deletedHere)
           : fullValues;
+      final values = row.table == 'supply_items' && current != null
+          ? merge._withStrengthNow(linkedValues, current)
+          : linkedValues;
       final hash = _contentHash(row.table, fullValues);
       final importedHash = known?['contentHash'] as String?;
       final state = switch (current) {
@@ -174,6 +190,7 @@ class Merge {
       );
       if (++processed % 500 == 0) await Future<void>.delayed(Duration.zero);
     }
+    await merge._keepRenamedPlacements(diary['medication_intakes']);
     await merge._compareStock();
     return merge;
   }
@@ -209,19 +226,47 @@ class Merge {
       for (final row in rows) {
         if (written.contains(row)) {
           final values = restored.isNotEmpty && _hasDeletedTarget(row._incoming)
-              ? _values(
+              ? _withRenamedPlacements(_values(
                   row._incoming,
                   row.id,
                   (target) =>
                       target.current != null || written.contains(target),
-                )
+                ))
               : row.values;
           if (row.current == null) {
             batch.insert(row.table, values);
             batchSetOwner(batch, row.table, row.id);
           } else {
+            if (row.table == 'medication_schedules' &&
+                row.differences.any(_ruleColumns.contains)) {
+              final before = MedicationScheduleMapper.fromMap(row.current!);
+              final regimen = await readRegimen(txn, before);
+              batch.insert(
+                'nikki_schedule_changes',
+                regimen.changedTo(regimen.status).toMap(),
+              );
+            }
             batch.update(row.table, values,
                 where: 'id = ?', whereArgs: [row.id]);
+            if (row.table == 'supply_items' &&
+                values['dosePerUnit'] != row.current!['dosePerUnit'] &&
+                (_vialHistory(row.current!)?.keepsStrengths ?? false)) {
+              batch.update(
+                'nikki_vials',
+                {'startStrength': values['dosePerUnit']},
+                where: 'id = ?',
+                whereArgs: [row.id],
+              );
+            }
+            if (row.table == 'medication_intakes' &&
+                row.differences.any(_drawColumns.contains)) {
+              batch.delete('nikki_intake_supplies',
+                  where: 'intakeId = ?', whereArgs: [row.id]);
+              touchedSupplies.addAll([
+                for (final part in _records.intakeSupplies[row.id] ?? const [])
+                  if (part.supplyItemId case final int id) id,
+              ]);
+            }
           }
           _batchRemember(batch, row);
           if (row.table == 'supply_items') {
@@ -241,6 +286,9 @@ class Merge {
             if (values['placements'] case final String raw when raw != '[]') {
               placementJson.add(raw);
             }
+          }
+          if (row.table == 'nikki_site_groups') {
+            placementJson.add(values['sites'] as String);
           }
           if (_moleculeTables.contains(row.table)) {
             if (values['molecule'] case final String raw) moleculeJson.add(raw);
@@ -267,11 +315,7 @@ class Merge {
 
       preferences.batchSaveImported(
         batch,
-        placements: [
-          for (final raw in placementJson)
-            for (final it in jsonDecode(raw) as List)
-              PlacementMapper.fromMap(it),
-        ],
+        placements: placementJson.expand(placementsFromJson),
         molecules: [
           for (final raw in moleculeJson)
             MoleculeMapper.fromMap(jsonDecode(raw)),
@@ -320,6 +364,59 @@ class Merge {
               restored.contains(value) &&
               row.current![column] == null)
             column: _rows[value]!.id,
+      };
+
+  Future<void> _keepRenamedPlacements(
+      ({
+        Map<int, Map<String, Object?>> rows,
+        Set<Object?> visible,
+        Set<String> notNull,
+      })? intakes) async {
+    if (intakes == null) return;
+    final listed = await PreferencesService.storedPlacements(_db);
+    final inUse = {
+      ...listed,
+      for (final id in intakes.visible)
+        ...placementsFromJson(intakes.rows[id]!['placements'] as String),
+    };
+    final names = <Placement, Set<Placement>>{};
+    for (final row in rows) {
+      if (row.table != 'medication_intakes' || row._isNews) continue;
+      if ((row._fullValues['placements'], row.current?['placements'])
+          case (final String incoming, final String current)) {
+        final before = placementsFromJson(incoming);
+        final after = placementsFromJson(current);
+        if (before.length != after.length) continue;
+        for (final (index, it) in before.indexed) {
+          (names[it] ??= {}).add(after[index]);
+        }
+      }
+    }
+    _renamedPlacements.addAll({
+      for (final MapEntry(key: before, value: after) in names.entries)
+        if (after.length == 1 && !inUse.contains(before)) before: after.single,
+    });
+    if (_renamedPlacements.isEmpty) return;
+
+    for (final row in rows) {
+      if (row.table != 'medication_intakes') continue;
+      row.values = _withRenamedPlacements(row.values);
+      if (row.state == MergeState.changed && row.differences.isEmpty) {
+        row.state = MergeState.present;
+      }
+    }
+  }
+
+  Map<String, Object?> _withRenamedPlacements(Map<String, Object?> values) =>
+      switch (values['placements']) {
+        final String raw when _renamedPlacements.isNotEmpty => {
+            ...values,
+            'placements': placementsToJson({
+              for (final it in placementsFromJson(raw))
+                _renamedPlacements[it] ?? it,
+            }),
+          },
+        _ => values,
       };
 
   int _newId(IncomingRow row, Map<int, Map<String, Object?>> diary,
@@ -404,6 +501,25 @@ class Merge {
     });
   }
 
+  VialHistory? _vialHistory(Map<String, Object?> supply) =>
+      switch (SupplyItemMapper.fromMap(supply)) {
+        final MedicationSupplyItem item => VialHistory(
+            item,
+            vial: _records.vials[item.id],
+            liquids: _records.liquids[item.id] ?? const [],
+          ),
+        _ => null,
+      };
+
+  Map<String, Object?> _withStrengthNow(
+      Map<String, Object?> values, Map<String, Object?> current) {
+    final history = _vialHistory(current);
+    if (history == null || !history.keepsStrengths) return values;
+    return '${history.startStrength?.stored}' == values['dosePerUnit']
+        ? {...values, 'dosePerUnit': current['dosePerUnit']}
+        : values;
+  }
+
   Future<void> _compareStock() async {
     final incomingSupplies = {
       for (final row in rows)
@@ -433,8 +549,10 @@ class Merge {
         if (row.current case final current?)
           row.id: SupplyItemMapper.fromMap(current),
     };
-    final drawnWithout = drawnFrom(currentSupplies.values, combinedIntakes);
-    final drawnWith = drawnFrom(incomingSupplies.values, combinedIntakes);
+    final drawnWithout =
+        drawnFrom(currentSupplies.values, combinedIntakes, _records);
+    final drawnWith =
+        drawnFrom(incomingSupplies.values, combinedIntakes, _records);
 
     final adjById = <int, Decimal>{};
     final adjSum = <int, Decimal>{};
@@ -488,7 +606,8 @@ class Merge {
           after.startedWith + rest + others - (drawn[item.id] ?? Decimal.zero));
       if (leftWith != leftWithout) row.state = MergeState.changed;
       if (row.state == MergeState.changed) {
-        row.values = after.withLeft(leftWith).toMap();
+        row.values =
+            _withStrengthNow(after.withLeft(leftWith).toMap(), row.current!);
       }
     }
   }
@@ -514,13 +633,21 @@ Future<List<IncomingRow>> _onMissingDays(
           columns: ['id', 'source', '$day AS day'], where: visibleRows(table)))
         if (!own.contains(row['id'])) (table, row['source'], row['day']),
   };
+  final corrected = {
+    for (final row in await db.query('nikki_measurements',
+        columns: ['id', 'key'],
+        where: "source = 'manual' AND key IS NOT NULL "
+            "AND ${visibleRows('nikki_measurements')}"))
+      if (!own.contains(row['id'])) row['key'],
+  };
   return [
     for (final row in incoming)
-      if (!filled.contains((
-        row.table,
-        row.values['source'],
-        row.values['day'] ?? '${row.values['time']}'.substring(0, 10),
-      )))
+      if (!corrected.contains(row.values['key']) &&
+          !filled.contains((
+            row.table,
+            row.values['source'],
+            row.values['day'] ?? '${row.values['time']}'.substring(0, 10),
+          )))
         row,
   ];
 }

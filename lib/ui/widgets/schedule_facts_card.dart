@@ -4,6 +4,7 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -11,6 +12,7 @@ import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class ScheduleFactsCard extends StatelessWidget {
   final Molecule molecule;
   final AdministrationRoute route;
@@ -28,6 +30,7 @@ class ScheduleFactsCard extends StatelessWidget {
     final factProvider = context.watchOrNull<FactProvider>();
     if (factProvider == null) return const SizedBox.shrink();
     final scheduleProvider = context.watch<MedicationScheduleProvider>();
+    context.watchOrNull<ScheduleStateProvider>();
     final preferences = context.watch<PreferencesService>();
 
     final compound = preferences.compoundFor(molecule);
@@ -40,7 +43,7 @@ class ScheduleFactsCard extends StatelessWidget {
     );
     final otherActiveCompounds = {
       for (final s in scheduleProvider.schedules)
-        if (s.id != excludeScheduleId)
+        if (s.id != excludeScheduleId && context.regimenOf(s).isRunning)
           ...scheduleCompoundsOf(
             s.molecule,
             preferences.compoundFor,

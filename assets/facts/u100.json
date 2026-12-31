@@ -1,0 +1,30 @@
+{
+  "title": {
+    "en": "Syringe units (U-100)",
+    "de": "Einheiten auf der Spritze (U-100)"
+  },
+  "facts": [
+    {
+      "id": "u100_units",
+      "aspect": "units",
+      "label": {
+        "en": "What U-100 means",
+        "de": "Was U-100 bedeutet"
+      },
+      "text": {
+        "en": "U-100 means 100 units in a millilitre. The label of the insulin Admelog asks for a syringe marked for U-100: with any other one the dose of insulin can be wrong.",
+        "de": "U-100 bedeutet 100 Einheiten in einem Milliliter. Die US-Fachinformation des Insulins Admelog verlangt eine Spritze mit der Aufschrift U-100: Mit einer anderen kann die Insulindosis falsch sein."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Admelog (USA)",
+          "setId": "0691def8-4a7b-4de3-866f-a280989f47f1",
+          "quote": "injection 100 units/mL (U-100) […] Always use a syringe that is marked for U-100 insulin. If you use a syringe other than a U-100 insulin syringe, you may get the wrong dose of insulin.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

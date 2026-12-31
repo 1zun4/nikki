@@ -3,6 +3,7 @@ import 'dart:ui' show IsolateNameServer;
 
 import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
@@ -12,13 +13,17 @@ import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/util/ids.dart';
@@ -27,6 +32,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 const justTakenActionId = 'nikki_just_taken';
+const skipActionId = 'nikki_skip';
 const reminderNotePrefix = 'nikki_reminder_note_';
 const reminderNotePortName = 'nikki_reminder_note_port';
 
@@ -62,7 +68,8 @@ TimeOfDay? parseSlotTime(String? raw) {
 }
 
 /// @agent gemini-4-neon
-enum ReminderNoteKind { taken }
+/// @agent claude-opus-5-6
+enum ReminderNoteKind { taken, skipped }
 
 /// @agent gemini-4-neon
 class ReminderNote {
@@ -175,12 +182,18 @@ Future<void> onBackgroundNotificationResponse(
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 Future<bool> recordReminderAction(
   NotificationResponse response, {
   ReminderNoteStore store = const SharedPreferencesNoteStore(),
   Future<void> Function(int id)? cancelNotification,
 }) async {
-  if (response.actionId != justTakenActionId) return false;
+  final kind = switch (response.actionId) {
+    justTakenActionId => ReminderNoteKind.taken,
+    skipActionId => ReminderNoteKind.skipped,
+    _ => null,
+  };
+  if (kind == null) return false;
   final raw = response.payload;
   if (raw == null || raw.isEmpty) return false;
   final Object? decoded;
@@ -195,7 +208,7 @@ Future<bool> recordReminderAction(
   if (scheduleId is! int || scheduledTime == null) return false;
 
   final note = ReminderNote(
-    kind: ReminderNoteKind.taken,
+    kind: kind,
     scheduleId: scheduleId,
     scheduledTime: scheduledTime,
     scheduledDate: parseSlotDate(decoded['scheduledDate'] as String?),
@@ -245,10 +258,12 @@ class ReminderDrainResult {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 Future<ReminderDrainResult> drainReminderNotes({
   required MedicationScheduleProvider scheduleProvider,
   required MedicationIntakeManager intakeManager,
   SupplyItemProvider? supplyItemProvider,
+  ScheduleStateProvider? scheduleStateProvider,
   Database? db,
   ReminderNoteStore store = const SharedPreferencesNoteStore(),
 }) async {
@@ -270,6 +285,7 @@ Future<ReminderDrainResult> drainReminderNotes({
 
   final database = db ?? await scheduleProvider.repository.database;
   var loggedCount = 0;
+  var hasSkipped = false;
   final needsForm = <ReminderNeedsForm>[];
 
   for (final (key, note) in parsed) {
@@ -295,15 +311,22 @@ Future<ReminderDrainResult> drainReminderNotes({
         ownerRows.isEmpty ? yourself : ownerRows.first['person'] as int;
 
     final date = note.scheduledDate ?? note.scheduledTime.toDate;
-    final time = schedule.scheduling is DailySchedule
+    final time = schedule.scheduling.hasSlots
         ? (note.slotTime ?? TimeOfDay.fromDateTime(note.scheduledTime))
         : null;
 
-    if (note.kind != ReminderNoteKind.taken) continue;
+    final regimen = await readRegimen(database, schedule);
+    if (note.kind == ReminderNoteKind.skipped) {
+      hasSkipped |= await _skip(database, regimen, date, time);
+      await store.remove(key);
+      continue;
+    }
+    final dose = regimen.doseOn(date, time: time).dose;
 
     if (owner == selectedPerson) {
       final result = await intakeManager.quickTake(
         schedule: schedule,
+        dose: dose,
         scheduledDate: date,
         scheduledTime: time,
         takenDateTime: note.tappedAtUtc,
@@ -339,7 +362,8 @@ Future<ReminderDrainResult> drainReminderNotes({
     } else {
       final outcome = await _logForOtherOwner(
         db: database,
-        schedule: schedule,
+        regimen: regimen,
+        dose: dose,
         owner: owner,
         scheduledDate: date,
         scheduledTime: time,
@@ -358,7 +382,37 @@ Future<ReminderDrainResult> drainReminderNotes({
     }
   }
 
+  if (hasSkipped) await scheduleStateProvider?.fetchStates();
   return ReminderDrainResult(loggedCount: loggedCount, needsForm: needsForm);
+}
+
+/// @agent claude-opus-5-6
+Future<bool> _skip(
+  Database db,
+  Regimen regimen,
+  Date date,
+  TimeOfDay? time,
+) async {
+  final schedule = regimen.schedule;
+  final history = DoseHistory(regimen, [
+    for (final row in await db.query(
+      'medication_intakes',
+      where: 'scheduleId = ?',
+      whereArgs: [schedule.id],
+    ))
+      MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(row)),
+  ]);
+  if (schedule.scheduling is AsNeededSchedule ||
+      schedule.scheduling.hasSlots && history.hasUnnamedOn(date) ||
+      history.isLogged(date, time) ||
+      history.doseAt(date, time)?.skipped != null) {
+    return false;
+  }
+  await writeSkippedDose(
+    db,
+    SkippedDose(scheduleId: schedule.id, date: date, time: time),
+  );
+  return true;
 }
 
 /// @agent gemini-4-neon
@@ -368,12 +422,14 @@ enum _OtherOwnerOutcome { logged, alreadyLogged, keepForOwner }
 /// @agent claude-opus-5-6
 Future<_OtherOwnerOutcome> _logForOtherOwner({
   required Database db,
-  required MedicationSchedule schedule,
+  required Regimen regimen,
+  required Decimal dose,
   required int owner,
   required Date scheduledDate,
   required TimeOfDay? scheduledTime,
   required DateTime tappedAtUtc,
 }) async {
+  final schedule = regimen.schedule;
   final intakeRows = await db.query(
     'medication_intakes',
     where:
@@ -387,32 +443,25 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   final taken = intakes.where((i) => i.isTaken).toList()
     ..sort((a, b) => b.takenDateTime!.compareTo(a.takenDateTime!));
 
-  if (schedule.scheduling is DailySchedule) {
-    final slotLogged = taken.any(
-      (i) =>
-          i.scheduledDate == scheduledDate && i.scheduledTime == scheduledTime,
-    );
-    if (slotLogged) return _OtherOwnerOutcome.alreadyLogged;
-    final hasUnslotted = taken.any(
-      (i) =>
-          i.takenLocalDate == scheduledDate &&
-          i.scheduledDate == null &&
-          i.scheduledTime == null,
-    );
-    if (hasUnslotted) return _OtherOwnerOutcome.keepForOwner;
-  } else if (schedule.scheduling is! AsNeededSchedule) {
-    final already = taken.any(
-      (i) =>
-          i.scheduledDate == scheduledDate ||
-          (i.takenLocalDate != null &&
-              !i.takenLocalDate!.isBefore(scheduledDate)),
-    );
-    if (already) return _OtherOwnerOutcome.alreadyLogged;
+  if (schedule.scheduling is! AsNeededSchedule &&
+      DoseHistory(regimen, taken).isLogged(scheduledDate, scheduledTime)) {
+    return _OtherOwnerOutcome.alreadyLogged;
   }
+  final hasUnslotted = schedule.scheduling.hasSlots &&
+      taken.any(
+        (i) =>
+            i.takenLocalDate == scheduledDate &&
+            i.scheduledDate == null &&
+            i.scheduledTime == null &&
+            !regimen.extraDoses.containsKey(i.id),
+      );
+  if (hasUnslotted) return _OtherOwnerOutcome.keepForOwner;
 
-  if (!MedicationIntakeManager.routeAllowsQuickTake(
-    schedule.administrationRoute,
-  )) {
+  final isMeasured = dose > Decimal.zero;
+  if (isMeasured &&
+      !MedicationIntakeManager.routeAllowsQuickTake(
+        schedule.administrationRoute,
+      )) {
     return _OtherOwnerOutcome.keepForOwner;
   }
 
@@ -424,7 +473,7 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     for (final row in supplyRows)
       SupplyItemMapper.fromMap(Map<String, dynamic>.from(row)),
   ];
-  final options = supplies
+  final options = (isMeasured ? supplies : const <SupplyItem>[])
       .whereType<MedicationSupplyItem>()
       .where(
         (item) =>
@@ -447,12 +496,14 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     }
   }
   suggested ??= options.firstOrNull;
-  if (suggested != null && !suggested.canUseDose(schedule.dose)) {
+  if (suggested != null && !suggested.canUseDose(dose)) {
     return _OtherOwnerOutcome.keepForOwner;
   }
 
   final supplyById = {for (final item in supplies) item.id: item};
-  final consumableIds = lastIntake?.consumableSupplyItemIds ?? const <int>[];
+  final consumableIds = isMeasured
+      ? lastIntake?.consumableSupplyItemIds ?? const <int>[]
+      : const <int>[];
   final consumables = [
     for (final id in consumableIds)
       if (supplyById[id] case final ConsumableSupplyItem item) item,
@@ -466,7 +517,7 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   final timezone = await FlutterTimezone.getLocalTimezone();
   final intake = MedicationIntake(
     id: randomId(),
-    takenDose: schedule.dose,
+    takenDose: dose,
     scheduledDate: scheduledDate,
     scheduledTime: scheduledTime,
     takenDateTime: tappedAtUtc.toUtc(),
@@ -486,7 +537,7 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   };
 
   await db.transaction((txn) async {
-    await recordUnexplainedStock(txn);
+    await recordUnexplainedStock(txn, affectedSupplies);
     await txn.insert(
       'medication_intakes',
       intake.toMap(),

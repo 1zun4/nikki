@@ -562,10 +562,10 @@ class TranslationsDe extends Translations
   String get applicationSitesDescription =>
       'Verwalte die Stellen, zwischen denen du wechselst';
   @override
-  String get placementSuggestionPerScheduleTitle => 'Pro Zeitplan vorschlagen';
+  String get placementSuggestionPerScheduleTitle => 'Zeitpläne einzeln';
   @override
   String get placementSuggestionPerScheduleDescription =>
-      'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen.';
+      'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen. Bei Zeitplänen mit Gruppe zählt immer jede Dosis.';
   @override
   String get mustBeBetween1And28 => 'Muss zwischen 1 und 28 liegen';
   @override
@@ -783,12 +783,6 @@ class TranslationsDe extends Translations
   String restoreWarning({required Object date}) =>
       'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.';
   @override
-  String get signIn => 'Anmelden';
-  @override
-  String get signInAgain => 'Wieder anmelden';
-  @override
-  String get signOut => 'Abmelden';
-  @override
   String sourceCommunityModel({required Object name}) =>
       'Community-Modell, ${name}';
   @override
@@ -979,6 +973,140 @@ class TranslationsDe extends Translations
   String get compoundGliclazide => 'Gliclazid';
   @override
   String get compoundGlibenclamide => 'Glibenclamid';
+  @override
+  String get addBlock => 'Block hinzufügen';
+  @override
+  String get addPastDoses => 'Als genommen eintragen';
+  @override
+  String get addStep => 'Schritt hinzufügen';
+  @override
+  String get amountIsInSteps => 'Die Mengen stehen in den Schritten.';
+  @override
+  String blockNumber({required Object number}) => 'Block ${number}';
+  @override
+  String get blocksClash =>
+      'Zwei Blöcke haben denselben Tag und dieselbe Uhrzeit.';
+  @override
+  String get breaks => 'Mit Pausen';
+  @override
+  String get breaksDescription =>
+      'Erst Wochen mit Einnahme, dann Wochen Pause, ab dem Startdatum gezählt';
+  @override
+  String get bringBackSchedule => 'Zurückholen';
+  @override
+  String get bringBackScheduleDescription =>
+      'Der Zeitplan kommt pausiert zurück.';
+  @override
+  String get comingDoses => 'Nächste Einnahmen';
+  @override
+  String get daysOff => 'Tage Pause';
+  @override
+  String get daysOn => 'Tage mit Einnahme';
+  @override
+  String get draw => 'Aufziehen';
+  @override
+  String drawAmount({required Object draw}) => '${draw} aufziehen';
+  @override
+  String get drawHint =>
+      'Zum Beispiel 50 Einheiten. Nikki zeigt es so, wie du es eintippst.';
+  @override
+  String emptyMeansAmount({required Object amount}) => 'Leer heißt ${amount}';
+  @override
+  String get endDate => 'Enddatum';
+  @override
+  String get endDateOpen => 'Offen';
+  @override
+  String endDatePassed({required Object date}) => 'Enddatum war am ${date}';
+  @override
+  String get endSchedule => 'Beenden';
+  @override
+  String get endScheduleDescription =>
+      'Keine Einnahmen und Erinnerungen mehr. Du kannst den Zeitplan später zurückholen.';
+  @override
+  String endedOn({required Object date}) => 'Beendet am ${date}';
+  @override
+  String endsOn({required Object date}) => 'Bis ${date}';
+  @override
+  String get firstStepInWeekOne => 'Der erste Schritt beginnt in Woche 1.';
+  @override
+  String fromWeek({required Object week}) => 'Ab Woche ${week}';
+  @override
+  String get noComingDoses => 'Keine Einnahme steht an.';
+  @override
+  String get noPastDoses => 'Nein';
+  @override
+  String get pastDosesQuestion => 'Vergangene Einnahmen eintragen?';
+  @override
+  String get pauseSchedule => 'Pausieren';
+  @override
+  String get pauseScheduleDescription =>
+      'Keine Einnahmen und Erinnerungen, bis du fortsetzt.';
+  @override
+  String pausedSince({required Object date}) => 'Pausiert seit ${date}';
+  @override
+  String phaseStarts({required Object date, required Object phase}) =>
+      'Ab ${date}: ${phase}';
+  @override
+  String get realignSchedule => 'Neu ausrichten';
+  @override
+  String get realignScheduleDescription =>
+      'Wähle den Tag, ab dem der Zeitplan zählt. Vergangene Tage bleiben, wie sie waren.';
+  @override
+  String get reason => 'Grund';
+  @override
+  String get reminderOnly => 'Nur erinnern';
+  @override
+  String get reminderOnlyDescription => 'Ohne Mengen und Vorrat';
+  @override
+  String get resumeSchedule => 'Fortsetzen';
+  @override
+  String get resumeScheduleDescription =>
+      'Einnahmen und Erinnerungen gehen ab heute weiter.';
+  @override
+  String get scheduleChanged => 'Zeitplan geändert';
+  @override
+  String get scheduleChanges => 'Änderungen';
+  @override
+  String get scheduleFrequencyBlocks => 'Wochentag-Blöcke';
+  @override
+  String get scheduleFrequencyBlocksDescription =>
+      'Wochentage mit eigenen Zeiten und Mengen';
+  @override
+  String get scheduleFrequencyCycle => 'Zyklus';
+  @override
+  String get scheduleFrequencyCycleDescription =>
+      'Tage mit Einnahme, dann Tage Pause';
+  @override
+  String get scheduleFrequencyTitration => 'Titration';
+  @override
+  String get scheduleFrequencyTitrationDescription =>
+      'Eine Menge, die sich über die Wochen ändert';
+  @override
+  String get scheduleResumed => 'Fortgesetzt';
+  @override
+  String get startWeek => 'Ab Woche';
+  @override
+  String get startWeekTaken => 'In dieser Woche beginnt schon ein Schritt.';
+  @override
+  String get steps => 'Schritte';
+  @override
+  String get symptoms => 'Symptome';
+  @override
+  String get timeTaken => 'Diese Uhrzeit steht schon in der Liste.';
+  @override
+  String get unitWeeks => 'Wochen';
+  @override
+  String get weeksOff => 'Wochen Pause';
+  @override
+  String get weeksOn => 'Wochen mit Einnahme';
+  @override
+  String get endDateBeforeStart => 'Vor dem Startdatum';
+  @override
+  String nextDose({required Object dose}) => 'Nächste Einnahme: ${dose}';
+  @override
+  String get schedulePaused => 'Pausiert';
+  @override
+  String get scheduleEnded => 'Beendet';
   @override
   String get nav_body => 'Körper';
   @override
@@ -1247,6 +1375,410 @@ class TranslationsDe extends Translations
   @override
   String get bodyColumnSource => 'Quelle';
   @override
+  String get skipDose => 'Auslassen';
+  @override
+  String skipDoseOf({required Object name}) => '${name} auslassen';
+  @override
+  String skipDoseQuestion({required Object name}) => '${name} auslassen?';
+  @override
+  String get reasonOptional => 'Grund (optional)';
+  @override
+  String get doseSkipped => 'Ausgelassen';
+  @override
+  String get doseMissed => 'Verpasst';
+  @override
+  String get doseOpen => 'Offen';
+  @override
+  String get dosePlanned => 'Geplant';
+  @override
+  String get overdue => 'Überfällig';
+  @override
+  String get overdueDoses => 'Überfällige Dosen';
+  @override
+  String get overdueReviewHint =>
+      'Eine nach der anderen: genommen, ausgelassen oder verpasst';
+  @override
+  String get overdueNone => 'Nichts ist überfällig.';
+  @override
+  String get overdueLaterLeft =>
+      'Was du aufgeschoben hast, wartet auf der Startseite.';
+  @override
+  String plannedFor({required Object date}) => 'Geplant für ${date}';
+  @override
+  String get decideLater => 'Später entscheiden';
+  @override
+  String get takenOn => 'Genommen am';
+  @override
+  String get fillsPlannedDose => 'Das ist die geplante Dosis';
+  @override
+  String get extraDoseCounts => 'Zählt für die Regelmäßigkeit';
+  @override
+  String get extraDoseCountsHint => 'Sie füllt keine geplante Dosis.';
+  @override
+  String get today => 'heute';
+  @override
+  String get takenAfterAllHint =>
+      'Wenn du sie doch genommen hast, trag sie hier ein.';
+  @override
+  String get adherence => 'Regelmäßigkeit';
+  @override
+  String lastDays({required Object count}) => 'Letzte ${count} Tage';
+  @override
+  String get sinceStart => 'Seit Beginn';
+  @override
+  String get noPastDosesYet => 'Noch keine vergangenen Dosen';
+  @override
+  String get extraDose => 'Zusätzliche Dosis';
+  @override
+  String enteredFor({required Object date}) => 'Genommen am ${date}';
+  @override
+  String get doseHistory => 'Verlauf';
+  @override
+  String get doseCalendar => 'Kalender';
+  @override
+  String get enterDose => 'Dosis eintragen';
+  @override
+  String get enterExtraDose => 'Zusätzliche Dosis eintragen';
+  @override
+  String get currentStep => 'aktuell';
+  @override
+  String get whatIsLeft => 'Was noch da ist';
+  @override
+  String get calendarMonth => 'Monat';
+  @override
+  String get calendarList => 'Liste';
+  @override
+  String get schedule => 'Zeitplan';
+  @override
+  String get allSchedules => 'Alle Zeitpläne';
+  @override
+  String get previousMonth => 'Voriger Monat';
+  @override
+  String get nextMonth => 'Nächster Monat';
+  @override
+  String get noDoses => 'Keine Dosen';
+  @override
+  String get thisWeek => 'Diese Woche';
+  @override
+  String get weekStart => 'Wochenbeginn';
+  @override
+  String get weekStartByLanguage => 'Wie in deiner Sprache üblich';
+  @override
+  String ruleBefore({required Object rule}) => 'Vorher: ${rule}';
+  @override
+  String fromDate({required Object date}) => 'Ab ${date}';
+  @override
+  String endDateDropped({required Object date}) =>
+      'Das Enddatum ${date} entfällt.';
+  @override
+  String get ownAmountsKeepUnit =>
+      'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.';
+  @override
+  String get syringeNone => 'Nicht gewählt';
+  @override
+  String get vial => 'Vial';
+  @override
+  String get vialHint => 'Gebrauchsfertig oder noch Pulver';
+  @override
+  String get newVial => 'Neues Vial';
+  @override
+  String get vialReady => 'Gebrauchsfertig';
+  @override
+  String get vialPowder => 'Pulver';
+  @override
+  String get vialByTotal => 'Gesamtmenge';
+  @override
+  String get vialByStrength => 'Stärke';
+  @override
+  String get vialAmount => 'Menge im ganzen Vial';
+  @override
+  String get vialVolume => 'Flüssigkeit im ganzen Vial';
+  @override
+  String get vialStrength => 'Stärke';
+  @override
+  String get vialCount => 'Wie viele davon';
+  @override
+  String get vialReserveSwitch => 'In Reserve behalten';
+  @override
+  String get vialReserveHint => 'Nikki schlägt es beim Eintragen nicht vor.';
+  @override
+  String get blend => 'Mischung';
+  @override
+  String get blendHint => 'Zwei bis fünf Wirkstoffe in einem Vial';
+  @override
+  String get blendParts => 'Wirkstoffe im Vial';
+  @override
+  String get blendTotalAmount => 'Zusammen';
+  @override
+  String get stageInUse => 'In Gebrauch';
+  @override
+  String get stageReserve => 'In Reserve';
+  @override
+  String get stageEmpty => 'Leer';
+  @override
+  String get stageDiscarded => 'Entsorgt';
+  @override
+  String get stagePowder => 'Pulver';
+  @override
+  String get mixingLiquid => 'Mischflüssigkeit';
+  @override
+  String get mixingLiquids => 'Mischflüssigkeiten';
+  @override
+  String get mixingLiquidHint => 'Zum Beispiel eine Flasche BAC-Wasser';
+  @override
+  String get bottleVolume => 'Flüssigkeit in der vollen Flasche';
+  @override
+  String get bottle => 'Flasche';
+  @override
+  String get bottleNone => 'Keine Flasche';
+  @override
+  String get bottleUsed => 'Für Vials verwendet';
+  @override
+  String get brand => 'Marke';
+  @override
+  String get lotNumber => 'Chargennummer';
+  @override
+  String get pharmacy => 'Apotheke';
+  @override
+  String get mixedOn => 'Gemischt am';
+  @override
+  String get openedOn => 'Angebrochen am';
+  @override
+  String get expiresOn => 'Verfällt am';
+  @override
+  String get discardOn => 'Entsorgen am';
+  @override
+  String get clearDate => 'Datum entfernen';
+  @override
+  String get vialDetails => 'Angaben';
+  @override
+  String get editDetails => 'Angaben ändern';
+  @override
+  String get left => 'Übrig';
+  @override
+  String leftOf({required Object left}) => '${left} übrig';
+  @override
+  String leftOfTotal({required Object total}) => 'von ${total}';
+  @override
+  String get mixVial => 'Mischen';
+  @override
+  String get mixingLiquidAdded => 'Zugegebene Flüssigkeit';
+  @override
+  String get anotherBottle => 'Auch aus einer anderen Flasche';
+  @override
+  String get removeBottle => 'Diese Flüssigkeit entfernen';
+  @override
+  String get mixedResult => 'Danach im Vial';
+  @override
+  String get addLiquid => 'Flüssigkeit zugeben';
+  @override
+  String get addLiquidHint => 'Das Vial wird schwächer, du ziehst mehr auf.';
+  @override
+  String get changeLiquid => 'Flüssigkeit ändern';
+  @override
+  String get liquidExplanation =>
+      'Fülle eins aus. Nikki rechnet die anderen zwei aus.';
+  @override
+  String get liquidAdded => 'Zugegeben';
+  @override
+  String get before => 'Vorher';
+  @override
+  String get after => 'Nachher';
+  @override
+  String get strengthChanges => 'Was sich ändert';
+  @override
+  String get amountStays => 'Übrig im Vial';
+  @override
+  String get checkYourself => 'Prüf das selbst';
+  @override
+  String checkYourselfHint({required Object draw}) =>
+      'Die Aufziehmenge hast du eingetippt: ${draw}';
+  @override
+  String strengthChangeNotice({required Object name}) =>
+      'Das ändert auch die Stärke von ${name} jetzt.';
+  @override
+  String get applyChange => 'Trotzdem speichern';
+  @override
+  String get doseQuestions => 'Was stimmt?';
+  @override
+  String doseQuestion(
+          {required Object date,
+          required Object typed,
+          required Object real}) =>
+      '${date}: eingetragen mit ${typed}, das Vial hatte aber ${real}.';
+  @override
+  String keepDrawnAnswer({required Object draw, required Object dose}) =>
+      '${draw} aufgezogen, das waren ${dose}';
+  @override
+  String keepDoseAnswer({required Object dose, required Object draw}) =>
+      '${dose} genommen, das waren ${draw}';
+  @override
+  String get doseHasQuestion => 'Welche Stärke war es?';
+  @override
+  String get doseHasQuestionHint =>
+      'Das Vial hatte da eine andere Stärke. Beantworte es auf der Seite des Vials.';
+  @override
+  String get adjustVial => 'Rest anpassen';
+  @override
+  String get adjustVialHint => 'Etwas ging daneben, oder du hast nachgemessen';
+  @override
+  String get leftInVialNow => 'Jetzt übrig im Vial';
+  @override
+  String get adjustmentReason => 'Grund';
+  @override
+  String get reasonSpilled => 'Verschüttet';
+  @override
+  String get reasonCounted => 'Nachgemessen';
+  @override
+  String get reasonOther => 'Anderes';
+  @override
+  String get reasonEdited => 'Geändert';
+  @override
+  String get reasonImport => 'Import';
+  @override
+  String get deleteAdjustment => 'Diese Anpassung löschen?';
+  @override
+  String get deleteLiquid => 'Diese Flüssigkeit löschen?';
+  @override
+  String get putInReserve => 'In Reserve legen';
+  @override
+  String get putInUse => 'Dieses Vial verwenden';
+  @override
+  String get discardVial => 'Als entsorgt markieren';
+  @override
+  String get discardVialHint => 'Der Verlauf bleibt.';
+  @override
+  String get vialFilled => 'Am Anfang';
+  @override
+  String get correctStart => 'Anfang berichtigen';
+  @override
+  String get unitWouldChange =>
+      'Mit einer anderen Einheit würden frühere Mengen zu anderen';
+  @override
+  String get vialMixed => 'Gemischt';
+  @override
+  String historyWaste({required Object amount}) => 'mit ${amount} Verlust';
+  @override
+  String get historyAdjustment => 'Angepasst';
+  @override
+  String get historyLiquid => 'Flüssigkeit zugegeben';
+  @override
+  String historyLeft({required Object left}) => 'danach ${left}';
+  @override
+  String historyNewStrength({required Object strength}) =>
+      'neue Stärke ${strength}';
+  @override
+  String moreHistory({required Object count}) => 'Alle zeigen (${count})';
+  @override
+  String get undated => 'Ohne Datum';
+  @override
+  String get drawTitle => 'Aufziehen';
+  @override
+  String drawPair({required Object units, required Object volume}) =>
+      '${units} (${volume})';
+  @override
+  String drawOnSyringe({required Object draw, required Object size}) =>
+      '${draw} auf einer Spritze mit ${size}';
+  @override
+  String get inThisDraw => 'Darin enthalten';
+  @override
+  String get takeRestFrom => 'Den Rest aus einem anderen Vial nehmen';
+  @override
+  String get onlyOneVial => 'Nur aus einem Vial';
+  @override
+  String firstVial({required Object name}) => '1. ${name}';
+  @override
+  String secondVial({required Object name}) => '2. ${name}';
+  @override
+  String get splitVials => 'Aus zwei Vials genommen';
+  @override
+  String get deletedVial => 'Gelöschtes Vial';
+  @override
+  String get splitTooSmall => 'Kleiner als das, was aus dem anderen Vial kam';
+  @override
+  String get strengthWrongTitle => 'Was ist mit der Stärke?';
+  @override
+  String get strengthWrongFromStart => 'Sie war von Anfang an falsch';
+  @override
+  String get strengthWrongFromStartHint =>
+      'Die Flüssigkeit bleibt, die Menge wird neu ausgerechnet.';
+  @override
+  String get strengthLiquidAdded => 'Ich habe Flüssigkeit zugegeben';
+  @override
+  String get strengthLiquidAddedHint =>
+      'Die Menge bleibt, das Vial wird schwächer.';
+  @override
+  String get strengthInEntries =>
+      'In dieses Vial kam Flüssigkeit. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.';
+  @override
+  String get mixingCalculator => 'Mischrechner';
+  @override
+  String get calculatorNewVial => 'Neues Vial';
+  @override
+  String get calculatorInUse => 'Vial in Gebrauch';
+  @override
+  String get calculatorChooseVial => 'Vial wählen';
+  @override
+  String get calculatorDose => 'Dosis';
+  @override
+  String get calculatorNoVials => 'Kein Vial ist in Gebrauch.';
+  @override
+  String get calculatorArithmetic =>
+      'Nikki rechnet mit dem, was du eingibst, und schlägt nichts vor.';
+  @override
+  String get problemNotMixed => 'Noch keine Flüssigkeit';
+  @override
+  String get problemNoStrength => 'Die Stärke fehlt';
+  @override
+  String get problemNoDose => 'Die Menge fehlt';
+  @override
+  String get problemEmptyWhenLiquidCame =>
+      'Das Vial war leer, als die Flüssigkeit hineinkam';
+  @override
+  String get problemEmpty => 'Im Vial ist nichts mehr';
+  @override
+  String get problemNotPositive => 'Gib eine Zahl über 0 ein';
+  @override
+  String get problemTakesLiquidAway =>
+      'Das nimmt Flüssigkeit weg. Fehlt etwas, passe den Rest an. War die Stärke von Anfang an falsch, berichtige sie dort.';
+  @override
+  String get problemBeforeMixing => 'Das liegt nicht nach dem Mischen';
+  @override
+  String get problemBottleTooEmpty => 'So viel ist nicht in der Flasche';
+  @override
+  String get problemVialTooEmpty => 'So viel ist nicht im Vial';
+  @override
+  String get problemMoreThanItHeld => 'Mehr, als je im Vial war';
+  @override
+  String get problemSyringeTooSmall => 'Passt nicht in diese Spritze';
+  @override
+  String get problemDifferentUnits =>
+      'Die Wirkstoffe haben verschiedene Einheiten';
+  @override
+  String get problemDosesToAnswer =>
+      'Beantworte zuerst die Fragen zu früheren Dosen';
+  @override
+  String deleteVialQuestion({required Object name}) => '${name} löschen?';
+  @override
+  String get deleteMixedVialHint =>
+      'Die Flüssigkeit kommt zurück in ihre Flasche. Hast du das Vial benutzt, markiere es lieber als entsorgt: Dann bleibt sein Verlauf.';
+  @override
+  String get time => 'Zeit';
+  @override
+  String get syringeSize => 'Spritze';
+  @override
+  String get volumeAfterwards => 'Danach im Vial';
+  @override
+  String get strengthAfterwards => 'Stärke danach';
+  @override
+  String get compoundOptional => 'Wirkstoff (optional)';
+  @override
+  String get signIn => 'Anmelden';
+  @override
+  String get signInAgain => 'Wieder anmelden';
+  @override
+  String get signOut => 'Abmelden';
+  @override
   String get energyEaten => 'Gegessene Energie';
   @override
   String get energyGoal => 'Kalorienziel';
@@ -1258,8 +1790,6 @@ class TranslationsDe extends Translations
   String get fat => 'Fett';
   @override
   String get water => 'Wasser';
-  @override
-  String get steps => 'Schritte';
   @override
   String get activeEnergy => 'Aktive Energie';
   @override
@@ -1361,6 +1891,67 @@ class TranslationsDe extends Translations
   String get signOutFailed =>
       'Das Abmelden hat nicht geklappt. Versuch es noch einmal.';
   @override
+  String get siteGroups => 'Gruppen';
+  @override
+  String get newSiteGroup => 'Neue Gruppe';
+  @override
+  String get editSiteGroup => 'Gruppe bearbeiten';
+  @override
+  String get siteGroupsHint =>
+      'Ein Zeitplan mit Gruppe wechselt nur zwischen ihren Stellen. Jede Dosis zählt, egal aus welchem Zeitplan.';
+  @override
+  String get siteGroupNoSite => 'Wähle mindestens eine Stelle.';
+  @override
+  String get siteGroupDeleteHint =>
+      'Zeitpläne mit dieser Gruppe nehmen wieder alle Stellen. Vergangene Dosen bleiben.';
+  @override
+  String get siteGroupTaken => 'Eine Gruppe mit diesem Namen gibt es schon.';
+  @override
+  String get siteRotation => 'Stellen';
+  @override
+  String get siteRotationAll => 'Alle Stellen';
+  @override
+  String get siteRotationOther => 'Andere Stellen';
+  @override
+  String get siteSuggested => 'Vorschlag';
+  @override
+  String get siteNeverUsed => 'Nie benutzt';
+  @override
+  String siteLastUse({required Object when}) => 'Zuletzt: ${when}';
+  @override
+  String get siteRename => 'Stelle umbenennen';
+  @override
+  String get siteRenameHint =>
+      'Auch vergangene Dosen bekommen den neuen Namen.';
+  @override
+  String get siteTaken => 'Eine Stelle mit diesem Namen gibt es schon.';
+  @override
+  String get siteDelete => 'Stelle löschen';
+  @override
+  String get siteDeleteHint =>
+      'Sie wird nicht mehr vorgeschlagen. Vergangene Dosen behalten sie.';
+  @override
+  String get siteBringBack => 'Zurückholen';
+  @override
+  String get sitesEarlier => 'Gelöscht, aber in vergangenen Dosen';
+  @override
+  String get sitesTwelve => 'Mit zwölf Stellen beginnen';
+  @override
+  String get sitesTwelveHint =>
+      'Wähle aus, welche du möchtest. Du kannst sie umbenennen und löschen.';
+  @override
+  String get siteUpperLeftAbdomen => 'Bauch oben links';
+  @override
+  String get siteUpperRightAbdomen => 'Bauch oben rechts';
+  @override
+  String get siteLowerLeftAbdomen => 'Bauch unten links';
+  @override
+  String get siteLowerRightAbdomen => 'Bauch unten rechts';
+  @override
+  String get siteLeftHip => 'Linke Hüfte';
+  @override
+  String get siteRightHip => 'Rechte Hüfte';
+  @override
   String get bodyFood => 'Essen';
   @override
   String get foodEmpty =>
@@ -1392,7 +1983,7 @@ class TranslationsDe extends Translations
   @override
   String goalOfDay({required Object value}) => 'Ziel ${value}';
   @override
-  String get upToGoal => 'Bis zum Ziel';
+  String get upToGoal => 'Nicht mehr als das Kalorienziel';
   @override
   String upToGoalDays({required Object within, required Object days}) =>
       '${within} von ${days} Tagen';
@@ -1425,7 +2016,7 @@ class TranslationsDe extends Translations
   String get trackedNothing => 'Kein Eintrag';
   @override
   String trackedSummary({required Object food, required Object weight}) =>
-      'Essen an ${food} Tagen, nur gewogen an ${weight}';
+      'Tage mit Essen: ${food}, nur gewogen: ${weight}';
   @override
   String get allDays => 'Alle Tage';
   @override
@@ -1466,6 +2057,12 @@ class TranslationsDe extends Translations
   @override
   String get energyEstimate => 'Schätzung aus Essen, Gewicht und Körperfett';
   @override
+  String get energyMeaning =>
+      'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.';
+  @override
+  String get energySpread =>
+      'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.';
+  @override
   String get energyMissing => 'Für eine Schätzung fehlt noch';
   @override
   String energyNeedsFood(
@@ -1477,8 +2074,9 @@ class TranslationsDe extends Translations
   String energyNeedsWeighIns(
           {required Object needed,
           required Object span,
-          required Object have}) =>
-      'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander, bisher an ${have}';
+          required Object have,
+          required Object apart}) =>
+      'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander. Bisher an ${have}, ${apart} Tage auseinander';
   @override
   String energyNeedsBodyFat({required Object days}) =>
       'Körperfett, mindestens einmal in diesen ${days} Tagen';
@@ -1852,6 +2450,78 @@ class TranslationsDe extends Translations
         other: 'Stück',
       );
   @override
+  String daysOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag Pause',
+        other: '${count} Tage Pause',
+      );
+  @override
+  String daysOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag Einnahme',
+        other: '${count} Tage Einnahme',
+      );
+  @override
+  String pastDosesExplanation({required num count, required Object date}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            '${count} Einnahme war zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+        other:
+            '${count} Einnahmen waren zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+      );
+  @override
+  String titrationSteps({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Titration, ${count} Schritt',
+        other: 'Titration, ${count} Schritte',
+      );
+  @override
+  String weeksOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Woche Pause',
+        other: '${count} Wochen Pause',
+      );
+  @override
+  String weeksOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Woche Einnahme',
+        other: '${count} Wochen Einnahme',
+      );
+  @override
+  String overdueReview({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis durchgehen',
+        other: '${count} Dosen durchgehen',
+      );
+  @override
+  String overdueLeft({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Noch ${count} Dosis',
+        other: 'Noch ${count} Dosen',
+      );
+  @override
+  String syringeUnits({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Einheit',
+        other: 'Einheiten',
+      );
+  @override
+  String dosesToAnswerLater({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Danach fragt Nikki nach ${count} Dosis.',
+        other: 'Danach fragt Nikki nach ${count} Dosen.',
+      );
+  @override
   String appLeftOut({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -1864,6 +2534,13 @@ class TranslationsDe extends Translations
         count,
         one: '${count} Tag war nicht lesbar und bleibt, wie er war',
         other: '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
+      );
+  @override
+  String siteUses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis',
+        other: '${count} Dosen',
       );
   @override
   String portions({required num count, required Object amount}) =>
@@ -1885,6 +2562,20 @@ class TranslationsDe extends Translations
         count,
         one: 'Durchschnitt aus 1 Tag mit Einträgen',
         other: 'Durchschnitt aus ${count} Tagen mit Einträgen',
+      );
+  @override
+  String averageOfValues({required num count, required Object name}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${name}, Durchschnitt aus 1 Tag mit Wert',
+        other: '${name}, Durchschnitt aus ${count} Tagen mit Wert',
+      );
+  @override
+  String valueOnDays({required num count, required Object value}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${value} an 1 Tag',
+        other: '${value} an ${count} Tagen',
       );
   @override
   String loggedDays({required num count}) =>
@@ -2207,9 +2898,9 @@ extension on TranslationsDe {
           'dosePerUnitLabel' => ({required Object unit}) => 'Dosis pro ${unit}',
           'applicationSitesDescription' =>
             'Verwalte die Stellen, zwischen denen du wechselst',
-          'placementSuggestionPerScheduleTitle' => 'Pro Zeitplan vorschlagen',
+          'placementSuggestionPerScheduleTitle' => 'Zeitpläne einzeln',
           'placementSuggestionPerScheduleDescription' =>
-            'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen.',
+            'Nächste Stelle nur anhand der Historie dieses Zeitplans vorschlagen. Bei Zeitplänen mit Gruppe zählt immer jede Dosis.',
           'mustBeBetween1And28' => 'Muss zwischen 1 und 28 liegen',
           'asNeeded' => 'Nach Bedarf',
           'scheduleFrequencyDailyDescription' =>
@@ -2335,9 +3026,6 @@ extension on TranslationsDe {
           'restoreQuestion' => 'Tagebuch ersetzen?',
           'restoreWarning' => ({required Object date}) =>
               'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.',
-          'signIn' => 'Anmelden',
-          'signInAgain' => 'Wieder anmelden',
-          'signOut' => 'Abmelden',
           'sourceCommunityModel' => ({required Object name}) =>
               'Community-Modell, ${name}',
           'sourceGuideline' => ({required Object name}) => 'Leitlinie, ${name}',
@@ -2438,6 +3126,81 @@ extension on TranslationsDe {
           'compoundGlipizide' => 'Glipizid',
           'compoundGliclazide' => 'Gliclazid',
           'compoundGlibenclamide' => 'Glibenclamid',
+          'addBlock' => 'Block hinzufügen',
+          'addPastDoses' => 'Als genommen eintragen',
+          'addStep' => 'Schritt hinzufügen',
+          'amountIsInSteps' => 'Die Mengen stehen in den Schritten.',
+          'blockNumber' => ({required Object number}) => 'Block ${number}',
+          'blocksClash' =>
+            'Zwei Blöcke haben denselben Tag und dieselbe Uhrzeit.',
+          'breaks' => 'Mit Pausen',
+          'breaksDescription' =>
+            'Erst Wochen mit Einnahme, dann Wochen Pause, ab dem Startdatum gezählt',
+          'bringBackSchedule' => 'Zurückholen',
+          'bringBackScheduleDescription' =>
+            'Der Zeitplan kommt pausiert zurück.',
+          'comingDoses' => 'Nächste Einnahmen',
+          'daysOff' => 'Tage Pause',
+          'daysOn' => 'Tage mit Einnahme',
+          'draw' => 'Aufziehen',
+          'drawAmount' => ({required Object draw}) => '${draw} aufziehen',
+          'drawHint' =>
+            'Zum Beispiel 50 Einheiten. Nikki zeigt es so, wie du es eintippst.',
+          'emptyMeansAmount' => ({required Object amount}) =>
+              'Leer heißt ${amount}',
+          'endDate' => 'Enddatum',
+          'endDateOpen' => 'Offen',
+          'endDatePassed' => ({required Object date}) =>
+              'Enddatum war am ${date}',
+          'endSchedule' => 'Beenden',
+          'endScheduleDescription' =>
+            'Keine Einnahmen und Erinnerungen mehr. Du kannst den Zeitplan später zurückholen.',
+          'endedOn' => ({required Object date}) => 'Beendet am ${date}',
+          'endsOn' => ({required Object date}) => 'Bis ${date}',
+          'firstStepInWeekOne' => 'Der erste Schritt beginnt in Woche 1.',
+          'fromWeek' => ({required Object week}) => 'Ab Woche ${week}',
+          'noComingDoses' => 'Keine Einnahme steht an.',
+          'noPastDoses' => 'Nein',
+          'pastDosesQuestion' => 'Vergangene Einnahmen eintragen?',
+          'pauseSchedule' => 'Pausieren',
+          'pauseScheduleDescription' =>
+            'Keine Einnahmen und Erinnerungen, bis du fortsetzt.',
+          'pausedSince' => ({required Object date}) => 'Pausiert seit ${date}',
+          'phaseStarts' => ({required Object date, required Object phase}) =>
+              'Ab ${date}: ${phase}',
+          'realignSchedule' => 'Neu ausrichten',
+          'realignScheduleDescription' =>
+            'Wähle den Tag, ab dem der Zeitplan zählt. Vergangene Tage bleiben, wie sie waren.',
+          'reason' => 'Grund',
+          'reminderOnly' => 'Nur erinnern',
+          'reminderOnlyDescription' => 'Ohne Mengen und Vorrat',
+          'resumeSchedule' => 'Fortsetzen',
+          'resumeScheduleDescription' =>
+            'Einnahmen und Erinnerungen gehen ab heute weiter.',
+          'scheduleChanged' => 'Zeitplan geändert',
+          'scheduleChanges' => 'Änderungen',
+          'scheduleFrequencyBlocks' => 'Wochentag-Blöcke',
+          'scheduleFrequencyBlocksDescription' =>
+            'Wochentage mit eigenen Zeiten und Mengen',
+          'scheduleFrequencyCycle' => 'Zyklus',
+          'scheduleFrequencyCycleDescription' =>
+            'Tage mit Einnahme, dann Tage Pause',
+          'scheduleFrequencyTitration' => 'Titration',
+          'scheduleFrequencyTitrationDescription' =>
+            'Eine Menge, die sich über die Wochen ändert',
+          'scheduleResumed' => 'Fortgesetzt',
+          'startWeek' => 'Ab Woche',
+          'startWeekTaken' => 'In dieser Woche beginnt schon ein Schritt.',
+          'steps' => 'Schritte',
+          'symptoms' => 'Symptome',
+          'timeTaken' => 'Diese Uhrzeit steht schon in der Liste.',
+          'unitWeeks' => 'Wochen',
+          'weeksOff' => 'Wochen Pause',
+          'weeksOn' => 'Wochen mit Einnahme',
+          'endDateBeforeStart' => 'Vor dem Startdatum',
+          'nextDose' => ({required Object dose}) => 'Nächste Einnahme: ${dose}',
+          'schedulePaused' => 'Pausiert',
+          'scheduleEnded' => 'Beendet',
           'nav_body' => 'Körper',
           'bodyOverview' => 'Übersicht',
           'bodyTape' => 'Maßband',
@@ -2471,6 +3234,9 @@ extension on TranslationsDe {
           'bodyTrendMode' => 'Trend',
           'bodyRange4w' => '4 W',
           'bodyRange12w' => '12 W',
+          _ => null,
+        } ??
+        switch (path) {
           'bodyRange6m' => '6 M',
           'bodyRange1y' => '1 J',
           'bodyGoalWeight' => 'Zielgewicht',
@@ -2544,9 +3310,6 @@ extension on TranslationsDe {
               '${weeks} Wo · ${start} – ${end}',
           'bodyWeekTick' => ({required Object week}) => 'Wo ${week}',
           'bodyMilestones' => 'Meilensteine',
-          _ => null,
-        } ??
-        switch (path) {
           'bodyMilestoneReached' => ({required Object date}) =>
               'Erreicht am ${date}',
           'bodyMilestoneRemaining' => ({required Object remaining}) =>
@@ -2594,13 +3357,232 @@ extension on TranslationsDe {
           'bodyColumnValue' => 'Wert',
           'bodyColumnUnit' => 'Einheit',
           'bodyColumnSource' => 'Quelle',
+          'skipDose' => 'Auslassen',
+          'skipDoseOf' => ({required Object name}) => '${name} auslassen',
+          'skipDoseQuestion' => ({required Object name}) =>
+              '${name} auslassen?',
+          'reasonOptional' => 'Grund (optional)',
+          'doseSkipped' => 'Ausgelassen',
+          'doseMissed' => 'Verpasst',
+          'doseOpen' => 'Offen',
+          'dosePlanned' => 'Geplant',
+          'overdue' => 'Überfällig',
+          'overdueDoses' => 'Überfällige Dosen',
+          'overdueReviewHint' =>
+            'Eine nach der anderen: genommen, ausgelassen oder verpasst',
+          'overdueNone' => 'Nichts ist überfällig.',
+          'overdueLaterLeft' =>
+            'Was du aufgeschoben hast, wartet auf der Startseite.',
+          'plannedFor' => ({required Object date}) => 'Geplant für ${date}',
+          'decideLater' => 'Später entscheiden',
+          'takenOn' => 'Genommen am',
+          'fillsPlannedDose' => 'Das ist die geplante Dosis',
+          'extraDoseCounts' => 'Zählt für die Regelmäßigkeit',
+          'extraDoseCountsHint' => 'Sie füllt keine geplante Dosis.',
+          'today' => 'heute',
+          'takenAfterAllHint' =>
+            'Wenn du sie doch genommen hast, trag sie hier ein.',
+          'adherence' => 'Regelmäßigkeit',
+          'lastDays' => ({required Object count}) => 'Letzte ${count} Tage',
+          'sinceStart' => 'Seit Beginn',
+          'noPastDosesYet' => 'Noch keine vergangenen Dosen',
+          'extraDose' => 'Zusätzliche Dosis',
+          'enteredFor' => ({required Object date}) => 'Genommen am ${date}',
+          'doseHistory' => 'Verlauf',
+          'doseCalendar' => 'Kalender',
+          'enterDose' => 'Dosis eintragen',
+          'enterExtraDose' => 'Zusätzliche Dosis eintragen',
+          'currentStep' => 'aktuell',
+          'whatIsLeft' => 'Was noch da ist',
+          'calendarMonth' => 'Monat',
+          'calendarList' => 'Liste',
+          'schedule' => 'Zeitplan',
+          'allSchedules' => 'Alle Zeitpläne',
+          'previousMonth' => 'Voriger Monat',
+          'nextMonth' => 'Nächster Monat',
+          'noDoses' => 'Keine Dosen',
+          'thisWeek' => 'Diese Woche',
+          'weekStart' => 'Wochenbeginn',
+          'weekStartByLanguage' => 'Wie in deiner Sprache üblich',
+          'ruleBefore' => ({required Object rule}) => 'Vorher: ${rule}',
+          'fromDate' => ({required Object date}) => 'Ab ${date}',
+          'endDateDropped' => ({required Object date}) =>
+              'Das Enddatum ${date} entfällt.',
+          'ownAmountsKeepUnit' =>
+            'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.',
+          'syringeNone' => 'Nicht gewählt',
+          'vial' => 'Vial',
+          'vialHint' => 'Gebrauchsfertig oder noch Pulver',
+          'newVial' => 'Neues Vial',
+          'vialReady' => 'Gebrauchsfertig',
+          'vialPowder' => 'Pulver',
+          'vialByTotal' => 'Gesamtmenge',
+          'vialByStrength' => 'Stärke',
+          'vialAmount' => 'Menge im ganzen Vial',
+          'vialVolume' => 'Flüssigkeit im ganzen Vial',
+          'vialStrength' => 'Stärke',
+          'vialCount' => 'Wie viele davon',
+          'vialReserveSwitch' => 'In Reserve behalten',
+          'vialReserveHint' => 'Nikki schlägt es beim Eintragen nicht vor.',
+          'blend' => 'Mischung',
+          'blendHint' => 'Zwei bis fünf Wirkstoffe in einem Vial',
+          'blendParts' => 'Wirkstoffe im Vial',
+          'blendTotalAmount' => 'Zusammen',
+          'stageInUse' => 'In Gebrauch',
+          'stageReserve' => 'In Reserve',
+          'stageEmpty' => 'Leer',
+          'stageDiscarded' => 'Entsorgt',
+          'stagePowder' => 'Pulver',
+          'mixingLiquid' => 'Mischflüssigkeit',
+          'mixingLiquids' => 'Mischflüssigkeiten',
+          'mixingLiquidHint' => 'Zum Beispiel eine Flasche BAC-Wasser',
+          'bottleVolume' => 'Flüssigkeit in der vollen Flasche',
+          'bottle' => 'Flasche',
+          'bottleNone' => 'Keine Flasche',
+          'bottleUsed' => 'Für Vials verwendet',
+          'brand' => 'Marke',
+          'lotNumber' => 'Chargennummer',
+          'pharmacy' => 'Apotheke',
+          'mixedOn' => 'Gemischt am',
+          'openedOn' => 'Angebrochen am',
+          'expiresOn' => 'Verfällt am',
+          'discardOn' => 'Entsorgen am',
+          'clearDate' => 'Datum entfernen',
+          'vialDetails' => 'Angaben',
+          'editDetails' => 'Angaben ändern',
+          'left' => 'Übrig',
+          'leftOf' => ({required Object left}) => '${left} übrig',
+          'leftOfTotal' => ({required Object total}) => 'von ${total}',
+          'mixVial' => 'Mischen',
+          'mixingLiquidAdded' => 'Zugegebene Flüssigkeit',
+          'anotherBottle' => 'Auch aus einer anderen Flasche',
+          'removeBottle' => 'Diese Flüssigkeit entfernen',
+          'mixedResult' => 'Danach im Vial',
+          'addLiquid' => 'Flüssigkeit zugeben',
+          'addLiquidHint' => 'Das Vial wird schwächer, du ziehst mehr auf.',
+          'changeLiquid' => 'Flüssigkeit ändern',
+          'liquidExplanation' =>
+            'Fülle eins aus. Nikki rechnet die anderen zwei aus.',
+          'liquidAdded' => 'Zugegeben',
+          'before' => 'Vorher',
+          'after' => 'Nachher',
+          'strengthChanges' => 'Was sich ändert',
+          'amountStays' => 'Übrig im Vial',
+          'checkYourself' => 'Prüf das selbst',
+          'checkYourselfHint' => ({required Object draw}) =>
+              'Die Aufziehmenge hast du eingetippt: ${draw}',
+          'strengthChangeNotice' => ({required Object name}) =>
+              'Das ändert auch die Stärke von ${name} jetzt.',
+          'applyChange' => 'Trotzdem speichern',
+          'doseQuestions' => 'Was stimmt?',
+          'doseQuestion' => (
+                  {required Object date,
+                  required Object typed,
+                  required Object real}) =>
+              '${date}: eingetragen mit ${typed}, das Vial hatte aber ${real}.',
+          'keepDrawnAnswer' => ({required Object draw, required Object dose}) =>
+              '${draw} aufgezogen, das waren ${dose}',
+          'keepDoseAnswer' => ({required Object dose, required Object draw}) =>
+              '${dose} genommen, das waren ${draw}',
+          'doseHasQuestion' => 'Welche Stärke war es?',
+          'doseHasQuestionHint' =>
+            'Das Vial hatte da eine andere Stärke. Beantworte es auf der Seite des Vials.',
+          'adjustVial' => 'Rest anpassen',
+          'adjustVialHint' => 'Etwas ging daneben, oder du hast nachgemessen',
+          'leftInVialNow' => 'Jetzt übrig im Vial',
+          'adjustmentReason' => 'Grund',
+          'reasonSpilled' => 'Verschüttet',
+          'reasonCounted' => 'Nachgemessen',
+          'reasonOther' => 'Anderes',
+          'reasonEdited' => 'Geändert',
+          'reasonImport' => 'Import',
+          'deleteAdjustment' => 'Diese Anpassung löschen?',
+          'deleteLiquid' => 'Diese Flüssigkeit löschen?',
+          'putInReserve' => 'In Reserve legen',
+          'putInUse' => 'Dieses Vial verwenden',
+          'discardVial' => 'Als entsorgt markieren',
+          'discardVialHint' => 'Der Verlauf bleibt.',
+          'vialFilled' => 'Am Anfang',
+          'correctStart' => 'Anfang berichtigen',
+          'unitWouldChange' =>
+            'Mit einer anderen Einheit würden frühere Mengen zu anderen',
+          'vialMixed' => 'Gemischt',
+          'historyWaste' => ({required Object amount}) =>
+              'mit ${amount} Verlust',
+          'historyAdjustment' => 'Angepasst',
+          'historyLiquid' => 'Flüssigkeit zugegeben',
+          'historyLeft' => ({required Object left}) => 'danach ${left}',
+          'historyNewStrength' => ({required Object strength}) =>
+              'neue Stärke ${strength}',
+          'moreHistory' => ({required Object count}) =>
+              'Alle zeigen (${count})',
+          'undated' => 'Ohne Datum',
+          'drawTitle' => 'Aufziehen',
+          'drawPair' => ({required Object units, required Object volume}) =>
+              '${units} (${volume})',
+          'drawOnSyringe' => ({required Object draw, required Object size}) =>
+              '${draw} auf einer Spritze mit ${size}',
+          'inThisDraw' => 'Darin enthalten',
+          'takeRestFrom' => 'Den Rest aus einem anderen Vial nehmen',
+          'onlyOneVial' => 'Nur aus einem Vial',
+          'firstVial' => ({required Object name}) => '1. ${name}',
+          'secondVial' => ({required Object name}) => '2. ${name}',
+          'splitVials' => 'Aus zwei Vials genommen',
+          'deletedVial' => 'Gelöschtes Vial',
+          'splitTooSmall' => 'Kleiner als das, was aus dem anderen Vial kam',
+          'strengthWrongTitle' => 'Was ist mit der Stärke?',
+          'strengthWrongFromStart' => 'Sie war von Anfang an falsch',
+          'strengthWrongFromStartHint' =>
+            'Die Flüssigkeit bleibt, die Menge wird neu ausgerechnet.',
+          'strengthLiquidAdded' => 'Ich habe Flüssigkeit zugegeben',
+          'strengthLiquidAddedHint' =>
+            'Die Menge bleibt, das Vial wird schwächer.',
+          'strengthInEntries' =>
+            'In dieses Vial kam Flüssigkeit. Berichtige Volumen und Stärke in den Einträgen auf seiner Seite.',
+          'mixingCalculator' => 'Mischrechner',
+          'calculatorNewVial' => 'Neues Vial',
+          'calculatorInUse' => 'Vial in Gebrauch',
+          'calculatorChooseVial' => 'Vial wählen',
+          'calculatorDose' => 'Dosis',
+          'calculatorNoVials' => 'Kein Vial ist in Gebrauch.',
+          'calculatorArithmetic' =>
+            'Nikki rechnet mit dem, was du eingibst, und schlägt nichts vor.',
+          'problemNotMixed' => 'Noch keine Flüssigkeit',
+          'problemNoStrength' => 'Die Stärke fehlt',
+          'problemNoDose' => 'Die Menge fehlt',
+          'problemEmptyWhenLiquidCame' =>
+            'Das Vial war leer, als die Flüssigkeit hineinkam',
+          'problemEmpty' => 'Im Vial ist nichts mehr',
+          'problemNotPositive' => 'Gib eine Zahl über 0 ein',
+          'problemTakesLiquidAway' =>
+            'Das nimmt Flüssigkeit weg. Fehlt etwas, passe den Rest an. War die Stärke von Anfang an falsch, berichtige sie dort.',
+          'problemBeforeMixing' => 'Das liegt nicht nach dem Mischen',
+          'problemBottleTooEmpty' => 'So viel ist nicht in der Flasche',
+          'problemVialTooEmpty' => 'So viel ist nicht im Vial',
+          'problemMoreThanItHeld' => 'Mehr, als je im Vial war',
+          'problemSyringeTooSmall' => 'Passt nicht in diese Spritze',
+          'problemDifferentUnits' =>
+            'Die Wirkstoffe haben verschiedene Einheiten',
+          'problemDosesToAnswer' =>
+            'Beantworte zuerst die Fragen zu früheren Dosen',
+          'deleteVialQuestion' => ({required Object name}) =>
+              '${name} löschen?',
+          'deleteMixedVialHint' =>
+            'Die Flüssigkeit kommt zurück in ihre Flasche. Hast du das Vial benutzt, markiere es lieber als entsorgt: Dann bleibt sein Verlauf.',
+          'time' => 'Zeit',
+          'syringeSize' => 'Spritze',
+          'volumeAfterwards' => 'Danach im Vial',
+          'strengthAfterwards' => 'Stärke danach',
+          'compoundOptional' => 'Wirkstoff (optional)',
+          'signIn' => 'Anmelden',
+          'signInAgain' => 'Wieder anmelden',
+          'signOut' => 'Abmelden',
           'energyEaten' => 'Gegessene Energie',
           'energyGoal' => 'Kalorienziel',
           'carbs' => 'Kohlenhydrate',
           'protein' => 'Eiweiß',
           'fat' => 'Fett',
           'water' => 'Wasser',
-          'steps' => 'Schritte',
           'activeEnergy' => 'Aktive Energie',
           'meals' => 'Mahlzeiten',
           'meal' => 'Mahlzeit',
@@ -2661,6 +3643,38 @@ extension on TranslationsDe {
           'deleteAppData' => 'Daten löschen',
           'signOutFailed' =>
             'Das Abmelden hat nicht geklappt. Versuch es noch einmal.',
+          'siteGroups' => 'Gruppen',
+          'newSiteGroup' => 'Neue Gruppe',
+          'editSiteGroup' => 'Gruppe bearbeiten',
+          'siteGroupsHint' =>
+            'Ein Zeitplan mit Gruppe wechselt nur zwischen ihren Stellen. Jede Dosis zählt, egal aus welchem Zeitplan.',
+          'siteGroupNoSite' => 'Wähle mindestens eine Stelle.',
+          'siteGroupDeleteHint' =>
+            'Zeitpläne mit dieser Gruppe nehmen wieder alle Stellen. Vergangene Dosen bleiben.',
+          'siteGroupTaken' => 'Eine Gruppe mit diesem Namen gibt es schon.',
+          'siteRotation' => 'Stellen',
+          'siteRotationAll' => 'Alle Stellen',
+          'siteRotationOther' => 'Andere Stellen',
+          'siteSuggested' => 'Vorschlag',
+          'siteNeverUsed' => 'Nie benutzt',
+          'siteLastUse' => ({required Object when}) => 'Zuletzt: ${when}',
+          'siteRename' => 'Stelle umbenennen',
+          'siteRenameHint' => 'Auch vergangene Dosen bekommen den neuen Namen.',
+          'siteTaken' => 'Eine Stelle mit diesem Namen gibt es schon.',
+          'siteDelete' => 'Stelle löschen',
+          'siteDeleteHint' =>
+            'Sie wird nicht mehr vorgeschlagen. Vergangene Dosen behalten sie.',
+          'siteBringBack' => 'Zurückholen',
+          'sitesEarlier' => 'Gelöscht, aber in vergangenen Dosen',
+          'sitesTwelve' => 'Mit zwölf Stellen beginnen',
+          'sitesTwelveHint' =>
+            'Wähle aus, welche du möchtest. Du kannst sie umbenennen und löschen.',
+          'siteUpperLeftAbdomen' => 'Bauch oben links',
+          'siteUpperRightAbdomen' => 'Bauch oben rechts',
+          'siteLowerLeftAbdomen' => 'Bauch unten links',
+          'siteLowerRightAbdomen' => 'Bauch unten rechts',
+          'siteLeftHip' => 'Linke Hüfte',
+          'siteRightHip' => 'Rechte Hüfte',
           'bodyFood' => 'Essen',
           'foodEmpty' =>
             'Noch kein Essen. Es kommt mit YAZIO in den Einstellungen oder aus dessen exportierten Dateien.',
@@ -2677,7 +3691,7 @@ extension on TranslationsDe {
           'unnamedFood' => 'Ohne Namen',
           'soFarToday' => 'Heute bisher',
           'goalOfDay' => ({required Object value}) => 'Ziel ${value}',
-          'upToGoal' => 'Bis zum Ziel',
+          'upToGoal' => 'Nicht mehr als das Kalorienziel',
           'upToGoalDays' => ({required Object within, required Object days}) =>
               '${within} von ${days} Tagen',
           'foodWeeks' => 'Wochen',
@@ -2696,7 +3710,7 @@ extension on TranslationsDe {
           'trackedNothing' => 'Kein Eintrag',
           'trackedSummary' => (
                   {required Object food, required Object weight}) =>
-              'Essen an ${food} Tagen, nur gewogen an ${weight}',
+              'Tage mit Essen: ${food}, nur gewogen: ${weight}',
           'allDays' => 'Alle Tage',
           'dayTitle' => 'Tag',
           'earlierDay' => 'Früherer Tag',
@@ -2717,6 +3731,10 @@ extension on TranslationsDe {
           'energyResting' => 'Ruheenergie',
           'perDay' => ({required Object value}) => '${value} am Tag',
           'energyEstimate' => 'Schätzung aus Essen, Gewicht und Körperfett',
+          'energyMeaning' =>
+            'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.',
+          'energySpread' =>
+            'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.',
           'energyMissing' => 'Für eine Schätzung fehlt noch',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -2726,8 +3744,9 @@ extension on TranslationsDe {
           'energyNeedsWeighIns' => (
                   {required Object needed,
                   required Object span,
-                  required Object have}) =>
-              'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander, bisher an ${have}',
+                  required Object have,
+                  required Object apart}) =>
+              'Wiegungen an ${needed} Tagen, die erste und letzte ${span} Tage auseinander. Bisher an ${have}, ${apart} Tage auseinander',
           'energyNeedsBodyFat' => ({required Object days}) =>
               'Körperfett, mindestens einmal in diesen ${days} Tagen',
           'energyContradiction' =>
@@ -3013,6 +4032,69 @@ extension on TranslationsDe {
                 one: 'Stück',
                 other: 'Stück',
               ),
+          'daysOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag Pause',
+                other: '${count} Tage Pause',
+              ),
+          'daysOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag Einnahme',
+                other: '${count} Tage Einnahme',
+              ),
+          'pastDosesExplanation' => (
+                  {required num count, required Object date}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    '${count} Einnahme war zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+                other:
+                    '${count} Einnahmen waren zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+              ),
+          'titrationSteps' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Titration, ${count} Schritt',
+                other: 'Titration, ${count} Schritte',
+              ),
+          'weeksOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Woche Pause',
+                other: '${count} Wochen Pause',
+              ),
+          'weeksOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Woche Einnahme',
+                other: '${count} Wochen Einnahme',
+              ),
+          'overdueReview' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis durchgehen',
+                other: '${count} Dosen durchgehen',
+              ),
+          'overdueLeft' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Noch ${count} Dosis',
+                other: 'Noch ${count} Dosen',
+              ),
+          'syringeUnits' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Einheit',
+                other: 'Einheiten',
+              ),
+          'dosesToAnswerLater' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Danach fragt Nikki nach ${count} Dosis.',
+                other: 'Danach fragt Nikki nach ${count} Dosen.',
+              ),
           'appLeftOut' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -3027,6 +4109,15 @@ extension on TranslationsDe {
                 other:
                     '${count} Tage waren nicht lesbar und bleiben, wie sie waren',
               ),
+          'siteUses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis',
+                other: '${count} Dosen',
+              ),
+          _ => null,
+        } ??
+        switch (path) {
           'portions' => ({required num count, required Object amount}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -3044,6 +4135,18 @@ extension on TranslationsDe {
                 count,
                 one: 'Durchschnitt aus 1 Tag mit Einträgen',
                 other: 'Durchschnitt aus ${count} Tagen mit Einträgen',
+              ),
+          'averageOfValues' => ({required num count, required Object name}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${name}, Durchschnitt aus 1 Tag mit Wert',
+                other: '${name}, Durchschnitt aus ${count} Tagen mit Wert',
+              ),
+          'valueOnDays' => ({required num count, required Object value}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${value} an 1 Tag',
+                other: '${value} an ${count} Tagen',
               ),
           'loggedDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

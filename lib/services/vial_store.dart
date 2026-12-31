@@ -1,0 +1,401 @@
+import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
+import 'package:mona/controllers/draws.dart';
+import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_contents.dart';
+import 'package:mona/data/model/vial_history.dart';
+import 'package:mona/services/db/owners.dart';
+import 'package:mona/util/fractions.dart';
+import 'package:mona/util/ids.dart';
+import 'package:rational/rational.dart';
+import 'package:sqflite/sqlite_api.dart';
+
+/// @agent claude-opus-5-6
+class _Refused implements Exception {
+  final VialProblem problem;
+
+  const _Refused(this.problem);
+}
+
+/// @agent claude-opus-5-6
+class VialStore {
+  final Database _db;
+
+  const VialStore(this._db);
+
+  Future<List<Vial>> vials() async => [
+        for (final row in await _db.query('nikki_vials',
+            where: visibleRows('nikki_vials'), orderBy: 'id'))
+          Vial.fromMap(row),
+      ];
+
+  Future<List<MixingLiquid>> bottles() async => [
+        for (final row in await _db.query('nikki_mixing_liquids',
+            where: visibleRows('nikki_mixing_liquids'), orderBy: 'id'))
+          MixingLiquid.fromMap(row),
+      ];
+
+  Future<Rational> leftIn(MixingLiquid bottle) => _leftIn(_db, bottle);
+
+  Future<VialHistory?> history(int supplyItemId) => _history(_db, supplyItemId);
+
+  Future<List<IntakeSupply>> vialsOfDose(int intakeId) async => [
+        for (final row in await _db.query('nikki_intake_supplies',
+            where: 'intakeId = ?', whereArgs: [intakeId], orderBy: 'id'))
+          IntakeSupply.fromMap(row),
+      ];
+
+  Future<List<IntakeSupply>> partsOfDeletedVials() async => [
+        for (final row in await _db.query('nikki_intake_supplies',
+            where: 'supplyItemId IS NULL AND id != intakeId'))
+          IntakeSupply.fromMap(row),
+      ];
+
+  Future<void> saveBottle(MixingLiquid bottle) =>
+      _save(_db, 'nikki_mixing_liquids', bottle.toMap());
+
+  Future<void> deleteBottle(int id) =>
+      _db.delete('nikki_mixing_liquids', where: 'id = ?', whereArgs: [id]);
+
+  Future<void> saveVial(Vial vial) => _save(_db, 'nikki_vials', vial.toMap());
+
+  Future<void> deletePowder(int id) => _db.delete('nikki_vials',
+      where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
+
+  Future<VialProblem?> addVials(Vial vial, {int count = 1}) => _unlessRefused(
+        (txn) async {
+          final strength = vial.startStrength;
+          for (var i = 0; i < count; i++) {
+            final id = randomId();
+            final powder = Vial.fromMap({...vial.toMap(), 'id': id});
+            if (vial.stage == VialStage.powder) {
+              if (strength != null) {
+                throw const _Refused(VialProblem.noDose);
+              }
+              _checkAmount(powder);
+              await txn.insert('nikki_vials', powder.toMap());
+            } else {
+              if (strength == null || strength <= Rational.zero) {
+                throw const _Refused(VialProblem.noStrength);
+              }
+              await _fill(txn, powder, strength,
+                  stage: vial.stage, mixedOn: vial.mixedOn);
+            }
+          }
+        },
+      );
+
+  Future<VialProblem?> mix(
+    Vial powder,
+    List<VialLiquid> liquids, {
+    required DateTime mixedOn,
+  }) =>
+      _unlessRefused((txn) async {
+        if (powder.stage != VialStage.powder || powder.supplyItemId != null) {
+          throw ArgumentError.value(powder.stage, 'powder');
+        }
+        final mixed = liquids.fold(
+          VialContents.powder(powder.amount ?? Decimal.zero),
+          (contents, liquid) => contents.withLiquid(liquid.volume),
+        );
+        if (mixed.strength.value == null) {
+          throw _Refused(mixed.strength.problem!);
+        }
+        await _fill(txn, powder, mixed.strength.value!,
+            stage: VialStage.inUse, mixedOn: mixedOn, isMixed: true);
+        for (final liquid in liquids) {
+          await txn.insert('nikki_vial_liquids', {
+            ...liquid.toMap(),
+            'vialId': powder.id,
+            'time': mixedOn.toUtc().toIso8601String(),
+          });
+        }
+        await _checkBottles(txn, liquids);
+      });
+
+  Future<VialProblem?> addLiquid(VialLiquid liquid) =>
+      _changeLiquids(liquid.vialId, (before) {
+        if (before.now.amount.round(scale: 12) <= Decimal.zero) {
+          throw const _Refused(VialProblem.empty);
+        }
+        if (before.isAtMixing(liquid)) {
+          throw const _Refused(VialProblem.beforeMixing);
+        }
+        return [...before.liquids, liquid];
+      });
+
+  Future<VialProblem?> changeLiquid(VialLiquid liquid) =>
+      _changeLiquids(liquid.vialId, (before) {
+        final previous = before.liquids.firstWhere((it) => it.id == liquid.id);
+        if (before.isAtMixing(previous) != before.isAtMixing(liquid)) {
+          throw const _Refused(VialProblem.beforeMixing);
+        }
+        return [
+          for (final it in before.liquids)
+            if (it.id == liquid.id) liquid else it,
+        ];
+      });
+
+  Future<VialProblem?> deleteLiquid(VialLiquid liquid) =>
+      _changeLiquids(liquid.vialId, (before) {
+        if (before.isAtMixing(liquid)) {
+          throw const _Refused(VialProblem.notMixed);
+        }
+        return [
+          for (final it in before.liquids)
+            if (it.id != liquid.id) it,
+        ];
+      });
+
+  Future<VialProblem?> adjust(
+    int supplyItemId, {
+    required Decimal left,
+    required AdjustmentReason reason,
+    DateTime? time,
+  }) =>
+      _changeStock(supplyItemId, (txn, before) async {
+        if (left < Decimal.zero) throw const _Refused(VialProblem.notPositive);
+        if (left > before.item.totalDose) {
+          throw const _Refused(VialProblem.moreThanItHeld);
+        }
+        if (left == before.left) return;
+        await txn.insert(
+          'nikki_supply_adjustments',
+          SupplyAdjustment(
+            id: randomId(),
+            supplyItemId: supplyItemId,
+            change: left - before.left,
+            reason: reason.name,
+            dateTime: time ?? clock.now(),
+          ).toMap(),
+        );
+      });
+
+  Future<VialProblem?> deleteAdjustment(SupplyAdjustment adjustment) =>
+      _changeStock(
+        adjustment.supplyItemId,
+        (txn, _) => txn.delete('nikki_supply_adjustments',
+            where: 'id = ?', whereArgs: [adjustment.id]),
+      );
+
+  Future<VialProblem?> correctStart(
+    int supplyItemId, {
+    required Decimal totalDose,
+    required Rational strength,
+  }) =>
+      _changeStock(supplyItemId, (txn, before) async {
+        if (totalDose <= Decimal.zero || strength <= Rational.zero) {
+          throw const _Refused(VialProblem.notPositive);
+        }
+        final after =
+            before.withStart(totalDose: totalDose, strength: strength);
+        await _save(txn, 'nikki_vials', after.vial!.toMap());
+        await txn.update(
+          'supply_items',
+          {
+            'totalDose': '$totalDose',
+            'dosePerUnit': '${after.item.dosePerUnit}',
+          },
+          where: 'id = ?',
+          whereArgs: [supplyItemId],
+        );
+        for (final adjustment in after.adjustments) {
+          if (!before.adjustments.contains(adjustment)) {
+            await txn.insert('nikki_supply_adjustments', adjustment.toMap());
+          }
+        }
+      });
+
+  Future<VialProblem?> keepDrawnVolume(int supplyItemId, VialStep step) =>
+      _answer(supplyItemId, step, step.doseOfDrawnVolume);
+
+  Future<VialProblem?> keepDose(int supplyItemId, VialStep step) =>
+      _answer(supplyItemId, step, step.dose?.amount);
+
+  Future<VialProblem?> _answer(
+          int supplyItemId, VialStep step, Decimal? amount) =>
+      _changeStock(supplyItemId, (txn, before) async {
+        final asked = before.dosesWithOtherStrength
+            .where((it) => it.dose!.id == step.dose?.id)
+            .firstOrNull;
+        if (asked == null ||
+            amount == null ||
+            asked.dose!.amount != step.dose!.amount ||
+            asked.dose!.strength != step.dose!.strength ||
+            asked.after.strength.value != step.after.strength.value) {
+          throw StateError('the dose has changed since it was shown');
+        }
+        final dose = asked.dose!;
+        await txn.update(
+          'nikki_intake_supplies',
+          {
+            'amount': '$amount',
+            'strength': '${asked.after.strength.value!.stored}',
+          },
+          where: 'id = ?',
+          whereArgs: [dose.id],
+        );
+        final intake = (await txn.query('medication_intakes',
+                columns: ['takenDose'],
+                where: 'id = ?',
+                whereArgs: [dose.intakeId]))
+            .single;
+        final taken = Decimal.parse(intake['takenDose'] as String);
+        await txn.update(
+          'medication_intakes',
+          {'takenDose': '${taken + amount - dose.amount}'},
+          where: 'id = ?',
+          whereArgs: [dose.intakeId],
+        );
+      });
+
+  Future<VialProblem?> _changeLiquids(
+    int vialId,
+    List<VialLiquid> Function(VialHistory before) change,
+  ) =>
+      _changeStock(vialId, (txn, before) async {
+        final liquids = change(before);
+        if (liquids.any((liquid) => liquid.volume <= Rational.zero)) {
+          throw const _Refused(VialProblem.notPositive);
+        }
+        final after = before.withLiquids(liquids);
+        if (after.keepsStrengths &&
+            !before.keepsStrengths &&
+            after.drawn != before.drawn) {
+          throw const _Refused(VialProblem.dosesToAnswer);
+        }
+        await _save(txn, 'nikki_vials', after.vial!.toMap());
+        await txn.update(
+          'supply_items',
+          {'dosePerUnit': '${after.item.dosePerUnit}'},
+          where: 'id = ?',
+          whereArgs: [vialId],
+        );
+        for (final liquid in before.liquids) {
+          if (!liquids.contains(liquid)) {
+            await txn.delete('nikki_vial_liquids',
+                where: 'id = ?', whereArgs: [liquid.id]);
+          }
+        }
+        for (final liquid in liquids) {
+          if (!before.liquids.contains(liquid)) {
+            await txn.insert('nikki_vial_liquids', liquid.toMap());
+          }
+        }
+        await _checkBottles(txn, liquids);
+      });
+
+  Future<VialProblem?> _changeStock(
+    int supplyItemId,
+    Future<void> Function(Transaction txn, VialHistory before) change,
+  ) =>
+      _unlessRefused((txn) async {
+        await recordUnexplainedStock(txn, {supplyItemId});
+        await recordIntakeSupplies(txn, {supplyItemId});
+        final before = await _history(txn, supplyItemId);
+        if (before == null) throw const _Refused(VialProblem.notMixed);
+        await change(txn, before);
+        final after = (await _history(txn, supplyItemId))!;
+        if (after.now.strength.problem case final problem?) {
+          throw _Refused(problem);
+        }
+        if (after.left < Decimal.zero && after.left < before.left) {
+          throw const _Refused(VialProblem.vialTooEmpty);
+        }
+        await settleStock(txn, {supplyItemId});
+      });
+
+  Future<VialProblem?> _unlessRefused(
+      Future<void> Function(Transaction txn) change) async {
+    try {
+      await _db.transaction(change);
+      return null;
+    } on _Refused catch (refused) {
+      return refused.problem;
+    }
+  }
+
+  Future<VialHistory?> _history(DatabaseExecutor db, int id) async =>
+      (await readVialHistories(db, {id}))[id];
+
+  Future<Rational> _leftIn(DatabaseExecutor db, MixingLiquid bottle) async => [
+        for (final row in await db.query('nikki_vial_liquids',
+            where: 'bottleId = ?', whereArgs: [bottle.id]))
+          VialLiquid.fromMap(row),
+      ].fold<Rational>(
+          bottle.volume.toRational(), (left, liquid) => left - liquid.volume);
+
+  Future<void> _checkBottles(Transaction txn, List<VialLiquid> liquids) async {
+    for (final id in {for (final liquid in liquids) liquid.bottleId}) {
+      if (id == null) continue;
+      final row = (await txn
+              .query('nikki_mixing_liquids', where: 'id = ?', whereArgs: [id]))
+          .single;
+      if (await _leftIn(txn, MixingLiquid.fromMap(row)) < Rational.zero) {
+        throw const _Refused(VialProblem.bottleTooEmpty);
+      }
+    }
+  }
+
+  void _checkAmount(Vial vial) {
+    final amount = vial.amount ?? Decimal.zero;
+    if (amount <= Decimal.zero ||
+        vial.name == null ||
+        vial.molecule == null ||
+        vial.administrationRoute == null) {
+      throw const _Refused(VialProblem.noDose);
+    }
+    if (vial.parts.isEmpty) return;
+    final total = blendTotal(vial.parts);
+    if (total.problem case final problem?) throw _Refused(problem);
+    if (vial.parts.first.rawUnit != vial.molecule!.massUnit) {
+      throw const _Refused(VialProblem.differentUnits);
+    }
+    if (total.value != amount) throw const _Refused(VialProblem.noDose);
+  }
+
+  Future<void> _fill(
+    Transaction txn,
+    Vial vial,
+    Rational strength, {
+    required VialStage stage,
+    required DateTime? mixedOn,
+    bool isMixed = false,
+  }) async {
+    _checkAmount(vial);
+    await txn.insert(
+      'supply_items',
+      MedicationSupplyItem(
+        id: vial.id,
+        name: vial.name!,
+        totalDose: vial.amount!,
+        dosePerUnit: strength.stored,
+        molecule: vial.molecule!,
+        administrationRoute: vial.administrationRoute!,
+        ester: vial.ester,
+        dosingBasis: DosingBasis.mass,
+      ).toMap(),
+    );
+    await _save(txn, 'nikki_vials', {
+      ...vial.toMap(),
+      'supplyItemId': vial.id,
+      'stage': stage.name,
+      'name': null,
+      'molecule': null,
+      'administrationRoute': null,
+      'ester': null,
+      'amount': null,
+      'startStrength': isMixed ? null : '$strength',
+      'mixedOn': mixedOn?.toUtc().toIso8601String(),
+    });
+  }
+
+  Future<void> _save(
+      DatabaseExecutor db, String table, Map<String, Object?> row) async {
+    final changed =
+        await db.update(table, row, where: 'id = ?', whereArgs: [row['id']]);
+    if (changed == 0) await db.insert(table, row);
+  }
+}

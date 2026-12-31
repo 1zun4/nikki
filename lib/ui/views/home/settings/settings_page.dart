@@ -5,10 +5,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -108,6 +111,43 @@ class _SettingsPageState extends State<SettingsPage>
       child: Text(title),
     );
   }
+
+  /// @agent claude-opus-5-6
+  String _weekStartName(BuildContext context, int? weekday) => weekday == null
+      ? t.weekStartByLanguage
+      : Date(year: 2026, month: 6, day: weekday)
+          .format(DateFormat.EEEE(context.intlLanguageTag));
+
+  /// @agent claude-opus-5-6
+  Future<void> _pickWeekStart(
+    BuildContext context,
+    PreferencesService preferences,
+  ) =>
+      showDialog<void>(
+        context: context,
+        builder: (dialog) => SimpleDialog(
+          title: Text(t.weekStart),
+          children: [
+            for (final weekday in [
+              null,
+              DateTime.monday,
+              DateTime.saturday,
+              DateTime.sunday,
+            ])
+              ListTile(
+                key: ValueKey('weekStart_$weekday'),
+                title: Text(_weekStartName(context, weekday)),
+                trailing: weekday == preferences.weekStart
+                    ? const Icon(Symbols.check_rounded)
+                    : null,
+                onTap: () {
+                  preferences.setWeekStart(weekday);
+                  Navigator.of(dialog).pop();
+                },
+              ),
+          ],
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -228,6 +268,13 @@ class _SettingsPageState extends State<SettingsPage>
                     await preferencesService.setLogicalDayStart(picked);
                   }
                 },
+              ),
+              TappableListTile(
+                key: const ValueKey('settingsWeekStartTile'),
+                title: t.weekStart,
+                subtitle: _weekStartName(context, preferencesService.weekStart),
+                trailing: const Icon(Symbols.calendar_view_week_rounded),
+                onTap: () => _pickWeekStart(context, preferencesService),
               ),
               SwitchTile(
                 title: t.LevelsCalibration,

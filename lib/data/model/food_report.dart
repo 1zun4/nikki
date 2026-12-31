@@ -52,8 +52,13 @@ class FoodDay {
 class FoodAverages {
   final int loggedDays;
   final Map<MeasurementKind, double> values;
+  final Map<MeasurementKind, int> daysWithValue;
 
-  const FoodAverages({required this.loggedDays, required this.values});
+  const FoodAverages({
+    required this.loggedDays,
+    required this.values,
+    required this.daysWithValue,
+  });
 
   double? operator [](MeasurementKind kind) => values[kind];
 }
@@ -127,6 +132,7 @@ class EnergyPeriod {
   final Date end;
   final int loggedDays;
   final int weighInDays;
+  final int weighInSpan;
   final double? intakeKcal;
   final double? startKg;
   final double? changeKg;
@@ -138,6 +144,7 @@ class EnergyPeriod {
     required this.end,
     required this.loggedDays,
     required this.weighInDays,
+    required this.weighInSpan,
     this.intakeKcal,
     this.startKg,
     this.changeKg,

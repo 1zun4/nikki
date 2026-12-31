@@ -6,6 +6,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
@@ -13,15 +14,16 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
-import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
-import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
+import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_scheduling_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/end_date_tile.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
@@ -30,15 +32,19 @@ import 'package:mona/ui/widgets/dropdowns/administration_route_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
+import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/schedule_facts_card.dart';
+import 'package:mona/ui/widgets/site_rotation_card.dart';
+import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 class EditScheduleMainInfoPage extends StatefulWidget {
   final MedicationSchedule schedule;
 
@@ -49,6 +55,7 @@ class EditScheduleMainInfoPage extends StatefulWidget {
       _EditScheduleMainInfoPageState();
 }
 
+/// @agent claude-opus-5-6
 class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late TextEditingController _nameController;
   late TextEditingController _doseController;
@@ -60,6 +67,10 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late Ester? _ester;
   late DosingBasis _dosingBasis;
   late Date _startDate;
+  late Date? _endDate;
+  late bool _reminderOnly;
+  late int? _siteGroup;
+  late final TextEditingController _drawController;
   late PreferencesService _preferencesService;
   late MedicationScheduleProvider _medicationScheduleProvider;
 
@@ -80,15 +91,19 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
 
   bool get _isFormValid =>
       _nameError == null &&
-      _doseError == null &&
+      (_reminderOnly || _doseError == null) &&
       _moleculeError == null &&
       _administrationRouteError == null &&
       _esterError == null &&
-      _startDateError == null;
+      _startDateError == null &&
+      !(_endDate?.isBefore(_startDate) ?? false);
 
   bool get _useEsterField =>
       _molecule == KnownMolecules.estradiol &&
       _administrationRoute == AdministrationRoute.injection;
+
+  bool get _usesDraw =>
+      !_reminderOnly && _administrationRoute == AdministrationRoute.injection;
 
   bool get _supportsReleaseRate =>
       supportsReleaseRate(_molecule, _administrationRoute);
@@ -189,6 +204,15 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     }
   }
 
+  bool _keepsOldUnit(MedicationSchedule before) {
+    String? unitOf(Molecule molecule, DosingBasis basis) =>
+        basis == DosingBasis.mass ? molecule.massUnit : molecule.rateUnit;
+    return before.scheduling.hasOwnAmounts &&
+        unitOf(before.molecule, before.dosingBasis) !=
+            unitOf(_molecule,
+                _supportsReleaseRate ? _dosingBasis : DosingBasis.mass);
+  }
+
   void _refresh() => setState(() {});
 
   Future<void> _saveSchedule() async {
@@ -206,7 +230,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       );
     }
     if (!mounted) return;
-    final storedDose = _doseEdited
+    final storedDose = _doseEdited && !_reminderOnly
         ? _molecule.toStoredAmount(
             _doseController.text.toDecimal,
             dosingBasis,
@@ -222,7 +246,22 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       startDate: _startDate,
       dosingBasis: dosingBasis,
     );
-    _medicationScheduleProvider.updateSchedule(updatedSchedule);
+    final regimen = context.regimenOf(originalSchedule);
+    final draw = _drawController.text.trim();
+    ScheduleManager(
+      _medicationScheduleProvider,
+      context.readOrNull<ScheduleStateProvider>(),
+    ).change(
+      regimen,
+      schedule: updatedSchedule,
+      state: regimen.state.copyWith(
+        endDate: () => _endDate,
+        reminderOnly: _reminderOnly,
+        draw: () => _usesDraw && draw.isNotEmpty ? draw : null,
+        siteGroup: () =>
+            _administrationRoute.usesPlacements ? _siteGroup : null,
+      ),
+    );
 
     Navigator.pop(context, updatedSchedule);
   }
@@ -233,10 +272,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       title: t.deleteSchedule(name: widget.schedule.name),
     );
 
-    if (confirmed == true && mounted) {
-      _medicationScheduleProvider.deleteSchedule(widget.schedule);
-      Navigator.pop(context);
-    }
+    if (confirmed != true) return;
+    await _medicationScheduleProvider.deleteSchedule(widget.schedule);
+    if (mounted) Navigator.pop(context);
   }
 
   @override
@@ -253,6 +291,11 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     _ester = widget.schedule.ester;
     _dosingBasis = widget.schedule.dosingBasis;
     _startDate = widget.schedule.startDate;
+    final state = context.regimenOf(widget.schedule).state;
+    _endDate = state.endDate;
+    _reminderOnly = state.reminderOnly;
+    _siteGroup = state.siteGroup;
+    _drawController = TextEditingController(text: state.draw ?? '');
     _nameController = TextEditingController(text: widget.schedule.name);
     _doseController = TextEditingController(
       text: _molecule.localizedAmountNumber(
@@ -267,6 +310,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   void dispose() {
     _nameController.dispose();
     _doseController.dispose();
+    _drawController.dispose();
     super.dispose();
   }
 
@@ -275,16 +319,17 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     final scheduleProvider = context.watch<MedicationScheduleProvider>();
     final currentSchedule =
         scheduleProvider.getScheduleById(widget.schedule.id) ?? widget.schedule;
-    final mealTiming = context
-        .watchOrNull<ScheduleStateProvider>()
-        ?.mealTimingOf(currentSchedule.id);
+    context.watchOrNull<ScheduleStateProvider>();
+    final regimen = context.regimenOf(currentSchedule);
+    final keepsOldUnit = _keepsOldUnit(currentSchedule);
+    final amountIsInSteps = currentSchedule.scheduling.isTitration;
 
     return ModelForm(
       title: t.editSchedule,
       submitButtonLabel: t.save,
       submitButtonKey: const ValueKey('editScheduleSave'),
       deleteButtonKey: const ValueKey('editScheduleDelete'),
-      isFormValid: _isFormValid,
+      isFormValid: _isFormValid && !keepsOldUnit,
       saveChanges: _saveSchedule,
       onDelete: _confirmDelete,
       fields: [
@@ -315,36 +360,80 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
-        DoseUnitPicker(
-          molecule: _molecule,
-          dosingBasis: _dosingBasis,
-          selectedUnit: _displayUnit,
-          onUnitChanged: _onUnitChanged,
-        ),
-        FormTextField(
-          controller: _doseController,
-          label: t.amount,
-          onChanged: _onDoseChanged,
-          inputType: TextInputType.numberWithOptions(decimal: true),
-          suffixText: _molecule.localizedDisplayUnit(
-            _dosingBasis,
-            unit: _displayUnit,
+        if (_administrationRoute.usesPlacements &&
+            context.readOrNull<ScheduleStateProvider>() != null)
+          SiteRotationCard(
+            route: _administrationRoute,
+            siteGroup: _siteGroup,
+            onChanged: (group) => setState(() => _siteGroup = group),
           ),
-          errorText: _doseError,
-          regexFormatter: RegexPatterns.floatNumber,
+        M3ESegmentedColumn(
+          padding: EdgeInsets.zero,
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            SwitchTile(
+              key: const ValueKey('reminderOnlySwitch'),
+              title: t.reminderOnly,
+              subtitle: t.reminderOnlyDescription,
+              value: _reminderOnly,
+              onChanged: (value) => setState(() => _reminderOnly = value),
+            ),
+          ],
         ),
-        DosingBasisField(
-          molecule: _molecule,
-          route: _administrationRoute,
-          value: _dosingBasis,
-          onChanged: _onDosingBasisChanged,
-        ),
+        if (!_reminderOnly)
+          DoseUnitPicker(
+            molecule: _molecule,
+            dosingBasis: _dosingBasis,
+            selectedUnit: _displayUnit,
+            onUnitChanged: _onUnitChanged,
+          ),
+        if (keepsOldUnit)
+          FormInfoText(
+            key: const ValueKey('ownAmountsKeepUnit'),
+            infoText: t.ownAmountsKeepUnit,
+          ),
+        if (amountIsInSteps && !_reminderOnly)
+          FormInfoText(infoText: t.amountIsInSteps),
+        if (!amountIsInSteps && !_reminderOnly)
+          FormTextField(
+            controller: _doseController,
+            label: t.amount,
+            onChanged: _onDoseChanged,
+            inputType: TextInputType.numberWithOptions(decimal: true),
+            suffixText: _molecule.localizedDisplayUnit(
+              _dosingBasis,
+              unit: _displayUnit,
+            ),
+            errorText: _doseError,
+            regexFormatter: RegexPatterns.floatNumber,
+          ),
+        if (_usesDraw && !amountIsInSteps) ...[
+          FormTextField(
+            controller: _drawController,
+            label: t.draw,
+            onChanged: _refresh,
+            inputType: TextInputType.text,
+          ),
+          FormInfoText(infoText: t.drawHint),
+        ],
+        if (!_reminderOnly)
+          DosingBasisField(
+            molecule: _molecule,
+            route: _administrationRoute,
+            value: _dosingBasis,
+            onChanged: _onDosingBasisChanged,
+          ),
         FormSpacer(),
         FormDateField(
           date: _startDate,
           label: t.startDate,
           errorText: _startDateError,
           onChanged: (date) => setState(() => _startDate = date),
+        ),
+        EndDateTile(
+          endDate: _endDate,
+          startDate: _startDate,
+          onChanged: (date) => setState(() => _endDate = date),
         ),
         FormSpacer(),
         M3ESegmentedColumn(
@@ -354,10 +443,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             TappableListTile(
               key: const ValueKey('editScheduleSchedulingTile'),
               title: t.scheduling,
-              subtitle: [
-                currentSchedule.localizedFrequency,
-                if (mealTiming != null) mealTiming.localizedName,
-              ].join(' • '),
+              subtitle: regimen.localizedFrequency,
               leading: Icon(Symbols.event_repeat_rounded),
               trailing: Icon(Symbols.chevron_right_rounded),
               onTap: () {

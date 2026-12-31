@@ -418,13 +418,13 @@ void main() {
         // Arrange
         await repo.insert(aMedicationSupplyItem(
           id: 1,
-          usedDose: Decimal.parse('50'),
+          usedDose: Decimal.parse('5'),
           administrationRoute: AdministrationRoute.injection,
           ester: Ester.valerate,
         ));
         await repo.insert(aMedicationSupplyItem(
           id: 2,
-          usedDose: Decimal.parse('99'),
+          usedDose: Decimal.parse('9'),
           administrationRoute: AdministrationRoute.oral,
         ));
         await provider.fetchItems();

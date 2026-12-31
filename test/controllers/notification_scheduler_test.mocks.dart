@@ -183,6 +183,13 @@ class MockPreferencesService extends _i1.Mock
       ) as List<_i10.Placement>);
 
   @override
+  bool get hasOwnPlacements => (super.noSuchMethod(
+        Invocation.getter(#hasOwnPlacements),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   List<int> get scheduleOrder => (super.noSuchMethod(
         Invocation.getter(#scheduleOrder),
         returnValue: <int>[],
@@ -493,6 +500,22 @@ class MockPreferencesService extends _i1.Mock
       ) as _i12.Future<void>);
 
   @override
+  void batchSetPlacementsList(
+    _i13.Batch? batch,
+    List<_i10.Placement>? placements,
+  ) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #batchSetPlacementsList,
+          [
+            batch,
+            placements,
+          ],
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
   _i12.Future<void> addPlacements(Iterable<_i10.Placement>? placements) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -572,6 +595,16 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setLogicalDayStart,
           [time],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> setWeekStart(int? weekday) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeekStart,
+          [weekday],
         ),
         returnValue: _i12.Future<void>.value(),
         returnValueForMissingStub: _i12.Future<void>.value(),
