@@ -260,6 +260,14 @@
         "semaglutide"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 1,
+        "unit": "weeks"
+      },
+      "routes": [
+        "injection",
+        "oral"
+      ],
       "text": {
         "en": "The half-life is about 1 week. After the last dose, semaglutide stays in the blood for about 5 to 7 weeks.",
         "de": "Die Halbwertszeit beträgt etwa 1 Woche. Nach der letzten Dosis bleibt Semaglutid etwa 5 bis 7 Wochen im Blut."
@@ -424,6 +432,9 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Semaglutide tablets differ by brand",
         "de": "Semaglutid-Tabletten sind verschieden"
@@ -449,6 +460,9 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "How to inject semaglutide",
         "de": "Semaglutid spritzen"
@@ -482,6 +496,9 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Missed injection (Ozempic)",
         "de": "Spritze vergessen (Ozempic)"
@@ -507,6 +524,9 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "Missed injection (Wegovy)",
         "de": "Spritze vergessen (Wegovy)"
@@ -532,6 +552,9 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Missed semaglutide tablet",
         "de": "Semaglutid-Tablette vergessen"
@@ -566,6 +589,9 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Taking semaglutide tablets (EU)",
         "de": "Semaglutid-Tabletten einnehmen (EU)"
@@ -601,6 +627,9 @@
         "semaglutide"
       ],
       "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Taking semaglutide tablets (US)",
         "de": "Semaglutid-Tabletten einnehmen (USA)"
@@ -724,6 +753,9 @@
         "semaglutide"
       ],
       "aspect": "storage",
+      "routes": [
+        "oral"
+      ],
       "text": {
         "en": "In the US, semaglutide tablets stay dry in their bottle at 20°C to 25°C (15°C to 30°C permitted). In the EU, blister packs need no special temperature, only protection from light and moisture.",
         "de": "In den USA bleiben Semaglutid-Tabletten trocken in ihrer Flasche bei 20 °C bis 25 °C (15 °C bis 30 °C erlaubt). In der EU brauchen Blister keine besondere Temperatur, nur Schutz vor Licht und Feuchtigkeit."

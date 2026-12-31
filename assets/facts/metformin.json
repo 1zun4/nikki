@@ -1,0 +1,40 @@
+{
+  "title": {
+    "en": "Metformin",
+    "de": "Metformin"
+  },
+  "facts": [
+    {
+      "id": "metformin_half_life",
+      "compounds": [
+        "metformin"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 6.2,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of metformin",
+        "de": "Halbwertszeit von Metformin"
+      },
+      "text": {
+        "en": "After swallowing, the half-life of metformin in blood plasma is about 6.2 hours. In whole blood it is about 17.6 hours, possibly because red blood cells hold some of it.",
+        "de": "Nach dem Schlucken beträgt die Halbwertszeit von Metformin im Blutplasma etwa 6,2 Stunden. Im ganzen Blut sind es etwa 17,6 Stunden, vielleicht weil rote Blutkörperchen einen Teil speichern."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Metformin hydrochloride (USA)",
+          "setId": "011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+          "quote": "Following oral administration, approximately 90% of the absorbed drug is eliminated via the renal route within the first 24 hours, with a plasma elimination half-life of approximately 6.2 hours. In blood, the elimination half-life is approximately 17.6 hours, suggesting that the erythrocyte mass may be a compartment of distribution.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

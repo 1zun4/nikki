@@ -2570,6 +2570,94 @@ class TranslationsDe extends Translations
   String forecastStageTransition({required Object kcal}) =>
       'Von ${kcal} am Tag bis zum Halten';
   @override
+  String get curvesTitle => 'Übrig von den Dosen';
+  @override
+  String get curveLeft => 'Übrig';
+  @override
+  String get curveLeftNow => 'Jetzt noch übrig';
+  @override
+  String curveShare({required Object percent, required Object dose}) =>
+      '${percent} der letzten Dosis (${dose})';
+  @override
+  String curveSourced({required Object halfLife}) =>
+      'Schätzung. Halbwertszeit ${halfLife}, mit Quelle';
+  @override
+  String curveTyped({required Object halfLife}) =>
+      'Schätzung. Halbwertszeit ${halfLife}, von dir eingetragen';
+  @override
+  String curveOtherSources({required Object halfLife}) =>
+      'Andere Quellen: ${halfLife}';
+  @override
+  String get curveTypedBy =>
+      'Diese Halbwertszeit hast du eingetragen. Nikki hat sie nicht geprüft.';
+  @override
+  String get curveLogged => 'Eingetragene Dosen';
+  @override
+  String get curvePlanned => 'Mit geplanten Dosen';
+  @override
+  String get curveNoMore => 'Ohne weitere Dosen';
+  @override
+  String get curveNow => 'Jetzt';
+  @override
+  String get curveBand =>
+      'Das Band liegt zwischen der kürzeren und der längeren Halbwertszeit.';
+  @override
+  String get curveNoonDoses => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.';
+  @override
+  String get curveLeavesOut =>
+      'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.';
+  @override
+  String get curveGone => 'Von diesem Stoff gibt es keine Dosen mehr.';
+  @override
+  String get halfLifeMissingTitle => 'Ohne Halbwertszeit';
+  @override
+  String get halfLifeMissingHow =>
+      'Ohne Halbwertszeit gibt es keine Kurve. Tippe auf einen Stoff und trage seine Halbwertszeit ein, zum Beispiel aus der Packungsbeilage.';
+  @override
+  String get halfLifeNoneMissing => 'Jeder Stoff hat eine Halbwertszeit';
+  @override
+  String get halfLifeType => 'Halbwertszeit eintragen';
+  @override
+  String get halfLifeHint =>
+      'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.';
+  @override
+  String get curvePatches => 'Pflaster zählen nicht mit.';
+  @override
+  String get halfLifeForEverybody =>
+      'Eine Halbwertszeit gilt für alle Personen in dieser App.';
+  @override
+  String get halfLifeCalculator => 'Halbwertszeit-Rechner';
+  @override
+  String get halfLifeInterval => 'Dosisabstand';
+  @override
+  String get halfLifeLeftAtNext => 'Übrig, wenn die nächste Dosis kommt';
+  @override
+  String get halfLifeHighest => 'Höchstwert, direkt nach einer Dosis';
+  @override
+  String get halfLifeLowest => 'Tiefstwert, direkt vor einer Dosis';
+  @override
+  String halfLifeTimesDose({required Object amount}) =>
+      '${amount} × eine Dosis';
+  @override
+  String get halfLifeNearlyLevel => 'Bis es fast gleich bleibt';
+  @override
+  String get halfLifeOnceLevel => 'Wenn es sich eingependelt hat';
+  @override
+  String get halfLifeDrawn => 'Übrig, in Dosen';
+  @override
+  String get halfLifeDrawing => 'Dosen im gleichen Abstand, ab der ersten';
+  @override
+  String halfLifeArithmetic({required Object count, required Object percent}) =>
+      'Nach einer Halbwertszeit ist die Hälfte übrig, nach zwei ein Viertel. Was übrig ist, kommt zur nächsten Dosis dazu. Nach ${count} Halbwertszeiten sind ${percent} der endgültigen Menge erreicht.';
+  @override
+  String get halfLifeTooFar =>
+      'Diese beiden Zeiten liegen zu weit auseinander, um damit zu rechnen.';
+  @override
+  String numberRange({required Object from, required Object to}) =>
+      '${from} bis ${to}';
+  @override
+  String lessThan({required Object value}) => 'weniger als ${value}';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -2942,6 +3030,34 @@ class TranslationsDe extends Translations
         count,
         one: '1 Tag',
         other: '${count} Tage',
+      );
+  @override
+  String halfLifeMissing({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Stoff ohne Halbwertszeit',
+        other: '${count} Stoffe ohne Halbwertszeit',
+      );
+  @override
+  String hoursName({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Stunde',
+        other: 'Stunden',
+      );
+  @override
+  String daysName({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Tag',
+        other: 'Tage',
+      );
+  @override
+  String weeksName({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Woche',
+        other: 'Wochen',
       );
 }
 
@@ -4381,6 +4497,58 @@ extension on TranslationsDe {
             'Verdauung zählt als Anteil der gegessenen Energie.',
           'forecastStageTransition' => ({required Object kcal}) =>
               'Von ${kcal} am Tag bis zum Halten',
+          'curvesTitle' => 'Übrig von den Dosen',
+          'curveLeft' => 'Übrig',
+          'curveLeftNow' => 'Jetzt noch übrig',
+          'curveShare' => ({required Object percent, required Object dose}) =>
+              '${percent} der letzten Dosis (${dose})',
+          'curveSourced' => ({required Object halfLife}) =>
+              'Schätzung. Halbwertszeit ${halfLife}, mit Quelle',
+          'curveTyped' => ({required Object halfLife}) =>
+              'Schätzung. Halbwertszeit ${halfLife}, von dir eingetragen',
+          'curveOtherSources' => ({required Object halfLife}) =>
+              'Andere Quellen: ${halfLife}',
+          'curveTypedBy' =>
+            'Diese Halbwertszeit hast du eingetragen. Nikki hat sie nicht geprüft.',
+          'curveLogged' => 'Eingetragene Dosen',
+          'curvePlanned' => 'Mit geplanten Dosen',
+          'curveNoMore' => 'Ohne weitere Dosen',
+          'curveNow' => 'Jetzt',
+          'curveBand' =>
+            'Das Band liegt zwischen der kürzeren und der längeren Halbwertszeit.',
+          'curveNoonDoses' => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.',
+          'curveLeavesOut' =>
+            'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.',
+          'curveGone' => 'Von diesem Stoff gibt es keine Dosen mehr.',
+          'halfLifeMissingTitle' => 'Ohne Halbwertszeit',
+          'halfLifeMissingHow' =>
+            'Ohne Halbwertszeit gibt es keine Kurve. Tippe auf einen Stoff und trage seine Halbwertszeit ein, zum Beispiel aus der Packungsbeilage.',
+          'halfLifeNoneMissing' => 'Jeder Stoff hat eine Halbwertszeit',
+          'halfLifeType' => 'Halbwertszeit eintragen',
+          'halfLifeHint' =>
+            'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.',
+          'curvePatches' => 'Pflaster zählen nicht mit.',
+          'halfLifeForEverybody' =>
+            'Eine Halbwertszeit gilt für alle Personen in dieser App.',
+          'halfLifeCalculator' => 'Halbwertszeit-Rechner',
+          'halfLifeInterval' => 'Dosisabstand',
+          'halfLifeLeftAtNext' => 'Übrig, wenn die nächste Dosis kommt',
+          'halfLifeHighest' => 'Höchstwert, direkt nach einer Dosis',
+          'halfLifeLowest' => 'Tiefstwert, direkt vor einer Dosis',
+          'halfLifeTimesDose' => ({required Object amount}) =>
+              '${amount} × eine Dosis',
+          'halfLifeNearlyLevel' => 'Bis es fast gleich bleibt',
+          'halfLifeOnceLevel' => 'Wenn es sich eingependelt hat',
+          'halfLifeDrawn' => 'Übrig, in Dosen',
+          'halfLifeDrawing' => 'Dosen im gleichen Abstand, ab der ersten',
+          'halfLifeArithmetic' => (
+                  {required Object count, required Object percent}) =>
+              'Nach einer Halbwertszeit ist die Hälfte übrig, nach zwei ein Viertel. Was übrig ist, kommt zur nächsten Dosis dazu. Nach ${count} Halbwertszeiten sind ${percent} der endgültigen Menge erreicht.',
+          'halfLifeTooFar' =>
+            'Diese beiden Zeiten liegen zu weit auseinander, um damit zu rechnen.',
+          'numberRange' => ({required Object from, required Object to}) =>
+              '${from} bis ${to}',
+          'lessThan' => ({required Object value}) => 'weniger als ${value}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -4705,6 +4873,30 @@ extension on TranslationsDe {
                 count,
                 one: '1 Tag',
                 other: '${count} Tage',
+              ),
+          'halfLifeMissing' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Stoff ohne Halbwertszeit',
+                other: '${count} Stoffe ohne Halbwertszeit',
+              ),
+          'hoursName' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Stunde',
+                other: 'Stunden',
+              ),
+          'daysName' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Tag',
+                other: 'Tage',
+              ),
+          'weeksName' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Woche',
+                other: 'Wochen',
               ),
           _ => null,
         };

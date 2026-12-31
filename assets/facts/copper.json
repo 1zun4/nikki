@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Copper",
+    "de": "Kupfer"
+  },
+  "facts": [
+    {
+      "id": "copper_half_life",
+      "compounds": [
+        "copper"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of copper in the body",
+        "de": "Halbwertszeit von Kupfer im Körper"
+      },
+      "text": {
+        "en": "According to a review, copper from food has a half-life of 13 to 33 days in the body. Most of it leaves through the bile.",
+        "de": "Laut einer Übersicht hat Kupfer aus dem Essen im Körper eine Halbwertszeit von 13 bis 33 Tagen. Das meiste verlässt ihn über die Galle."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "10382557",
+          "doi": "10.1081/clt-100102421",
+          "quote": "The biological half-life of copper from the diet is 13-33 days with bilary excretion being the major route of elimination.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/fact.dart';
 
 /// @agent claude-opus-5-6
@@ -224,6 +225,8 @@ void main() {
                 'compounds',
                 'alongside',
                 'aspect',
+                'halfLife',
+                'routes',
                 'label',
                 'text',
                 'sources',
@@ -231,10 +234,14 @@ void main() {
               },
               '${file.path} ${factMap['id']}');
           _checkStatementKeys(factMap, '${file.path} ${factMap['id']}');
+          if (factMap['halfLife'] case final Map<String, dynamic> halfLife) {
+            _expectOnlyKeys(halfLife, const {'from', 'to', 'unit'},
+                '${file.path} ${factMap['id']} halfLife');
+          }
           for (final other
               in (factMap['disagreeing'] as List<dynamic>?) ?? const []) {
             final otherMap = other as Map<String, dynamic>;
-            _expectOnlyKeys(otherMap, const {'text', 'sources'},
+            _expectOnlyKeys(otherMap, const {'text', 'sources', 'halfLife'},
                 '${file.path} ${factMap['id']} disagreeing');
             _checkStatementKeys(
                 otherMap, '${file.path} ${factMap['id']} disagreeing');
@@ -247,6 +254,68 @@ void main() {
       final ids = facts.map((fact) => fact.id).toList();
 
       expect(ids, unorderedEquals(ids.toSet()));
+    });
+
+    test('a sourced half-life in hours, for its routes', () {
+      expect({
+        for (final fact in facts)
+          if (fact.halfLife case final halfLife?)
+            for (final compound in fact.compounds)
+              compound: (
+                _rounded(halfLife.shortestHours),
+                _rounded(halfLife.longestHours),
+                fact.routes.join(' '),
+              ),
+      }, {
+        'bicalutamide': (139.2, 139.2, 'oral'),
+        'bremelanotide': (2.7, 2.7, 'injection'),
+        'cagrilintide': (159, 195, 'injection'),
+        'ciprofloxacin': (4, 4, 'oral'),
+        'cjc-1295 dac': (139.2, 194.4, 'injection'),
+        'cyproterone acetate': (54, 54, 'oral'),
+        'doxycycline': (18, 22, 'oral'),
+        'dulaglutide': (120, 120, 'injection'),
+        'dutasteride': (840, 840, 'oral'),
+        'ethinyl estradiol': (18, 18, 'oral'),
+        'finasteride': (5, 6, 'oral'),
+        'glibenclamide': (10, 10, 'oral'),
+        'gliclazide': (11, 11, 'oral'),
+        'glipizide': (2, 5, 'oral'),
+        'isotretinoin': (21, 21, 'oral'),
+        'levonorgestrel': (34, 34, 'oral'),
+        'liraglutide': (13, 13, 'injection'),
+        'metformin': (6.2, 6.2, 'oral'),
+        'pioglitazone': (3, 7, 'oral'),
+        'raloxifene': (27.7, 27.7, 'oral'),
+        'retatrutide': (144, 144, 'injection'),
+        'semaglutide': (168, 168, 'injection oral'),
+        'setmelanotide': (11, 11, 'injection'),
+        'somatropin': (2.5, 2.8, 'injection'),
+        'spironolactone': (1.4, 1.4, 'oral'),
+        'ta-1': (2, 2, 'injection'),
+        'tamoxifen': (120, 168, 'oral'),
+        'tirzepatide': (120, 144, 'injection'),
+      });
+    });
+
+    test('routes that exist', () {
+      final routes = AdministrationRoute.values.map((it) => it.name).toSet();
+      expect(
+          facts
+              .where((fact) => !routes.containsAll(fact.routes))
+              .map((fact) => fact.id),
+          isEmpty);
+    });
+
+    test('a disagreement of more than twofold', () {
+      expect({
+        for (final fact in facts)
+          if (fact.disagreeingHalfLife case final other?)
+            fact.id: (other.shortestHours, other.longestHours),
+      }, {
+        'levonorgestrel_half_life': (8, 18),
+        'somatropin_half_life': (4.28, 10),
+      });
     });
 
     test('every number is the same in both languages in the same order', () {
@@ -408,6 +477,8 @@ const _words = {
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
+double _rounded(double hours) => (hours * 10).roundToDouble() / 10;
+
 List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
     .replaceAllMapped(RegExp('(?<![a-z-])(${_words.keys.join('|')})(?![a-z-])'),

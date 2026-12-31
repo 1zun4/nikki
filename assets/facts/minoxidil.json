@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Minoxidil",
+    "de": "Minoxidil"
+  },
+  "facts": [
+    {
+      "id": "minoxidil_half_life",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of swallowed minoxidil",
+        "de": "Halbwertszeit von geschlucktem Minoxidil"
+      },
+      "text": {
+        "en": "For tablets, the US label gives an average half-life of minoxidil in blood plasma of 4.2 hours in humans.",
+        "de": "Für Tabletten nennt die US-Packungsbeilage beim Menschen eine mittlere Halbwertszeit von Minoxidil im Blutplasma von 4,2 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil tablets (USA)",
+          "setId": "0b4fc036-9497-442b-b629-c4b386932789",
+          "quote": "The average plasma half-life in man is 4.2 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "title": {
+    "en": "Diabetes tablets (sulfonylureas)",
+    "de": "Diabetes-Tabletten (Sulfonylharnstoffe)"
+  },
+  "facts": [
+    {
+      "id": "glipizide_half_life",
+      "compounds": [
+        "glipizide"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 2,
+        "to": 5,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of glipizide",
+        "de": "Halbwertszeit von Glipizid"
+      },
+      "text": {
+        "en": "In people with type 2 diabetes, the average half-life of glipizide was 2 to 5 hours after single or repeated doses.",
+        "de": "Bei Menschen mit Typ-2-Diabetes betrug die mittlere Halbwertszeit von Glipizid nach einzelnen oder wiederholten Dosen 2 bis 5 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Glipizide (USA)",
+          "setId": "03151cb5-d32b-4484-8f2a-8c5d24c7f6f1",
+          "quote": "The mean terminal elimination half-life of glipizide ranged from 2 to 5 hours after single or multiple doses in patients with type 2 diabetes mellitus.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Another label gives 2 to 4 hours in healthy people.",
+            "de": "Eine andere Packungsbeilage nennt 2 bis 4 Stunden bei Gesunden."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Glipizide (USA)",
+              "setId": "00729e82-150a-464a-abe7-a3319721fbdb",
+              "quote": "The half-life of elimination ranges from 2 to 4 hours in normal subjects, whether given intravenously or orally.",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glibenclamide_half_life",
+      "compounds": [
+        "glibenclamide"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 10,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of glibenclamide",
+        "de": "Halbwertszeit von Glibenclamid"
+      },
+      "text": {
+        "en": "In healthy people, the terminal half-life of glibenclamide (glyburide) is about 10 hours.",
+        "de": "Bei Gesunden beträgt die terminale Halbwertszeit von Glibenclamid etwa 10 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Glyburide (USA)",
+          "setId": "05341afe-5b7a-462a-a196-689cb09f83fc",
+          "quote": "The decrease of glyburide in the serum of normal healthy individuals is biphasic; the terminal half-life is about 10 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "gliclazide_half_life",
+      "compounds": [
+        "gliclazide"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 11,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of gliclazide",
+        "de": "Halbwertszeit von Gliclazid"
+      },
+      "text": {
+        "en": "According to a review, the half-life of gliclazide is around 11 hours.",
+        "de": "Laut einer Übersicht beträgt die Halbwertszeit von Gliclazid rund 11 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "1794262",
+          "doi": "10.1016/0168-8227(91)90005-x",
+          "quote": "Gliclazide is a sulphonylurea drug with an intermediate half-life of around 11 hours.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Single studies measured 8.1 hours in 5 healthy men, 9.99 hours in healthy volunteers and 12.3 hours in 12 healthy people and 12 with diabetes.",
+            "de": "Einzelne Studien maßen 8,1 Stunden bei 5 gesunden Männern, 9,99 Stunden bei gesunden Freiwilligen und 12,3 Stunden bei 12 Gesunden und 12 Menschen mit Diabetes."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "5 healthy men",
+                "de": "5 gesunde Männer"
+              },
+              "pmid": "3984386",
+              "doi": "10.3109/00498258509045338",
+              "quote": "orally administered to five healthy male volunteers at a dose of 40 mg. […] the elimination half-life in plasma was 8.1 +/- 1.1 hours",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            },
+            {
+              "kind": "study",
+              "who": {
+                "en": "11 healthy volunteers",
+                "de": "11 gesunde Freiwillige"
+              },
+              "pmid": "12934650",
+              "doi": "10.1007/BF02976882",
+              "quote": "gliclazide tablet was orally administered to 11 volunteers. […] half-life of gliclazide were 4.69+/-1.38 mg/L, 3.45+/-1.11 h, 1.26+/-0.35 L/h, 17.78+/-5.27 L, and 9.99+/-2.15 h, respectively.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            },
+            {
+              "kind": "study",
+              "who": {
+                "en": "12 healthy people and 12 with diabetes",
+                "de": "12 Gesunde und 12 Menschen mit Diabetes"
+              },
+              "pmid": "6396398",
+              "doi": "10.1002/jps.2600731204",
+              "quote": "was studied in healthy (n = 12) and diabetic (n = 12) subjects. […] elimination half-life (t 1/2), and volume of distribution (Vd) were 0.07 h-1, 2.8 h, 12.3 h, and 17.4 L, respectively.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "With modified-release tablets, 15.1 hours were measured in healthy men, and 44.5 hours in those who break gliclazide down poorly because of their CYP2C19 gene.",
+            "de": "Mit Tabletten mit veränderter Freisetzung wurden bei gesunden Männern 15,1 Stunden gemessen, und 44,5 Stunden bei denen, die Gliclazid wegen ihres CYP2C19-Gens schlecht abbauen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "24 healthy men",
+                "de": "24 gesunde Männer"
+              },
+              "pmid": "17298483",
+              "doi": "10.1111/j.1365-2125.2007.02846.x",
+              "quote": "In a single-dose pharmacokinetic study, 24 healthy male subjects with various CYP2C9 and CYP2C19 genotypes received an oral dose of 30 mg gliclazide MR […] in CYP2C19 poor metabolizer (PM) subjects compared with CYP2C19*1 homozygotes. The half-life (t(1/2)) was prolonged from 15.1 to 44.5 h (P < 0.01).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

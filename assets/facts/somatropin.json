@@ -1,0 +1,84 @@
+{
+  "title": {
+    "en": "Somatropin (growth hormone)",
+    "de": "Somatropin (Wachstumshormon)"
+  },
+  "facts": [
+    {
+      "id": "somatropin_half_life",
+      "compounds": [
+        "somatropin"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 2.5,
+        "to": 2.8,
+        "unit": "hours"
+      },
+      "routes": [
+        "injection"
+      ],
+      "label": {
+        "en": "Half-life of somatropin",
+        "de": "Halbwertszeit von Somatropin"
+      },
+      "text": {
+        "en": "After an injection under the skin, the average terminal half-life of somatropin (Omnitrope) is 2.5 to 2.8 hours in healthy adults.",
+        "de": "Nach einer Spritze unter die Haut beträgt die mittlere terminale Halbwertszeit von Somatropin (Omnitrope) bei gesunden Erwachsenen 2,5 bis 2,8 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Omnitrope (USA)",
+          "setId": "58d84ffa-4056-4e36-ad67-7bd4aef444a5",
+          "quote": "The mean terminal half-life of somatropin after subcutaneous administration of OMNITROPE Cartridge in healthy adults is 2.5-2.8 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "For Norditropin, the label gives about 7 to 10 hours in people with growth hormone deficiency.",
+            "de": "Für Norditropin nennt die Packungsbeilage etwa 7 bis 10 Stunden bei Menschen mit Wachstumshormonmangel."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Norditropin (USA)",
+              "setId": "1058e17c-9261-459c-a3e6-fae38d196c14",
+              "quote": "The mean apparent terminal T 1/2 values in GHD patients receiving a SC dose of 0.024 mg/kg or 3 IU/m 2 was estimated to be approximately 7 to 10 hr. The longer half-life observed after subcutaneous administration is due to slow absorption from the injection site.",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ],
+          "halfLife": {
+            "from": 7,
+            "to": 10,
+            "unit": "hours"
+          }
+        },
+        {
+          "text": {
+            "en": "For Serostim, the average in 9 people with HIV who were losing weight was 4.28 hours.",
+            "de": "Mit Serostim waren es bei 9 Menschen mit HIV und Gewichtsverlust im Mittel 4,28 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Serostim (USA)",
+              "setId": "62b01d29-90f0-45b2-a0c4-3a750ba36c8a",
+              "quote": "The half-life in nine patients with HIV-associated wasting with an average weight of 56.7 ± 6.8 kg, given a fixed dose of 6.0 mg somatropin subcutaneously was 4.28 ± 2.15 hrs",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ],
+          "halfLife": {
+            "from": 4.28,
+            "unit": "hours"
+          }
+        }
+      ]
+    }
+  ]
+}

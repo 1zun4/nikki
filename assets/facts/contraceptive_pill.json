@@ -1,0 +1,160 @@
+{
+  "title": {
+    "en": "Pill with levonorgestrel",
+    "de": "Pille mit Levonorgestrel"
+  },
+  "facts": [
+    {
+      "id": "ethinyl_estradiol_half_life",
+      "compounds": [
+        "ethinyl estradiol"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 18,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of ethinyl estradiol",
+        "de": "Halbwertszeit von Ethinylestradiol"
+      },
+      "text": {
+        "en": "After a single dose of a pill with levonorgestrel, the half-life of ethinyl estradiol was about 18 hours.",
+        "de": "Nach einer einzelnen Dosis einer Pille mit Levonorgestrel betrug die Halbwertszeit von Ethinylestradiol etwa 18 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Camrese (USA)",
+          "setId": "0e198d28-4986-4b93-833f-17c7ed4ce13e",
+          "quote": "The terminal elimination half-life of ethinyl estradiol after a single dose of CAMRESE was found to be about 18 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Labels of other pills with levonorgestrel give about 15 and about 21 hours.",
+            "de": "Packungsbeilagen anderer Pillen mit Levonorgestrel nennen etwa 15 und etwa 21 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Iclevia (USA)",
+              "setId": "00657f4e-9df8-4f58-91a0-eff5a467f988",
+              "quote": "The terminal elimination half-life of EE after a single dose of levonorgestrel and ethinyl estradiol tablets was found to be about 15 hours.",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            },
+            {
+              "kind": "medicineLabel",
+              "name": "Dolishale (USA)",
+              "setId": "036a15be-8c2e-4f65-b5dc-f333e2994d4a",
+              "quote": "The terminal elimination half-life of ethinyl estradiol in levonorgestrel and ethinyl estradiol tablets is about 21 hours.",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "An older review reports 6.2 hours in 8 women, and 3.2 hours while they took the antibiotic rifampicin.",
+            "de": "Eine ältere Übersicht berichtet von 6,2 Stunden bei 8 Frauen und von 3,2 Stunden, während sie das Antibiotikum Rifampicin nahmen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "6517215",
+              "quote": "8 women received a single dose of Minovlar […] during a rifampicin course, and another dose of the same OC was administered after the completion of the drug course. Rifampicin reduced the half-life of ethinyl estradiol from 6.2 to 3.2 hours",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "levonorgestrel_half_life",
+      "compounds": [
+        "levonorgestrel"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 34,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of levonorgestrel",
+        "de": "Halbwertszeit von Levonorgestrel"
+      },
+      "text": {
+        "en": "After a single dose of a pill with ethinyl estradiol, the half-life of levonorgestrel was about 34 hours.",
+        "de": "Nach einer einzelnen Dosis einer Pille mit Ethinylestradiol betrug die Halbwertszeit von Levonorgestrel etwa 34 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Camrese (USA)",
+          "setId": "0e198d28-4986-4b93-833f-17c7ed4ce13e",
+          "quote": "The terminal elimination half-life for levonorgestrel after a single dose of CAMRESE was about 34 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Labels of other pills with ethinyl estradiol give about 30 and about 36 hours.",
+            "de": "Packungsbeilagen anderer Pillen mit Ethinylestradiol nennen etwa 30 und etwa 36 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Iclevia (USA)",
+              "setId": "00657f4e-9df8-4f58-91a0-eff5a467f988",
+              "quote": "The terminal elimination half-life for levonorgestrel after a single dose of levonorgestrel and ethinyl estradiol tablets was about 30 hours.",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            },
+            {
+              "kind": "medicineLabel",
+              "name": "Dolishale (USA)",
+              "setId": "036a15be-8c2e-4f65-b5dc-f333e2994d4a",
+              "quote": "The terminal elimination half-life for levonorgestrel in levonorgestrel and ethinyl estradiol tablets is about 36 hours.",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "In older studies, the average was 8 to 18 hours. Most of them measured for no longer than 24 hours, which can make the half-life look too short.",
+            "de": "In älteren Studien waren es im Mittel 8 bis 18 Stunden. Die meisten maßen nicht länger als 24 Stunden, dadurch kann die Halbwertszeit zu kurz erscheinen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "2115297",
+              "doi": "10.1016/0002-9378(90)90576-s",
+              "quote": "The results of previously published studies of the pharmacokinetics of levonorgestrel (LNG), a widely used gestagen, were tabulated, reviewed, and subjected to new analyses. The mean half-life of elimination, usually calculated using two-compartment open modeling, ranged from 8 to 18 hours. […] In most studies, sampling is not continued beyond 24 hours, and this may cause an underestimation of half-life",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ],
+          "halfLife": {
+            "from": 8,
+            "to": 18,
+            "unit": "hours"
+          }
+        }
+      ]
+    }
+  ]
+}

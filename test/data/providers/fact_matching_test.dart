@@ -56,6 +56,30 @@ void main() {
       expect(estradiolFacts, isNot(contains('igf1_oral_estrogen')));
     });
 
+    test('keeps what is about swallowing away from an injection', () {
+      Iterable<String> at(String compound, AdministrationRoute route) =>
+          factsForSchedule(
+            allFacts: allFacts,
+            scheduleCompounds: {compound},
+            otherActiveCompounds: const {},
+            compoundKey: compound,
+            route: route,
+          ).map((f) => f.id);
+
+      expect(at('vitamin c', AdministrationRoute.oral),
+          contains('vitamin_c_dose_limit'));
+      expect(at('vitamin c', AdministrationRoute.injection),
+          isNot(contains('vitamin_c_dose_limit')));
+      expect(at('iron', AdministrationRoute.oral), contains('iron_coffee'));
+      expect(at('iron', AdministrationRoute.injection), isEmpty);
+      expect(at('tirzepatide', AdministrationRoute.oral),
+          isNot(contains('tirzepatide_missed_dose')));
+      expect(at('semaglutide', AdministrationRoute.injection),
+          contains('semaglutide_taking_injection'));
+      expect(at('semaglutide', AdministrationRoute.oral),
+          isNot(contains('semaglutide_taking_injection')));
+    });
+
     test(
         'shows alongside facts only when both sides are active, at both schedules',
         () {

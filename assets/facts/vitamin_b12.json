@@ -9,6 +9,10 @@
       "compounds": [
         "vitamin b12"
       ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Vitamin B12 single dose",
         "de": "Vitamin B12 Einzeldosis"
@@ -36,6 +40,7 @@
       "alongside": [
         "vitamin b12"
       ],
+      "aspect": "warnings",
       "label": {
         "en": "Vitamin B12 and metformin",
         "de": "Vitamin B12 und Metformin"

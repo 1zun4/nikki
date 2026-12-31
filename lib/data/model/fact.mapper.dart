@@ -300,6 +300,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       StatementMapper.ensureInitialized();
       FactAspectMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
+      HalfLifeMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
       StatementMapper.ensureInitialized();
     }
@@ -337,6 +338,19 @@ class FactMapper extends ClassMapperBase<Fact> {
     _$label,
     opt: true,
   );
+  static HalfLife? _$halfLife(Fact v) => v.halfLife;
+  static const Field<Fact, HalfLife> _f$halfLife = Field(
+    'halfLife',
+    _$halfLife,
+    opt: true,
+  );
+  static List<String> _$routes(Fact v) => v.routes;
+  static const Field<Fact, List<String>> _f$routes = Field(
+    'routes',
+    _$routes,
+    opt: true,
+    def: const [],
+  );
   static LocalizedText _$text(Fact v) => v.text;
   static const Field<Fact, LocalizedText> _f$text = Field('text', _$text);
   static List<FactSource> _$sources(Fact v) => v.sources;
@@ -359,6 +373,8 @@ class FactMapper extends ClassMapperBase<Fact> {
     #alongside: _f$alongside,
     #aspect: _f$aspect,
     #label: _f$label,
+    #halfLife: _f$halfLife,
+    #routes: _f$routes,
     #text: _f$text,
     #sources: _f$sources,
     #disagreeing: _f$disagreeing,
@@ -371,6 +387,8 @@ class FactMapper extends ClassMapperBase<Fact> {
       alongside: data.dec(_f$alongside),
       aspect: data.dec(_f$aspect),
       label: data.dec(_f$label),
+      halfLife: data.dec(_f$halfLife),
+      routes: data.dec(_f$routes),
       text: data.dec(_f$text),
       sources: data.dec(_f$sources),
       disagreeing: data.dec(_f$disagreeing),
@@ -401,6 +419,7 @@ class StatementMapper extends ClassMapperBase<Statement> {
       FactMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
+      HalfLifeMapper.ensureInitialized();
     }
     return _instance!;
   }
@@ -415,15 +434,26 @@ class StatementMapper extends ClassMapperBase<Statement> {
     'sources',
     _$sources,
   );
+  static HalfLife? _$halfLife(Statement v) => v.halfLife;
+  static const Field<Statement, HalfLife> _f$halfLife = Field(
+    'halfLife',
+    _$halfLife,
+    opt: true,
+  );
 
   @override
   final MappableFields<Statement> fields = const {
     #text: _f$text,
     #sources: _f$sources,
+    #halfLife: _f$halfLife,
   };
 
   static Statement _instantiate(DecodingData data) {
-    return Statement(text: data.dec(_f$text), sources: data.dec(_f$sources));
+    return Statement(
+      text: data.dec(_f$text),
+      sources: data.dec(_f$sources),
+      halfLife: data.dec(_f$halfLife),
+    );
   }
 
   @override

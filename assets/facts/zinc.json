@@ -9,6 +9,10 @@
       "compounds": [
         "zinc"
       ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Zinc and milk",
         "de": "Zink und Milch"
@@ -39,6 +43,10 @@
       ],
       "alongside": [
         "iron"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
       ],
       "label": {
         "en": "Zinc and iron",
@@ -86,6 +94,10 @@
       "compounds": [
         "zinc"
       ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Zinc and copper",
         "de": "Zink und Kupfer"
@@ -128,6 +140,35 @@
               "checkedOn": "2026-12-31"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "zinc_half_life",
+      "compounds": [
+        "zinc"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of zinc in the body",
+        "de": "Halbwertszeit von Zink im Körper"
+      },
+      "text": {
+        "en": "Zinc stays in the body for months: In the first 1 to 3 weeks after taking radioactively labeled zinc, its half-life was 122 days on average in healthy people. After that, the reference value is even longer, 218 days.",
+        "de": "Zink bleibt monatelang im Körper: In den ersten 1 bis 3 Wochen nach radioaktiv markiertem Zink betrug die Halbwertszeit bei Gesunden im Mittel 122 Tage. Danach ist der Vergleichswert noch länger, 218 Tage."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Healthy volunteers and 8 people with celiac disease",
+            "de": "Gesunde Freiwillige und 8 Menschen mit Zöliakie"
+          },
+          "pmid": "2375305",
+          "doi": "10.1093/ajcn/52.2.379",
+          "quote": "The turnover of a radiolabeled (65Zn) pool of endogenous zinc was monitored by using a whole-body counter in eight patients with celiac disease (CD) […] The biological half-life of the first compartment (1-3 wk postadministration) was similar in healthy volunteers (122 +/- 34 d, means +/- SD) and untreated patients (97 +/- 21 d). The second compartment in the patients (3-12 wk postadministration) was shorter (159 +/- 22.5 d. p less than 0.001) than were reference values (218 +/- 27 d)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
         }
       ]
     }

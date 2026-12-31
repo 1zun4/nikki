@@ -171,6 +171,8 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
           in context.watchOrNull<FactProvider>()?.allFacts ?? const <Fact>[])
         if ((fact.aspect == FactAspect.taking ||
                 fact.aspect == FactAspect.storage) &&
+            fact.alongside.isEmpty &&
+            fact.holdsFor(history.item.administrationRoute.name) &&
             fact.compounds.any(compounds.contains))
           fact,
     ];

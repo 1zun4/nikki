@@ -3721,6 +3721,131 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String forecastStageTransition({required Object kcal}) =>
       'From ${kcal} a day to upkeep';
 
+  /// en: 'Left of the doses'
+  String get curvesTitle => 'Left of the doses';
+
+  /// en: 'Left'
+  String get curveLeft => 'Left';
+
+  /// en: 'Left now'
+  String get curveLeftNow => 'Left now';
+
+  /// en: '{percent} of the last dose ({dose})'
+  String curveShare({required Object percent, required Object dose}) =>
+      '${percent} of the last dose (${dose})';
+
+  /// en: 'Estimate. Half-life {halfLife}, from a source'
+  String curveSourced({required Object halfLife}) =>
+      'Estimate. Half-life ${halfLife}, from a source';
+
+  /// en: 'Estimate. Half-life {halfLife}, typed by you'
+  String curveTyped({required Object halfLife}) =>
+      'Estimate. Half-life ${halfLife}, typed by you';
+
+  /// en: 'Other sources: {halfLife}'
+  String curveOtherSources({required Object halfLife}) =>
+      'Other sources: ${halfLife}';
+
+  /// en: 'You typed this half-life. Nikki has not checked it.'
+  String get curveTypedBy =>
+      'You typed this half-life. Nikki has not checked it.';
+
+  /// en: 'Logged doses'
+  String get curveLogged => 'Logged doses';
+
+  /// en: 'With planned doses'
+  String get curvePlanned => 'With planned doses';
+
+  /// en: 'Without further doses'
+  String get curveNoMore => 'Without further doses';
+
+  /// en: 'Now'
+  String get curveNow => 'Now';
+
+  /// en: 'The band lies between the shorter and the longer half-life.'
+  String get curveBand =>
+      'The band lies between the shorter and the longer half-life.';
+
+  /// en: 'Planned doses without a time count from noon.'
+  String get curveNoonDoses => 'Planned doses without a time count from noon.';
+
+  /// en: 'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.'
+  String get curveLeavesOut =>
+      'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.';
+
+  /// en: 'There are no doses of this compound anymore.'
+  String get curveGone => 'There are no doses of this compound anymore.';
+
+  /// en: 'Without a half-life'
+  String get halfLifeMissingTitle => 'Without a half-life';
+
+  /// en: 'Without a half-life there is no curve. Tap a compound and type in its half-life, for example from the package leaflet.'
+  String get halfLifeMissingHow =>
+      'Without a half-life there is no curve. Tap a compound and type in its half-life, for example from the package leaflet.';
+
+  /// en: 'Every compound has a half-life'
+  String get halfLifeNoneMissing => 'Every compound has a half-life';
+
+  /// en: 'Type in a half-life'
+  String get halfLifeType => 'Type in a half-life';
+
+  /// en: 'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.'
+  String get halfLifeHint =>
+      'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.';
+
+  /// en: 'Patches are not counted.'
+  String get curvePatches => 'Patches are not counted.';
+
+  /// en: 'A half-life counts for everybody in this app.'
+  String get halfLifeForEverybody =>
+      'A half-life counts for everybody in this app.';
+
+  /// en: 'Half-life calculator'
+  String get halfLifeCalculator => 'Half-life calculator';
+
+  /// en: 'Dose interval'
+  String get halfLifeInterval => 'Dose interval';
+
+  /// en: 'Left when the next dose comes'
+  String get halfLifeLeftAtNext => 'Left when the next dose comes';
+
+  /// en: 'Highest, right after a dose'
+  String get halfLifeHighest => 'Highest, right after a dose';
+
+  /// en: 'Lowest, right before a dose'
+  String get halfLifeLowest => 'Lowest, right before a dose';
+
+  /// en: '{amount} × one dose'
+  String halfLifeTimesDose({required Object amount}) => '${amount} × one dose';
+
+  /// en: 'Nearly level after'
+  String get halfLifeNearlyLevel => 'Nearly level after';
+
+  /// en: 'Once it has levelled off'
+  String get halfLifeOnceLevel => 'Once it has levelled off';
+
+  /// en: 'Left, in doses'
+  String get halfLifeDrawn => 'Left, in doses';
+
+  /// en: 'Doses at the same interval, from the first one'
+  String get halfLifeDrawing =>
+      'Doses at the same interval, from the first one';
+
+  /// en: 'After one half-life half is left, after two a quarter. What is left adds up with the next dose. After {count} half-lives {percent} of the final amount is reached.'
+  String halfLifeArithmetic({required Object count, required Object percent}) =>
+      'After one half-life half is left, after two a quarter. What is left adds up with the next dose. After ${count} half-lives ${percent} of the final amount is reached.';
+
+  /// en: 'These two times are too far apart to calculate with.'
+  String get halfLifeTooFar =>
+      'These two times are too far apart to calculate with.';
+
+  /// en: '{from} to {to}'
+  String numberRange({required Object from, required Object to}) =>
+      '${from} to ${to}';
+
+  /// en: 'less than {value}'
+  String lessThan({required Object value}) => 'less than ${value}';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4146,6 +4271,38 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '1 day',
         other: '${count} days',
+      );
+
+  /// en: '(one) {{count} compound without a half-life} (other) {{count} compounds without a half-life}'
+  String halfLifeMissing({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} compound without a half-life',
+        other: '${count} compounds without a half-life',
+      );
+
+  /// en: '(one) {hour} (other) {hours}'
+  String hoursName({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'hour',
+        other: 'hours',
+      );
+
+  /// en: '(one) {day} (other) {days}'
+  String daysName({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'day',
+        other: 'days',
+      );
+
+  /// en: '(one) {week} (other) {weeks}'
+  String weeksName({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'week',
+        other: 'weeks',
       );
 }
 
@@ -5565,6 +5722,58 @@ extension on Translations {
             'Digestion counts as a share of the energy eaten.',
           'forecastStageTransition' => ({required Object kcal}) =>
               'From ${kcal} a day to upkeep',
+          'curvesTitle' => 'Left of the doses',
+          'curveLeft' => 'Left',
+          'curveLeftNow' => 'Left now',
+          'curveShare' => ({required Object percent, required Object dose}) =>
+              '${percent} of the last dose (${dose})',
+          'curveSourced' => ({required Object halfLife}) =>
+              'Estimate. Half-life ${halfLife}, from a source',
+          'curveTyped' => ({required Object halfLife}) =>
+              'Estimate. Half-life ${halfLife}, typed by you',
+          'curveOtherSources' => ({required Object halfLife}) =>
+              'Other sources: ${halfLife}',
+          'curveTypedBy' =>
+            'You typed this half-life. Nikki has not checked it.',
+          'curveLogged' => 'Logged doses',
+          'curvePlanned' => 'With planned doses',
+          'curveNoMore' => 'Without further doses',
+          'curveNow' => 'Now',
+          'curveBand' =>
+            'The band lies between the shorter and the longer half-life.',
+          'curveNoonDoses' => 'Planned doses without a time count from noon.',
+          'curveLeavesOut' =>
+            'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.',
+          'curveGone' => 'There are no doses of this compound anymore.',
+          'halfLifeMissingTitle' => 'Without a half-life',
+          'halfLifeMissingHow' =>
+            'Without a half-life there is no curve. Tap a compound and type in its half-life, for example from the package leaflet.',
+          'halfLifeNoneMissing' => 'Every compound has a half-life',
+          'halfLifeType' => 'Type in a half-life',
+          'halfLifeHint' =>
+            'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.',
+          'curvePatches' => 'Patches are not counted.',
+          'halfLifeForEverybody' =>
+            'A half-life counts for everybody in this app.',
+          'halfLifeCalculator' => 'Half-life calculator',
+          'halfLifeInterval' => 'Dose interval',
+          'halfLifeLeftAtNext' => 'Left when the next dose comes',
+          'halfLifeHighest' => 'Highest, right after a dose',
+          'halfLifeLowest' => 'Lowest, right before a dose',
+          'halfLifeTimesDose' => ({required Object amount}) =>
+              '${amount} × one dose',
+          'halfLifeNearlyLevel' => 'Nearly level after',
+          'halfLifeOnceLevel' => 'Once it has levelled off',
+          'halfLifeDrawn' => 'Left, in doses',
+          'halfLifeDrawing' => 'Doses at the same interval, from the first one',
+          'halfLifeArithmetic' => (
+                  {required Object count, required Object percent}) =>
+              'After one half-life half is left, after two a quarter. What is left adds up with the next dose. After ${count} half-lives ${percent} of the final amount is reached.',
+          'halfLifeTooFar' =>
+            'These two times are too far apart to calculate with.',
+          'numberRange' => ({required Object from, required Object to}) =>
+              '${from} to ${to}',
+          'lessThan' => ({required Object value}) => 'less than ${value}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -5887,6 +6096,30 @@ extension on Translations {
                 count,
                 one: '1 day',
                 other: '${count} days',
+              ),
+          'halfLifeMissing' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} compound without a half-life',
+                other: '${count} compounds without a half-life',
+              ),
+          'hoursName' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'hour',
+                other: 'hours',
+              ),
+          'daysName' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'day',
+                other: 'days',
+              ),
+          'weeksName' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'week',
+                other: 'weeks',
               ),
           _ => null,
         };

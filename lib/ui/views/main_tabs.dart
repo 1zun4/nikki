@@ -18,6 +18,7 @@ import 'package:mona/ui/views/body/new_tape_page.dart';
 import 'package:mona/ui/views/body/new_weight_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
+import 'package:mona/ui/views/levels/half_life_calculator_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
@@ -76,6 +77,16 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
       navKey: const ValueKey('navTabLevels'),
       backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
       buildActions: (context) => [
+        IconButton(
+          key: const ValueKey('halfLifeCalculator'),
+          tooltip: t.halfLifeCalculator,
+          icon: const Icon(Symbols.calculate_rounded),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => const HalfLifeCalculatorPage(),
+            ),
+          ),
+        ),
         IconButton(
           icon: const Icon(Symbols.lab_profile_rounded),
           onPressed: () {

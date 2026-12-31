@@ -1,0 +1,74 @@
+{
+  "title": {
+    "en": "Finasteride",
+    "de": "Finasterid"
+  },
+  "facts": [
+    {
+      "id": "finasteride_half_life",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 5,
+        "to": 6,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of finasteride",
+        "de": "Halbwertszeit von Finasterid"
+      },
+      "text": {
+        "en": "The average terminal half-life of finasteride is about 5 to 6 hours in men aged 18 to 60 and 8 hours in men over 70.",
+        "de": "Die mittlere terminale Halbwertszeit von Finasterid beträgt etwa 5 bis 6 Stunden bei Männern von 18 bis 60 Jahren und 8 Stunden bei Männern über 70 Jahren."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Finasteride (USA)",
+          "setId": "00e934bb-c15b-490a-a852-839689a1231a",
+          "quote": "Mean terminal half-life is approximately 5 to 6 hours in men 18 to 60 years of age and 8 hours in men more than 70 years of age.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In 12 healthy men aged 19 to 42, the average after the first dose of 1 mg was 4.5 hours.",
+            "de": "Bei 12 gesunden Männern von 19 bis 42 Jahren waren es nach der ersten Dosis von 1 mg im Mittel 4,5 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Finasteride (USA)",
+              "setId": "01b88593-99d3-4dd6-a7b6-5438c15bd7b7",
+              "quote": "Parameters After Multiple Doses of 1 mg/day in Healthy Men (ages 19 to 42) Mean (± SD) (n=12) *First-dose values; all other parameters are last-dose values AUC (ng•hr/mL) 53 (33.8) Peak Concentration (ng/mL) 9.2 (2.6) Time to Peak (hours) 1.3 (0.5) Half-Life (hours)* 4.5 (1.6)",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A review gives 6 to 8 hours on average.",
+            "de": "Eine Übersicht nennt im Mittel 6 bis 8 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "7689728",
+              "quote": "The elimination half-life averages 6-8 hours.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

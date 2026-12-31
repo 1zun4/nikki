@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Exenatide",
+    "de": "Exenatid"
+  },
+  "facts": [
+    {
+      "id": "exenatide_half_life",
+      "compounds": [
+        "exenatide"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of exenatide (Byetta)",
+        "de": "Halbwertszeit von Exenatid (Byetta)"
+      },
+      "text": {
+        "en": "For Byetta, injected under the skin, the US label gives an average terminal half-life of exenatide of 2.4 hours. It is the same at every dose.",
+        "de": "Für Byetta, das unter die Haut gespritzt wird, nennt die US-Packungsbeilage eine mittlere terminale Halbwertszeit von Exenatid von 2,4 Stunden. Sie ist bei jeder Dosis gleich."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Byetta (USA)",
+          "setId": "53d03c03-ebf7-418d-88a8-533eabd2ee4f",
+          "quote": "The mean apparent clearance of exenatide in humans is 9.1 L/hour and the mean terminal half-life is 2.4 hours. These pharmacokinetic characteristics of exenatide are independent of the dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

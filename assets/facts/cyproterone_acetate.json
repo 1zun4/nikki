@@ -1,0 +1,65 @@
+{
+  "title": {
+    "en": "Cyproterone acetate",
+    "de": "Cyproteronacetat"
+  },
+  "facts": [
+    {
+      "id": "cyproterone_acetate_half_life",
+      "compounds": [
+        "cyproterone acetate"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 54,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of cyproterone acetate",
+        "de": "Halbwertszeit von Cyproteronacetat"
+      },
+      "text": {
+        "en": "After a single pill with 2 mg of cyproterone acetate and ethinyl estradiol, its terminal half-life in 15 healthy women was 54 hours on average. At the end of cycle 3, it was 78.6 hours.",
+        "de": "Nach einer einzelnen Pille mit 2 mg Cyproteronacetat und Ethinylestradiol betrug die terminale Halbwertszeit bei 15 gesunden Frauen im Mittel 54 Stunden. Am Ende von Zyklus 3 waren es 78,6 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "15 healthy women",
+            "de": "15 gesunde Frauen"
+          },
+          "pmid": "8131397",
+          "doi": "10.1016/0010-7824(93)90118-q",
+          "quote": "were determined in 15 healthy women (age 19 to 34 years), following single dose administration of a combination oral contraceptive, containing 2.0 mg CPA together with 0.035 mg EE2 […] Post maximum drug levels declined biphasically with half-lives of 0.8 +/- 0.4 h and 54.0 +/- 26.0 h, respectively. […] At the end of treatment cycle three, the terminal half-life of CPA had increased to a mean value of 78.6 +/- 16.0 h",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "An older study with radioactively labeled cyproterone acetate, swallowed or injected, gives about one and a half days for men and about 2 days for women.",
+            "de": "Eine ältere Studie mit radioaktiv markiertem Cyproteronacetat, geschluckt oder gespritzt, nennt etwa anderthalb Tage bei Männern und etwa 2 Tage bei Frauen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "16 volunteers",
+                "de": "16 Freiwillige"
+              },
+              "pmid": "989367",
+              "quote": "Sixteen volunteers were given cyproterone acetate-2'-14C […] in single doses of between 2 and 12 mg i.m. and p.o. in 19 investigations. […] Cyproterone acetate was eliminated from the body with a half-life of about 1 1/2 days for men and about 2 days for women.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@
         "en": "Folate and meals",
         "de": "Folat und Mahlzeiten"
       },
+      "routes": ["oral"],
       "text": {
         "en": "The US Institute of Medicine counts 0.5 µg of folic acid on an empty stomach as much as 0.6 µg with food. Both are worth 1 µg of folate from food.",
         "de": "Das US-amerikanische Institute of Medicine rechnet 0,5 µg Folsäure auf nüchternen Magen wie 0,6 µg mit Essen. Beides ist so viel wert wie 1 µg Folat aus Lebensmitteln."

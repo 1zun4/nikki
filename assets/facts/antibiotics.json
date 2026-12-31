@@ -17,6 +17,10 @@
         "magnesium",
         "multivitamin"
       ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Antibiotics and minerals",
         "de": "Antibiotika und Mineralstoffe"
@@ -54,6 +58,10 @@
         "zinc",
         "multivitamin"
       ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
       "label": {
         "en": "Ciprofloxacin and multivitamins",
         "de": "Ciprofloxacin und Multivitamine"
@@ -74,6 +82,89 @@
           "quote": "Twelve healthy adult male volunteers participated in this four-way crossover study to investigate the effects of ferrous sulfate and multivitamins with zinc on the absorption of ciprofloxacin. […] Dose 1 was administered alone (regimen A). The subjects then received either a ferrous sulfate tablet (325 mg three times a day; regimen B) or a once-daily multivitamin with zinc (regimen C) […] dose 4 of ciprofloxacin was given (regimen D). […] areas under the concentration-time curve (AUCs) of ciprofloxacin for regimens A and D were not significantly different (14.5 +/- 2.3 versus 15.7 +/- 2.8 micrograms.h/ml, mean +/- standard deviation). The AUCs for regimen B (5.4 +/- 1.7 micrograms.h/ml) and regimen C (11.3 +/- 2.4 micrograms.h/ml) were significantly different from the AUCs for regimens A and D.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "ciprofloxacin_half_life",
+      "compounds": [
+        "ciprofloxacin"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 4,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of ciprofloxacin",
+        "de": "Halbwertszeit von Ciprofloxacin"
+      },
+      "text": {
+        "en": "After swallowing, the half-life of ciprofloxacin is about 4 hours in people with normal kidney function.",
+        "de": "Nach dem Schlucken beträgt die Halbwertszeit von Ciprofloxacin bei normaler Nierenfunktion etwa 4 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ciprofloxacin (USA)",
+          "setId": "0c355077-7361-41d0-9e82-eb31beaf5daa",
+          "quote": "Maximum serum concentrations are attained 1 to 2 hours after oral dosing. […] The serum elimination half-life in subjects with normal renal function is approximately 4 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "doxycycline_half_life",
+      "compounds": [
+        "doxycycline"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 18,
+        "to": 22,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of doxycycline",
+        "de": "Halbwertszeit von Doxycyclin"
+      },
+      "text": {
+        "en": "The half-life of doxycycline is 18 to 22 hours, with normal kidney function as well as with severely impaired kidney function.",
+        "de": "Die Halbwertszeit von Doxycyclin beträgt 18 bis 22 Stunden, bei normaler ebenso wie bei stark eingeschränkter Nierenfunktion."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Doxycycline (USA)",
+          "setId": "00ea3641-18da-4a6f-a779-e16075464d2b",
+          "quote": "Studies have shown no significant difference in serum half-life of doxycycline (range 18 to 22 hours) in individuals with normal and severely impaired renal function.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A table in the same label gives an average of 16.33 hours (standard deviation 4.53).",
+            "de": "Eine Tabelle in derselben Packungsbeilage nennt im Mittel 16,33 Stunden (Standardabweichung 4,53)."
+          },
+          "sources": [
+            {
+              "kind": "medicineLabel",
+              "name": "Doxycycline (USA)",
+              "setId": "00ea3641-18da-4a6f-a779-e16075464d2b",
+              "quote": "Average Observed Values Maximum Concentration 3.61 mcg/mL (± 0.9 sd) Time of Maximum Concentration 2.60 hr (± 1.10 sd) Elimination Rate Constant 0.049 per hr (± 0.030 sd) Half-Life 16.33 hr (± 4.53 sd)",
+              "checkedBy": "openFda",
+              "checkedOn": "2026-12-31"
+            }
+          ]
         }
       ]
     }

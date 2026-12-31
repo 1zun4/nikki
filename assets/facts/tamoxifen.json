@@ -1,0 +1,41 @@
+{
+  "title": {
+    "en": "Tamoxifen",
+    "de": "Tamoxifen"
+  },
+  "facts": [
+    {
+      "id": "tamoxifen_half_life",
+      "compounds": [
+        "tamoxifen"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 5,
+        "to": 7,
+        "unit": "days"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of tamoxifen",
+        "de": "Halbwertszeit von Tamoxifen"
+      },
+      "text": {
+        "en": "After a single swallowed dose of 20 mg, the terminal half-life of tamoxifen is about 5 to 7 days. For its breakdown product N-desmethyl tamoxifen, the label estimates about 14 days.",
+        "de": "Nach einer einzelnen geschluckten Dosis von 20 mg beträgt die terminale Halbwertszeit von Tamoxifen etwa 5 bis 7 Tage. Für das Abbauprodukt N-Desmethyltamoxifen schätzt die Packungsbeilage etwa 14 Tage."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Soltamox (USA)",
+          "setId": "1e6ff055-590c-41e6-9530-1fdf04cdbd02",
+          "quote": "a single oral dose of 20 mg tamoxifen, an average peak plasma concentration of 40 ng/mL (range 35 to 45 ng/mL) occurred approximately 5 hours after dosing. The decline in plasma concentrations of tamoxifen is biphasic with a terminal elimination half-life of about 5 to 7 days. […] steady-state concentrations for N-desmethyl tamoxifen are achieved in about 8 weeks, suggesting a half-life of approximately 14 days for this metabolite.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

@@ -237,7 +237,7 @@ class BodyLineChart extends StatelessWidget {
     );
     final rawMinY = allY.reduce(math.min);
     final rawMaxY = allY.reduce(math.max);
-    final (:minY, :maxY, :interval) = _roundedAxis(
+    final (:minY, :maxY, :interval) = roundedAxis(
       rawMinY,
       rawMaxY,
       clampMinZero: clampMinZero,
@@ -526,10 +526,12 @@ List<int>? _dashFor(ChartLineStyle style) => switch (style) {
     };
 
 /// @agent gemini-4-neon
-({double minY, double maxY, double interval}) _roundedAxis(
+/// @agent claude-opus-5-6
+({double minY, double maxY, double interval}) roundedAxis(
   double rawMin,
   double rawMax, {
   required bool clampMinZero,
+  double minInterval = 0.5,
 }) {
   final rawSpan = (rawMax - rawMin).abs();
   final target = rawSpan < 1e-6 ? 4.0 : rawSpan / 4.0;
@@ -542,7 +544,7 @@ List<int>? _dashFor(ChartLineStyle style) => switch (style) {
           : normalized <= 5.0
               ? 5.0
               : 10.0;
-  final interval = math.max(0.5, (niceFactor * magnitude).toDouble());
+  final interval = math.max(minInterval, (niceFactor * magnitude).toDouble());
   var minY = ((rawMin - interval * 0.25) / interval).floor() * interval;
   if (clampMinZero && rawMin >= 0 && minY < 0) minY = 0;
   var maxY = ((rawMax + interval * 0.25) / interval).ceil() * interval;

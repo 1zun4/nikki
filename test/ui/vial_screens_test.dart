@@ -12,6 +12,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -48,6 +49,7 @@ import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:mona/ui/views/supplies/vial_start_page.dart';
+import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -70,6 +72,7 @@ void main() {
   late PreferencesService preferences;
   late MedicationScheduleProvider schedules;
   late MedicationIntakeProvider intakes;
+  List<FactTopic> topics = const [];
   late SupplyItemProvider supplies;
   late ScheduleStateProvider states;
 
@@ -132,7 +135,7 @@ void main() {
           ChangeNotifierProvider.value(value: intakes),
           ChangeNotifierProvider.value(value: supplies),
           ChangeNotifierProvider.value(value: states),
-          ChangeNotifierProvider(create: (_) => FactProvider(topics: const [])),
+          ChangeNotifierProvider(create: (_) => FactProvider(topics: topics)),
           ChangeNotifierProvider(create: (_) => TodayProvider()),
           ChangeNotifierProvider(create: (_) => IntakeTimeProvider(schedules)),
           ChangeNotifierProvider(
@@ -214,13 +217,15 @@ void main() {
     String amount = '10',
     String? strength = '5',
     List<CompoundPart> parts = const [],
+    Molecule molecule = _tirzepatide,
+    AdministrationRoute route = AdministrationRoute.injection,
   }) =>
       Vial(
         id: 0,
         stage: stage,
         name: name,
-        molecule: _tirzepatide,
-        administrationRoute: AdministrationRoute.injection,
+        molecule: molecule,
+        administrationRoute: route,
         amount: mg(amount),
         parts: parts,
         startStrength: strength?.toFraction,
@@ -281,6 +286,55 @@ void main() {
     await tester.tap(find.text('open'));
     await flush(tester);
   }
+
+  testWidgets('a vial shows what holds for its route', (tester) async {
+    topics = [
+      for (final name in ['semaglutide', 'vitamin_c', 'zinc'])
+        FactTopicMapper.fromJson(
+            File('assets/facts/$name.json').readAsStringSync()),
+    ];
+    addTearDown(() => topics = const []);
+    await run(tester, () async {
+      await addVial(aVial(
+          name: 'Semaglutide',
+          molecule: const Molecule(name: 'semaglutide', massUnit: 'mg')));
+      await addVial(aVial(
+          name: 'Vitamin C',
+          molecule: const Molecule(name: 'vitamin c', massUnit: 'mg')));
+      await addVial(aVial(
+          name: 'Zinc',
+          molecule: const Molecule(name: 'zinc', massUnit: 'mg'),
+          route: AdministrationRoute.oral));
+    }, () async {
+      List<String> shown() => [
+            for (final fact in tester
+                .widget<CollapsibleFactsCard>(
+                    find.byType(CollapsibleFactsCard, skipOffstage: false))
+                .facts)
+              fact.id,
+          ];
+      await show(tester, VialPage(id: vialNamed('Semaglutide').id));
+      expect(shown(), contains('semaglutide_taking_injection'));
+      expect(
+          topics
+              .expand((topic) => topic.facts)
+              .where((fact) => shown().contains(fact.id))
+              .where(
+                  (fact) => !fact.holdsFor(AdministrationRoute.injection.name)),
+          isEmpty);
+
+      await tester.pageBack();
+      await flush(tester);
+      await show(tester, VialPage(id: vialNamed('Vitamin C').id));
+      expect(shown(), isNot(contains('vitamin_c_dose_limit')));
+
+      await tester.pageBack();
+      await flush(tester);
+      await show(tester, VialPage(id: vialNamed('Zinc').id));
+      expect(shown(), isNotEmpty);
+      expect(shown(), isNot(contains('zinc_iron')));
+    });
+  });
 
   testWidgets('a new vial by total amount, three at once', (tester) async {
     await run(tester, () async {}, () async {

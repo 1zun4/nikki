@@ -673,6 +673,7 @@
         "en": "Pens are for one person only",
         "de": "Pens nur für eine Person"
       },
+      "routes": ["injection"],
       "text": {
         "en": "The US labels say that a pen with several doses (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) is for one person only, also with a new needle, because infections can pass through blood.",
         "de": "Laut US-Fachinformationen ist ein Pen mit mehreren Dosen (Ozempic, Wegovy FlexTouch, KwikPen, Victoza, Saxenda) nur für eine Person, auch mit neuer Nadel, weil Infektionen über Blut übertragen werden können."

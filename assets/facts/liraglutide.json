@@ -260,6 +260,13 @@
         "liraglutide"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 13,
+        "unit": "hours"
+      },
+      "routes": [
+        "injection"
+      ],
       "text": {
         "en": "After an injection under the skin, the half-life is about 13 hours, making liraglutide suitable for once-daily dosing. Blood levels peak after 8 to 12 hours, and about 55% reaches the blood.",
         "de": "Nach einer Spritze unter die Haut beträgt die Halbwertszeit etwa 13 Stunden, sodass sich Liraglutid für einmal tägliches Spritzen eignet. Der Höchstwert im Blut kommt nach 8 bis 12 Stunden, etwa 55 % gelangen ins Blut."
@@ -327,6 +334,7 @@
         "en": "How to take liraglutide",
         "de": "Liraglutid anwenden"
       },
+      "routes": ["injection"],
       "text": {
         "en": "The US labels of Victoza and Saxenda say: once a day at any time, regardless of meals, under the skin of belly, thigh or upper arm, rotating spots within the same region.",
         "de": "Die US-Fachinformationen von Victoza und Saxenda sagen: einmal am Tag zu jeder Uhrzeit, unabhängig von Mahlzeiten, unter die Haut von Bauch, Oberschenkel oder Oberarm, die Spritzstelle im selben Bereich wechseln."
@@ -360,6 +368,7 @@
         "en": "Missed dose of liraglutide",
         "de": "Liraglutid vergessen"
       },
+      "routes": ["injection"],
       "text": {
         "en": "After a missed dose, the US labels of Victoza and Saxenda say to continue with the next regular dose and not take extra. After more than 3 days without a dose, they name restarting at 0.6 mg a day.",
         "de": "Nach einer vergessenen Dosis sagen die US-Fachinformationen von Victoza und Saxenda: mit der nächsten regulären Dosis weitermachen und nichts extra spritzen. Nach mehr als 3 Tagen Pause sehen sie wieder 0,6 mg am Tag vor."

@@ -330,4 +330,24 @@ void main() {
     });
     expect(requests.single.headers, isEmpty);
   });
+
+  test('runs without Flutter', () {
+    final seen = <String>{};
+    void follow(String path) {
+      if (!seen.add(path)) return;
+      for (final match in RegExp(r"^(?:import|part) '([^']+)'", multiLine: true)
+          .allMatches(File(path).readAsStringSync())) {
+        final uri = match[1]!;
+        expect(uri, isNot(startsWith('package:flutter')), reason: path);
+        if (uri.startsWith('package:mona/')) {
+          follow(uri.replaceFirst('package:mona/', 'lib/'));
+        } else if (!uri.contains(':')) {
+          follow(File(path).parent.uri.resolve(uri).toFilePath());
+        }
+      }
+    }
+
+    follow('tool/facts/check.dart');
+    expect(seen, contains('lib/data/model/fact.dart'));
+  });
 }

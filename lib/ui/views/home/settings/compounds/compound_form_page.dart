@@ -246,6 +246,7 @@ class _CompoundFormPageState extends State<CompoundFormPage> {
           label: t.halfLife,
           fieldKey: const ValueKey('compoundHalfLife'),
           suffixText: t.unitHours,
+          helperText: t.halfLifeForEverybody,
           errorText: _halfLifeError,
           onChanged: () => setState(() {}),
           inputType: const TextInputType.numberWithOptions(decimal: true),

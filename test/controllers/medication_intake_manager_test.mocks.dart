@@ -6,6 +6,7 @@
 import 'dart:async' as _i9;
 import 'dart:ui' as _i11;
 
+import 'package:decimal/decimal.dart' as _i28;
 import 'package:flutter/material.dart' as _i6;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mona/data/model/administration_route.dart' as _i20;
@@ -14,7 +15,7 @@ import 'package:mona/data/model/compound.dart' as _i24;
 import 'package:mona/data/model/consumable_supply_item.dart' as _i14;
 import 'package:mona/data/model/date.dart' as _i10;
 import 'package:mona/data/model/ester.dart' as _i21;
-import 'package:mona/data/model/forecast.dart' as _i28;
+import 'package:mona/data/model/forecast.dart' as _i29;
 import 'package:mona/data/model/medication_intake.dart' as _i8;
 import 'package:mona/data/model/medication_supply_item.dart' as _i13;
 import 'package:mona/data/model/molecule.dart' as _i19;
@@ -1117,6 +1118,23 @@ class MockPreferencesService extends _i1.Mock
       ) as _i9.Future<void>);
 
   @override
+  _i9.Future<void> setHalfLife(
+    _i19.Molecule? molecule,
+    _i28.Decimal? hours,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setHalfLife,
+          [
+            molecule,
+            hours,
+          ],
+        ),
+        returnValue: _i9.Future<void>.value(),
+        returnValueForMissingStub: _i9.Future<void>.value(),
+      ) as _i9.Future<void>);
+
+  @override
   _i9.Future<void> addCustomMolecule(_i19.Molecule? molecule) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1315,7 +1333,7 @@ class MockPreferencesService extends _i1.Mock
       ) as _i9.Future<void>);
 
   @override
-  _i9.Future<void> setForecastPlan(_i28.ForecastPlan? plan) =>
+  _i9.Future<void> setForecastPlan(_i29.ForecastPlan? plan) =>
       (super.noSuchMethod(
         Invocation.method(
           #setForecastPlan,

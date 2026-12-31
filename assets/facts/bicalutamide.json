@@ -1,0 +1,40 @@
+{
+  "title": {
+    "en": "Bicalutamide",
+    "de": "Bicalutamid"
+  },
+  "facts": [
+    {
+      "id": "bicalutamide_half_life",
+      "compounds": [
+        "bicalutamide"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 5.8,
+        "unit": "days"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of bicalutamide",
+        "de": "Halbwertszeit von Bicalutamid"
+      },
+      "text": {
+        "en": "In 30 healthy men, the active form of bicalutamide had an average half-life of 5.8 days (standard deviation 2.29).",
+        "de": "Bei 30 gesunden Männern hatte die wirksame Form von Bicalutamid im Mittel eine Halbwertszeit von 5,8 Tagen (Standardabweichung 2,29)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bicalutamide (USA)",
+          "setId": "10e21544-f181-4cf8-9824-df0f49d19511",
+          "quote": "Bicalutamide Active Enantiomer Parameter Mean Standard Deviation Normal Males (n=30) Apparent Oral Clearance (L/hr) 0.320 0.103 Single Dose Peak Concentration (mcg/mL) 0.768 0.178 Single Dose Time to Peak Concentration (hours) 31.3 14.6 Half-life (days) 5.8 2.29",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

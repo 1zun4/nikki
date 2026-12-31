@@ -1,4 +1,6 @@
+import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:mona/data/model/half_life.dart';
 
 part 'fact.mapper.dart';
 
@@ -19,9 +21,15 @@ class FactTopic with FactTopicMappable {
 class Statement with StatementMappable {
   final LocalizedText text;
   final List<FactSource> sources;
+  final HalfLife? halfLife;
 
-  Statement({required this.text, required this.sources}) {
+  Statement({required this.text, required this.sources, this.halfLife}) {
     if (sources.isEmpty) throw ArgumentError('"${text.en}" has no source');
+    if (halfLife case final halfLife?) {
+      if (!sources.expand((source) => source.quoteParts).any(halfLife.isIn)) {
+        throw ArgumentError('no quote of "${text.en}" has its half-life');
+      }
+    }
   }
 }
 
@@ -34,6 +42,7 @@ class Fact extends Statement with FactMappable {
   final List<String> alongside;
   final FactAspect? aspect;
   final LocalizedText? label;
+  final List<String> routes;
   final List<Statement> disagreeing;
 
   Fact({
@@ -42,6 +51,8 @@ class Fact extends Statement with FactMappable {
     this.alongside = const [],
     this.aspect,
     this.label,
+    super.halfLife,
+    this.routes = const [],
     required super.text,
     required super.sources,
     this.disagreeing = const [],
@@ -55,6 +66,29 @@ class Fact extends Statement with FactMappable {
     if (compounds.isEmpty && alongside.isNotEmpty) {
       throw ArgumentError('$id is alongside nothing');
     }
+    if (halfLife != null) {
+      if (aspect != FactAspect.halfLife || compounds.isEmpty) {
+        throw ArgumentError('$id is not about a half-life');
+      }
+      if (routes.isEmpty) throw ArgumentError('$id has no route');
+    }
+  }
+
+  bool holdsFor(String? route) =>
+      route == null || routes.isEmpty || routes.contains(route);
+
+  HalfLife? get disagreeingHalfLife {
+    final own = halfLife;
+    final others = [
+      for (final other in disagreeing)
+        if (other.halfLife case final it?) it,
+    ];
+    if (own == null || !others.any(own.differsWidelyFrom)) return null;
+    final shortest = minBy(others, (it) => it.shortestHours)!;
+    final longest = maxBy(others, (it) => it.longestHours)!;
+    return shortest.unit == longest.unit
+        ? HalfLife(from: shortest.from, to: longest.to, unit: longest.unit)
+        : HalfLife(from: shortest.shortestHours, to: longest.longestHours);
   }
 
   List<Statement> get statements => [this, ...disagreeing];

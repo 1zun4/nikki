@@ -13,6 +13,7 @@
         "en": "Vitamin B1 single dose",
         "de": "Vitamin B1 Einzeldosis"
       },
+      "routes": ["oral"],
       "text": {
         "en": "Above 5 mg a day, a smaller share of vitamin B1 is absorbed, and absorbed vitamin B1 is excreted in the urine.",
         "de": "Über 5 mg am Tag wird ein kleinerer Anteil von Vitamin B1 aufgenommen, und aufgenommenes Vitamin B1 wird über den Urin ausgeschieden."

@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Oxytocin",
+    "de": "Oxytocin"
+  },
+  "facts": [
+    {
+      "id": "oxytocin_half_life",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of oxytocin",
+        "de": "Halbwertszeit von Oxytocin"
+      },
+      "text": {
+        "en": "Measured after an injection into a vein: The half-life of oxytocin was 6 minutes 22 seconds in men and 6 minutes 53 seconds in women.",
+        "de": "Gemessen nach einer Spritze in eine Vene: Die Halbwertszeit von Oxytocin betrug bei Männern 6 Minuten 22 Sekunden und bei Frauen 6 Minuten 53 Sekunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 healthy men and 4 healthy women",
+            "de": "5 gesunde Männer und 4 gesunde Frauen"
+          },
+          "pmid": "6618287",
+          "doi": "10.1159/000299248",
+          "quote": "Serum oxytocin levels were assayed in five healthy male volunteers and four healthy non pregnant female volunteers after rapid intravenous injection of 2 U synthetic oxytocin. […] The half-life (T1/2) of oxytocin was 6 min 22 s in male and 6 min 53 s in female serum.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show Locale, TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/body_units.dart';
@@ -347,12 +348,17 @@ void main() {
 
   test('molecules and sites travel with the backup', () async {
     await preferences.addCustomMolecule(aMolecule(name: 'nulcac2'));
+    await preferences.setHalfLife(
+        aMolecule(name: 'semaglutide'), Decimal.fromInt(150));
     final content = await backup();
     await preferences.removeCustomMolecule('nulcac2');
+    await preferences.setHalfLife(aMolecule(name: 'semaglutide'), null);
 
     await restore(content);
 
     expect(preferences.customMolecules, [aMolecule(name: 'nulcac2')]);
+    expect(preferences.compoundByKey('semaglutide')!.halfLifeHours,
+        Decimal.fromInt(150));
   });
 
   test('every device setting round-trips through backup and restore', () async {
