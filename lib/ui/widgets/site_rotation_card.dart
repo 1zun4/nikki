@@ -114,7 +114,7 @@ class _SiteGroupDialog extends StatelessWidget {
               RadioListTile<int?>(
                 value: group.id,
                 title: Text(group.name),
-                subtitle: Text(group.sitesIn(placements).localizedNames),
+                subtitle: Text(group.localizedSites(placements)),
               ),
             ListTile(
               key: const ValueKey('newSiteGroup'),

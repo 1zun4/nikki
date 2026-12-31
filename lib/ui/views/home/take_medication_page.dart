@@ -509,7 +509,8 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               FormInfoText(infoText: t.drawAmount(draw: draw)),
             FormSpacer(),
             if (usesPlacements && _orderedPlacements.isNotEmpty) ...[
-              if (_regimen.siteGroup case final group?)
+              if (_regimen.siteGroup case final group?
+                  when _orderedPlacements.any(group.sites.contains))
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Text(

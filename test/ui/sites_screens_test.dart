@@ -217,6 +217,21 @@ void main() {
     });
   });
 
+  testWidgets('a group without a site left stands for all sites',
+      (tester) async {
+    await tester.runAsync(() async {
+      await preferences.setPlacementsList([_belly]);
+      final soft = await save('Soft', [_arm]);
+      await states.setState(ScheduleState(scheduleId: 1, siteGroup: soft.id));
+    });
+    await show(tester, TakeMedicationPage(weekly));
+    expect(isChosen(tester, 'Belly'), isTrue);
+    expect(find.text('Soft'), findsNothing);
+    await show(tester, const SchedulePage(scheduleId: 1));
+    expect(find.text('Soft'), findsOneWidget);
+    expect(find.text('All sites'), findsOneWidget);
+  });
+
   testWidgets('a new group from the schedule form is stored once',
       (tester) async {
     await tester.runAsync(() => preferences.setPlacementsList([_belly, _arm]));

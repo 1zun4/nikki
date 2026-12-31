@@ -73,10 +73,7 @@ class ApplicationSitesPage extends StatelessWidget {
           for (final group in groups)
             TappableListTile(
               title: group.name,
-              subtitle: switch (group.sitesIn(sites)) {
-                [] => t.siteRotationAll,
-                final own => own.localizedNames,
-              },
+              subtitle: group.localizedSites(sites),
               trailing: const Icon(Symbols.chevron_right_rounded),
               onTap: () => _open(context, SiteGroupPage(group: group)),
             ),

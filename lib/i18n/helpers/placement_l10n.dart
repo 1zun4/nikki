@@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/site_group.dart';
 import 'package:mona/i18n/helpers/date_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 
@@ -37,6 +38,15 @@ extension PlacementsL10n on Iterable<Placement> {
 
   Placement? called(String name) => firstWhereOrNull((it) =>
       it.localizedName.trim().toLowerCase() == name.trim().toLowerCase());
+}
+
+/// @agent claude-opus-5-6
+extension SiteGroupL10n on SiteGroup {
+  String localizedSites(List<Placement> placements) =>
+      switch (sitesIn(placements)) {
+        [] => t.siteRotationAll,
+        final sites => sites.localizedNames,
+      };
 }
 
 /// @agent claude-opus-5-6
