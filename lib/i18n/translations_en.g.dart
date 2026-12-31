@@ -2158,92 +2158,441 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get ownAmountsKeepUnit =>
       'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.';
 
-  /// en: 'Groups'
-  String get siteGroups => 'Groups';
+  /// en: 'Not chosen'
+  String get syringeNone => 'Not chosen';
 
-  /// en: 'New group'
-  String get newSiteGroup => 'New group';
+  /// en: 'Vial'
+  String get vial => 'Vial';
 
-  /// en: 'Edit group'
-  String get editSiteGroup => 'Edit group';
+  /// en: 'Ready to use or still powder'
+  String get vialHint => 'Ready to use or still powder';
 
-  /// en: 'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.'
-  String get siteGroupsHint =>
-      'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.';
+  /// en: 'New vial'
+  String get newVial => 'New vial';
 
-  /// en: 'Choose at least one site.'
-  String get siteGroupNoSite => 'Choose at least one site.';
+  /// en: 'Ready to use'
+  String get vialReady => 'Ready to use';
 
-  /// en: 'Schedules with this group go back to all sites. Past doses stay.'
-  String get siteGroupDeleteHint =>
-      'Schedules with this group go back to all sites. Past doses stay.';
+  /// en: 'Powder'
+  String get vialPowder => 'Powder';
 
-  /// en: 'There is already a group with this name.'
-  String get siteGroupTaken => 'There is already a group with this name.';
+  /// en: 'Total amount'
+  String get vialByTotal => 'Total amount';
 
-  /// en: 'Sites'
-  String get siteRotation => 'Sites';
+  /// en: 'Strength'
+  String get vialByStrength => 'Strength';
 
-  /// en: 'All sites'
-  String get siteRotationAll => 'All sites';
+  /// en: 'Amount in the whole vial'
+  String get vialAmount => 'Amount in the whole vial';
 
-  /// en: 'Other sites'
-  String get siteRotationOther => 'Other sites';
+  /// en: 'Liquid in the whole vial'
+  String get vialVolume => 'Liquid in the whole vial';
 
-  /// en: 'Suggested'
-  String get siteSuggested => 'Suggested';
+  /// en: 'Strength'
+  String get vialStrength => 'Strength';
 
-  /// en: 'Never used'
-  String get siteNeverUsed => 'Never used';
+  /// en: 'How many of these'
+  String get vialCount => 'How many of these';
 
-  /// en: 'Last used: {when}'
-  String siteLastUse({required Object when}) => 'Last used: ${when}';
+  /// en: 'Keep in reserve'
+  String get vialReserveSwitch => 'Keep in reserve';
 
-  /// en: 'Rename site'
-  String get siteRename => 'Rename site';
+  /// en: 'Nikki does not suggest it when you log a dose.'
+  String get vialReserveHint =>
+      'Nikki does not suggest it when you log a dose.';
 
-  /// en: 'Past doses get the new name too.'
-  String get siteRenameHint => 'Past doses get the new name too.';
+  /// en: 'Blend'
+  String get blend => 'Blend';
 
-  /// en: 'There is already a site with this name.'
-  String get siteTaken => 'There is already a site with this name.';
+  /// en: 'Two to five compounds in one vial'
+  String get blendHint => 'Two to five compounds in one vial';
 
-  /// en: 'Delete site'
-  String get siteDelete => 'Delete site';
+  /// en: 'Compounds in the vial'
+  String get blendParts => 'Compounds in the vial';
 
-  /// en: 'It is no longer suggested. Past doses keep it.'
-  String get siteDeleteHint => 'It is no longer suggested. Past doses keep it.';
+  /// en: 'Together'
+  String get blendTotalAmount => 'Together';
 
-  /// en: 'Bring back'
-  String get siteBringBack => 'Bring back';
+  /// en: 'In use'
+  String get stageInUse => 'In use';
 
-  /// en: 'Deleted, but in past doses'
-  String get sitesEarlier => 'Deleted, but in past doses';
+  /// en: 'In reserve'
+  String get stageReserve => 'In reserve';
 
-  /// en: 'Start with twelve sites'
-  String get sitesTwelve => 'Start with twelve sites';
+  /// en: 'Empty'
+  String get stageEmpty => 'Empty';
 
-  /// en: 'Pick which ones to add. You can rename and delete them.'
-  String get sitesTwelveHint =>
-      'Pick which ones to add. You can rename and delete them.';
+  /// en: 'Discarded'
+  String get stageDiscarded => 'Discarded';
 
-  /// en: 'Upper left abdomen'
-  String get siteUpperLeftAbdomen => 'Upper left abdomen';
+  /// en: 'Powder'
+  String get stagePowder => 'Powder';
 
-  /// en: 'Upper right abdomen'
-  String get siteUpperRightAbdomen => 'Upper right abdomen';
+  /// en: 'Mixing liquid'
+  String get mixingLiquid => 'Mixing liquid';
 
-  /// en: 'Lower left abdomen'
-  String get siteLowerLeftAbdomen => 'Lower left abdomen';
+  /// en: 'Mixing liquids'
+  String get mixingLiquids => 'Mixing liquids';
 
-  /// en: 'Lower right abdomen'
-  String get siteLowerRightAbdomen => 'Lower right abdomen';
+  /// en: 'For example a bottle of BAC water'
+  String get mixingLiquidHint => 'For example a bottle of BAC water';
 
-  /// en: 'Left hip'
-  String get siteLeftHip => 'Left hip';
+  /// en: 'Liquid in the full bottle'
+  String get bottleVolume => 'Liquid in the full bottle';
 
-  /// en: 'Right hip'
-  String get siteRightHip => 'Right hip';
+  /// en: 'Bottle'
+  String get bottle => 'Bottle';
+
+  /// en: 'No bottle'
+  String get bottleNone => 'No bottle';
+
+  /// en: 'Used for vials'
+  String get bottleUsed => 'Used for vials';
+
+  /// en: 'Brand'
+  String get brand => 'Brand';
+
+  /// en: 'Lot number'
+  String get lotNumber => 'Lot number';
+
+  /// en: 'Pharmacy'
+  String get pharmacy => 'Pharmacy';
+
+  /// en: 'Mixed on'
+  String get mixedOn => 'Mixed on';
+
+  /// en: 'Opened on'
+  String get openedOn => 'Opened on';
+
+  /// en: 'Expires on'
+  String get expiresOn => 'Expires on';
+
+  /// en: 'Discard on'
+  String get discardOn => 'Discard on';
+
+  /// en: 'Remove the date'
+  String get clearDate => 'Remove the date';
+
+  /// en: 'Details'
+  String get vialDetails => 'Details';
+
+  /// en: 'Edit details'
+  String get editDetails => 'Edit details';
+
+  /// en: 'Left'
+  String get left => 'Left';
+
+  /// en: '{left} left'
+  String leftOf({required Object left}) => '${left} left';
+
+  /// en: 'of {total}'
+  String leftOfTotal({required Object total}) => 'of ${total}';
+
+  /// en: 'Mix'
+  String get mixVial => 'Mix';
+
+  /// en: 'Liquid added'
+  String get mixingLiquidAdded => 'Liquid added';
+
+  /// en: 'From another bottle too'
+  String get anotherBottle => 'From another bottle too';
+
+  /// en: 'Remove this liquid'
+  String get removeBottle => 'Remove this liquid';
+
+  /// en: 'In the vial afterwards'
+  String get mixedResult => 'In the vial afterwards';
+
+  /// en: 'Add liquid'
+  String get addLiquid => 'Add liquid';
+
+  /// en: 'The vial gets weaker, the draw bigger.'
+  String get addLiquidHint => 'The vial gets weaker, the draw bigger.';
+
+  /// en: 'Change liquid'
+  String get changeLiquid => 'Change liquid';
+
+  /// en: 'Fill in one. Nikki works out the other two.'
+  String get liquidExplanation => 'Fill in one. Nikki works out the other two.';
+
+  /// en: 'Liquid added'
+  String get liquidAdded => 'Liquid added';
+
+  /// en: 'Before'
+  String get before => 'Before';
+
+  /// en: 'After'
+  String get after => 'After';
+
+  /// en: 'What changes'
+  String get strengthChanges => 'What changes';
+
+  /// en: 'Left in the vial'
+  String get amountStays => 'Left in the vial';
+
+  /// en: 'Check this one yourself'
+  String get checkYourself => 'Check this one yourself';
+
+  /// en: 'You typed its draw: {draw}'
+  String checkYourselfHint({required Object draw}) =>
+      'You typed its draw: ${draw}';
+
+  /// en: 'This also changes the strength of {name} now.'
+  String strengthChangeNotice({required Object name}) =>
+      'This also changes the strength of ${name} now.';
+
+  /// en: 'Save anyway'
+  String get applyChange => 'Save anyway';
+
+  /// en: 'Which one is right?'
+  String get doseQuestions => 'Which one is right?';
+
+  /// en: '{date}: entered with {typed}, but the vial had {real}.'
+  String doseQuestion(
+          {required Object date,
+          required Object typed,
+          required Object real}) =>
+      '${date}: entered with ${typed}, but the vial had ${real}.';
+
+  /// en: '{draw} drawn, that was {dose}'
+  String keepDrawnAnswer({required Object draw, required Object dose}) =>
+      '${draw} drawn, that was ${dose}';
+
+  /// en: '{dose} taken, that was {draw}'
+  String keepDoseAnswer({required Object dose, required Object draw}) =>
+      '${dose} taken, that was ${draw}';
+
+  /// en: 'Which strength did it have?'
+  String get doseHasQuestion => 'Which strength did it have?';
+
+  /// en: 'The vial had another strength at that time. Answer it on the vial's page.'
+  String get doseHasQuestionHint =>
+      'The vial had another strength at that time. Answer it on the vial\'s page.';
+
+  /// en: 'Adjust what is left'
+  String get adjustVial => 'Adjust what is left';
+
+  /// en: 'Something was spilled, or you counted'
+  String get adjustVialHint => 'Something was spilled, or you counted';
+
+  /// en: 'Left in the vial now'
+  String get leftInVialNow => 'Left in the vial now';
+
+  /// en: 'Reason'
+  String get adjustmentReason => 'Reason';
+
+  /// en: 'Spilled'
+  String get reasonSpilled => 'Spilled';
+
+  /// en: 'Measured again'
+  String get reasonCounted => 'Measured again';
+
+  /// en: 'Other'
+  String get reasonOther => 'Other';
+
+  /// en: 'Edited'
+  String get reasonEdited => 'Edited';
+
+  /// en: 'Import'
+  String get reasonImport => 'Import';
+
+  /// en: 'Delete this adjustment?'
+  String get deleteAdjustment => 'Delete this adjustment?';
+
+  /// en: 'Delete this liquid?'
+  String get deleteLiquid => 'Delete this liquid?';
+
+  /// en: 'Put in reserve'
+  String get putInReserve => 'Put in reserve';
+
+  /// en: 'Use this vial'
+  String get putInUse => 'Use this vial';
+
+  /// en: 'Mark as discarded'
+  String get discardVial => 'Mark as discarded';
+
+  /// en: 'Its history stays.'
+  String get discardVialHint => 'Its history stays.';
+
+  /// en: 'At the start'
+  String get vialFilled => 'At the start';
+
+  /// en: 'Correct the start'
+  String get correctStart => 'Correct the start';
+
+  /// en: 'Another unit would turn earlier amounts into other ones'
+  String get unitWouldChange =>
+      'Another unit would turn earlier amounts into other ones';
+
+  /// en: 'Mixed'
+  String get vialMixed => 'Mixed';
+
+  /// en: 'with {amount} lost'
+  String historyWaste({required Object amount}) => 'with ${amount} lost';
+
+  /// en: 'Adjusted'
+  String get historyAdjustment => 'Adjusted';
+
+  /// en: 'Liquid added'
+  String get historyLiquid => 'Liquid added';
+
+  /// en: 'then {left}'
+  String historyLeft({required Object left}) => 'then ${left}';
+
+  /// en: 'new strength {strength}'
+  String historyNewStrength({required Object strength}) =>
+      'new strength ${strength}';
+
+  /// en: 'Show all ({count})'
+  String moreHistory({required Object count}) => 'Show all (${count})';
+
+  /// en: 'Without a date'
+  String get undated => 'Without a date';
+
+  /// en: 'Draw'
+  String get drawTitle => 'Draw';
+
+  /// en: '{units} ({volume})'
+  String drawPair({required Object units, required Object volume}) =>
+      '${units} (${volume})';
+
+  /// en: '{draw} on a syringe with {size}'
+  String drawOnSyringe({required Object draw, required Object size}) =>
+      '${draw} on a syringe with ${size}';
+
+  /// en: 'In this draw'
+  String get inThisDraw => 'In this draw';
+
+  /// en: 'Take the rest from another vial'
+  String get takeRestFrom => 'Take the rest from another vial';
+
+  /// en: 'Only from one vial'
+  String get onlyOneVial => 'Only from one vial';
+
+  /// en: '1. {name}'
+  String firstVial({required Object name}) => '1. ${name}';
+
+  /// en: '2. {name}'
+  String secondVial({required Object name}) => '2. ${name}';
+
+  /// en: 'Taken from two vials'
+  String get splitVials => 'Taken from two vials';
+
+  /// en: 'Deleted vial'
+  String get deletedVial => 'Deleted vial';
+
+  /// en: 'Smaller than what came from the other vial'
+  String get splitTooSmall => 'Smaller than what came from the other vial';
+
+  /// en: 'What happened to the strength?'
+  String get strengthWrongTitle => 'What happened to the strength?';
+
+  /// en: 'It was wrong from the start'
+  String get strengthWrongFromStart => 'It was wrong from the start';
+
+  /// en: 'The liquid stays, the amount is worked out anew.'
+  String get strengthWrongFromStartHint =>
+      'The liquid stays, the amount is worked out anew.';
+
+  /// en: 'I added liquid'
+  String get strengthLiquidAdded => 'I added liquid';
+
+  /// en: 'The amount stays, the vial gets weaker.'
+  String get strengthLiquidAddedHint =>
+      'The amount stays, the vial gets weaker.';
+
+  /// en: 'Liquid went into this vial. Correct volume and strength in the entries on its page.'
+  String get strengthInEntries =>
+      'Liquid went into this vial. Correct volume and strength in the entries on its page.';
+
+  /// en: 'Mixing calculator'
+  String get mixingCalculator => 'Mixing calculator';
+
+  /// en: 'New vial'
+  String get calculatorNewVial => 'New vial';
+
+  /// en: 'Vial in use'
+  String get calculatorInUse => 'Vial in use';
+
+  /// en: 'Choose a vial'
+  String get calculatorChooseVial => 'Choose a vial';
+
+  /// en: 'Dose'
+  String get calculatorDose => 'Dose';
+
+  /// en: 'No vial is in use.'
+  String get calculatorNoVials => 'No vial is in use.';
+
+  /// en: 'Nikki calculates with what you type in and suggests nothing.'
+  String get calculatorArithmetic =>
+      'Nikki calculates with what you type in and suggests nothing.';
+
+  /// en: 'No liquid yet'
+  String get problemNotMixed => 'No liquid yet';
+
+  /// en: 'The strength is missing'
+  String get problemNoStrength => 'The strength is missing';
+
+  /// en: 'The amount is missing'
+  String get problemNoDose => 'The amount is missing';
+
+  /// en: 'The vial was empty when the liquid came in'
+  String get problemEmptyWhenLiquidCame =>
+      'The vial was empty when the liquid came in';
+
+  /// en: 'Nothing is left in the vial'
+  String get problemEmpty => 'Nothing is left in the vial';
+
+  /// en: 'Enter a number above 0'
+  String get problemNotPositive => 'Enter a number above 0';
+
+  /// en: 'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.'
+  String get problemTakesLiquidAway =>
+      'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.';
+
+  /// en: 'This is not after the vial was mixed'
+  String get problemBeforeMixing => 'This is not after the vial was mixed';
+
+  /// en: 'The bottle does not hold that much'
+  String get problemBottleTooEmpty => 'The bottle does not hold that much';
+
+  /// en: 'The vial does not hold that much'
+  String get problemVialTooEmpty => 'The vial does not hold that much';
+
+  /// en: 'More than the vial ever held'
+  String get problemMoreThanItHeld => 'More than the vial ever held';
+
+  /// en: 'Does not fit into this syringe'
+  String get problemSyringeTooSmall => 'Does not fit into this syringe';
+
+  /// en: 'The compounds have different units'
+  String get problemDifferentUnits => 'The compounds have different units';
+
+  /// en: 'Answer the questions about earlier doses first'
+  String get problemDosesToAnswer =>
+      'Answer the questions about earlier doses first';
+
+  /// en: 'Delete {name}?'
+  String deleteVialQuestion({required Object name}) => 'Delete ${name}?';
+
+  /// en: 'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.'
+  String get deleteMixedVialHint =>
+      'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.';
+
+  /// en: 'Time'
+  String get time => 'Time';
+
+  /// en: 'Syringe'
+  String get syringeSize => 'Syringe';
+
+  /// en: 'In the vial afterwards'
+  String get volumeAfterwards => 'In the vial afterwards';
+
+  /// en: 'Strength afterwards'
+  String get strengthAfterwards => 'Strength afterwards';
+
+  /// en: 'Compound (optional)'
+  String get compoundOptional => 'Compound (optional)';
 
   /// en: 'Sign in'
   String get signIn => 'Sign in';
@@ -2411,6 +2760,93 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Signing out did not work. Try again.'
   String get signOutFailed => 'Signing out did not work. Try again.';
+
+  /// en: 'Groups'
+  String get siteGroups => 'Groups';
+
+  /// en: 'New group'
+  String get newSiteGroup => 'New group';
+
+  /// en: 'Edit group'
+  String get editSiteGroup => 'Edit group';
+
+  /// en: 'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.'
+  String get siteGroupsHint =>
+      'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.';
+
+  /// en: 'Choose at least one site.'
+  String get siteGroupNoSite => 'Choose at least one site.';
+
+  /// en: 'Schedules with this group go back to all sites. Past doses stay.'
+  String get siteGroupDeleteHint =>
+      'Schedules with this group go back to all sites. Past doses stay.';
+
+  /// en: 'There is already a group with this name.'
+  String get siteGroupTaken => 'There is already a group with this name.';
+
+  /// en: 'Sites'
+  String get siteRotation => 'Sites';
+
+  /// en: 'All sites'
+  String get siteRotationAll => 'All sites';
+
+  /// en: 'Other sites'
+  String get siteRotationOther => 'Other sites';
+
+  /// en: 'Suggested'
+  String get siteSuggested => 'Suggested';
+
+  /// en: 'Never used'
+  String get siteNeverUsed => 'Never used';
+
+  /// en: 'Last used: {when}'
+  String siteLastUse({required Object when}) => 'Last used: ${when}';
+
+  /// en: 'Rename site'
+  String get siteRename => 'Rename site';
+
+  /// en: 'Past doses get the new name too.'
+  String get siteRenameHint => 'Past doses get the new name too.';
+
+  /// en: 'There is already a site with this name.'
+  String get siteTaken => 'There is already a site with this name.';
+
+  /// en: 'Delete site'
+  String get siteDelete => 'Delete site';
+
+  /// en: 'It is no longer suggested. Past doses keep it.'
+  String get siteDeleteHint => 'It is no longer suggested. Past doses keep it.';
+
+  /// en: 'Bring back'
+  String get siteBringBack => 'Bring back';
+
+  /// en: 'Deleted, but in past doses'
+  String get sitesEarlier => 'Deleted, but in past doses';
+
+  /// en: 'Start with twelve sites'
+  String get sitesTwelve => 'Start with twelve sites';
+
+  /// en: 'Pick which ones to add. You can rename and delete them.'
+  String get sitesTwelveHint =>
+      'Pick which ones to add. You can rename and delete them.';
+
+  /// en: 'Upper left abdomen'
+  String get siteUpperLeftAbdomen => 'Upper left abdomen';
+
+  /// en: 'Upper right abdomen'
+  String get siteUpperRightAbdomen => 'Upper right abdomen';
+
+  /// en: 'Lower left abdomen'
+  String get siteLowerLeftAbdomen => 'Lower left abdomen';
+
+  /// en: 'Lower right abdomen'
+  String get siteLowerRightAbdomen => 'Lower right abdomen';
+
+  /// en: 'Left hip'
+  String get siteLeftHip => 'Left hip';
+
+  /// en: 'Right hip'
+  String get siteRightHip => 'Right hip';
 
   /// en: 'Food'
   String get bodyFood => 'Food';
@@ -2969,12 +3405,20 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: '${count} doses left',
       );
 
-  /// en: '(one) {{count} dose} (other) {{count} doses}'
-  String siteUses({required num count}) =>
+  /// en: '(one) {unit} (other) {units}'
+  String syringeUnits({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
-        one: '${count} dose',
-        other: '${count} doses',
+        one: 'unit',
+        other: 'units',
+      );
+
+  /// en: '(one) {Afterwards Nikki asks about {count} dose.} (other) {Afterwards Nikki asks about {count} doses.}'
+  String dosesToAnswerLater({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Afterwards Nikki asks about ${count} dose.',
+        other: 'Afterwards Nikki asks about ${count} doses.',
       );
 
   /// en: '(one) {{count} value made no sense and was left out} (other) {{count} values made no sense and were left out}'
@@ -2991,6 +3435,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} day could not be read and stays as it was',
         other: '${count} days could not be read and stay as they were',
+      );
+
+  /// en: '(one) {{count} dose} (other) {{count} doses}'
+  String siteUses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose',
+        other: '${count} doses',
       );
 
   /// en: '(one) {{amount} portion} (other) {{amount} portions}'
@@ -3864,37 +4316,165 @@ extension on Translations {
               'The end date ${date} is dropped.',
           'ownAmountsKeepUnit' =>
             'Single doses or steps hold amounts in the old unit. Remove them under Scheduling first and enter them again after this change.',
-          'siteGroups' => 'Groups',
-          'newSiteGroup' => 'New group',
-          'editSiteGroup' => 'Edit group',
-          'siteGroupsHint' =>
-            'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.',
-          'siteGroupNoSite' => 'Choose at least one site.',
-          'siteGroupDeleteHint' =>
-            'Schedules with this group go back to all sites. Past doses stay.',
-          'siteGroupTaken' => 'There is already a group with this name.',
-          'siteRotation' => 'Sites',
-          'siteRotationAll' => 'All sites',
-          'siteRotationOther' => 'Other sites',
-          'siteSuggested' => 'Suggested',
-          'siteNeverUsed' => 'Never used',
-          'siteLastUse' => ({required Object when}) => 'Last used: ${when}',
-          'siteRename' => 'Rename site',
-          'siteRenameHint' => 'Past doses get the new name too.',
-          'siteTaken' => 'There is already a site with this name.',
-          'siteDelete' => 'Delete site',
-          'siteDeleteHint' => 'It is no longer suggested. Past doses keep it.',
-          'siteBringBack' => 'Bring back',
-          'sitesEarlier' => 'Deleted, but in past doses',
-          'sitesTwelve' => 'Start with twelve sites',
-          'sitesTwelveHint' =>
-            'Pick which ones to add. You can rename and delete them.',
-          'siteUpperLeftAbdomen' => 'Upper left abdomen',
-          'siteUpperRightAbdomen' => 'Upper right abdomen',
-          'siteLowerLeftAbdomen' => 'Lower left abdomen',
-          'siteLowerRightAbdomen' => 'Lower right abdomen',
-          'siteLeftHip' => 'Left hip',
-          'siteRightHip' => 'Right hip',
+          'syringeNone' => 'Not chosen',
+          'vial' => 'Vial',
+          'vialHint' => 'Ready to use or still powder',
+          'newVial' => 'New vial',
+          'vialReady' => 'Ready to use',
+          'vialPowder' => 'Powder',
+          'vialByTotal' => 'Total amount',
+          'vialByStrength' => 'Strength',
+          'vialAmount' => 'Amount in the whole vial',
+          'vialVolume' => 'Liquid in the whole vial',
+          'vialStrength' => 'Strength',
+          'vialCount' => 'How many of these',
+          'vialReserveSwitch' => 'Keep in reserve',
+          'vialReserveHint' => 'Nikki does not suggest it when you log a dose.',
+          'blend' => 'Blend',
+          'blendHint' => 'Two to five compounds in one vial',
+          'blendParts' => 'Compounds in the vial',
+          'blendTotalAmount' => 'Together',
+          'stageInUse' => 'In use',
+          'stageReserve' => 'In reserve',
+          'stageEmpty' => 'Empty',
+          'stageDiscarded' => 'Discarded',
+          'stagePowder' => 'Powder',
+          'mixingLiquid' => 'Mixing liquid',
+          'mixingLiquids' => 'Mixing liquids',
+          'mixingLiquidHint' => 'For example a bottle of BAC water',
+          'bottleVolume' => 'Liquid in the full bottle',
+          'bottle' => 'Bottle',
+          'bottleNone' => 'No bottle',
+          'bottleUsed' => 'Used for vials',
+          'brand' => 'Brand',
+          'lotNumber' => 'Lot number',
+          'pharmacy' => 'Pharmacy',
+          'mixedOn' => 'Mixed on',
+          'openedOn' => 'Opened on',
+          'expiresOn' => 'Expires on',
+          'discardOn' => 'Discard on',
+          'clearDate' => 'Remove the date',
+          'vialDetails' => 'Details',
+          'editDetails' => 'Edit details',
+          'left' => 'Left',
+          'leftOf' => ({required Object left}) => '${left} left',
+          'leftOfTotal' => ({required Object total}) => 'of ${total}',
+          'mixVial' => 'Mix',
+          'mixingLiquidAdded' => 'Liquid added',
+          'anotherBottle' => 'From another bottle too',
+          'removeBottle' => 'Remove this liquid',
+          'mixedResult' => 'In the vial afterwards',
+          'addLiquid' => 'Add liquid',
+          'addLiquidHint' => 'The vial gets weaker, the draw bigger.',
+          'changeLiquid' => 'Change liquid',
+          'liquidExplanation' => 'Fill in one. Nikki works out the other two.',
+          'liquidAdded' => 'Liquid added',
+          'before' => 'Before',
+          'after' => 'After',
+          'strengthChanges' => 'What changes',
+          'amountStays' => 'Left in the vial',
+          'checkYourself' => 'Check this one yourself',
+          'checkYourselfHint' => ({required Object draw}) =>
+              'You typed its draw: ${draw}',
+          'strengthChangeNotice' => ({required Object name}) =>
+              'This also changes the strength of ${name} now.',
+          'applyChange' => 'Save anyway',
+          'doseQuestions' => 'Which one is right?',
+          'doseQuestion' => (
+                  {required Object date,
+                  required Object typed,
+                  required Object real}) =>
+              '${date}: entered with ${typed}, but the vial had ${real}.',
+          'keepDrawnAnswer' => ({required Object draw, required Object dose}) =>
+              '${draw} drawn, that was ${dose}',
+          'keepDoseAnswer' => ({required Object dose, required Object draw}) =>
+              '${dose} taken, that was ${draw}',
+          'doseHasQuestion' => 'Which strength did it have?',
+          'doseHasQuestionHint' =>
+            'The vial had another strength at that time. Answer it on the vial\'s page.',
+          'adjustVial' => 'Adjust what is left',
+          'adjustVialHint' => 'Something was spilled, or you counted',
+          'leftInVialNow' => 'Left in the vial now',
+          'adjustmentReason' => 'Reason',
+          'reasonSpilled' => 'Spilled',
+          'reasonCounted' => 'Measured again',
+          'reasonOther' => 'Other',
+          'reasonEdited' => 'Edited',
+          'reasonImport' => 'Import',
+          'deleteAdjustment' => 'Delete this adjustment?',
+          'deleteLiquid' => 'Delete this liquid?',
+          'putInReserve' => 'Put in reserve',
+          'putInUse' => 'Use this vial',
+          'discardVial' => 'Mark as discarded',
+          'discardVialHint' => 'Its history stays.',
+          'vialFilled' => 'At the start',
+          'correctStart' => 'Correct the start',
+          'unitWouldChange' =>
+            'Another unit would turn earlier amounts into other ones',
+          'vialMixed' => 'Mixed',
+          'historyWaste' => ({required Object amount}) => 'with ${amount} lost',
+          'historyAdjustment' => 'Adjusted',
+          'historyLiquid' => 'Liquid added',
+          'historyLeft' => ({required Object left}) => 'then ${left}',
+          'historyNewStrength' => ({required Object strength}) =>
+              'new strength ${strength}',
+          'moreHistory' => ({required Object count}) => 'Show all (${count})',
+          'undated' => 'Without a date',
+          'drawTitle' => 'Draw',
+          'drawPair' => ({required Object units, required Object volume}) =>
+              '${units} (${volume})',
+          'drawOnSyringe' => ({required Object draw, required Object size}) =>
+              '${draw} on a syringe with ${size}',
+          'inThisDraw' => 'In this draw',
+          'takeRestFrom' => 'Take the rest from another vial',
+          'onlyOneVial' => 'Only from one vial',
+          'firstVial' => ({required Object name}) => '1. ${name}',
+          'secondVial' => ({required Object name}) => '2. ${name}',
+          'splitVials' => 'Taken from two vials',
+          'deletedVial' => 'Deleted vial',
+          'splitTooSmall' => 'Smaller than what came from the other vial',
+          'strengthWrongTitle' => 'What happened to the strength?',
+          'strengthWrongFromStart' => 'It was wrong from the start',
+          'strengthWrongFromStartHint' =>
+            'The liquid stays, the amount is worked out anew.',
+          'strengthLiquidAdded' => 'I added liquid',
+          'strengthLiquidAddedHint' =>
+            'The amount stays, the vial gets weaker.',
+          'strengthInEntries' =>
+            'Liquid went into this vial. Correct volume and strength in the entries on its page.',
+          'mixingCalculator' => 'Mixing calculator',
+          'calculatorNewVial' => 'New vial',
+          'calculatorInUse' => 'Vial in use',
+          'calculatorChooseVial' => 'Choose a vial',
+          'calculatorDose' => 'Dose',
+          'calculatorNoVials' => 'No vial is in use.',
+          'calculatorArithmetic' =>
+            'Nikki calculates with what you type in and suggests nothing.',
+          'problemNotMixed' => 'No liquid yet',
+          'problemNoStrength' => 'The strength is missing',
+          'problemNoDose' => 'The amount is missing',
+          'problemEmptyWhenLiquidCame' =>
+            'The vial was empty when the liquid came in',
+          'problemEmpty' => 'Nothing is left in the vial',
+          'problemNotPositive' => 'Enter a number above 0',
+          'problemTakesLiquidAway' =>
+            'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.',
+          'problemBeforeMixing' => 'This is not after the vial was mixed',
+          'problemBottleTooEmpty' => 'The bottle does not hold that much',
+          'problemVialTooEmpty' => 'The vial does not hold that much',
+          'problemMoreThanItHeld' => 'More than the vial ever held',
+          'problemSyringeTooSmall' => 'Does not fit into this syringe',
+          'problemDifferentUnits' => 'The compounds have different units',
+          'problemDosesToAnswer' =>
+            'Answer the questions about earlier doses first',
+          'deleteVialQuestion' => ({required Object name}) => 'Delete ${name}?',
+          'deleteMixedVialHint' =>
+            'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.',
+          'time' => 'Time',
+          'syringeSize' => 'Syringe',
+          'volumeAfterwards' => 'In the vial afterwards',
+          'strengthAfterwards' => 'Strength afterwards',
+          'compoundOptional' => 'Compound (optional)',
           'signIn' => 'Sign in',
           'signInAgain' => 'Sign in again',
           'signOut' => 'Sign out',
@@ -3961,6 +4541,37 @@ extension on Translations {
           'keepAppData' => 'Keep data',
           'deleteAppData' => 'Delete data',
           'signOutFailed' => 'Signing out did not work. Try again.',
+          'siteGroups' => 'Groups',
+          'newSiteGroup' => 'New group',
+          'editSiteGroup' => 'Edit group',
+          'siteGroupsHint' =>
+            'A schedule with a group only rotates through its sites. Every dose counts, whatever its schedule.',
+          'siteGroupNoSite' => 'Choose at least one site.',
+          'siteGroupDeleteHint' =>
+            'Schedules with this group go back to all sites. Past doses stay.',
+          'siteGroupTaken' => 'There is already a group with this name.',
+          'siteRotation' => 'Sites',
+          'siteRotationAll' => 'All sites',
+          'siteRotationOther' => 'Other sites',
+          'siteSuggested' => 'Suggested',
+          'siteNeverUsed' => 'Never used',
+          'siteLastUse' => ({required Object when}) => 'Last used: ${when}',
+          'siteRename' => 'Rename site',
+          'siteRenameHint' => 'Past doses get the new name too.',
+          'siteTaken' => 'There is already a site with this name.',
+          'siteDelete' => 'Delete site',
+          'siteDeleteHint' => 'It is no longer suggested. Past doses keep it.',
+          'siteBringBack' => 'Bring back',
+          'sitesEarlier' => 'Deleted, but in past doses',
+          'sitesTwelve' => 'Start with twelve sites',
+          'sitesTwelveHint' =>
+            'Pick which ones to add. You can rename and delete them.',
+          'siteUpperLeftAbdomen' => 'Upper left abdomen',
+          'siteUpperRightAbdomen' => 'Upper right abdomen',
+          'siteLowerLeftAbdomen' => 'Lower left abdomen',
+          'siteLowerRightAbdomen' => 'Lower right abdomen',
+          'siteLeftHip' => 'Left hip',
+          'siteRightHip' => 'Right hip',
           'bodyFood' => 'Food',
           'foodEmpty' =>
             'No food yet. It comes with YAZIO, under Settings, or from its exported files.',
@@ -4302,11 +4913,17 @@ extension on Translations {
                 one: '${count} dose left',
                 other: '${count} doses left',
               ),
-          'siteUses' => ({required num count}) =>
+          'syringeUnits' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
-                one: '${count} dose',
-                other: '${count} doses',
+                one: 'unit',
+                other: 'units',
+              ),
+          'dosesToAnswerLater' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Afterwards Nikki asks about ${count} dose.',
+                other: 'Afterwards Nikki asks about ${count} doses.',
               ),
           'appLeftOut' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4319,6 +4936,12 @@ extension on Translations {
                 count,
                 one: '${count} day could not be read and stays as it was',
                 other: '${count} days could not be read and stay as they were',
+              ),
+          'siteUses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose',
+                other: '${count} doses',
               ),
           'portions' => ({required num count, required Object amount}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

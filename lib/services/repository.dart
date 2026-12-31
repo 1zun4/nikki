@@ -24,7 +24,8 @@ class Repository<T> {
   }) : _dbFuture =
             db != null ? Future.value(db) : AppDatabase.getInstance().database;
 
-  Future<int> insert(T element) async {
+  Future<int> insert(T element, {Transaction? txn}) async {
+    if (txn != null) return await _insertIn(txn, element);
     final db = await _dbFuture;
     return await db.transaction((txn) => _insertIn(txn, element));
   }
@@ -54,8 +55,8 @@ class Repository<T> {
     return result.map(fromMap).toList();
   }
 
-  Future<void> update(T element, int id) async {
-    final db = await _dbFuture;
+  Future<void> update(T element, int id, {Transaction? txn}) async {
+    final DatabaseExecutor db = txn ?? await _dbFuture;
     await db.update(
       tableName,
       toMap(element),
@@ -64,8 +65,8 @@ class Repository<T> {
     );
   }
 
-  Future<void> delete(int id) async {
-    final db = await _dbFuture;
+  Future<void> delete(int id, {Transaction? txn}) async {
+    final DatabaseExecutor db = txn ?? await _dbFuture;
     await db.delete(
       tableName,
       where: 'id = ?',

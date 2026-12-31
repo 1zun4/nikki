@@ -16,6 +16,7 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -25,6 +26,7 @@ import 'package:mona/i18n/helpers/date_l10n.dart';
 import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/dose_state_look.dart';
@@ -235,19 +237,25 @@ class IntakeTileViewModel {
       if (dose > Decimal.zero)
         schedule.molecule.localizedAmount(dose, schedule.dosingBasis),
       schedule.molecule.localizedNameWithEster(schedule.ester),
-      if (draw != null && !_hasLinkedSupply) t.drawAmount(draw: draw!),
+      if (_drawFromVial case final draw?)
+        t.drawAmount(draw: draw.localized())
+      else if (draw != null && !_hasLinkedSupply)
+        t.drawAmount(draw: draw!),
       if (mealTiming != null) mealTiming!.localizedName,
     ];
     return parts.join(' • ');
   }
 
-  bool get _hasLinkedSupply =>
-      MedicationIntakeManager(
+  MedicationIntakeManager get _manager => MedicationIntakeManager(
         intakeProvider,
         supplyProvider,
         context.read<PreferencesService>(),
-      ).suggestMedicationItem(schedule: schedule) !=
-      null;
+      );
+
+  Draw? get _drawFromVial => _manager.drawOf(schedule, dose);
+
+  bool get _hasLinkedSupply =>
+      _manager.suggestMedicationItem(schedule: schedule) != null;
 
   String _inDays(int count) =>
       count == 1 ? t.tomorrow : t.inDaysCount(count: count);

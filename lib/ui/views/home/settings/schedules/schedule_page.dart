@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -18,6 +20,7 @@ import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
@@ -125,7 +128,15 @@ class SchedulePage extends StatelessWidget {
                   ),
                   (t.sinceStart, adherence),
                 ]),
-              if (regimen.isRunning) ComingDosesCard(regimen: regimen),
+              if (regimen.isRunning)
+                ComingDosesCard(
+                  regimen: regimen,
+                  drawOf: (dose) => MedicationIntakeManager(
+                    context.read<MedicationIntakeProvider>(),
+                    context.watch<SupplyItemProvider>(),
+                    context.read<PreferencesService>(),
+                  ).drawOf(schedule, dose),
+                ),
               ..._supplies(context, schedule),
               _title(context, t.doseHistory),
               _card([
@@ -187,11 +198,12 @@ class SchedulePage extends StatelessWidget {
   }
 
   List<Widget> _supplies(BuildContext context, MedicationSchedule schedule) {
-    final items = context.watch<SupplyItemProvider>().getItemsForMedication(
-          schedule.molecule,
-          schedule.administrationRoute,
-          schedule.ester,
-        );
+    final supplies = context.watch<SupplyItemProvider>();
+    final items = supplies.getItemsForMedication(
+      schedule.molecule,
+      schedule.administrationRoute,
+      schedule.ester,
+    );
     return [
       if (items.isNotEmpty) ...[
         _title(context, t.whatIsLeft),
@@ -200,7 +212,10 @@ class SchedulePage extends StatelessWidget {
             TappableListTile(
               leading: const Icon(Symbols.inventory_2_rounded),
               title: item.name,
-              subtitle: item.localizedConcentrationAndRemaining,
+              subtitle:
+                  item.administrationRoute == AdministrationRoute.injection
+                      ? supplies.localizedVial(item)
+                      : item.localizedConcentrationAndRemaining,
             ),
         ]),
       ],

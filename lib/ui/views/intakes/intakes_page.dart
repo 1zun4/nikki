@@ -10,6 +10,7 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
@@ -89,7 +90,18 @@ class IntakesPage extends StatelessWidget {
       leading: Icon(
         intake.administrationRoute.icon,
       ),
-      trailing: intake.notes != null ? Icon(Symbols.notes_rounded) : null,
+      trailing: context
+              .watch<SupplyItemProvider>()
+              .dosesToAnswer
+              .containsKey(intake.id)
+          ? Icon(
+              Symbols.help_rounded,
+              semanticLabel: t.doseHasQuestion,
+              color: Theme.of(context).colorScheme.error,
+            )
+          : intake.notes != null
+              ? Icon(Symbols.notes_rounded)
+              : null,
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute<void>(

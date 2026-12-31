@@ -7,20 +7,28 @@ import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/services/db/mona_rows.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/import/source.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/util/fractions.dart';
 import 'package:mona/util/ids.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 const _stockColumns = {'usedDose', 'amount'};
 const _ruleColumns = {'dose', 'startDate', 'scheduling'};
+const _drawColumns = {
+  'takenDateTime',
+  'takenDose',
+  'medicationSupplyItemId',
+};
 const _measurementIgnoredColumns = {'key', 'source', 'time'};
 const _moleculeTables = {
   'medication_schedules',
@@ -75,9 +83,10 @@ class Merge {
   final Map<RowLink, MergeRow> _rows = {};
   final Map<int, Decimal> _unexplainedStock = {};
   final Map<Placement, Placement> _renamedPlacements = {};
+  final VialRecords _records;
   int alreadyFilled = 0;
 
-  Merge._(this._db, this._source);
+  Merge._(this._db, this._source, this._records);
 
   Iterable<MergeRow> get rows => _rows.values;
 
@@ -85,7 +94,7 @@ class Merge {
       Database db, String source, List<IncomingRow> incoming,
       {bool onlyMissingDays = false}) async {
     await recordUnexplainedStock(db);
-    final merge = Merge._(db, source);
+    final merge = Merge._(db, source, await VialRecords.load(db));
     final imported = {
       for (final row in await db.query(
         'nikki_imported_rows',
@@ -146,10 +155,13 @@ class Merge {
           'key': current['key'],
         };
       }
-      final values = merge._hasDeletedTarget(row)
+      final linkedValues = merge._hasDeletedTarget(row)
           ? merge._values(
               row, id, (target) => target.state != MergeState.deletedHere)
           : fullValues;
+      final values = row.table == 'supply_items' && current != null
+          ? merge._withStrengthNow(linkedValues, current)
+          : linkedValues;
       final hash = _contentHash(row.table, fullValues);
       final importedHash = known?['contentHash'] as String?;
       final state = switch (current) {
@@ -236,6 +248,25 @@ class Merge {
             }
             batch.update(row.table, values,
                 where: 'id = ?', whereArgs: [row.id]);
+            if (row.table == 'supply_items' &&
+                values['dosePerUnit'] != row.current!['dosePerUnit'] &&
+                (_vialHistory(row.current!)?.keepsStrengths ?? false)) {
+              batch.update(
+                'nikki_vials',
+                {'startStrength': values['dosePerUnit']},
+                where: 'id = ?',
+                whereArgs: [row.id],
+              );
+            }
+            if (row.table == 'medication_intakes' &&
+                row.differences.any(_drawColumns.contains)) {
+              batch.delete('nikki_intake_supplies',
+                  where: 'intakeId = ?', whereArgs: [row.id]);
+              touchedSupplies.addAll([
+                for (final part in _records.intakeSupplies[row.id] ?? const [])
+                  if (part.supplyItemId case final int id) id,
+              ]);
+            }
           }
           _batchRemember(batch, row);
           if (row.table == 'supply_items') {
@@ -470,6 +501,25 @@ class Merge {
     });
   }
 
+  VialHistory? _vialHistory(Map<String, Object?> supply) =>
+      switch (SupplyItemMapper.fromMap(supply)) {
+        final MedicationSupplyItem item => VialHistory(
+            item,
+            vial: _records.vials[item.id],
+            liquids: _records.liquids[item.id] ?? const [],
+          ),
+        _ => null,
+      };
+
+  Map<String, Object?> _withStrengthNow(
+      Map<String, Object?> values, Map<String, Object?> current) {
+    final history = _vialHistory(current);
+    if (history == null || !history.keepsStrengths) return values;
+    return '${history.startStrength?.stored}' == values['dosePerUnit']
+        ? {...values, 'dosePerUnit': current['dosePerUnit']}
+        : values;
+  }
+
   Future<void> _compareStock() async {
     final incomingSupplies = {
       for (final row in rows)
@@ -499,8 +549,10 @@ class Merge {
         if (row.current case final current?)
           row.id: SupplyItemMapper.fromMap(current),
     };
-    final drawnWithout = drawnFrom(currentSupplies.values, combinedIntakes);
-    final drawnWith = drawnFrom(incomingSupplies.values, combinedIntakes);
+    final drawnWithout =
+        drawnFrom(currentSupplies.values, combinedIntakes, _records);
+    final drawnWith =
+        drawnFrom(incomingSupplies.values, combinedIntakes, _records);
 
     final adjById = <int, Decimal>{};
     final adjSum = <int, Decimal>{};
@@ -554,7 +606,8 @@ class Merge {
           after.startedWith + rest + others - (drawn[item.id] ?? Decimal.zero));
       if (leftWith != leftWithout) row.state = MergeState.changed;
       if (row.state == MergeState.changed) {
-        row.values = after.withLeft(leftWith).toMap();
+        row.values =
+            _withStrengthNow(after.withLeft(leftWith).toMap(), row.current!);
       }
     }
   }

@@ -151,8 +151,11 @@ void main() {
 
   Future<void> flushDb(WidgetTester tester) async {
     for (var i = 0; i < 8; i++) {
-      await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 20)));
+      for (var trip = 0; trip < 8; trip++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 4)));
+        await tester.idle();
+      }
       await tester.pump(const Duration(milliseconds: 100));
     }
   }
@@ -511,7 +514,9 @@ void main() {
             )));
         await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
         await tester.pump();
-        expect(find.textContaining('Draw'), findsNothing);
+        expect(find.textContaining('Draw 10 units'), findsNothing);
+        expect(find.textContaining('Draw 50\u00A0units (0.5\u00A0mL)'),
+            findsOneWidget);
         await tester.pumpWidget(wrap(TakeMedicationPage(shot)));
         await tester.pump();
         expect(find.textContaining('Draw 10 units', findRichText: true),

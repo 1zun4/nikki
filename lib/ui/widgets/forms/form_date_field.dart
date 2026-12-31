@@ -7,17 +7,20 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/translations.g.dart';
 
 class FormDateField extends StatelessWidget {
-  final Date date;
+  final Date? date;
   final Date? selectedDate;
   final ValueChanged<Date> onChanged;
+  final VoidCallback? onCleared;
   final String label;
   final String? errorText;
 
   const FormDateField({
     super.key,
     required this.date,
+    this.onCleared,
     required this.onChanged,
     this.selectedDate,
     required this.label,
@@ -30,7 +33,7 @@ class FormDateField extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: TextField(
         controller: TextEditingController(
-            text: date.format(DateFormat.yMMMd(context.intlLanguageTag))),
+            text: date?.format(DateFormat.yMMMd(context.intlLanguageTag))),
         keyboardType: TextInputType.datetime,
         decoration: InputDecoration(
           border: OutlineInputBorder(
@@ -40,7 +43,13 @@ class FormDateField extends StatelessWidget {
           errorText: errorText,
           suffixIcon: errorText != null
               ? Icon(Symbols.error_rounded)
-              : Icon(Symbols.calendar_today_rounded),
+              : date != null && onCleared != null
+                  ? IconButton(
+                      tooltip: t.clearDate,
+                      icon: const Icon(Symbols.close_rounded),
+                      onPressed: onCleared,
+                    )
+                  : Icon(Symbols.calendar_today_rounded),
         ),
         readOnly: true,
         onTap: () => _selectDate(context),
@@ -51,7 +60,7 @@ class FormDateField extends StatelessWidget {
   Future<void> _selectDate(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: (selectedDate ?? date).toDateTime(),
+      initialDate: (selectedDate ?? date ?? Date.today()).toDateTime(),
       firstDate: DateTime(1900),
       lastDate: DateTime(2100),
     );
