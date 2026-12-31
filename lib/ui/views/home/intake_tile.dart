@@ -99,6 +99,7 @@ class IntakeTile extends StatelessWidget {
         messenger.showSnackBar(
           SnackBar(
             duration: const Duration(seconds: 8),
+            persist: false,
             content: Text(t.takenAt(name: schedule.name, time: time)),
             action: SnackBarAction(
               label: t.undo,

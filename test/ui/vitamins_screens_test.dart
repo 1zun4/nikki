@@ -703,6 +703,14 @@ void main() {
       await flushDb(tester);
       expect(intakeProvider.takenIntakes, isEmpty);
 
+      await tester.pumpAndSettle();
+      await tester.tap(buttonFinder);
+      await flushDb(tester);
+      expect(find.text('Undo'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 9));
+      await tester.pumpAndSettle();
+      expect(find.text('Undo'), findsNothing);
+
       Future<void> pumpTile(
               MedicationSchedule schedule, ScheduleStatus status) =>
           tester.pumpWidget(wrap(Scaffold(
