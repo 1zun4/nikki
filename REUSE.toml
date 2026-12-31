@@ -52,6 +52,7 @@ path = [
   "android/app/src/main/res/xml/full_backup_content.xml",
   "assets/facts/**",
   "lib/i18n/nikki/**",
+  "scripts/update_test/**",
   "tool/facts/**",
   "tool/i18n/nikki_texts.dart",
 ]
