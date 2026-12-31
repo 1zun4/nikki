@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
@@ -36,29 +37,32 @@ const _tabletFormSave = ValueKey('tabletFormSave');
 Future<void> _allowNotifications(PatrolIntegrationTester $) async {
   final service = NotificationService();
   await service.initialize();
-  final isAllowed = await service.hasPermission();
-  final isExact = await service.canScheduleExactAlarms();
-  await $.platform.mobile.closeNotifications();
-  final request = service.requestNotificationPermission();
-  if (!isAllowed) {
+  if (!await service.hasPermission()) {
+    final request = FlutterLocalNotificationsPlugin()
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()!
+        .requestNotificationsPermission();
     await $.platform.mobile.grantPermissionWhenInUse();
+    await request;
   }
-  if (!isExact) {
-    await $.platform.android.tap(
-      AndroidSelector(text: 'Allow setting alarms and reminders'),
-    );
-    await $.platform.android.pressBack();
-  }
-  await request;
   await service.cancelAllNotifications();
   final preferences = await SharedPreferences.getInstance();
   await preferences.setBool('notifications_enabled', true);
 }
 
 /// @agent claude-opus-5-6
-Future<void> _tapJustTaken(PatrolIntegrationTester $, DateTime due) async {
-  while (DateTime.now().isBefore(due)) {
-    await $.pump(const Duration(seconds: 1));
+Future<void> _closeShade(PatrolIntegrationTester $) async {
+  await $.platform.mobile.pressHome();
+  await $.platform.mobile.openApp();
+}
+
+/// @agent claude-opus-5-6
+Future<void> _tapJustTaken(PatrolIntegrationTester $) async {
+  final plugin = FlutterLocalNotificationsPlugin();
+  for (var i = 0;
+      i < 240 && (await plugin.getActiveNotifications()).isEmpty;
+      i++) {
+    await Future<void>.delayed(const Duration(seconds: 1));
   }
   await $.platform.mobile.openNotifications();
   await $.platform.android.tap(
@@ -131,6 +135,7 @@ void main() {
     await $(_newScheduleSave).tap();
     await $('Schedules').waitUntilVisible();
     await $('Vitamin D3').waitUntilVisible();
+    await $.pumpAndSettle();
 
     await $.tester.pageBack();
     await $.pumpAndSettle();
@@ -167,6 +172,7 @@ void main() {
 
     await $(_addMultiNutrientTablet).waitUntilVisible();
     await $('Daily A-Z').waitUntilVisible();
+    await $.pumpAndSettle();
 
     await $.tester.pageBack();
     await $.pumpAndSettle();
@@ -187,6 +193,7 @@ void main() {
     await $(_newScheduleSave).tap();
     await $('Schedules').waitUntilVisible();
     await $('Daily A-Z').waitUntilVisible();
+    await $.pumpAndSettle();
 
     await $.tester.pageBack();
     await $.pumpAndSettle();
@@ -278,15 +285,14 @@ void main() {
     await _scheduleAt(7602, 'Evening D3', dueLater);
     await $.launchApp();
 
-    await _tapJustTaken($, due);
+    await _tapJustTaken($);
     expect(await _waitForDoses($, 1), hasLength(1));
-    await $.platform.mobile.closeNotifications();
+    await _closeShade($);
     await $('Taken').waitUntilVisible();
 
     await $.platform.mobile.pressHome();
-    await _tapJustTaken($, dueLater);
-    await $.platform.mobile.closeNotifications();
-    await $.platform.mobile.openApp();
+    await _tapJustTaken($);
+    await _closeShade($);
     final doses = await _waitForDoses($, 2);
 
     expect(doses.map((dose) => dose['scheduleId']).toSet(), {7601, 7602});
@@ -301,7 +307,7 @@ void main() {
       'a tap on Just taken before the app has started leaves a note that is taken in at the start',
       ($) async {
     await _allowNotifications($);
-    final due = DateTime.now().add(const Duration(seconds: 5));
+    final due = DateTime.now().add(const Duration(seconds: 70));
     final schedule = await _scheduleAt(7701, 'Cold D3', due);
     await NotificationService().scheduleNotification(
       id: 9201,
@@ -315,7 +321,7 @@ void main() {
       justTakenLabel: 'Just taken',
     );
 
-    await _tapJustTaken($, due);
+    await _tapJustTaken($);
     const store = SharedPreferencesNoteStore();
     for (var i = 0; i < 60 && (await store.readAll()).isEmpty; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 250));
@@ -323,7 +329,7 @@ void main() {
     expect(await store.readAll(), hasLength(1));
     final db = await AppDatabase.getInstance().database;
     expect(await db.query('medication_intakes'), isEmpty);
-    await $.platform.mobile.closeNotifications();
+    await _closeShade($);
 
     await $.launchApp();
     await $('Taken').waitUntilVisible();
