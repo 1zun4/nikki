@@ -60,9 +60,9 @@ class TranslationsEt extends Translations
   @override
   String get notifications => 'Teavitused';
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_supplies => 'Varud';
   @override
@@ -94,7 +94,7 @@ class TranslationsEt extends Translations
   @override
   String get taken => 'Võetud';
   @override
-  String appVersion({required Object version}) => 'Mona versioon ${version}';
+  String appVersion({required Object version}) => 'Nikki versioon ${version}';
   @override
   String exportFailed({required Object error}) =>
       'Eksportimine ei õnnestunud: ${error}';
@@ -157,8 +157,8 @@ extension on TranslationsEt {
       'goToSettings' => 'Ava seadistused',
       'settingsTitle' => 'Seadistused',
       'notifications' => 'Teavitused',
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_supplies' => 'Varud',
       'yesterday' => 'eile',
       'tomorrow' => 'homme',
@@ -174,7 +174,8 @@ extension on TranslationsEt {
       'enableNotificationsDescription' => 'Saada meeldetuletusi',
       'asNeeded' => 'Vastavalt vajadusele',
       'taken' => 'Võetud',
-      'appVersion' => ({required Object version}) => 'Mona versioon ${version}',
+      'appVersion' => ({required Object version}) =>
+          'Nikki versioon ${version}',
       'exportFailed' => ({required Object error}) =>
           'Eksportimine ei õnnestunud: ${error}',
       'importDataTitle' => 'Impordi andmed',

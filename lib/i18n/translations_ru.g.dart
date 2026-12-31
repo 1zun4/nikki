@@ -54,9 +54,9 @@ class TranslationsRu extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Приёмы';
   @override
@@ -135,7 +135,7 @@ class TranslationsRu extends Translations
   String get checkForUpdatesDescription =>
       'Вручную проверить наличие обновлений\nДанное действие подключит вас к интернету\n(Данные переданы не будут)';
   @override
-  String appVersion({required Object version}) => 'Mona, версия ${version}';
+  String appVersion({required Object version}) => 'Nikki, версия ${version}';
   @override
   String exportFailed({required Object error}) => 'Ошибка экспорта: ${error}';
   @override
@@ -498,7 +498,7 @@ class TranslationsRu extends Translations
       'Показывает, сколько времени вы на ЗГТ, и общее количество приёмов';
   @override
   String get hrtWidgetPlaceholder =>
-      'Откройте Mona, чтобы записать первый приём';
+      'Откройте Nikki, чтобы записать первый приём';
   @override
   String get hrtWidgetPreviewSample => 'На ЗГТ уже 8 месяцев';
   @override
@@ -861,8 +861,8 @@ class TranslationsRu extends Translations
 extension on TranslationsRu {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Приёмы',
       'nav_levels' => 'Уровни',
       'nav_supplies' => 'Препараты',
@@ -903,7 +903,7 @@ extension on TranslationsRu {
       'checkForUpdates' => 'Проверить наличие обновлений',
       'checkForUpdatesDescription' =>
         'Вручную проверить наличие обновлений\nДанное действие подключит вас к интернету\n(Данные переданы не будут)',
-      'appVersion' => ({required Object version}) => 'Mona, версия ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki, версия ${version}',
       'exportFailed' => ({required Object error}) =>
           'Ошибка экспорта: ${error}',
       'importDataTitle' => 'Импорт данных',
@@ -1095,7 +1095,7 @@ extension on TranslationsRu {
       'HrtCounter' => 'Время на ЗГТ',
       'HrtCounterDescription' =>
         'Показывает, сколько времени вы на ЗГТ, и общее количество приёмов',
-      'hrtWidgetPlaceholder' => 'Откройте Mona, чтобы записать первый приём',
+      'hrtWidgetPlaceholder' => 'Откройте Nikki, чтобы записать первый приём',
       'hrtWidgetPreviewSample' => 'На ЗГТ уже 8 месяцев',
       'hrtWidgetPreviewIntakeSample' => 'Записано 16 приёмов',
       'startOfDay' => 'Начало дня',

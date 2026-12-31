@@ -54,9 +54,9 @@ class TranslationsIt extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_levels => 'Livelli';
   @override
@@ -149,8 +149,8 @@ class TranslationsIt extends Translations
 extension on TranslationsIt {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_levels' => 'Livelli',
       'nav_intakes' => 'Dosi',
       'nav_supplies' => 'Scorte',

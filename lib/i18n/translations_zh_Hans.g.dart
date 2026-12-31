@@ -54,9 +54,9 @@ class TranslationsZhHans extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => '服用';
   @override
@@ -172,7 +172,7 @@ class TranslationsZhHans extends Translations
   @override
   String get checkForUpdatesDescription => '手动检查最新版本\n这将连接互联网\n（不会发送任何数据）';
   @override
-  String appVersion({required Object version}) => 'Mona 版本 ${version}';
+  String appVersion({required Object version}) => 'Nikki 版本 ${version}';
   @override
   String exportFailed({required Object error}) => '导出失败：${error}';
   @override
@@ -272,7 +272,7 @@ class TranslationsZhHans extends Translations
   @override
   String get HrtCounterDescription => '显示你进行 HRT 的时长，以及服用总次数';
   @override
-  String get hrtWidgetPlaceholder => '打开 Mona 记录你的第一次服用';
+  String get hrtWidgetPlaceholder => '打开 Nikki 记录你的第一次服用';
   @override
   String get hrtWidgetPreviewSample => 'HRT 已 8 个月';
   @override
@@ -752,8 +752,8 @@ class TranslationsZhHans extends Translations
 extension on TranslationsZhHans {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => '服用',
       'nav_levels' => '数值',
       'nav_supplies' => '用品',
@@ -811,7 +811,7 @@ extension on TranslationsZhHans {
       'autoUpdateDescription' => '启动应用时自动检查新版本',
       'checkForUpdates' => '检查更新',
       'checkForUpdatesDescription' => '手动检查最新版本\n这将连接互联网\n（不会发送任何数据）',
-      'appVersion' => ({required Object version}) => 'Mona 版本 ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki 版本 ${version}',
       'exportFailed' => ({required Object error}) => '导出失败：${error}',
       'importDataTitle' => '导入数据',
       'importDataSubtitle' => '从 JSON 备份恢复数据',
@@ -865,7 +865,7 @@ extension on TranslationsZhHans {
       'empty_intakes' => '已服用的记录会显示在这里',
       'HrtCounter' => 'HRT 时长',
       'HrtCounterDescription' => '显示你进行 HRT 的时长，以及服用总次数',
-      'hrtWidgetPlaceholder' => '打开 Mona 记录你的第一次服用',
+      'hrtWidgetPlaceholder' => '打开 Nikki 记录你的第一次服用',
       'hrtWidgetPreviewSample' => 'HRT 已 8 个月',
       'hrtWidgetPreviewIntakeSample' => '已记录 16 次服用',
       'startOfDay' => '每日起始时间',

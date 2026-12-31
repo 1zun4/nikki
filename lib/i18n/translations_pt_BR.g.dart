@@ -55,9 +55,9 @@ class TranslationsPtBr extends TranslationsPt
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Doses';
   @override
@@ -137,7 +137,7 @@ class TranslationsPtBr extends TranslationsPt
   String get checkForUpdatesDescription =>
       'Verificar manualmente a versão mais recente\nIsso se conectará à Internet\n(Nenhum dado será enviado)';
   @override
-  String appVersion({required Object version}) => 'Versão do Mona ${version}';
+  String appVersion({required Object version}) => 'Versão do Nikki ${version}';
   @override
   String exportFailed({required Object error}) => 'Falha ao exportar: ${error}';
   @override
@@ -500,7 +500,7 @@ class TranslationsPtBr extends TranslationsPt
       'Mostra há quanto tempo você está em TH e o total de doses';
   @override
   String get hrtWidgetPlaceholder =>
-      'Abra o Mona para registrar sua primeira dose';
+      'Abra o Nikki para registrar sua primeira dose';
   @override
   String get hrtWidgetPreviewSample => 'Em TH há 8 meses';
   @override
@@ -849,8 +849,8 @@ class TranslationsPtBr extends TranslationsPt
 extension on TranslationsPtBr {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Doses',
       'nav_levels' => 'Níveis',
       'nav_supplies' => 'Suprimentos',
@@ -893,7 +893,7 @@ extension on TranslationsPtBr {
       'checkForUpdatesDescription' =>
         'Verificar manualmente a versão mais recente\nIsso se conectará à Internet\n(Nenhum dado será enviado)',
       'appVersion' => ({required Object version}) =>
-          'Versão do Mona ${version}',
+          'Versão do Nikki ${version}',
       'exportFailed' => ({required Object error}) =>
           'Falha ao exportar: ${error}',
       'importDataTitle' => 'Importar dados',
@@ -1085,7 +1085,7 @@ extension on TranslationsPtBr {
       'HrtCounter' => 'Tempo em TH',
       'HrtCounterDescription' =>
         'Mostra há quanto tempo você está em TH e o total de doses',
-      'hrtWidgetPlaceholder' => 'Abra o Mona para registrar sua primeira dose',
+      'hrtWidgetPlaceholder' => 'Abra o Nikki para registrar sua primeira dose',
       'hrtWidgetPreviewSample' => 'Em TH há 8 meses',
       'hrtWidgetPreviewIntakeSample' => '16 doses registradas',
       'startOfDay' => 'Início do dia',

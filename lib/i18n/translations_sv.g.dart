@@ -54,9 +54,9 @@ class TranslationsSv extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Intag';
   @override
@@ -128,7 +128,7 @@ class TranslationsSv extends Translations
   @override
   String get dutasteride => 'Dutasterid';
   @override
-  String appVersion({required Object version}) => 'Mona version ${version}';
+  String appVersion({required Object version}) => 'Nikki version ${version}';
   @override
   String get importDataTitle => 'Importera data';
   @override
@@ -313,7 +313,7 @@ class TranslationsSv extends Translations
       'Visar hur länge du varit på HRT och dina totala intag';
   @override
   String get hrtWidgetPlaceholder =>
-      'Öppna Mona för att registrera ditt första intag';
+      'Öppna Nikki för att registrera ditt första intag';
   @override
   String get hrtWidgetPreviewSample => 'På HRT i 8 månader';
   @override
@@ -733,8 +733,8 @@ class TranslationsSv extends Translations
 extension on TranslationsSv {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Intag',
       'allDone' => 'Allt klart!',
       'unitMilligram' => 'mg',
@@ -770,7 +770,7 @@ extension on TranslationsSv {
       'tamoxifen' => 'Tamoxifen',
       'finasteride' => 'Finasterid',
       'dutasteride' => 'Dutasterid',
-      'appVersion' => ({required Object version}) => 'Mona version ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki version ${version}',
       'importDataTitle' => 'Importera data',
       'closeApp' => 'Stäng appen',
       'updateAppUpToDate' => 'Din app är uppdaterad!',
@@ -873,7 +873,7 @@ extension on TranslationsSv {
       'HrtCounterDescription' =>
         'Visar hur länge du varit på HRT och dina totala intag',
       'hrtWidgetPlaceholder' =>
-        'Öppna Mona för att registrera ditt första intag',
+        'Öppna Nikki för att registrera ditt första intag',
       'hrtWidgetPreviewSample' => 'På HRT i 8 månader',
       'hrtWidgetPreviewIntakeSample' => '16 intag registrerade',
       'startOfDay' => 'Dagens start',

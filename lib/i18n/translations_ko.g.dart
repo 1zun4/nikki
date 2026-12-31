@@ -54,9 +54,9 @@ class TranslationsKo extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => '투여 기록';
   @override
@@ -107,7 +107,7 @@ class TranslationsKo extends Translations
   String get checkForUpdatesDescription =>
       '최신 판을 수동으로 확인해요\n인터넷에 연결돼요\n(데이터는 전송되지 않아요)';
   @override
-  String appVersion({required Object version}) => 'Mona ${version} 판';
+  String appVersion({required Object version}) => 'Nikki ${version} 판';
   @override
   String get addSchedule => '일정 추가';
   @override
@@ -393,7 +393,7 @@ class TranslationsKo extends Translations
   @override
   String get HrtCounter => 'HRT 기간';
   @override
-  String get hrtWidgetPlaceholder => 'Mona를 열어 첫 투여 기록 남기기';
+  String get hrtWidgetPlaceholder => 'Nikki를 열어 첫 투여 기록 남기기';
   @override
   String get hrtWidgetPreviewSample => 'HRT 시작 후 8 달';
   @override
@@ -753,8 +753,8 @@ class TranslationsKo extends Translations
 extension on TranslationsKo {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => '투여 기록',
       'nav_levels' => '농도',
       'nav_supplies' => '보유량',
@@ -780,7 +780,7 @@ extension on TranslationsKo {
       'checkForUpdates' => '판올림 확인하기',
       'checkForUpdatesDescription' =>
         '최신 판을 수동으로 확인해요\n인터넷에 연결돼요\n(데이터는 전송되지 않아요)',
-      'appVersion' => ({required Object version}) => 'Mona ${version} 판',
+      'appVersion' => ({required Object version}) => 'Nikki ${version} 판',
       'addSchedule' => '일정 추가',
       'addScheduleToGetStarted' => '시작하려면 일정을 추가하세요.',
       'newSchedule' => '새 일정',
@@ -927,7 +927,7 @@ extension on TranslationsKo {
       'addIntakeTime' => '시간 추가하기',
       'scheduling' => '일정',
       'HrtCounter' => 'HRT 기간',
-      'hrtWidgetPlaceholder' => 'Mona를 열어 첫 투여 기록 남기기',
+      'hrtWidgetPlaceholder' => 'Nikki를 열어 첫 투여 기록 남기기',
       'hrtWidgetPreviewSample' => 'HRT 시작 후 8 달',
       'hrtWidgetPreviewIntakeSample' => '16 건의 투여 기록됨',
       'startOfDay' => '하루 시작 시간',

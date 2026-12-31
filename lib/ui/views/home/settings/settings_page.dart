@@ -32,7 +32,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const _reportBugUrl = 'https://github.com/mona-hrt/mona/issues/new';
+const _reportBugUrl = 'https://github.com/1zun4/nikki/issues/new';
 const _translateUrl = 'https://hosted.weblate.org/engage/mona/';
 const _donateUrl = 'https://ko-fi.com/deliacheminot';
 

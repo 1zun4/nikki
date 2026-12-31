@@ -17,7 +17,7 @@ import 'package:pub_semver/pub_semver.dart';
 
 class UpdateService {
   static const String _releaseUrl =
-      'https://api.github.com/repos/mona-hrt/mona/releases/latest';
+      'https://api.github.com/repos/1zun4/nikki/releases/latest';
 
   Future<Map<String, dynamic>?> _fetchLatestRelease() async {
     final response = await http.get(Uri.parse(_releaseUrl));
@@ -100,7 +100,7 @@ class UpdateService {
 
     for (var asset in apkAssets) {
       final assetName = asset['name'].toString().toLowerCase();
-      if (assetName.contains('mona-') && !assetName.contains('store')) {
+      if (assetName.contains('nikki-') && !assetName.contains('store')) {
         return asset;
       }
     }

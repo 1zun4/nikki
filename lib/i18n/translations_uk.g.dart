@@ -54,9 +54,9 @@ class TranslationsUk extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Прийоми';
   @override
@@ -135,7 +135,7 @@ class TranslationsUk extends Translations
   String get checkForUpdatesDescription =>
       'Перевірити на наявність крайньої версії вручну\nЦе підключить вас до мережі\n(Жодних даних не буде надіслано)';
   @override
-  String appVersion({required Object version}) => 'Версія Mona - ${version}';
+  String appVersion({required Object version}) => 'Версія Nikki - ${version}';
   @override
   String exportFailed({required Object error}) =>
       'Не вдалося експортувати: ${error}';
@@ -499,7 +499,7 @@ class TranslationsUk extends Translations
       'Показує, скільки часу ви на ЗГТ, і загальну кількість прийомів';
   @override
   String get hrtWidgetPlaceholder =>
-      'Відкрийте Mona, щоб записати перший прийом';
+      'Відкрийте Nikki, щоб записати перший прийом';
   @override
   String get hrtWidgetPreviewSample => 'На ЗГТ вже 8 місяців';
   @override
@@ -777,8 +777,8 @@ class TranslationsUk extends Translations
 extension on TranslationsUk {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Прийоми',
       'nav_levels' => 'Рівні',
       'nav_supplies' => 'Препарати',
@@ -819,7 +819,8 @@ extension on TranslationsUk {
       'checkForUpdates' => 'Перевірити на оновлення',
       'checkForUpdatesDescription' =>
         'Перевірити на наявність крайньої версії вручну\nЦе підключить вас до мережі\n(Жодних даних не буде надіслано)',
-      'appVersion' => ({required Object version}) => 'Версія Mona - ${version}',
+      'appVersion' => ({required Object version}) =>
+          'Версія Nikki - ${version}',
       'exportFailed' => ({required Object error}) =>
           'Не вдалося експортувати: ${error}',
       'importDataTitle' => 'Імпортувати дані',
@@ -1011,7 +1012,7 @@ extension on TranslationsUk {
       'HrtCounter' => 'Час на ЗГТ',
       'HrtCounterDescription' =>
         'Показує, скільки часу ви на ЗГТ, і загальну кількість прийомів',
-      'hrtWidgetPlaceholder' => 'Відкрийте Mona, щоб записати перший прийом',
+      'hrtWidgetPlaceholder' => 'Відкрийте Nikki, щоб записати перший прийом',
       'hrtWidgetPreviewSample' => 'На ЗГТ вже 8 місяців',
       'hrtWidgetPreviewIntakeSample' => 'Записано 16 прийомів',
       'startOfDay' => 'Початок дня',

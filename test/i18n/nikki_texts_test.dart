@@ -1,0 +1,57 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../tool/i18n/nikki_texts.dart';
+
+/// @agent claude-opus-5-6
+void main() {
+  late Directory folder;
+
+  setUp(() => folder = Directory.systemTemp.createTempSync('nikki_texts'));
+  tearDown(() => folder.deleteSync(recursive: true));
+
+  File texts(String path, Map<String, String> content) =>
+      File('${folder.path}/$path')
+        ..createSync(recursive: true)
+        ..writeAsStringSync(jsonEncode(content));
+
+  test('renames only the whole word', () {
+    final mona = texts('de.i18next.json', {
+      'open': 'Öffne Mona, um zu beginnen',
+      'monthly': 'Monatlich',
+    });
+
+    expect(nikkiTexts(mona), {
+      'open': 'Öffne Nikki, um zu beginnen',
+      'monthly': 'Monatlich',
+    });
+  });
+
+  test('keeps the name where a row leads to Mona', () {
+    final mona = texts('en.i18next.json', {
+      'donateDescription': 'Support Mona on Ko-fi',
+      'translateAppDescription': 'Help translate Mona on Weblate',
+    });
+
+    expect(nikkiTexts(mona).values, everyElement(contains('Mona')));
+  });
+
+  test('own texts win and may name Mona', () {
+    final mona = texts('en.i18next.json', {'appVersion': 'Mona version'});
+    texts('nikki/en.i18next.json', {'appVersion': 'Nikki, based on Mona'});
+
+    expect(nikkiTexts(mona), {'appVersion': 'Nikki, based on Mona'});
+  });
+
+  test('every own text exists in English and German', () {
+    Set<String> keys(String locale) => (jsonDecode(
+                File('lib/i18n/nikki/$locale.i18next.json').readAsStringSync())
+            as Map<String, dynamic>)
+        .keys
+        .toSet();
+
+    expect(keys('de'), keys('en'));
+  });
+}

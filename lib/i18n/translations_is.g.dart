@@ -54,9 +54,9 @@ class TranslationsIs extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Inntak';
   @override
@@ -155,7 +155,7 @@ class TranslationsIs extends Translations
   String get checkForUpdatesDescription =>
       'Athugaðu handvirkt hvort nýjustu útgáfan sé til staðar\nÞetta mun tengja þig við internetið\n(Engin gögn verða send)';
   @override
-  String appVersion({required Object version}) => 'Mona útgáfa ${version}';
+  String appVersion({required Object version}) => 'Nikki útgáfa ${version}';
   @override
   String exportFailed({required Object error}) =>
       'Mistókst að flytja út: ${error}';
@@ -572,7 +572,7 @@ class TranslationsIs extends Translations
   String get HrtCounter => 'Tíma á HRT';
   @override
   String get hrtWidgetPlaceholder =>
-      'Opnaðu Mona til að skrá fyrstu inntöku þína';
+      'Opnaðu Nikki til að skrá fyrstu inntöku þína';
   @override
   String get hrtWidgetPreviewSample => 'Á HRT í 8 mánuði';
   @override
@@ -821,8 +821,8 @@ class TranslationsIs extends Translations
 extension on TranslationsIs {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Inntak',
       'nav_levels' => 'Stig',
       'nav_supplies' => 'Forðar',
@@ -873,7 +873,7 @@ extension on TranslationsIs {
       'checkForUpdates' => 'Athugaðu hvort uppfærslur séu til staðar',
       'checkForUpdatesDescription' =>
         'Athugaðu handvirkt hvort nýjustu útgáfan sé til staðar\nÞetta mun tengja þig við internetið\n(Engin gögn verða send)',
-      'appVersion' => ({required Object version}) => 'Mona útgáfa ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki útgáfa ${version}',
       'exportFailed' => ({required Object error}) =>
           'Mistókst að flytja út: ${error}',
       'importDataTitle' => 'Flytja inn gögn',
@@ -1093,7 +1093,7 @@ extension on TranslationsIs {
       'secretSettings' => 'Leyndarmálsstillingar',
       'slimeMode' => 'Slímstilling',
       'HrtCounter' => 'Tíma á HRT',
-      'hrtWidgetPlaceholder' => 'Opnaðu Mona til að skrá fyrstu inntöku þína',
+      'hrtWidgetPlaceholder' => 'Opnaðu Nikki til að skrá fyrstu inntöku þína',
       'hrtWidgetPreviewSample' => 'Á HRT í 8 mánuði',
       'hrtWidgetPreviewIntakeSample' => '16 inntökur skráðar',
       'empty_levels' =>

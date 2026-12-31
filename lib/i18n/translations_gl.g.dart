@@ -54,9 +54,9 @@ class TranslationsGl extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Tomas';
   @override
@@ -157,7 +157,7 @@ class TranslationsGl extends Translations
   String get checkForUpdatesDescription =>
       'Busca a última versión manualmente\nIsto conectarache ao Internet\n(Non se enviarán datos)';
   @override
-  String appVersion({required Object version}) => 'Versión ${version} de Mona';
+  String appVersion({required Object version}) => 'Versión ${version} de Nikki';
   @override
   String exportFailed({required Object error}) => 'Error ao exportar: ${error}';
   @override
@@ -472,8 +472,8 @@ class TranslationsGl extends Translations
 extension on TranslationsGl {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Tomas',
       'nav_levels' => 'Niveis',
       'nav_supplies' => 'Provisións',
@@ -525,7 +525,7 @@ extension on TranslationsGl {
       'checkForUpdatesDescription' =>
         'Busca a última versión manualmente\nIsto conectarache ao Internet\n(Non se enviarán datos)',
       'appVersion' => ({required Object version}) =>
-          'Versión ${version} de Mona',
+          'Versión ${version} de Nikki',
       'exportFailed' => ({required Object error}) =>
           'Error ao exportar: ${error}',
       'importDataTitle' => 'Importar Datos',

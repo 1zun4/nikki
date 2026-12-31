@@ -5,3 +5,6 @@ lib/i18n/translations*.g.dart linguist-generated
 android/app/src/main/res/values*/widget_plurals.xml linguist-generated
 android/app/src/main/res/values*/widget_strings.xml linguist-generated
 pubspec.lock linguist-generated
+README.md merge=ours
+PRIVACY.md merge=ours
+.github/CONTRIBUTING.md merge=ours

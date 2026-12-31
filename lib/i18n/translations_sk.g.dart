@@ -54,9 +54,9 @@ class TranslationsSk extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Dávky';
   @override
@@ -135,7 +135,7 @@ class TranslationsSk extends Translations
   String get checkForUpdatesDescription =>
       'Skontrolovať najnovšiu verziu manuálne\nTáto akcia ťa pripojí na internet.\n(Žiadne dáta nebudú odoslané)';
   @override
-  String appVersion({required Object version}) => 'Mona verzia ${version}';
+  String appVersion({required Object version}) => 'Nikki verzia ${version}';
   @override
   String exportFailed({required Object error}) =>
       'Export dát sa nepodaril: ${error}';
@@ -554,7 +554,7 @@ class TranslationsSk extends Translations
   String get HrtCounter => 'Čas na HRT';
   @override
   String get hrtWidgetPlaceholder =>
-      'Otvorte Mona a zaznamenajte svoje prvé dávky';
+      'Otvorte Nikki a zaznamenajte svoje prvé dávky';
   @override
   String get hrtWidgetPreviewSample => 'Na HRT 8 mesiacov';
   @override
@@ -791,8 +791,8 @@ class TranslationsSk extends Translations
 extension on TranslationsSk {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Dávky',
       'nav_levels' => 'Hodnoty',
       'nav_supplies' => 'Zásoby',
@@ -833,7 +833,7 @@ extension on TranslationsSk {
       'checkForUpdates' => 'Skontrolovať aktualizácie',
       'checkForUpdatesDescription' =>
         'Skontrolovať najnovšiu verziu manuálne\nTáto akcia ťa pripojí na internet.\n(Žiadne dáta nebudú odoslané)',
-      'appVersion' => ({required Object version}) => 'Mona verzia ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki verzia ${version}',
       'exportFailed' => ({required Object error}) =>
           'Export dát sa nepodaril: ${error}',
       'importDataTitle' => 'Import dát',
@@ -1055,7 +1055,7 @@ extension on TranslationsSk {
       'placementRightAbdomen' => 'Pravá abdominálna oblasť',
       'dosePerUnitLabel' => ({required Object unit}) => 'Dávka na ${unit}',
       'HrtCounter' => 'Čas na HRT',
-      'hrtWidgetPlaceholder' => 'Otvorte Mona a zaznamenajte svoje prvé dávky',
+      'hrtWidgetPlaceholder' => 'Otvorte Nikki a zaznamenajte svoje prvé dávky',
       'hrtWidgetPreviewSample' => 'Na HRT 8 mesiacov',
       'hrtWidgetPreviewIntakeSample' => '16 zaznamenaných dávok',
       'asNeeded' => 'Podľa potreby',

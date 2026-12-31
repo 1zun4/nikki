@@ -70,7 +70,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.deliacheminot.mona"
+        applicationId = "net.ccbluex.nikki"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()
@@ -117,7 +117,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix ".dev" // Appends a suffix to debug builds to prevent conflicts with release version
-            resValue 'string', 'app_name', '"Mona (dev)"'
+            resValue 'string', 'app_name', '"Nikki (dev)"'
         }
         release {
             if (keystorePropertiesFile.exists()) {
@@ -125,7 +125,7 @@ android {
             } else {
                 signingConfig signingConfigs.debug
             }
-            resValue 'string', 'app_name', '"Mona"'
+            resValue 'string', 'app_name', '"Nikki"'
         }
     }
 

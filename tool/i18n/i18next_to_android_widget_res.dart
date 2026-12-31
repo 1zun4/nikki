@@ -1,5 +1,6 @@
-import 'dart:convert';
 import 'dart:io';
+
+import 'nikki_texts.dart';
 
 const _sourceDirectory = 'lib/i18n';
 const _sourceExtension = '.i18next.json';
@@ -37,8 +38,7 @@ void main() {
 }
 
 bool _writeLocaleWidgetResources(File sourceFile, String locale) {
-  final data =
-      jsonDecode(sourceFile.readAsStringSync()) as Map<String, dynamic>;
+  final data = nikkiTexts(sourceFile);
 
   final pluralForms = _collectPluralForms(data);
   final strings = _collectStrings(data);

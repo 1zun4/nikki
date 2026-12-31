@@ -54,9 +54,9 @@ class TranslationsNl extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Innamens';
   @override
@@ -152,7 +152,7 @@ class TranslationsNl extends Translations
   String get checkForUpdatesDescription =>
       'Handmatig controleren op de nieuwste versie\nEr wordt verbinding gemaakt met het internet\n(Er worden geen gegevens verzonden)';
   @override
-  String appVersion({required Object version}) => 'Mona versie ${version}';
+  String appVersion({required Object version}) => 'Nikki versie ${version}';
   @override
   String exportFailed({required Object error}) =>
       'Exporteren mislukt: ${error}';
@@ -535,7 +535,7 @@ class TranslationsNl extends Translations
   String get HrtCounter => 'Tijd op HRT';
   @override
   String get hrtWidgetPlaceholder =>
-      'Open Mona om je eerste inname te registreren';
+      'Open Nikki om je eerste inname te registreren';
   @override
   String get hrtWidgetPreviewSample => '8 maanden op HRT';
   @override
@@ -829,8 +829,8 @@ class TranslationsNl extends Translations
 extension on TranslationsNl {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Innamens',
       'nav_levels' => 'Waarden',
       'nav_supplies' => 'Middelen',
@@ -880,7 +880,7 @@ extension on TranslationsNl {
       'checkForUpdates' => 'Check voor Updates',
       'checkForUpdatesDescription' =>
         'Handmatig controleren op de nieuwste versie\nEr wordt verbinding gemaakt met het internet\n(Er worden geen gegevens verzonden)',
-      'appVersion' => ({required Object version}) => 'Mona versie ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki versie ${version}',
       'exportFailed' => ({required Object error}) =>
           'Exporteren mislukt: ${error}',
       'importDataTitle' => 'Data importeren',
@@ -1083,7 +1083,7 @@ extension on TranslationsNl {
       'HrtCounterDescription' =>
         'Laat zien hoe lang je aan HRT zit en je totale innames',
       'HrtCounter' => 'Tijd op HRT',
-      'hrtWidgetPlaceholder' => 'Open Mona om je eerste inname te registreren',
+      'hrtWidgetPlaceholder' => 'Open Nikki om je eerste inname te registreren',
       'hrtWidgetPreviewSample' => '8 maanden op HRT',
       'hrtWidgetPreviewIntakeSample' => '16 innames geregistreerd',
       'supplyItem' => 'Voorraaditem',

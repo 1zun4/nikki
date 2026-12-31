@@ -54,9 +54,9 @@ class TranslationsPt extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Doses';
   @override
@@ -136,7 +136,7 @@ class TranslationsPt extends Translations
   String get checkForUpdatesDescription =>
       'Verificar manualmente a versão mais recente\nIsso se conectará à Internet\n(Nenhum dado será enviado)';
   @override
-  String appVersion({required Object version}) => 'Versão do Mona ${version}';
+  String appVersion({required Object version}) => 'Versão do Nikki ${version}';
   @override
   String exportFailed({required Object error}) => 'Falha ao exportar: ${error}';
   @override
@@ -499,7 +499,7 @@ class TranslationsPt extends Translations
       'Mostra há quanto tempo estás em TH e o total de tomas';
   @override
   String get hrtWidgetPlaceholder =>
-      'Abre a Mona para registares a tua primeira toma';
+      'Abre a Nikki para registares a tua primeira toma';
   @override
   String get hrtWidgetPreviewSample => 'Em TH há 8 meses';
   @override
@@ -754,8 +754,8 @@ class TranslationsPt extends Translations
 extension on TranslationsPt {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Doses',
       'nav_levels' => 'Níveis',
       'nav_supplies' => 'Suprimentos',
@@ -798,7 +798,7 @@ extension on TranslationsPt {
       'checkForUpdatesDescription' =>
         'Verificar manualmente a versão mais recente\nIsso se conectará à Internet\n(Nenhum dado será enviado)',
       'appVersion' => ({required Object version}) =>
-          'Versão do Mona ${version}',
+          'Versão do Nikki ${version}',
       'exportFailed' => ({required Object error}) =>
           'Falha ao exportar: ${error}',
       'importDataTitle' => 'Importar dados',
@@ -992,7 +992,7 @@ extension on TranslationsPt {
       'HrtCounterDescription' =>
         'Mostra há quanto tempo estás em TH e o total de tomas',
       'hrtWidgetPlaceholder' =>
-        'Abre a Mona para registares a tua primeira toma',
+        'Abre a Nikki para registares a tua primeira toma',
       'hrtWidgetPreviewSample' => 'Em TH há 8 meses',
       'hrtWidgetPreviewIntakeSample' => '16 tomas registadas',
       'startOfDay' => 'Início do dia',

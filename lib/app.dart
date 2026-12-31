@@ -188,7 +188,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
             );
         return MaterialApp(
           navigatorKey: _navigatorKey,
-          title: 'Mona',
+          title: 'Nikki',
           locale: context.watch<LocaleProvider>().locale,
           supportedLocales: context.watch<LocaleProvider>().supportedLocales,
           localizationsDelegates: const [

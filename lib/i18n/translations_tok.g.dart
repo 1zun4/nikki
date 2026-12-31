@@ -54,9 +54,9 @@ class TranslationsTok extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'moku';
   @override
@@ -317,8 +317,8 @@ class TranslationsTok extends Translations
 extension on TranslationsTok {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'moku',
       'nav_levels' => 'nanpa sijelo',
       'nav_supplies' => 'jo',

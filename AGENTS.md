@@ -1,0 +1,85 @@
+# Nikki
+
+Fork of [Mona](https://github.com/mona-hrt/mona) (Flutter, Android): a diary for hormones, peptides, vitamins and weight. The Dart package is still called `mona` and the Kotlin namespace `com.deliacheminot.mona`, so Mona's releases merge cleanly. The app id is `net.ccbluex.nikki`.
+
+## Facts
+
+A text by Nikki that says something about a body, a medicine, a nutrient or a lab value is a fact. Everything else is a label.
+
+- No fact without a source that was read: a paper on PubMed, a medicine label with an approval number, a guideline, a report of a public research centre, or a collective that documents its method.
+- State only what was measured, in whom, with its numbers. Name studies that disagree. No source, no sentence, also not "no evidence found".
+- Nikki never suggests a dose. It shows what was entered and does arithmetic with it.
+
+## Look
+
+Use Mona's own parts: `M3ESegmentedColumn` cards on `surfaceContainer`, `ModelForm` and the `form_*` fields, `M3EToggleButtonGroup`, `fl_chart` in the style of the Levels page, Material Symbols rounded, `ui/constants/dimensions.dart`. For something Mona lacks, look at how a good app solves it and build it from these parts. Never draw icons, logos or artwork. Shapes tell states apart, not only colors.
+
+## Data
+
+- Mona's tables and its version chain (`services/db`) stay exactly as Mona has them. Nikki's tables start with `nikki_` and have their own steps, applied in `AppDatabase._onOpen` before foreign keys are switched on: afterwards, rebuilding a table deletes the rows linked to it.
+- Mona's models take the current millisecond as id, and `Repository.insert` replaces a row with the same id. Rows made in a loop need ids of their own.
+- `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
+- Real health data never enters the repository, screenshots or logs. Fixtures are invented.
+
+## Texts
+
+Mona's texts are in `lib/i18n/*.i18next.json`; leave them alone. Nikki's texts are in `lib/i18n/nikki/`, always in English and German (short, „du“), and win over Mona's. `scripts/i18n.sh` generates the rest and writes "Nikki" for "Mona".
+
+## Commands
+
+```sh
+flutter pub get
+scripts/i18n.sh
+dart run build_runner build
+dart format .
+flutter analyze
+TZ=Europe/Paris flutter test
+flutter build apk --debug --flavor standalone
+dart run patrol_cli:main test --flavor standalone --target integration_test/<file>
+```
+
+- Every feature gets unit tests and an `integration_test/<feature>_test.dart` that drives the real app on an Android emulator. Run it before the PR.
+- Start an emulator with `-gpu swiftshader_indirect`; with `-gpu software` it dies at Flutter's first frame.
+- `flutter test` needs `TZ=Europe/Paris` for the clock change tests.
+
+## Mona's releases
+
+```sh
+git remote add mona https://github.com/mona-hrt/mona
+git config remote.mona.tagOpt --no-tags
+git config --add remote.mona.fetch '+refs/tags/*:refs/tags/mona/*'
+git config merge.ours.driver true
+git fetch mona && git merge mona/v<version>
+```
+
+- The remote is never called `upstream`: `gh` would then work on Mona's repository. Nothing is sent to Mona, it does not take AI-written code.
+- Always a merge commit. Afterwards, also when it was clean: take Mona's generated texts, run `scripts/i18n.sh`, commit the result. Switch off workflows Mona added (`gh workflow disable`).
+- `version:` in `pubspec.yaml`, the store listings in `fastlane/`, `ios_source.json` and the iOS files stay Mona's.
+- When Mona ships something Nikki already has, Nikki's data moves to Mona's version and ours is deleted.
+
+## Code
+
+- No code comments. The licence of new files is in `REUSE.toml`, not in a header; headers that exist stay.
+- Match Mona's code. Put code where its maintainer would look for it; no feature-glued role names, no helper beside one that exists.
+- Never use the word "resolve" in names.
+- Every class, enum, extension or top-level function written by an AI model carries `/// @agent <model>` as the last line of its doc comment. A model that later changes the logic adds its own line, oldest first.
+
+## Commits and PRs
+
+- `type(scope): subject`, lowercase, 2 to 6 words, no body. `feat` `fix` `refactor` `chore` `docs` `test` `perf` `release`.
+- Large features are PRs, squash-merged. Small fixes, docs and chores go straight to `main`. Whoever merges second merges `main` into the branch; never force-push an open PR.
+- A PR says in one or two sentences what changed for the user, at most five more points, shows every new screen in light and dark from the emulator with invented data, and ends with `Agent: <tool> (<model>)`.
+- Every commit made with an AI model adds its own file to `.agent-usage/`. Never edit an existing one.
+
+```sh
+curl -fsSLo /tmp/agent-usage https://raw.githubusercontent.com/1zun4/agent-usage/v1.2.0/agent-usage
+echo "4dd8f5dbac6dc84c3552d038f9311061e4216a77e79c843cf68511aa76be7011  /tmp/agent-usage" | sha256sum -c -
+python3 /tmp/agent-usage record <session log> --from <first call> --change "<commit subject>"
+python3 /tmp/agent-usage check --base origin/main --style '*.dart=rust'
+```
+
+Without `--style` the check skips Dart and passes.
+
+## Releases
+
+Push a tag `v<x.y.z>` with the notes as its message. The tag sets the version (code = x × 10000 + y × 100 + z) and the APK is signed with the key from the secrets. Never replace the key. Then add the version to `metadata/net.ccbluex.nikki.yml` and its changelogs in 1zun4/fdroid.

@@ -149,7 +149,7 @@ class BackupService {
   String _timestampedFileName() {
     final ts =
         clock.now().toIso8601String().split('.').first.replaceAll(':', '-');
-    return 'mona_backup_$ts.json';
+    return 'nikki_backup_$ts.json';
   }
 
   Future<bool> exportData({Rect? sharePositionOrigin}) async {

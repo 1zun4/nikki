@@ -54,9 +54,9 @@ class TranslationsHu extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Bevitelek';
   @override
@@ -221,7 +221,7 @@ class TranslationsHu extends Translations
   String get checkForUpdatesDescription =>
       'Frissítések ellenőrzése manuálisan\nEz csatlakoztat az internethet\n(Adatot nem küld)';
   @override
-  String appVersion({required Object version}) => 'Mona verzió: ${version}';
+  String appVersion({required Object version}) => 'Nikki verzió: ${version}';
   @override
   String get getInvolved => 'Kapcsolódj be';
   @override
@@ -826,8 +826,8 @@ class TranslationsHu extends Translations
 extension on TranslationsHu {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Bevitelek',
       'nav_levels' => 'Hormonok',
       'nav_supplies' => 'Készlet',
@@ -914,7 +914,7 @@ extension on TranslationsHu {
       'checkForUpdates' => 'Frissítések ellenőrzése',
       'checkForUpdatesDescription' =>
         'Frissítések ellenőrzése manuálisan\nEz csatlakoztat az internethet\n(Adatot nem küld)',
-      'appVersion' => ({required Object version}) => 'Mona verzió: ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki verzió: ${version}',
       'getInvolved' => 'Kapcsolódj be',
       'reportBug' => 'Hiba jelentése',
       'reportBugDescription' => 'Probléma nyitása GitHub-on',

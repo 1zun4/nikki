@@ -54,7 +54,7 @@ class TranslationsSq extends Translations
 
   // Translations
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Marrje';
   @override
@@ -176,7 +176,7 @@ class TranslationsSq extends Translations
   String get checkForUpdatesDescription =>
       'Kontrollo manualisht për versionin më të fundit\nKjo do të të lidhë me internetin\n(Nuk do të dërgohen të dhëna)';
   @override
-  String appVersion({required Object version}) => 'Mona versioni ${version}';
+  String appVersion({required Object version}) => 'Nikki versioni ${version}';
   @override
   String exportFailed({required Object error}) =>
       'Eksportimi dështoi: ${error}';
@@ -286,7 +286,7 @@ class TranslationsSq extends Translations
       'Shfaq prej sa kohësh je në HRT dhe marrjet e tua gjithsej';
   @override
   String get hrtWidgetPlaceholder =>
-      'Hap Mona-n për të regjistruar marrjen tënde të parë';
+      'Hap Nikki-n për të regjistruar marrjen tënde të parë';
   @override
   String get hrtWidgetPreviewSample => 'Në HRT prej 8 muajsh';
   @override
@@ -802,7 +802,7 @@ class TranslationsSq extends Translations
 extension on TranslationsSq {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'nav_home' => 'Mona',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Marrje',
       'nav_levels' => 'Nivele',
       'nav_supplies' => 'Furnizime',
@@ -865,7 +865,8 @@ extension on TranslationsSq {
       'checkForUpdates' => 'Kontrollo për përditësime',
       'checkForUpdatesDescription' =>
         'Kontrollo manualisht për versionin më të fundit\nKjo do të të lidhë me internetin\n(Nuk do të dërgohen të dhëna)',
-      'appVersion' => ({required Object version}) => 'Mona versioni ${version}',
+      'appVersion' => ({required Object version}) =>
+          'Nikki versioni ${version}',
       'exportFailed' => ({required Object error}) =>
           'Eksportimi dështoi: ${error}',
       'importDataTitle' => 'Importo të dhënat',
@@ -929,7 +930,7 @@ extension on TranslationsSq {
       'HrtCounterDescription' =>
         'Shfaq prej sa kohësh je në HRT dhe marrjet e tua gjithsej',
       'hrtWidgetPlaceholder' =>
-        'Hap Mona-n për të regjistruar marrjen tënde të parë',
+        'Hap Nikki-n për të regjistruar marrjen tënde të parë',
       'hrtWidgetPreviewSample' => 'Në HRT prej 8 muajsh',
       'hrtWidgetPreviewIntakeSample' => '16 marrje të regjistruara',
       'startOfDay' => 'Fillimi i ditës',

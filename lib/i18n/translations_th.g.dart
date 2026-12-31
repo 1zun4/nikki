@@ -54,9 +54,9 @@ class TranslationsTh extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'การเทคฮอร์โมน';
   @override
@@ -134,7 +134,7 @@ class TranslationsTh extends Translations
   String get checkForUpdatesDescription =>
       'ตรวจหาอัพเดตใหม่\nต้องมีการเชื่อมต่ออินเทอร์เน็ต\n(ไม่มีข้อมูลใดๆออกนอกเครื่อง)';
   @override
-  String appVersion({required Object version}) => 'Mona เวอร์ชั่น ${version}';
+  String appVersion({required Object version}) => 'Nikki เวอร์ชั่น ${version}';
   @override
   String exportFailed({required Object error}) => 'นำออกล้มเหลว: ${error}';
   @override
@@ -573,7 +573,7 @@ class TranslationsTh extends Translations
   @override
   String get HrtCounter => 'ระยะเวลาที่เทคฮอร์โมนมาแล้ว';
   @override
-  String get hrtWidgetPlaceholder => 'เปิด Mona เพื่อเพื่มการเทคครั้งแรก';
+  String get hrtWidgetPlaceholder => 'เปิด Nikki เพื่อเพื่มการเทคครั้งแรก';
   @override
   String get hrtWidgetPreviewSample => 'เทคฮอร์โมนมาแล้ว 8 เดือน';
   @override
@@ -804,8 +804,8 @@ class TranslationsTh extends Translations
 extension on TranslationsTh {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'การเทคฮอร์โมน',
       'nav_levels' => 'ระดับ',
       'nav_supplies' => 'สต็อก',
@@ -845,7 +845,7 @@ extension on TranslationsTh {
       'checkForUpdatesDescription' =>
         'ตรวจหาอัพเดตใหม่\nต้องมีการเชื่อมต่ออินเทอร์เน็ต\n(ไม่มีข้อมูลใดๆออกนอกเครื่อง)',
       'appVersion' => ({required Object version}) =>
-          'Mona เวอร์ชั่น ${version}',
+          'Nikki เวอร์ชั่น ${version}',
       'exportFailed' => ({required Object error}) => 'นำออกล้มเหลว: ${error}',
       'importDataTitle' => 'นำเข้าข้อมูล',
       'importDataSubtitle' => 'กู้คืนข้อมูลจากแบ็คอัพ JSON',
@@ -1073,7 +1073,7 @@ extension on TranslationsTh {
       'secretSettings' => 'การตั้งค่าลับ',
       'slimeMode' => 'โหมด Slime',
       'HrtCounter' => 'ระยะเวลาที่เทคฮอร์โมนมาแล้ว',
-      'hrtWidgetPlaceholder' => 'เปิด Mona เพื่อเพื่มการเทคครั้งแรก',
+      'hrtWidgetPlaceholder' => 'เปิด Nikki เพื่อเพื่มการเทคครั้งแรก',
       'hrtWidgetPreviewSample' => 'เทคฮอร์โมนมาแล้ว 8 เดือน',
       'hrtWidgetPreviewIntakeSample' => 'บันทึกไปแล้ว 16 ครั้ง',
       'startOfDay' => 'เรื่มวัน',

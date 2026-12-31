@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'nikki_texts.dart';
+
 const _cldrSuffixes = {'zero', 'one', 'two', 'few', 'many', 'other'};
 const _inputDir = 'lib/i18n';
 const _outputDir = 'lib/i18n/generated';
@@ -33,7 +35,7 @@ void main() {
 void _convert(File input, Directory outDir) {
   final locale = input.uri.pathSegments.last
       .substring(0, input.uri.pathSegments.last.length - _inputSuffix.length);
-  final data = jsonDecode(input.readAsStringSync()) as Map<String, dynamic>;
+  final data = nikkiTexts(input);
 
   final result = <String, dynamic>{};
   final plurals = <String, Map<String, String>>{};

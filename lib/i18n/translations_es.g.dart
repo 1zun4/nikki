@@ -54,9 +54,9 @@ class TranslationsEs extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Tomas';
   @override
@@ -137,7 +137,7 @@ class TranslationsEs extends Translations
   String get checkForUpdatesDescription =>
       'Buscar manualmente la última versión\nEsto se conectará a Internet\n(No se enviarán datos)';
   @override
-  String appVersion({required Object version}) => 'Versión de Mona ${version}';
+  String appVersion({required Object version}) => 'Versión de Nikki ${version}';
   @override
   String exportFailed({required Object error}) => 'Error al exportar: ${error}';
   @override
@@ -503,7 +503,8 @@ class TranslationsEs extends Translations
   String get HrtCounterDescription =>
       'Muestra cuánto tiempo llevas en TH y el total de tomas';
   @override
-  String get hrtWidgetPlaceholder => 'Abre Mona para registrar tu primera toma';
+  String get hrtWidgetPlaceholder =>
+      'Abre Nikki para registrar tu primera toma';
   @override
   String get hrtWidgetPreviewSample => 'En TH desde hace 8 meses';
   @override
@@ -802,8 +803,8 @@ class TranslationsEs extends Translations
 extension on TranslationsEs {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Tomas',
       'nav_levels' => 'Niveles',
       'nav_supplies' => 'Suministros',
@@ -846,7 +847,7 @@ extension on TranslationsEs {
       'checkForUpdatesDescription' =>
         'Buscar manualmente la última versión\nEsto se conectará a Internet\n(No se enviarán datos)',
       'appVersion' => ({required Object version}) =>
-          'Versión de Mona ${version}',
+          'Versión de Nikki ${version}',
       'exportFailed' => ({required Object error}) =>
           'Error al exportar: ${error}',
       'importDataTitle' => 'Importar datos',
@@ -1040,7 +1041,7 @@ extension on TranslationsEs {
       'HrtCounter' => 'Tiempo en TH',
       'HrtCounterDescription' =>
         'Muestra cuánto tiempo llevas en TH y el total de tomas',
-      'hrtWidgetPlaceholder' => 'Abre Mona para registrar tu primera toma',
+      'hrtWidgetPlaceholder' => 'Abre Nikki para registrar tu primera toma',
       'hrtWidgetPreviewSample' => 'En TH desde hace 8 meses',
       'hrtWidgetPreviewIntakeSample' => '16 tomas registradas',
       'startOfDay' => 'Inicio del día',

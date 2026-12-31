@@ -54,9 +54,9 @@ class TranslationsFr extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Prises';
   @override
@@ -181,7 +181,7 @@ class TranslationsFr extends Translations
   String get checkForUpdatesDescription =>
       'Vérifier manuellement la dernière version\nCela vous connectera à Internet\n(Aucune donnée ne sera envoyée)';
   @override
-  String appVersion({required Object version}) => 'Mona version ${version}';
+  String appVersion({required Object version}) => 'Nikki version ${version}';
   @override
   String get getInvolved => 'Contribuer';
   @override
@@ -324,7 +324,7 @@ class TranslationsFr extends Translations
   String get hrtStartDateDefault => 'Date de votre première prise';
   @override
   String get hrtWidgetPlaceholder =>
-      'Ouvrir Mona pour enregistrer votre première prise';
+      'Ouvrir Nikki pour enregistrer votre première prise';
   @override
   String get hrtWidgetPreviewSample => 'Sous THS depuis 8 mois';
   @override
@@ -915,8 +915,8 @@ class TranslationsFr extends Translations
 extension on TranslationsFr {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Prises',
       'nav_levels' => 'Taux',
       'nav_supplies' => 'Pharmacie',
@@ -980,7 +980,7 @@ extension on TranslationsFr {
       'checkForUpdates' => 'Vérifier les mises à jour',
       'checkForUpdatesDescription' =>
         'Vérifier manuellement la dernière version\nCela vous connectera à Internet\n(Aucune donnée ne sera envoyée)',
-      'appVersion' => ({required Object version}) => 'Mona version ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki version ${version}',
       'getInvolved' => 'Contribuer',
       'reportBug' => 'Signaler un bug',
       'reportBugDescription' => 'Ouvrir une issue sur GitHub',
@@ -1062,7 +1062,7 @@ extension on TranslationsFr {
       'hrtStartDate' => 'Date de début du THS',
       'hrtStartDateDefault' => 'Date de votre première prise',
       'hrtWidgetPlaceholder' =>
-        'Ouvrir Mona pour enregistrer votre première prise',
+        'Ouvrir Nikki pour enregistrer votre première prise',
       'hrtWidgetPreviewSample' => 'Sous THS depuis 8 mois',
       'hrtWidgetPreviewIntakeSample' => '16 prises enregistrées',
       'startOfDay' => 'Début de la journée',

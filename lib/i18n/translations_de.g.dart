@@ -54,9 +54,9 @@ class TranslationsDe extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Einnahmen';
   @override
@@ -138,7 +138,8 @@ class TranslationsDe extends Translations
   String get checkForUpdatesDescription =>
       'Manuell nach der neuesten Version suchen\nDies stellt eine Internetverbindung her\n(Es werden keine Daten gesendet)';
   @override
-  String appVersion({required Object version}) => 'Mona Version ${version}';
+  String appVersion({required Object version}) =>
+      'Nikki ${version}, eine veränderte Fassung von Mona';
   @override
   String exportFailed({required Object error}) =>
       'Export fehlgeschlagen: ${error}';
@@ -541,7 +542,7 @@ class TranslationsDe extends Translations
       'Zeigt, wie lange du schon HET nimmst, sowie die Gesamtzahl deiner Einnahmen';
   @override
   String get hrtWidgetPlaceholder =>
-      'Öffne Mona, um deine erste Einnahme zu erfassen';
+      'Öffne Nikki, um deine erste Einnahme zu erfassen';
   @override
   String get hrtWidgetPreviewSample => 'Seit 8 Monaten auf HET';
   @override
@@ -843,8 +844,8 @@ class TranslationsDe extends Translations
 extension on TranslationsDe {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Einnahmen',
       'nav_levels' => 'Werte',
       'nav_supplies' => 'Vorräte',
@@ -886,7 +887,8 @@ extension on TranslationsDe {
       'checkForUpdates' => 'Nach Updates suchen',
       'checkForUpdatesDescription' =>
         'Manuell nach der neuesten Version suchen\nDies stellt eine Internetverbindung her\n(Es werden keine Daten gesendet)',
-      'appVersion' => ({required Object version}) => 'Mona Version ${version}',
+      'appVersion' => ({required Object version}) =>
+          'Nikki ${version}, eine veränderte Fassung von Mona',
       'exportFailed' => ({required Object error}) =>
           'Export fehlgeschlagen: ${error}',
       'importDataTitle' => 'Daten importieren',
@@ -1100,7 +1102,7 @@ extension on TranslationsDe {
       'HrtCounterDescription' =>
         'Zeigt, wie lange du schon HET nimmst, sowie die Gesamtzahl deiner Einnahmen',
       'hrtWidgetPlaceholder' =>
-        'Öffne Mona, um deine erste Einnahme zu erfassen',
+        'Öffne Nikki, um deine erste Einnahme zu erfassen',
       'hrtWidgetPreviewSample' => 'Seit 8 Monaten auf HET',
       'hrtWidgetPreviewIntakeSample' => '16 Einnahmen erfasst',
       'startOfDay' => 'Tagesbeginn',

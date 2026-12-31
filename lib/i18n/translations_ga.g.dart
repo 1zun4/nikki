@@ -54,9 +54,9 @@ class TranslationsGa extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Iontógálacha';
   @override
@@ -179,7 +179,7 @@ class TranslationsGa extends Translations
   String get checkForUpdatesDescription =>
       'Seiceáil go láimhe ar an leagan is déanaí\nCeanglóidh é seo leis an idirlíon\n(Ní sheolfar sonraí ar bith)';
   @override
-  String appVersion({required Object version}) => 'Leagan Mona ${version}';
+  String appVersion({required Object version}) => 'Leagan Nikki ${version}';
   @override
   String get getInvolved => 'Déan tairbhe';
   @override
@@ -315,7 +315,7 @@ class TranslationsGa extends Translations
       'Léirigh cá fhad a raibh tú ar TAH agus d\'iontógálacha iomlána';
   @override
   String get hrtWidgetPlaceholder =>
-      'Oscail Mona chun do chéad iontógáil a logáil';
+      'Oscail Nikki chun do chéad iontógáil a logáil';
   @override
   String get hrtWidgetPreviewSample => 'Ar TAH le 8 mí';
   @override
@@ -960,8 +960,8 @@ class TranslationsGa extends Translations
 extension on TranslationsGa {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Iontógálacha',
       'nav_levels' => 'Leibhéil',
       'nav_supplies' => 'Soláthairtí',
@@ -1024,7 +1024,7 @@ extension on TranslationsGa {
       'checkForUpdates' => 'Seiceáil ar Uasdátuithe',
       'checkForUpdatesDescription' =>
         'Seiceáil go láimhe ar an leagan is déanaí\nCeanglóidh é seo leis an idirlíon\n(Ní sheolfar sonraí ar bith)',
-      'appVersion' => ({required Object version}) => 'Leagan Mona ${version}',
+      'appVersion' => ({required Object version}) => 'Leagan Nikki ${version}',
       'getInvolved' => 'Déan tairbhe',
       'reportBug' => 'Tuairiscigh fabht',
       'reportBugDescription' => 'Oscail ceist ar GitHub',
@@ -1101,7 +1101,7 @@ extension on TranslationsGa {
       'HrtCounter' => 'Am ar TAH',
       'HrtCounterDescription' =>
         'Léirigh cá fhad a raibh tú ar TAH agus d\'iontógálacha iomlána',
-      'hrtWidgetPlaceholder' => 'Oscail Mona chun do chéad iontógáil a logáil',
+      'hrtWidgetPlaceholder' => 'Oscail Nikki chun do chéad iontógáil a logáil',
       'hrtWidgetPreviewSample' => 'Ar TAH le 8 mí',
       'hrtWidgetPreviewIntakeSample' => 'Logáiltear 16 iontógáil',
       'startOfDay' => 'Tús an lae',

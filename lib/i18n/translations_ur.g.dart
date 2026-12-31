@@ -177,7 +177,7 @@ class TranslationsUr extends Translations
       'تازہ ورژن کے لئے دستی دیکھیے\n\u202Bیہ آپ کو انٹرنیٹ سے جوڑ دے گا\n(کوئی کوائف نہیں بھیجا جائے گا)';
   @override
   String appVersion({required Object version}) =>
-      '\u202B\u202B\u202BMona ورژن ${version}';
+      '\u202B\u202B\u202BNikki ورژن ${version}';
   @override
   String exportFailed({required Object error}) =>
       'پر آمد کرنا ناکام: \u202B${error}';
@@ -287,7 +287,7 @@ class TranslationsUr extends Translations
       '\u202Bآپ کتنے وقت سے HRT پر ہیں اور اپنی مکمل مدخل دکھائیے\u202B';
   @override
   String get hrtWidgetPlaceholder =>
-      '\u202Bاپنی پہلی مدخل لاگ کرنے کے لئے Mona کھولیے';
+      '\u202Bاپنی پہلی مدخل لاگ کرنے کے لئے Nikki کھولیے';
   @override
   String get hrtWidgetPreviewSample => '\u202B8 مہینوں سے HRT پر';
   @override
@@ -948,7 +948,7 @@ extension on TranslationsUr {
       'checkForUpdatesDescription' =>
         'تازہ ورژن کے لئے دستی دیکھیے\n\u202Bیہ آپ کو انٹرنیٹ سے جوڑ دے گا\n(کوئی کوائف نہیں بھیجا جائے گا)',
       'appVersion' => ({required Object version}) =>
-          '\u202B\u202B\u202BMona ورژن ${version}',
+          '\u202B\u202B\u202BNikki ورژن ${version}',
       'exportFailed' => ({required Object error}) =>
           'پر آمد کرنا ناکام: \u202B${error}',
       'importDataTitle' => 'کوائف بر آمد',
@@ -1010,7 +1010,7 @@ extension on TranslationsUr {
       'HrtCounterDescription' =>
         '\u202Bآپ کتنے وقت سے HRT پر ہیں اور اپنی مکمل مدخل دکھائیے\u202B',
       'hrtWidgetPlaceholder' =>
-        '\u202Bاپنی پہلی مدخل لاگ کرنے کے لئے Mona کھولیے',
+        '\u202Bاپنی پہلی مدخل لاگ کرنے کے لئے Nikki کھولیے',
       'hrtWidgetPreviewSample' => '\u202B8 مہینوں سے HRT پر',
       'hrtWidgetPreviewIntakeSample' => '16 مدخل لاگ شدہ',
       'startOfDay' => 'دن کا شروع',

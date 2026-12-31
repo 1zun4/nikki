@@ -110,19 +110,19 @@ dev_dependencies:
 # uninstalls/reinstalls this package and `clearPackageData` wipes its data
 # between tests — pointing it at the base id would destroy a production install.
 patrol:
-  app_name: Mona
+  app_name: Nikki
   test_directory: integration_test
   android:
-    package_name: com.deliacheminot.mona.dev
+    package_name: net.ccbluex.nikki.dev
   ios:
     bundle_id: com.deliacheminot.mona
 
 flutter_launcher_icons:
   android: true
-  image_path_android: "assets/logo/mona_logo_light.png"
-  adaptive_icon_background: "#fef2e2"
-  adaptive_icon_foreground: "assets/logo/mona_logo_light_transparent.png"
-  adaptive_icon_monochrome: "assets/logo/mona_logo_monochrome.png"
+  image_path_android: "assets/logo/nikki_icon.png"
+  adaptive_icon_background: "#FAE8FF"
+  adaptive_icon_foreground: "assets/logo/nikki_icon_foreground.png"
+  adaptive_icon_monochrome: "assets/logo/nikki_icon_monochrome.png"
   ios: true
   image_path_ios: "assets/logo/mona_logo_dark.png"
   image_path_ios_dark_transparent: "assets/logo/mona_logo_dark_transparent.png"

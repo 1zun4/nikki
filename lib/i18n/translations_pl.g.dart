@@ -54,7 +54,7 @@ class TranslationsPl extends Translations
 
   // Translations
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Przyjęcia';
   @override
@@ -76,7 +76,7 @@ class TranslationsPl extends Translations
   @override
   String get taken => 'Zażyte';
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
   String get yesterday => 'wczoraj';
   @override
@@ -163,7 +163,7 @@ class TranslationsPl extends Translations
   String get checkForUpdatesDescription =>
       'Sprawdź ręcznie najnowszą wersję\nSpowoduje to połączenie z Internetem\n(Żadne dane nie zostaną wysłane)';
   @override
-  String appVersion({required Object version}) => 'Mona wersja ${version}';
+  String appVersion({required Object version}) => 'Nikki wersja ${version}';
   @override
   String exportFailed({required Object error}) =>
       'Eksport nie powiódł się: ${error}';
@@ -780,7 +780,7 @@ class TranslationsPl extends Translations
 extension on TranslationsPl {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'nav_home' => 'Mona',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Przyjęcia',
       'nav_levels' => 'Poziomy',
       'nav_supplies' => 'Zapasy',
@@ -791,7 +791,7 @@ extension on TranslationsPl {
       'noIntakesDue' => 'Nie ma dziś żadnych przyjęć',
       'upcoming' => 'Nadchodzące',
       'taken' => 'Zażyte',
-      'appTitle' => 'Mona',
+      'appTitle' => 'Nikki',
       'yesterday' => 'wczoraj',
       'tomorrow' => 'jutro',
       'lastTaken' => 'Ostatnio przyjęte',
@@ -836,7 +836,7 @@ extension on TranslationsPl {
       'checkForUpdates' => 'Sprawdź aktualizacje',
       'checkForUpdatesDescription' =>
         'Sprawdź ręcznie najnowszą wersję\nSpowoduje to połączenie z Internetem\n(Żadne dane nie zostaną wysłane)',
-      'appVersion' => ({required Object version}) => 'Mona wersja ${version}',
+      'appVersion' => ({required Object version}) => 'Nikki wersja ${version}',
       'exportFailed' => ({required Object error}) =>
           'Eksport nie powiódł się: ${error}',
       'importDataTitle' => 'Importuj dane',

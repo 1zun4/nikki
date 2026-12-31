@@ -176,7 +176,7 @@ class TranslationsHe extends Translations
   String get checkForUpdatesDescription =>
       'בדיקה ידנית של הגרסה העדכנית ביותר. פעולה זו תחבר אתכם לאינטרנט (לא יישלחו נתונים).';
   @override
-  String appVersion({required Object version}) => 'גרסת Mona ${version}';
+  String appVersion({required Object version}) => 'גרסת Nikki ${version}';
   @override
   String get getInvolved => 'קחו חלק בפרויקט';
   @override
@@ -478,7 +478,7 @@ class TranslationsHe extends Translations
       'הצגת משך הזמן שעבר מאז תחילת הטיפול ההורמונלי ומספר הנטילות הכולל';
   @override
   String get hrtWidgetPlaceholder =>
-      'יש לפתוח את Mona כדי לתעד את הנטילה הראשונה';
+      'יש לפתוח את Nikki כדי לתעד את הנטילה הראשונה';
   @override
   String get hrtWidgetPreviewSample => '8 חודשים בטיפול הורמונלי';
   @override
@@ -918,7 +918,7 @@ extension on TranslationsHe {
       'checkForUpdates' => 'בדיקת עדכונים',
       'checkForUpdatesDescription' =>
         'בדיקה ידנית של הגרסה העדכנית ביותר. פעולה זו תחבר אתכם לאינטרנט (לא יישלחו נתונים).',
-      'appVersion' => ({required Object version}) => 'גרסת Mona ${version}',
+      'appVersion' => ({required Object version}) => 'גרסת Nikki ${version}',
       'getInvolved' => 'קחו חלק בפרויקט',
       'reportBug' => 'דיווח על באג',
       'reportBugDescription' => 'פתיחת דיווח ב-GitHub',
@@ -1075,7 +1075,7 @@ extension on TranslationsHe {
       'HrtCounter' => 'משך הטיפול ההורמונלי',
       'HrtCounterDescription' =>
         'הצגת משך הזמן שעבר מאז תחילת הטיפול ההורמונלי ומספר הנטילות הכולל',
-      'hrtWidgetPlaceholder' => 'יש לפתוח את Mona כדי לתעד את הנטילה הראשונה',
+      'hrtWidgetPlaceholder' => 'יש לפתוח את Nikki כדי לתעד את הנטילה הראשונה',
       'hrtWidgetPreviewSample' => '8 חודשים בטיפול הורמונלי',
       'hrtWidgetPreviewIntakeSample' => '16 נטילות תועדו',
       'startOfDay' => 'תחילת היום',

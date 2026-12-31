@@ -54,9 +54,9 @@ class TranslationsHi extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Khurak';
   @override
@@ -800,8 +800,8 @@ class TranslationsHi extends Translations
 extension on TranslationsHi {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Khurak',
       'nav_levels' => 'Star',
       'nav_supplies' => 'Samagri',

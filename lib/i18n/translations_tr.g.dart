@@ -54,9 +54,9 @@ class TranslationsTr extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'Nikki';
   @override
-  String get nav_home => 'Mona';
+  String get nav_home => 'Nikki';
   @override
   String get nav_intakes => 'Girişler';
   @override
@@ -176,7 +176,7 @@ class TranslationsTr extends Translations
   String get checkForUpdatesDescription =>
       'Son sürüm için manuel denetle\nBu seni internete bağlayacak\n(Veri gönderilmeyecek)';
   @override
-  String appVersion({required Object version}) => 'Mona versiyon ${version}';
+  String appVersion({required Object version}) => 'Nikki versiyon ${version}';
   @override
   String get getInvolved => 'Dahil ol';
   @override
@@ -308,7 +308,7 @@ class TranslationsTr extends Translations
   String get HrtCounterDescription =>
       'Ne zamandır HRT\'de olduğunu ve kaç giriş yaptığını göster';
   @override
-  String get hrtWidgetPlaceholder => 'İlk girişini yapmak için Mona\'yı aç';
+  String get hrtWidgetPlaceholder => 'İlk girişini yapmak için Nikki\'yı aç';
   @override
   String get hrtWidgetPreviewSample => '8 aydır HRT\'de';
   @override
@@ -880,8 +880,8 @@ class TranslationsTr extends Translations
 extension on TranslationsTr {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Girişler',
       'nav_levels' => 'Seviyeler',
       'nav_supplies' => 'Malzemeler',
@@ -943,7 +943,8 @@ extension on TranslationsTr {
       'checkForUpdates' => 'Güncellemeleri Denetle',
       'checkForUpdatesDescription' =>
         'Son sürüm için manuel denetle\nBu seni internete bağlayacak\n(Veri gönderilmeyecek)',
-      'appVersion' => ({required Object version}) => 'Mona versiyon ${version}',
+      'appVersion' => ({required Object version}) =>
+          'Nikki versiyon ${version}',
       'getInvolved' => 'Dahil ol',
       'reportBug' => 'Hata bildir',
       'reportBugDescription' => 'Github\'da bir sorun aç',
@@ -1016,7 +1017,7 @@ extension on TranslationsTr {
       'HrtCounter' => 'HRT\'deki Süre',
       'HrtCounterDescription' =>
         'Ne zamandır HRT\'de olduğunu ve kaç giriş yaptığını göster',
-      'hrtWidgetPlaceholder' => 'İlk girişini yapmak için Mona\'yı aç',
+      'hrtWidgetPlaceholder' => 'İlk girişini yapmak için Nikki\'yı aç',
       'hrtWidgetPreviewSample' => '8 aydır HRT\'de',
       'hrtWidgetPreviewIntakeSample' => '16 giriş yapıldı',
       'startOfDay' => 'Günün başlangıcı',

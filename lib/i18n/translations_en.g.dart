@@ -51,11 +51,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   // Translations
 
-  /// en: 'Mona'
-  String get appTitle => 'Mona';
+  /// en: 'Nikki'
+  String get appTitle => 'Nikki';
 
-  /// en: 'Mona'
-  String get nav_home => 'Mona';
+  /// en: 'Nikki'
+  String get nav_home => 'Nikki';
 
   /// en: 'Intakes'
   String get nav_intakes => 'Intakes';
@@ -233,8 +233,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get checkForUpdatesDescription =>
       'Check for the latest version manually\nThis will connect you to Internet\n(No data will be sent)';
 
-  /// en: 'Mona version {version}'
-  String appVersion({required Object version}) => 'Mona version ${version}';
+  /// en: 'Nikki {version}, a modified version of Mona'
+  String appVersion({required Object version}) =>
+      'Nikki ${version}, a modified version of Mona';
 
   /// en: 'Get involved'
   String get getInvolved => 'Get involved';
@@ -433,8 +434,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Date of your first intake'
   String get hrtStartDateDefault => 'Date of your first intake';
 
-  /// en: 'Open Mona to log your first intake'
-  String get hrtWidgetPlaceholder => 'Open Mona to log your first intake';
+  /// en: 'Open Nikki to log your first intake'
+  String get hrtWidgetPlaceholder => 'Open Nikki to log your first intake';
 
   /// en: 'On HRT for 8 months'
   String get hrtWidgetPreviewSample => 'On HRT for 8 months';
@@ -1204,8 +1205,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 extension on Translations {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
-      'nav_home' => 'Mona',
+      'appTitle' => 'Nikki',
+      'nav_home' => 'Nikki',
       'nav_intakes' => 'Intakes',
       'nav_levels' => 'Levels',
       'nav_supplies' => 'Supplies',
@@ -1267,7 +1268,8 @@ extension on Translations {
       'checkForUpdates' => 'Check for Updates',
       'checkForUpdatesDescription' =>
         'Check for the latest version manually\nThis will connect you to Internet\n(No data will be sent)',
-      'appVersion' => ({required Object version}) => 'Mona version ${version}',
+      'appVersion' => ({required Object version}) =>
+          'Nikki ${version}, a modified version of Mona',
       'getInvolved' => 'Get involved',
       'reportBug' => 'Report a bug',
       'reportBugDescription' => 'Open an issue on GitHub',
@@ -1344,7 +1346,7 @@ extension on Translations {
         'Show how long you\'ve been on HRT and your total intakes',
       'hrtStartDate' => 'HRT start date',
       'hrtStartDateDefault' => 'Date of your first intake',
-      'hrtWidgetPlaceholder' => 'Open Mona to log your first intake',
+      'hrtWidgetPlaceholder' => 'Open Nikki to log your first intake',
       'hrtWidgetPreviewSample' => 'On HRT for 8 months',
       'hrtWidgetPreviewIntakeSample' => '16 intakes logged',
       'startOfDay' => 'Start of day',
