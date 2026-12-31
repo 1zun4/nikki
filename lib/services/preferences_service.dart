@@ -6,6 +6,7 @@
 
 import 'dart:convert';
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/compound.dart';
@@ -308,6 +309,13 @@ class PreferencesService extends ChangeNotifier {
     setActiveCompounds(_compounds.allCompounds);
     notifyListeners();
   }
+
+  /// @agent claude-opus-5-6
+  Future<void> setHalfLife(Molecule molecule, Decimal? hours) => saveCompound(
+        (_compounds.byKey(molecule.normalizedName) ??
+                Compound.fromMolecule(molecule))
+            .copyWith(halfLifeHours: hours, clearHalfLifeHours: hours == null),
+      );
 
   Future<void> addCustomMolecule(Molecule molecule) async {
     if (_compounds.byKey(molecule.normalizedName) != null) {

@@ -1,4 +1,5 @@
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:mona/data/model/half_life.dart';
 
 part 'fact.mapper.dart';
 
@@ -34,6 +35,7 @@ class Fact extends Statement with FactMappable {
   final List<String> alongside;
   final FactAspect? aspect;
   final LocalizedText? label;
+  final HalfLife? halfLife;
   final List<Statement> disagreeing;
 
   Fact({
@@ -42,6 +44,7 @@ class Fact extends Statement with FactMappable {
     this.alongside = const [],
     this.aspect,
     this.label,
+    this.halfLife,
     required super.text,
     required super.sources,
     this.disagreeing = const [],
@@ -54,6 +57,14 @@ class Fact extends Statement with FactMappable {
     }
     if (compounds.isEmpty && alongside.isNotEmpty) {
       throw ArgumentError('$id is alongside nothing');
+    }
+    if (halfLife case final halfLife?) {
+      if (aspect != FactAspect.halfLife || compounds.isEmpty) {
+        throw ArgumentError('$id is not about a half-life');
+      }
+      if (!sources.expand((source) => source.quoteParts).any(halfLife.isIn)) {
+        throw ArgumentError('no quote of $id has its half-life');
+      }
     }
   }
 

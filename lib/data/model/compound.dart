@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:decimal/decimal.dart';
+import 'package:mona/data/model/half_life.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/util/ids.dart';
 
@@ -228,6 +229,12 @@ class Compound {
   bool get isCustom => category == CompoundCategory.custom;
 
   bool get isTablet => parts.isNotEmpty;
+
+  /// @agent claude-opus-5-6
+  HalfLife? get typedHalfLife => switch (halfLifeHours?.toDouble()) {
+        final hours? when HalfLife.isUsable(hours) => HalfLife(from: hours),
+        _ => null,
+      };
 
   bool get countsAsMultivitamin =>
       parts

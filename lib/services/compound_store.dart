@@ -45,9 +45,10 @@ class CompoundStore {
       final catalogue = CompoundCatalogue.byName(key);
       if (catalogue != null) {
         final display = DoseUnit.fromSymbol(row['displayUnit'] as String?);
-        _rows[key] = catalogue.rawUnit == 'mg' && display != null
-            ? catalogue.copyWith(displayUnit: display)
-            : catalogue;
+        _rows[key] = catalogue.copyWith(
+          displayUnit: catalogue.rawUnit == 'mg' ? display : null,
+          halfLifeHours: Compound.fromDbMap(row).halfLifeHours,
+        );
       } else {
         _rows[key] = Compound.fromDbMap(row, category: CompoundCategory.custom);
       }
@@ -157,9 +158,10 @@ class CompoundStore {
     final key = compound.key;
     final catalogue = CompoundCatalogue.byName(key);
     if (catalogue != null) {
-      final updated = catalogue.rawUnit == 'mg' && compound.displayUnit != null
-          ? catalogue.copyWith(displayUnit: compound.displayUnit)
-          : catalogue;
+      final updated = catalogue.copyWith(
+        displayUnit: catalogue.rawUnit == 'mg' ? compound.displayUnit : null,
+        halfLifeHours: compound.halfLifeHours,
+      );
       await _db.insert(
         'nikki_compounds',
         updated.toDbMap(),

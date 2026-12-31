@@ -209,6 +209,10 @@
         "dulaglutide"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 5,
+        "unit": "days"
+      },
       "text": {
         "en": "After an injection under the skin, the half-life is about 5 days. Blood levels peak after 24 to 72 hours (median 48 hours), and on average 65% reached the blood at 0.75 mg and 47% at 1.5 mg.",
         "de": "Nach einer Spritze unter die Haut beträgt die Halbwertszeit etwa 5 Tage. Der Höchstwert im Blut kommt nach 24 bis 72 Stunden (im Median 48 Stunden). Im Mittel gelangten 65 % bei 0,75 mg und 47 % bei 1,5 mg ins Blut."

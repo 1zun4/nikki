@@ -188,6 +188,11 @@
         "tirzepatide"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 5,
+        "to": 6,
+        "unit": "days"
+      },
       "text": {
         "en": "In people with overweight or obesity, the half-life of tirzepatide is about 5 to 6 days.",
         "de": "Bei Menschen mit Übergewicht oder Adipositas beträgt die Halbwertszeit von Tirzepatid etwa 5 bis 6 Tage."

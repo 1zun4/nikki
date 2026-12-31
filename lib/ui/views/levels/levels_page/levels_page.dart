@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/compound_curves.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/level_entry.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
@@ -20,6 +21,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
+import 'package:mona/ui/views/levels/compound_curve_page/compound_curves_card.dart';
 import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
@@ -73,7 +75,8 @@ class LevelsPage extends StatelessWidget {
           isLoading:
               medicationIntakeProvider.isLoading || bloodTestProvider.isLoading,
           isEmpty: medicationIntakeProvider.plottableIntakes.isEmpty &&
-              levelRows.isEmpty,
+              levelRows.isEmpty &&
+              !medicationIntakeProvider.intakes.any(hasCompoundCurve),
           emptyMessage: t.empty_levels,
           child: SingleChildScrollView(
             padding: pagePadding,
@@ -95,6 +98,7 @@ class LevelsPage extends StatelessWidget {
                   ),
                   const CurveLabel(),
                 ],
+                const CompoundCurvesCard(),
                 if (levelRows.isNotEmpty)
                   M3ESegmentedColumn(
                     padding: const EdgeInsets.all(16),
