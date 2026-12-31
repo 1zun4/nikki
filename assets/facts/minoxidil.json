@@ -28,6 +28,48 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "minoxidil_solution_warnings",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of a 5% solution for men rules it out for women, under 18, on a red, sore or infected scalp, and with other medicines on the scalp. It may be harmful in pregnancy or when breastfeeding.",
+        "de": "Die US-Packungsbeilage einer Lösung mit 5 % für Männer schließt sie aus für Frauen, unter 18, auf geröteter, schmerzender oder infizierter Kopfhaut und mit anderen Mitteln auf der Kopfhaut. In Schwangerschaft und Stillzeit kann sie schaden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil 5% solution for men (USA)",
+          "setId": "d158d3af-6850-48c0-8355-9df0637684cc",
+          "quote": "Do not use if You are a woman […] Minoxidil Topical Solution 5% is not intended for frontal baldness or receding hairline. […] You are under 18 years of age. Do not use on babies or children. Your scalp is red, inflamed, infected, irritated, or painful. You use other medicines on the scalp. […] May be harmful if used when pregnant or breast-feeding.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "minoxidil_solution_stop",
+      "compounds": [
+        "minoxidil"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of a 5% solution for the scalp says to stop and ask a doctor with chest pain, a racing heart, faintness or dizziness, sudden weight gain, swollen hands or feet, or unwanted hair in the face.",
+        "de": "Die US-Packungsbeilage einer Lösung mit 5 % für die Kopfhaut rät, sie abzusetzen und ärztlichen Rat zu holen bei Brustschmerzen, Herzrasen, Ohnmachtsgefühl oder Schwindel, plötzlicher Gewichtszunahme, geschwollenen Händen oder Füßen oder unerwünschten Haaren im Gesicht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Minoxidil 5% solution for men (USA)",
+          "setId": "d158d3af-6850-48c0-8355-9df0637684cc",
+          "quote": "Minoxidil Topical Solution 5% is not intended for frontal baldness […] Stop use and ask a doctor if you have Chest pain, rapid heartbeat, faintness, or dizziness occurs. Sudden, unexplained weight gain occurs. Your hands or feet swell. Scalp irritation or redness occurs. Unwanted facial hair growth occurs.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

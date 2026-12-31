@@ -36,6 +36,85 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "tamoxifen_boxed_warning",
+      "compounds": [
+        "tamoxifen"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label warns in a box: of 1,000 women at high risk of breast cancer, 2.20 a year got cancer of the lining of the uterus on tamoxifen and 0.71 on placebo, 1.43 and 1.00 a stroke, and 0.75 and 0.25 a clot in the lungs. Some of these were fatal.",
+        "de": "Die US-Fachinformation warnt im Kasten: Von 1.000 Frauen mit hohem Brustkrebsrisiko bekamen im Jahr 2,20 mit Tamoxifen Krebs der Gebärmutterschleimhaut und 0,71 mit Placebo, 1,43 und 1,00 einen Schlaganfall, 0,75 und 0,25 ein Gerinnsel in der Lunge. Manche starben daran."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Tamoxifen (USA)",
+          "setId": "509f8ba3-214d-aec8-e063-6294a90af498",
+          "quote": "Serious and life-threatening events associated with tamoxifen citrate in the risk reduction setting (women at high risk for cancer and women with DCIS) include uterine malignancies, stroke and pulmonary embolism. Incidence rates for these events were estimated from the NSABP P-1 trial […] endometrial adenocarcinoma (incidence rate per 1,000 women-years of 2.20 for tamoxifen citrate vs 0.71 for placebo) […] For stroke, the incidence rate per 1,000 women-years was 1.43 for tamoxifen citrate vs 1.00 for placebo**. For pulmonary embolism, the incidence rate per 1,000 women-years was 0.75 for tamoxifen citrate versus 0.25 for placebo**. Some of the strokes, pulmonary emboli, and uterine malignancies were fatal.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tamoxifen_contraindications",
+      "compounds": [
+        "tamoxifen"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules tamoxifen out with an allergy to it. When it is taken to prevent breast cancer, also after a blood clot in the leg or lungs, or together with blood thinners such as warfarin.",
+        "de": "Die US-Fachinformation schließt Tamoxifen aus bei Allergie dagegen. Wird es zur Vorbeugung von Brustkrebs genommen, auch nach einem Blutgerinnsel in Bein oder Lunge oder zusammen mit Gerinnungshemmern wie Warfarin."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Tamoxifen (USA)",
+          "setId": "509f8ba3-214d-aec8-e063-6294a90af498",
+          "quote": "Tamoxifen citrate tablets are contraindicated in patients with known hypersensitivity to the drug or any of its ingredients. Reduction in Breast Cancer Incidence in High Risk Women and Women with DCIS: Tamoxifen citrate tablets are contraindicated in women who require concomitant coumarin-type anticoagulant therapy or in women with a history of deep vein thrombosis or pulmonary embolus.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tamoxifen_warfarin",
+      "compounds": [
+        "tamoxifen"
+      ],
+      "alongside": [
+        "warfarin"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Tamoxifen and warfarin",
+        "de": "Tamoxifen und Warfarin"
+      },
+      "text": {
+        "en": "With tamoxifen, blood thinners of the warfarin type can act much more strongly. The US label has clotting checked carefully when both are taken.",
+        "de": "Mit Tamoxifen können Gerinnungshemmer vom Typ Warfarin viel stärker wirken. Die US-Fachinformation lässt die Gerinnung sorgfältig prüfen, wenn beides genommen wird."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Tamoxifen (USA)",
+          "setId": "509f8ba3-214d-aec8-e063-6294a90af498",
+          "quote": "When tamoxifen citrate is used in combination with coumarin-type anticoagulants, a significant increase in anticoagulant effect may occur. Where such coadministration exists, careful monitoring of the patient’s prothrombin time is recommended.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

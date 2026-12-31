@@ -53,6 +53,114 @@
           ]
         }
       ]
+    },
+    {
+      "id": "raloxifene_boxed_warning",
+      "compounds": [
+        "raloxifene"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label warns in a box of blood clots in legs and lungs. In women after menopause with heart disease or a high risk of it, 1.2% died of a stroke on raloxifene and 0.8% on placebo, over 5.6 years on average.",
+        "de": "Die US-Fachinformation warnt im Kasten vor Blutgerinnseln in Beinen und Lunge. Von Frauen nach der Menopause mit Herzkrankheit oder hohem Risiko dafür starben mit Raloxifen 1,2 % an einem Schlaganfall und mit Placebo 0,8 %, über im Mittel 5,6 Jahre."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Raloxifene (USA)",
+          "setId": "e2967d3c-238c-40cf-b3d8-89482a502928",
+          "quote": "Increased risk of deep vein thrombosis and pulmonary embolism have been reported with raloxifene",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Raloxifene (USA)",
+          "setId": "e2967d3c-238c-40cf-b3d8-89482a502928",
+          "quote": "In a clinical trial of postmenopausal women with documented coronary heart disease or at increased risk for coronary events, an increased risk of death due to stroke was observed after treatment with raloxifene. During an average follow-up of 5.6 years, 59 (1.2%) raloxifene-treated women died due to a stroke compared to 39 (0.8%) placebo-treated women",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "raloxifene_contraindications",
+      "compounds": [
+        "raloxifene"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules raloxifene out with blood clots in veins now or before, including those in the lungs or the eye, and in pregnancy, as it may harm the fetus.",
+        "de": "Die US-Fachinformation schließt Raloxifen aus bei Blutgerinnseln in Venen jetzt oder früher, auch in der Lunge oder im Auge, und in der Schwangerschaft, da es dem Fötus schaden kann."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Raloxifene (USA)",
+          "setId": "e2967d3c-238c-40cf-b3d8-89482a502928",
+          "quote": "Raloxifene is contraindicated in women with active or past history of venous thromboembolism (VTE), including deep vein thrombosis, pulmonary embolism, and retinal vein thrombosis […] contraindicated for use in pregnancy, as it may cause fetal harm",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "raloxifene_immobile",
+      "compounds": [
+        "raloxifene"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label has raloxifene stopped at least 72 hours before a long time of lying still, for example after surgery, and only started again once the person is fully up and about.",
+        "de": "Laut US-Fachinformation wird Raloxifen mindestens 72 Stunden vor langem Liegen abgesetzt, etwa nach einer Operation, und erst wieder genommen, wenn die Person ganz auf den Beinen ist."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Raloxifene (USA)",
+          "setId": "e2967d3c-238c-40cf-b3d8-89482a502928",
+          "quote": "raloxifene should be discontinued at least 72 hours prior to and during prolonged immobilization (e.g., post-surgical recovery, prolonged bed rest), and raloxifene therapy should be resumed only after the patient is fully ambulatory.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "raloxifene_estradiol",
+      "compounds": [
+        "raloxifene"
+      ],
+      "alongside": [
+        "estradiol"
+      ],
+      "aspect": "warnings",
+      "label": {
+        "en": "Raloxifene and estradiol",
+        "de": "Raloxifen und Estradiol"
+      },
+      "text": {
+        "en": "The US label does not recommend raloxifene together with estrogens that act in the whole body, because the safety of the combination has not been established.",
+        "de": "Die US-Fachinformation empfiehlt Raloxifen nicht zusammen mit Östrogenen, die im ganzen Körper wirken, weil die Sicherheit der Kombination nicht belegt ist."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Raloxifene (USA)",
+          "setId": "e2967d3c-238c-40cf-b3d8-89482a502928",
+          "quote": "The safety of concomitant use of raloxifene with systemic estrogens has not been established and its use is not recommended.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

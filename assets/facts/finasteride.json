@@ -69,6 +69,198 @@
           ]
         }
       ]
+    },
+    {
+      "id": "finasteride_pregnancy",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules finasteride out for anyone who is or may be pregnant: it may cause abnormal genitals in a male fetus. They should not touch crushed or broken tablets either. It is also ruled out with an allergy to it.",
+        "de": "Die US-Fachinformation schließt Finasterid aus für alle, die schwanger sind oder sein könnten: Es kann bei einem männlichen Fötus zu Fehlbildungen der Genitalien führen. Auch zerdrückte oder zerbrochene Tabletten sollen sie nicht anfassen. Ausgeschlossen ist es auch bei Allergie dagegen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Finasteride (USA)",
+          "setId": "33295dce-1e81-4187-bce1-d9b332ea062e",
+          "quote": "Hypersensitivity to any component of this medication. Pregnancy. Finasteride use is contraindicated in females when they are or may potentially be pregnant. […] finasteride may cause abnormalities of the external genitalia of a male fetus of a pregnant female who receives finasteride.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Finasteride (USA)",
+          "setId": "33295dce-1e81-4187-bce1-d9b332ea062e",
+          "quote": "Females who are pregnant or may potentially be pregnant should not handle crushed or broken finasteride tablets.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "finasteride_sexual",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In year 1, 8.1% of men with an enlarged prostate had erection problems on finasteride and 3.7% on placebo; in years 2 to 4, it was 5.1% in both groups. The US label also names rare reports of problems that went on after stopping.",
+        "de": "Im 1. Jahr hatten 8,1 % der Männer mit vergrößerter Prostata unter Finasterid Erektionsprobleme und 3,7 % unter Placebo; in den Jahren 2 bis 4 waren es in beiden Gruppen 5,1 %. Die US-Fachinformation nennt auch seltene Berichte über Probleme, die nach dem Absetzen anhielten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Finasteride (USA)",
+          "setId": "33295dce-1e81-4187-bce1-d9b332ea062e",
+          "quote": "1,524 patients treated with finasteride tablets and 1,516 patients treated with placebo were evaluated for safety over a period of 4 years. […] Drug-Related Adverse Experiences Year 1 (%) Years 2, 3 and 4*(%) Finasteride Placebo Finasteride Placebo Impotence 8.1 3.7 5.1 5.1 […] sexual dysfunction that continued after discontinuation of treatment, including erectile dysfunction, decreased libido and ejaculation disorders (e.g. reduced ejaculate volume). These events were reported rarely in men taking finasteride tablets for the treatment of BPH.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "finasteride_lasting_erection",
+      "compounds": [
+        "finasteride",
+        "dutasteride"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "Of 11,909 men who had taken finasteride or dutasteride, 1.4% had erection problems that lasted at least 90 days after stopping. Of 4,284 men aged 16 to 42 on up to 1.25 mg of finasteride a day, it was 0.8%. There was no group without the medicines.",
+        "de": "Von 11.909 Männern, die Finasterid oder Dutasterid genommen hatten, hatten 1,4 % Erektionsprobleme, die nach dem Absetzen mindestens 90 Tage anhielten. Von 4.284 Männern zwischen 16 und 42 mit bis zu 1,25 mg Finasterid am Tag waren es 0,8 %. Eine Gruppe ohne die Mittel gab es nicht."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "11,909 men",
+            "de": "11.909 Männer"
+          },
+          "pmid": "28289563",
+          "doi": "10.7717/peerj.3020",
+          "quote": "We used a single-group study design […] continuing for at least 90 days after stopping 5α-RI […] Among men with 5α-RI exposure, 167 of 11,909 (1.4%) developed PED […] Among men 16-42 years old and exposed to finasteride ≤1.25 mg/day, 34 of 4,284 (0.8%) developed PED",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "finasteride_depression",
+      "compounds": [
+        "finasteride",
+        "dutasteride"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In Sweden, men aged 50 to 90 who took finasteride or dutasteride were diagnosed with depression more often than other men. Suicide was not significantly more frequent.",
+        "de": "In Schweden bekamen Männer zwischen 50 und 90, die Finasterid oder Dutasterid nahmen, öfter die Diagnose Depression als andere Männer. Suizide waren nicht signifikant häufiger."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "2,236,876 men",
+            "de": "2.236.876 Männer"
+          },
+          "pmid": "36547981",
+          "doi": "10.1001/jamanetworkopen.2022.48135",
+          "quote": "This Swedish register-based cohort study included 2 236 876 men aged 50 to 90 years […] Men taking finasteride or dutasteride were at increased risk of […] depression (finasteride: HR, 1.61 [95% CI, 1.48-1.75]; dutasteride: HR, 1.68 [95% CI, 1.43-1.96]). […] 5-ARIs were not associated with suicide",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In the UK Biobank, depression and suicide were not significantly linked to finasteride.",
+            "de": "In der UK Biobank hingen Depression und Suizid nicht signifikant mit Finasterid zusammen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "UK Biobank and 5 datasets",
+                "de": "UK Biobank und 5 Datensätze"
+              },
+              "pmid": "41330881",
+              "doi": "10.1111/jocd.70579",
+              "quote": "Five datasets were used as exposures and ten as outcomes. […] finasteride use is not significantly associated with depression or suicide events in the UK Biobank cohort, whether or not covariates were considered.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finasteride_trans_men_hair",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In 10 trans men with hair loss on testosterone, 1 mg of finasteride a day improved it by one grade of a hair loss scale after 5.5 months on average.",
+        "de": "Bei 10 trans Männern mit Haarausfall unter Testosteron besserte 1 mg Finasterid am Tag ihn nach im Mittel 5,5 Monaten um eine Stufe einer Haarausfall-Skala."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 trans men",
+            "de": "10 trans Männer"
+          },
+          "pmid": "28691187",
+          "doi": "10.1111/ced.13184",
+          "quote": "This single-centre retrospective study enrolled female-to-male transgender patients with a clinical diagnosis of AGA to receive 1 mg of an oral type II 5α-reductase inhibitor for at least 12 months. […] 10 patients were included in the study. […] All the patients improved one grade on the Norwood-Hamilton scale after a mean of 5.5 months",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "finasteride_trans_men_bleeding",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In Japan, 3 trans men on testosterone took finasteride against hair loss, 0.2 mg a day for 3 months and then 1.0 mg. Their hair loss improved, but in two of them periods came back.",
+        "de": "In Japan nahmen 3 trans Männer mit Testosteron Finasterid gegen Haarausfall, 0,2 mg am Tag über 3 Monate und dann 1,0 mg. Der Haarausfall besserte sich, aber bei zwei von ihnen kam die Periode wieder."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "3 trans men",
+            "de": "3 trans Männer"
+          },
+          "pmid": "41024043",
+          "doi": "10.1186/s13256-025-05562-y",
+          "quote": "In Japan, finasteride is approved exclusively for cisgender men […] This study included three transgender men (assigned female at birth, identifying as male), aged 44, 43, and 29 years. […] The participants initiated treatment with 0.2 mg of finasteride per day for 3 months (phase 1). If no adverse events above grade 2 occurred, the dose was increased to 1.0 mg per day for an additional 3 months (phase 2). […] Improvements of at least one stage on the N-H scale were observed, but two participants experienced resumption of menstruation.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

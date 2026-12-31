@@ -28,6 +28,94 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "leuprorelin_first_rise",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In most men with prostate cancer, leuprorelin first raised testosterone during the first week. By the end of the second week, it was back at the starting level or below.",
+        "de": "Bei den meisten Männern mit Prostatakrebs erhöhte Leuprorelin das Testosteron in der ersten Woche zunächst. Am Ende der zweiten Woche war es wieder auf dem Ausgangswert oder darunter."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "In the majority of patients testosterone levels increased above baseline during the first week, declining thereafter to baseline levels or below by the end of the second week of treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "Leuprolide acetate injection is indicated in the palliative treatment of advanced prostatic cancer.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "leuprorelin_recovery",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label of a daily leuprorelin injection says that the pituitary gland and the ovaries or testicles usually work normally again 4 to 12 weeks after stopping.",
+        "de": "Die US-Fachinformation einer täglichen Leuprorelin-Spritze schreibt, dass Hirnanhangsdrüse und Eierstöcke oder Hoden meist 4 bis 12 Wochen nach dem Absetzen wieder normal arbeiten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "35634415-000f-47db-9bd7-9e16eef3f02e",
+          "quote": "Administration of leuprolide acetate in therapeutic doses results in suppression of the pituitary-gonadal system. Normal function is usually restored within 4 to 12 weeks after treatment is discontinued.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "leuprorelin_contraindications",
+      "compounds": [
+        "leuprorelin acetate"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label rules leuprorelin out with an allergy to it or to similar medicines (GnRH agonists). It may harm a fetus. It also warns of severe skin reactions, some with damage to organs.",
+        "de": "Die US-Fachinformation schließt Leuprorelin aus bei Allergie dagegen oder gegen ähnliche Mittel (GnRH-Agonisten). Es kann einem Fötus schaden. Sie warnt auch vor schweren Hautreaktionen, manche mit Schäden an Organen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "contraindicated in patients known to be hypersensitive to GnRH, GnRH agonist analogs or any of the excipients in leuprolide acetate injection",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Leuprolide acetate injection (USA)",
+          "setId": "cd46628f-055f-4da9-8c38-fa69af34eb4d",
+          "quote": "Leuprolide acetate may cause fetal harm. […] Leuprolide acetate can cause severe cutaneous adverse reactions (SCARs), including Stevens-Johnson syndrome/toxic epidermal necrolysis (SJS/TEN) […] including cases with visceral involvement and/or requiring skin grafts",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

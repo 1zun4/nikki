@@ -1,0 +1,148 @@
+{
+  "title": {
+    "en": "Progesterone",
+    "de": "Progesteron"
+  },
+  "facts": [
+    {
+      "id": "progesterone_bedtime",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Progesterone at bedtime",
+        "de": "Progesteron zur Schlafenszeit"
+      },
+      "text": {
+        "en": "The US label has progesterone capsules taken at bedtime, because some women become very drowsy or dizzy afterwards.",
+        "de": "Die US-Fachinformation lässt Progesteronkapseln zur Schlafenszeit nehmen, weil manche Frauen danach sehr schläfrig oder benommen werden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Progesterone capsules (USA)",
+          "setId": "41c9546c-a854-4395-9506-d1be61f4e60f",
+          "quote": "Progesterone capsules are to be taken at bedtime as some women become very drowsy and/or dizzy after taking progesterone capsules.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "progesterone_contraindications",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "The US label rules progesterone capsules out with a peanut allergy (they contain peanut oil), breast cancer now or before, blood clots, stroke or heart attack now or before, liver disease, unexplained genital bleeding or an allergy to an ingredient.",
+        "de": "Die US-Fachinformation schließt Progesteronkapseln aus bei Erdnussallergie (sie enthalten Erdnussöl), Brustkrebs jetzt oder früher, Blutgerinnseln, Schlaganfall oder Herzinfarkt jetzt oder früher, Leberkrankheit, ungeklärter Genitalblutung oder Allergie gegen einen Bestandteil."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Progesterone capsules (USA)",
+          "setId": "41c9546c-a854-4395-9506-d1be61f4e60f",
+          "quote": "Progesterone is contraindicated in women with any of the following conditions: 1. Hypersensitivity to its ingredients. Progesterone capsules contain peanut oil and is contraindicated in patients allergic to peanuts. 2. Abnormal genital bleeding of unknown etiology. 3. Known, suspected, or history of breast cancer. 4. Active deep vein thrombosis, pulmonary embolism or history of these conditions. 5. Active arterial thromboembolic disease (for example, stroke and myocardial infarction), or a history of these conditions. 6. Known liver dysfunction or disease.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "progesterone_sleep",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Pooled over 4 trials, people who took progesterone fell asleep faster than with placebo, but did not sleep significantly longer. Most trials on sleep were done with women after menopause.",
+        "de": "Über 4 Studien zusammengerechnet schliefen Menschen mit Progesteron schneller ein als mit Placebo, aber nicht signifikant länger. Die meisten Studien zum Schlaf liefen mit Frauen nach der Menopause."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "33245776",
+          "doi": "10.1210/clinem/dgaa873",
+          "quote": "Eight trials enrolled postmenopausal women. […] Meta-analysis of 4 trials favored micronized progesterone for sleep onset latency (effect size, 7.10; confidence interval [CI] 1.30, 12.91) but not total sleep time (effect size, 20.72; CI -0.16, 41.59)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "progesterone_breast_cancer",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "For women after menopause, an expert panel concluded from a review: estrogen with progesterone does not raise the risk of breast cancer for up to 5 years. For longer use, there is limited evidence of a higher risk.",
+        "de": "Für Frauen nach der Menopause schloss eine Fachgruppe aus einer Übersicht: Östrogen mit Progesteron erhöht das Brustkrebsrisiko bis zu 5 Jahre lang nicht. Für längere Anwendung gibt es begrenzte Hinweise auf ein höheres Risiko."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "29384406",
+          "doi": "10.1080/13697137.2017.1421925",
+          "quote": "Postmenopausal women with an intact uterus using estrogen therapy should receive a progestogen for endometrial protection. […] estrogens combined with oral (approved) or vaginal (off-label use) micronized progesterone do not increase breast cancer risk for up to 5 years of treatment duration; (2) there is limited evidence that estrogens combined with oral micronized progesterone applied for more than 5 years are associated with an increased breast cancer risk",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "progesterone_meningioma",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Among women in France, those operated on for a meningioma, a tumor of the membranes around the brain, had not used progesterone more often than others.",
+        "de": "Unter Frauen in Frankreich hatten jene, die an einem Meningeom operiert wurden, einem Tumor der Hirnhäute, Progesteron nicht häufiger angewendet als andere."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "18,061 women with a meningioma, 90,305 without",
+            "de": "18.061 Frauen mit Meningeom, 90.305 ohne"
+          },
+          "pmid": "38537944",
+          "doi": "10.1136/bmj-2023-078078",
+          "quote": "18 061 women living in France who had intracranial surgery for meningioma between 1 January 2009 and 31 December 2018 […] Each case was matched to five controls for year of birth and area of residence (90 305 controls). […] Results showed no excess risk of intracranial meningioma for progesterone, dydrogesterone, or levonorgestrel intrauterine systems.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "progesterone_trans_women",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review says that the possible benefits of progesterone for trans women are mainly inferred from its effects in cis women and from medical assumptions.",
+        "de": "Eine Übersicht schreibt, dass der mögliche Nutzen von Progesteron für trans Frauen vor allem aus Wirkungen bei cis Frauen und medizinischen Annahmen abgeleitet ist."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "35721880",
+          "doi": "10.4331/wjbc.v13.i3.66",
+          "quote": "The potential benefits are mainly inferred by extrapolating evidence from biological actions in cisgender women and medical assumptions",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
