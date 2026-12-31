@@ -134,6 +134,7 @@ jobs:
           script: |
             adb logcat -G 16M
             adb shell settings put global hide_error_dialogs 1
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
             adb shell svc power stayon true
             adb shell locksettings set-disabled true
             adb shell input keyevent 224

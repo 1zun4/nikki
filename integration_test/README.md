@@ -45,7 +45,7 @@ fvm dart run patrol_cli:main build android --flavor standalone
 
 Native wiring already done in this branch:
 
-- `android/app/build.gradle` - `PatrolJUnitRunner` test runner, the
+- `android/app/build.gradle` - `TaskClosingRunner` test runner, the
   `ANDROIDX_TEST_ORCHESTRATOR` test option, and the `orchestrator` dependency.
 - `android/app/src/androidTest/java/com/deliacheminot/mona/MainActivityTest.java`
   - the JUnit entrypoint Patrol uses to enumerate and run the Dart tests.

@@ -76,7 +76,7 @@ android {
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
         // Patrol E2E: run instrumented Dart tests via the Patrol JUnit runner.
-        testInstrumentationRunner "pl.leancode.patrol.PatrolJUnitRunner"
+        testInstrumentationRunner "com.deliacheminot.mona.TaskClosingRunner"
         testInstrumentationRunnerArguments clearPackageData: "true"
         // Empty list disables generating density-specific PNGs from vector
         // drawables at build time (nondeterministic across machines).
