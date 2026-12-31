@@ -15,6 +15,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/supplies/blend_parts.dart';
+import 'package:mona/ui/views/supplies/bought_together.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/vial_contents_card.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
@@ -48,7 +49,7 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
   final _amount = TextEditingController();
   final _strength = TextEditingController();
   final _volume = TextEditingController();
-  final _count = TextEditingController(text: '1');
+  final _together = BoughtTogether();
   final _details = VialDetails();
   Molecule? _molecule;
   Ester? _ester;
@@ -56,15 +57,15 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
   bool _isPowder = false;
   bool _isByStrength = false;
   bool _isBlend = false;
-  bool _isReserve = false;
   List<CompoundPart> _parts = [];
   DateTime? _mixedOn;
 
   @override
   void dispose() {
-    for (final controller in [_name, _amount, _strength, _volume, _count]) {
+    for (final controller in [_name, _amount, _strength, _volume]) {
       controller.dispose();
     }
+    _together.dispose();
     _details.dispose();
     super.dispose();
   }
@@ -113,13 +114,11 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
 
   bool get _isFormValid {
     final contents = _contents;
-    final count = int.tryParse(_count.text) ?? 0;
     return !isSaving &&
         _name.text.trim().isNotEmpty &&
         _molecule != null &&
         (!_needsEster || _ester != null) &&
-        count >= 1 &&
-        count <= 50 &&
+        _together.number != null &&
         contents != null &&
         contents.amount > Decimal.zero &&
         (!_isBlend || _parts.length >= 2 && _blendProblem == null) &&
@@ -191,7 +190,7 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
         id: 0,
         stage: _isPowder
             ? VialStage.powder
-            : _isReserve
+            : _together.isReserve
                 ? VialStage.reserve
                 : VialStage.inUse,
         name: _name.text.trim(),
@@ -203,7 +202,11 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
         startStrength: contents.strength.value,
         mixedOn: _isPowder ? null : _mixedOn,
       ).withColumns(_details.toColumns());
-      return store.addVials(vial, count: int.parse(_count.text));
+      return store.addVials(
+        vial,
+        count: _together.number!,
+        batch: _together.batchNamed(_name.text.trim()),
+      );
     }, closes: false)
         .then((isSaved) {
       if (isSaved && mounted) {
@@ -327,33 +330,27 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
             showsStrength: !_isPowder,
           ),
         FormTextField(
-          controller: _count,
+          controller: _together.count,
           label: t.vialCount,
           fieldKey: const ValueKey('vialCount'),
           inputType: TextInputType.number,
           regexFormatter: RegexPatterns.intNumber,
           onChanged: _refresh,
         ),
-        if (!_isPowder)
-          M3ESegmentedColumn(
-            padding: EdgeInsets.zero,
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            children: [
-              SwitchTile(
-                key: const ValueKey('vialReserve'),
-                title: t.vialReserveSwitch,
-                subtitle: t.vialReserveHint,
-                value: _isReserve,
-                onChanged: (value) => setState(() => _isReserve = value),
-              ),
+        _together.switches(
+          _refresh,
+          hasReserve: !_isPowder,
+          reserveHint: t.vialReserveHint,
+          others: [
+            if (!_isPowder)
               SwitchTile(
                 title: t.mixedOn,
                 value: _mixedOn != null,
                 onChanged: (value) =>
                     setState(() => _mixedOn = value ? clock.now() : null),
               ),
-            ],
-          ),
+          ],
+        ),
         if (_mixedOn case final mixedOn? when !_isPowder)
           FormDateTimeField(
             datetime: mixedOn,

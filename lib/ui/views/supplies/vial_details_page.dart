@@ -17,6 +17,7 @@ class VialDetails {
   final TextEditingController pharmacy;
   Date? openedOn;
   Date? expiresOn;
+  Date? discardOn;
   SyringeSize? syringe;
 
   VialDetails([Vial? vial])
@@ -25,6 +26,7 @@ class VialDetails {
         pharmacy = TextEditingController(text: vial?.pharmacy),
         openedOn = vial?.openedOn,
         expiresOn = vial?.expiresOn,
+        discardOn = vial?.discardOn,
         syringe = vial?.syringe;
 
   void dispose() {
@@ -39,6 +41,7 @@ class VialDetails {
         'pharmacy': _text(pharmacy),
         'openedOn': openedOn?.toString(),
         'expiresOn': expiresOn?.toString(),
+        'discardOn': discardOn?.toString(),
         'syringe': syringe?.name,
       };
 
@@ -84,6 +87,18 @@ class VialDetails {
           },
           onCleared: () {
             expiresOn = null;
+            onChanged();
+          },
+        ),
+        FormDateField(
+          date: discardOn,
+          label: t.discardOn,
+          onChanged: (date) {
+            discardOn = date;
+            onChanged();
+          },
+          onCleared: () {
+            discardOn = null;
             onChanged();
           },
         ),
