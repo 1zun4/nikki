@@ -573,9 +573,9 @@ void main() {
     }
 
     await withClock(Clock.fixed(testNow), () async {
-      expect(await body(), endsWith('Draw 40 units (0.4 mL)'));
+      expect(await body(), endsWith('Draw 40\u00A0units (0.4\u00A0mL)'));
       await diary.addLiquid(diary.liquid(1, 0, '0.5'));
-      expect(await body(), endsWith('Draw 50 units (0.5 mL)'));
+      expect(await body(), endsWith('Draw 50\u00A0units (0.5\u00A0mL)'));
     });
   });
 }

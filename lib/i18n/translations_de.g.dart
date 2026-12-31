@@ -1482,8 +1482,6 @@ class TranslationsDe extends Translations
   @override
   String get newVial => 'Neues Vial';
   @override
-  String get vials => 'Vials';
-  @override
   String get vialReady => 'Gebrauchsfertig';
   @override
   String get vialPowder => 'Pulver';
@@ -1491,8 +1489,6 @@ class TranslationsDe extends Translations
   String get vialByTotal => 'Gesamtmenge';
   @override
   String get vialByStrength => 'Stärke';
-  @override
-  String get vialKnown => 'Was steht auf dem Vial?';
   @override
   String get vialAmount => 'Menge im ganzen Vial';
   @override
@@ -1552,8 +1548,6 @@ class TranslationsDe extends Translations
   @override
   String get discardOn => 'Entsorgen am';
   @override
-  String get noDate => 'Kein Datum';
-  @override
   String get clearDate => 'Datum entfernen';
   @override
   String get vialDetails => 'Angaben';
@@ -1581,8 +1575,6 @@ class TranslationsDe extends Translations
   String get addLiquidHint => 'Das Vial wird schwächer, du ziehst mehr auf.';
   @override
   String get changeLiquid => 'Flüssigkeit ändern';
-  @override
-  String get liquidQuestion => 'Was weißt du?';
   @override
   String get liquidExplanation =>
       'Fülle eins aus. Nikki rechnet die anderen zwei aus.';
@@ -1665,8 +1657,6 @@ class TranslationsDe extends Translations
   @override
   String get vialMixed => 'Gemischt';
   @override
-  String get historyDose => 'Dosis';
-  @override
   String historyWaste({required Object amount}) => 'mit ${amount} Verlust';
   @override
   String get historyAdjustment => 'Angepasst';
@@ -1684,8 +1674,6 @@ class TranslationsDe extends Translations
   @override
   String get drawTitle => 'Aufziehen';
   @override
-  String drawFor({required Object dose}) => 'Aufziehen für ${dose}';
-  @override
   String drawPair({required Object units, required Object volume}) =>
       '${units} (${volume})';
   @override
@@ -1695,8 +1683,6 @@ class TranslationsDe extends Translations
   String get inThisDraw => 'Darin enthalten';
   @override
   String get takeRestFrom => 'Den Rest aus einem anderen Vial nehmen';
-  @override
-  String get restFrom => 'Der Rest kommt aus';
   @override
   String get onlyOneVial => 'Nur aus einem Vial';
   @override
@@ -1773,6 +1759,9 @@ class TranslationsDe extends Translations
       'Beantworte zuerst die Fragen zu früheren Dosen';
   @override
   String deleteVialQuestion({required Object name}) => '${name} löschen?';
+  @override
+  String get deleteMixedVialHint =>
+      'Die Flüssigkeit kommt zurück in ihre Flasche. Hast du das Vial benutzt, markiere es lieber als entsorgt: Dann bleibt sein Verlauf.';
   @override
   String get time => 'Zeit';
   @override
@@ -3102,12 +3091,10 @@ extension on TranslationsDe {
           'vial' => 'Vial',
           'vialHint' => 'Gebrauchsfertig oder noch Pulver',
           'newVial' => 'Neues Vial',
-          'vials' => 'Vials',
           'vialReady' => 'Gebrauchsfertig',
           'vialPowder' => 'Pulver',
           'vialByTotal' => 'Gesamtmenge',
           'vialByStrength' => 'Stärke',
-          'vialKnown' => 'Was steht auf dem Vial?',
           'vialAmount' => 'Menge im ganzen Vial',
           'vialVolume' => 'Flüssigkeit im ganzen Vial',
           'vialStrength' => 'Stärke',
@@ -3137,7 +3124,6 @@ extension on TranslationsDe {
           'openedOn' => 'Angebrochen am',
           'expiresOn' => 'Verfällt am',
           'discardOn' => 'Entsorgen am',
-          'noDate' => 'Kein Datum',
           'clearDate' => 'Datum entfernen',
           'vialDetails' => 'Angaben',
           'editDetails' => 'Angaben ändern',
@@ -3152,7 +3138,6 @@ extension on TranslationsDe {
           'addLiquid' => 'Flüssigkeit zugeben',
           'addLiquidHint' => 'Das Vial wird schwächer, du ziehst mehr auf.',
           'changeLiquid' => 'Flüssigkeit ändern',
-          'liquidQuestion' => 'Was weißt du?',
           'liquidExplanation' =>
             'Fülle eins aus. Nikki rechnet die anderen zwei aus.',
           'liquidAdded' => 'Zugegeben',
@@ -3199,7 +3184,6 @@ extension on TranslationsDe {
           'unitWouldChange' =>
             'Mit einer anderen Einheit würden frühere Mengen zu anderen',
           'vialMixed' => 'Gemischt',
-          'historyDose' => 'Dosis',
           'historyWaste' => ({required Object amount}) =>
               'mit ${amount} Verlust',
           'historyAdjustment' => 'Angepasst',
@@ -3211,14 +3195,12 @@ extension on TranslationsDe {
               'Alle zeigen (${count})',
           'undated' => 'Ohne Datum',
           'drawTitle' => 'Aufziehen',
-          'drawFor' => ({required Object dose}) => 'Aufziehen für ${dose}',
           'drawPair' => ({required Object units, required Object volume}) =>
               '${units} (${volume})',
           'drawOnSyringe' => ({required Object draw, required Object size}) =>
               '${draw} auf einer Spritze mit ${size}',
           'inThisDraw' => 'Darin enthalten',
           'takeRestFrom' => 'Den Rest aus einem anderen Vial nehmen',
-          'restFrom' => 'Der Rest kommt aus',
           'onlyOneVial' => 'Nur aus einem Vial',
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
@@ -3262,6 +3244,8 @@ extension on TranslationsDe {
             'Beantworte zuerst die Fragen zu früheren Dosen',
           'deleteVialQuestion' => ({required Object name}) =>
               '${name} löschen?',
+          'deleteMixedVialHint' =>
+            'Die Flüssigkeit kommt zurück in ihre Flasche. Hast du das Vial benutzt, markiere es lieber als entsorgt: Dann bleibt sein Verlauf.',
           'time' => 'Zeit',
           'syringeSize' => 'Spritze',
           'volumeAfterwards' => 'Danach im Vial',

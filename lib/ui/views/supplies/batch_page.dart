@@ -152,7 +152,7 @@ class _BatchPageState extends State<BatchPage> {
                       title: '${index + 1}. ${part.localizedName}',
                       subtitle: [
                         part.stage.localizedName,
-                        part.localizedLeft,
+                        part.localizedLeft(supplies),
                         if (part.localizedDue(context.intlLanguageTag)
                             case final due?)
                           due,

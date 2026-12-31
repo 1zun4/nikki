@@ -109,6 +109,10 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
 
   void _refresh() => setState(() {});
 
+  Molecule? get _blendTotal => _isBlend && _parts.isNotEmpty
+      ? Molecule(name: _anyCompound.name, massUnit: _parts.first.rawUnit)
+      : null;
+
   @override
   Widget build(BuildContext context) {
     final supplies = context.watch<SupplyItemProvider>();
@@ -156,7 +160,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
                 selected: _isInUse ? 1 : 0,
                 onSelected: (index) => setState(() {
                   _isInUse = index == 1;
-                  _use(_isInUse ? item?.molecule : null);
+                  _use(_isInUse ? item?.molecule : _blendTotal);
                 }),
               ),
               if (_isInUse)
@@ -295,11 +299,12 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
       ];
 
   List<Widget> _newVialFields() => [
-        CompoundPickerField(
-          value: _molecule == _anyCompound ? null : _molecule,
-          onChanged: (molecule) => setState(() => _use(molecule)),
-          label: t.compoundOptional,
-        ),
+        if (!_isBlend)
+          CompoundPickerField(
+            value: _molecule == _anyCompound ? null : _molecule,
+            onChanged: (molecule) => setState(() => _use(molecule)),
+            label: t.compoundOptional,
+          ),
         M3ESegmentedColumn(
           padding: EdgeInsets.zero,
           margin: const EdgeInsets.symmetric(vertical: 8),
@@ -309,14 +314,20 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
               title: t.blend,
               subtitle: t.blendHint,
               value: _isBlend,
-              onChanged: (isBlend) => setState(() => _isBlend = isBlend),
+              onChanged: (isBlend) => setState(() {
+                _isBlend = isBlend;
+                _use(_blendTotal);
+              }),
             ),
           ],
         ),
         if (_isBlend)
           BlendParts(
             parts: _parts,
-            onChanged: (parts) => setState(() => _parts = parts),
+            onChanged: (parts) => setState(() {
+              _parts = parts;
+              _use(_blendTotal);
+            }),
             problem: _parts.isEmpty ? null : blendTotal(_parts).problem,
           )
         else ...[

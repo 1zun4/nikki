@@ -511,7 +511,8 @@ class MedicationIntakeManager {
       };
       final strengths = await _keptStrengths(txn, intake, takenDateTime, parts);
       await recordUnexplainedStock(txn, {...before, ...after});
-      await openVials(txn, after, on: takenDateTime.toLocal().toDate);
+      await openVials(txn, after.difference(before),
+          on: takenDateTime.toLocal().toDate);
       await _medicationIntakeProvider.repository
           .update(edited, edited.id, txn: txn);
       await _writeParts(

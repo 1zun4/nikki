@@ -118,11 +118,11 @@ class DrawCard extends StatelessWidget {
               spacing: 24,
               children: [
                 if (syringe != SyringeSize.ml3)
-                  Text(
+                  FittingText(
                     units.localizedUnits,
                     style: style?.copyWith(color: theme.colorScheme.tertiary),
                   ),
-                Text(volume.localizedVolume, style: style),
+                FittingText(volume.localizedVolume, style: style),
               ],
             ),
             if (syringe case final syringe?) _Syringe(draw, syringe),

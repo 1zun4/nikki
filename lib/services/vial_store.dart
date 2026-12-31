@@ -265,6 +265,11 @@ class VialStore {
           where: 'id = ?',
           whereArgs: [supplyItemId],
         );
+        for (final adjustment in after.adjustments) {
+          if (!before.adjustments.contains(adjustment)) {
+            await txn.insert('nikki_supply_adjustments', adjustment.toMap());
+          }
+        }
       });
 
   Future<VialProblem?> keepDrawnVolume(int supplyItemId, VialStep step) =>

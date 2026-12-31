@@ -3,11 +3,13 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/stock_limits.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/stock_l10n.dart';
 import 'package:mona/ui/extensions/narrow_screen.dart';
 import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 class StockNoticesCard extends StatelessWidget {
@@ -37,7 +39,8 @@ class StockNoticesCard extends StatelessWidget {
             title: notice.part.localizedName,
             subtitle: [
               ...notice.localizedReasons(limits, context.intlLanguageTag),
-              if (notice.isLow) notice.part.localizedLeft,
+              if (notice.isLow)
+                notice.part.localizedLeft(context.watch<SupplyItemProvider>()),
             ].join('\n'),
             trailing: context.isNarrow
                 ? null

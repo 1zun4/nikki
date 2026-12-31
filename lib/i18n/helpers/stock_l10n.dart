@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/stocked.dart';
-import 'package:mona/i18n/helpers/supply_item_l10n.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 
@@ -14,8 +14,8 @@ extension StockedL10n on Stocked {
         StockedBottle(:final bottle) => bottle.brand ?? t.mixingLiquid,
       };
 
-  String get localizedLeft => switch (this) {
-        StockedItem(:final item) => item.localizedSummary,
+  String localizedLeft(SupplyItemProvider supplies) => switch (this) {
+        StockedItem(:final item) => supplies.localizedSummaryOf(item),
         StockedPowder(:final vial) => vial.localizedPowder,
         StockedBottle(:final left) => t.leftOf(left: left.localizedVolume),
       };

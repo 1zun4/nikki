@@ -2170,9 +2170,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'New vial'
   String get newVial => 'New vial';
 
-  /// en: 'Vials'
-  String get vials => 'Vials';
-
   /// en: 'Ready to use'
   String get vialReady => 'Ready to use';
 
@@ -2184,9 +2181,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Strength'
   String get vialByStrength => 'Strength';
-
-  /// en: 'What is on the vial?'
-  String get vialKnown => 'What is on the vial?';
 
   /// en: 'Amount in the whole vial'
   String get vialAmount => 'Amount in the whole vial';
@@ -2276,9 +2270,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Discard on'
   String get discardOn => 'Discard on';
 
-  /// en: 'No date'
-  String get noDate => 'No date';
-
   /// en: 'Remove the date'
   String get clearDate => 'Remove the date';
 
@@ -2320,9 +2311,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Change liquid'
   String get changeLiquid => 'Change liquid';
-
-  /// en: 'What do you know?'
-  String get liquidQuestion => 'What do you know?';
 
   /// en: 'Fill in one. Nikki works out the other two.'
   String get liquidExplanation => 'Fill in one. Nikki works out the other two.';
@@ -2439,9 +2427,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Mixed'
   String get vialMixed => 'Mixed';
 
-  /// en: 'Dose'
-  String get historyDose => 'Dose';
-
   /// en: 'with {amount} lost'
   String historyWaste({required Object amount}) => 'with ${amount} lost';
 
@@ -2467,9 +2452,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Draw'
   String get drawTitle => 'Draw';
 
-  /// en: 'Draw for {dose}'
-  String drawFor({required Object dose}) => 'Draw for ${dose}';
-
   /// en: '{units} ({volume})'
   String drawPair({required Object units, required Object volume}) =>
       '${units} (${volume})';
@@ -2483,9 +2465,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Take the rest from another vial'
   String get takeRestFrom => 'Take the rest from another vial';
-
-  /// en: 'The rest comes from'
-  String get restFrom => 'The rest comes from';
 
   /// en: 'Only from one vial'
   String get onlyOneVial => 'Only from one vial';
@@ -2595,6 +2574,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Delete {name}?'
   String deleteVialQuestion({required Object name}) => 'Delete ${name}?';
+
+  /// en: 'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.'
+  String get deleteMixedVialHint =>
+      'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.';
 
   /// en: 'Time'
   String get time => 'Time';
@@ -4053,12 +4036,10 @@ extension on Translations {
           'vial' => 'Vial',
           'vialHint' => 'Ready to use or still powder',
           'newVial' => 'New vial',
-          'vials' => 'Vials',
           'vialReady' => 'Ready to use',
           'vialPowder' => 'Powder',
           'vialByTotal' => 'Total amount',
           'vialByStrength' => 'Strength',
-          'vialKnown' => 'What is on the vial?',
           'vialAmount' => 'Amount in the whole vial',
           'vialVolume' => 'Liquid in the whole vial',
           'vialStrength' => 'Strength',
@@ -4088,7 +4069,6 @@ extension on Translations {
           'openedOn' => 'Opened on',
           'expiresOn' => 'Expires on',
           'discardOn' => 'Discard on',
-          'noDate' => 'No date',
           'clearDate' => 'Remove the date',
           'vialDetails' => 'Details',
           'editDetails' => 'Edit details',
@@ -4103,7 +4083,6 @@ extension on Translations {
           'addLiquid' => 'Add liquid',
           'addLiquidHint' => 'The vial gets weaker, the draw bigger.',
           'changeLiquid' => 'Change liquid',
-          'liquidQuestion' => 'What do you know?',
           'liquidExplanation' => 'Fill in one. Nikki works out the other two.',
           'liquidAdded' => 'Liquid added',
           'before' => 'Before',
@@ -4149,7 +4128,6 @@ extension on Translations {
           'unitWouldChange' =>
             'Another unit would turn earlier amounts into other ones',
           'vialMixed' => 'Mixed',
-          'historyDose' => 'Dose',
           'historyWaste' => ({required Object amount}) => 'with ${amount} lost',
           'historyAdjustment' => 'Adjusted',
           'historyLiquid' => 'Liquid added',
@@ -4159,14 +4137,12 @@ extension on Translations {
           'moreHistory' => ({required Object count}) => 'Show all (${count})',
           'undated' => 'Without a date',
           'drawTitle' => 'Draw',
-          'drawFor' => ({required Object dose}) => 'Draw for ${dose}',
           'drawPair' => ({required Object units, required Object volume}) =>
               '${units} (${volume})',
           'drawOnSyringe' => ({required Object draw, required Object size}) =>
               '${draw} on a syringe with ${size}',
           'inThisDraw' => 'In this draw',
           'takeRestFrom' => 'Take the rest from another vial',
-          'restFrom' => 'The rest comes from',
           'onlyOneVial' => 'Only from one vial',
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
@@ -4208,6 +4184,8 @@ extension on Translations {
           'problemDosesToAnswer' =>
             'Answer the questions about earlier doses first',
           'deleteVialQuestion' => ({required Object name}) => 'Delete ${name}?',
+          'deleteMixedVialHint' =>
+            'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.',
           'time' => 'Time',
           'syringeSize' => 'Syringe',
           'volumeAfterwards' => 'In the vial afterwards',

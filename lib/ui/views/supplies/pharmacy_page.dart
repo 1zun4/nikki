@@ -255,7 +255,7 @@ class _BottleCard extends StatelessWidget {
         background: Theme.of(context).colorScheme.secondary,
         title: part.localizedName,
         stage: part.stage == VialStage.inUse ? null : part.stage.localizedName,
-        summary: part.localizedLeft,
+        summary: part.localizedLeft(context.watch<SupplyItemProvider>()),
         notice: notice,
         page: part.page,
       );
