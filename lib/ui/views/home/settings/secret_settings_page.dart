@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -72,12 +73,13 @@ class SecretSettingsPage extends StatelessWidget {
                 onChanged: (value) =>
                     preferencesService.setSlimeModeEnabled(value),
               ),
-              TappableListTile(
-                title: 'Demo mode',
-                subtitle: 'Replace all data with sample data',
-                trailing: const Icon(Symbols.science_rounded),
-                onTap: () => _loadDemoData(context),
-              ),
+              if (!context.watch<AccountProvider>().hasAccount)
+                TappableListTile(
+                  title: 'Demo mode',
+                  subtitle: 'Replace all data with sample data',
+                  trailing: const Icon(Symbols.science_rounded),
+                  onTap: () => _loadDemoData(context),
+                ),
             ],
           ),
         ],

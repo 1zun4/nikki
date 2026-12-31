@@ -3,9 +3,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart' show Locale, TimeOfDay;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/providers/account_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -18,6 +22,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/custom_theme_settings.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sodium/sodium.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
@@ -430,5 +435,56 @@ void main() {
     expect(data['medication_intakes'],
         hasLength(before['medication_intakes']!.length));
     expect((await db.dump())['medication_intakes'], isEmpty);
+  });
+
+  test('a backup written while signed in holds no account key or session',
+      () async {
+    FlutterSecureStorage.setMockInitialValues({});
+    const accountId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const sessionId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const nonce = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+    const token =
+        'secret_session_token_never_in_backup_0123456789abcdefABCDEF_-012';
+    final accountProvider = AccountProvider(
+      preferences,
+      client: MockClient((request) async {
+        if (request.url.path == '/nonces') {
+          return http.Response(jsonEncode({'nonce': nonce}), 201);
+        }
+        return http.Response(
+          jsonEncode({
+            'account': accountId,
+            'session': sessionId,
+            'token': token,
+          }),
+          201,
+        );
+      }),
+    );
+    await pumpEventQueue();
+    final secret = await accountProvider.newSecret();
+    await accountProvider.create(secret, deviceName: 'Pixel 8');
+    expect(accountProvider.account, isNotNull);
+
+    final sodium = await SodiumInit.init();
+    final dataKeyBytes = secret.dataKey(sodium).extractBytes();
+    final signingKey = secret.signingKey(sodium);
+    final rawBackup = await backups.backupJson();
+    final settingsRows = jsonEncode(await db.query('nikki_settings'));
+
+    for (final leaked in [
+      accountId,
+      sessionId,
+      token,
+      secret.words.take(3).join(' '),
+      base64.encode(secret.bytes),
+      base64Url.encode(secret.bytes).replaceAll('=', ''),
+      base64.encode(dataKeyBytes),
+      base64.encode(signingKey.publicKey),
+    ]) {
+      expect(rawBackup, isNot(contains(leaked)));
+      expect(settingsRows, isNot(contains(leaked)));
+    }
+    signingKey.dispose();
   });
 }
