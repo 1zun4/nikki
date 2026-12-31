@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:mona/controllers/body_formulas.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/food_report.dart';
 import 'package:mona/data/model/meal.dart';
@@ -90,9 +91,27 @@ String formatPercent(num value, String localeTag) =>
     '${formatDecimal(value.toDouble(), localeTag, decimals: 0)} %';
 
 /// @agent claude-opus-5-6
+String formatFullDate(Date date, String localeTag) =>
+    date.format(DateFormat.yMMMd(localeTag));
+
+/// @agent claude-opus-5-6
 String formatPeriod(Date start, Date end, String localeTag) {
   final short = DateFormat.MMMd(localeTag);
   final full = DateFormat.yMMMd(localeTag);
   return '${start.format(start.year == end.year ? short : full)}'
       ' – ${end.format(full)}';
+}
+
+/// @agent claude-opus-5-6
+String restingFormula({
+  required double leanKg,
+  required double fatKg,
+  required String localeTag,
+}) {
+  String number(double value) => formatDecimal(value, localeTag);
+  final kcal = restingEnergyKcal(leanKg: leanKg, fatKg: fatKg);
+  return '(1114 + ${number(90.4)} × ${number(leanKg)} + '
+      '${number(13.2)} × ${number(fatKg)}) kJ ÷ '
+      '${formatDecimal(kJPerKcal, localeTag, decimals: 3)} = '
+      '${formatKcal(kcal, localeTag)}';
 }

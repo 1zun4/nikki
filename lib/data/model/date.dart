@@ -54,6 +54,9 @@ class Date {
   int differenceInDays(Date other) =>
       value.difference(other.value).inDays.abs();
 
+  /// @agent claude-opus-5-6
+  int daysSince(Date other) => value.difference(other.value).inDays;
+
   int differenceInMonths(Date other) {
     final (earlier, later) = isBefore(other) ? (this, other) : (other, this);
     var months =

@@ -10,9 +10,9 @@ import 'package:mona/i18n/helpers/food_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/chart.dart';
+import 'package:mona/ui/views/body/formula_page.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/titled_card.dart';
-import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
@@ -112,10 +112,11 @@ class EnergyPage extends StatelessWidget {
           steps: [
             '${t.bodyLeanMass} ${kg(balance.leanKg)}, '
                 '${t.bodyFatMass} ${kg(balance.fatKg)}',
-            '(1114 + ${number(90.4)} × ${number(balance.leanKg)} + '
-                '${number(13.2)} × ${number(balance.fatKg)}) kJ ÷ '
-                '${formatDecimal(4.184, locale, decimals: 3)} = '
-                '${kcal(balance.restingKcal)}',
+            restingFormula(
+              leanKg: balance.leanKg,
+              fatKg: balance.fatKg,
+              localeTag: locale,
+            ),
           ],
           factIds: ['resting_energy_nelson'],
         ),
@@ -184,29 +185,19 @@ class EnergyPage extends StatelessWidget {
                         trailing: const Icon(Symbols.chevron_right_rounded),
                         onTap: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                              builder: (_) => _FormulaPage(formula)),
+                              builder: (_) => FormulaPage(
+                                    title: formula.name,
+                                    steps: formula.steps,
+                                    factIds: formula.factIds,
+                                  )),
                         ),
                       ),
                   ],
                 ),
                 if (period.gaps.isNotEmpty)
-                  TitledCard(
+                  MissingCard(
                     title: t.energyMissing,
-                    children: [
-                      for (final gap in period.localizedGaps)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(Symbols.radio_button_unchecked_rounded,
-                                  size: 20),
-                              const SizedBox(width: 8),
-                              Expanded(child: Text(gap)),
-                            ],
-                          ),
-                        ),
-                    ],
+                    missing: period.localizedGaps,
                   ),
               ],
               if (weeks.length >= 2)
@@ -252,45 +243,6 @@ class EnergyPage extends StatelessWidget {
                     ),
                   ],
                 ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// @agent claude-opus-5-6
-class _FormulaPage extends StatelessWidget {
-  final _Formula formula;
-
-  const _FormulaPage(this.formula);
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return LiquidGlassBottomClamp(
-      child: Scaffold(
-        backgroundColor: colorScheme.surfaceContainer,
-        appBar: AppBar(
-          title: Text(formula.name),
-          backgroundColor: colorScheme.surfaceContainer,
-        ),
-        body: SafeArea(
-          child: ListView(
-            padding: pagePadding.copyWith(bottom: 24),
-            children: [
-              TitledCard(
-                title: t.howCalculated,
-                children: [
-                  for (final step in formula.steps)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: Text(step),
-                    ),
-                ],
-              ),
-              FactsCard(factIds: formula.factIds),
             ],
           ),
         ),
