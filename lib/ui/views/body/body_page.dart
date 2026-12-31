@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/body_calculator.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/meal_provider.dart';
@@ -14,6 +13,7 @@ import 'package:mona/ui/views/body/overview.dart';
 import 'package:mona/ui/views/body/progress.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/tape.dart';
+import 'package:mona/ui/views/body/toggle_row.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:provider/provider.dart';
 
@@ -86,26 +86,19 @@ class _BodyPageState extends State<BodyPage> {
           if (hasBody || hasFood)
             Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: borderPadding,
+                horizontal: borderPadding / 2,
                 vertical: 8,
               ),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: M3EToggleButtonGroup(
-                  key: const ValueKey('bodySectionToggle'),
-                  type: M3EButtonGroupType.connected,
-                  size: M3EButtonSize.xs,
-                  selectedIndex: section,
-                  onSelectedIndexChanged: (index) {
-                    if (index != null) setState(() => _chosenSection = index);
-                  },
-                  actions: [
-                    M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
-                    M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
-                    M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
-                    M3EToggleButtonGroupAction(label: Text(t.bodyFood)),
-                  ],
-                ),
+              child: ToggleRow(
+                toggleKey: const ValueKey('bodySectionToggle'),
+                labels: [
+                  t.bodyOverview,
+                  t.bodyTape,
+                  t.bodyProgress,
+                  t.bodyFood
+                ],
+                selected: section,
+                onChanged: (index) => setState(() => _chosenSection = index),
               ),
             ),
           Expanded(
