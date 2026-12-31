@@ -89,14 +89,14 @@ class _LabMarkerPickerPageState extends State<LabMarkerPickerPage> {
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 slivers: [
-                  if (isMonasHormone(typed))
+                  if (isMonasHormone(typed) || startsMonasHormone(typed))
                     SliverPadding(
                       padding: pagePadding,
                       sliver: SliverToBoxAdapter(
                         child: FormInfoText(infoText: ' ${t.labOwnField}'),
                       ),
-                    )
-                  else if (query.isNotEmpty && !isListed)
+                    ),
+                  if (query.isNotEmpty && !isListed && !isMonasHormone(typed))
                     ..._section(null, [
                       TappableListTile(
                         key: const ValueKey('labMarkerByName'),

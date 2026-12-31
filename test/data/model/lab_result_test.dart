@@ -108,11 +108,33 @@ void main() {
   });
 
   test("Mona's two values are not taken as other markers", () {
-    for (final name in ['Estradiol', ' östradiol', 'E2', 'TESTOSTERON']) {
+    for (final name in [
+      'Estradiol',
+      ' östradiol',
+      'E2',
+      'TESTOSTERON',
+      'Estradiol (E2)',
+      '17β-Estradiol',
+      '17-beta-Östradiol',
+      'Gesamt-Testosteron',
+      'Testosterone, total',
+    ]) {
       expect(isMonasHormone(name), isTrue, reason: name);
     }
-    expect(isMonasHormone('Free testosterone'), isFalse);
-    expect(isMonasHormone(''), isFalse);
+    for (final name in [
+      '',
+      '-',
+      'Free testosterone',
+      'Freies Östradiol',
+      'Estrone (E1)',
+      'Total cholesterol',
+      'total',
+    ]) {
+      expect(isMonasHormone(name), isFalse, reason: name);
+    }
+    expect(startsMonasHormone('estra'), isTrue);
+    expect(startsMonasHormone('es'), isFalse);
+    expect(startsMonasHormone('estro'), isFalse);
   });
 
   test('a row of a backup that makes no sense is refused', () {

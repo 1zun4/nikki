@@ -6,6 +6,9 @@ import 'package:mona/i18n/translations.g.dart';
 
 const _noBreak = '\u00A0';
 
+final _notInName = RegExp(r'[^\p{L}\p{N}]', unicode: true);
+final _beside = RegExp('17(beta|β|b)|e2|gesamt|total');
+
 /// @agent claude-opus-5-6
 extension LabMarkerL10n on LabMarker {
   String get localizedName => nameIn(t);
@@ -125,12 +128,10 @@ bool isMonasHormone(String typed) {
 }
 
 /// @agent claude-opus-5-6
-bool isMonasHormone(String typed) =>
-    const {'estradiol', 'oestradiol', 'östradiol', 'e2', 'testosteron'}
-        .contains(_comparable(typed)) ||
-    {t.estradiol, t.testosterone, 'testosterone'}
-        .map(_comparable)
-        .contains(_comparable(typed));
+bool startsMonasHormone(String typed) {
+  final start = _letters(typed);
+  return start.length > 2 && _monasHormones.any((it) => it.startsWith(start));
+}
 
 /// @agent claude-opus-5-6
 String labMarkerFrom(String typed) {
@@ -150,3 +151,5 @@ String labMarkerFrom(String typed) {
 
 String _comparable(String text) =>
     LabResult.markerKeyOf(text).replaceAll('μ', 'µ');
+
+String _letters(String text) => text.toLowerCase().replaceAll(_notInName, '');

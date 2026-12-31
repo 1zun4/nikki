@@ -383,7 +383,13 @@ void main() {
       expect(key('labMarkerByName'), findsNothing);
       expect(find.textContaining(t.labOwnField, findRichText: true),
           findsOneWidget);
+      await type(tester, 'labMarkerSearch', 'Östr');
+      expect(find.textContaining(t.labOwnField, findRichText: true),
+          findsOneWidget);
+      expect(key('labMarkerByName'), findsOneWidget);
       await type(tester, 'labMarkerSearch', 'INR');
+      expect(
+          find.textContaining(t.labOwnField, findRichText: true), findsNothing);
       expect(key('labMarkerByName'), findsOneWidget);
     });
   });
