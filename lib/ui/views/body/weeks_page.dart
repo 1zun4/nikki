@@ -23,22 +23,32 @@ class FoodWeekTile extends StatelessWidget {
   const FoodWeekTile(this.week, {super.key});
 
   static String details(FoodWeek week, WeightUnit unit, String locale) => [
-        t.loggedDays(count: week.averages.loggedDays),
-        for (final kind in const [
-          MeasurementKind.carbs,
-          MeasurementKind.protein,
-          MeasurementKind.fat,
-        ])
-          if (week.averages[kind] case final value?)
-            '${kind.localizedName} ${kind.formatTotal(value, locale)}',
+        [
+          t.loggedDays(count: week.averages.loggedDays),
+          if (week.weightKg case final kg?) unit.format(kg, locale),
+        ],
+        [
+          for (final kind in const [
+            MeasurementKind.carbs,
+            MeasurementKind.protein,
+            MeasurementKind.fat,
+          ])
+            if (week.averages[kind] case final value?)
+              '${kind.localizedName} ${kind.formatTotal(value, locale)}',
+        ],
         for (final kind in const [MeasurementKind.water, MeasurementKind.steps])
-          if (week.averages[kind] case final value?)
-            t.valueOnDays(
-              value: '${kind.localizedName} ${kind.formatTotal(value, locale)}',
-              count: week.averages.daysWithValue[kind]!,
-            ),
-        if (week.weightKg case final kg?) unit.format(kg, locale),
-      ].join(' · ');
+          [
+            if (week.averages[kind] case final value?)
+              t.valueOnDays(
+                value:
+                    '${kind.localizedName} ${kind.formatTotal(value, locale)}',
+                count: week.averages.daysWithValue[kind]!,
+              ),
+          ],
+      ]
+          .where((line) => line.isNotEmpty)
+          .map((line) => line.join(' · '))
+          .join('\n');
 
   @override
   Widget build(BuildContext context) {

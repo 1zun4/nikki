@@ -54,7 +54,10 @@ class _ToggleRowState extends State<ToggleRow> {
     final toggle = M3EToggleButtonGroup(
       key: widget.toggleKey,
       type: M3EButtonGroupType.connected,
-      size: M3EButtonSize.custom(height: 48, hPadding: 8),
+      size: M3EButtonSize.custom(
+        height: 48,
+        hPadding: MediaQuery.sizeOf(context).width < 360 ? 8 : 16,
+      ),
       selectedIndex: widget.selected,
       onSelectedIndexChanged: (index) {
         if (index != null) widget.onChanged(index);
