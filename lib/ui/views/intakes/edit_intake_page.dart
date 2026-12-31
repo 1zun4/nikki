@@ -10,6 +10,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:m3e_core/m3e_core.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
@@ -21,6 +22,8 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -30,8 +33,11 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/supplies/strength_change.dart';
+import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
+import 'package:mona/ui/widgets/draw_card.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -41,6 +47,7 @@ import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -55,6 +62,7 @@ class EditIntakePage extends StatefulWidget {
   State<EditIntakePage> createState() => _EditIntakePageState();
 }
 
+/// @agent claude-opus-5-6
 class _EditIntakePageState extends State<EditIntakePage> {
   late DateTime _takenDate;
   bool _takenDateChanged = false;
@@ -71,6 +79,138 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late TextEditingController _notesController;
   InjectionType? _injectionType;
   bool? _extraDoseCounts;
+  bool _endsSplit = false;
+  bool _isSaving = false;
+  SyringeSize? _syringe;
+  bool _hasChosenSyringe = false;
+
+  Decimal get _lost =>
+      _wastedAmount +
+      (_deadSpace?.value ?? Decimal.zero) * microlitersToMilliliters;
+
+  DateTime get _takenAt => _takenDateChanged
+      ? _takenDate
+      : widget.intake.takenDateTime ?? _takenDate;
+
+  SyringeSize? _syringeOf(SupplyItemProvider supplies, int vialId) =>
+      _hasChosenSyringe
+          ? _syringe
+          : context
+                  .readOrNull<ScheduleStateProvider>()
+                  ?.syringeOf(widget.intake.id) ??
+              supplies.historyOf(vialId)?.vial?.syringe;
+
+  List<(MedicationSupplyItem, VialDose)> _otherVials(
+          SupplyItemProvider supplies) =>
+      [
+        if (!_endsSplit && _selectedSupplyItem is MedicationSupplyItem)
+          for (final (item, step) in supplies.vialsOfDose(widget.intake.id))
+            if (step.dose!.id != widget.intake.id &&
+                item.id != _selectedSupplyItem!.id)
+              (item, step.dose!),
+      ];
+
+  Decimal _fromMain(SupplyItemProvider supplies) => _otherVials(supplies)
+      .fold(_takenDose, (left, part) => left - part.$2.amount);
+
+  Map<int, VialDose> _dosesAfter(SupplyItemProvider supplies) {
+    final time = _takenAt.toUtc();
+    final isSameTime =
+        widget.intake.takenDateTime?.isAtSameMomentAs(time) ?? false;
+    VialDose dose(int vialId, int id, Decimal amount, {Decimal? lost}) =>
+        VialDose(
+          id: id,
+          intakeId: widget.intake.id,
+          time: time,
+          amount: amount,
+          lost: lost,
+          strength: isSameTime
+              ? supplies
+                  .historyOf(vialId)
+                  ?.stepOf(widget.intake.id)
+                  ?.dose
+                  ?.strength
+              : null,
+        );
+    return {
+      if (_selectedSupplyItem case MedicationSupplyItem(:final id))
+        id: dose(id, widget.intake.id, _fromMain(supplies), lost: _lost),
+      for (final (item, part) in _otherVials(supplies))
+        item.id: dose(item.id, part.id, part.amount),
+    };
+  }
+
+  Future<bool> _confirms(
+    SupplyItemProvider supplies,
+    Map<int, VialDose> doses,
+  ) =>
+      confirmStrengthChange(context, [
+        for (final id in {
+          for (final (item, _) in supplies.vialsOfDose(widget.intake.id))
+            item.id,
+          ...doses.keys,
+        })
+          if (supplies.historyOf(id) case final history?)
+            (
+              before: history,
+              after: history.withDose(widget.intake.id, doses[id]),
+            ),
+      ]);
+
+  Widget _drawCard(SupplyItemProvider supplies, MedicationSupplyItem vial) {
+    final syringe = _syringeOf(supplies, vial.id);
+    final others = _otherVials(supplies);
+    final fromMain = _fromMain(supplies);
+    final contents =
+        supplies.contentsAt(vial, _takenAt, withoutIntake: widget.intake.id);
+    return DrawCard(
+      molecule: vial.molecule,
+      unit: _displayUnit,
+      draw: others.isEmpty
+          ? contents.draw(_takenDose, lost: _lost, syringe: syringe)
+          : null,
+      syringe: syringe,
+      onSyringeChanged: (size) => setState(() {
+        _syringe = size;
+        _hasChosenSyringe = true;
+      }),
+      sources: [
+        if (others.isNotEmpty) ...[
+          for (final (item, part) in others)
+            (
+              name: item.name,
+              amount: part.amount,
+              draw: supplies
+                  .contentsAt(item, _takenAt, withoutIntake: widget.intake.id)
+                  .draw(part.amount),
+            ),
+          if (fromMain > Decimal.zero)
+            (
+              name: vial.name,
+              amount: fromMain,
+              draw: contents.draw(fromMain, lost: _lost),
+            ),
+        ],
+      ],
+      parts: partsOfDose([
+        if (fromMain > Decimal.zero)
+          if (supplies.historyOf(vial.id) case final history?)
+            (history, fromMain),
+        for (final (item, part) in others)
+          if (supplies.historyOf(item.id) case final history?)
+            (history, part.amount),
+      ]),
+      actions: [
+        if (others.isNotEmpty)
+          TappableListTile(
+            key: const ValueKey('onlyOneVial'),
+            leading: const Icon(Symbols.close_rounded),
+            title: t.onlyOneVial,
+            onTap: () => setState(() => _endsSplit = true),
+          ),
+      ],
+    );
+  }
 
   DoseRecord? get _extraDose {
     final intake = widget.intake;
@@ -92,7 +232,13 @@ class _EditIntakePageState extends State<EditIntakePage> {
 
   bool get _isMeasured => widget.intake.takenDose > Decimal.zero;
 
-  bool get _isFormValid => !_isMeasured || _takenDoseError == null;
+  bool get _isFormValid =>
+      !_isMeasured || _takenDoseError == null && _splitError == null;
+
+  String? get _splitError =>
+      _fromMain(context.read<SupplyItemProvider>()) < Decimal.zero
+          ? t.splitTooSmall
+          : null;
 
   bool get _isInjection =>
       widget.intake.administrationRoute == AdministrationRoute.injection;
@@ -105,8 +251,14 @@ class _EditIntakePageState extends State<EditIntakePage> {
     PreferencesService preferencesService,
     MedicationIntake intake,
   ) async {
-    if (!_isFormValid) return;
+    if (!_isFormValid || _isSaving) return;
     if (!mounted) return;
+    if (!await _confirms(supplyItemProvider, _dosesAfter(supplyItemProvider)) ||
+        !mounted ||
+        _isSaving) {
+      return;
+    }
+    setState(() => _isSaving = true);
     final states = context.readOrNull<ScheduleStateProvider>();
 
     String timezoneIdentifier = intake.takenTimeZone!;
@@ -134,7 +286,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
       consumableItems: _selectedConsumables,
       injectionType: _injectionType,
       notes: notes,
+      otherVials: _endsSplit ? const {} : null,
     );
+    if (_hasChosenSyringe) await states?.setSyringe(intake.id, _syringe);
     if (_extraDoseCounts case final counts?) {
       await states?.setExtraDose(intake.id, counts: counts);
     }
@@ -149,7 +303,13 @@ class _EditIntakePageState extends State<EditIntakePage> {
     PreferencesService preferencesService,
     MedicationIntake intake,
   ) async {
-    if (!mounted) return;
+    if (!mounted || _isSaving) return;
+    if (!await _confirms(supplyItemProvider, const {}) ||
+        !mounted ||
+        _isSaving) {
+      return;
+    }
+    _isSaving = true;
     MedicationIntakeManager(
             medicationIntakeProvider, supplyItemProvider, preferencesService)
         .deleteIntake(intake);
@@ -291,7 +451,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
               : () {},
           onDelete: () async {
             final confirmed = await confirmDeleteIntake(context);
-            if (confirmed == false) return;
+            if (confirmed != true) return;
             _deleteIntake(
               medicationIntakeProvider,
               supplyItemProvider,
@@ -330,10 +490,34 @@ class _EditIntakePageState extends State<EditIntakePage> {
                   widget.intake.dosingBasis,
                   unit: _displayUnit,
                 ),
-                errorText: _takenDoseError,
+                errorText: _takenDoseError ?? _splitError,
                 regexFormatter: RegexPatterns.floatNumber,
               ),
-            if (_selectedSupplyItem case final MedicationSupplyItem supplyItem)
+            if (supplyItemProvider.dosesToAnswer[widget.intake.id]
+                case final vialId?)
+              M3ESegmentedColumn(
+                padding: EdgeInsets.zero,
+                margin: const EdgeInsets.symmetric(vertical: 8),
+                children: [
+                  TappableListTile(
+                    key: const ValueKey('doseHasQuestion'),
+                    leading: const Icon(Symbols.help_rounded),
+                    title: t.doseHasQuestion,
+                    subtitle: t.doseHasQuestionHint,
+                    trailing: const Icon(Symbols.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).pushReplacement(
+                      MaterialPageRoute<void>(
+                        builder: (_) => VialPage(id: vialId),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            if (_selectedSupplyItem case final MedicationSupplyItem supplyItem
+                when _isInjection)
+              _drawCard(supplyItemProvider, supplyItem)
+            else if (_selectedSupplyItem
+                case final MedicationSupplyItem supplyItem)
               FormInfoText(
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),
               ),

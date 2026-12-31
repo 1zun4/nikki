@@ -9,13 +9,16 @@ import 'package:intl/intl.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/planned_notification.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/helpers/schedule_state_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -35,6 +38,7 @@ class NotificationScheduler {
   final NotificationPlanner planner;
   final PreferencesService preferencesService;
   final ScheduleStateProvider? scheduleStateProvider;
+  final Draw? Function(MedicationSchedule schedule, Decimal dose)? drawOf;
 
   Future<void>? _inFlight;
   String? _queuedLocale;
@@ -43,6 +47,7 @@ class NotificationScheduler {
     this.planner,
     this.preferencesService, {
     this.scheduleStateProvider,
+    this.drawOf,
   });
 
   Future<void> regenerateAll(String localeName) {
@@ -196,6 +201,8 @@ class NotificationScheduler {
       base,
       if (schedule.scheduling is DatedSchedule && plan.dose != Decimal.zero)
         schedule.molecule.localizedAmount(plan.dose!, schedule.dosingBasis),
+      if (drawOf?.call(schedule, plan.dose ?? schedule.dose) case final draw?)
+        t.drawAmount(draw: draw.localized()),
       if (mealTiming != null) mealTiming.localizedName,
     ].join(' • ');
   }

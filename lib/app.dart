@@ -94,6 +94,12 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
         ),
         _preferencesService,
         scheduleStateProvider: _scheduleStateProvider,
+        drawOf: (schedule, dose) => MedicationIntakeManager(
+          _medicationIntakeProvider,
+          _supplyItemProvider,
+          _preferencesService,
+          _scheduleStateProvider.regimenOf,
+        ).drawOf(schedule, dose),
       );
       _lastNotificationsEnabled = _preferencesService.notificationsEnabled;
       _lastDayStart = _preferencesService.logicalDayStartMinutesRaw;
@@ -102,6 +108,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _medicationScheduleProvider.addListener(_onSchedulesChanged);
       _scheduleStateProvider.addListener(_regenerateNotifications);
       _medicationIntakeProvider.addListener(_regenerateNotifications);
+      _supplyItemProvider.addListener(_regenerateNotifications);
       _preferencesService.addListener(_onPreferencesChanged);
       _localeProvider.addListener(_regenerateNotifications);
 
@@ -137,6 +144,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _medicationScheduleProvider.removeListener(_onSchedulesChanged);
       _scheduleStateProvider.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateNotifications);
+      _supplyItemProvider.removeListener(_regenerateNotifications);
       _preferencesService.removeListener(_onPreferencesChanged);
       _localeProvider.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateHomeWidget);
