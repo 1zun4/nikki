@@ -23,6 +23,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/body/body_page.dart';
+import 'package:mona/ui/views/body/chart.dart';
 import 'package:mona/ui/views/body/day_page.dart';
 import 'package:mona/ui/views/body/days_page.dart';
 import 'package:mona/ui/views/body/energy_page.dart';
@@ -424,6 +425,7 @@ void main() {
     expect(find.textContaining('not measured'), findsOneWidget);
     expect(find.textContaining('how much you should eat'), findsOneWidget);
     expect(find.textContaining('Food that is not logged'), findsOneWidget);
+    expect(find.textContaining('With few weigh-ins'), findsOneWidget);
   });
 
   testWidgets('too short a span of weigh-ins is told', (tester) async {
@@ -594,5 +596,121 @@ void main() {
     await tester.tap(find.text('Salt').last);
     await tester.pumpAndSettle();
     expect(find.text('No values in this time.'), findsNothing);
+  });
+
+  testWidgets('a line ends where more than a week is missing', (tester) async {
+    useSize(tester, const Size(500, 600));
+    await fill(tester);
+    await show(
+      tester,
+      Scaffold(
+        body: DatedChart(
+          origin: dateOf(60),
+          locale: 'en',
+          series: [
+            BodyChartSeries(
+              label: 'Energy',
+              color: Colors.blue,
+              spots: [
+                for (final day in [0, 7, 15, 30, 31])
+                  FlSpot(day.toDouble(), 1800),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    final data = tester.widget<LineChart>(find.byType(LineChart)).data;
+    expect(data.clipData.any, isFalse);
+    final bar = data.lineBarsData.single;
+    expect([
+      for (final spot in bar.spots) spot.isNull() ? null : spot.x,
+    ], [
+      0,
+      7,
+      null,
+      15,
+      null,
+      30,
+      31
+    ]);
+    expect([
+      for (final spot in bar.spots)
+        if (spot.isNotNull() && bar.dotData.checkToShowDot(spot, bar)) spot.x,
+    ], [
+      15
+    ]);
+  });
+
+  testWidgets('cards that open something are buttons', (tester) async {
+    final semantics = tester.ensureSemantics();
+    useSize(tester, const Size(500, 6000));
+    await fill(tester, days: 60);
+    await show(tester, section);
+    expect(
+      tester.getSemantics(find.text('Today so far')),
+      isSemantics(isButton: true, hasTapAction: true),
+    );
+    expect(
+      tester.getSemantics(find.text('Average of 27 logged days')),
+      isSemantics(isButton: false, hasTapAction: false),
+    );
+    await show(tester, const Scaffold(body: BodyPage()));
+    for (final text in ['Trend weight', 'Body fat']) {
+      expect(
+        tester.getSemantics(find.text(text).first),
+        isSemantics(isButton: true, hasTapAction: true),
+        reason: text,
+      );
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('steps and water say which days they count', (tester) async {
+    useSize(tester, const Size(500, 6000));
+    await fill(tester, days: 60);
+    await tester.runAsync(() async {
+      final db = await AppDatabase.getInstance().database;
+      await db.insert(
+          'nikki_measurements',
+          Measurement(
+            time: at(4),
+            kind: MeasurementKind.steps,
+            value: 12345,
+            unit: '',
+            source: 'yazio',
+          ).toMap());
+      measurements = (await db.providers(prefs)).measurements;
+    });
+    await show(tester, section);
+    expect(find.text('Average of 27 logged days'), findsOneWidget);
+    expect(find.text('Steps, average of 28 days with a value'), findsOneWidget);
+    expect(find.text('Water, average of 27 days with a value'), findsOneWidget);
+    expect(find.text('No more than the calorie goal'), findsOneWidget);
+    expect(
+        find.textContaining(RegExp(r'Steps 12,345 on \d days?')), findsWidgets);
+    await show(tester, const SummaryPage());
+    expect(summaryText(tester),
+        contains('Steps, average of 28 days with a value: 12,345'));
+  });
+
+  testWidgets('the summary page names the sources of what it holds',
+      (tester) async {
+    useSize(tester, const Size(500, 4000));
+    for (final (hasMacros, hasBodyFat, count) in [
+      (true, true, 3),
+      (true, false, 1),
+      (false, true, 2),
+    ]) {
+      await fill(tester,
+          days: 60, hasMacros: hasMacros, hasBodyFat: hasBodyFat);
+      await show(tester, const SummaryPage());
+      expect(find.byType(FactTile), findsNWidgets(count));
+      await tester
+          .runAsync(() async => (await AppDatabase.getInstance().database)
+            ..delete('nikki_measurements')
+            ..delete('nikki_meals')
+            ..delete('medication_intakes'));
+    }
   });
 }
