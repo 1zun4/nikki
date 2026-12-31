@@ -261,7 +261,6 @@ class _NewTapePageState extends State<NewTapePage> {
                     setState(() {});
                   },
                   label: label,
-                  suffixText: suffix,
                   errorText: _error(entry),
                 ),
                 if (isLastOfKind)
