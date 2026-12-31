@@ -301,6 +301,26 @@ void main() {
         expect(text.de.length, lessThanOrEqualTo(330), reason: text.de);
       }
     });
+
+    test('each compound stays within the aspect limits', () {
+      final counts = <(String, FactAspect), int>{};
+      for (final fact in facts) {
+        final aspect = fact.aspect;
+        if (aspect == null) continue;
+        for (final compound in fact.compounds) {
+          counts[(compound, aspect)] = (counts[(compound, aspect)] ?? 0) + 1;
+        }
+      }
+      for (final MapEntry(key: (compound, aspect), value: count)
+          in counts.entries) {
+        final limit =
+            aspect == FactAspect.studied || aspect == FactAspect.warnings
+                ? 2
+                : 1;
+        expect(count, lessThanOrEqualTo(limit),
+            reason: '$compound has $count facts for ${aspect.name}');
+      }
+    });
   });
 
   test('number matching ignores compound words, one and subscript 2', () {
@@ -359,9 +379,11 @@ const _words = {
   'seventy-three': 73,
   'thirty-seven': 37,
   'twenty-eight': 28,
+  'twenty-one': 21,
   'eight-hour': 8,
   'sixty-two': 62,
   'fourteen': 14,
+  'thirteen': 13,
   'one year': 1,
   'sixteen': 16,
   'fifteen': 15,

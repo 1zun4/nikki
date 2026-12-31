@@ -80,9 +80,16 @@ void main() {
     expect(matchedIds('µg'), unorderedEquals(greekMu));
     expect(greekMu, containsAll(['iron_coffee', 'igf1_oral_estrogen']));
 
-    await search(tester, 'tirzepatide');
-    expect(
-        facts(tester), ['tirzepatide_oral_medicines', 'tirzepatide_half_life']);
+    expect(matchedIds('tirzepatide'),
+        containsAll(['tirzepatide_oral_medicines', 'tirzepatide_half_life']));
+    expect(matchedIds('semaglutide'),
+        containsAll(['semaglutide_status', 'semaglutide_oral_medicines']));
+    expect(matchedIds('liraglutide'),
+        containsAll(['liraglutide_status', 'liraglutide_oral_medicines']));
+    expect(matchedIds('dulaglutide'),
+        containsAll(['dulaglutide_status', 'dulaglutide_oral_medicines']));
+    expect(matchedIds('Wegovy'), contains('semaglutide_dose'));
+    expect(matchedIds('Trulicity'), contains('dulaglutide_storage'));
 
     await search(tester, '23427007');
     expect(facts(tester), ['vitamin_d3_fat_peak', 'vitamin_d3_fat_25_oh_d']);
@@ -100,9 +107,17 @@ void main() {
     expect(facts(tester),
         containsAll(['biotin_lab_tests', 'biotin_estradiol_testosterone']));
 
-    await search(tester, 'tirzepatide');
-    expect(
-        facts(tester), ['tirzepatide_oral_medicines', 'tirzepatide_half_life']);
+    final provider =
+        tester.element(find.byType(FactsPage)).read<FactProvider>();
+    final tirzepatideIds = [
+      for (final topic in matchingFactTopics(provider.topics, 'tirzepatide'))
+        for (final fact in topic.facts) fact.id,
+    ];
+    expect(tirzepatideIds,
+        containsAll(['tirzepatide_oral_medicines', 'tirzepatide_half_life']));
+
+    await search(tester, 'ethinyl estradiol');
+    expect(facts(tester), contains('dulaglutide_oral_medicines'));
   });
 
   testWidgets('says when nothing matches', (tester) async {

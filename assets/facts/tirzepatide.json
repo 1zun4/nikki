@@ -1,26 +1,136 @@
 {
   "title": {
-    "en": "Tirzepatide",
-    "de": "Tirzepatid"
+    "en": "Tirzepatide (Mounjaro, Zepbound)",
+    "de": "Tirzepatid (Mounjaro, Zepbound)"
   },
   "facts": [
     {
-      "id": "tirzepatide_oral_medicines",
+      "id": "tirzepatide_status",
       "compounds": [
         "tirzepatide"
       ],
-      "aspect": "warnings",
+      "aspect": "status",
       "text": {
-        "en": "Tirzepatide delays the emptying of the stomach and can change how medicines taken by mouth are absorbed. The delay is largest after the first dose and fades over time. After one dose of 5 mg, the peak of ethinyl estradiol from a contraceptive pill was 59% lower, and the total amount absorbed (AUC) 20% lower.",
-        "de": "Tirzepatid verzögert die Magenentleerung und kann die Aufnahme geschluckter Medikamente verändern. Nach der ersten Dosis ist die Verzögerung am größten, mit der Zeit lässt sie nach. Nach einer Dosis von 5 mg war der Höchstwert von Ethinylestradiol aus einer Verhütungspille um 59 % niedriger und die Gesamtmenge (AUC) um 20 %."
+        "en": "Approved in the US as Mounjaro for type 2 diabetes and cardiovascular risk, and as Zepbound for weight management and obstructive sleep apnea in obesity. In the EU, Mounjaro has been approved since 2022 for both type 2 diabetes and weight management.",
+        "de": "In den USA zugelassen als Mounjaro für Typ-2-Diabetes und Herz-Kreislauf-Risiko sowie als Zepbound zur Gewichtskontrolle und bei obstruktiver Schlafapnoe bei Adipositas. In der EU ist Mounjaro seit 2022 für Typ-2-Diabetes und Gewichtskontrolle zugelassen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "MOUNJARO ® is indicated: as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. to reduce the risk of major adverse cardiovascular (CV) events",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "to reduce excess body weight and maintain weight reduction long term in adults with obesity or adults with overweight […] to treat moderate to severe obstructive sleep apnea (OSA) in adults with obesity.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (EU)",
+          "euNumber": "EU/1/22/1685/001",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/mounjaro-epar-product-information_en.pdf",
+          "quote": "Mounjaro is indicated for the treatment of adults, adolescents and children aged 10 years and above with insufficiently controlled type 2 diabetes mellitus […] Mounjaro is indicated as an adjunct to a reduced-calorie diet and increased physical activity for weight management […] Date of first authorisation: 15 September 2022",
+          "checkedBy": "hand",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_mechanism",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Tirzepatide activates both GIP and GLP-1 receptors (targets of two gut hormones). When blood sugar is high, it raises insulin and lowers glucagon, improves insulin sensitivity, slows stomach emptying, and acts on brain areas that regulate appetite.",
+        "de": "Tirzepatid aktiviert sowohl GIP- als auch GLP-1-Rezeptoren (Ziele zweier Darmhormone). Bei hohem Blutzucker steigert es Insulin und senkt Glucagon, verbessert die Insulinempfindlichkeit, verzögert die Magenentleerung und wirkt auf Appetitzentren im Gehirn."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Zepbound (USA)",
           "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
-          "quote": "ZEPBOUND delays gastric emptying and thereby has the potential to impact the absorption of concomitantly administered oral medications. […] The delay is largest after the first dose and this effect diminishes over time. […] Following administration of a combined oral contraceptive (0.035 mg ethinyl estradiol and 0.25 mg norgestimate) in the presence of a single dose of tirzepatide 5 mg, mean C max of ethinyl estradiol, norgestimate, and norelgestromin was reduced by 59%, 66%, and 55%, while mean AUC was reduced by 20%, 21%, and 23%, respectively.",
+          "quote": "Tirzepatide selectively binds to and activates both the GIP and GLP-1 receptors, the targets for native GIP and GLP-1. […] Both GIP receptors and GLP-1 receptors are found in areas of the brain involved in appetite regulation. […] Tirzepatide stimulates insulin secretion in a glucose-dependent manner and reduces glucagon secretion. Tirzepatide increases insulin sensitivity […] Tirzepatide delays gastric emptying.",
           "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_studied_weight",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a 72-week trial supported by Eli Lilly, once-weekly tirzepatide lowered body weight by 15.0% (5 mg), 19.5% (10 mg) and 20.9% (15 mg), compared with 3.1% with placebo.",
+        "de": "In einer 72-wöchigen, von Eli Lilly unterstützten Studie senkte Tirzepatid einmal wöchentlich das Gewicht um 15,0 % (5 mg), 19,5 % (10 mg) und 20,9 % (15 mg), verglichen mit 3,1 % unter Placebo."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "2,539 adults with obesity or overweight without diabetes",
+            "de": "2.539 Erwachsene mit Adipositas oder Übergewicht ohne Diabetes"
+          },
+          "pmid": "35658024",
+          "doi": "10.1056/NEJMoa2206038",
+          "quote": "we assigned 2539 adults […] least one weight-related complication, excluding diabetes, in a 1:1:1:1 ratio to receive once-weekly, subcutaneous tirzepatide (5 mg, 10 mg, or 15 mg) or placebo for 72 weeks […] The mean percentage change in weight at week 72 was -15.0% (95% confidence interval [CI], -15.9 to -14.2) with 5-mg weekly doses of tirzepatide, -19.5% (95% CI, -20.4 to -18.5) with 10-mg doses, and -20.9% (95% CI, -21.8 to -19.9) with 15-mg doses and -3.1% (95% CI, -4.3 to -1.9) with placebo […] Supported by Eli Lilly",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "After losing 20.9% in 36 weeks, people switched to placebo for 52 weeks regained 14.0% of their weight, while those who stayed on tirzepatide lost another 5.5%.",
+            "de": "Nach 20,9 % Gewichtsverlust in 36 Wochen nahmen Personen, die für 52 Wochen auf Placebo wechselten, wieder 14,0 % zu, während Personen unter Tirzepatid weitere 5,5 % abnahmen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "670 adults with obesity or overweight without diabetes",
+                "de": "670 Erwachsene mit Adipositas oder Übergewicht ohne Diabetes"
+              },
+              "pmid": "38078870",
+              "doi": "10.1001/jama.2023.24945",
+              "quote": "At week 36, a total of 670 participants were randomized (1:1) to continue receiving tirzepatide (n = 335) or switch to placebo (n = 335) for 52 weeks. […] completed the 36-week lead-in period experienced a mean weight reduction of 20.9%. The mean percent weight change from week 36 to week 88 was -5.5% with tirzepatide vs 14.0% with placebo",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_studied_cv",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a trial funded by Eli Lilly in type 2 diabetes with cardiovascular disease, tirzepatide (up to 15 mg) matched dulaglutide (1.5 mg) on cardiovascular death, heart attack or stroke (12.2% vs 13.1%; hazard ratio 0.92, not superior), with more gut side effects.",
+        "de": "In einer von Eli Lilly finanzierten Studie bei Typ-2-Diabetes mit Herz-Kreislauf-Erkrankung war Tirzepatid (bis 15 mg) bei Herz-Kreislauf-Tod, Herzinfarkt oder Schlaganfall Dulaglutid (1,5 mg) ebenbürtig (12,2 % vs. 13,1 %; Hazard Ratio 0,92, nicht überlegen), mit mehr Magen-Darm-Beschwerden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "6,586 and 6,579 adults with type 2 diabetes and cardiovascular disease",
+            "de": "6.586 und 6.579 Erwachsene mit Typ-2-Diabetes und Herz-Kreislauf-Erkrankung"
+          },
+          "pmid": "41406444",
+          "doi": "10.1056/NEJMoa2505928",
+          "quote": "patients with type 2 diabetes and atherosclerotic cardiovascular disease were randomly assigned in a 1:1 ratio to receive a weekly subcutaneous injection of tirzepatide (up to 15 mg) or dulaglutide (1.5 mg) […] The modified intention-to-treat population thus included 6586 patients in the tirzepatide group and 6579 in the dulaglutide group. […] A primary end-point event occurred in 801 patients (12.2%) in the tirzepatide group and 862 (13.1%) in the dulaglutide group (hazard ratio, 0.92; 95.3% confidence interval, 0.83 to 1.01; P = 0.003 for noninferiority; P = 0.09 for superiority). […] more gastrointestinal adverse events were observed in the tirzepatide group. […] Funded by Eli Lilly",
+          "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }
       ]
@@ -43,6 +153,159 @@
           "quote": "The elimination half-life is approximately 5-6 days in patients with overweight or obesity, and in patients with OSA and obesity.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_dose",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "US labels for Mounjaro and Zepbound start at 2.5 mg injected under the skin once weekly for at least 4 weeks, then 5 mg, and increase in 2.5 mg steps after at least 4 weeks on each dose up to 15 mg weekly (10 mg max in children 10 years and older with type 2 diabetes).",
+        "de": "Die US-Fachinformationen für Mounjaro und Zepbound starten mit 2,5 mg einmal wöchentlich unter die Haut für mindestens 4 Wochen, dann 5 mg, und steigern in 2,5-mg-Schritten nach mindestens 4 Wochen bis 15 mg wöchentlich (maximal 10 mg ab 10 Jahren bei Typ-2-Diabetes)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "The recommended starting dosage is 2.5 mg injected subcutaneously once weekly. After a minimum of 4 weeks of treatment with the 2.5 mg dosage, recommend increasing the dosage to 5 mg injected subcutaneously once weekly. The dosage may be increased in 2.5 mg increments, after a minimum 4 weeks on each dosage […] The maximum dosage is 15 mg injected subcutaneously once weekly.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Mounjaro (USA)",
+          "setId": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+          "quote": "adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. […] Pediatric patients 10 years of age and older: 10 mg subcutaneously once weekly.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_taking",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "taking",
+      "text": {
+        "en": "Per the US label, tirzepatide is injected under the skin of the belly, thigh or back of the upper arm once weekly at any time, with or without meals, rotating sites. A missed dose is given within 4 days (96 hours) or skipped after 4 days. Changing the day leaves at least 3 days (72 hours) between doses.",
+        "de": "Laut US-Fachinformation wird Tirzepatid wöchentlich jederzeit mit oder ohne Mahlzeit in Bauch, Oberschenkel oder Oberarmrückseite unter die Haut gespritzt, mit Stellenwechsel. Vergessene Dosen werden binnen 4 Tagen (96 Stunden) nachgeholt oder nach 4 Tagen ausgelassen; ein Tagwechsel lässt mindestens 3 Tage (72 Stunden)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "If a dose is missed, instruct patients to administer ZEPBOUND as soon as possible within 4 days (96 hours) after the missed dose. If more than 4 days have passed, skip the missed dose […] The day of weekly administration can be changed, if necessary, as long as the time between the two doses is at least 3 days (72 hours). […] Administer ZEPBOUND once weekly at any time of day, with or without meals. Inject ZEPBOUND subcutaneously in the abdomen, thigh, or have another person inject ZEPBOUND in the back of the upper arm. Rotate injection sites with each dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_storage",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "Per the US label, unopened pens and vials stay in the carton at 2°C to 8°C without freezing. Single-dose pens and vials can stay unrefrigerated up to 30°C for 21 days total. Opened KwikPens and multi-dose vials keep 30 days at 2°C to 8°C or up to 30°C, or for 4 weekly doses.",
+        "de": "Laut US-Fachinformation bleiben ungeöffnete Pens und Ampullen im Karton bei 2 °C bis 8 °C und frieren nicht ein. Einzeldosis-Pens und -Ampullen dürfen bis 30 °C insgesamt 21 Tage ungekühlt liegen. Angebrochene KwikPens und Mehrdosis-Ampullen halten 30 Tage bei 2 °C bis 8 °C oder bis 30 °C, oder 4 Wochendosen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "Do not freeze ZEPBOUND. […] Store ZEPBOUND in the original carton to protect from light. […] Store ZEPBOUND single-dose pen and single-dose vial in a refrigerator at 2°C to 8°C (36°F to 46°F). If needed, each single-dose pen or single-dose vial can be stored unrefrigerated at temperatures not to exceed 30°C (86°F) for up to a total of 21 days. […] Store opened (in-use) multi-dose vial or single-patient-use KwikPen in the original carton in the refrigerator at 2°C to 8°C (36°F to 46°F) or at room temperature [up to 30°C (86°F)]. Throw away opened multi-dose vial or single-patient-use KwikPen after a total of 30 days at room temperature, 30 days after first use, or after taking 4 weekly doses",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_side_effects",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In Zepbound trials (5 to 15 mg vs placebo), the most common side effects were nausea (25% to 29% vs 8%), diarrhea (19% to 23% vs 8%), constipation (11% to 17% vs 5%), vomiting (8% to 13% vs 2%) and injection-site reactions (6% to 8% vs 2%).",
+        "de": "In Zepbound-Studien (5 bis 15 mg vs. Placebo) waren die häufigsten Nebenwirkungen Übelkeit (25 % bis 29 % vs. 8 %), Durchfall (19 % bis 23 % vs. 8 %), Verstopfung (11 % bis 17 % vs. 5 %), Erbrechen (8 % bis 13 % vs. 2 %) und Reaktionen an der Einstichstelle (6 % bis 8 % vs. 2 %)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "Placebo (N=958) % ZEPBOUND 5 mg (N=630) % ZEPBOUND 10 mg (N=948) % ZEPBOUND 15 mg (N=941) % Nausea 8 25 29 28 Diarrhea a 8 19 21 23 Vomiting 2 8 11 13 Constipation b 5 17 14 11 […] Injection Site Reactions d 2 6 8 8",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_oral_medicines",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Tirzepatide delays the emptying of the stomach and can change how medicines taken by mouth are absorbed. The delay is largest after the first dose and fades over time. After one dose of 5 mg, the peak of ethinyl estradiol from a contraceptive pill was 59% lower, and the total amount absorbed (AUC) 20% lower.",
+        "de": "Tirzepatid verzögert die Magenentleerung und kann die Aufnahme geschluckter Medikamente verändern. Nach der ersten Dosis ist die Verzögerung am größten, mit der Zeit lässt sie nach. Nach einer Dosis von 5 mg war der Höchstwert von Ethinylestradiol aus einer Verhütungspille um 59 % niedriger und die Gesamtmenge (AUC) um 20 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "ZEPBOUND delays gastric emptying and thereby has the potential to impact the absorption of concomitantly administered oral medications. […] The delay is largest after the first dose and this effect diminishes over time. […] Following administration of a combined oral contraceptive (0.035 mg ethinyl estradiol and 0.25 mg norgestimate) in the presence of a single dose of tirzepatide 5 mg, mean C max of ethinyl estradiol, norgestimate, and norelgestromin was reduced by 59%, 66%, and 55%, while mean AUC was reduced by 20%, 21%, and 23%, respectively.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "tirzepatide_warnings",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "US labels carry a boxed warning for thyroid C-cell tumors (barred with medullary thyroid cancer (MTC) or MEN 2) and warn of pancreas inflammation, gallbladder disease and inhaling stomach contents under anesthesia. For pill contraceptives, labels name switching or a barrier for 4 weeks after start and each dose step.",
+        "de": "US-Fachinformationen warnen vor Schilddrüsen-C-Zell-Tumoren (tabu bei medullärem Schilddrüsenkrebs (MTC) oder MEN 2) sowie Bauchspeicheldrüsenentzündung, Gallenleiden und Einatmen von Mageninhalt in Narkose. Bei Verhütungspillen nennen sie Wechsel oder Barriere für 4 Wochen nach Start und jeder Dosisstufe."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "WARNING: RISK OF THYROID C-CELL TUMORS […] ZEPBOUND is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) […] Acute Gallbladder Disease […] Acute Pancreatitis: Has been observed […] Pulmonary Aspiration During General Anesthesia or Deep Sedation […] Advise patients using oral hormonal contraceptives to switch to a non-oral contraceptive method, or add a barrier method of contraception for 4 weeks after initiation with ZEPBOUND and for 4 weeks after each dose escalation.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a meta-analysis of 13 randomized trials over 26 to 72 weeks, tirzepatide did not increase overall cancer risk (risk ratio 0.78).",
+            "de": "In einer Metaanalyse von 13 randomisierten Studien über 26 bis 72 Wochen erhöhte Tirzepatid das allgemeine Krebsrisiko nicht (Risikoverhältnis 0,78)."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "name": "Meta-analysis of 13 trials (13,761 participants)",
+              "pmid": "39814031",
+              "doi": "10.3803/EnM.2024.2164",
+              "quote": "Thirteen RCTs with 13,761 participants were analyzed. Over 26 to 72 weeks, the tirzepatide and pooled control groups had identical risks of any cancer (risk ratio, 0.78; 95% confidence interval, 0.53 to 1.16; P=0.22).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2026-12-31"
+            }
+          ]
         }
       ]
     }
