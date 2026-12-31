@@ -39,6 +39,7 @@ import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/views/supplies/new_counted_item_page.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
 import 'package:mona/ui/views/supplies/pharmacy_page.dart';
+import 'package:mona/ui/views/supplies/vial_drawing.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
@@ -434,6 +435,79 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('drawAmount')), findsNothing);
       expect(find.text('0.1 mL'), findsOneWidget);
+    });
+  });
+
+  testWidgets('only a vial is drawn as a vial', (tester) async {
+    await run(tester, () async {
+      await fillAll();
+      await add('A vial', '10', '5');
+    }, () async {
+      for (final item in supplies.medicationItems) {
+        await show(tester, VialPage(id: item.id));
+        expect(find.byType(VialDrawing),
+            item.name == 'A vial' ? findsOneWidget : findsNothing,
+            reason: item.name);
+      }
+    });
+  });
+
+  testWidgets('waste of a dose is dropped with another pen', (tester) async {
+    await run(tester, () async {
+      await add('Click pen', '15', '0.05', pen: PenKind.clicks);
+      await add('Volume pen', '15', '5', pen: PenKind.volume);
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .takeMedication(
+        takenDose: mg('2.4'),
+        takenDateTime: DateTime(2026, 6, 9, 8).toUtc(),
+        medicationItem: named('Click pen'),
+        schedule: injected,
+        wastedAmount: mg('2'),
+      );
+    }, () async {
+      await show(tester, EditIntakePage(intakes.takenIntakes.single));
+      expect(find.text('2 clicks'), findsOneWidget);
+      await tester.ensureVisible(find.text('Choose an item'));
+      await tester.tap(find.text('Choose an item'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Volume pen').last);
+      await tester.pumpAndSettle();
+      expect(find.text('2 mL'), findsNothing);
+      await tapKey(tester, 'editIntakeSave');
+      await flush(tester);
+      expect(named('Volume pen').remainingDose, mg('12.6'));
+      expect(named('Click pen').remainingDose, mg('15'));
+    });
+  });
+
+  testWidgets('units of a pen by volume become its mg', (tester) async {
+    await run(tester, () async {
+      await add('Volume pen', '15', '5', pen: PenKind.volume);
+    }, () async {
+      await show(tester, TakeMedicationPage(injected));
+      await tapKey(tester, 'enterCount');
+      await tester.enterText(find.byType(TextField).last, '20');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(textOf(tester, 'takenAmount'), '1');
+    });
+  });
+
+  testWidgets('numbers are not kept for what counts differently',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester,
+          const NewCountedItemPage(route: AdministrationRoute.injection));
+      await pickCompound(tester, 'Tirzepatide');
+      await type(tester, 'countedCount', '3');
+      await type(tester, 'countedAmount', '15');
+      await pick(tester, 'penKind', 'penKind_clicks');
+      expect(textOf(tester, 'countedCount'), isEmpty);
+      expect(textOf(tester, 'countedAmount'), isEmpty);
+      await type(tester, 'countedAmount', '15');
+      await pickCompound(tester, 'HCG');
+      expect(textOf(tester, 'countedAmount'), isEmpty);
     });
   });
 

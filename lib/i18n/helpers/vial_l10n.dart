@@ -58,7 +58,6 @@ extension FractionL10n on Rational {
     var digits = 2;
     while (digits < 9 &&
         !stored.isInteger &&
-        stored.round(scale: 9) != stored.round() &&
         stored.round(scale: digits).isInteger) {
       digits++;
     }

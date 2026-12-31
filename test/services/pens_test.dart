@@ -270,6 +270,20 @@ void main() {
     expect(contentsOf(clicks).volume.value, Rational.fromInt(260));
   });
 
+  test('the rest of the first pen is no whole number of clicks', () async {
+    final rest = await add('0.12', '0.05', pen: PenKind.clicks);
+    final full = await add('15', '0.05', pen: PenKind.clicks);
+    SplitDraw split(String dose) => SplitDraw(
+          mg(dose),
+          first: contentsOf(rest),
+          second: contentsOf(full),
+        );
+    expect(split('1.12').draw.doesNotFit, {VialProblem.notWhole});
+    await diary.take(rest.id, 1, '0.02');
+    expect(split('1.1').draw.doesNotFit, isEmpty);
+    expect(split('1.12').draw.doesNotFit, {VialProblem.notWhole});
+  });
+
   test('a dose keeps its clicks after its pen was deleted', () async {
     final pen = await add('15', '0.05', pen: PenKind.clicks);
     final intake = await diary.take(pen.id, 1, '2.4');
@@ -363,6 +377,15 @@ void main() {
     expect(diary.supplies.stageOf(reserve), VialStage.reserve);
   });
 
+  test('clicks planned as pieces are not said twice', () async {
+    final pen =
+        await add('300', '1', pen: PenKind.clicks, molecule: _onlyClicks);
+    final schedule = scheduleOf(AdministrationRoute.injection)
+        .copyWith(molecule: _onlyClicks);
+    expect(diary.manager.suggestMedicationItem(schedule: schedule)!.id, pen.id);
+    expect(diary.manager.drawOf(schedule, mg('5')), isNull);
+  });
+
   test('one tap takes no broken number of sprays', () async {
     final sprayed = scheduleOf(AdministrationRoute.intranasal);
     await add('100', '1', route: AdministrationRoute.intranasal);
@@ -398,6 +421,7 @@ void main() {
 
   test('a count close to a whole one is not shown as whole', () {
     String shown(String count) => count.toFraction.localizedIn(Measure.clicks);
+    expect(shown('1'), '1 click');
     expect(shown('48'), '48 clicks');
     expect(shown('48.2'), '48.2 clicks');
     expect(shown('48.001'), '48.001 clicks');
