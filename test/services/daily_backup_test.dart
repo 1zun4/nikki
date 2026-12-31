@@ -11,6 +11,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('net.ccbluex.nikki/backup_folder');
@@ -207,5 +208,22 @@ void main() {
     await daily.stop();
 
     expect(daily.isOn, isFalse);
+  });
+
+  test('notifies listeners after loading when already backed up today',
+      () async {
+    await chooseFolder(1);
+
+    await withClock(Clock.fixed(DateTime(2026, 1, 1, 20)), () async {
+      final daily = DailyBackup(BackupService(preferences));
+      var notified = false;
+      daily.addListener(() => notified = true);
+      expect(daily.isOn, isFalse);
+
+      await pumpEventQueue(times: 200);
+
+      expect(daily.isOn, isTrue);
+      expect(notified, isTrue);
+    });
   });
 }

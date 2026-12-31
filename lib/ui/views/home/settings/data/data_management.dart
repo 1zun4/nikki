@@ -18,14 +18,18 @@ import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class DataManagement extends StatefulWidget {
-  const DataManagement({super.key});
+  final bool? showDailyBackup;
+
+  const DataManagement({super.key, this.showDailyBackup});
 
   @override
   State<DataManagement> createState() => _DataManagementState();
 }
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class _DataManagementState extends State<DataManagement> {
   late final _backups = BackupService(context.read<PreferencesService>());
 
@@ -103,9 +107,7 @@ class _DataManagementState extends State<DataManagement> {
     final folder = daily.folderName;
     if (folder == null) return t.dailyBackupOff;
     final last = daily.last;
-    if (daily.hasFailed || last == null) {
-      return t.dailyBackupFailedHint(folder: folder);
-    }
+    if (daily.hasFailed || last == null) return t.dailyBackupFailed;
     return t.dailyBackupOn(
       folder: folder,
       date: DateFormat.yMMMd(context.intlLanguageTag).add_jm().format(last),
@@ -115,6 +117,7 @@ class _DataManagementState extends State<DataManagement> {
   @override
   Widget build(BuildContext context) {
     final daily = context.watch<DailyBackup>();
+    final showDailyBackup = widget.showDailyBackup ?? isAndroid;
 
     return M3ESegmentedColumn(
       padding: EdgeInsets.zero,
@@ -140,7 +143,7 @@ class _DataManagementState extends State<DataManagement> {
           trailing: const Icon(Symbols.settings_backup_restore_rounded),
           onTap: _restore,
         ),
-        if (isAndroid)
+        if (showDailyBackup)
           SwitchTile(
             key: const ValueKey('dailyBackupSwitch'),
             title: t.dailyBackup,
@@ -148,6 +151,19 @@ class _DataManagementState extends State<DataManagement> {
             value: daily.isOn,
             onChanged: (isOn) =>
                 isOn ? showBackupFolderDialog(context) : daily.stop(),
+          ),
+        if (showDailyBackup &&
+            daily.isOn &&
+            (daily.hasFailed || daily.last == null))
+          TappableListTile(
+            key: const ValueKey('dailyBackupRetryTile'),
+            leading: Icon(
+              Symbols.error_rounded,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            title: t.dailyBackupChooseFolder,
+            subtitle: t.dailyBackupFailedHint(folder: daily.folderName ?? ''),
+            onTap: () => showBackupFolderDialog(context),
           ),
       ],
     );

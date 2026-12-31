@@ -11,6 +11,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'mona_backups.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 void main() {
   tzdata.initializeTimeZones();
 
@@ -131,6 +132,7 @@ void main() {
   test('names everything it does not know', () async {
     final backup = monaBackup(26);
     backup['photos'] = ['front.jpg'];
+    backup['preferences'] = {'theme': 'dark'};
     (backup['metadata'] as Map)['device'] = 'Pixel';
     (backup['data'] as Map)
       ..['cycles'] = [
@@ -144,6 +146,7 @@ void main() {
 
     expect((await read(asFile(backup)))!.unknownParts, {
       'photos': 1,
+      'preferences': 1,
       'metadata.device': 1,
       'cycles': 2,
       'empty': 0,

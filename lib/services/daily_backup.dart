@@ -5,6 +5,7 @@ import 'package:mona/services/backup_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
   static const _channel = MethodChannel('net.ccbluex.nikki/backup_folder');
 
@@ -66,9 +67,13 @@ class DailyBackup extends ChangeNotifier with WidgetsBindingObserver {
       _running = _running.then((_) => _backUpUnlessDoneToday());
 
   Future<void> _backUpUnlessDoneToday() async {
+    final loaded = _prefs == null;
     final prefs = _prefs ??= await SharedPreferences.getInstance();
     final folder = prefs.getString(_folderKey);
-    if (folder == null || DateUtils.isSameDay(last, clock.now())) return;
+    if (folder == null || DateUtils.isSameDay(last, clock.now())) {
+      if (loaded && folder != null) notifyListeners();
+      return;
+    }
     try {
       final file = await _channel.invokeMethod<String>('write', {
         'folder': folder,

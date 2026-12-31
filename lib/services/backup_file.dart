@@ -18,6 +18,7 @@ const _knownMetadata = {
 };
 
 /// @agent claude-opus-5-6
+/// @agent gemini-4-neon
 class BackupFile {
   final Map<String, Object?> _content;
   final Map<String, Object?> _metadata;
@@ -108,7 +109,9 @@ class BackupFile {
       ..clear()
       ..addAll({
         for (final part in _content.keys)
-          if (!_knownParts.contains(part)) part: 1,
+          if (!_knownParts.contains(part) ||
+              (!isNikkis && part == 'preferences'))
+            part: 1,
         for (final field in _metadata.keys)
           if (!_knownMetadata.contains(field)) 'metadata.$field': 1,
       });

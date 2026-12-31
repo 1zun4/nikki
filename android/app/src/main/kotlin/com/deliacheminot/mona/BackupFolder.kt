@@ -16,15 +16,18 @@ import io.flutter.plugin.common.PluginRegistry.ActivityResultListener
 import io.flutter.plugin.common.StandardMethodCodec
 import java.io.IOException
 
-/** @agent claude-opus-5-6 */
+/**
+ * @agent claude-opus-5-6
+ * @agent gemini-4-neon
+ */
 class BackupFolder : FlutterPlugin, ActivityAware, MethodCallHandler, ActivityResultListener {
     private lateinit var channel: MethodChannel
-    private lateinit var resolver: ContentResolver
+    private lateinit var content: ContentResolver
     private var activity: ActivityPluginBinding? = null
     private var picked: MethodChannel.Result? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        resolver = binding.applicationContext.contentResolver
+        content = binding.applicationContext.contentResolver
         channel = MethodChannel(
             binding.binaryMessenger,
             "net.ccbluex.nikki/backup_folder",
@@ -81,7 +84,7 @@ class BackupFolder : FlutterPlugin, ActivityAware, MethodCallHandler, ActivityRe
         picked = null
         try {
             result.success(data?.data?.takeIf { resultCode == Activity.RESULT_OK }?.let {
-                resolver.takePersistableUriPermission(it, READ_AND_WRITE)
+                content.takePersistableUriPermission(it, READ_AND_WRITE)
                 mapOf("uri" to it.toString(), "name" to name(it))
             })
         } catch (e: Exception) {
@@ -94,15 +97,15 @@ class BackupFolder : FlutterPlugin, ActivityAware, MethodCallHandler, ActivityRe
         DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder))
 
     private fun name(folder: Uri): String =
-        resolver.query(document(folder), arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null)
+        content.query(document(folder), arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null)
             ?.use { if (it.moveToFirst()) it.getString(0) else null }
             ?: folder.lastPathSegment.orEmpty()
 
     private fun write(folder: Uri, name: String, content: String): String {
-        val file = DocumentsContract.createDocument(resolver, document(folder), "application/json", name)
+        val file = DocumentsContract.createDocument(this.content, document(folder), "application/json", name)
             ?: throw IOException("$name was not created")
         try {
-            (resolver.openOutputStream(file) ?: throw IOException("$name was not opened"))
+            (this.content.openOutputStream(file) ?: throw IOException("$name was not opened"))
                 .use { it.write(content.toByteArray()) }
         } catch (e: Exception) {
             delete(file)
@@ -112,10 +115,10 @@ class BackupFolder : FlutterPlugin, ActivityAware, MethodCallHandler, ActivityRe
     }
 
     private fun delete(file: Uri): Boolean =
-        runCatching { DocumentsContract.deleteDocument(resolver, file) }.getOrDefault(false)
+        runCatching { DocumentsContract.deleteDocument(content, file) }.getOrDefault(false)
 
     private fun release(folder: Uri): Boolean =
-        runCatching { resolver.releasePersistableUriPermission(folder, READ_AND_WRITE) }.isSuccess
+        runCatching { content.releasePersistableUriPermission(folder, READ_AND_WRITE) }.isSuccess
 
     private companion object {
         const val PICK = 7301
