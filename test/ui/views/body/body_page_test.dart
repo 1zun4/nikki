@@ -320,6 +320,25 @@ void main() {
     tester.view.reset();
   });
 
+  testWidgets('the add button never covers the end of the page',
+      (tester) async {
+    tester.view.physicalSize = const Size(412, 500);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await resetDb(tester);
+    await tester.runAsync(() => measurements.addAll(fullDiary()));
+    await tester.pumpWidget(wrap(const Scaffold(body: BodyPage())));
+    await settle(tester);
+
+    final scroll = find.byKey(const ValueKey('bodySectionScroll_0'));
+    await tester.drag(scroll, const Offset(0, -9000));
+    await settle(tester);
+    final content =
+        find.descendant(of: scroll, matching: find.byType(Column)).first;
+    expect(tester.getBottomLeft(content).dy.round(),
+        lessThanOrEqualTo(tester.getBottomLeft(scroll).dy - 88));
+  });
+
   testWidgets('Overview shows plain trend text, BMI facts, and chart semantics',
       (tester) async {
     tester.view.physicalSize = const Size(1080, 4200);

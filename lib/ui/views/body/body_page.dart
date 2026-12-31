@@ -119,7 +119,7 @@ class _BodyPageState extends State<BodyPage> {
                 key: ValueKey('bodySectionScroll_$section'),
                 physics:
                     hasLinkedApp ? const AlwaysScrollableScrollPhysics() : null,
-                padding: pagePadding,
+                padding: pagePadding.copyWith(bottom: 88),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
