@@ -105,20 +105,23 @@ class BodyRangeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return M3EToggleButtonGroup(
-      type: M3EButtonGroupType.connected,
-      size: M3EButtonSize.xs,
-      decoration: M3EToggleButtonDecoration.styleFrom(
-        haptic: M3EHapticFeedback.light,
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: M3EToggleButtonGroup(
+        type: M3EButtonGroupType.connected,
+        size: M3EButtonSize.xs,
+        decoration: M3EToggleButtonDecoration.styleFrom(
+          haptic: M3EHapticFeedback.light,
+        ),
+        selectedIndex: selected.index,
+        onSelectedIndexChanged: (index) {
+          if (index != null) onChanged(BodyChartRange.values[index]);
+        },
+        actions: [
+          for (final range in BodyChartRange.values)
+            M3EToggleButtonGroupAction(label: Text(range.label)),
+        ],
       ),
-      selectedIndex: selected.index,
-      onSelectedIndexChanged: (index) {
-        if (index != null) onChanged(BodyChartRange.values[index]);
-      },
-      actions: [
-        for (final range in BodyChartRange.values)
-          M3EToggleButtonGroupAction(label: Text(range.label)),
-      ],
     );
   }
 }

@@ -16,7 +16,11 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/repository.dart';
 import 'package:mona/ui/views/body/body_page.dart';
+import 'package:mona/ui/views/body/body_settings_page.dart';
 import 'package:mona/ui/views/body/composition_page.dart';
+import 'package:mona/ui/views/body/measurements_page.dart';
+import 'package:mona/ui/views/body/new_tape_page.dart';
+import 'package:mona/ui/views/body/new_weight_page.dart';
 import 'package:mona/ui/views/body/weight_chart_page.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
@@ -290,5 +294,102 @@ void main() {
     await settle(tester);
 
     expect(measurements.measurements, hasLength(4));
+  });
+
+  testWidgets('all body screens render cleanly at phone width without overflow',
+      (tester) async {
+    final env = await setupEnv(tester);
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1.0;
+
+    await tester.runAsync(() async {
+      final start = DateTime(2025, 9, 1, 8, 0);
+      final items = <Measurement>[];
+      for (var w = 0; w < 26; w++) {
+        final d = start.add(Duration(days: w * 7));
+        final wt = w < 10 ? 90.0 - w * 0.7 : 91.0 - (w - 10) * 0.6;
+        items.add(Measurement(
+          time: d,
+          kind: MeasurementKind.weight,
+          value: wt,
+          unit: 'kg',
+        ));
+        items.add(Measurement(
+          time: d,
+          kind: MeasurementKind.fatPct,
+          value: 25.0 - w * 0.1,
+          unit: '%',
+        ));
+        items.add(Measurement(
+          time: d,
+          kind: MeasurementKind.waterPct,
+          value: 53.0,
+          unit: '%',
+        ));
+      }
+      final td = DateTime(2026, 2, 1, 12, 0);
+      items.addAll([
+        Measurement(
+            time: td, kind: MeasurementKind.neck, value: 34, unit: 'cm'),
+        Measurement(
+            time: td, kind: MeasurementKind.waistNavel, value: 82, unit: 'cm'),
+        Measurement(
+            time: td,
+            kind: MeasurementKind.waistNarrowest,
+            value: 72,
+            unit: 'cm'),
+        Measurement(
+            time: td, kind: MeasurementKind.waistWho, value: 76, unit: 'cm'),
+        Measurement(
+            time: td, kind: MeasurementKind.hip, value: 98, unit: 'cm'),
+      ]);
+      await env.measurements.addAll(items);
+    });
+
+    for (final widget in const [
+      BodyPage(),
+      WeightChartPage(),
+      CompositionPage(),
+      NewWeightPage(),
+      NewTapePage(),
+      BodySettingsPage(),
+      MeasurementsPage(),
+    ]) {
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: env.prefs),
+            ChangeNotifierProvider.value(value: env.measurements),
+            ChangeNotifierProvider.value(value: env.facts),
+          ],
+          child: MaterialApp(
+            theme: ThemeData.light(useMaterial3: true),
+            darkTheme: ThemeData.dark(useMaterial3: true),
+            themeMode: ThemeMode.dark,
+            home: Scaffold(body: widget),
+          ),
+        ),
+      );
+      await settle(tester);
+      expect(tester.takeException(), isNull, reason: '$widget');
+    }
+
+    await tester.pumpWidget(
+      wrap(env.prefs, env.measurements, env.facts, const BodyPage()),
+    );
+    await settle(tester);
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byKey(const ValueKey('bodySectionToggle')),
+            matching: find.text(t.bodyProgress),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(t.bodyPhases), findsOneWidget);
+    expect(find.text(t.bodyMilestones), findsOneWidget);
+    expect(find.text(t.bodyCoverage), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

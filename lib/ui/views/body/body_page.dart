@@ -73,19 +73,22 @@ class _BodyPageState extends State<BodyPage> {
                   horizontal: borderPadding,
                   vertical: 8,
                 ),
-                child: M3EToggleButtonGroup(
-                  key: const ValueKey('bodySectionToggle'),
-                  type: M3EButtonGroupType.connected,
-                  size: M3EButtonSize.xs,
-                  selectedIndex: _sectionIndex,
-                  onSelectedIndexChanged: (index) {
-                    if (index != null) setState(() => _sectionIndex = index);
-                  },
-                  actions: [
-                    M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
-                    M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
-                    M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
-                  ],
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: M3EToggleButtonGroup(
+                    key: const ValueKey('bodySectionToggle'),
+                    type: M3EButtonGroupType.connected,
+                    size: M3EButtonSize.xs,
+                    selectedIndex: _sectionIndex,
+                    onSelectedIndexChanged: (index) {
+                      if (index != null) setState(() => _sectionIndex = index);
+                    },
+                    actions: [
+                      M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
+                      M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
+                      M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
+                    ],
+                  ),
                 ),
               ),
               Expanded(
@@ -676,8 +679,10 @@ class _GoalProgressCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              spacing: 12,
+              runSpacing: 4,
+              alignment: WrapAlignment.spaceBetween,
               children: [
                 Text(
                   t.bodyGoalStart(value: formatWeight(progress.startKg, unit)),
@@ -858,18 +863,22 @@ class _NavyCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            M3EToggleButtonGroup(
-              key: const ValueKey('navyFormulaToggle'),
-              type: M3EButtonGroupType.connected,
-              size: M3EButtonSize.xs,
-              selectedIndex: choice.index,
-              onSelectedIndexChanged: (i) {
-                if (i != null) onChoiceChanged(NavyFormulaChoice.values[i]);
-              },
-              actions: [
-                for (final c in NavyFormulaChoice.values)
-                  M3EToggleButtonGroupAction(label: Text(c.localizedName)),
-              ],
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: M3EToggleButtonGroup(
+                key: const ValueKey('navyFormulaToggle'),
+                type: M3EButtonGroupType.connected,
+                size: M3EButtonSize.xs,
+                selectedIndex: choice.index,
+                onSelectedIndexChanged: (i) {
+                  if (i != null) onChoiceChanged(NavyFormulaChoice.values[i]);
+                },
+                actions: [
+                  for (final c in NavyFormulaChoice.values)
+                    M3EToggleButtonGroupAction(label: Text(c.localizedName)),
+                ],
+              ),
             ),
             const SizedBox(height: 12),
             if (summary == null)
@@ -1333,17 +1342,26 @@ class _SingleMetricCard extends StatelessWidget {
                   child: Text(t.bodySingleMetric,
                       style: theme.textTheme.titleMedium),
                 ),
-                DropdownButton<_SingleMetric>(
-                  key: const ValueKey('singleMetricDropdown'),
-                  value: selected,
-                  underline: const SizedBox.shrink(),
-                  items: [
-                    for (final m in _SingleMetric.values)
-                      DropdownMenuItem(value: m, child: Text(_label(m))),
-                  ],
-                  onChanged: (m) {
-                    if (m != null) onChanged(m);
-                  },
+                Flexible(
+                  child: DropdownButton<_SingleMetric>(
+                    key: const ValueKey('singleMetricDropdown'),
+                    isExpanded: true,
+                    value: selected,
+                    underline: const SizedBox.shrink(),
+                    items: [
+                      for (final m in _SingleMetric.values)
+                        DropdownMenuItem(
+                          value: m,
+                          child: Text(
+                            _label(m),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+                    onChanged: (m) {
+                      if (m != null) onChanged(m);
+                    },
+                  ),
                 ),
               ],
             ),
