@@ -22,8 +22,10 @@ import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 
+import '../diary.dart';
 import '../fixtures.dart';
 @GenerateNiceMocks([
   MockSpec<MedicationIntakeProvider>(),
@@ -48,8 +50,10 @@ void main() {
   late MockPreferencesService mockPreferencesService;
   late MedicationIntakeManager manager;
 
-  setUp(() {
+  setUp(() async {
     mockMedicationIntakeProvider = MockMedicationIntakeProvider();
+    when(mockMedicationIntakeProvider.repository).thenReturn(
+        (await AppDatabase.getInstance().database).intakeRepository);
     mockSupplyItemProvider = MockSupplyItemProvider();
     mockPreferencesService = MockPreferencesService();
     when(mockPreferencesService.placementsList).thenReturn(const [

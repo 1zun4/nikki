@@ -23,9 +23,12 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/util/ids.dart';
+import 'package:sqflite/sqlite_api.dart';
 import '../data/model/medication_intake.dart';
 import '../data/providers/medication_intake_provider.dart';
 
@@ -86,10 +89,12 @@ class MedicationIntakeManager {
     Decimal? wastedAmount, // in mL
     List<Placement> placements = const [],
     InjectionType? injectionType,
+    Map<int, Decimal> otherVials = const {},
   }) async {
     if (!takenDateTime.isUtc) {
       throw ArgumentError('takenDateTime must be in UTC');
     }
+    _checkOtherVials(otherVials, medicationItem, takenDose);
 
     final timezone = await FlutterTimezone.getLocalTimezone();
     final tzName = timezone.identifier;
@@ -120,7 +125,22 @@ class MedicationIntakeManager {
       dosingBasis: schedule.dosingBasis,
       injectionType: injectionType,
     );
+    final db = await _medicationIntakeProvider.repository.database;
+    final vials = {
+      if (medicationItem != null) medicationItem.id,
+      ...otherVials.keys
+    };
+    final settles = otherVials.isNotEmpty || await _haveLiquids(db, vials);
+    if (settles) await recordUnexplainedStock(db);
+
     await _medicationIntakeProvider.add(intake);
+
+    if (settles) {
+      await _writeIntakeSupplies(db, intake, otherVials);
+      await settleStock(db, {...vials, ...intake.consumableSupplyItemIds});
+      await _supplyItemProvider.fetchItems();
+      return intake;
+    }
 
     final itemManager = SupplyItemManager(_supplyItemProvider);
 
@@ -138,9 +158,79 @@ class MedicationIntakeManager {
         usedDose += medicationItem.getDose(wastedAmount);
       }
       await itemManager.useDose(medicationItem, usedDose);
+      await recordIntakeSupplies(db, vials);
     }
 
     return intake;
+  }
+
+  void _checkOtherVials(
+    Map<int, Decimal> otherVials,
+    MedicationSupplyItem? medicationItem,
+    Decimal takenDose,
+  ) {
+    if (otherVials.isEmpty) return;
+    final fromOthers = otherVials.values.reduce((a, b) => a + b);
+    if (medicationItem == null ||
+        otherVials.containsKey(medicationItem.id) ||
+        otherVials.values.any((amount) => amount <= Decimal.zero) ||
+        fromOthers > takenDose) {
+      throw ArgumentError.value(otherVials, 'otherVials');
+    }
+  }
+
+  Future<bool> _haveLiquids(Database db, Set<int> vialIds) async =>
+      vialIds.isNotEmpty &&
+      (await db.query(
+        'nikki_vials',
+        columns: ['id'],
+        where: 'id IN (${vialIds.join(',')}) AND (keepsStrengths = 1 '
+            'OR id IN (SELECT vialId FROM nikki_vial_liquids))',
+        limit: 1,
+      ))
+          .isNotEmpty;
+
+  Future<Map<int, IntakeSupply>> _intakeSupplies(
+          Database db, MedicationIntake intake) async =>
+      {
+        for (final row in await db.query(
+          'nikki_intake_supplies',
+          where: 'intakeId = ? AND supplyItemId IS NOT NULL',
+          whereArgs: [intake.id],
+        ))
+          row['supplyItemId'] as int: IntakeSupply.fromMap(row),
+      };
+
+  Future<void> _writeIntakeSupplies(
+    Database db,
+    MedicationIntake intake,
+    Map<int, Decimal> otherVials, {
+    Map<int, Decimal?> strengths = const {},
+  }) async {
+    final batch = db.batch()
+      ..delete('nikki_intake_supplies',
+          where: 'intakeId = ?', whereArgs: [intake.id]);
+    final fromOthers =
+        otherVials.values.fold(Decimal.zero, (sum, amount) => sum + amount);
+    for (final (supplyId, amount) in [
+      if (intake.medicationSupplyItemId case final id?)
+        (id, intake.takenDose - fromOthers),
+      for (final MapEntry(:key, :value) in otherVials.entries) (key, value),
+    ]) {
+      batch.insert(
+        'nikki_intake_supplies',
+        IntakeSupply(
+          id: supplyId == intake.medicationSupplyItemId
+              ? intake.id
+              : idFor('nikki_intake_supplies', '${intake.id}/$supplyId'),
+          intakeId: intake.id,
+          supplyItemId: supplyId,
+          amount: amount,
+          strength: strengths[supplyId],
+        ).toMap(),
+      );
+    }
+    await batch.commit(noResult: true);
   }
 
   static bool routeAllowsQuickTake(AdministrationRoute route) =>
@@ -303,16 +393,23 @@ class MedicationIntakeManager {
         MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(rows.first));
     if (!_matchesLogged(live, logged)) return false;
 
-    final affectedSupplies = <int>{
-      if (live.medicationSupplyItemId case final id?) id,
-      ...live.consumableSupplyItemIds,
-    };
-
-    await recordUnexplainedStock(db);
-    await _medicationIntakeProvider.deleteIntake(live);
-    await settleStock(db, affectedSupplies);
-    await _supplyItemProvider.fetchItems();
+    await _deleteAndSettle(db, live, await _intakeSupplies(db, live));
     return true;
+  }
+
+  Future<void> _deleteAndSettle(
+    Database db,
+    MedicationIntake intake,
+    Map<int, IntakeSupply> parts,
+  ) async {
+    await recordUnexplainedStock(db);
+    await _medicationIntakeProvider.deleteIntake(intake);
+    await settleStock(db, {
+      if (intake.medicationSupplyItemId case final id?) id,
+      ...parts.keys,
+      ...intake.consumableSupplyItemIds,
+    });
+    await _supplyItemProvider.fetchItems();
   }
 
   bool _matchesLogged(MedicationIntake live, MedicationIntake logged) =>
@@ -330,6 +427,16 @@ class MedicationIntakeManager {
       live.notes == logged.notes;
 
   Future<void> deleteIntake(MedicationIntake intake) async {
+    final db = await _medicationIntakeProvider.repository.database;
+    final parts = await _intakeSupplies(db, intake);
+    if (parts.length > 1 ||
+        await _haveLiquids(db, {
+          if (intake.medicationSupplyItemId case final id?) id,
+          ...parts.keys,
+        })) {
+      return _deleteAndSettle(db, intake, parts);
+    }
+
     await _medicationIntakeProvider.deleteIntake(intake);
 
     final itemManager = SupplyItemManager(_supplyItemProvider);
@@ -364,9 +471,54 @@ class MedicationIntakeManager {
     String? notes,
     List<Placement> placements = const [],
     InjectionType? injectionType,
+    Map<int, Decimal>? otherVials,
   }) async {
     if (!takenDateTime.isUtc) {
       throw ArgumentError('takenDateTime must be in UTC');
+    }
+
+    final db = await _medicationIntakeProvider.repository.database;
+    final parts = await _intakeSupplies(db, intake);
+    final others = otherVials ??
+        {
+          if (medicationItem != null)
+            for (final MapEntry(key: id, value: part) in parts.entries)
+              if (!part.isMain && id != medicationItem.id) id: part.amount,
+        };
+    _checkOtherVials(others, medicationItem, takenDose);
+    final edited = intake.copyWith(
+      takenDateTime: takenDateTime,
+      takenTimeZone: takenTimeZone,
+      takenDose: takenDose,
+      wastedAmount: wastedAmount,
+      deadSpace: deadSpace,
+      medicationSupplyItemId: medicationItem?.id,
+      consumableSupplyItemIds: consumableItems.map((item) => item.id).toList(),
+      notes: notes,
+      placements: placements,
+      injectionType: injectionType,
+    );
+    final vials = {
+      if (intake.medicationSupplyItemId case final id?) id,
+      if (medicationItem != null) medicationItem.id,
+      ...parts.keys,
+      ...others.keys,
+    };
+    final strengths = await _keptStrengths(db, intake, takenDateTime, parts);
+
+    if (parts.length > 1 ||
+        others.isNotEmpty ||
+        await _haveLiquids(db, vials)) {
+      await recordUnexplainedStock(db);
+      await _medicationIntakeProvider.updateIntake(edited);
+      await _writeIntakeSupplies(db, edited, others, strengths: strengths);
+      await settleStock(db, {
+        ...vials,
+        ...intake.consumableSupplyItemIds,
+        ...edited.consumableSupplyItemIds,
+      });
+      await _supplyItemProvider.fetchItems();
+      return;
     }
 
     final itemManager = SupplyItemManager(_supplyItemProvider);
@@ -418,18 +570,34 @@ class MedicationIntakeManager {
       newUsedDose,
     );
 
-    await _medicationIntakeProvider.updateIntake(intake.copyWith(
-      takenDateTime: takenDateTime,
-      takenTimeZone: takenTimeZone,
-      takenDose: takenDose,
-      wastedAmount: wastedAmount,
-      deadSpace: deadSpace,
-      medicationSupplyItemId: medicationItem?.id,
-      consumableSupplyItemIds: consumableItems.map((item) => item.id).toList(),
-      notes: notes,
-      placements: placements,
-      injectionType: injectionType,
-    ));
+    await _medicationIntakeProvider.updateIntake(edited);
+    if (!strengths.containsKey(medicationItem?.id)) {
+      await db.delete('nikki_intake_supplies',
+          where: 'intakeId = ?', whereArgs: [intake.id]);
+    }
+    await recordIntakeSupplies(db, vials);
+  }
+
+  Future<Map<int, Decimal?>> _keptStrengths(
+    Database db,
+    MedicationIntake intake,
+    DateTime takenDateTime,
+    Map<int, IntakeSupply> parts,
+  ) async {
+    final before = intake.takenDateTime;
+    if (parts.isEmpty || before == null) return const {};
+    final histories = before.isAtSameMomentAs(takenDateTime)
+        ? const <int, VialHistory>{}
+        : await readVialHistories(db, parts.keys.toSet());
+    return {
+      for (final MapEntry(key: id, value: part) in parts.entries)
+        if (switch (histories[id]) {
+          final history? =>
+            history.at(before).strength == history.at(takenDateTime).strength,
+          null => true,
+        })
+          id: part.strength,
+    };
   }
 
   List<Placement> getOrderedPlacements({required int scheduleId}) {
