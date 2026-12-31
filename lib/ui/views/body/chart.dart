@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:collection/collection.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -192,6 +193,7 @@ class BodyLineChart extends StatelessWidget {
   final String locale;
   final String semanticsLabel;
   final bool clampMinZero;
+  final int? longestGapDays;
 
   const BodyLineChart({
     super.key,
@@ -202,7 +204,16 @@ class BodyLineChart extends StatelessWidget {
     required this.locale,
     required this.semanticsLabel,
     this.clampMinZero = false,
+    this.longestGapDays,
   });
+
+  List<List<FlSpot>> _withoutGaps(List<FlSpot> spots) {
+    final longest = longestGapDays;
+    if (longest == null) return [spots];
+    return [
+      ...spots.splitBetween((before, after) => after.x - before.x > longest),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -252,7 +263,7 @@ class BodyLineChart extends StatelessWidget {
             maxX: maxX,
             minY: minY,
             maxY: maxY,
-            clipData: const FlClipData.all(),
+            clipData: const FlClipData.none(),
             gridData: FlGridData(
               show: true,
               drawVerticalLine: false,
@@ -377,14 +388,24 @@ class BodyLineChart extends StatelessWidget {
         ),
       );
     }
+    final parts = _withoutGaps(s.spots);
+    final alone = {
+      for (final part in parts)
+        if (part.length == 1) part.single,
+    };
     return LineChartBarData(
-      spots: s.spots,
+      spots: [
+        for (final (index, part) in parts.indexed) ...[
+          if (index > 0) FlSpot.nullSpot,
+          ...part,
+        ],
+      ],
       isCurved: s.spots.length > 2,
       preventCurveOverShooting: true,
       color: s.color,
       barWidth: s.style == ChartLineStyle.dotted ? 2.2 : 2.5,
       dashArray: _dashFor(s.style),
-      dotData: FlDotData(show: s.spots.length <= 1),
+      dotData: FlDotData(checkToShowDot: (spot, _) => alone.contains(spot)),
       belowBarData: BarAreaData(
         show: s.fillArea,
         color: s.color.withValues(alpha: 0.14),
@@ -571,6 +592,7 @@ class DatedChart extends StatelessWidget {
             series: series,
             origin: origin,
             locale: locale,
+            longestGapDays: 7,
             semanticsLabel: [
               for (final s in series)
                 if (s.spots.isNotEmpty)
