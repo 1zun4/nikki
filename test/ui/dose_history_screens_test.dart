@@ -3,15 +3,18 @@ import 'dart:io';
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
@@ -28,11 +31,14 @@ import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/material_ui_theme.dart';
+import 'package:mona/ui/extensions/dose_state_look.dart';
 import 'package:mona/ui/views/home/dose_calendar_page.dart';
 import 'package:mona/ui/views/home/home_page.dart';
 import 'package:mona/ui/views/home/overdue_doses_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/views/intakes/edit_intake_page.dart';
+import 'package:mona/ui/widgets/adherence_card.dart';
 import 'package:mona/ui/widgets/dose_tile.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -149,6 +155,32 @@ void main() {
     await tester.enterText(find.byKey(ValueKey(key)), text);
     await tester.pumpAndSettle();
   }
+
+  void at412(WidgetTester tester) {
+    tester.view.physicalSize = const Size(412, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+  }
+
+  MedicationIntake intake({
+    required int id,
+    required int scheduleId,
+    required Date? date,
+    Date? takenOn,
+  }) =>
+      MedicationIntake(
+        id: id,
+        scheduleId: scheduleId,
+        scheduledDate: date,
+        scheduledTime: date == null ? null : _eight,
+        takenDateTime:
+            (takenOn ?? date ?? _june(3)).toDateTimeAt(_eight).toUtc(),
+        takenTimeZone: 'Europe/Paris',
+        takenDose: mg('100'),
+        molecule: _vitamin,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+      );
 
   Future<void> atNoon(Future<void> Function() body) =>
       withClock(Clock.fixed(now), body);
@@ -431,7 +463,9 @@ void main() {
       tester.view.physicalSize = const Size(320, 720);
       await tester.pumpWidget(wrap(const DoseCalendarPage(), textScale: 2));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Liste').last);
+      await tester.ensureVisible(find.text('Liste').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Liste').hitTestable().first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
@@ -442,14 +476,8 @@ void main() {
   });
 
   group('answers and days', () {
-    Future<void> at412(WidgetTester tester) async {
-      tester.view.physicalSize = const Size(412, 1600);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-    }
-
     testWidgets('a day can be opened with TalkBack', (tester) async {
-      await at412(tester);
+      at412(tester);
       final handle = tester.ensureSemantics();
       await atNoon(() async {
         await store(tester, [schedule()]);
@@ -471,7 +499,7 @@ void main() {
 
     testWidgets('an overdue dose opened from Home names its day',
         (tester) async {
-      await at412(tester);
+      at412(tester);
       await atNoon(() async {
         await store(tester, [schedule()]);
         await tester.pumpWidget(wrap(const HomePage()));
@@ -486,7 +514,7 @@ void main() {
     });
 
     testWidgets('a planned dose of a later day names its day', (tester) async {
-      await at412(tester);
+      at412(tester);
       await atNoon(() async {
         await store(tester, [schedule()]);
         await tester.pumpWidget(wrap(DoseCalendarPage(date: _june(10))));
@@ -502,7 +530,7 @@ void main() {
 
     for (final key in ['overdueMissed', 'overdueTaken']) {
       testWidgets('two quick taps answer one dose: $key', (tester) async {
-        await at412(tester);
+        at412(tester);
         await atNoon(() async {
           await store(tester, [
             schedule(startDate: Date(year: 2026, month: 5, day: 30)),
@@ -531,7 +559,7 @@ void main() {
     }
 
     testWidgets('skipping an overdue dose can be undone', (tester) async {
-      await at412(tester);
+      at412(tester);
       await atNoon(() async {
         await store(tester, [schedule()]);
         await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
@@ -541,6 +569,281 @@ void main() {
         await flushDb(tester);
         expect(find.text('Undo'), findsOneWidget);
       });
+    });
+  });
+
+  testWidgets('each state has a shape of its own', (tester) async {
+    expect(DoseState.values.map((it) => it.icon).toSet(),
+        hasLength(DoseState.values.length));
+    expect(DoseState.missed.icon, Symbols.close_rounded);
+  });
+
+  testWidgets('a day of the week shows what was missed before what was taken',
+      (tester) async {
+    await atNoon(() async {
+      await store(tester, [schedule(), schedule(id: 2, name: 'Evening C')]);
+      await tester.runAsync(() async {
+        await states.skip(SkippedDose(
+          scheduleId: 1,
+          date: _june(2),
+          time: _eight,
+          state: DoseState.missed,
+        ));
+        await intakes.add(intake(id: 7, scheduleId: 2, date: _june(2)));
+      });
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await flushDb(tester);
+      final day = find.byKey(const ValueKey('week_2'));
+      expect(
+        tester
+            .widget<DoseStateAvatar>(find.descendant(
+                of: day, matching: find.byType(DoseStateAvatar)))
+            .state,
+        DoseState.missed,
+      );
+      expect(
+          find.descendant(of: day, matching: find.text('1/2')), findsOneWidget);
+    });
+  });
+
+  testWidgets('a filter changes the list, not the adherence', (tester) async {
+    at412(tester);
+    await atNoon(() async {
+      await store(tester, [schedule()]);
+      await tester.runAsync(() async {
+        await intakes.add(intake(id: 7, scheduleId: 1, date: _june(1)));
+        await states
+            .skip(SkippedDose(scheduleId: 1, date: _june(2), time: _eight));
+      });
+      await tester.pumpWidget(wrap(const DoseCalendarPage()));
+      await tester.pumpAndSettle();
+      expect(find.text('50 %'), findsOneWidget);
+      await tapKey(tester, 'calendarState_taken');
+      expect(find.text('50 %'), findsOneWidget);
+      expect(find.text('Taken: 1\nSkipped: 1\nMissed: 0'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the list goes back from today, then ahead', (tester) async {
+    tester.view.physicalSize = const Size(412, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await atNoon(() async {
+      await store(tester, [schedule()]);
+      await tester.pumpWidget(wrap(const DoseCalendarPage()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('List').hitTestable());
+      await tester.pumpAndSettle();
+      double top(String day) => tester.getTopLeft(find.text(day)).dy;
+      final tops = [
+        for (final day in [
+          'Wed, Jun 3',
+          'Tue, Jun 2',
+          'Mon, Jun 1',
+          'Thu, Jun 4',
+          'Fri, Jun 5',
+          'Tue, Jun 30',
+        ])
+          top(day),
+      ];
+      expect(tops, [...tops]..sort());
+    });
+  });
+
+  testWidgets('Home shows three overdue doses and counts the rest',
+      (tester) async {
+    at412(tester);
+    await atNoon(() async {
+      await store(tester, [
+        schedule(startDate: Date(year: 2026, month: 5, day: 30)),
+      ]);
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await flushDb(tester);
+      expect(find.textContaining(RegExp(r'^8:00 AM - ')), findsNWidgets(3));
+      expect(find.text('Go through 4 doses'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a second skip starts with the old reason, undo brings it back',
+      (tester) async {
+    await atNoon(() async {
+      await store(tester, [schedule(startDate: _june(3))]);
+      await tester.runAsync(() => states.skip(SkippedDose(
+            scheduleId: 1,
+            date: _june(3),
+            time: _eight,
+            reason: 'Upset stomach',
+          )));
+      await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
+      await flushDb(tester);
+      await tester.tap(find.text('Skipped • Upset stomach'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'skipDose');
+      expect(find.widgetWithText(TextField, 'Upset stomach'), findsOneWidget);
+      await type(tester, 'skipReason', 'Travelling');
+      await tapKey(tester, 'confirmSkip');
+      await flushDb(tester);
+      expect(happened(), ['3 skipped: Travelling']);
+      await tester.tap(find.text('Undo'));
+      await flushDb(tester);
+      expect(happened(), ['3 skipped: Upset stomach']);
+    });
+  });
+
+  testWidgets('a missed dose can be undone', (tester) async {
+    at412(tester);
+    await atNoon(() async {
+      await store(tester, [schedule(startDate: _june(2))]);
+      await tester.pumpWidget(wrap(const OverdueDosesPage()));
+      await flushDb(tester);
+      await tapKey(tester, 'overdueMissed');
+      await flushDb(tester);
+      expect(happened(), ['2 missed', '3 open']);
+      await tester.tap(find.text('Undo'));
+      await flushDb(tester);
+      expect(happened(), ['2 open', '3 open']);
+    });
+  });
+
+  testWidgets('what was put off waits on Home, whatever the interval',
+      (tester) async {
+    await atNoon(() async {
+      await store(tester, [
+        schedule(
+          scheduling: const IntervalDaysSchedule(intervalDays: 14),
+          startDate: Date(year: 2026, month: 5, day: 22),
+        ),
+      ]);
+      await tester.pumpWidget(wrap(const OverdueDosesPage()));
+      await flushDb(tester);
+      await tapKey(tester, 'overdueLater');
+      expect(find.text('What you put off waits on Home.'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the page of a schedule shows what is left', (tester) async {
+    await atNoon(() async {
+      await store(tester, [schedule()]);
+      await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
+      await flushDb(tester);
+      expect(find.text('What is left'), findsNothing);
+      await tester.runAsync(() => supplies.add(MedicationSupplyItem(
+            id: 5,
+            name: 'Jar of C',
+            totalDose: mg('3000'),
+            dosePerUnit: mg('100'),
+            molecule: _vitamin,
+            administrationRoute: AdministrationRoute.oral,
+            dosingBasis: DosingBasis.mass,
+          )));
+      await flushDb(tester);
+      expect(find.text('What is left'), findsOneWidget);
+      expect(find.text('Jar of C'), findsOneWidget);
+    });
+  });
+
+  testWidgets('an extra dose can count later on its own page', (tester) async {
+    await atNoon(() async {
+      await store(tester, [schedule(startDate: _june(3))]);
+      final extra = intake(id: 7, scheduleId: 1, date: null);
+      await tester.runAsync(() async {
+        await intakes.add(extra);
+        await states.setExtraDose(extra.id, counts: false);
+      });
+      await tester.pumpWidget(wrap(EditIntakePage(extra)));
+      await flushDb(tester);
+      await tapKey(tester, 'extraDoseCounts');
+      await tapKey(tester, 'editIntakeSave');
+      await flushDb(tester);
+      expect(states.regimenOf(schedules.schedules.single).extraDoses,
+          {extra.id: true});
+    });
+  });
+
+  testWidgets('a schedule that is now as needed keeps its adherence',
+      (tester) async {
+    await atNoon(() async {
+      await store(tester, [
+        schedule(startDate: Date(year: 2026, month: 5)),
+        schedule(id: 2, scheduling: const AsNeededSchedule()),
+      ]);
+      await tester.runAsync(() async {
+        await states.skip(SkippedDose(
+          scheduleId: 1,
+          date: Date(year: 2026, month: 5, day: 20),
+          time: _eight,
+        ));
+        final before = schedules.getScheduleById(1)!;
+        await ScheduleManager(schedules, states).change(
+          states.regimenOf(before),
+          schedule: before.copyWith(scheduling: const AsNeededSchedule()),
+        );
+      });
+      await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
+      await flushDb(tester);
+      expect(find.byType(AdherenceCard), findsOneWidget);
+      expect(find.textContaining('Skipped: 1'), findsWidgets);
+      await tester.pumpWidget(wrap(const SchedulePage(
+        key: ValueKey(2),
+        scheduleId: 2,
+      )));
+      await flushDb(tester);
+      expect(find.byType(AdherenceCard), findsNothing);
+    });
+  });
+
+  testWidgets('a dose taken on another day says so once', (tester) async {
+    at412(tester);
+    await atNoon(() async {
+      await store(tester, [schedule(startDate: _june(2))]);
+      await tester.runAsync(() => intakes.add(intake(
+            id: 7,
+            scheduleId: 1,
+            date: _june(2),
+            takenOn: _june(3),
+          )));
+      await tester.pumpWidget(wrap(DoseCalendarPage(date: _june(2))));
+      await tester.pumpAndSettle();
+      expect(find.text('Taken on Wed, Jun 3 • 100 mg'), findsOneWidget);
+    });
+  });
+
+  testWidgets('month and list are easy to hit', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await atNoon(() async {
+      for (final width in [320.0, 412.0]) {
+        tester.view.physicalSize = Size(width, 900);
+        await tester.pumpWidget(wrap(const DoseCalendarPage()));
+        await tester.pumpAndSettle();
+        expect(
+          tester.getSize(find.byKey(const ValueKey('calendarMode'))).height,
+          greaterThanOrEqualTo(48),
+        );
+      }
+    });
+  });
+
+  testWidgets('date and time stand below each other where it is narrow',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await atNoon(() async {
+      await store(tester, [schedule()]);
+      for (final (width, textScale, isNarrow) in [
+        (320.0, 1.0, true),
+        (412.0, 1.0, false),
+        (412.0, 2.0, true),
+      ]) {
+        tester.view.physicalSize = Size(width, 2000);
+        await tester
+            .pumpWidget(wrap(const OverdueDosesPage(), textScale: textScale));
+        await tester.pumpAndSettle();
+        final date = tester.getRect(find.byType(TextField).first);
+        final time = tester.getRect(find.byType(TextField).last);
+        expect(time.top >= date.bottom, isNarrow, reason: '$width $textScale');
+        await tester.pumpWidget(const SizedBox());
+      }
     });
   });
 

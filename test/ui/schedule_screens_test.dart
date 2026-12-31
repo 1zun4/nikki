@@ -9,6 +9,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -185,6 +186,7 @@ void main() {
     Date? startDate,
     bool reminderOnly = false,
     AdministrationRoute route = AdministrationRoute.oral,
+    DoseUnit? unit,
   }) =>
       NewScheduleSchedulingPage(
         name: 'Testide',
@@ -193,6 +195,7 @@ void main() {
         administrationRoute: route,
         startDate: startDate ?? Date(year: 2026, month: 6, day: 1),
         dosingBasis: DosingBasis.mass,
+        displayUnit: unit,
         reminderOnly: reminderOnly,
       );
 
@@ -735,6 +738,281 @@ void main() {
           .single
           .dose;
       expect('$own ${saved.molecule.massUnit}', isNot('0.5 IU'));
+    });
+  });
+
+  final everyType = <String, SchedulingStrategy>{
+    'daily': const DailySchedule(
+      intakeTimes: [TimeOfDay(hour: 8, minute: 0)],
+      notify: false,
+    ),
+    'every three days': const IntervalDaysSchedule(
+      intervalDays: 3,
+      notificationTimes: [TimeOfDay(hour: 9, minute: 30)],
+    ),
+    'three days after the last dose': const DynamicIntervalSchedule(
+      intervalDays: 3,
+      notificationTimes: [TimeOfDay(hour: 9, minute: 30)],
+    ),
+    'weekly': const WeeklySchedule(
+      daysOfWeek: [1, 4],
+      notificationTimes: [TimeOfDay(hour: 9, minute: 30)],
+    ),
+    'monthly': const MonthlySchedule(
+      dayOfMonth: 21,
+      intervalMonths: 2,
+      notificationTimes: [TimeOfDay(hour: 9, minute: 30)],
+    ),
+    'cycle': CycleSchedule(
+      daysOn: 5,
+      daysOff: 2,
+      doses: [at(8, 0, '0.5'), at(20)],
+      notify: false,
+    ),
+    'blocks': BlocksSchedule(blocks: [
+      on([1, 4], [at(8)]),
+      on([6], [at(8, 0, '3'), at(20)]),
+    ]),
+    'titration': titration(3),
+    'washout': WashoutSchedule(
+      weeksOn: 8,
+      weeksOff: 4,
+      scheduling: titration(2),
+    ),
+    'as needed': const AsNeededSchedule(),
+  };
+
+  for (final MapEntry(key: name, value: scheduling) in everyType.entries) {
+    testWidgets('both forms save $name as it was', (tester) async {
+      final before = schedule(scheduling, route: AdministrationRoute.injection);
+      await store(
+        tester,
+        before,
+        ScheduleState(
+          scheduleId: 1,
+          mealTiming: MealTiming.withMeal,
+          endDate: Date(year: 2027, month: 12, day: 31),
+          draw: '12.5 units',
+        ),
+      );
+      Future<List<List<Map<String, Object?>>>> rows() async =>
+          (await tester.runAsync(() async => [
+                for (final table in [
+                  'medication_schedules',
+                  'nikki_schedule_states',
+                  'nikki_schedule_changes',
+                ])
+                  await db.query(table),
+              ]))!;
+
+      final stored = await rows();
+      expect(stored.map((it) => it.length), [1, 1, 0]);
+      await withClock(Clock.fixed(now), () async {
+        for (final (page, save) in [
+          (EditScheduleMainInfoPage(schedule: before), 'editScheduleSave'),
+          (EditScheduleSchedulingPage(schedule: before), 'editSchedulingSave'),
+        ]) {
+          await tester.pumpWidget(wrap(page));
+          await tester.pumpAndSettle();
+          await tapKey(tester, save);
+          await flushDb(tester);
+          await tester.pumpWidget(const SizedBox());
+          expect(await rows(), stored, reason: save);
+        }
+      });
+    });
+  }
+
+  testWidgets('a schedule brought back is paused', (tester) async {
+    await store(tester, schedule(everyType['daily']!));
+    await withClock(Clock.fixed(now), () async {
+      await tester.pumpWidget(wrap(const SchedulePage(scheduleId: 1)));
+      await tester.pumpAndSettle();
+      for (final (action, status) in [
+        ('end', RegimenStatus.ended),
+        ('bringBack', RegimenStatus.paused),
+        ('resume', RegimenStatus.active),
+      ]) {
+        await tapKey(tester, 'regimen_$action');
+        await tapKey(tester, 'confirmChange');
+        await flushDb(tester);
+        expect(states.regimenOf(schedules.schedules.single).status, status);
+      }
+    });
+  });
+
+  testWidgets('no notifications reaches every step', (tester) async {
+    await withClock(Clock.fixed(now), () async {
+      await tester.pumpWidget(wrap(newPage()));
+      await pick(tester, 'scheduleTypeTitration');
+      await tapKey(tester, 'addStep');
+      await addTime(tester, 'addNotificationTile');
+      await tapKey(tester, 'stepSave');
+      final notify = find.text('Enable notifications');
+      await tester.ensureVisible(notify);
+      await tester.pumpAndSettle();
+      await tester.tap(notify);
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'newScheduleSave');
+      await flushDb(tester);
+    });
+    final step = (await stored(tester) as TitrationSchedule).steps.single;
+    expect((step.scheduling as DailySchedule).notify, isFalse);
+  });
+
+  testWidgets('an edited block stays one block', (tester) async {
+    final blocks = schedule(everyType['blocks']!);
+    await store(tester, blocks);
+    await withClock(Clock.fixed(now), () async {
+      await tester
+          .pumpWidget(wrap(EditScheduleSchedulingPage(schedule: blocks)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Symbols.date_range_rounded).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Fri'));
+      await tapKey(tester, 'blockSave');
+      await tapKey(tester, 'editSchedulingSave');
+      await flushDb(tester);
+    });
+    expect(
+      (await stored(tester) as BlocksSchedule)
+          .blocks
+          .map((it) => it.daysOfWeek),
+      [
+        [1, 4, 5],
+        [6],
+      ],
+    );
+  });
+
+  testWidgets('an own amount is typed in the unit of the form', (tester) async {
+    await withClock(Clock.fixed(now), () async {
+      await tester.pumpWidget(wrap(newPage(unit: DoseUnit.ug)));
+      await pick(tester, 'scheduleTypeCycle');
+      await type(tester, 'cycleDaysOn', '5');
+      await type(tester, 'cycleDaysOff', '2');
+      await addTime(tester);
+      await tester.ensureVisible(find.byIcon(peptideIcon));
+      await tester.tap(find.byIcon(peptideIcon));
+      await tester.pumpAndSettle();
+      await type(tester, 'doseAmount', '500');
+      await tapKey(tester, 'doseDialogOk');
+      expect(find.textContaining('500 µg'), findsWidgets);
+      await tapKey(tester, 'newScheduleSave');
+      await flushDb(tester);
+    });
+    expect(
+        (await stored(tester) as CycleSchedule).doses.single.dose, mg('0.5'));
+  });
+
+  testWidgets('counts out of range cannot be saved', (tester) async {
+    await withClock(Clock.fixed(now), () async {
+      await tester.pumpWidget(wrap(newPage()));
+      await pick(tester, 'scheduleTypeCycle');
+      await addTime(tester);
+      await tapKey(tester, 'breaksSwitch');
+      const valid = {
+        'cycleDaysOn': '365',
+        'cycleDaysOff': '365',
+        'weeksOn': '520',
+        'weeksOff': '520',
+      };
+      for (final MapEntry(:key, :value) in valid.entries) {
+        await type(tester, key, value);
+      }
+      expect(find.text('Coming doses'), findsOneWidget);
+      for (final MapEntry(:key, :value) in valid.entries) {
+        for (final wrong in ['', '0', '${int.parse(value) + 1}']) {
+          await type(tester, key, wrong);
+          await tapKey(tester, 'newScheduleSave');
+          await flushDb(tester);
+          expect(await stored(tester), isNull, reason: '$key "$wrong"');
+        }
+        await type(tester, key, value);
+      }
+      await tapKey(tester, 'newScheduleSave');
+      await flushDb(tester);
+    });
+    expect(await stored(tester), isA<WashoutSchedule>());
+  });
+
+  testWidgets('a step needs a week in range and an amount', (tester) async {
+    await withClock(Clock.fixed(now), () async {
+      await tester.pumpWidget(wrap(newPage()));
+      await pick(tester, 'scheduleTypeTitration');
+      await tapKey(tester, 'addStep');
+      await addTime(tester, 'addNotificationTile');
+      for (final (week, amount) in [
+        ('', '2'),
+        ('0', '2'),
+        ('521', '2'),
+        ('1', ''),
+        ('1', '0'),
+      ]) {
+        await type(tester, 'stepWeek', week);
+        await type(tester, 'stepAmount', amount);
+        await tapKey(tester, 'stepSave');
+        expect(find.byKey(const ValueKey('stepSave')), findsOneWidget,
+            reason: '"$week" "$amount"');
+      }
+      await type(tester, 'stepWeek', '520');
+      await type(tester, 'stepAmount', '2');
+      await tapKey(tester, 'stepSave');
+      expect(find.text('From week 520 • 2 mg'), findsOneWidget);
+      expect(find.text('The first step starts in week 1.'), findsOneWidget);
+      await tapKey(tester, 'newScheduleSave');
+      await flushDb(tester);
+    });
+    expect(await stored(tester), isNull);
+  });
+
+  for (final (name, scheduling) in [
+    (
+      'daily times',
+      const DailySchedule(intakeTimes: [
+        TimeOfDay(hour: 8, minute: 0),
+        TimeOfDay(hour: 20, minute: 0),
+      ]) as SchedulingStrategy,
+    ),
+    (
+      'the times of a cycle',
+      CycleSchedule(daysOn: 5, daysOff: 2, doses: [at(8), at(20)]),
+    ),
+  ]) {
+    testWidgets('$name say when a time is already there', (tester) async {
+      final twice = schedule(scheduling);
+      await store(tester, twice,
+          const ScheduleState(scheduleId: 1, reminderOnly: true));
+      await withClock(Clock.fixed(now), () async {
+        await tester
+            .pumpWidget(wrap(EditScheduleSchedulingPage(schedule: twice)));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('8:00 PM').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('8:00 PM').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('AM'));
+        await tester.tap(find.text('OK'));
+        await tester.pumpAndSettle();
+        expect(find.text('This time is already in the list.'), findsOneWidget);
+      });
+    });
+  }
+
+  testWidgets('a deleted schedule leaves no blank page behind', (tester) async {
+    await store(tester, schedule(everyType['daily']!));
+    await withClock(Clock.fixed(now), () async {
+      await tester.pumpWidget(wrap(SchedulesPage()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Testide'));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'editSchedule');
+      await tapKey(tester, 'editScheduleDelete');
+      await tapKey(tester, 'confirmDeleteConfirmButton');
+      await flushDb(tester);
+      await tester.pumpAndSettle();
+      expect(schedules.schedules, isEmpty);
+      expect(find.text('Add a schedule to get started.'), findsOneWidget);
     });
   });
 
