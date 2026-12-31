@@ -414,6 +414,27 @@ void main() {
     });
   });
 
+  testWidgets('the dose of a deleted pen keeps its lost clicks',
+      (tester) async {
+    await run(tester, () async {
+      await add('Click pen', '15', '0.05', pen: PenKind.clicks);
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .takeMedication(
+        takenDose: mg('2.4'),
+        takenDateTime: DateTime(2026, 6, 9, 8).toUtc(),
+        medicationItem: named('Click pen'),
+        schedule: injected,
+        wastedAmount: mg('2'),
+      );
+      await supplies.deleteItem(named('Click pen'));
+      await intakes.fetchIntakes();
+    }, () async {
+      await show(tester, EditIntakePage(intakes.takenIntakes.single));
+      expect(find.text('2 clicks'), findsOneWidget);
+      expect(find.text('Add dead space'), findsNothing);
+    });
+  });
+
   testWidgets('a spray without its volume asks for it before liquid',
       (tester) async {
     await run(tester, () async {

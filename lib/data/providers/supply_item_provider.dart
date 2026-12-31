@@ -164,8 +164,12 @@ class SupplyItemProvider extends ChangeNotifier {
 
   List<IntakeSupply> deletedVialsOfDose(int intakeId) => [
         for (final part in _partsOfDeletedVials)
-          if (part.intakeId == intakeId) part,
+          if (part.intakeId == intakeId && !part.isMain) part,
       ];
+
+  Measure? measureOfDeletedVial(int intakeId) => _partsOfDeletedVials
+      .firstWhereOrNull((part) => part.isMain && part.intakeId == intakeId)
+      ?.measure;
 
   VialStage stageOf(MedicationSupplyItem item) {
     final stage = historyOf(item.id)?.vial?.stage ?? VialStage.inUse;

@@ -281,6 +281,8 @@ void main() {
         .single;
     final part = IntakeSupply.fromMap(row);
     expect(part.supplyItemId, isNull);
+    expect(diary.supplies.deletedVialsOfDose(intake.id), isEmpty);
+    expect(diary.supplies.measureOfDeletedVial(intake.id), Measure.clicks);
     expect((part.measure, part.volume), (Measure.clicks, Rational.fromInt(48)));
   });
 

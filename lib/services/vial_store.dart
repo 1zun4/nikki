@@ -55,7 +55,7 @@ class VialStore {
 
   Future<List<IntakeSupply>> partsOfDeletedVials() async => [
         for (final row in await _db.query('nikki_intake_supplies',
-            where: 'supplyItemId IS NULL AND id != intakeId'))
+            where: 'supplyItemId IS NULL'))
           IntakeSupply.fromMap(row),
       ];
 

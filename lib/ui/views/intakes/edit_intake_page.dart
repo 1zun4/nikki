@@ -96,10 +96,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
 
   Measure _measureIn(SupplyItemProvider supplies) =>
       _mainIn(supplies)?.measure ??
-      supplies
-          .deletedVialsOfDose(widget.intake.id)
-          .firstWhereOrNull((part) => part.isMain)
-          ?.measure ??
+      supplies.measureOfDeletedVial(widget.intake.id) ??
       Measure.milliliters;
 
   bool _hasSyringe(SupplyItemProvider supplies) =>
