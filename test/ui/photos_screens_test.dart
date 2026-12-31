@@ -502,6 +502,44 @@ void main() {
     });
   });
 
+  testWidgets('another tab is not hidden, and coming back hides first',
+      (tester) async {
+    await run(() async {
+      final tab = ValueNotifier(1);
+      addTearDown(tab.dispose);
+      await show(
+        tester,
+        ValueListenableBuilder(
+          valueListenable: tab,
+          builder: (_, index, __) => IndexedStack(
+            index: index,
+            children: const [Text('home'), EditPhotoPage()],
+          ),
+        ),
+      );
+      await tester.enterText(key('ownPose'), 'Left arm');
+      expect(windows.last['isPrivate'], isTrue);
+
+      tab.value = 0;
+      await flush(tester);
+      expect(windows.last['isPrivate'], isFalse);
+
+      final secured = Completer<void>();
+      messenger.setMockMethodCallHandler(window, (call) async {
+        windows.add(call.arguments as Map<Object?, Object?>);
+        await secured.future;
+        return null;
+      });
+      tab.value = 1;
+      await flush(tester);
+      expect(windows.last['isPrivate'], isTrue);
+      expect(find.text('Left arm'), findsNothing);
+      secured.complete();
+      await flush(tester);
+      expect(find.text('Left arm'), findsOneWidget);
+    });
+  });
+
   testWidgets('no photo is drawn before the window is private', (tester) async {
     await run(() async {
       await fill(tester);

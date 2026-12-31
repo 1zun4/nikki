@@ -16,40 +16,46 @@ class PrivateScreen extends StatefulWidget {
 /// @agent claude-opus-5-6
 class _PrivateScreenState extends State<PrivateScreen> {
   static const _channel = MethodChannel('net.ccbluex.nikki/private_window');
-  static int _open = 0;
+  static final _visible = <_PrivateScreenState>{};
 
   bool _isPrivate = false;
+  bool _wasPrivate = false;
   bool? _allowsScreenshots;
-
-  @override
-  void initState() {
-    super.initState();
-    _open++;
-  }
+  int _updates = 0;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final allowsScreenshots =
         context.watch<PreferencesService>().allowsPhotoScreenshots;
-    if (allowsScreenshots == _allowsScreenshots) return;
+    final isVisible = Visibility.of(context);
+    if (allowsScreenshots == _allowsScreenshots &&
+        isVisible == _visible.contains(this)) {
+      return;
+    }
     _allowsScreenshots = allowsScreenshots;
+    if (isVisible) {
+      if (_visible.add(this)) _isPrivate = false;
+    } else {
+      _visible.remove(this);
+    }
+    final update = ++_updates;
     _update().then((_) {
-      if (mounted && !_isPrivate) setState(() => _isPrivate = true);
+      if (!mounted || !isVisible || _isPrivate || update != _updates) return;
+      setState(() => _isPrivate = _wasPrivate = true);
     });
   }
 
   @override
   void dispose() {
-    _open--;
-    _update();
+    if (_visible.remove(this)) _update();
     super.dispose();
   }
 
   Future<void> _update() async {
     try {
       await _channel.invokeMethod<void>('update', {
-        'isPrivate': _open > 0,
+        'isPrivate': _visible.isNotEmpty,
         'allowsScreenshots': _allowsScreenshots,
       });
     } on MissingPluginException {
@@ -58,6 +64,11 @@ class _PrivateScreenState extends State<PrivateScreen> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      _isPrivate ? widget.child : const Scaffold();
+  Widget build(BuildContext context) => Stack(
+        fit: StackFit.expand,
+        children: [
+          if (_wasPrivate) Offstage(offstage: !_isPrivate, child: widget.child),
+          if (!_isPrivate) const Scaffold(),
+        ],
+      );
 }
