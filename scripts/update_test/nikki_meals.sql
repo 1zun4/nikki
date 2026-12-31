@@ -1,0 +1,2 @@
+INSERT INTO nikki_meals (id, day, time, daytime, food, name, producer, amount, unit, serving, servingQuantity, nutrients, source, key) VALUES (3001, '2026-10-12', '2026-10-12T08:10:00.000', 'breakfast', 'f3b1c2d4-0000-4000-8000-000000000001', 'Rolled oats', 'Example Mill', 60.0, 'g', 'gram', 60.0, '{"energy_kcal":222.0,"iron_mg":2.4}', 'yazio', '2026-10-12/a');
+INSERT INTO nikki_meals (id, day, daytime, name, nutrients, source, key) VALUES (3002, '2026-10-12', 'snack', 'Quick added', '{"energy_kcal":90.0}', 'yazio', '2026-10-12/b');

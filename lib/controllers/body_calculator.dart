@@ -76,7 +76,21 @@ Map<Date, double> computeWeightTrends(List<BodyDay> days) {
   return trends;
 }
 
+/// @agent claude-opus-5-6
+List<Measurement> _bestSourceOf(List<Measurement> day) {
+  final best = <(MeasurementKind, bool), int>{};
+  for (final m in day) {
+    best.update((m.kind, m.unit == '%'), (rank) => math.min(rank, m.sourceRank),
+        ifAbsent: () => m.sourceRank);
+  }
+  return [
+    for (final m in day)
+      if (m.sourceRank == best[(m.kind, m.unit == '%')]) m,
+  ];
+}
+
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 BodyReport buildBodyReport(
   List<Measurement> measurements, {
   double? heightCm,
@@ -88,13 +102,14 @@ BodyReport buildBodyReport(
     (a, b) => a.value.compareTo(b.value),
   );
   for (final m in measurements) {
+    if (!m.kind.isBody) continue;
     (byDay[m.calendarDay] ??= []).add(m);
   }
 
   final rawDays = <BodyDay>[];
   for (final entry in byDay.entries) {
     final date = entry.key;
-    final items = entry.value;
+    final items = _bestSourceOf(entry.value);
 
     final weights = <double>[];
     final fats = <double>[];

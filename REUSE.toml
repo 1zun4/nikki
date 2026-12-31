@@ -60,6 +60,18 @@ SPDX-FileCopyrightText = "2026 Izuna Seikatsu <izuna.seikatsu@ccbluex.net>"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
 [[annotations]]
+path = [
+  "lib/services/linked_apps/mi_fit.dart",
+  "lib/services/linked_apps/nutrients.dart",
+  "lib/services/linked_apps/yazio.dart",
+]
+SPDX-FileCopyrightText = [
+  "2024 Morph <morph@fm64.me>",
+  "2026 Izuna Seikatsu <izuna.seikatsu@ccbluex.net>",
+]
+SPDX-License-Identifier = "AGPL-3.0-only AND MIT"
+
+[[annotations]]
 path = ["README.md", "PRIVACY.md"]
 SPDX-FileCopyrightText = [
   "2026 Délia Cheminot <delia@cheminot.net>",

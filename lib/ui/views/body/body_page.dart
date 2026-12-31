@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/body_calculator.dart';
+import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
+import 'package:mona/i18n/helpers/linked_app_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/body/linked_app_notice.dart';
 import 'package:mona/ui/views/body/overview.dart';
 import 'package:mona/ui/views/body/progress.dart';
 import 'package:mona/ui/views/body/tape.dart';
@@ -20,11 +23,30 @@ class BodyPage extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _BodyPageState extends State<BodyPage> {
   int _sectionIndex = 0;
 
+  Future<void> _sync() async {
+    final provider = context.read<LinkedAppProvider>();
+    await provider.syncAll();
+    final problem = [
+      for (final link in provider.links)
+        if (link.localizedProblem case final problem?) problem,
+    ].join('\n');
+    if (problem.isEmpty || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(problem)));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final (hasLinkedApp, hasProblem) = context.select(
+      (LinkedAppProvider p) => (
+        p.links.any((link) => link.isSignedIn),
+        p.links.any((link) => link.localizedProblem != null),
+      ),
+    );
     final (isLoading, measurements) = context.select(
       (MeasurementProvider p) => (p.isLoading, p.measurements),
     );
@@ -50,58 +72,77 @@ class _BodyPageState extends State<BodyPage> {
 
     return MainPageWrapper(
       isLoading: isLoading,
-      isEmpty: measurements.isEmpty,
+      isEmpty: measurements.isEmpty && !hasLinkedApp && !hasProblem,
       emptyMessage: t.bodyEmpty,
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: borderPadding,
-              vertical: 8,
-            ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: M3EToggleButtonGroup(
-                key: const ValueKey('bodySectionToggle'),
-                type: M3EButtonGroupType.connected,
-                size: M3EButtonSize.xs,
-                selectedIndex: _sectionIndex,
-                onSelectedIndexChanged: (index) {
-                  if (index != null) setState(() => _sectionIndex = index);
-                },
-                actions: [
-                  M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
-                  M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
-                  M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
-                ],
+          if (measurements.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: borderPadding,
+                vertical: 8,
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: M3EToggleButtonGroup(
+                  key: const ValueKey('bodySectionToggle'),
+                  type: M3EButtonGroupType.connected,
+                  size: M3EButtonSize.xs,
+                  selectedIndex: _sectionIndex,
+                  onSelectedIndexChanged: (index) {
+                    if (index != null) setState(() => _sectionIndex = index);
+                  },
+                  actions: [
+                    M3EToggleButtonGroupAction(label: Text(t.bodyOverview)),
+                    M3EToggleButtonGroupAction(label: Text(t.bodyTape)),
+                    M3EToggleButtonGroupAction(label: Text(t.bodyProgress)),
+                  ],
+                ),
               ),
             ),
-          ),
           Expanded(
-            child: SingleChildScrollView(
-              key: ValueKey('bodySectionScroll_$_sectionIndex'),
-              padding: pagePadding,
-              child: switch (_sectionIndex) {
-                0 => BodyOverviewSection(
-                    report: report,
-                    weightUnit: weightUnit,
-                    lengthUnit: lengthUnit,
-                    heightCm: heightCm,
-                    onOpenTape: () => setState(() => _sectionIndex = 1),
-                  ),
-                1 => BodyTapeSection(
-                    report: report,
-                    measurements: measurements,
-                    lengthUnit: lengthUnit,
-                    navyFormula: navy,
-                    onNavyFormulaChanged:
-                        context.read<PreferencesService>().setNavyFormula,
-                  ),
-                _ => BodyProgressSection(
-                    report: report,
-                    weightUnit: weightUnit,
-                  ),
-              },
+            child: RefreshIndicator(
+              notificationPredicate: (notification) =>
+                  hasLinkedApp && notification.depth == 0,
+              onRefresh: _sync,
+              child: SizedBox.expand(
+                  child: SingleChildScrollView(
+                key: ValueKey('bodySectionScroll_$_sectionIndex'),
+                physics:
+                    hasLinkedApp ? const AlwaysScrollableScrollPhysics() : null,
+                padding: pagePadding,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const LinkedAppNotice(),
+                    if (measurements.isEmpty)
+                      Text(t.bodyEmpty, textAlign: TextAlign.center)
+                    else
+                      switch (_sectionIndex) {
+                        0 => BodyOverviewSection(
+                            report: report,
+                            weightUnit: weightUnit,
+                            lengthUnit: lengthUnit,
+                            heightCm: heightCm,
+                            onOpenTape: () => setState(() => _sectionIndex = 1),
+                          ),
+                        1 => BodyTapeSection(
+                            report: report,
+                            measurements: measurements,
+                            lengthUnit: lengthUnit,
+                            navyFormula: navy,
+                            onNavyFormulaChanged: context
+                                .read<PreferencesService>()
+                                .setNavyFormula,
+                          ),
+                        _ => BodyProgressSection(
+                            report: report,
+                            weightUnit: weightUnit,
+                          ),
+                      },
+                  ],
+                ),
+              )),
             ),
           ),
         ],

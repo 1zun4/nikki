@@ -74,13 +74,15 @@ class Merge {
   final String _source;
   final Map<RowLink, MergeRow> _rows = {};
   final Map<int, Decimal> _unexplainedStock = {};
+  int alreadyFilled = 0;
 
   Merge._(this._db, this._source);
 
   Iterable<MergeRow> get rows => _rows.values;
 
   static Future<Merge> prepare(
-      Database db, String source, List<IncomingRow> incoming) async {
+      Database db, String source, List<IncomingRow> incoming,
+      {bool onlyMissingDays = false}) async {
     await recordUnexplainedStock(db);
     final merge = Merge._(db, source);
     final imported = {
@@ -91,6 +93,11 @@ class Merge {
       ))
         RowLink(row['tableName'] as String, row['key'] as String): row,
     };
+    if (onlyMissingDays) {
+      final missing = await _onMissingDays(db, incoming, imported);
+      merge.alreadyFilled = incoming.length - missing.length;
+      incoming = missing;
+    }
     final diary = {
       for (final table in {for (final row in incoming) row.table})
         table: (
@@ -500,6 +507,42 @@ class Merge {
 
   int _adjustmentId(int supplyItemId) => idFor(
       'nikki_supply_adjustments', '$_source/$selectedPerson/$supplyItemId');
+}
+
+/// @agent claude-opus-5-6
+Future<List<IncomingRow>> _onMissingDays(
+  Database db,
+  List<IncomingRow> incoming,
+  Map<RowLink, Map<String, Object?>> imported,
+) async {
+  final own = {for (final row in incoming) imported[row.link]?['rowId']};
+  const dayColumns = {
+    'nikki_measurements': 'substr(time, 1, 10)',
+    'nikki_meals': 'day',
+  };
+  final filled = {
+    for (final MapEntry(key: table, value: day) in dayColumns.entries)
+      for (final row in await db.query(table,
+          columns: ['id', 'source', '$day AS day'], where: visibleRows(table)))
+        if (!own.contains(row['id'])) (table, row['source'], row['day']),
+  };
+  final corrected = {
+    for (final row in await db.query('nikki_measurements',
+        columns: ['id', 'key'],
+        where: "source = 'manual' AND key IS NOT NULL "
+            "AND ${visibleRows('nikki_measurements')}"))
+      if (!own.contains(row['id'])) row['key'],
+  };
+  return [
+    for (final row in incoming)
+      if (!corrected.contains(row.values['key']) &&
+          !filled.contains((
+            row.table,
+            row.values['source'],
+            row.values['day'] ?? '${row.values['time']}'.substring(0, 10),
+          )))
+        row,
+  ];
 }
 
 /// @agent claude-opus-5-6
