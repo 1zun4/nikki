@@ -115,4 +115,4 @@ Without `--style` the check skips Dart and passes.
 
 ## Releases
 
-Push a tag `v<x.y.z>` with the notes as its message. The tag sets the version (code = x × 10000 + y × 100 + z) and the APK is signed with the key from the secrets. Never replace the key. Then add the version to `metadata/net.ccbluex.nikki.yml` and its changelogs in 1zun4/fdroid.
+Push a tag `v<x.y.z>` with the notes as its message. The tag sets the version (code = x × 10000 + y × 100 + z) and the APK is signed with the key from the secrets. Before publishing, the workflow updates the last release with the invented diary in `scripts/update_test/` and compares every row; a new table gets its `<table>.sql` there. Never replace the key. Then add the version to `metadata/net.ccbluex.nikki.yml` and its changelogs in 1zun4/fdroid.
