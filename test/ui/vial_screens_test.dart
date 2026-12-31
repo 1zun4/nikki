@@ -354,6 +354,13 @@ void main() {
       expect(supplies.contentsOf(item).strength.value, '5'.toFraction);
       expect(supplies.contentsOf(item).volume.value, '2'.toFraction);
       expect(supplies.bottles.first.$2, '28.5'.toFraction);
+
+      await show(tester, EditItemPage(item: supplies.medicationItems.single));
+      await tapKey(tester, 'editItemDelete');
+      expect(find.textContaining('goes back into its bottle'), findsOneWidget);
+      await tapKey(tester, 'confirmDeleteConfirmButton');
+      await flush(tester);
+      expect(supplies.bottles.first.$2, '30'.toFraction);
       expect(find.text('open'), findsOneWidget);
     });
   });

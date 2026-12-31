@@ -395,6 +395,9 @@ class _EditItemPageState extends State<EditItemPage> {
     final confirmed = await Dialogs.confirmDeleteDialog(
       context: context,
       title: t.deleteItem(name: widget.item.name),
+      content: _history?.liquids.any((it) => it.bottleId != null) ?? false
+          ? t.deleteMixedVialHint
+          : null,
     );
 
     if (confirmed == true) {
