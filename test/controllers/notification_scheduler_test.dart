@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -13,6 +14,10 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/planned_notification.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -275,6 +280,100 @@ void main() {
       final payload =
           jsonDecode(capturedScheduledPayload()) as Map<String, Object?>;
       expect(payload['scheduleId'], 42);
+    });
+  });
+
+  /// @agent claude-opus-5-6
+  group('dated schedules', () {
+    final cycle = aMedicationSchedule(
+      id: 9,
+      scheduling: CycleSchedule(daysOn: 5, daysOff: 2, doses: [
+        TimedDose(time: afternoon, dose: Decimal.parse('0.25')),
+      ]),
+    );
+    final titration = aMedicationSchedule(
+      id: 10,
+      scheduling: TitrationSchedule(steps: [
+        TitrationStep(
+          startWeek: 1,
+          dose: Decimal.fromInt(5),
+          scheduling: const DailySchedule(intakeTimes: [afternoon]),
+        ),
+      ]),
+    );
+
+    Future<List<List<Object?>>> scheduled(
+        List<PlannedNotification> plans) async {
+      when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
+          .thenReturn(plans);
+      await NotificationScheduler(planner, preferences).regenerateAll('en');
+      final captured = verify(plugin.zonedSchedule(
+        id: captureAnyNamed('id'),
+        title: anyNamed('title'),
+        body: captureAnyNamed('body'),
+        scheduledDate: anyNamed('scheduledDate'),
+        notificationDetails: anyNamed('notificationDetails'),
+        androidScheduleMode: anyNamed('androidScheduleMode'),
+        matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+        payload: captureAnyNamed('payload'),
+      )).captured;
+      return [
+        for (var i = 0; i < captured.length; i += 3) captured.sublist(i, i + 3),
+      ];
+    }
+
+    PlannedNotification dose(MedicationSchedule schedule, String amount) =>
+        PlannedNotification(
+          schedule,
+          dateTime: DateTime(2026, 6, 5, 15),
+          scheduledDate: Date(year: 2026, month: 6, day: 5),
+          scheduledTime: afternoon,
+          dose: Decimal.parse(amount),
+        );
+
+    test('say the amount of the slot and carry its time', () async {
+      final all = await scheduled([dose(cycle, '0.25'), dose(titration, '5')]);
+
+      expect(all.map((it) => it[1]), [contains('0.25 mg'), contains('5 mg')]);
+      expect(all.map((it) => it[2]), everyElement(contains('"slotTime"')));
+    });
+
+    test('say no amount when there is none', () async {
+      expect((await scheduled([dose(cycle, '0')])).single[1],
+          isNot(contains('mg')));
+    });
+
+    test('announce a change beside the dose, without a dose behind it',
+        () async {
+      final tomorrow = Date(year: 2026, month: 6, day: 6);
+      PlannedNotification change(MedicationSchedule schedule, Phase phase) =>
+          PlannedNotification(
+            schedule,
+            dateTime: DateTime(2026, 6, 5, 15),
+            scheduledDate: tomorrow,
+            startsPhase: phase,
+          );
+      final all = await scheduled([
+        dose(cycle, '0.25'),
+        change(cycle, (
+          kind: PhaseKind.daysOff,
+          length: 2,
+          dose: null,
+          scheduling: null,
+        )),
+        change(titration, (
+          kind: PhaseKind.step,
+          length: 5,
+          dose: Decimal.parse('7.5'),
+          scheduling: const DailySchedule(intakeTimes: [afternoon]),
+        )),
+      ]);
+
+      expect(all.map((it) => it[0]).toSet(), hasLength(3));
+      expect(all[1][1], 'From Saturday, June 6: 2 days off');
+      expect(all[2][1], 'From Saturday, June 6: 7.5 mg • Every day');
+      expect(all[1][2], contains('"isAnnouncement":true'));
+      expect(all[1][2], isNot(contains('showJustTaken')));
     });
   });
 

@@ -783,12 +783,6 @@ class TranslationsDe extends Translations
   String restoreWarning({required Object date}) =>
       'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.';
   @override
-  String get signIn => 'Anmelden';
-  @override
-  String get signInAgain => 'Wieder anmelden';
-  @override
-  String get signOut => 'Abmelden';
-  @override
   String sourceCommunityModel({required Object name}) =>
       'Community-Modell, ${name}';
   @override
@@ -979,6 +973,140 @@ class TranslationsDe extends Translations
   String get compoundGliclazide => 'Gliclazid';
   @override
   String get compoundGlibenclamide => 'Glibenclamid';
+  @override
+  String get addBlock => 'Block hinzufügen';
+  @override
+  String get addPastDoses => 'Als genommen eintragen';
+  @override
+  String get addStep => 'Schritt hinzufügen';
+  @override
+  String get amountIsInSteps => 'Die Mengen stehen in den Schritten.';
+  @override
+  String blockNumber({required Object number}) => 'Block ${number}';
+  @override
+  String get blocksClash =>
+      'Zwei Blöcke haben denselben Tag und dieselbe Uhrzeit.';
+  @override
+  String get breaks => 'Mit Pausen';
+  @override
+  String get breaksDescription =>
+      'Erst Wochen mit Einnahme, dann Wochen Pause, ab dem Startdatum gezählt';
+  @override
+  String get bringBackSchedule => 'Zurückholen';
+  @override
+  String get bringBackScheduleDescription =>
+      'Der Zeitplan kommt pausiert zurück.';
+  @override
+  String get comingDoses => 'Nächste Einnahmen';
+  @override
+  String get daysOff => 'Tage Pause';
+  @override
+  String get daysOn => 'Tage mit Einnahme';
+  @override
+  String get draw => 'Aufziehen';
+  @override
+  String drawAmount({required Object draw}) => '${draw} aufziehen';
+  @override
+  String get drawHint =>
+      'Zum Beispiel 50 Einheiten. Nikki zeigt es so, wie du es eintippst.';
+  @override
+  String emptyMeansAmount({required Object amount}) => 'Leer heißt ${amount}';
+  @override
+  String get endDate => 'Enddatum';
+  @override
+  String get endDateOpen => 'Offen';
+  @override
+  String endDatePassed({required Object date}) => 'Enddatum war am ${date}';
+  @override
+  String get endSchedule => 'Beenden';
+  @override
+  String get endScheduleDescription =>
+      'Keine Einnahmen und Erinnerungen mehr. Du kannst den Zeitplan später zurückholen.';
+  @override
+  String endedOn({required Object date}) => 'Beendet am ${date}';
+  @override
+  String endsOn({required Object date}) => 'Bis ${date}';
+  @override
+  String get firstStepInWeekOne => 'Der erste Schritt beginnt in Woche 1.';
+  @override
+  String fromWeek({required Object week}) => 'Ab Woche ${week}';
+  @override
+  String get noComingDoses => 'Keine Einnahme steht an.';
+  @override
+  String get noPastDoses => 'Nein';
+  @override
+  String get pastDosesQuestion => 'Vergangene Einnahmen eintragen?';
+  @override
+  String get pauseSchedule => 'Pausieren';
+  @override
+  String get pauseScheduleDescription =>
+      'Keine Einnahmen und Erinnerungen, bis du fortsetzt.';
+  @override
+  String pausedSince({required Object date}) => 'Pausiert seit ${date}';
+  @override
+  String phaseStarts({required Object date, required Object phase}) =>
+      'Ab ${date}: ${phase}';
+  @override
+  String get realignSchedule => 'Neu ausrichten';
+  @override
+  String get realignScheduleDescription =>
+      'Wähle den Tag, ab dem der Zeitplan zählt. Vergangene Tage bleiben, wie sie waren.';
+  @override
+  String get reason => 'Grund';
+  @override
+  String get reminderOnly => 'Nur erinnern';
+  @override
+  String get reminderOnlyDescription => 'Ohne Mengen und Vorrat';
+  @override
+  String get resumeSchedule => 'Fortsetzen';
+  @override
+  String get resumeScheduleDescription =>
+      'Einnahmen und Erinnerungen gehen ab heute weiter.';
+  @override
+  String get scheduleChanged => 'Zeitplan geändert';
+  @override
+  String get scheduleChanges => 'Änderungen';
+  @override
+  String get scheduleFrequencyBlocks => 'Wochentag-Blöcke';
+  @override
+  String get scheduleFrequencyBlocksDescription =>
+      'Wochentage mit eigenen Zeiten und Mengen';
+  @override
+  String get scheduleFrequencyCycle => 'Zyklus';
+  @override
+  String get scheduleFrequencyCycleDescription =>
+      'Tage mit Einnahme, dann Tage Pause';
+  @override
+  String get scheduleFrequencyTitration => 'Titration';
+  @override
+  String get scheduleFrequencyTitrationDescription =>
+      'Eine Menge, die sich über die Wochen ändert';
+  @override
+  String get scheduleResumed => 'Fortgesetzt';
+  @override
+  String get startWeek => 'Ab Woche';
+  @override
+  String get startWeekTaken => 'In dieser Woche beginnt schon ein Schritt.';
+  @override
+  String get steps => 'Schritte';
+  @override
+  String get symptoms => 'Symptome';
+  @override
+  String get timeTaken => 'Diese Uhrzeit steht schon in der Liste.';
+  @override
+  String get unitWeeks => 'Wochen';
+  @override
+  String get weeksOff => 'Wochen Pause';
+  @override
+  String get weeksOn => 'Wochen mit Einnahme';
+  @override
+  String get endDateBeforeStart => 'Vor dem Startdatum';
+  @override
+  String nextDose({required Object dose}) => 'Nächste Einnahme: ${dose}';
+  @override
+  String get schedulePaused => 'Pausiert';
+  @override
+  String get scheduleEnded => 'Beendet';
   @override
   String get nav_body => 'Körper';
   @override
@@ -1247,6 +1375,111 @@ class TranslationsDe extends Translations
   @override
   String get bodyColumnSource => 'Quelle';
   @override
+  String get skipDose => 'Auslassen';
+  @override
+  String skipDoseOf({required Object name}) => '${name} auslassen';
+  @override
+  String skipDoseQuestion({required Object name}) => '${name} auslassen?';
+  @override
+  String get reasonOptional => 'Grund (optional)';
+  @override
+  String get doseSkipped => 'Ausgelassen';
+  @override
+  String get doseMissed => 'Verpasst';
+  @override
+  String get doseOpen => 'Offen';
+  @override
+  String get dosePlanned => 'Geplant';
+  @override
+  String get overdue => 'Überfällig';
+  @override
+  String get overdueDoses => 'Überfällige Dosen';
+  @override
+  String get overdueReviewHint =>
+      'Eine nach der anderen: genommen, ausgelassen oder verpasst';
+  @override
+  String get overdueNone => 'Nichts ist überfällig.';
+  @override
+  String get overdueLaterLeft =>
+      'Was du aufgeschoben hast, wartet auf der Startseite.';
+  @override
+  String plannedFor({required Object date}) => 'Geplant für ${date}';
+  @override
+  String get decideLater => 'Später entscheiden';
+  @override
+  String get takenOn => 'Genommen am';
+  @override
+  String get fillsPlannedDose => 'Das ist die geplante Dosis';
+  @override
+  String get extraDoseCounts => 'Zählt für die Regelmäßigkeit';
+  @override
+  String get extraDoseCountsHint => 'Sie füllt keine geplante Dosis.';
+  @override
+  String get today => 'heute';
+  @override
+  String get takenAfterAllHint =>
+      'Wenn du sie doch genommen hast, trag sie hier ein.';
+  @override
+  String get adherence => 'Regelmäßigkeit';
+  @override
+  String lastDays({required Object count}) => 'Letzte ${count} Tage';
+  @override
+  String get sinceStart => 'Seit Beginn';
+  @override
+  String get noPastDosesYet => 'Noch keine vergangenen Dosen';
+  @override
+  String get extraDose => 'Zusätzliche Dosis';
+  @override
+  String enteredFor({required Object date}) => 'Genommen am ${date}';
+  @override
+  String get doseHistory => 'Verlauf';
+  @override
+  String get doseCalendar => 'Kalender';
+  @override
+  String get enterDose => 'Dosis eintragen';
+  @override
+  String get enterExtraDose => 'Zusätzliche Dosis eintragen';
+  @override
+  String get currentStep => 'aktuell';
+  @override
+  String get whatIsLeft => 'Was noch da ist';
+  @override
+  String get calendarMonth => 'Monat';
+  @override
+  String get calendarList => 'Liste';
+  @override
+  String get schedule => 'Zeitplan';
+  @override
+  String get allSchedules => 'Alle Zeitpläne';
+  @override
+  String get previousMonth => 'Voriger Monat';
+  @override
+  String get nextMonth => 'Nächster Monat';
+  @override
+  String get noDoses => 'Keine Dosen';
+  @override
+  String get thisWeek => 'Diese Woche';
+  @override
+  String get weekStart => 'Wochenbeginn';
+  @override
+  String get weekStartByLanguage => 'Wie in deiner Sprache üblich';
+  @override
+  String ruleBefore({required Object rule}) => 'Vorher: ${rule}';
+  @override
+  String fromDate({required Object date}) => 'Ab ${date}';
+  @override
+  String endDateDropped({required Object date}) =>
+      'Das Enddatum ${date} entfällt.';
+  @override
+  String get ownAmountsKeepUnit =>
+      'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.';
+  @override
+  String get signIn => 'Anmelden';
+  @override
+  String get signInAgain => 'Wieder anmelden';
+  @override
+  String get signOut => 'Abmelden';
+  @override
   String get energyEaten => 'Gegessene Energie';
   @override
   String get energyGoal => 'Kalorienziel';
@@ -1258,8 +1491,6 @@ class TranslationsDe extends Translations
   String get fat => 'Fett';
   @override
   String get water => 'Wasser';
-  @override
-  String get steps => 'Schritte';
   @override
   String get activeEnergy => 'Aktive Energie';
   @override
@@ -1929,6 +2160,64 @@ class TranslationsDe extends Translations
         other: 'Stück',
       );
   @override
+  String daysOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag Pause',
+        other: '${count} Tage Pause',
+      );
+  @override
+  String daysOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Tag Einnahme',
+        other: '${count} Tage Einnahme',
+      );
+  @override
+  String pastDosesExplanation({required num count, required Object date}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            '${count} Einnahme war zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+        other:
+            '${count} Einnahmen waren zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+      );
+  @override
+  String titrationSteps({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Titration, ${count} Schritt',
+        other: 'Titration, ${count} Schritte',
+      );
+  @override
+  String weeksOffCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Woche Pause',
+        other: '${count} Wochen Pause',
+      );
+  @override
+  String weeksOnCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Woche Einnahme',
+        other: '${count} Wochen Einnahme',
+      );
+  @override
+  String overdueReview({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis durchgehen',
+        other: '${count} Dosen durchgehen',
+      );
+  @override
+  String overdueLeft({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Noch ${count} Dosis',
+        other: 'Noch ${count} Dosen',
+      );
+  @override
   String appLeftOut({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -2426,9 +2715,6 @@ extension on TranslationsDe {
           'restoreQuestion' => 'Tagebuch ersetzen?',
           'restoreWarning' => ({required Object date}) =>
               'Das Backup vom ${date} ersetzt alles in Nikki. Das lässt sich nicht rückgängig machen.',
-          'signIn' => 'Anmelden',
-          'signInAgain' => 'Wieder anmelden',
-          'signOut' => 'Abmelden',
           'sourceCommunityModel' => ({required Object name}) =>
               'Community-Modell, ${name}',
           'sourceGuideline' => ({required Object name}) => 'Leitlinie, ${name}',
@@ -2529,6 +2815,81 @@ extension on TranslationsDe {
           'compoundGlipizide' => 'Glipizid',
           'compoundGliclazide' => 'Gliclazid',
           'compoundGlibenclamide' => 'Glibenclamid',
+          'addBlock' => 'Block hinzufügen',
+          'addPastDoses' => 'Als genommen eintragen',
+          'addStep' => 'Schritt hinzufügen',
+          'amountIsInSteps' => 'Die Mengen stehen in den Schritten.',
+          'blockNumber' => ({required Object number}) => 'Block ${number}',
+          'blocksClash' =>
+            'Zwei Blöcke haben denselben Tag und dieselbe Uhrzeit.',
+          'breaks' => 'Mit Pausen',
+          'breaksDescription' =>
+            'Erst Wochen mit Einnahme, dann Wochen Pause, ab dem Startdatum gezählt',
+          'bringBackSchedule' => 'Zurückholen',
+          'bringBackScheduleDescription' =>
+            'Der Zeitplan kommt pausiert zurück.',
+          'comingDoses' => 'Nächste Einnahmen',
+          'daysOff' => 'Tage Pause',
+          'daysOn' => 'Tage mit Einnahme',
+          'draw' => 'Aufziehen',
+          'drawAmount' => ({required Object draw}) => '${draw} aufziehen',
+          'drawHint' =>
+            'Zum Beispiel 50 Einheiten. Nikki zeigt es so, wie du es eintippst.',
+          'emptyMeansAmount' => ({required Object amount}) =>
+              'Leer heißt ${amount}',
+          'endDate' => 'Enddatum',
+          'endDateOpen' => 'Offen',
+          'endDatePassed' => ({required Object date}) =>
+              'Enddatum war am ${date}',
+          'endSchedule' => 'Beenden',
+          'endScheduleDescription' =>
+            'Keine Einnahmen und Erinnerungen mehr. Du kannst den Zeitplan später zurückholen.',
+          'endedOn' => ({required Object date}) => 'Beendet am ${date}',
+          'endsOn' => ({required Object date}) => 'Bis ${date}',
+          'firstStepInWeekOne' => 'Der erste Schritt beginnt in Woche 1.',
+          'fromWeek' => ({required Object week}) => 'Ab Woche ${week}',
+          'noComingDoses' => 'Keine Einnahme steht an.',
+          'noPastDoses' => 'Nein',
+          'pastDosesQuestion' => 'Vergangene Einnahmen eintragen?',
+          'pauseSchedule' => 'Pausieren',
+          'pauseScheduleDescription' =>
+            'Keine Einnahmen und Erinnerungen, bis du fortsetzt.',
+          'pausedSince' => ({required Object date}) => 'Pausiert seit ${date}',
+          'phaseStarts' => ({required Object date, required Object phase}) =>
+              'Ab ${date}: ${phase}',
+          'realignSchedule' => 'Neu ausrichten',
+          'realignScheduleDescription' =>
+            'Wähle den Tag, ab dem der Zeitplan zählt. Vergangene Tage bleiben, wie sie waren.',
+          'reason' => 'Grund',
+          'reminderOnly' => 'Nur erinnern',
+          'reminderOnlyDescription' => 'Ohne Mengen und Vorrat',
+          'resumeSchedule' => 'Fortsetzen',
+          'resumeScheduleDescription' =>
+            'Einnahmen und Erinnerungen gehen ab heute weiter.',
+          'scheduleChanged' => 'Zeitplan geändert',
+          'scheduleChanges' => 'Änderungen',
+          'scheduleFrequencyBlocks' => 'Wochentag-Blöcke',
+          'scheduleFrequencyBlocksDescription' =>
+            'Wochentage mit eigenen Zeiten und Mengen',
+          'scheduleFrequencyCycle' => 'Zyklus',
+          'scheduleFrequencyCycleDescription' =>
+            'Tage mit Einnahme, dann Tage Pause',
+          'scheduleFrequencyTitration' => 'Titration',
+          'scheduleFrequencyTitrationDescription' =>
+            'Eine Menge, die sich über die Wochen ändert',
+          'scheduleResumed' => 'Fortgesetzt',
+          'startWeek' => 'Ab Woche',
+          'startWeekTaken' => 'In dieser Woche beginnt schon ein Schritt.',
+          'steps' => 'Schritte',
+          'symptoms' => 'Symptome',
+          'timeTaken' => 'Diese Uhrzeit steht schon in der Liste.',
+          'unitWeeks' => 'Wochen',
+          'weeksOff' => 'Wochen Pause',
+          'weeksOn' => 'Wochen mit Einnahme',
+          'endDateBeforeStart' => 'Vor dem Startdatum',
+          'nextDose' => ({required Object dose}) => 'Nächste Einnahme: ${dose}',
+          'schedulePaused' => 'Pausiert',
+          'scheduleEnded' => 'Beendet',
           'nav_body' => 'Körper',
           'bodyOverview' => 'Übersicht',
           'bodyTape' => 'Maßband',
@@ -2562,6 +2923,9 @@ extension on TranslationsDe {
           'bodyTrendMode' => 'Trend',
           'bodyRange4w' => '4 W',
           'bodyRange12w' => '12 W',
+          _ => null,
+        } ??
+        switch (path) {
           'bodyRange6m' => '6 M',
           'bodyRange1y' => '1 J',
           'bodyGoalWeight' => 'Zielgewicht',
@@ -2635,9 +2999,6 @@ extension on TranslationsDe {
               '${weeks} Wo · ${start} – ${end}',
           'bodyWeekTick' => ({required Object week}) => 'Wo ${week}',
           'bodyMilestones' => 'Meilensteine',
-          _ => null,
-        } ??
-        switch (path) {
           'bodyMilestoneReached' => ({required Object date}) =>
               'Erreicht am ${date}',
           'bodyMilestoneRemaining' => ({required Object remaining}) =>
@@ -2685,13 +3046,68 @@ extension on TranslationsDe {
           'bodyColumnValue' => 'Wert',
           'bodyColumnUnit' => 'Einheit',
           'bodyColumnSource' => 'Quelle',
+          'skipDose' => 'Auslassen',
+          'skipDoseOf' => ({required Object name}) => '${name} auslassen',
+          'skipDoseQuestion' => ({required Object name}) =>
+              '${name} auslassen?',
+          'reasonOptional' => 'Grund (optional)',
+          'doseSkipped' => 'Ausgelassen',
+          'doseMissed' => 'Verpasst',
+          'doseOpen' => 'Offen',
+          'dosePlanned' => 'Geplant',
+          'overdue' => 'Überfällig',
+          'overdueDoses' => 'Überfällige Dosen',
+          'overdueReviewHint' =>
+            'Eine nach der anderen: genommen, ausgelassen oder verpasst',
+          'overdueNone' => 'Nichts ist überfällig.',
+          'overdueLaterLeft' =>
+            'Was du aufgeschoben hast, wartet auf der Startseite.',
+          'plannedFor' => ({required Object date}) => 'Geplant für ${date}',
+          'decideLater' => 'Später entscheiden',
+          'takenOn' => 'Genommen am',
+          'fillsPlannedDose' => 'Das ist die geplante Dosis',
+          'extraDoseCounts' => 'Zählt für die Regelmäßigkeit',
+          'extraDoseCountsHint' => 'Sie füllt keine geplante Dosis.',
+          'today' => 'heute',
+          'takenAfterAllHint' =>
+            'Wenn du sie doch genommen hast, trag sie hier ein.',
+          'adherence' => 'Regelmäßigkeit',
+          'lastDays' => ({required Object count}) => 'Letzte ${count} Tage',
+          'sinceStart' => 'Seit Beginn',
+          'noPastDosesYet' => 'Noch keine vergangenen Dosen',
+          'extraDose' => 'Zusätzliche Dosis',
+          'enteredFor' => ({required Object date}) => 'Genommen am ${date}',
+          'doseHistory' => 'Verlauf',
+          'doseCalendar' => 'Kalender',
+          'enterDose' => 'Dosis eintragen',
+          'enterExtraDose' => 'Zusätzliche Dosis eintragen',
+          'currentStep' => 'aktuell',
+          'whatIsLeft' => 'Was noch da ist',
+          'calendarMonth' => 'Monat',
+          'calendarList' => 'Liste',
+          'schedule' => 'Zeitplan',
+          'allSchedules' => 'Alle Zeitpläne',
+          'previousMonth' => 'Voriger Monat',
+          'nextMonth' => 'Nächster Monat',
+          'noDoses' => 'Keine Dosen',
+          'thisWeek' => 'Diese Woche',
+          'weekStart' => 'Wochenbeginn',
+          'weekStartByLanguage' => 'Wie in deiner Sprache üblich',
+          'ruleBefore' => ({required Object rule}) => 'Vorher: ${rule}',
+          'fromDate' => ({required Object date}) => 'Ab ${date}',
+          'endDateDropped' => ({required Object date}) =>
+              'Das Enddatum ${date} entfällt.',
+          'ownAmountsKeepUnit' =>
+            'Einzelne Dosen oder Schritte haben Mengen in der alten Einheit. Entferne sie zuerst unter Zeitplanung und gib sie nach dieser Änderung neu ein.',
+          'signIn' => 'Anmelden',
+          'signInAgain' => 'Wieder anmelden',
+          'signOut' => 'Abmelden',
           'energyEaten' => 'Gegessene Energie',
           'energyGoal' => 'Kalorienziel',
           'carbs' => 'Kohlenhydrate',
           'protein' => 'Eiweiß',
           'fat' => 'Fett',
           'water' => 'Wasser',
-          'steps' => 'Schritte',
           'activeEnergy' => 'Aktive Energie',
           'meals' => 'Mahlzeiten',
           'meal' => 'Mahlzeit',
@@ -3154,6 +3570,57 @@ extension on TranslationsDe {
                 count,
                 one: 'Stück',
                 other: 'Stück',
+              ),
+          'daysOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag Pause',
+                other: '${count} Tage Pause',
+              ),
+          'daysOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Tag Einnahme',
+                other: '${count} Tage Einnahme',
+              ),
+          'pastDosesExplanation' => (
+                  {required num count, required Object date}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    '${count} Einnahme war zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+                other:
+                    '${count} Einnahmen waren zwischen dem ${date} und heute fällig. Nikki kann sie als pünktlich genommen eintragen. Deine Vorräte bleiben, wie sie sind.',
+              ),
+          'titrationSteps' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Titration, ${count} Schritt',
+                other: 'Titration, ${count} Schritte',
+              ),
+          'weeksOffCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Woche Pause',
+                other: '${count} Wochen Pause',
+              ),
+          'weeksOnCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Woche Einnahme',
+                other: '${count} Wochen Einnahme',
+              ),
+          'overdueReview' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis durchgehen',
+                other: '${count} Dosen durchgehen',
+              ),
+          'overdueLeft' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Noch ${count} Dosis',
+                other: 'Noch ${count} Dosen',
               ),
           'appLeftOut' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

@@ -25,6 +25,9 @@ import '../util/test_clock.dart';
 ])
 import 'slots_builder_test.mocks.dart';
 
+MedicationIntake _takenOn(Date date) =>
+    aMedicationIntake(takenDateTime: date.toDateTime().toUtc());
+
 void main() {
   late MockMedicationIntakeProvider intakes;
   late MockMedicationScheduleProvider schedules;
@@ -40,6 +43,9 @@ void main() {
   void withSchedules(List<MedicationSchedule> all) {
     when(schedules.schedules).thenReturn(all);
   }
+
+  void withTaken(List<MedicationIntake> taken) =>
+      when(intakes.getTakenIntakesDescForSchedule(any)).thenReturn(taken);
 
   group('intakeSlots - IntervalDaysSchedule', () {
     test('returns exactly one slot', () {
@@ -57,14 +63,12 @@ void main() {
     test('scheduled today, taken today -> taken with last intake attached', () {
       // Arrange
       final start = Date.today().subtract(const Duration(days: 14));
-      final intake = aMedicationIntake();
+      final intake = _takenOn(Date.today());
       withSchedules([
         aMedicationSchedule(
             scheduling: anIntervalStrategy(intervalDays: 7), startDate: start)
       ]);
-      when(intakes.getLastIntakeLocalDateForSchedule(any))
-          .thenReturn(Date.today());
-      when(intakes.getLastTakenIntakeForSchedule(any)).thenReturn(intake);
+      withTaken([intake]);
 
       // Act
       final slot = slotsBuilder.intakeSlots().single;
@@ -84,8 +88,7 @@ void main() {
           startDate: start,
         )
       ]);
-      when(intakes.getLastIntakeLocalDateForSchedule(any))
-          .thenReturn(Date.today().subtract(const Duration(days: 6)));
+      withTaken([_takenOn(Date.today().subtract(const Duration(days: 6)))]);
 
       // Act
       final slot = slotsBuilder.intakeSlots().single;
@@ -103,8 +106,7 @@ void main() {
           startDate: start,
         )
       ]);
-      when(intakes.getLastIntakeLocalDateForSchedule(any))
-          .thenReturn(Date.today().subtract(const Duration(days: 6)));
+      withTaken([_takenOn(Date.today().subtract(const Duration(days: 6)))]);
 
       // Act
       final slot = slotsBuilder.intakeSlots().single;
@@ -113,7 +115,7 @@ void main() {
       expect(slot.date, Date.today().subtract(const Duration(days: 1)));
     });
 
-    test('taken recently -> date is lastTaken + interval', () {
+    test('taken today -> taken', () {
       // Arrange
       final start = Date.today().subtract(const Duration(days: 30));
       withSchedules([
@@ -122,14 +124,13 @@ void main() {
           startDate: start,
         )
       ]);
-      when(intakes.getLastIntakeLocalDateForSchedule(any))
-          .thenReturn(Date.today());
+      withTaken([_takenOn(Date.today())]);
 
       // Act
       final slot = slotsBuilder.intakeSlots().single;
 
       // Assert
-      expect(slot.date, Date.today().add(const Duration(days: 5)));
+      expect([slot.date, slot.status], [Date.today(), ScheduleStatus.taken]);
     });
 
     test('never taken, startDate in the past -> date is the startDate', () {
@@ -141,7 +142,6 @@ void main() {
           startDate: start,
         )
       ]);
-      when(intakes.getLastIntakeLocalDateForSchedule(any)).thenReturn(null);
 
       // Act
       final slot = slotsBuilder.intakeSlots().single;
@@ -159,7 +159,6 @@ void main() {
           startDate: start,
         )
       ]);
-      when(intakes.getLastIntakeLocalDateForSchedule(any)).thenReturn(null);
 
       // Act
       final slot = slotsBuilder.intakeSlots().single;
@@ -178,8 +177,6 @@ void main() {
               scheduling: aDailyStrategy(
                   intakeTimes: const [morning, afternoon, evening]))
         ]);
-        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn(<MedicationIntake>[]);
 
         // Act
         final result = slotsBuilder.intakeSlots();
@@ -192,21 +189,22 @@ void main() {
     test('matched intake -> taken with intake attached', () {
       withFixedClock(() {
         // Arrange
-        final morningIntake = aMedicationIntake(time: morning);
+        final morningIntake =
+            aMedicationIntake(time: morning, scheduledDate: Date.today());
         withSchedules([
           aMedicationSchedule(
               scheduling:
                   aDailyStrategy(intakeTimes: const [morning, afternoon]),
               startDate: Date.today().subtract(const Duration(days: 14)))
         ]);
-        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn([morningIntake]);
+        withTaken([morningIntake]);
 
         // Act
         final result = slotsBuilder.intakeSlots();
 
         // Assert
-        final morningSlot = result.singleWhere((o) => o.time == morning);
+        final morningSlot = result
+            .singleWhere((o) => o.time == morning && o.date == Date.today());
         expect([morningSlot.status, morningSlot.intake],
             [ScheduleStatus.taken, morningIntake]);
       });
@@ -226,16 +224,14 @@ void main() {
               scheduling: aDailyStrategy(intakeTimes: const [morning]),
               startDate: Date.today().subtract(const Duration(days: 14)))
         ]);
-        when(intakes.getIntakesForSchedulePlannedOn(any, yesterday))
-            .thenReturn([backdated]);
-        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn(<MedicationIntake>[]);
+        withTaken([backdated]);
 
         // Act
         final result = slotsBuilder.intakeSlots();
 
         // Assert
-        final todayMorning = result.singleWhere((o) => o.time == morning);
+        final todayMorning = result
+            .singleWhere((o) => o.time == morning && o.date == Date.today());
         expect([todayMorning.date, todayMorning.status, todayMorning.intake],
             [Date.today(), ScheduleStatus.today, isNull]);
       });
@@ -249,8 +245,8 @@ void main() {
               scheduling: aDailyStrategy(intakeTimes: const [morning]),
               startDate: Date.today().subtract(const Duration(days: 14)))
         ]);
-        when(intakes.getIntakesForSchedulePlannedOn(any, any))
-            .thenReturn([aMedicationIntake(time: null)]);
+        withTaken(
+            [aMedicationIntake(takenDateTime: DateTime.utc(2026, 6, 1, 7))]);
 
         // Act
         final result = slotsBuilder.intakeSlots();
@@ -269,8 +265,6 @@ void main() {
                   aDailyStrategy(intakeTimes: const [morning, afternoon]),
               startDate: Date.today().add(const Duration(days: 5)))
         ]);
-        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
-            .thenReturn(<MedicationIntake>[]);
 
         // Act
         final result = slotsBuilder.intakeSlots();
@@ -296,8 +290,7 @@ void main() {
     }
 
     void withTakenYesterday(TimeOfDay time) {
-      when(intakes.getIntakesForSchedulePlannedOn(any, yesterday)).thenReturn(
-          [aMedicationIntake(time: time, scheduledDate: yesterday)]);
+      withTaken([aMedicationIntake(time: time, scheduledDate: yesterday)]);
     }
 
     Iterable<IntakeSlot> missedSlots() =>
@@ -317,7 +310,7 @@ void main() {
       });
     });
 
-    test('keeps only the times still ahead today', () {
+    test('asks for every time, also those that come again today', () {
       withFixedClock(() {
         // Arrange
         withDailySchedule(const [morning, afternoon, evening]);
@@ -326,11 +319,11 @@ void main() {
         final result = missedSlots();
 
         // Assert
-        expect(result.map((s) => s.time), [afternoon, evening]);
+        expect(result.map((s) => s.time), [morning, afternoon, evening]);
       });
     });
 
-    test('at the same time today -> no missed slot', () {
+    test('at the same time today -> still asked for', () {
       withFixedClock(at: DateTime(2026, 6, 1, 15, 0), () {
         // Arrange
         withDailySchedule(const [afternoon]);
@@ -339,7 +332,7 @@ void main() {
         final result = missedSlots();
 
         // Assert
-        expect(result, isEmpty);
+        expect(result, hasLength(1));
       });
     });
 
@@ -407,9 +400,9 @@ void main() {
         expected: 1,
       ),
       (
-        name: '02:00, at 03:00 the next calendar day -> no missed slot',
+        name: '02:00, at 03:00 the next calendar day -> still asked for',
         at: DateTime(2026, 6, 2, 3, 0),
-        expected: 0,
+        expected: 1,
       ),
     ];
 
@@ -448,15 +441,13 @@ void main() {
       withFixedClock(() {
         // Arrange
         final start = Date.today().subtract(const Duration(days: 14));
-        final intake = aMedicationIntake();
+        final intake = _takenOn(Date.today());
         withSchedules([
           aMedicationSchedule(
               scheduling: aWeeklyStrategy(daysOfWeek: const [1]),
               startDate: start)
         ]);
-        when(intakes.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(Date.today());
-        when(intakes.getLastTakenIntakeForSchedule(any)).thenReturn(intake);
+        withTaken([intake]);
 
         // Act
         final slot = slotsBuilder.intakeSlots().single;
@@ -477,7 +468,9 @@ void main() {
               startDate: start)
         ]);
         // Act
-        final slot = slotsBuilder.intakeSlots().single;
+        final slot = slotsBuilder
+            .intakeSlots()
+            .singleWhere((it) => !it.date.isAfterToday);
 
         // Assert
         expect(slot.status, ScheduleStatus.overdue);
@@ -504,14 +497,12 @@ void main() {
       withFixedClock(at: DateTime(2026, 6, 21, 12, 0), () {
         // Arrange
         final start = Date(year: 2026, month: 4, day: 21);
-        final intake = aMedicationIntake();
+        final intake = _takenOn(Date.today());
         withSchedules([
           aMedicationSchedule(
               scheduling: aMonthlyStrategy(dayOfMonth: 21), startDate: start)
         ]);
-        when(intakes.getLastIntakeLocalDateForSchedule(any))
-            .thenReturn(Date.today());
-        when(intakes.getLastTakenIntakeForSchedule(any)).thenReturn(intake);
+        withTaken([intake]);
 
         // Act
         final slot = slotsBuilder.intakeSlots().single;

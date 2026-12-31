@@ -9,6 +9,8 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/ui/views/home/settings/facts_page.dart';
@@ -357,6 +359,68 @@ void main() {
   });
 
   group('factsForBloodTest', () {
+    /// @agent claude-opus-5-6
+    test('knows the days off of a washout and of a pause', () {
+      final biotin = aMedicationSchedule(
+        startDate: Date(year: 2026, month: 6, day: 1),
+        scheduling: WashoutSchedule(
+          weeksOn: 1,
+          weeksOff: 2,
+          scheduling: CycleSchedule(daysOn: 6, daysOff: 1, doses: [
+            const TimedDose(time: TimeOfDay(hour: 8, minute: 0)),
+          ]),
+        ),
+      ).copyWith(molecule: const Molecule(name: 'biotin', massUnit: 'mg'));
+      bool isShown(int day, [Regimen? regimen]) => factsForBloodTest(
+            allFacts: allFacts,
+            testLocalDateTime: DateTime(2026, 6, day, 9),
+            schedules: [biotin],
+            compoundFor: (_) => null,
+            regimenOf: (schedule) => regimen ?? Regimen(schedule),
+          ).isNotEmpty;
+
+      expect([isShown(10), isShown(13), isShown(14)], [true, false, false]);
+      final paused = Regimen(biotin, changes: [
+        ScheduleChange(
+          before: biotin,
+          dateTime: DateTime(2026, 6, 2, 7),
+          status: RegimenStatus.paused,
+        ),
+      ]);
+      expect([isShown(7, paused), isShown(8, paused)], [true, false]);
+    });
+
+    test('counts the days before a change by the rule they had', () {
+      final before = aMedicationSchedule(
+        startDate: Date(year: 2026, month: 5, day: 1),
+        scheduling:
+            const DailySchedule(intakeTimes: [TimeOfDay(hour: 8, minute: 0)]),
+      ).copyWith(molecule: const Molecule(name: 'biotin', massUnit: 'mg'));
+      final regimen = Regimen(
+        before.copyWith(
+          startDate: Date(year: 2026, month: 6, day: 12),
+          scheduling: const WeeklySchedule(daysOfWeek: [7]),
+        ),
+        changes: [
+          ScheduleChange(
+            before: before,
+            dateTime: DateTime(2026, 6, 12, 8),
+            status: RegimenStatus.active,
+          ),
+        ],
+      );
+      expect(
+        factsForBloodTest(
+          allFacts: allFacts,
+          testLocalDateTime: DateTime(2026, 6, 12, 9),
+          schedules: [regimen.schedule],
+          compoundFor: (_) => null,
+          regimenOf: (_) => regimen,
+        ),
+        isNotEmpty,
+      );
+    });
+
     test('counts a dose after midnight and interval, monthly and dynamic days',
         () {
       bool isShown(

@@ -6,10 +6,12 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/services/db/mona_rows.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/import/source.dart';
@@ -18,6 +20,7 @@ import 'package:mona/util/ids.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 const _stockColumns = {'usedDose', 'amount'};
+const _ruleColumns = {'dose', 'startDate', 'scheduling'};
 const _measurementIgnoredColumns = {'key', 'source', 'time'};
 const _moleculeTables = {
   'medication_schedules',
@@ -220,6 +223,15 @@ class Merge {
             batch.insert(row.table, values);
             batchSetOwner(batch, row.table, row.id);
           } else {
+            if (row.table == 'medication_schedules' &&
+                row.differences.any(_ruleColumns.contains)) {
+              final before = MedicationScheduleMapper.fromMap(row.current!);
+              final regimen = await readRegimen(txn, before);
+              batch.insert(
+                'nikki_schedule_changes',
+                regimen.changedTo(regimen.status).toMap(),
+              );
+            }
             batch.update(row.table, values,
                 where: 'id = ?', whereArgs: [row.id]);
           }

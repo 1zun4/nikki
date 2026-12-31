@@ -14,6 +14,7 @@ import 'package:mona/data/model/compound.dart' as _i19;
 import 'package:mona/data/model/consumable_supply_item.dart' as _i13;
 import 'package:mona/data/model/date.dart' as _i9;
 import 'package:mona/data/model/ester.dart' as _i16;
+import 'package:mona/data/model/forecast.dart' as _i23;
 import 'package:mona/data/model/medication_intake.dart' as _i7;
 import 'package:mona/data/model/medication_supply_item.dart' as _i12;
 import 'package:mona/data/model/molecule.dart' as _i14;
@@ -204,6 +205,17 @@ class MockMedicationIntakeProvider extends _i1.Mock
         Invocation.method(
           #add,
           [intake],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> addAll(List<_i7.MedicationIntake>? intakes) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #addAll,
+          [intakes],
         ),
         returnValue: _i8.Future<void>.value(),
         returnValueForMissingStub: _i8.Future<void>.value(),
@@ -1032,6 +1044,16 @@ class MockPreferencesService extends _i1.Mock
       ) as _i8.Future<void>);
 
   @override
+  _i8.Future<void> setWeekStart(int? weekday) => (super.noSuchMethod(
+        Invocation.method(
+          #setWeekStart,
+          [weekday],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
   _i8.Future<void> setWeightUnit(_i21.WeightUnit? unit) => (super.noSuchMethod(
         Invocation.method(
           #setWeightUnit,
@@ -1082,6 +1104,17 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setNavyFormula,
           [choice],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> setForecastPlan(_i23.ForecastPlan? plan) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setForecastPlan,
+          [plan],
         ),
         returnValue: _i8.Future<void>.value(),
         returnValueForMissingStub: _i8.Future<void>.value(),

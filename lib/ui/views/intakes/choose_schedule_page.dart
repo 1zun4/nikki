@@ -5,9 +5,9 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
-import 'package:mona/i18n/helpers/administration_route_l10n.dart';
-import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
@@ -59,10 +59,7 @@ class ChooseScheduleTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final String subtitle =
-        "${schedule.molecule.localizedAmount(schedule.dose, schedule.dosingBasis)} • "
-        "${schedule.molecule.localizedNameWithEster(schedule.ester)} • "
-        "${schedule.administrationRoute.localizedName}";
+    final String subtitle = context.regimenOf(schedule).localizedSummary;
 
     return ListTile(
       leading: CircleAvatar(
