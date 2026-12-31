@@ -128,6 +128,7 @@ class AmountChart extends StatelessWidget {
                       reservedSize: 28 * textScale,
                       interval: maxX / (isNarrow ? 2 : 3),
                       getTitlesWidget: (value, meta) => SideTitleWidget(
+                        key: ValueKey(dateOf!(value)),
                         meta: meta,
                         fitInside: SideTitleFitInsideData.fromTitleMeta(
                           meta,

@@ -64,7 +64,6 @@ class _CompoundCurvesCardState extends State<CompoundCurvesCard>
             if (missing.isNotEmpty)
               TappableListTile(
                 key: const ValueKey('missingHalfLives'),
-                leading: const Icon(Symbols.hourglass_empty_rounded),
                 title: t.halfLifeMissing(count: missing.length),
                 trailing: const Icon(Symbols.chevron_right_rounded),
                 onTap: () => _open(const MissingHalfLivesPage()),

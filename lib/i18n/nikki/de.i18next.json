@@ -919,7 +919,7 @@
   "halfLifeMissingHow": "Ohne Halbwertszeit gibt es keine Kurve. Tippe auf einen Stoff und trage seine Halbwertszeit ein, zum Beispiel aus der Packungsbeilage.",
   "halfLifeNoneMissing": "Jeder Stoff hat eine Halbwertszeit",
   "halfLifeType": "Halbwertszeit eintragen",
-  "halfLifeHint": "Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Lösche sie, um zurückzugehen.",
+  "halfLifeHint": "Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.",
   "halfLifeCalculator": "Halbwertszeit-Rechner",
   "halfLifeInterval": "Zeit zwischen zwei Dosen",
   "halfLifeLeftAtNext": "Übrig, wenn die nächste Dosis kommt",

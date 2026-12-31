@@ -3785,9 +3785,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Type in a half-life'
   String get halfLifeType => 'Type in a half-life';
 
-  /// en: 'The time in which half of it is gone. Your number replaces one from a source. Delete it to go back.'
+  /// en: 'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.'
   String get halfLifeHint =>
-      'The time in which half of it is gone. Your number replaces one from a source. Delete it to go back.';
+      'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.';
 
   /// en: 'Half-life calculator'
   String get halfLifeCalculator => 'Half-life calculator';
@@ -5738,7 +5738,7 @@ extension on Translations {
           'halfLifeNoneMissing' => 'Every compound has a half-life',
           'halfLifeType' => 'Type in a half-life',
           'halfLifeHint' =>
-            'The time in which half of it is gone. Your number replaces one from a source. Delete it to go back.',
+            'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.',
           'halfLifeCalculator' => 'Half-life calculator',
           'halfLifeInterval' => 'Time between two doses',
           'halfLifeLeftAtNext' => 'Left when the next dose comes',

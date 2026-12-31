@@ -104,7 +104,6 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                     children: [
                       TappableListTile(
                         key: const ValueKey('typeHalfLife'),
-                        leading: const Icon(Symbols.edit_rounded),
                         title: t.halfLifeType,
                         trailing: const Icon(Symbols.chevron_right_rounded),
                         onTap: () =>
@@ -112,7 +111,6 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                       ),
                       TappableListTile(
                         key: const ValueKey('openHalfLifeCalculator'),
-                        leading: const Icon(Symbols.calculate_rounded),
                         title: t.halfLifeCalculator,
                         trailing: const Icon(Symbols.chevron_right_rounded),
                         onTap: () => _open(const HalfLifeCalculatorPage()),

@@ -1,0 +1,562 @@
+import 'dart:math';
+
+import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/controllers/compound_curves.dart';
+import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/calculator/elimination.dart';
+import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/model/half_life.dart';
+import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/schedule_change.dart';
+import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_history.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+
+import '../schedule_table.dart';
+
+const _semaglutide = Molecule(name: 'Semaglutide', massUnit: 'mg');
+const _blend = Molecule(name: 'CagriSema', massUnit: 'mg');
+const _tablet = Molecule(name: 'morning tablet', massUnit: 'pieces');
+const _injection = AdministrationRoute.injection;
+const _oral = AdministrationRoute.oral;
+const _eight = TimeOfDay(hour: 8, minute: 0);
+
+final _tabletCompound = Compound(
+  name: 'morning tablet',
+  rawUnit: 'pieces',
+  parts: [
+    CompoundPart(compound: 'Zinc', amount: mg('10')),
+    CompoundPart(compound: 'Iron', amount: mg('0.5')),
+  ],
+);
+
+/// @agent claude-opus-5-6
+class _Supplies extends Fake implements SupplyItemProvider {
+  final List<VialHistory> histories;
+
+  _Supplies(this.histories);
+
+  @override
+  List<MedicationSupplyItem> get medicationItems =>
+      [for (final history in histories) history.item];
+
+  @override
+  VialHistory? historyOf(int supplyItemId) =>
+      histories.singleWhere((it) => it.item.id == supplyItemId);
+
+  @override
+  MedicationSupplyItem? getMostUsedItemForMedication(
+          Molecule molecule, AdministrationRoute route, Ester? ester) =>
+      medicationItems.where((it) => it.molecule == molecule).firstOrNull;
+}
+
+/// @agent claude-opus-5-6
+void main() {
+  tzdata.initializeTimeZones();
+  final now = DateTime(2026, 6, 12, 12);
+
+  MedicationIntake intake(
+    int id,
+    DateTime time,
+    String dose, {
+    Molecule molecule = _semaglutide,
+    AdministrationRoute route = _injection,
+    DosingBasis basis = DosingBasis.mass,
+    int? scheduleId,
+    Date? scheduledDate,
+    TimeOfDay? scheduledTime,
+  }) =>
+      MedicationIntake(
+        id: id,
+        takenDateTime: time.toUtc(),
+        takenTimeZone: 'Europe/Paris',
+        takenDose: mg(dose),
+        molecule: molecule,
+        administrationRoute: route,
+        dosingBasis: basis,
+        scheduleId: scheduleId,
+        scheduledDate: scheduledDate,
+        scheduledTime: scheduledTime,
+      );
+
+  MedicationSchedule schedule(
+    SchedulingStrategy scheduling, {
+    int id = 1,
+    String dose = '1',
+    Molecule molecule = _semaglutide,
+    Date? startDate,
+    AdministrationRoute route = _injection,
+  }) =>
+      MedicationSchedule(
+        id: id,
+        name: 'Schedule $id',
+        dose: mg(dose),
+        scheduling: scheduling,
+        startDate: startDate ?? Date(year: 2026, month: 6, day: 1),
+        molecule: molecule,
+        administrationRoute: route,
+        dosingBasis: DosingBasis.mass,
+      );
+
+  VialHistory blendVial(
+    int id,
+    List<(String, String)> parts, {
+    Map<int, String> doses = const {},
+  }) =>
+      VialHistory(
+        MedicationSupplyItem(
+          id: id,
+          name: 'Vial $id',
+          totalDose: mg('1000'),
+          usedDose: Decimal.zero,
+          dosePerUnit: mg('5'),
+          molecule: _blend,
+          administrationRoute: _injection,
+          dosingBasis: DosingBasis.mass,
+        ),
+        vial: Vial(
+          id: id,
+          supplyItemId: id,
+          stage: VialStage.inUse,
+          parts: [
+            for (final (name, amount) in parts)
+              CompoundPart(compound: name, amount: mg(amount)),
+          ],
+        ),
+        doses: [
+          for (final MapEntry(key: intakeId, value: amount) in doses.entries)
+            VialDose(
+              id: intakeId * 10 + id,
+              intakeId: intakeId,
+              time: now,
+              amount: mg(amount),
+            ),
+        ],
+      );
+
+  List<CompoundCurve> curvesOf(
+    List<MedicationIntake> intakes, {
+    List<VialHistory> vials = const [],
+    List<Regimen> regimens = const [],
+    Map<String, Decimal> typed = const {},
+    List<Fact> facts = const [],
+  }) =>
+      withClock(
+        Clock.fixed(now),
+        () => compoundCurves(
+          intakes: intakes,
+          supplies: _Supplies(vials),
+          schedules: [for (final regimen in regimens) regimen.schedule],
+          regimenOf: (it) =>
+              regimens.singleWhere((regimen) => regimen.schedule == it),
+          compoundFor: (molecule) => molecule.normalizedName == _tablet.name
+              ? _tabletCompound
+              : Compound(
+                  name: molecule.name,
+                  halfLifeHours: typed[molecule.normalizedName],
+                ),
+          facts: facts,
+        ),
+      );
+
+  Map<String, List<double>> amounts(List<CompoundCurve> curves) => {
+        for (final curve in curves)
+          curve.key.compound: [for (final dose in curve.taken) dose.amount],
+      };
+
+  DateTime june(int day, [int hour = 8]) => DateTime(2026, 6, day, hour);
+
+  Fact fact(List<String> compounds) => Fact(
+        id: 'half_life',
+        aspect: FactAspect.halfLife,
+        compounds: compounds,
+        halfLife: HalfLife(from: 5, to: 6, unit: TimeUnit.days),
+        text: LocalizedText(en: 'Text', de: 'Text'),
+        sources: [
+          FactSource(
+            kind: SourceKind.medicineLabel,
+            name: 'Label',
+            setId: '5a9ef4ea-c76a-4d34-a604-27c5b505f5a4',
+            quote: 'The elimination half-life is approximately 5-6 days in',
+            checkedBy: QuoteCheck.openFda,
+            checkedOn: DateTime.utc(2026, 12, 31),
+          ),
+        ],
+      );
+
+  test('the dose that was taken counts, not the one of the schedule', () {
+    final planned = schedule(const DailySchedule(intakeTimes: [_eight]));
+    final curves = curvesOf(
+      [intake(1, june(11), '0.25', scheduleId: 1)],
+      regimens: [Regimen(planned)],
+    );
+
+    expect(amounts(curves), {
+      'semaglutide': [0.25]
+    });
+  });
+
+  test('a blend counts as its parts', () {
+    final curves = curvesOf(
+      [intake(1, june(10), '6', molecule: _blend)],
+      vials: [
+        blendVial(5, [('Cagrilintide', '10'), ('Semaglutide', '5')],
+            doses: {1: '6'}),
+      ],
+    );
+
+    expect(amounts(curves), {
+      'cagrilintide': [4],
+      'semaglutide': [2]
+    });
+  });
+
+  test('a dose from two blends counts both, each with its own shares', () {
+    final curves = curvesOf(
+      [intake(1, june(10), '6', molecule: _blend)],
+      vials: [
+        blendVial(5, [('Cagrilintide', '1'), ('Semaglutide', '1')],
+            doses: {1: '2'}),
+        blendVial(6, [('Cagrilintide', '3'), ('Semaglutide', '1')],
+            doses: {1: '4'}),
+      ],
+    );
+
+    expect(amounts(curves), {
+      'cagrilintide': [4],
+      'semaglutide': [2]
+    });
+  });
+
+  test('what came from a deleted blend stays under its own name', () {
+    final curves = curvesOf(
+      [intake(1, june(10), '6', molecule: _blend)],
+      vials: [
+        blendVial(5, [('Cagrilintide', '1'), ('Semaglutide', '1')],
+            doses: {1: '2'}),
+      ],
+    );
+
+    expect(amounts(curves), {
+      'cagrilintide': [1],
+      'semaglutide': [1],
+      'cagrisema': [4]
+    });
+  });
+
+  test('a tablet counts as its parts, for each piece', () {
+    final curves =
+        curvesOf([intake(1, june(10), '2', molecule: _tablet, route: _oral)]);
+
+    expect(amounts(curves), {
+      'zinc': [20],
+      'iron': [1]
+    });
+  });
+
+  test('swallowed and injected doses never add up', () {
+    final curves = curvesOf([
+      intake(1, june(10), '1'),
+      intake(2, june(11), '14', route: _oral),
+    ]);
+
+    expect(curves.map((it) => (it.route, it.taken.single.amount)),
+        [(_oral, 14.0), (_injection, 1.0)]);
+  });
+
+  test('estradiol, patches and untaken doses have no compound curve', () {
+    expect(
+      curvesOf([
+        intake(1, june(10), '5', molecule: KnownMolecules.estradiol),
+        intake(2, june(10), '50', basis: DosingBasis.releaseRate),
+        intake(3, june(10), '0'),
+        MedicationIntake(
+          id: 4,
+          takenDose: mg('1'),
+          molecule: _semaglutide,
+          administrationRoute: _injection,
+          dosingBasis: DosingBasis.mass,
+        ),
+      ]),
+      isEmpty,
+    );
+  });
+
+  test('a half-life comes from the person, then from a fact', () {
+    final doses = [intake(1, june(10), '1')];
+    final sourced = curvesOf(doses, facts: [
+      fact(['semaglutide'])
+    ]).single;
+    final typed = curvesOf(doses, facts: [
+      fact(['semaglutide'])
+    ], typed: {
+      'semaglutide': mg('36')
+    }).single;
+
+    expect(sourced.halfLife!.shortestHours, 120);
+    expect(sourced.halfLife!.longestHours, 144);
+    expect(sourced.source!.id, 'half_life');
+    expect(typed.halfLife!.longestHours, 36);
+    expect(typed.source, isNull);
+    expect(
+        curvesOf(doses, facts: [
+          fact(['liraglutide'])
+        ]).single.halfLife,
+        isNull);
+  });
+
+  test('a half-life too small for a number counts as none', () {
+    expect(
+      curvesOf([intake(1, june(10), '1')],
+          typed: {'semaglutide': mg('0.${'0' * 400}1')}).single.halfLife,
+      isNull,
+    );
+  });
+
+  test('planned doses carry the amounts of the schedule from now on', () {
+    final titration = schedule(TitrationSchedule(
+      steps: [
+        for (final (week, dose) in [(1, '1'), (3, '2')])
+          TitrationStep(
+            startWeek: week,
+            dose: mg(dose),
+            scheduling: const DailySchedule(intakeTimes: [_eight]),
+          ),
+      ],
+    ));
+    final curve = curvesOf(
+      [
+        intake(1, june(12), '1',
+            scheduleId: 1,
+            scheduledDate: june(12).toDate,
+            scheduledTime: _eight),
+      ],
+      regimens: [Regimen(titration)],
+    ).single;
+
+    expect(curve.planned.first, (time: june(13), amount: 1.0));
+    expect(curve.planned.firstWhere((it) => it.amount == 2).time, june(15));
+  });
+
+  test('planned: not what is answered, paused, over or a reminder only', () {
+    final daily = schedule(const DailySchedule(intakeTimes: [_eight]));
+    final taken = [
+      intake(1, june(12), '1',
+          scheduleId: 1, scheduledDate: june(12).toDate, scheduledTime: _eight),
+    ];
+    List<AmountAt> planned(Regimen regimen) =>
+        curvesOf(taken, regimens: [regimen]).single.planned;
+
+    expect(planned(Regimen(daily)).first, (time: june(13), amount: 1.0));
+    expect(planned(Regimen(daily)), hasLength(plannedDays));
+    expect(
+        planned(Regimen(daily,
+            state: ScheduleState(
+                scheduleId: 1, endDate: Date(year: 2026, month: 6, day: 14)))),
+        hasLength(2));
+    expect(
+        planned(Regimen(daily,
+            state: const ScheduleState(scheduleId: 1, reminderOnly: true))),
+        isEmpty);
+    expect(
+        planned(Regimen(daily, changes: [
+          ScheduleChange(
+              before: daily, dateTime: june(12), status: RegimenStatus.paused),
+        ])),
+        isEmpty);
+  });
+
+  test('a planned dose before 04:00 is on the next calendar day', () {
+    final night = schedule(
+        const DailySchedule(intakeTimes: [TimeOfDay(hour: 1, minute: 30)]));
+    final curve =
+        curvesOf([intake(1, june(10), '1')], regimens: [Regimen(night)]).single;
+
+    expect(curve.planned.first.time, DateTime(2026, 6, 13, 1, 30));
+  });
+
+  test('planned doses of a blend count as its parts', () {
+    final daily =
+        schedule(const DailySchedule(intakeTimes: [_eight]), molecule: _blend);
+    final curves = curvesOf(
+      [intake(1, june(11), '3', molecule: _blend)],
+      vials: [
+        blendVial(5, [('Cagrilintide', '2'), ('Semaglutide', '1')],
+            doses: {1: '3'}),
+      ],
+      regimens: [Regimen(daily)],
+    );
+
+    expect({
+      for (final curve in curves)
+        curve.key.compound: curve.planned.last.amount.toStringAsFixed(3),
+    }, {
+      'cagrilintide': '0.667',
+      'semaglutide': '0.333'
+    });
+  });
+
+  test('the hour of a clock change does not count twice', () {
+    final before = DateTime(2026, 3, 28, 12);
+    final after = DateTime(2026, 3, 29, 12);
+    final curve = curvesOf([intake(1, before, '8')]).single;
+
+    expect(after.difference(before).inHours, 23,
+        reason: 'run with TZ=Europe/Paris');
+    expect(Elimination(23, curve.taken).leftAt(after), closeTo(4, 1e-12));
+  });
+
+  test('1,500 random diaries against a sum of my own', () {
+    final random = Random(5);
+    const names = ['Semaglutide', 'Cagrilintide', 'Zinc', 'Iron'];
+    for (var diary = 0; diary < 1500; diary++) {
+      final halfLives = {
+        for (final name in names)
+          name.toLowerCase(): Decimal.fromInt(1 + random.nextInt(400)),
+      };
+      final expected =
+          <(String, AdministrationRoute), List<(DateTime, double)>>{};
+      void expectDose(String name, AdministrationRoute route, DateTime time,
+              double amount) =>
+          expected.putIfAbsent(
+              (name.toLowerCase(), route), () => []).add((time, amount));
+
+      final intakes = <MedicationIntake>[];
+      final drawn = [<int, String>{}, <int, String>{}];
+      final shares = [
+        for (var i = 0; i < 2; i++)
+          [1 + random.nextInt(9), 1 + random.nextInt(9)],
+      ];
+      final count = 1 + random.nextInt(30);
+      for (var id = 1; id <= count; id++) {
+        final time =
+            now.subtract(Duration(minutes: random.nextInt(60 * 24 * 300)));
+        final tenths = 1 + random.nextInt(200);
+        final dose = '${tenths / 10}';
+        final isDeleted = random.nextInt(6) == 0;
+        switch (random.nextInt(4)) {
+          case 0:
+            final route = random.nextBool() ? _injection : _oral;
+            if (isDeleted) break;
+            intakes.add(intake(id, time, dose, route: route));
+            expectDose('Semaglutide', route, time, tenths / 10);
+          case 1:
+            final pieces = 1 + random.nextInt(3);
+            if (isDeleted) break;
+            intakes.add(
+                intake(id, time, '$pieces', molecule: _tablet, route: _oral));
+            expectDose('Zinc', _oral, time, pieces * 10);
+            expectDose('Iron', _oral, time, pieces * 0.5);
+          case final kind:
+            final fromSecond = kind == 2 ? 0 : random.nextInt(tenths + 1);
+            if (isDeleted) break;
+            intakes.add(intake(id, time, dose, molecule: _blend));
+            for (final (vial, part)
+                in [tenths - fromSecond, fromSecond].indexed) {
+              if (part == 0) continue;
+              drawn[vial][id] = '${part / 10}';
+              final [first, second] = shares[vial];
+              final whole = first + second;
+              expectDose(
+                  'Cagrilintide', _injection, time, part / 10 * first / whole);
+              expectDose(
+                  'Semaglutide', _injection, time, part / 10 * second / whole);
+            }
+        }
+      }
+      final curves = curvesOf(
+        intakes..shuffle(random),
+        vials: [
+          for (var i = 0; i < 2; i++)
+            blendVial(
+              5 + i,
+              [
+                ('Cagrilintide', '${shares[i][0]}'),
+                ('Semaglutide', '${shares[i][1]}'),
+              ],
+              doses: drawn[i],
+            ),
+        ],
+        typed: halfLives,
+      );
+
+      expect({
+        for (final curve in curves) (curve.key.compound, curve.route)
+      }, expected.keys.toSet(), reason: 'diary $diary');
+      for (final curve in curves) {
+        final hours = curve.halfLife!.longestHours;
+        final own = expected[(curve.key.compound, curve.route)]!;
+        double leftAt(DateTime time) {
+          var sum = 0.0;
+          for (final (taken, amount) in own) {
+            final minutes =
+                (time.microsecondsSinceEpoch - taken.microsecondsSinceEpoch) /
+                    60000000;
+            if (minutes >= 0) {
+              sum += amount * exp(-ln2 * minutes / 60 / hours);
+            }
+          }
+          return sum;
+        }
+
+        final elimination = Elimination(hours, curve.taken);
+        final from = now.subtract(Duration(days: random.nextInt(300)));
+        expect(elimination.leftAt(from),
+            closeTo(leftAt(from), 1e-9 * (1 + leftAt(from))),
+            reason: 'diary $diary');
+        final points = elimination.between(from, now, samples: 7);
+        expect(
+            points.last.amount, closeTo(leftAt(now), 1e-9 * (1 + leftAt(now))),
+            reason: 'diary $diary');
+        for (final (index, point) in points.indexed) {
+          if (index + 1 < points.length &&
+              points[index + 1].time == point.time) {
+            continue;
+          }
+          expect(point.amount,
+              closeTo(leftAt(point.time), 1e-9 * (1 + leftAt(point.time))),
+              reason: 'diary $diary');
+        }
+      }
+    }
+  });
+
+  test('three years of daily doses', () {
+    final daily = schedule(const DailySchedule(intakeTimes: [_eight]),
+        startDate: Date(year: 2023, month: 6, day: 13));
+    final intakes = [
+      for (var day = 0; day < 1096; day++)
+        intake(day + 1, DateTime(2023, 6, 13 + day, 8), '1',
+            scheduleId: 1,
+            scheduledDate: DateTime(2023, 6, 13 + day, 8).toDate,
+            scheduledTime: _eight),
+    ];
+    curvesOf(intakes, regimens: [Regimen(daily)]);
+    final watch = Stopwatch()..start();
+    final curve = curvesOf(intakes, regimens: [Regimen(daily)]).single;
+    final built = watch.elapsedMilliseconds;
+    watch.reset();
+    final points = Elimination(168, curve.dosesFrom(now))
+        .between(DateTime(2025, 12, 12), DateTime(2026, 12, 12), samples: 300);
+    final drawn = watch.elapsedMilliseconds;
+
+    printOnFailure('built in $built ms, drawn in $drawn ms');
+    expect(built + drawn, lessThan(500));
+    expect(curve.taken, hasLength(1096));
+    expect(points.length, lessThan(1100));
+  });
+}

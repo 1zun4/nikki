@@ -916,7 +916,7 @@
   "halfLifeMissingHow": "Without a half-life there is no curve. Tap a compound and type in its half-life, for example from the package leaflet.",
   "halfLifeNoneMissing": "Every compound has a half-life",
   "halfLifeType": "Type in a half-life",
-  "halfLifeHint": "The time in which half of it is gone. Your number replaces one from a source. Delete it to go back.",
+  "halfLifeHint": "The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.",
   "halfLifeCalculator": "Half-life calculator",
   "halfLifeInterval": "Time between two doses",
   "halfLifeLeftAtNext": "Left when the next dose comes",

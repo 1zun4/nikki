@@ -2616,7 +2616,7 @@ class TranslationsDe extends Translations
   String get halfLifeType => 'Halbwertszeit eintragen';
   @override
   String get halfLifeHint =>
-      'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Lösche sie, um zurückzugehen.';
+      'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.';
   @override
   String get halfLifeCalculator => 'Halbwertszeit-Rechner';
   @override
@@ -4516,7 +4516,7 @@ extension on TranslationsDe {
           'halfLifeNoneMissing' => 'Jeder Stoff hat eine Halbwertszeit',
           'halfLifeType' => 'Halbwertszeit eintragen',
           'halfLifeHint' =>
-            'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Lösche sie, um zurückzugehen.',
+            'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.',
           'halfLifeCalculator' => 'Halbwertszeit-Rechner',
           'halfLifeInterval' => 'Zeit zwischen zwei Dosen',
           'halfLifeLeftAtNext' => 'Übrig, wenn die nächste Dosis kommt',

@@ -224,6 +224,7 @@ void main() {
                 'compounds',
                 'alongside',
                 'aspect',
+                'halfLife',
                 'label',
                 'text',
                 'sources',
@@ -231,6 +232,10 @@ void main() {
               },
               '${file.path} ${factMap['id']}');
           _checkStatementKeys(factMap, '${file.path} ${factMap['id']}');
+          if (factMap['halfLife'] case final Map<String, dynamic> halfLife) {
+            _expectOnlyKeys(halfLife, const {'from', 'to', 'unit'},
+                '${file.path} ${factMap['id']} halfLife');
+          }
           for (final other
               in (factMap['disagreeing'] as List<dynamic>?) ?? const []) {
             final otherMap = other as Map<String, dynamic>;
@@ -247,6 +252,20 @@ void main() {
       final ids = facts.map((fact) => fact.id).toList();
 
       expect(ids, unorderedEquals(ids.toSet()));
+    });
+
+    test('a sourced half-life in hours', () {
+      expect({
+        for (final fact in facts)
+          if (fact.halfLife case final halfLife?)
+            for (final compound in fact.compounds)
+              compound: (halfLife.shortestHours, halfLife.longestHours),
+      }, {
+        'dulaglutide': (120, 120),
+        'liraglutide': (13, 13),
+        'semaglutide': (168, 168),
+        'tirzepatide': (120, 144),
+      });
     });
 
     test('every number is the same in both languages in the same order', () {
