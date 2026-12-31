@@ -286,27 +286,39 @@ void main() {
       });
     }
 
-    testWidgets('the dates below the chart keep apart', (tester) async {
-      useSize(tester, const Size(320, 7000));
-      await useGerman();
-      await fill(tester);
-      await show(tester, const ForecastPage(), locale: const Locale('de'));
-      final dates = [
-        for (final element in find
-            .descendant(
-              of: find.byType(BodyLineChart),
-              matching: find.textContaining(RegExp(r' 20\d\d$')),
-            )
-            .evaluate())
-          tester.getRect(find.byWidget(element.widget)),
-      ]..sort((a, b) => a.left.compareTo(b.left));
-      expect(dates.length, greaterThan(1));
-      for (var i = 1; i < dates.length; i++) {
-        expect(dates[i].left, greaterThan(dates[i - 1].right));
-      }
-      expect(dates.last.right,
-          lessThanOrEqualTo(tester.getRect(find.byType(BodyLineChart)).right));
-    });
+    for (final width in [320.0, 360.0, 412.0]) {
+      testWidgets('the dates below the chart keep apart at $width dp',
+          (tester) async {
+        useSize(tester, Size(width, 7000));
+        await useGerman();
+        await fill(tester);
+        await show(tester, const ForecastPage(), locale: const Locale('de'));
+        for (final range in BodyChartRange.values) {
+          await tester.tap(find.text(range.label).first);
+          await tester.pumpAndSettle();
+          final dates = [
+            for (final element in find
+                .descendant(
+                  of: find.byType(BodyLineChart),
+                  matching: find.textContaining(RegExp(
+                      r'^\d+\. [A-Zä-ü]+\.?$| 20\d\d$',
+                      caseSensitive: false)),
+                )
+                .evaluate())
+              tester.getRect(find.byWidget(element.widget)),
+          ]..sort((a, b) => a.left.compareTo(b.left));
+          expect(dates.length, greaterThan(1), reason: range.label);
+          for (var i = 1; i < dates.length; i++) {
+            expect(dates[i].left, greaterThan(dates[i - 1].right + 4),
+                reason: range.label);
+          }
+          expect(
+              dates.last.right,
+              lessThanOrEqualTo(
+                  tester.getRect(find.byType(BodyLineChart)).right));
+        }
+      });
+    }
   });
 
   testWidgets('without a plan the page shows a range of the present course',
