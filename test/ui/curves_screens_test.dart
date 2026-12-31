@@ -32,6 +32,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/theme/material_ui_theme.dart';
+import 'package:mona/ui/views/home/settings/compounds/compound_form_page.dart';
 import 'package:mona/ui/views/levels/amount_chart.dart';
 import 'package:mona/ui/views/levels/compound_curve_page/compound_curve_page.dart';
 import 'package:mona/ui/views/levels/compound_curve_page/missing_half_lives_page.dart';
@@ -183,6 +184,7 @@ void main() {
     Molecule molecule = _semaglutide,
     Ester? ester,
     int? scheduleId,
+    AdministrationRoute route = AdministrationRoute.injection,
   }) =>
       MedicationIntake(
         id: id,
@@ -191,7 +193,7 @@ void main() {
         takenDose: mg(dose),
         molecule: molecule,
         ester: ester,
-        administrationRoute: AdministrationRoute.injection,
+        administrationRoute: route,
         dosingBasis: DosingBasis.mass,
         scheduleId: scheduleId,
       );
@@ -237,6 +239,40 @@ void main() {
       expect(key('curve_estradiol'), findsNothing);
       expect(key('curve_bpc-157'), findsNothing);
       expect(find.text('1 compound without a half-life'), findsOneWidget);
+    });
+  });
+
+  testWidgets('one compound by two routes and in two units', (tester) async {
+    sized(tester);
+    const somatropin = Molecule(name: 'My hormone', massUnit: 'mg');
+    const inUnits = Molecule(name: 'My hormone', massUnit: 'IU');
+    await run(() async {
+      await tester.runAsync(() async {
+        await intakes.addAll([
+          intake(1, DateTime(2026, 6, 5, 12), '1'),
+          intake(2, DateTime(2026, 6, 5, 12), '14',
+              route: AdministrationRoute.oral),
+          intake(3, DateTime(2026, 6, 11, 12), '2', molecule: somatropin),
+          intake(4, DateTime(2026, 6, 11, 12), '6', molecule: inUnits),
+        ]);
+        await preferences.setHalfLife(somatropin, mg('24'));
+      });
+      await tester.pumpWidget(wrap(const LevelsPage()));
+      await flush(tester);
+
+      expect(tester.takeException(), isNull);
+      for (final title in [
+        'Semaglutide (Injection)',
+        'Semaglutide (Oral)',
+        'My hormone (mg)',
+        'My hormone (IU)',
+      ]) {
+        expect(find.text(title), findsOneWidget);
+      }
+      expect(find.text('0.5\u00A0mg'), findsOneWidget);
+      expect(find.text('7\u00A0mg'), findsOneWidget);
+      expect(find.text('1\u00A0mg'), findsOneWidget);
+      expect(find.text('3\u00A0IU'), findsOneWidget);
     });
   });
 
@@ -347,6 +383,101 @@ void main() {
       await flush(tester);
       expect(find.text('There are no doses of this compound anymore.'),
           findsOneWidget);
+    });
+  });
+
+  testWidgets('a dose logged for later is no end of the doses', (tester) async {
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() => intakes.addAll([
+            intake(1, DateTime(2026, 6, 5, 12), '162.5'),
+            intake(2, DateTime(2026, 6, 14, 12), '1'),
+          ]));
+      await tester
+          .pumpWidget(wrap(CompoundCurvePage(curveKey: _keyOf(_semaglutide))));
+      await flush(tester);
+
+      expect(find.text('50% of the last dose (162.5\u00A0mg)'), findsOneWidget);
+      expect(find.textContaining('With planned doses', findRichText: true),
+          findsOneWidget);
+    });
+  });
+
+  testWidgets('swallowed semaglutide says how little is absorbed',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() => intakes.add(intake(
+          1, DateTime(2026, 6, 5, 12), '14',
+          route: AdministrationRoute.oral)));
+      await tester.pumpWidget(wrap(const CompoundCurvePage(curveKey: (
+        compound: 'semaglutide',
+        unit: 'mg',
+        route: AdministrationRoute.oral,
+      ))));
+      await flush(tester);
+      expect(find.textContaining('also what never gets into the blood'),
+          findsOneWidget);
+      expect(find.textContaining('Patches are not counted'), findsOneWidget);
+
+      await tapKey(tester, 'curveSource');
+      expect(find.textContaining('oral dose of 25'), findsNothing);
+      expect(
+          find.textContaining('The half-life is about 1 week'), findsOneWidget);
+      expect(find.textContaining('of newer tablets 1% to 2%'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a route without a source is missing by its name',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() => intakes.addAll([
+            intake(1, DateTime(2026, 6, 5, 12), '5', molecule: _tirzepatide),
+            intake(2, DateTime(2026, 6, 6, 12), '5',
+                molecule: _tirzepatide, route: AdministrationRoute.oral),
+            intake(3, DateTime(2026, 6, 6, 12), '1',
+                molecule: _bpc, route: AdministrationRoute.oral),
+          ]));
+      await tester.pumpWidget(wrap(const MissingHalfLivesPage()));
+      await flush(tester);
+
+      expect(find.text('Tirzepatide (Oral)'), findsOneWidget);
+      expect(find.text('BPC-157'), findsOneWidget);
+    });
+  });
+
+  testWidgets('one piece left is no plural', (tester) async {
+    const capsule = Molecule(name: 'My capsule', massUnit: 'pieces');
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() async {
+        await preferences.setHalfLife(capsule, mg('24'));
+        await intakes
+            .add(intake(1, DateTime(2026, 6, 11, 12), '2', molecule: capsule));
+      });
+      await tester.pumpWidget(wrap(const LevelsPage()));
+      await flush(tester);
+
+      expect(find.text('1\u00A0piece'), findsOneWidget);
+    });
+  });
+
+  testWidgets('typing a half-life says that it counts for everybody',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      for (final page in [
+        const HalfLifePage(molecule: _bpc),
+        const CompoundFormPage(),
+      ]) {
+        await tester.pumpWidget(wrap(page));
+        await flush(tester);
+        expect(
+            find.textContaining(
+                'A half-life counts for everybody in this app.'),
+            findsOneWidget);
+      }
     });
   });
 
@@ -491,6 +622,13 @@ void main() {
                     locale: Locale(language)),
               ));
               await flush(tester);
+              if (name != 'levels') {
+                tester
+                    .state<NavigatorState>(find.byType(Navigator))
+                    .push(MaterialPageRoute<void>(builder: (_) => page));
+                await flush(tester);
+                expect(find.byType(BackButton), findsOneWidget);
+              }
               if (name == 'calculator') {
                 await tester.enterText(key('calculatorHalfLife'), '5');
                 await tester.enterText(key('calculatorInterval'), '7');
@@ -534,6 +672,7 @@ void main() {
                 }
                 _expectLabelsApart(tester, '$name $index');
                 expect(_brokenWords(tester), isEmpty, reason: '$name $index');
+                expect(_cutTexts(tester), isEmpty, reason: '$name $index');
               }
             }
           });
@@ -566,6 +705,12 @@ void _expectLabelsApart(WidgetTester tester, String reason) {
     }
   }
 }
+
+/// @agent claude-opus-5-6
+Set<String> _cutTexts(WidgetTester tester) => {
+      for (final text in tester.allRenderObjects.whereType<RenderParagraph>())
+        if (text.didExceedMaxLines) text.text.toPlainText(),
+    };
 
 /// @agent claude-opus-5-6
 Set<String> _brokenWords(WidgetTester tester) => {

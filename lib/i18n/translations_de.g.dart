@@ -2570,7 +2570,7 @@ class TranslationsDe extends Translations
   String forecastStageTransition({required Object kcal}) =>
       'Von ${kcal} am Tag bis zum Halten';
   @override
-  String get curvesTitle => 'Noch im Körper';
+  String get curvesTitle => 'Übrig von den Dosen';
   @override
   String get curveLeft => 'Übrig';
   @override
@@ -2602,7 +2602,7 @@ class TranslationsDe extends Translations
   String get curveNoonDoses => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.';
   @override
   String get curveLeavesOut =>
-      'Reine Rechnung: Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: wie und wie viel einer Dosis aufgenommen wird, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.';
+      'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.';
   @override
   String get curveGone => 'Von diesem Stoff gibt es keine Dosen mehr.';
   @override
@@ -2618,9 +2618,14 @@ class TranslationsDe extends Translations
   String get halfLifeHint =>
       'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.';
   @override
+  String get curvePatches => 'Pflaster zählen nicht mit.';
+  @override
+  String get halfLifeForEverybody =>
+      'Eine Halbwertszeit gilt für alle Personen in dieser App.';
+  @override
   String get halfLifeCalculator => 'Halbwertszeit-Rechner';
   @override
-  String get halfLifeInterval => 'Zeit zwischen zwei Dosen';
+  String get halfLifeInterval => 'Dosisabstand';
   @override
   String get halfLifeLeftAtNext => 'Übrig, wenn die nächste Dosis kommt';
   @override
@@ -2631,11 +2636,11 @@ class TranslationsDe extends Translations
   String halfLifeTimesDose({required Object amount}) =>
       '${amount} × eine Dosis';
   @override
-  String get halfLifeNearlyLevel => 'Fast gleichbleibend nach';
+  String get halfLifeNearlyLevel => 'Bis es fast gleich bleibt';
   @override
   String get halfLifeOnceLevel => 'Wenn es sich eingependelt hat';
   @override
-  String get halfLifeDrawn => 'Im Körper, in Dosen';
+  String get halfLifeDrawn => 'Übrig, in Dosen';
   @override
   String get halfLifeDrawing => 'Dosen im gleichen Abstand, ab der ersten';
   @override
@@ -4489,7 +4494,7 @@ extension on TranslationsDe {
             'Verdauung zählt als Anteil der gegessenen Energie.',
           'forecastStageTransition' => ({required Object kcal}) =>
               'Von ${kcal} am Tag bis zum Halten',
-          'curvesTitle' => 'Noch im Körper',
+          'curvesTitle' => 'Übrig von den Dosen',
           'curveLeft' => 'Übrig',
           'curveLeftNow' => 'Jetzt noch übrig',
           'curveShare' => ({required Object percent, required Object dose}) =>
@@ -4508,7 +4513,7 @@ extension on TranslationsDe {
             'Das Band liegt zwischen der kürzeren und der längeren Halbwertszeit.',
           'curveNoonDoses' => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.',
           'curveLeavesOut' =>
-            'Reine Rechnung: Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: wie und wie viel einer Dosis aufgenommen wird, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.',
+            'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.',
           'curveGone' => 'Von diesem Stoff gibt es keine Dosen mehr.',
           'halfLifeMissingTitle' => 'Ohne Halbwertszeit',
           'halfLifeMissingHow' =>
@@ -4517,16 +4522,19 @@ extension on TranslationsDe {
           'halfLifeType' => 'Halbwertszeit eintragen',
           'halfLifeHint' =>
             'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.',
+          'curvePatches' => 'Pflaster zählen nicht mit.',
+          'halfLifeForEverybody' =>
+            'Eine Halbwertszeit gilt für alle Personen in dieser App.',
           'halfLifeCalculator' => 'Halbwertszeit-Rechner',
-          'halfLifeInterval' => 'Zeit zwischen zwei Dosen',
+          'halfLifeInterval' => 'Dosisabstand',
           'halfLifeLeftAtNext' => 'Übrig, wenn die nächste Dosis kommt',
           'halfLifeHighest' => 'Höchstwert, direkt nach einer Dosis',
           'halfLifeLowest' => 'Tiefstwert, direkt vor einer Dosis',
           'halfLifeTimesDose' => ({required Object amount}) =>
               '${amount} × eine Dosis',
-          'halfLifeNearlyLevel' => 'Fast gleichbleibend nach',
+          'halfLifeNearlyLevel' => 'Bis es fast gleich bleibt',
           'halfLifeOnceLevel' => 'Wenn es sich eingependelt hat',
-          'halfLifeDrawn' => 'Im Körper, in Dosen',
+          'halfLifeDrawn' => 'Übrig, in Dosen',
           'halfLifeDrawing' => 'Dosen im gleichen Abstand, ab der ersten',
           'halfLifeArithmetic' => (
                   {required Object count, required Object percent}) =>

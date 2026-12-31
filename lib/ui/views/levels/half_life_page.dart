@@ -67,7 +67,7 @@ class _HalfLifePageState extends State<HalfLifePage> {
             name: 'halfLife',
             onChanged: () => setState(() {}),
           ),
-          Text(t.halfLifeHint),
+          Text('${t.halfLifeHint} ${t.halfLifeForEverybody}'),
         ],
       );
 }

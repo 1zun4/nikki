@@ -4,7 +4,9 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/compound_curves.dart';
+import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/half_life.dart';
+import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/half_life_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -23,6 +25,7 @@ import 'package:mona/ui/widgets/minute_ticker.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/util/fractional_days.dart';
+import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 class CompoundCurvePage extends StatefulWidget {
@@ -49,6 +52,14 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
     setState(() => _targetDate = _targetDate.subtract(shift));
   }
 
+  List<Fact> _absorptionOf(CompoundCurve curve) => [
+        for (final fact in context.read<FactProvider>().allFacts)
+          if (fact.aspect == FactAspect.halfLife &&
+              fact.halfLife == null &&
+              fact.compounds.contains(curve.key.compound))
+            fact,
+      ];
+
   void _showSource(CompoundCurve curve) => showModalBottomSheet<void>(
         context: context,
         showDragHandle: true,
@@ -65,6 +76,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                     padding: const EdgeInsets.all(contentInset),
                     child: Text(t.curveTypedBy),
                   ),
+                for (final fact in _absorptionOf(curve)) FactTile(fact),
                 Padding(
                   padding: const EdgeInsets.all(contentInset),
                   child: Text(t.curveLeavesOut),
@@ -81,7 +93,9 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
     final halfLife = curve?.halfLife;
     return LiquidGlassBottomClamp(
       child: Scaffold(
-        appBar: AppBar(title: curve == null ? null : Text(titleOf(curve))),
+        appBar: AppBar(
+          title: curve == null ? null : FittedTitle(titleOf(curve)),
+        ),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: pagePadding.copyWith(top: 8, bottom: 24),
@@ -124,6 +138,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                         if (halfLife?.isRange ?? false) t.curveBand,
                         if (curve.planned.isNotEmpty) t.curveNoonDoses,
                         t.curveLeavesOut,
+                        t.curvePatches,
                       ].join('\n\n'),
                     ),
                   ),
@@ -144,7 +159,8 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
     final from = _targetDate.subtract(Duration(days: days ~/ 2));
     final to = _targetDate.add(Duration(days: (days - 1) ~/ 2));
     final lines = curve.linesBetween(halfLife, from, to, samples: 300);
-    final hasPlanned = curve.planned
+    final hasPlanned = curve
+        .dosesFrom(now)
         .any((dose) => dose.time.isAfter(now) && !dose.time.isAfter(to));
     final (low, high) = curve.leftAt(halfLife, now);
     final left = curve.molecule.localizedLeft(low, high);
@@ -237,7 +253,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                 Text(t.curveShare(
                   percent:
                       localizedShare(low / last.amount, high / last.amount),
-                  dose: curve.molecule.localizedLeft(last.amount, last.amount),
+                  dose: curve.molecule.localizedDose(last.amount),
                 )),
               ],
             ],

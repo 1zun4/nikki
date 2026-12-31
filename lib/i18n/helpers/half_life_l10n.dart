@@ -91,13 +91,21 @@ extension AmountLeftL10n on Molecule {
 
   String get localizedUnitOfLeft => localizedDisplayUnit(DosingBasis.mass);
 
-  String localizedLeft(double low, double high) {
-    final text = _between(
-      low * shownPerStored,
-      high * shownPerStored,
-      smallest: 0.001,
-      format: localizedNumber,
+  String localizedLeft(double low, double high) => _withUnit(_between(
+        low * shownPerStored,
+        high * shownPerStored,
+        smallest: 0.001,
+        format: localizedNumber,
+      ));
+
+  String localizedDose(double amount) =>
+      _withUnit(localizedNumber(amount * shownPerStored, digits: 5));
+
+  String _withUnit(String amount) {
+    final unit = localizedDisplayUnit(
+      DosingBasis.mass,
+      count: amount == localizedNumber(1) ? Decimal.one : null,
     );
-    return '$text$_noBreak$localizedUnitOfLeft';
+    return '$amount$_noBreak$unit';
   }
 }

@@ -3721,8 +3721,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String forecastStageTransition({required Object kcal}) =>
       'From ${kcal} a day to upkeep';
 
-  /// en: 'Still in the body'
-  String get curvesTitle => 'Still in the body';
+  /// en: 'Left of the doses'
+  String get curvesTitle => 'Left of the doses';
 
   /// en: 'Left'
   String get curveLeft => 'Left';
@@ -3765,9 +3765,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Planned doses without a time count from noon.'
   String get curveNoonDoses => 'Planned doses without a time count from noon.';
 
-  /// en: 'Pure arithmetic: every half-life, half of the rest is gone. Left out: how a dose is absorbed and how much of it, liver and kidneys, food, and differences from person to person. It is not a blood level.'
+  /// en: 'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.'
   String get curveLeavesOut =>
-      'Pure arithmetic: every half-life, half of the rest is gone. Left out: how a dose is absorbed and how much of it, liver and kidneys, food, and differences from person to person. It is not a blood level.';
+      'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.';
 
   /// en: 'There are no doses of this compound anymore.'
   String get curveGone => 'There are no doses of this compound anymore.';
@@ -3789,11 +3789,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get halfLifeHint =>
       'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.';
 
+  /// en: 'Patches are not counted.'
+  String get curvePatches => 'Patches are not counted.';
+
+  /// en: 'A half-life counts for everybody in this app.'
+  String get halfLifeForEverybody =>
+      'A half-life counts for everybody in this app.';
+
   /// en: 'Half-life calculator'
   String get halfLifeCalculator => 'Half-life calculator';
 
-  /// en: 'Time between two doses'
-  String get halfLifeInterval => 'Time between two doses';
+  /// en: 'Dose interval'
+  String get halfLifeInterval => 'Dose interval';
 
   /// en: 'Left when the next dose comes'
   String get halfLifeLeftAtNext => 'Left when the next dose comes';
@@ -3813,8 +3820,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Once it has levelled off'
   String get halfLifeOnceLevel => 'Once it has levelled off';
 
-  /// en: 'In the body, in doses'
-  String get halfLifeDrawn => 'In the body, in doses';
+  /// en: 'Left, in doses'
+  String get halfLifeDrawn => 'Left, in doses';
 
   /// en: 'Doses at the same interval, from the first one'
   String get halfLifeDrawing =>
@@ -5711,7 +5718,7 @@ extension on Translations {
             'Digestion counts as a share of the energy eaten.',
           'forecastStageTransition' => ({required Object kcal}) =>
               'From ${kcal} a day to upkeep',
-          'curvesTitle' => 'Still in the body',
+          'curvesTitle' => 'Left of the doses',
           'curveLeft' => 'Left',
           'curveLeftNow' => 'Left now',
           'curveShare' => ({required Object percent, required Object dose}) =>
@@ -5730,7 +5737,7 @@ extension on Translations {
             'The band lies between the shorter and the longer half-life.',
           'curveNoonDoses' => 'Planned doses without a time count from noon.',
           'curveLeavesOut' =>
-            'Pure arithmetic: every half-life, half of the rest is gone. Left out: how a dose is absorbed and how much of it, liver and kidneys, food, and differences from person to person. It is not a blood level.',
+            'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.',
           'curveGone' => 'There are no doses of this compound anymore.',
           'halfLifeMissingTitle' => 'Without a half-life',
           'halfLifeMissingHow' =>
@@ -5739,8 +5746,11 @@ extension on Translations {
           'halfLifeType' => 'Type in a half-life',
           'halfLifeHint' =>
             'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.',
+          'curvePatches' => 'Patches are not counted.',
+          'halfLifeForEverybody' =>
+            'A half-life counts for everybody in this app.',
           'halfLifeCalculator' => 'Half-life calculator',
-          'halfLifeInterval' => 'Time between two doses',
+          'halfLifeInterval' => 'Dose interval',
           'halfLifeLeftAtNext' => 'Left when the next dose comes',
           'halfLifeHighest' => 'Highest, right after a dose',
           'halfLifeLowest' => 'Lowest, right before a dose',
@@ -5748,7 +5758,7 @@ extension on Translations {
               '${amount} × one dose',
           'halfLifeNearlyLevel' => 'Nearly level after',
           'halfLifeOnceLevel' => 'Once it has levelled off',
-          'halfLifeDrawn' => 'In the body, in doses',
+          'halfLifeDrawn' => 'Left, in doses',
           'halfLifeDrawing' => 'Doses at the same interval, from the first one',
           'halfLifeArithmetic' => (
                   {required Object count, required Object percent}) =>
