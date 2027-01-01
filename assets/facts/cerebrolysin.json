@@ -59,15 +59,15 @@
         "injection"
       ],
       "text": {
-        "en": "In dementia from poor blood flow to the brain, courses of cerebrolysin into a vein improved thinking in 3 studies with 420 people. The Cochrane review calls the evidence weak and the effect possibly too small to matter to patients.",
-        "de": "Bei Demenz durch schlechte Durchblutung des Gehirns verbesserten Kuren mit Cerebrolysin in die Vene das Denken in 3 Studien mit 420 Menschen. Die Cochrane-Übersicht nennt die Belege schwach und die Wirkung womöglich zu klein, um für Patienten wichtig zu sein."
+        "en": "In dementia from poor blood flow to the brain, courses of cerebrolysin into a vein improved thinking in 3 studies with 420 people. The Cochrane review calls the evidence weak and the effect possibly too small to matter to patients. The pharmaceutical industry supported at least 3 of its 6 studies.",
+        "de": "Bei Demenz durch schlechte Durchblutung des Gehirns verbesserten Kuren mit Cerebrolysin in die Vene das Denken in 3 Studien mit 420 Menschen. Die Cochrane-Übersicht nennt die Belege schwach und die Wirkung womöglich zu klein, um wichtig zu sein. Mindestens 3 ihrer 6 Studien unterstützte die Pharmaindustrie."
       },
       "sources": [
         {
           "kind": "review",
           "pmid": "31710397",
           "doi": "10.1002/14651858.CD008900.pub3",
-          "quote": "Combining the MMSE and ADAS-cog+ data (three studies, 420 people), there was a beneficial effect of Cerebrolysin (SMD 0.36, 95% CI 0.13 to 0.58; very low-quality evidence). […] Courses of intravenous Cerebrolysin improved cognition and general function in people living with vascular dementia, with no suggestion of adverse effects. However, these data are not definitive. […] If there are benefits of Cerebrolysin, the effects may be too small to be clinically meaningful. […] the supporting evidence base is weak.",
+          "quote": "We identified six randomised controlled trials with a total of 597 participants that were eligible for inclusion in the 2013 review. […] Where details of funding were available, all studies were supported by the pharmaceutical industry (three studies). […] Combining the MMSE and ADAS-cog+ data (three studies, 420 people), there was a beneficial effect of Cerebrolysin (SMD 0.36, 95% CI 0.13 to 0.58; very low-quality evidence). […] Courses of intravenous Cerebrolysin improved cognition and general function in people living with vascular dementia, with no suggestion of adverse effects. However, these data are not definitive. […] If there are benefits of Cerebrolysin, the effects may be too small to be clinically meaningful. […] the supporting evidence base is weak.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
