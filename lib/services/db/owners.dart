@@ -25,6 +25,10 @@ const _shared = {
 };
 
 /// @agent claude-opus-5-6
+bool hasOwner(String table) =>
+    _tables.contains(table) && !_shared.contains(table);
+
+/// @agent claude-opus-5-6
 String visibleRows(String table, {int? person}) {
   final viewer = person ?? selectedPerson;
   return 'COALESCE('

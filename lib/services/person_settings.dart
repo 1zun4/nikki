@@ -28,9 +28,13 @@ class PersonSettings {
     }
   }
 
+  static int idOf(String key, {int? person}) =>
+      idFor('nikki_settings', '${person ?? selectedPerson}/$key');
+
   bool containsKey(String key) => _values.containsKey((selectedPerson, key));
 
-  String? getString(String key) => _values[(selectedPerson, key)];
+  String? getString(String key, {int? person}) =>
+      _values[(person ?? selectedPerson, key)];
 
   int? getInt(String key) => int.tryParse(getString(key) ?? '');
 
@@ -44,28 +48,31 @@ class PersonSettings {
 
   Future<void> remove(String key) async {
     _values.remove((selectedPerson, key));
-    await _db.delete('nikki_settings', where: 'id = ?', whereArgs: [_id(key)]);
+    await _db.delete('nikki_settings', where: 'id = ?', whereArgs: [idOf(key)]);
   }
 
-  void batchSet(Batch batch, String key, String value) {
+  void batchSet(Batch batch, String key, String value, {int? person}) {
     batch.insert(
       'nikki_settings',
-      {'id': _id(key), 'person': selectedPerson, 'key': key, 'value': value},
+      {
+        'id': idOf(key, person: person),
+        'person': person ?? selectedPerson,
+        'key': key,
+        'value': value,
+      },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
 
   void batchRemove(Batch batch, String key) {
-    batch.delete('nikki_settings', where: 'id = ?', whereArgs: [_id(key)]);
+    batch.delete('nikki_settings', where: 'id = ?', whereArgs: [idOf(key)]);
   }
-
-  int _id(String key) => idFor('nikki_settings', '$selectedPerson/$key');
 
   Future<void> _set(String key, String value) async {
     _values[(selectedPerson, key)] = value;
     await _db.insert(
       'nikki_settings',
-      {'id': _id(key), 'person': selectedPerson, 'key': key, 'value': value},
+      {'id': idOf(key), 'person': selectedPerson, 'key': key, 'value': value},
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }

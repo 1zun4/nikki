@@ -337,9 +337,56 @@ class MockPreferencesService extends _i1.Mock
       ) as _i13.Future<void>);
 
   @override
+  Map<String, String> importAnswers(String? source) => (super.noSuchMethod(
+        Invocation.method(
+          #importAnswers,
+          [source],
+        ),
+        returnValue: <String, String>{},
+        returnValueForMissingStub: <String, String>{},
+      ) as Map<String, String>);
+
+  @override
+  void batchSaveImportAnswers(
+    _i14.Batch? batch,
+    String? source,
+    Map<String, String>? answers,
+  ) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #batchSaveImportAnswers,
+          [
+            batch,
+            source,
+            answers,
+          ],
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
+  void batchSaveImportedSettings(
+    _i14.Batch? batch, {
+    required int? person,
+    required Map<String, String>? settings,
+    required Iterable<_i11.Placement>? placements,
+  }) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #batchSaveImportedSettings,
+          [batch],
+          {
+            #person: person,
+            #settings: settings,
+            #placements: placements,
+          },
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
   void batchSaveImported(
     _i14.Batch? batch, {
-    required Iterable<_i11.Placement>? placements,
     required Iterable<_i9.Molecule>? molecules,
     _i15.Date? hrtStart,
     bool? updateHrtStart = false,
@@ -350,7 +397,6 @@ class MockPreferencesService extends _i1.Mock
           #batchSaveImported,
           [batch],
           {
-            #placements: placements,
             #molecules: molecules,
             #hrtStart: hrtStart,
             #updateHrtStart: updateHrtStart,
