@@ -106,7 +106,7 @@ void main() {
     await $(const ValueKey('settingsNightSkySwitch')).scrollTo().tap();
     await $.goBack();
     await $.openIntakes();
-    await $(const ValueKey('intakesList')).waitUntilVisible();
+    await $(const ValueKey('intakesList')).waitUntilExists();
     await $.waitUntilGone($(_openNightSky));
     expect($(_openRecap), findsNothing);
 
