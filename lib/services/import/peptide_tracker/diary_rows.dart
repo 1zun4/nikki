@@ -168,6 +168,8 @@ class _Bottle {
   RowLink get link => RowLink('supply_items', '${key.key}#${key.twin}');
 
   Rational get strength => total.toRational() / volume;
+
+  String get mark => [key.key, label, from, total, volume].join('|');
 }
 
 /// @agent claude-opus-5-6
@@ -1460,7 +1462,7 @@ class DiaryRows {
       } else {
         final id = [
           'vial',
-          for (final vial in likely) '${vial.key.key}#${vial.key.twin}',
+          ...[for (final vial in likely) _markOf(vial, vials)].sorted(),
         ].join('/');
         open.putIfAbsent(id, () => ([], likely)).$1.add(dose);
       }
@@ -1470,8 +1472,8 @@ class DiaryRows {
     }
     for (final MapEntry(key: id, value: (waiting, candidates))
         in open.entries) {
-      final chosen = candidates.firstWhereOrNull(
-          (it) => '${it.key.key}#${it.key.twin}' == _answers[id]);
+      final chosen = candidates
+          .firstWhereOrNull((it) => _markOf(it, vials) == _answers[id]);
       for (final dose in waiting) {
         dose.vial = chosen;
       }
@@ -1479,7 +1481,7 @@ class DiaryRows {
         _unused.add('dose_history', 'inventory_label', UnusedReason.unclear,
             count: waiting.length);
       }
-      _askForVial(id, waiting, candidates, chosen);
+      _askForVial(id, waiting, vials, candidates, chosen);
     }
     for (final (dose, label, drawn, usable) in _seconds) {
       final others = [
@@ -1516,9 +1518,17 @@ class DiaryRows {
     return (expected - amount.toDouble()).abs() <= amount.toDouble() * 0.06;
   }
 
+  String _markOf(_Bottle vial, List<_Bottle> vials) {
+    final alike = vials.where((it) => it.mark == vial.mark).toList();
+    return alike.length == 1
+        ? vial.mark
+        : '${vial.mark}#${alike.indexOf(vial) + 1}';
+  }
+
   void _askForVial(
     String id,
     List<_Dose> doses,
+    List<_Bottle> vials,
     List<_Bottle> candidates,
     _Bottle? chosen,
   ) {
@@ -1534,7 +1544,7 @@ class DiaryRows {
       options: [
         for (final vial in candidates)
           (
-            value: '${vial.key.key}#${vial.key.twin}',
+            value: _markOf(vial, vials),
             label: [
               vial.from == null
                   ? vial.name
@@ -1546,7 +1556,7 @@ class DiaryRows {
           ),
         (value: _noVial, label: t.importVialUnknown),
       ],
-      answer: chosen == null ? _noVial : '${chosen.key.key}#${chosen.key.twin}',
+      answer: chosen == null ? _noVial : _markOf(chosen, vials),
     ));
   }
 

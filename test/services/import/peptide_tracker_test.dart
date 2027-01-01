@@ -707,6 +707,23 @@ void main() {
       expect(records[2].skipped!.reason, 'Sick: a cold');
     });
 
+    test('of the planned amount come before nearer ones of another', () async {
+      await import(anExport(
+        plans: [aPlan()],
+        planned: [aPlannedDose('Jan 5, 2026 9:00 PM GMT+1')],
+        doses: [
+          aLoggedDose('Jan 5, 2026 8:55 PM GMT+1', amount: '0.1', drawn: null),
+          aLoggedDose('Jan 5, 2026 9:30 PM GMT+1'),
+        ],
+      ));
+      expect([
+        for (final it in await intakes()) ('${it.takenDose}', it.scheduledDate),
+      ], [
+        ('0.1', null),
+        ('0.25', day(1, 5)),
+      ]);
+    });
+
     test('planned but without a dose are listed', () async {
       final incoming = await read(anExport(
         plans: [aPlan()],
@@ -962,6 +979,34 @@ void main() {
         expect(second.remainingDose, number('3.75'));
       });
 
+      test('are the same ones in a newer file', () async {
+        final question = (await read(export)).questions.single;
+        final answers = {question.id: question.options[1].value};
+        await import(export, answers: answers);
+        final newer = {
+          ...export,
+          'inventory': [
+            aStoredVial(
+                label: 'Second',
+                left: '0.2',
+                mixed: 'Jan 10, 2026',
+                opened: 'Jan 10, 2026'),
+            aStoredVial(compound: 'Semaglutide'),
+            aStoredVial(label: 'First', left: '0.9'),
+          ],
+        };
+        expect(
+            (await read(newer, answers: answers)).questions.single.answerLabel,
+            startsWith('Second'));
+        final merge = await prepare(newer, answers: answers);
+        expect(news(merge), {
+          ('supply_items', MergeState.added),
+          ('supply_items', MergeState.changed),
+          ('nikki_vials', MergeState.added),
+          ('nikki_vial_liquids', MergeState.added),
+        });
+      });
+
       test('can be answered later', () async {
         await import(export);
         final question = (await read(export)).questions.single;
@@ -1013,6 +1058,20 @@ void main() {
         'Strong',
         'Theirs'
       ]);
+    });
+
+    test('a full one cannot be the one', () async {
+      final export = anExport(
+        doses: [aLoggedDose('Jan 20, 2026 9:10 PM GMT+1')],
+        inventory: [
+          aStoredVial(label: 'Used'),
+          aStoredVial(label: 'Full', left: '2'),
+        ],
+      );
+      expect((await read(export)).questions, isEmpty);
+      await import(export);
+      final names = {for (final it in await vials()) it.id: it.name};
+      expect(names[(await intakes()).single.medicationSupplyItemId], 'Used');
     });
 
     test('two for one dose', () async {
@@ -1329,6 +1388,17 @@ void main() {
       expect(check['lastDay'], '${day(1, 11)}');
     });
 
+    test('answered twice for one week are kept once and listed', () async {
+      final export = anExport(checks: [
+        for (final time in ['9:00 AM', '10:00 AM'])
+          aCheck(answered: 'Jan 12, 2026 $time GMT+1', answer: 'Felt fine'),
+      ]);
+      expect(
+          unusedIn(await read(export)), contains((UnusedReason.unclear, null)));
+      await import(export);
+      expect(await db.query('nikki_symptom_checks'), hasLength(1));
+    });
+
     test('without or with another answer are listed', () async {
       final incoming = await read(anExport(checks: [
         aCheck(),
@@ -1425,6 +1495,33 @@ void main() {
       final before = await db.dump();
       expect(news(await import(export())), isEmpty);
       expect(await db.dump(), before);
+    });
+
+    test('in another order gives the same rows', () async {
+      Future<Set<String>> rowsOf(Map<String, Object?> export) async => {
+            for (final row in (await read(export)).rows)
+              [
+                row.table,
+                row.key,
+                row.twin,
+                row.part,
+                for (final MapEntry(:key, :value) in row.values.entries)
+                  value is RowLink
+                      ? '$key ${value.table} ${value.key}'
+                      : '$key $value',
+              ].join('|'),
+          };
+      final alike = export(moreDoses: [
+        for (final amount in ['0.1', '0.2', '0.3'])
+          aLoggedDose('Jan 12, 2026 9:05 PM GMT+1', amount: amount),
+      ]);
+      expect(
+        await rowsOf({
+          for (final MapEntry(:key, :value) in alike.entries)
+            key: value is List ? value.reversed.toList() : value,
+        }),
+        await rowsOf(alike),
+      );
     });
 
     test('in another order and another clock changes nothing', () async {
