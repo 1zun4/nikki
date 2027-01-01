@@ -173,7 +173,7 @@ class _ExportForMonaPageState extends State<ExportForMonaPage> {
     final error = _error;
     return LiquidGlassBottomClamp(
       child: Scaffold(
-        appBar: AppBar(title: Text(t.exportForMona)),
+        appBar: AppBar(title: FittedTitle(t.exportForMona)),
         body: SafeArea(
           child: MainPageWrapper(
             isLoading: diary == null && error == null,

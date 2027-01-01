@@ -148,6 +148,7 @@ void main() {
       left('backup_backup/nikki_backup.zip'),
       left('backup_daily/nikki_daily.zip'),
       left('backup_restored/1.jpg'),
+      left('backup_for_mona/mona_backup.json'),
       left('share_plus/nikki_backup.zip'),
     ];
     final other = left('nikki-update.apk');

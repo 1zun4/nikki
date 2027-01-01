@@ -3984,12 +3984,12 @@ class TranslationsDe extends Translations
       'Zeitpläne mit freien Tagen, Dosisstufen oder Zeiten je nach Wochentag';
   @override
   String get monaLacksScheduleRoute =>
-      'Zeitpläne mit der Anwendungsart „Nasal“ oder „Andere“';
+      'Zeitpläne mit der Anwendungs­art „Nasal“ oder „Andere“';
   @override
   String get monaLacksScheduleAmount => 'Zeitpläne ohne Menge';
   @override
   String get monaLacksDoseRoute =>
-      'Dosen mit der Anwendungsart „Nasal“ oder „Andere“';
+      'Dosen mit der Anwendungs­art „Nasal“ oder „Andere“';
   @override
   String get monaLacksDoseIntravenous => 'Intravenöse Dosen';
   @override
@@ -3998,7 +3998,7 @@ class TranslationsDe extends Translations
   String get monaLacksDoseWaste => 'Dosen mit Verlust in Klicks oder Dosen';
   @override
   String get monaLacksSupplyRoute =>
-      'Vorräte mit der Anwendungsart „Nasal“ oder „Andere“';
+      'Vorräte mit der Anwendungs­art „Nasal“ oder „Andere“';
   @override
   String get monaLacksSupplyMeasure => 'Pens, die Dosen oder Klicks zählen';
   @override
@@ -4012,7 +4012,7 @@ class TranslationsDe extends Translations
   String get monaLacksScheduleColors => 'Farben der Zeitpläne';
   @override
   String get monaLacksScheduleDetails =>
-      'Zeitpläne mit Enddatum, Mahlzeit, Aufziehmenge, Stellengruppe oder Art der Injektion';
+      'Zeitpläne mit Enddatum, Mahlzeit, Aufzieh­menge, Stellengruppe oder Art der Injektion';
   @override
   String get monaLacksFurtherVials =>
       'Dosen aus zwei Vials, Mona bekommt nur das erste';
@@ -4034,7 +4034,7 @@ class TranslationsDe extends Translations
   String get monaLacksCompounds =>
       'Wirkstoffe, die du hinzugefügt oder geändert hast';
   @override
-  String get monaLacksHalfLives => 'Eingetragene Halbwertszeiten';
+  String get monaLacksHalfLives => 'Eingetragene Halbwerts­zeiten';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -6859,15 +6859,15 @@ extension on TranslationsDe {
           'monaLacksScheduleRhythm' =>
             'Zeitpläne mit freien Tagen, Dosisstufen oder Zeiten je nach Wochentag',
           'monaLacksScheduleRoute' =>
-            'Zeitpläne mit der Anwendungsart „Nasal“ oder „Andere“',
+            'Zeitpläne mit der Anwendungs­art „Nasal“ oder „Andere“',
           'monaLacksScheduleAmount' => 'Zeitpläne ohne Menge',
           'monaLacksDoseRoute' =>
-            'Dosen mit der Anwendungsart „Nasal“ oder „Andere“',
+            'Dosen mit der Anwendungs­art „Nasal“ oder „Andere“',
           'monaLacksDoseIntravenous' => 'Intravenöse Dosen',
           'monaLacksDoseAmount' => 'Dosen ohne Menge',
           'monaLacksDoseWaste' => 'Dosen mit Verlust in Klicks oder Dosen',
           'monaLacksSupplyRoute' =>
-            'Vorräte mit der Anwendungsart „Nasal“ oder „Andere“',
+            'Vorräte mit der Anwendungs­art „Nasal“ oder „Andere“',
           'monaLacksSupplyMeasure' => 'Pens, die Dosen oder Klicks zählen',
           'monaLacksSupplyAmount' => 'Vorräte ohne Menge',
           'monaLacksScheduleChanges' =>
@@ -6875,7 +6875,7 @@ extension on TranslationsDe {
           'monaLacksScheduleNotes' => 'Notizen der Zeitpläne',
           'monaLacksScheduleColors' => 'Farben der Zeitpläne',
           'monaLacksScheduleDetails' =>
-            'Zeitpläne mit Enddatum, Mahlzeit, Aufziehmenge, Stellengruppe oder Art der Injektion',
+            'Zeitpläne mit Enddatum, Mahlzeit, Aufzieh­menge, Stellengruppe oder Art der Injektion',
           'monaLacksFurtherVials' =>
             'Dosen aus zwei Vials, Mona bekommt nur das erste',
           'monaLacksSiteGroups' => 'Gruppen von Stellen',
@@ -6887,7 +6887,7 @@ extension on TranslationsDe {
           'monaLacksBodyValues' => 'Gewicht und Körperwerte',
           'monaLacksCompounds' =>
             'Wirkstoffe, die du hinzugefügt oder geändert hast',
-          'monaLacksHalfLives' => 'Eingetragene Halbwertszeiten',
+          'monaLacksHalfLives' => 'Eingetragene Halbwerts­zeiten',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
