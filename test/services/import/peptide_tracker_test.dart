@@ -376,11 +376,30 @@ void main() {
       final it = await planned([
         aDosing(weekdays: ['Mon'], times: ['1:00 AM', '9:00 PM']),
       ]);
-      expect(dosesOf(it, day(1, 5), day(1, 13)), [
+      expect(dosesOf(it, day(1, 1), day(1, 13)), [
+        (day(1, 4), '1', '0.25'),
         (day(1, 5), '21', '0.25'),
         (day(1, 11), '1', '0.25'),
         (day(1, 12), '21', '0.25'),
       ]);
+    });
+
+    test('doses before 04:00 up to the last day', () async {
+      final it = await planned([
+        aDosing(
+            weekdays: ['Mon', 'Tue'],
+            times: ['1:00 AM', '9:00 PM'],
+            ends: 'Jan 12, 2026'),
+      ]);
+      expect(dosesOf(it, day(1, 1), day(1, 31)), [
+        (day(1, 4), '1', '0.25'),
+        (day(1, 5), '21', '0.25'),
+        (day(1, 5), '1', '0.25'),
+        (day(1, 6), '21', '0.25'),
+        (day(1, 11), '1', '0.25'),
+        (day(1, 12), '21', '0.25'),
+      ]);
+      expect((it.schedule.scheduling as BlocksSchedule).blocks, hasLength(2));
     });
 
     test('one after the other', () async {
