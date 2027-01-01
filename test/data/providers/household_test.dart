@@ -23,13 +23,16 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/site_group.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/stocked.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/symptom.dart';
+import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/demo_mode_service.dart';
+import 'package:mona/services/file_store.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:rational/rational.dart';
@@ -39,6 +42,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../../diary.dart';
 import '../../fixtures.dart';
+import '../../photos.dart';
 
 const _left = PresetPlacement(PlacementPreset.left);
 const _belly = CustomPlacement('Belly');
@@ -574,6 +578,18 @@ void main() {
           .add(Symptom(id: 31, name: 'nausea', days: [_june(3)]));
       await robins.bloodTests
           .add(aBloodTest(id: 41, dateTime: DateTime.utc(2026, 6, 4)));
+      await robins.symptoms.answerFeltFine(SymptomCheck(
+        person: robin,
+        firstDay: _june(1),
+        lastDay: _june(8),
+        feltFine: true,
+      ));
+      final files = await FileStore.open(db);
+      final picked = aPickedPhoto().path;
+      await files.add(FileHolder.supplyItem, 21, path: picked, name: 'Box');
+      await files.add(FileHolder.bloodTest, 41, path: picked, name: 'Report');
+      await robins.photos.add(aPhoto(91, 3), path: picked);
+      expect(files.folder.listSync(), hasLength(3));
       await robins.preferences.setPlacementsList([_hip]);
       await robins.preferences.setCalibrationEnabled(false);
 
@@ -586,6 +602,7 @@ void main() {
         symptoms: 1,
       ));
       await household.delete(robin);
+      expect(files.folder.listSync(), isEmpty);
 
       expect(household.people.map((it) => it.id), [yourself, alex]);
       expect(left(11), Decimal.fromInt(93));
