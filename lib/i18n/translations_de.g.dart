@@ -3199,6 +3199,92 @@ class TranslationsDe extends Translations
   String get unitStaysAfterDoses =>
       'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.';
   @override
+  String get library => 'Bibliothek';
+  @override
+  String get librarySearch => 'Name suchen';
+  @override
+  String get libraryInDiary => 'In deinem Tagebuch';
+  @override
+  String get libraryOwn => 'Eigene Wirkstoffe';
+  @override
+  String get libraryTopics => 'Nach Thema';
+  @override
+  String get libraryTopicsHint =>
+      'Die Themen helfen dir, einen Namen zu finden. Sie sagen nicht, was ein Wirkstoff bewirkt.';
+  @override
+  String get libraryNoMatch => 'Kein Wirkstoff mit diesem Namen';
+  @override
+  String librarySearchFacts({required Object query}) =>
+      'Alle Fakten nach „${query}“ durchsuchen';
+  @override
+  String get topicWeightAndBloodSugar => 'Gewicht und Blutzucker';
+  @override
+  String get topicHormones => 'Hormone';
+  @override
+  String get topicHormoneBlockers => 'Hormonblocker';
+  @override
+  String get topicGrowthHormoneAndMuscle => 'Wachstumshormon und Muskeln';
+  @override
+  String get topicTissueAndImmuneSystem => 'Gewebe und Immunsystem';
+  @override
+  String get topicSkinAndHair => 'Haut, Haare und Bräune';
+  @override
+  String get topicSexualityAndFertility => 'Sexualität und Fruchtbarkeit';
+  @override
+  String get topicBrainAndSleep => 'Gehirn und Schlaf';
+  @override
+  String get topicCellsAndAging => 'Zellen und Altern';
+  @override
+  String get topicVitamins => 'Vitamine';
+  @override
+  String get topicMineralsAndNutrients => 'Mineralstoffe und mehr';
+  @override
+  String get topicOtherMedicines => 'Andere Medikamente';
+  @override
+  String get noFacts => 'Keine Fakten in Nikki';
+  @override
+  String noFactsOn({required Object name}) =>
+      'Nikki hat keine Fakten zu ${name}. Das heißt nicht, dass nichts darüber bekannt ist.';
+  @override
+  String onlyFactsOnParts({required Object name}) =>
+      'Nikki hat keine Fakten zu ${name} als Kombination. Unten stehen die Fakten zu den Bestandteilen.';
+  @override
+  String aboutCompound({required Object name}) => 'Über ${name}';
+  @override
+  String get aspectStatus => 'Zulassung und Behörden';
+  @override
+  String get aspectMechanism => 'Was es ist';
+  @override
+  String get aspectStudied => 'An Menschen untersucht';
+  @override
+  String get aspectDose => 'Dosis in Fachinformation oder Studie';
+  @override
+  String get aspectTaking => 'Anwendung';
+  @override
+  String get aspectSideEffects => 'Nebenwirkungen';
+  @override
+  String get aspectWarnings => 'Warnhinweise';
+  @override
+  String get aspectStorage => 'Lagerung';
+  @override
+  String get aspectUnits => 'Einheiten';
+  @override
+  String get aspectLabs => 'Bluttests';
+  @override
+  String factsAboutSeveral({required Object names}) => 'Über mehrere: ${names}';
+  @override
+  String factsAbout({required Object names}) => 'Über ${names}';
+  @override
+  String factsOnPart({required Object names}) =>
+      'Zu einem Bestandteil: ${names}';
+  @override
+  String factsTogetherWith({required Object names}) => 'Zusammen mit ${names}';
+  @override
+  String get swallowedMedicines => 'Medikamenten zum Schlucken';
+  @override
+  String namesJoined({required Object names, required Object last}) =>
+      '${names} und ${last}';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3680,6 +3766,27 @@ class TranslationsDe extends Translations
         count,
         one: 'Sprühstoß',
         other: 'Sprühstöße',
+      );
+  @override
+  String factCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Fakt',
+        other: '${count} Fakten',
+      );
+  @override
+  String factCountOfParts({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Fakt zu den Bestandteilen',
+        other: '${count} Fakten zu den Bestandteilen',
+      );
+  @override
+  String jumpToWarnings({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Warnhinweis',
+        other: '${count} Warnhinweise',
       );
 }
 
@@ -5463,6 +5570,54 @@ extension on TranslationsDe {
               '${count} genommen, das waren ${dose}',
           'unitStaysAfterDoses' =>
             'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.',
+          'library' => 'Bibliothek',
+          'librarySearch' => 'Name suchen',
+          'libraryInDiary' => 'In deinem Tagebuch',
+          'libraryOwn' => 'Eigene Wirkstoffe',
+          'libraryTopics' => 'Nach Thema',
+          'libraryTopicsHint' =>
+            'Die Themen helfen dir, einen Namen zu finden. Sie sagen nicht, was ein Wirkstoff bewirkt.',
+          'libraryNoMatch' => 'Kein Wirkstoff mit diesem Namen',
+          'librarySearchFacts' => ({required Object query}) =>
+              'Alle Fakten nach „${query}“ durchsuchen',
+          'topicWeightAndBloodSugar' => 'Gewicht und Blutzucker',
+          'topicHormones' => 'Hormone',
+          'topicHormoneBlockers' => 'Hormonblocker',
+          'topicGrowthHormoneAndMuscle' => 'Wachstumshormon und Muskeln',
+          'topicTissueAndImmuneSystem' => 'Gewebe und Immunsystem',
+          'topicSkinAndHair' => 'Haut, Haare und Bräune',
+          'topicSexualityAndFertility' => 'Sexualität und Fruchtbarkeit',
+          'topicBrainAndSleep' => 'Gehirn und Schlaf',
+          'topicCellsAndAging' => 'Zellen und Altern',
+          'topicVitamins' => 'Vitamine',
+          'topicMineralsAndNutrients' => 'Mineralstoffe und mehr',
+          'topicOtherMedicines' => 'Andere Medikamente',
+          'noFacts' => 'Keine Fakten in Nikki',
+          'noFactsOn' => ({required Object name}) =>
+              'Nikki hat keine Fakten zu ${name}. Das heißt nicht, dass nichts darüber bekannt ist.',
+          'onlyFactsOnParts' => ({required Object name}) =>
+              'Nikki hat keine Fakten zu ${name} als Kombination. Unten stehen die Fakten zu den Bestandteilen.',
+          'aboutCompound' => ({required Object name}) => 'Über ${name}',
+          'aspectStatus' => 'Zulassung und Behörden',
+          'aspectMechanism' => 'Was es ist',
+          'aspectStudied' => 'An Menschen untersucht',
+          'aspectDose' => 'Dosis in Fachinformation oder Studie',
+          'aspectTaking' => 'Anwendung',
+          'aspectSideEffects' => 'Nebenwirkungen',
+          'aspectWarnings' => 'Warnhinweise',
+          'aspectStorage' => 'Lagerung',
+          'aspectUnits' => 'Einheiten',
+          'aspectLabs' => 'Bluttests',
+          'factsAboutSeveral' => ({required Object names}) =>
+              'Über mehrere: ${names}',
+          'factsAbout' => ({required Object names}) => 'Über ${names}',
+          'factsOnPart' => ({required Object names}) =>
+              'Zu einem Bestandteil: ${names}',
+          'factsTogetherWith' => ({required Object names}) =>
+              'Zusammen mit ${names}',
+          'swallowedMedicines' => 'Medikamenten zum Schlucken',
+          'namesJoined' => ({required Object names, required Object last}) =>
+              '${names} und ${last}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5881,6 +6036,24 @@ extension on TranslationsDe {
                 count,
                 one: 'Sprühstoß',
                 other: 'Sprühstöße',
+              ),
+          'factCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Fakt',
+                other: '${count} Fakten',
+              ),
+          'factCountOfParts' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Fakt zu den Bestandteilen',
+                other: '${count} Fakten zu den Bestandteilen',
+              ),
+          'jumpToWarnings' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Warnhinweis',
+                other: '${count} Warnhinweise',
               ),
           _ => null,
         };

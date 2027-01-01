@@ -7,7 +7,6 @@ import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
-import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
@@ -82,14 +81,10 @@ class ScheduleFactsCard extends StatelessWidget {
     );
     if (scheduleFacts.isEmpty && !hasMore) return const SizedBox.shrink();
 
-    final allLabel = isTablet
-        ? t.allFactsOnIngredients
-        : t.allFactsOn(name: molecule.localizedName);
-
     return CollapsibleFactsCard(
       facts: scheduleFacts,
-      allFactsLabel: hasMore ? allLabel : null,
-      allFactsCompounds: hasMore ? filterCompounds : null,
+      allFactsLabel: isTablet ? t.allFactsOnIngredients : null,
+      allFactsOn: hasMore ? molecule : null,
     );
   }
 }

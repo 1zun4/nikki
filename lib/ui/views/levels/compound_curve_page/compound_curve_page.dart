@@ -19,6 +19,7 @@ import 'package:mona/ui/views/levels/half_life_calculator_page.dart';
 import 'package:mona/ui/views/levels/half_life_page.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_date_buttons.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_range_selector.dart';
+import 'package:mona/ui/widgets/about_compound_tile.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
@@ -116,6 +117,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                     padding: EdgeInsets.zero,
                     margin: const EdgeInsets.symmetric(vertical: 8),
                     children: [
+                      AboutCompoundTile(curve.molecule),
                       TappableListTile(
                         key: const ValueKey('typeHalfLife'),
                         title: t.halfLifeType,

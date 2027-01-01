@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/widgets/about_compound_tile.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:provider/provider.dart';
 
@@ -45,6 +47,7 @@ class CurveNote extends StatelessWidget {
             style: theme.textTheme.bodyMedium,
           ),
         ),
+        const AboutCompoundTile(KnownMolecules.estradiol),
       ],
     );
   }

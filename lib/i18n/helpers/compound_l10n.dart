@@ -60,6 +60,59 @@ extension CompoundL10n on Compound {
   }
 }
 
+final _searchTerms = Expando<({AppLocale locale, List<String> terms})>();
+
+/// @agent claude-opus-5-6
+enum NameMatch { start, startOfOtherName, inside }
+
+/// @agent claude-opus-5-6
+extension CompoundSearch on Compound {
+  NameMatch? matchOf(String query) {
+    final wanted = _searchable(query);
+    final [shown, ...others] = _terms;
+    if (shown.startsWith(wanted)) return NameMatch.start;
+    if (others.any((it) => it.startsWith(wanted))) {
+      return NameMatch.startOfOtherName;
+    }
+    return wanted.length > 1 &&
+            [shown, ...others].any((it) => it.contains(wanted))
+        ? NameMatch.inside
+        : null;
+  }
+
+  bool isNamed(String query) => {_searchable(localizedName), _searchable(key)}
+      .contains(_searchable(query));
+
+  List<String> get _terms {
+    final locale = LocaleSettings.currentLocale;
+    final known = _searchTerms[this];
+    if (known != null && known.locale == locale) return known.terms;
+    final terms = [
+      for (final name in [
+        localizedName,
+        key,
+        name,
+        for (final locale in [AppLocale.en, AppLocale.de])
+          if (compoundDisplayNameInLocale(key, locale) case final name?) name,
+        ...synonyms,
+      ])
+        _searchable(name),
+    ];
+    _searchTerms[this] = (locale: locale, terms: terms);
+    return terms;
+  }
+}
+
+/// @agent claude-opus-5-6
+String _searchable(String text) => text
+    .toLowerCase()
+    .replaceAll(RegExp(r'[\s\-–—/]'), '')
+    .replaceAll('β', 'beta')
+    .replaceAll('μ', 'µ')
+    .replaceAll('ä', 'a')
+    .replaceAll('ö', 'o')
+    .replaceAll('ü', 'u');
+
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
 extension MoleculeAmountL10n on Molecule {

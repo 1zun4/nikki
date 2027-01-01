@@ -291,6 +291,10 @@ class PreferencesService extends ChangeNotifier {
   Compound? compoundFor(Molecule molecule) =>
       _compounds.byKey(molecule.normalizedName);
 
+  /// @agent claude-opus-5-6
+  Compound compoundOf(Molecule molecule) =>
+      compoundFor(molecule) ?? Compound.fromMolecule(molecule);
+
   /// @agent gemini-4-neon
   Compound? compoundByKey(String key) => _compounds.byKey(key);
 

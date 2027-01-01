@@ -4629,6 +4629,132 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get unitStaysAfterDoses =>
       'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
 
+  /// en: 'Library'
+  String get library => 'Library';
+
+  /// en: 'Find a name'
+  String get librarySearch => 'Find a name';
+
+  /// en: 'In your diary'
+  String get libraryInDiary => 'In your diary';
+
+  /// en: 'Own compounds'
+  String get libraryOwn => 'Own compounds';
+
+  /// en: 'By topic'
+  String get libraryTopics => 'By topic';
+
+  /// en: 'The topics help you find a name. They don't say what a compound does.'
+  String get libraryTopicsHint =>
+      'The topics help you find a name. They don\'t say what a compound does.';
+
+  /// en: 'No compound with this name'
+  String get libraryNoMatch => 'No compound with this name';
+
+  /// en: 'Search all facts for “{query}”'
+  String librarySearchFacts({required Object query}) =>
+      'Search all facts for “${query}”';
+
+  /// en: 'Weight and blood sugar'
+  String get topicWeightAndBloodSugar => 'Weight and blood sugar';
+
+  /// en: 'Hormones'
+  String get topicHormones => 'Hormones';
+
+  /// en: 'Hormone blockers'
+  String get topicHormoneBlockers => 'Hormone blockers';
+
+  /// en: 'Growth hormone and muscle'
+  String get topicGrowthHormoneAndMuscle => 'Growth hormone and muscle';
+
+  /// en: 'Tissue and immune system'
+  String get topicTissueAndImmuneSystem => 'Tissue and immune system';
+
+  /// en: 'Skin, hair and tan'
+  String get topicSkinAndHair => 'Skin, hair and tan';
+
+  /// en: 'Sexuality and fertility'
+  String get topicSexualityAndFertility => 'Sexuality and fertility';
+
+  /// en: 'Brain and sleep'
+  String get topicBrainAndSleep => 'Brain and sleep';
+
+  /// en: 'Cells and aging'
+  String get topicCellsAndAging => 'Cells and aging';
+
+  /// en: 'Vitamins'
+  String get topicVitamins => 'Vitamins';
+
+  /// en: 'Minerals and more'
+  String get topicMineralsAndNutrients => 'Minerals and more';
+
+  /// en: 'Other medicines'
+  String get topicOtherMedicines => 'Other medicines';
+
+  /// en: 'No facts in Nikki'
+  String get noFacts => 'No facts in Nikki';
+
+  /// en: 'Nikki has no facts on {name}. That doesn't mean that nothing is known about it.'
+  String noFactsOn({required Object name}) =>
+      'Nikki has no facts on ${name}. That doesn\'t mean that nothing is known about it.';
+
+  /// en: 'Nikki has no facts on {name} as a combination. Below are the facts on its parts.'
+  String onlyFactsOnParts({required Object name}) =>
+      'Nikki has no facts on ${name} as a combination. Below are the facts on its parts.';
+
+  /// en: 'About {name}'
+  String aboutCompound({required Object name}) => 'About ${name}';
+
+  /// en: 'Approval and authorities'
+  String get aspectStatus => 'Approval and authorities';
+
+  /// en: 'What it is'
+  String get aspectMechanism => 'What it is';
+
+  /// en: 'Studied in people'
+  String get aspectStudied => 'Studied in people';
+
+  /// en: 'Dose in the label or a study'
+  String get aspectDose => 'Dose in the label or a study';
+
+  /// en: 'How to take it'
+  String get aspectTaking => 'How to take it';
+
+  /// en: 'Side effects'
+  String get aspectSideEffects => 'Side effects';
+
+  /// en: 'Warnings'
+  String get aspectWarnings => 'Warnings';
+
+  /// en: 'Storage'
+  String get aspectStorage => 'Storage';
+
+  /// en: 'Units'
+  String get aspectUnits => 'Units';
+
+  /// en: 'Blood tests'
+  String get aspectLabs => 'Blood tests';
+
+  /// en: 'About several: {names}'
+  String factsAboutSeveral({required Object names}) =>
+      'About several: ${names}';
+
+  /// en: 'About {names}'
+  String factsAbout({required Object names}) => 'About ${names}';
+
+  /// en: 'On a part of it: {names}'
+  String factsOnPart({required Object names}) => 'On a part of it: ${names}';
+
+  /// en: 'Together with {names}'
+  String factsTogetherWith({required Object names}) => 'Together with ${names}';
+
+  /// en: 'medicines you swallow'
+  String get swallowedMedicines => 'medicines you swallow';
+
+  /// en: '{names} and {last}'
+  String namesJoined({required Object names, required Object last}) =>
+      '${names} and ${last}';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -5177,6 +5303,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'spray',
         other: 'sprays',
+      );
+
+  /// en: '(one) {{count} fact} (other) {{count} facts}'
+  String factCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} fact',
+        other: '${count} facts',
+      );
+
+  /// en: '(one) {{count} fact on its parts} (other) {{count} facts on its parts}'
+  String factCountOfParts({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} fact on its parts',
+        other: '${count} facts on its parts',
+      );
+
+  /// en: '(one) {{count} warning} (other) {{count} warnings}'
+  String jumpToWarnings({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} warning',
+        other: '${count} warnings',
       );
 }
 
@@ -6938,6 +7088,54 @@ extension on Translations {
               '${count} taken, that was ${dose}',
           'unitStaysAfterDoses' =>
             'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
+          'library' => 'Library',
+          'librarySearch' => 'Find a name',
+          'libraryInDiary' => 'In your diary',
+          'libraryOwn' => 'Own compounds',
+          'libraryTopics' => 'By topic',
+          'libraryTopicsHint' =>
+            'The topics help you find a name. They don\'t say what a compound does.',
+          'libraryNoMatch' => 'No compound with this name',
+          'librarySearchFacts' => ({required Object query}) =>
+              'Search all facts for “${query}”',
+          'topicWeightAndBloodSugar' => 'Weight and blood sugar',
+          'topicHormones' => 'Hormones',
+          'topicHormoneBlockers' => 'Hormone blockers',
+          'topicGrowthHormoneAndMuscle' => 'Growth hormone and muscle',
+          'topicTissueAndImmuneSystem' => 'Tissue and immune system',
+          'topicSkinAndHair' => 'Skin, hair and tan',
+          'topicSexualityAndFertility' => 'Sexuality and fertility',
+          'topicBrainAndSleep' => 'Brain and sleep',
+          'topicCellsAndAging' => 'Cells and aging',
+          'topicVitamins' => 'Vitamins',
+          'topicMineralsAndNutrients' => 'Minerals and more',
+          'topicOtherMedicines' => 'Other medicines',
+          'noFacts' => 'No facts in Nikki',
+          'noFactsOn' => ({required Object name}) =>
+              'Nikki has no facts on ${name}. That doesn\'t mean that nothing is known about it.',
+          'onlyFactsOnParts' => ({required Object name}) =>
+              'Nikki has no facts on ${name} as a combination. Below are the facts on its parts.',
+          'aboutCompound' => ({required Object name}) => 'About ${name}',
+          'aspectStatus' => 'Approval and authorities',
+          'aspectMechanism' => 'What it is',
+          'aspectStudied' => 'Studied in people',
+          'aspectDose' => 'Dose in the label or a study',
+          'aspectTaking' => 'How to take it',
+          'aspectSideEffects' => 'Side effects',
+          'aspectWarnings' => 'Warnings',
+          'aspectStorage' => 'Storage',
+          'aspectUnits' => 'Units',
+          'aspectLabs' => 'Blood tests',
+          'factsAboutSeveral' => ({required Object names}) =>
+              'About several: ${names}',
+          'factsAbout' => ({required Object names}) => 'About ${names}',
+          'factsOnPart' => ({required Object names}) =>
+              'On a part of it: ${names}',
+          'factsTogetherWith' => ({required Object names}) =>
+              'Together with ${names}',
+          'swallowedMedicines' => 'medicines you swallow',
+          'namesJoined' => ({required Object names, required Object last}) =>
+              '${names} and ${last}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7348,11 +7546,32 @@ extension on Translations {
                 one: 'click',
                 other: 'clicks',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'unitSprays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
                 one: 'spray',
                 other: 'sprays',
+              ),
+          'factCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} fact',
+                other: '${count} facts',
+              ),
+          'factCountOfParts' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} fact on its parts',
+                other: '${count} facts on its parts',
+              ),
+          'jumpToWarnings' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} warning',
+                other: '${count} warnings',
               ),
           _ => null,
         };
