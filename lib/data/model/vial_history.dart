@@ -263,7 +263,17 @@ class VialHistory {
         administrationRoute: item.administrationRoute,
         ester: item.ester,
         amount: item.totalDose,
-        parts: vial?.parts ?? const [],
+        parts: [
+          for (final (part, share)
+              in vial?.partsIn(item.totalDose.toRational()) ??
+                  const <(CompoundPart, Rational)>[])
+            CompoundPart(
+              compound: part.compound,
+              amount: share.stored,
+              rawUnit: part.rawUnit,
+              displayUnit: part.displayUnit,
+            ),
+        ],
         startStrength: startStrength,
         brand: vial?.brand,
         pharmacy: vial?.pharmacy,

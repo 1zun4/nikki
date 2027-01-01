@@ -567,4 +567,34 @@ void main() {
     expect((read.startStrength, read.syringe, read.mixedOn),
         (_f('10/3'), SyringeSize.units30, _day(1)));
   });
+
+  test('another blend like this has what was corrected', () {
+    CompoundPart part(String compound, String amount) =>
+        CompoundPart(compound: compound, amount: _d(amount));
+    final blend = VialHistory(
+      aMedicationSupplyItem(
+        administrationRoute: AdministrationRoute.injection,
+        id: 1,
+        totalDose: _d('15'),
+        usedDose: _d('5'),
+        dosePerUnit: _d('5'),
+      ),
+      vial: Vial(
+        id: 1,
+        supplyItemId: 1,
+        stage: VialStage.inUse,
+        startStrength: _f('5'),
+        parts: [part('bpc-157', '10'), part('kpv', '5')],
+      ),
+    );
+    expect(blend.another.parts, blend.vial!.parts);
+
+    final corrected =
+        blend.withStart(totalDose: _d('18'), strength: _f('6')).another;
+    expect(corrected.amount, _d('18'));
+    expect(
+      [for (final it in corrected.parts) (it.compound, it.amount)],
+      [('bpc-157', _d('12')), ('kpv', _d('6'))],
+    );
+  });
 }
