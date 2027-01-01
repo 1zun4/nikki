@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/molecule.dart';
 
@@ -586,7 +587,8 @@ abstract final class CompoundCatalogue {
     _lib('BPC-157', const ['Body Protection Compound 157']),
     _lib('Bremelanotide', const ['PT-141', 'Vyleesi']),
     _lib('Cagrilintide', const ['AM833']),
-    _lib('CagriSema', const ['Cagrilintide/Semaglutide']),
+    _lib('CagriSema', const ['Cagrilintide/Semaglutide'],
+        parts: const ['cagrilintide', 'semaglutide']),
     _lib('Cartalax', const ['AED']),
     _lib('Cerebrolysin', const []),
     _lib('CJC-1295 DAC', const ['CJC-1295 with DAC', 'CJC-1295 mit DAC']),
@@ -615,7 +617,8 @@ abstract final class CompoundCatalogue {
     _lib('Insulin', const ['Humalog', 'Novolog', 'Lantus'], rawUnit: 'IU'),
     _lib('Ipamorelin', const []),
     _lib('Kisspeptin-10', const ['KP-10']),
-    _lib('KLOW', const ['BPC-157/TB-500/GHK-Cu/KPV']),
+    _lib('KLOW', const ['BPC-157/TB-500/GHK-Cu/KPV'],
+        parts: const ['bpc-157', 'tb-500', 'ghk-cu', 'kpv']),
     _lib('KPV', const ['Lys-Pro-Val']),
     _lib('L-Carnitine', const ['Levocarnitine', 'L-Carnitin']),
     _lib('Larazotide', const ['AT-1001']),
@@ -663,13 +666,15 @@ abstract final class CompoundCatalogue {
     _lib('Triptorelin', const ['GnRH Agonist']),
     _lib('VIP', const ['Vasoactive Intestinal Peptide', 'Aviptadil']),
     _lib('Vilon', const ['KE']),
-    _lib('Wolverine Blend', const ['BPC-157/TB-500']),
+    _lib('Wolverine Blend', const ['BPC-157/TB-500'],
+        parts: const ['bpc-157', 'tb-500']),
   ];
 
   static Compound _lib(
     String name,
     List<String> synonyms, {
     String rawUnit = 'mg',
+    List<String> parts = const [],
   }) =>
       Compound(
         name: name,
@@ -680,6 +685,11 @@ abstract final class CompoundCatalogue {
         synonyms: synonyms,
         rawUnit: rawUnit,
         displayUnit: rawUnit == 'mg' ? DoseUnit.mg : null,
+        parts: [
+          for (final part in parts)
+            CompoundPart(
+                compound: part, amount: Decimal.zero, rawUnit: rawUnit),
+        ],
         category: CompoundCategory.library,
       );
 
@@ -861,14 +871,7 @@ abstract final class CompoundCatalogue {
     ],
   };
 
-  static const _blends = {
-    'cagrisema': {'cagrilintide', 'semaglutide'},
-    'wolverine blend': {'bpc-157', 'tb-500'},
-    'klow': {'bpc-157', 'tb-500', 'ghk-cu', 'kpv'},
-  };
-
   static Set<String> partsOf(Compound compound) => {
-        ...?_blends[compound.key],
         for (final name in compound.key.split('/'))
           if (byName(name) case final part?) part.key,
         ...compound.containedCompounds,

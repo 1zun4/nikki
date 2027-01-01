@@ -834,7 +834,8 @@ class TranslationsDe extends Translations
   @override
   String get compounds => 'Wirkstoffe';
   @override
-  String get compoundsDescription => 'Eigene Wirkstoffe und Kombi-Tabletten';
+  String get compoundsDescription =>
+      'Eigene Wirkstoffe, Mischungen und Kombi-Tabletten';
   @override
   String get chooseCompound => 'Wirkstoff wählen';
   @override
@@ -857,7 +858,7 @@ class TranslationsDe extends Translations
   String deleteCompound({required Object name}) => '${name} löschen?';
   @override
   String get compoundInUse =>
-      'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette oder einem Symptom genutzt';
+      'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette, einer Mischung oder einem Symptom genutzt';
   @override
   String get compoundDuplicate =>
       'Ein Wirkstoff mit diesem Namen existiert schon';
@@ -1504,7 +1505,7 @@ class TranslationsDe extends Translations
   @override
   String get blend => 'Mischung';
   @override
-  String get blendHint => 'Zwei bis fünf Wirkstoffe in einem Vial';
+  String get blendHint => 'Zwei bis zehn Wirkstoffe in einem Vial';
   @override
   String get blendParts => 'Wirkstoffe im Vial';
   @override
@@ -3772,6 +3773,16 @@ class TranslationsDe extends Translations
   @override
   String get placeFacts => 'Alle Fakten durchsuchen';
   @override
+  String get newBlend => 'Neue Mischung';
+  @override
+  String get editBlend => 'Mischung bearbeiten';
+  @override
+  String get blendKeepsVials =>
+      'Vials, die du schon hast, bleiben, wie sie sind.';
+  @override
+  String get blendNeedsTwo =>
+      'Eine Mischung braucht mindestens zwei Wirkstoffe.';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4774,7 +4785,8 @@ extension on TranslationsDe {
           'undo' => 'Rückgängig',
           'filterAll' => 'Alle',
           'compounds' => 'Wirkstoffe',
-          'compoundsDescription' => 'Eigene Wirkstoffe und Kombi-Tabletten',
+          'compoundsDescription' =>
+            'Eigene Wirkstoffe, Mischungen und Kombi-Tabletten',
           'chooseCompound' => 'Wirkstoff wählen',
           'searchCompounds' => 'Wirkstoffe suchen',
           'addCompound' => 'Wirkstoff hinzufügen',
@@ -4786,7 +4798,7 @@ extension on TranslationsDe {
           'extraIngredients' => 'Weitere Bestandteile',
           'deleteCompound' => ({required Object name}) => '${name} löschen?',
           'compoundInUse' =>
-            'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette oder einem Symptom genutzt',
+            'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette, einer Mischung oder einem Symptom genutzt',
           'compoundDuplicate' =>
             'Ein Wirkstoff mit diesem Namen existiert schon',
           'compoundCategoryHormones' => 'Hormone',
@@ -5144,7 +5156,7 @@ extension on TranslationsDe {
           'vialReserveSwitch' => 'In Reserve behalten',
           'vialReserveHint' => 'Nikki schlägt es beim Eintragen nicht vor.',
           'blend' => 'Mischung',
-          'blendHint' => 'Zwei bis fünf Wirkstoffe in einem Vial',
+          'blendHint' => 'Zwei bis zehn Wirkstoffe in einem Vial',
           'blendParts' => 'Wirkstoffe im Vial',
           'blendTotalAmount' => 'Zusammen',
           'stageInUse' => 'In Gebrauch',
@@ -6427,6 +6439,12 @@ extension on TranslationsDe {
           'placeMeasurements' => 'Deine Messwerte öffnen',
           'placeOverview' => 'Alles in einem Diagramm ansehen',
           'placeFacts' => 'Alle Fakten durchsuchen',
+          'newBlend' => 'Neue Mischung',
+          'editBlend' => 'Mischung bearbeiten',
+          'blendKeepsVials' =>
+            'Vials, die du schon hast, bleiben, wie sie sind.',
+          'blendNeedsTwo' =>
+            'Eine Mischung braucht mindestens zwei Wirkstoffe.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

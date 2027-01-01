@@ -1234,8 +1234,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Compounds'
   String get compounds => 'Compounds';
 
-  /// en: 'Own compounds and multi-nutrient tablets'
-  String get compoundsDescription => 'Own compounds and multi-nutrient tablets';
+  /// en: 'Own compounds, blends and multi-nutrient tablets'
+  String get compoundsDescription =>
+      'Own compounds, blends and multi-nutrient tablets';
 
   /// en: 'Choose compound'
   String get chooseCompound => 'Choose compound';
@@ -1267,9 +1268,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Delete {name}?'
   String deleteCompound({required Object name}) => 'Delete ${name}?';
 
-  /// en: 'Used by a schedule, intake, supply, tablet or symptom'
+  /// en: 'Used by a schedule, intake, supply, tablet, blend or symptom'
   String get compoundInUse =>
-      'Used by a schedule, intake, supply, tablet or symptom';
+      'Used by a schedule, intake, supply, tablet, blend or symptom';
 
   /// en: 'A compound with this name already exists'
   String get compoundDuplicate => 'A compound with this name already exists';
@@ -2205,8 +2206,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Blend'
   String get blend => 'Blend';
 
-  /// en: 'Two to five compounds in one vial'
-  String get blendHint => 'Two to five compounds in one vial';
+  /// en: 'Two to ten compounds in one vial'
+  String get blendHint => 'Two to ten compounds in one vial';
 
   /// en: 'Compounds in the vial'
   String get blendParts => 'Compounds in the vial';
@@ -5464,6 +5465,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Search all facts'
   String get placeFacts => 'Search all facts';
 
+  /// en: 'New blend'
+  String get newBlend => 'New blend';
+
+  /// en: 'Edit blend'
+  String get editBlend => 'Edit blend';
+
+  /// en: 'Vials you already have stay as they are.'
+  String get blendKeepsVials => 'Vials you already have stay as they are.';
+
+  /// en: 'A blend needs at least two compounds.'
+  String get blendNeedsTwo => 'A blend needs at least two compounds.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -6548,7 +6561,8 @@ extension on Translations {
           'undo' => 'Undo',
           'filterAll' => 'All',
           'compounds' => 'Compounds',
-          'compoundsDescription' => 'Own compounds and multi-nutrient tablets',
+          'compoundsDescription' =>
+            'Own compounds, blends and multi-nutrient tablets',
           'chooseCompound' => 'Choose compound',
           'searchCompounds' => 'Search compounds',
           'addCompound' => 'Add compound',
@@ -6560,7 +6574,7 @@ extension on Translations {
           'extraIngredients' => 'Other ingredients',
           'deleteCompound' => ({required Object name}) => 'Delete ${name}?',
           'compoundInUse' =>
-            'Used by a schedule, intake, supply, tablet or symptom',
+            'Used by a schedule, intake, supply, tablet, blend or symptom',
           'compoundDuplicate' => 'A compound with this name already exists',
           'compoundCategoryHormones' => 'Hormones',
           'compoundCategoryVitamins' => 'Vitamins',
@@ -6909,7 +6923,7 @@ extension on Translations {
           'vialReserveSwitch' => 'Keep in reserve',
           'vialReserveHint' => 'Nikki does not suggest it when you log a dose.',
           'blend' => 'Blend',
-          'blendHint' => 'Two to five compounds in one vial',
+          'blendHint' => 'Two to ten compounds in one vial',
           'blendParts' => 'Compounds in the vial',
           'blendTotalAmount' => 'Together',
           'stageInUse' => 'In use',
@@ -8173,6 +8187,10 @@ extension on Translations {
           'placeMeasurements' => 'Open your measurements',
           'placeOverview' => 'See everything on one chart',
           'placeFacts' => 'Search all facts',
+          'newBlend' => 'New blend',
+          'editBlend' => 'Edit blend',
+          'blendKeepsVials' => 'Vials you already have stay as they are.',
+          'blendNeedsTwo' => 'A blend needs at least two compounds.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

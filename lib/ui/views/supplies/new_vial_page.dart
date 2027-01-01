@@ -133,7 +133,10 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
       for (final controller in [_amount, _strength])
         controller: _stored(controller),
     };
-    final compound = context.read<PreferencesService>().compoundFor(molecule);
+    final preferences = context.read<PreferencesService>();
+    final compound = preferences.compoundFor(molecule);
+    final wasBlend =
+        before != null && (preferences.compoundFor(before)?.isBlend ?? false);
     setState(() {
       _molecule = molecule;
       _unit = molecule.displayDoseUnit();
@@ -147,12 +150,12 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
           controller.text = staysSame && amount != null ? _inputOf(amount) : '';
         }
       }
-      if (compound != null &&
-          compound.parts.length >= 2 &&
-          compound.parts.length <= 5 &&
-          compound.rawUnit != 'pieces') {
+      if (compound != null && compound.isBlend) {
         _isBlend = true;
         _parts = [...compound.parts];
+      } else if (wasBlend) {
+        _isBlend = false;
+        _parts = [];
       }
     });
   }
@@ -202,11 +205,15 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
         startStrength: contents.strength.value,
         mixedOn: _isPowder ? null : _mixedOn,
       ).withColumns(_details.toColumns());
-      return store.addVials(
+      final problem = await store.addVials(
         vial,
         count: _together.number!,
         batch: _together.batchNamed(_name.text.trim()),
       );
+      if (problem == null && _isBlend) {
+        await preferences.rememberShares(molecule, _parts);
+      }
+      return problem;
     }, closes: false)
         .then((isSaved) {
       if (isSaved && mounted) {

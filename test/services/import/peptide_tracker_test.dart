@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
@@ -919,6 +920,50 @@ void main() {
       expect(bottle['brand'], 'Kitchen');
       expect((await db.query('nikki_vial_liquids')).single['bottleId'],
           bottle['id']);
+    });
+
+    test('a blend becomes a compound with its shares', () async {
+      final blend = anExport(inventory: [
+        aStoredVial(
+          compound: 'CJC/Ipa',
+          amount: '10',
+          components: [
+            {'compound': 'CJC-1295', 'amount': '4', 'unit': 'mg'},
+            {'compound': 'Ipamorelin', 'amount': '6000', 'unit': 'mcg'},
+          ],
+        ),
+        aStoredVial(
+          compound: 'Wolverine Blend',
+          label: 'Second',
+          amount: '10',
+          components: [
+            {'compound': 'TB-500', 'amount': '4', 'unit': 'mg'},
+            {'compound': 'BPC-157', 'amount': '6', 'unit': 'mg'},
+          ],
+        ),
+      ]);
+      List<(String, String)> shares(String key) => [
+            for (final part in preferences.compoundByName(key)!.parts)
+              (part.normalizedCompound, '${part.amount}'),
+          ];
+      await import(blend);
+      expect(shares('cjc/ipa'), [('cjc-1295', '4'), ('ipamorelin', '6')]);
+      expect(shares('wolverine blend'), [('bpc-157', '6'), ('tb-500', '4')]);
+
+      await preferences
+          .saveCompound(preferences.compoundByName('cjc/ipa')!.copyWith(parts: [
+        CompoundPart(compound: 'CJC-1295', amount: Decimal.fromInt(5)),
+        CompoundPart(compound: 'Ipamorelin', amount: Decimal.fromInt(5)),
+      ]));
+      final before = await db.query('nikki_vials', columns: ['id', 'parts']);
+      await import(blend);
+      expect(shares('cjc/ipa'), [('cjc-1295', '5'), ('ipamorelin', '5')]);
+      expect(await db.query('nikki_vials', columns: ['id', 'parts']), before);
+
+      await preferences.saveCompound(
+          Compound(name: 'CJC/Ipa', key: 'cjc/ipa', rawUnit: 'mg'));
+      await import(blend);
+      expect(shares('cjc/ipa'), [('cjc-1295', '4'), ('ipamorelin', '6')]);
     });
 
     test('parts that do not add up are listed', () async {

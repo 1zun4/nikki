@@ -50,9 +50,11 @@ extension CompoundL10n on Compound {
 
   String get partsSummary => parts
       .map(
-        (part) =>
-            '${part.displayAmount} ${localizedUnitString(part.displayUnitSymbol, count: part.displayAmount)} '
-            '${Molecule(name: part.compound, massUnit: part.rawUnit).localizedName}',
+        (part) => [
+          if (part.hasAmount)
+            '${part.displayAmount} ${localizedUnitString(part.displayUnitSymbol, count: part.displayAmount)}',
+          Molecule(name: part.compound, massUnit: part.rawUnit).localizedName,
+        ].join(' '),
       )
       .join(', ');
 

@@ -812,6 +812,16 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i16.MedicationSupplyItem>);
 
   @override
+  Set<String> blendedIn(String? compound) => (super.noSuchMethod(
+        Invocation.method(
+          #blendedIn,
+          [compound],
+        ),
+        returnValue: <String>{},
+        returnValueForMissingStub: <String>{},
+      ) as Set<String>);
+
+  @override
   List<_i16.MedicationSupplyItem> getItemsInOtherUnit(
     _i26.Molecule? molecule,
     _i27.AdministrationRoute? administrationRoute,
@@ -1286,6 +1296,8 @@ class MockPreferencesService extends _i1.Mock
   void batchSaveImported(
     _i33.Batch? batch, {
     required Iterable<_i26.Molecule>? molecules,
+    Iterable<({_i26.Molecule molecule, List<_i9.CompoundPart> parts})>? blends =
+        const [],
     _i13.Date? hrtStart,
     bool? updateHrtStart = false,
     _i6.TimeOfDay? dayStart,
@@ -1296,6 +1308,7 @@ class MockPreferencesService extends _i1.Mock
           [batch],
           {
             #molecules: molecules,
+            #blends: blends,
             #hrtStart: hrtStart,
             #updateHrtStart: updateHrtStart,
             #dayStart: dayStart,
@@ -1460,6 +1473,23 @@ class MockPreferencesService extends _i1.Mock
           [
             molecule,
             unit,
+          ],
+        ),
+        returnValue: _i12.Future<void>.value(),
+        returnValueForMissingStub: _i12.Future<void>.value(),
+      ) as _i12.Future<void>);
+
+  @override
+  _i12.Future<void> rememberShares(
+    _i26.Molecule? molecule,
+    List<_i9.CompoundPart>? parts,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #rememberShares,
+          [
+            molecule,
+            parts,
           ],
         ),
         returnValue: _i12.Future<void>.value(),

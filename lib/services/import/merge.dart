@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:mona/controllers/draws.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -407,6 +408,7 @@ class Merge {
       final now = clock.now().toUtc().toIso8601String();
       final placementJson = <int, Set<String>>{};
       final moleculeJson = <String>{};
+      final blends = <({Molecule molecule, List<CompoundPart> parts})>[];
       final consumableJson = <String>{};
       for (final row in {
         ..._leftAsShown,
@@ -418,6 +420,9 @@ class Merge {
       }
 
       for (final row in rows) {
+        if (written.contains(row) || row.state == MergeState.present) {
+          if (_blendIn(row) case final blend?) blends.add(blend);
+        }
         if (written.contains(row)) {
           final values = restored.isNotEmpty && _hasDeletedTarget(row._incoming)
               ? _withRenamedPlacements(
@@ -565,6 +570,7 @@ class Merge {
           for (final raw in moleculeJson)
             MoleculeMapper.fromMap(jsonDecode(raw)),
         ],
+        blends: blends,
         hrtStart: hrtStart,
         updateHrtStart: updateHrtStart,
         dayStart: dayStart,
@@ -584,6 +590,24 @@ class Merge {
     });
 
     await preferences.reload();
+  }
+
+  ({Molecule molecule, List<CompoundPart> parts})? _blendIn(MergeRow row) {
+    final parts = row._fullValues['parts'];
+    if (row.table != 'nikki_vials' || parts is! String || parts == '[]') {
+      return null;
+    }
+    final supply = _rows[row._incoming.describes]?._fullValues;
+    final molecule = row._fullValues['molecule'] ?? supply?['molecule'];
+    return molecule is! String
+        ? null
+        : (
+            molecule: MoleculeMapper.fromMap(jsonDecode(molecule)),
+            parts: [
+              for (final part in jsonDecode(parts) as List)
+                CompoundPart.fromMap(Map<String, Object?>.from(part as Map)),
+            ],
+          );
   }
 
   int? _ownerOf(IncomingRow row) {

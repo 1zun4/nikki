@@ -83,7 +83,7 @@
   "undo": "Rückgängig",
   "filterAll": "Alle",
   "compounds": "Wirkstoffe",
-  "compoundsDescription": "Eigene Wirkstoffe und Kombi-Tabletten",
+  "compoundsDescription": "Eigene Wirkstoffe, Mischungen und Kombi-Tabletten",
   "chooseCompound": "Wirkstoff wählen",
   "searchCompounds": "Wirkstoffe suchen",
   "addCompound": "Wirkstoff hinzufügen",
@@ -94,7 +94,7 @@
   "addAnotherIngredient": "Weiteren Bestandteil hinzufügen",
   "extraIngredients": "Weitere Bestandteile",
   "deleteCompound": "{{name}} löschen?",
-  "compoundInUse": "Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette oder einem Symptom genutzt",
+  "compoundInUse": "Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette, einer Mischung oder einem Symptom genutzt",
   "compoundDuplicate": "Ein Wirkstoff mit diesem Namen existiert schon",
   "compoundCategoryHormones": "Hormone",
   "compoundCategoryVitamins": "Vitamine",
@@ -410,7 +410,7 @@
   "vialReserveSwitch": "In Reserve behalten",
   "vialReserveHint": "Nikki schlägt es beim Eintragen nicht vor.",
   "blend": "Mischung",
-  "blendHint": "Zwei bis fünf Wirkstoffe in einem Vial",
+  "blendHint": "Zwei bis zehn Wirkstoffe in einem Vial",
   "blendParts": "Wirkstoffe im Vial",
   "blendTotalAmount": "Zusammen",
   "stageInUse": "In Gebrauch",
@@ -1504,5 +1504,9 @@
   "placeUnits": "Deine Einheiten wählen",
   "placeMeasurements": "Deine Messwerte öffnen",
   "placeOverview": "Alles in einem Diagramm ansehen",
-  "placeFacts": "Alle Fakten durchsuchen"
+  "placeFacts": "Alle Fakten durchsuchen",
+  "newBlend": "Neue Mischung",
+  "editBlend": "Mischung bearbeiten",
+  "blendKeepsVials": "Vials, die du schon hast, bleiben, wie sie sind.",
+  "blendNeedsTwo": "Eine Mischung braucht mindestens zwei Wirkstoffe."
 }

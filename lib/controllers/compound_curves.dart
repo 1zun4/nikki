@@ -12,6 +12,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:rational/rational.dart';
@@ -230,7 +231,13 @@ List<(Molecule, Rational)> _contentsOf(
   Molecule moleculeOf(CompoundPart part) =>
       Molecule(name: part.compound, massUnit: part.rawUnit);
   final rest = dose - blends.fold(Decimal.zero, (sum, it) => sum + it.$2);
-  final parts = compoundFor(molecule)?.parts ?? const [];
+  final compound = compoundFor(molecule);
+  final total = compound != null && compound.knowsShares
+      ? blendTotal(compound.parts).value
+      : null;
+  final parts = compound != null && (compound.isTablet || total != null)
+      ? compound.parts
+      : const <CompoundPart>[];
   return [
     for (final (part, amount) in partsOfDose(blends))
       (moleculeOf(part), amount),
@@ -239,6 +246,10 @@ List<(Molecule, Rational)> _contentsOf(
         (molecule, rest.toRational())
       else
         for (final part in parts)
-          (moleculeOf(part), (part.amount * rest).toRational()),
+          (
+            moleculeOf(part),
+            (part.amount * rest).toRational() /
+                (total ?? Decimal.one).toRational(),
+          ),
   ].where((it) => it.$2 > Rational.zero && !_isEstradiol(it.$1)).toList();
 }

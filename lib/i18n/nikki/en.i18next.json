@@ -81,7 +81,7 @@
   "undo": "Undo",
   "filterAll": "All",
   "compounds": "Compounds",
-  "compoundsDescription": "Own compounds and multi-nutrient tablets",
+  "compoundsDescription": "Own compounds, blends and multi-nutrient tablets",
   "chooseCompound": "Choose compound",
   "searchCompounds": "Search compounds",
   "addCompound": "Add compound",
@@ -92,7 +92,7 @@
   "addAnotherIngredient": "Add another ingredient",
   "extraIngredients": "Other ingredients",
   "deleteCompound": "Delete {{name}}?",
-  "compoundInUse": "Used by a schedule, intake, supply, tablet or symptom",
+  "compoundInUse": "Used by a schedule, intake, supply, tablet, blend or symptom",
   "compoundDuplicate": "A compound with this name already exists",
   "compoundCategoryHormones": "Hormones",
   "compoundCategoryVitamins": "Vitamins",
@@ -408,7 +408,7 @@
   "vialReserveSwitch": "Keep in reserve",
   "vialReserveHint": "Nikki does not suggest it when you log a dose.",
   "blend": "Blend",
-  "blendHint": "Two to five compounds in one vial",
+  "blendHint": "Two to ten compounds in one vial",
   "blendParts": "Compounds in the vial",
   "blendTotalAmount": "Together",
   "stageInUse": "In use",
@@ -1501,5 +1501,9 @@
   "placeUnits": "Choose your units",
   "placeMeasurements": "Open your measurements",
   "placeOverview": "See everything on one chart",
-  "placeFacts": "Search all facts"
+  "placeFacts": "Search all facts",
+  "newBlend": "New blend",
+  "editBlend": "Edit blend",
+  "blendKeepsVials": "Vials you already have stay as they are.",
+  "blendNeedsTwo": "A blend needs at least two compounds."
 }

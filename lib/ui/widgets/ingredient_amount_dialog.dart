@@ -4,6 +4,7 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -11,14 +12,17 @@ import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class IngredientAmountDialog extends StatefulWidget {
   final Molecule molecule;
   final DoseUnit initialUnit;
+  final Decimal? amount;
 
   const IngredientAmountDialog({
     super.key,
     required this.molecule,
     required this.initialUnit,
+    this.amount,
   });
 
   @override
@@ -26,9 +30,12 @@ class IngredientAmountDialog extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _IngredientAmountDialogState extends State<IngredientAmountDialog> {
-  final _amountController = TextEditingController();
+  late final _amountController =
+      TextEditingController(text: widget.amount?.localizedInput);
   late DoseUnit _unit;
+  late Decimal? _given = widget.amount;
 
   @override
   void initState() {
@@ -47,35 +54,56 @@ class _IngredientAmountDialogState extends State<IngredientAmountDialog> {
     return amount != null && amount > Decimal.zero;
   }
 
+  void _onUnitChanged(DoseUnit unit) {
+    final before = _unit;
+    final isAsGiven = widget.amount != null &&
+        _amountController.text.toDecimalOrNull == _given;
+    setState(() {
+      _unit = unit;
+      if (isAsGiven && unit != before) {
+        _given = widget.molecule.toDisplayAmount(
+          widget.molecule
+              .toStoredAmount(_given!, DosingBasis.mass, unit: before),
+          DosingBasis.mass,
+          unit: unit,
+        );
+        _amountController.text = _given!.localizedInput;
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final molecule = widget.molecule;
     return AlertDialog(
       title: Text(molecule.localizedName),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            DoseUnitPicker(
-              molecule: molecule,
-              dosingBasis: DosingBasis.mass,
-              selectedUnit: _unit,
-              onUnitChanged: (unit) => setState(() => _unit = unit),
-            ),
-            FormTextField(
-              controller: _amountController,
-              label: t.amount,
-              fieldKey: const ValueKey('extraIngredientAmount'),
-              suffixText: molecule.localizedDisplayUnit(
-                DosingBasis.mass,
-                unit: _unit,
+      content: SizedBox(
+        width: double.maxFinite,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DoseUnitPicker(
+                molecule: molecule,
+                dosingBasis: DosingBasis.mass,
+                selectedUnit: _unit,
+                onUnitChanged: _onUnitChanged,
               ),
-              onChanged: () => setState(() {}),
-              inputType: const TextInputType.numberWithOptions(decimal: true),
-              regexFormatter: RegexPatterns.floatNumber,
-            ),
-          ],
+              FormTextField(
+                controller: _amountController,
+                label: t.amount,
+                fieldKey: const ValueKey('extraIngredientAmount'),
+                suffixText: molecule.localizedDisplayUnit(
+                  DosingBasis.mass,
+                  unit: _unit,
+                ),
+                onChanged: () => setState(() {}),
+                inputType: const TextInputType.numberWithOptions(decimal: true),
+                regexFormatter: RegexPatterns.floatNumber,
+              ),
+            ],
+          ),
         ),
       ),
       actions: [
@@ -103,7 +131,7 @@ class _IngredientAmountDialogState extends State<IngredientAmountDialog> {
                     ),
                   );
                 },
-          child: Text(t.add),
+          child: Text(widget.amount == null ? t.add : t.save),
         ),
       ],
     );

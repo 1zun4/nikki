@@ -52,6 +52,7 @@ import 'package:mona/services/vial_store.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/home_page.dart';
+import 'package:mona/ui/views/home/settings/compounds/blend_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/home/settings/stock_limits_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
@@ -212,6 +213,13 @@ void main() {
       await tester.idle();
     }
     await tester.pumpAndSettle();
+  }
+
+  Future<void> waitFor(WidgetTester tester, Finder finder) async {
+    for (var i = 0; i < 100 && !tester.any(finder); i++) {
+      await flush(tester);
+    }
+    expect(finder, findsWidgets);
   }
 
   Finder key(String name) => find.byKey(ValueKey(name)).first;
@@ -728,6 +736,113 @@ void main() {
       await show(tester, TakeMedicationPage(schedule));
       expect(find.text('1.333\u00A0mg'), findsOneWidget);
       expect(find.text('666.667\u00A0µg'), findsOneWidget);
+    });
+  });
+
+  Future<void> addPart(WidgetTester tester, String name, String amount) async {
+    await tapKey(tester, 'addBlendPart');
+    await tester.enterText(key('compoundSearch'), name);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, name).first);
+    await flush(tester);
+    await type(tester, 'extraIngredientAmount', amount);
+    await tapKey(tester, 'confirmExtraIngredient');
+  }
+
+  List<(String, String)> sharesOf(List<CompoundPart> parts) =>
+      [for (final it in parts) (it.normalizedCompound, '${it.amount}')];
+
+  testWidgets('an own blend fills a new vial, a change leaves the vial alone',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const BlendPage());
+      await type(tester, 'blendName', 'Repair Mix');
+      await addPart(tester, 'BPC-157', '10');
+      expect(find.text(t.blendNeedsTwo), findsOneWidget);
+      await tester.tap(key('blendSave'));
+      await flush(tester);
+      expect(preferences.compoundByName('Repair Mix'), isNull);
+      await addPart(tester, 'KPV', '2.5');
+      await tapKey(tester, 'blendSave');
+      expect(sharesOf(preferences.compoundByName('Repair Mix')!.parts),
+          [('bpc-157', '10'), ('kpv', '2.5')]);
+
+      await show(tester, const NewVialPage(name: 'Mixed'));
+      await pickCompound(tester, 'Repair Mix');
+      await type(tester, 'vialVolume', '2.5');
+      await tapKey(tester, 'newVialAdd');
+      final vial = supplies.historyOf(vialNamed('Mixed').id)!.vial!;
+      expect(sharesOf(vial.parts), [('bpc-157', '10'), ('kpv', '2.5')]);
+      expect(vialNamed('Mixed').totalDose, mg('12.5'));
+
+      await show(tester,
+          BlendPage(compound: preferences.compoundByName('Repair Mix')));
+      expect(find.byKey(const ValueKey('blendDelete')), findsNothing);
+      await tapKey(tester, 'blendPart_kpv');
+      expect(textOf(tester, 'extraIngredientAmount'), '2.5');
+      await type(tester, 'extraIngredientAmount', '5');
+      await tapKey(tester, 'confirmExtraIngredient');
+      await tapKey(tester, 'blendSave');
+      expect(sharesOf(preferences.compoundByName('Repair Mix')!.parts),
+          [('bpc-157', '10'), ('kpv', '5')]);
+      await tester.runAsync(supplies.fetchItems);
+      expect(sharesOf(supplies.historyOf(vialNamed('Mixed').id)!.vial!.parts),
+          [('bpc-157', '10'), ('kpv', '2.5')]);
+      expect(vialNamed('Mixed').totalDose, mg('12.5'));
+    });
+  });
+
+  testWidgets('an unused blend is deleted, a taken name refused',
+      (tester) async {
+    await run(tester, () async {
+      await preferences.saveCompound(Compound(
+        name: 'Repair Mix',
+        rawUnit: 'mg',
+        parts: [
+          CompoundPart(compound: 'bpc-157', amount: mg('1')),
+          CompoundPart(compound: 'kpv', amount: mg('1')),
+        ],
+      ));
+    }, () async {
+      await show(tester, const BlendPage(initialName: 'repair mix'));
+      expect(find.text(t.compoundDuplicate), findsOneWidget);
+      await show(tester,
+          BlendPage(compound: preferences.compoundByName('Repair Mix')));
+      await waitFor(tester, find.byKey(const ValueKey('blendDelete')));
+      await tapKey(tester, 'blendDelete');
+      await tester.tap(find.text(t.delete).last);
+      await flush(tester);
+      expect(preferences.compoundByName('Repair Mix'), isNull);
+    });
+  });
+
+  testWidgets('a blend of the catalogue asks for its amounts once',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const NewVialPage(name: 'First'));
+      await pickCompound(tester, 'Wolverine Blend');
+      expect(find.byKey(const ValueKey('blendPart_bpc-157')), findsOneWidget);
+      await type(tester, 'vialVolume', '2');
+      await tester.tap(key('newVialAdd'));
+      await flush(tester);
+      expect(supplies.medicationItems, isEmpty);
+      for (final (part, amount) in [('bpc-157', '6'), ('tb-500', '4')]) {
+        await tapKey(tester, 'blendPart_$part');
+        await type(tester, 'extraIngredientAmount', amount);
+        await tapKey(tester, 'confirmExtraIngredient');
+      }
+      await tapKey(tester, 'newVialAdd');
+      expect(vialNamed('First').totalDose, mg('10'));
+      expect(sharesOf(preferences.compoundByName('Wolverine Blend')!.parts),
+          [('bpc-157', '6'), ('tb-500', '4')]);
+
+      await show(tester, const NewVialPage(name: 'Second'));
+      await pickCompound(tester, 'Wolverine Blend');
+      await type(tester, 'vialVolume', '1');
+      expect(find.text('10\u00A0mg/\u2060mL'), findsOneWidget);
+      await pickCompound(tester, 'Tirzepatide');
+      expect(find.byKey(const ValueKey('blendPart_bpc-157')), findsNothing);
+      expect(find.byKey(const ValueKey('vialAmount')), findsOneWidget);
     });
   });
 
@@ -1483,6 +1598,8 @@ void main() {
     'edit pack': () => EditBatchPage(batch: supplies.batches.single),
     'new bottle': () => const BottlePage(brand: 'Bakteriostatisches Wasser'),
     'limits': () => const StockLimitsPage(),
+    'new blend': () => const BlendPage(initialName: 'Reparaturmischung'),
+    'blend': () => BlendPage(compound: preferences.compoundByName('KLOW')),
     'supplies': () => const Scaffold(body: PharmacyPage()),
     'new item': NewItemPage.new,
     'new vial': () => const NewVialPage(name: 'Tirzepatid von der Apotheke'),

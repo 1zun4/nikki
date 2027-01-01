@@ -250,11 +250,13 @@ class PreferencesService extends ChangeNotifier {
   void batchSaveImported(
     Batch batch, {
     required Iterable<Molecule> molecules,
+    Iterable<({Molecule molecule, List<CompoundPart> parts})> blends = const [],
     Date? hrtStart,
     bool updateHrtStart = false,
     TimeOfDay? dayStart,
   }) {
     _compounds.batchSaveImported(batch, molecules);
+    _compounds.batchSaveBlends(batch, blends);
 
     if (updateHrtStart) {
       if (hrtStart == null) {
@@ -402,6 +404,17 @@ class PreferencesService extends ChangeNotifier {
     await _compounds.save(existing.copyWith(displayUnit: unit));
     setActiveCompounds(_compounds.allCompounds);
     _notifyEverybody();
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> rememberShares(
+    Molecule molecule,
+    List<CompoundPart> parts,
+  ) async {
+    final blend = _compounds.byKey(molecule.normalizedName);
+    if (blend != null && blend.lacksSharesOf(parts)) {
+      await saveCompound(blend.copyWith(parts: parts));
+    }
   }
 
   /// @agent claude-opus-5-6

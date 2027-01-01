@@ -269,6 +269,9 @@ class SplitDraw {
   if (parts.map((part) => part.rawUnit).toSet().length > 1) {
     return (value: null, problem: VialProblem.differentUnits);
   }
+  if (parts.any((part) => !part.hasAmount)) {
+    return (value: null, problem: VialProblem.noDose);
+  }
   return (
     value: parts.fold(Decimal.zero, (sum, part) => sum! + part.amount),
     problem: null,

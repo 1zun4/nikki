@@ -157,6 +157,7 @@ void main() {
     List<Regimen> regimens = const [],
     Map<String, Decimal> typed = const {},
     List<Fact> facts = const [],
+    List<(String, String)> shares = const [],
   }) =>
       withClock(
         Clock.fixed(now),
@@ -171,6 +172,11 @@ void main() {
               : Compound(
                   name: molecule.name,
                   halfLifeHours: typed[molecule.normalizedName],
+                  parts: [
+                    if (molecule == _blend)
+                      for (final (name, amount) in shares)
+                        CompoundPart(compound: name, amount: mg(amount)),
+                  ],
                 ),
           facts: facts,
         ),
@@ -263,6 +269,35 @@ void main() {
       ],
     );
 
+    expect(amounts(curves), {
+      'cagrilintide': [4],
+      'semaglutide': [2]
+    });
+  });
+
+  test('a blend without a vial counts by its shares, once they are typed', () {
+    Map<String, List<double>> of(String semaglutide) => amounts(curvesOf(
+          [intake(1, june(10), '6', molecule: _blend)],
+          shares: [('Cagrilintide', '10'), ('Semaglutide', semaglutide)],
+        ));
+    expect(of('5'), {
+      'cagrilintide': [4],
+      'semaglutide': [2]
+    });
+    expect(of('0'), {
+      _blend.normalizedName: [6]
+    });
+  });
+
+  test('a vial keeps its shares when the blend changes', () {
+    final curves = curvesOf(
+      [intake(1, june(10), '6', molecule: _blend)],
+      vials: [
+        blendVial(5, [('Cagrilintide', '10'), ('Semaglutide', '5')],
+            doses: {1: '6'}),
+      ],
+      shares: [('Cagrilintide', '1'), ('Semaglutide', '5')],
+    );
     expect(amounts(curves), {
       'cagrilintide': [4],
       'semaglutide': [2]

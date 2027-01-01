@@ -464,6 +464,15 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i8.MedicationSupplyItem>);
 
   @override
+  Set<String> blendedIn(String? compound) => (super.noSuchMethod(
+        Invocation.method(
+          #blendedIn,
+          [compound],
+        ),
+        returnValue: <String>{},
+      ) as Set<String>);
+
+  @override
   List<_i8.MedicationSupplyItem> getItemsInOtherUnit(
     _i19.Molecule? molecule,
     _i20.AdministrationRoute? administrationRoute,
