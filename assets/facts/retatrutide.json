@@ -139,8 +139,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In adults with obesity and knee osteoarthritis, pain on a scale from 1 to 10 fell over 80 weeks by 3.9 points on average with 9 mg a week and by 4.1 with 12 mg. With placebo it fell by 2.5. The maker paid for the study.",
-        "de": "Bei Erwachsenen mit Adipositas und Kniearthrose sank der Schmerz auf einer Skala von 1 bis 10 in 80 Wochen im Schnitt um 3,9 Punkte mit 9 mg pro Woche und um 4,1 mit 12 mg. Mit Placebo sank er um 2,5. Der Hersteller bezahlte die Studie."
+        "en": "In adults with obesity and knee osteoarthritis, pain on a scale from 1 to 10 fell over 80 weeks by 3.5 points on average with 9 mg a week and by 3.6 with 12 mg, with placebo by 1.9 (main analysis). Counting everybody as assigned, it was 3.9, 4.1 and 2.5. The maker paid.",
+        "de": "Bei Erwachsenen mit Adipositas und Kniearthrose sank der Schmerz auf einer Skala von 1 bis 10 in 80 Wochen im Schnitt um 3,5 Punkte mit 9 mg pro Woche und um 3,6 mit 12 mg, mit Placebo um 1,9 (Hauptauswertung). Alle wie zugeteilt gezählt waren es 3,9, 4,1 und 2,5. Der Hersteller zahlte."
       },
       "sources": [
         {
@@ -151,7 +151,7 @@
           },
           "pmid": "42814954",
           "doi": "10.1056/NEJMoa2604169",
-          "quote": "In this phase 3, randomized, double-blind trial, we assigned adults with obesity without diabetes to receive a once-weekly subcutaneous injection of retatrutide (at a dose of 4 mg, 9 mg, or 12 mg) or placebo for 80 weeks. […] the WOMAC pain score (ranging from 1 to 10, with higher scores indicating worse pain) in the subgroup of 574 participants with knee osteoarthritis […] the corresponding changes for the ITT estimand were -3.4, -3.9, and -4.1 versus -2.5 with placebo […] Funded by Eli Lilly",
+          "quote": "In this phase 3, randomized, double-blind trial, we assigned adults with obesity without diabetes to receive a once-weekly subcutaneous injection of retatrutide (at a dose of 4 mg, 9 mg, or 12 mg) or placebo for 80 weeks. […] the WOMAC pain score (ranging from 1 to 10, with higher scores indicating worse pain) in the subgroup of 574 participants with knee osteoarthritis […] intercurrent events were handled by a treatment-regimen estimand (intention-to-treat [ITT]). For end points in participants with knee osteoarthritis or obstructive sleep apnea, a hybrid-treatment estimand was applied, with a hypothetical strategy for intercurrent events suggesting treatment failure; ITT results are also reported. […] Among the participants with knee osteoarthritis, the corresponding changes in the pain score in the retatrutide groups for the hybrid estimand were -3.2, -3.5, and -3.6 versus -1.9 with placebo (differences, -1.6 and -1.8 points; both P<0.001); the corresponding changes for the ITT estimand were -3.4, -3.9, and -4.1 versus -2.5 with placebo […] Funded by Eli Lilly",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -164,8 +164,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In adults with obesity and sleep apnea, pauses and weak spells in breathing fell over 80 weeks by 34.3 an hour on average with 9 mg a week and by 32.1 with 12 mg. With placebo they fell by 9.6. The maker paid for the study.",
-        "de": "Bei Erwachsenen mit Adipositas und Schlafapnoe sanken Atempausen und flache Atemphasen in 80 Wochen im Schnitt um 34,3 pro Stunde mit 9 mg pro Woche und um 32,1 mit 12 mg. Mit Placebo sanken sie um 9,6. Der Hersteller bezahlte die Studie."
+        "en": "In adults with obesity and sleep apnea, pauses and weak spells in breathing fell over 80 weeks by 34.3 an hour on average with 9 mg a week and by 31.7 with 12 mg, with placebo by 9.9 (main analysis). Counting everybody as assigned, it was 34.3, 32.1 and 9.6. The maker paid.",
+        "de": "Bei Erwachsenen mit Adipositas und Schlafapnoe sanken Atempausen und flache Atemphasen in 80 Wochen im Schnitt um 34,3 pro Stunde mit 9 mg pro Woche und um 31,7 mit 12 mg, mit Placebo um 9,9 (Hauptauswertung). Alle wie zugeteilt gezählt waren es 34,3, 32,1 und 9,6. Der Hersteller zahlte."
       },
       "sources": [
         {
@@ -176,7 +176,7 @@
           },
           "pmid": "42814954",
           "doi": "10.1056/NEJMoa2604169",
-          "quote": "In this phase 3, randomized, double-blind trial, we assigned adults with obesity without diabetes to receive a once-weekly subcutaneous injection of retatrutide (at a dose of 4 mg, 9 mg, or 12 mg) or placebo for 80 weeks. […] the change in the apnea-hypopnea index in the 243 participants with obstructive sleep apnea. […] the corresponding changes in events per hour in the retatrutide groups […] the corresponding changes for the ITT estimand were -22.8, -34.3, and -32.1 versus -9.6 […] Funded by Eli Lilly",
+          "quote": "In this phase 3, randomized, double-blind trial, we assigned adults with obesity without diabetes to receive a once-weekly subcutaneous injection of retatrutide (at a dose of 4 mg, 9 mg, or 12 mg) or placebo for 80 weeks. […] the change in the apnea-hypopnea index in the 243 participants with obstructive sleep apnea. […] intercurrent events were handled by a treatment-regimen estimand (intention-to-treat [ITT]). For end points in participants with knee osteoarthritis or obstructive sleep apnea, a hybrid-treatment estimand was applied, with a hypothetical strategy for intercurrent events suggesting treatment failure; ITT results are also reported. […] Among the participants with obstructive sleep apnea, the corresponding changes in events per hour in the retatrutide groups for the hybrid-treatment estimand were -22.9, -34.3, and -31.7 versus -9.9 (differences, -24.4 and -21.9; both P<0.001); the corresponding changes for the ITT estimand were -22.8, -34.3, and -32.1 versus -9.6 […] Funded by Eli Lilly",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -327,28 +327,6 @@
           "pmid": "37366315",
           "doi": "10.1056/NEJMoa2301972",
           "quote": "or who had a BMI of 27 to less than 30 plus at least one weight-related condition. […] to receive subcutaneous retatrutide […] or placebo once weekly for 48 weeks. […] We enrolled 338 adults […] Dose-dependent increases in heart rate peaked at 24 weeks and declined thereafter. […] In adults with obesity, retatrutide treatment for 48 weeks […] Funded by Eli Lilly",
-          "checkedBy": "pubMed",
-          "checkedOn": "2027-01-01"
-        }
-      ]
-    },
-    {
-      "id": "retatrutide_mazdutide_review",
-      "compounds": [
-        "retatrutide",
-        "mazdutide"
-      ],
-      "aspect": "studied",
-      "text": {
-        "en": "A review of trials published up to November 2025 estimates that after one year with ecnoglutide, mazdutide and retatrutide, weight loss is 13.1 to 14.6 percentage points larger than with a change of lifestyle alone. The authors rate the certainty as low or very low.",
-        "de": "Eine Auswertung von Studien bis November 2025 schätzt den Gewichtsverlust nach einem Jahr mit Ecnoglutid, Mazdutid und Retatrutid um 13,1 bis 14,6 Prozentpunkte höher als mit geändertem Lebensstil allein. Die Autoren stufen das als wenig oder sehr wenig sicher ein."
-      },
-      "sources": [
-        {
-          "kind": "review",
-          "pmid": "42419792",
-          "doi": "10.1136/bmj-2026-372161",
-          "quote": "searched up to 12 November 2025. […] Compared with lifestyle modification alone, at one year […] Emerging agents (ecnoglutide, mazdutide, retatrutide) may produce similar or greater reductions (13.1-14.6%; very low to low certainty).",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
