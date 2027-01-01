@@ -402,6 +402,21 @@ void main() {
       expect(part(powder.id, person: alex).owner, alex);
     });
 
+    test('values saved together belong to their person', () async {
+      await diaryOf(alex).measurements.addAll([
+        for (final day in [1, 2])
+          Measurement(
+            time: _at(day),
+            kind: MeasurementKind.weight,
+            value: 60,
+            unit: 'kg',
+          ),
+      ]);
+      await household.reload();
+      expect(household.yours.measurements.measurements, isEmpty);
+      expect(diaryOf(alex).measurements.measurements, hasLength(2));
+    });
+
     test('a supply somebody else took from stays shared', () async {
       final asked = part(11);
       await take(diaryOf(alex), 2, 1, supply: 11);
