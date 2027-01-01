@@ -90,6 +90,10 @@ List<CompoundCurve> compoundCurves({
   required Compound? Function(Molecule molecule) compoundFor,
   required Iterable<Fact> facts,
 }) {
+  final measuredInMuscle = [
+    for (final fact in facts)
+      if (fact.routes.contains(InjectionType.intramuscular.name)) fact,
+  ];
   CurveKey keyOf(
     Molecule molecule, {
     required AdministrationRoute route,
@@ -98,9 +102,7 @@ List<CompoundCurve> compoundCurves({
   }) {
     final isTyped = compoundFor(molecule)?.typedHalfLife != null;
     final isMeasuredInMuscle = !isTyped &&
-        facts.any((fact) =>
-            fact.routes.contains(InjectionType.intramuscular.name) &&
-            _isHalfLifeOf(fact, molecule, ester));
+        measuredInMuscle.any((fact) => _isHalfLifeOf(fact, molecule, ester));
     return (
       compound: molecule.normalizedName,
       unit: molecule.massUnit,
