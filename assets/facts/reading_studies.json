@@ -1,0 +1,145 @@
+{
+  "title": {
+    "en": "Reading studies",
+    "de": "Studien lesen"
+  },
+  "facts": [
+    {
+      "id": "study_random_draw",
+      "text": {
+        "en": "A review of 41 analyses: if chance did not properly decide who got which treatment, studies probably show effects that are somewhat too large.",
+        "de": "Eine Übersicht über 41 Auswertungen: Hat nicht wirklich der Zufall entschieden, wer welche Behandlung bekam, zeigen Studien wahrscheinlich etwas zu große Effekte."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "37939743",
+          "doi": "10.1016/j.jclinepi.2023.11.001",
+          "quote": "Forty-one meta-epidemiological studies (34 of between-, 7 of within-trial comparisons) proved eligible. […] Failure to ensure random sequence generation or adequate allocation concealment probably results in modest overestimates of effects.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "study_patients_blinded",
+      "text": {
+        "en": "A review of 41 analyses: if people in a study knew which treatment they got, the effect on the complaints they reported themselves probably came out much too large.",
+        "de": "Eine Übersicht über 41 Auswertungen: Wussten Menschen in einer Studie, welche Behandlung sie bekamen, fiel der Effekt auf die Beschwerden, die sie selbst angaben, wahrscheinlich viel zu groß aus."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "37939743",
+          "doi": "10.1016/j.jclinepi.2023.11.001",
+          "quote": "Forty-one meta-epidemiological studies (34 of between-, 7 of within-trial comparisons) proved eligible. […] Lack of patients blinding probably leads to substantial overestimates of effects for patient-reported outcomes.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In rehabilitation, 7 studies found no clear pattern: depending on who knew the treatment, effects came out too large, too small or the same.",
+            "de": "In der Rehabilitation fanden 7 Studien kein klares Muster: Je nachdem, wer die Behandlung kannte, fielen Effekte zu groß, zu klein oder gleich aus."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "31913147",
+              "doi": "10.1097/PHM.0000000000001377",
+              "quote": "of which 7 studies fulfilled the inclusion criteria. Studies show overestimation, underestimation, or neutral associations for different types of blinding on treatment effects. […] Associations were mixed and did not follow a consistent pattern.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "study_raters_blinded",
+      "text": {
+        "en": "In 43 studies with 7055 people, the result was judged both by people who knew who got which treatment and by people who did not. Those who knew saw an effect 29% larger on average, expressed as odds.",
+        "de": "In 43 Studien mit 7055 Menschen beurteilten das Ergebnis sowohl Eingeweihte als auch Menschen, die nicht wussten, wer welche Behandlung bekam. Die Eingeweihten sahen einen im Schnitt 29 % größeren Effekt, ausgedrückt als Chancen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "40258524",
+          "doi": "10.1016/j.jclinepi.2025.111787",
+          "quote": "We included randomized trials with binary or measurement scale outcomes that (1) allocated patients to subtrials with and without blinded outcome assessment, or (2) had both blinded and non-blinded assessments of the same outcome. […] The pooled RORs in 43 trials (7055 patients) was 0.71 (0.55-0.92). […] Non-blinded assessors exaggerated effect estimates, expressed as odds ratios, by 29% (8%-45%) on average.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "study_small_effects",
+      "text": {
+        "en": "In 27 analyses of 317 studies from intensive care, small studies with fewer than 100 people per group were more likely to report a larger benefit than large ones.",
+        "de": "In 27 Auswertungen von 317 Studien aus der Intensivmedizin berichteten kleine Studien mit weniger als 100 Menschen je Gruppe eher einen größeren Nutzen als große."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "23302257",
+          "doi": "10.1186/cc11919",
+          "quote": "small (<100 patients per arm) according to their sample sizes. […] A total of 27 critical care meta-analyses involving 317 trials were included. […] Small trials are more likely to report larger beneficial effects than large trials in critical care medicine, which could be partly explained by the lower methodological quality in small trials.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "study_stand_ins",
+      "text": {
+        "en": "84 studies took a stand-in as their main result, such as a measured value of the body. They reported larger effects on average than 101 studies whose main result mattered to patients directly.",
+        "de": "84 Studien nahmen als Hauptergebnis einen Ersatz, etwa einen Messwert des Körpers. Sie berichteten im Schnitt größere Effekte als 101 Studien, deren Hauptergebnis für Patienten direkt zählte."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "23360719",
+          "doi": "10.1136/bmj.f457",
+          "quote": "trials reporting biomarkers or intermediate outcomes (surrogate outcomes) versus trials using final patient relevant primary outcomes. […] 84 trials using surrogate outcomes and 101 using patient relevant outcomes were considered for analyses. […] Trials reporting surrogate primary outcomes are more likely to report larger treatment effects than trials reporting final patient relevant primary outcomes.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "study_industry_results",
+      "text": {
+        "en": "A review of 75 papers: studies of medicines and medical devices that were paid for by industry found a good effect 1.27 times as often as other studies. 25 of the papers gave this number.",
+        "de": "Eine Übersicht über 75 Arbeiten: Von der Industrie bezahlte Studien zu Medikamenten und Medizinprodukten fanden 1,27-mal so oft einen guten Effekt wie andere. Die Zahl stammt aus 25 der Arbeiten."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "28207928",
+          "doi": "10.1002/14651858.MR000033.pub3",
+          "quote": "To investigate whether industry sponsored drug and device studies have more favorable outcomes […] in total the review contains 75 included papers. Industry sponsored studies more often had favorable efficacy results, RR: 1.27 (95% CI: 1.17 to 1.37) (25 papers) (moderate quality evidence)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "study_industry_blinding",
+      "text": {
+        "en": "According to 13 papers, studies paid for by industry were 1.25 times as often well protected against errors that arise when people know who gets which treatment.",
+        "de": "Laut 13 Arbeiten waren von der Industrie bezahlte Studien 1,25-mal so oft gut vor Fehlern geschützt, die entstehen, wenn Beteiligte wissen, wer welche Behandlung bekommt."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "28207928",
+          "doi": "10.1002/14651858.MR000033.pub3",
+          "quote": "industry sponsored studies more often had low risk of bias from blinding, RR: 1.25 (95% CI: 1.05 to 1.50) (13 papers), compared with non-industry sponsored studies.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

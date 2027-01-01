@@ -1,0 +1,106 @@
+{
+  "title": {
+    "en": "Keeping a diary",
+    "de": "Tagebuch führen"
+  },
+  "facts": [
+    {
+      "id": "diary_apps_heart",
+      "text": {
+        "en": "In 9 of 16 studies with people with heart or circulatory disease, medicines were taken more reliably with an app. In 6 studies together, blood pressure and cholesterol did not improve clearly.",
+        "de": "In 9 von 16 Studien mit Menschen mit Herz-Kreislauf-Krankheiten wurden Medikamente mit einer App zuverlässiger genommen. In 6 Studien zusammen besserten sich Blutdruck und Cholesterin nicht deutlich."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "34032583",
+          "doi": "10.2196/24190",
+          "quote": "randomized controlled trials (RCTs) to investigate app-based interventions aimed at improving medication adherence in patients with CVD. […] This study included 16 RCTs published within the last 6 years. […] Medication adherence rates showed statistically significant improvements in 9 RCTs when compared with the control […] 9 RCTs assessed clinical outcomes and reported an improvement in systolic blood pressure, diastolic blood pressure, total cholesterol, and low-density lipoprotein cholesterol levels in the intervention arm. Meta-analysis of these clinical outcomes from 6 RCTs favored app interventions, but none were significant.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "diary_apps_blood_pressure",
+      "text": {
+        "en": "In 15 studies, people with high blood pressure kept track of their habits with an app. Their upper blood pressure value fell by 1.64 mmHg more on average than with the usual care or little help.",
+        "de": "In 15 Studien hielten Menschen mit Bluthochdruck ihre Gewohnheiten mit einer App fest. Ihr oberer Blutdruckwert sank im Schnitt um 1,64 mmHg mehr als bei üblicher Betreuung oder wenig Hilfe."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "35819830",
+          "doi": "10.2196/34767",
+          "quote": "A total of 15 randomized controlled trials were included in the review. In total, 7415 patients with hypertension were included in the meta-analysis. The results indicate that app-based behavioral self-monitoring interventions had a small but significant effect in reducing systolic blood pressure (SBP), on average, by 1.64 mmHg […] compared to usual care or minimal intervention.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "diary_memory_headache",
+      "text": {
+        "en": "Children and adolescents wrote a headache diary for 4 weeks. When they looked back in a questionnaire, the headaches seemed stronger and longer than in the diary. The number of headaches was the same in the middle of the group.",
+        "de": "Kinder und Jugendliche führten 4 Wochen lang ein Kopfschmerztagebuch. Im Rückblick per Fragebogen wirkten die Kopfschmerzen stärker und länger als im Tagebuch. Ihre Zahl war in der Mitte der Gruppe gleich."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "181 children and adolescents aged 9 to 16 with headaches at least weekly",
+            "de": "181 Kinder und Jugendliche von 9 bis 16 Jahren mit mindestens wöchentlichen Kopfschmerzen"
+          },
+          "pmid": "11168599",
+          "doi": "10.1046/j.1526-4610.2001.111006011.x",
+          "quote": "A retrospective headache questionnaire and a prospective 4-week headache diary were filled out by 181 children aged 9 to 16 years who experienced headache at least weekly. […] Compared with the diary, headache intensity and headache duration were overestimated on the questionnaire. At group level, median headache frequency as measured by the diary and the questionnaire was equal.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "diary_memory_pain",
+      "text": {
+        "en": "Adolescents with lasting pain (fibromyalgia) rated the pain of the past week higher when they looked back than in their daily diary.",
+        "de": "Jugendliche mit anhaltenden Schmerzen (Fibromyalgie) bewerteten die Schmerzen der letzten Woche im Rückblick höher als in ihrem täglichen Tagebuch."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "317 adolescents with juvenile fibromyalgia",
+            "de": "317 Jugendliche mit juveniler Fibromyalgie"
+          },
+          "pmid": "42455064",
+          "doi": "10.1097/j.pain.0000000000004070",
+          "quote": "317 adolescents with JFM ( Mage = 15.7, SD = 1.6, 88.4% female) completed daily diary and one-week retrospective pain intensity measures […] Retrospective reports of pain intensity were significantly higher than diary reports across time.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a study of a cream for arousal disorder, answers about the past 1 month and about the past 24 hours went closely together.",
+            "de": "In einer Studie zu einer Creme bei Erregungsstörung passten Antworten über den letzten 1 Monat und über die letzten 24 Stunden eng zusammen."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "Healthy women before menopause, asked about 1 month and 24 hours",
+                "de": "Gesunde Frauen vor den Wechseljahren, befragt zu 1 Monat und 24 Stunden"
+              },
+              "pmid": "39059373",
+              "doi": "10.1093/jsxmed/qdae086",
+              "quote": "healthy premenopausal women with FSAD. Preliminary product efficacy was assessed via 1-month recall and 24-hour recall questionnaires. […] There were strong correlations between the SFQ28 AS and eDiary AS scores during the no-drug run-in (R = 0.79, P < .01) and the single-blind run-in (R = 0.73 P < .001). […] There was no evidence that 1-month recall PRO instruments introduce recall bias",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

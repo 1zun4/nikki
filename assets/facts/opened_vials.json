@@ -1,0 +1,100 @@
+{
+  "title": {
+    "en": "Opened vials",
+    "de": "Geöffnete Vials"
+  },
+  "facts": [
+    {
+      "id": "water_preservative",
+      "text": {
+        "en": "The US label of bacteriostatic water for injection names 0.9% or 1.1% benzyl alcohol as a preservative. The container is made for repeated withdrawals.",
+        "de": "Die US-Fachinformation von bakteriostatischem Wasser nennt 0,9 % oder 1,1 % Benzylalkohol als Konservierungsmittel. Der Behälter ist für mehrere Entnahmen gemacht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bacteriostatic Water for Injection (USA)",
+          "setId": "87d6e9dc-fe3b-4593-ac9a-d7493d1959c7",
+          "quote": "Bacteriostatic Water for Injection, USP is a sterile, nonpyrogenic preparation of water for injection containing 0.9% (9 mg/mL) or 1.1% (11 mg/mL) of benzyl alcohol added as a bacteriostatic preservative. It is supplied in a multiple-dose container from which repeated withdrawals may be made to dilute or dissolve drugs for injection.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "water_newborns",
+      "aspect": "warnings",
+      "text": {
+        "en": "Solutions with benzyl alcohol must not be used in newborns because it can be toxic to them, says the US label of bacteriostatic water.",
+        "de": "Lösungen mit Benzylalkohol dürfen bei Neugeborenen nicht verwendet werden, weil er für sie giftig sein kann. Das steht in der US-Fachinformation von bakteriostatischem Wasser."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bacteriostatic Water for Injection (USA)",
+          "setId": "87d6e9dc-fe3b-4593-ac9a-d7493d1959c7",
+          "quote": "Due to the potential toxicity of benzyl alcohol in neonates, solutions containing benzyl alcohol must not be used in this patient population.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "water_mixed_solution",
+      "aspect": "storage",
+      "text": {
+        "en": "The US label of bacteriostatic water says to use a mixed solution promptly, and not to store it unless the maker of the dissolved medicine says so.",
+        "de": "Laut US-Fachinformation von bakteriostatischem Wasser wird eine angemischte Lösung umgehend verbraucht und nicht gelagert, außer der Hersteller des gelösten Medikaments gibt es anders an."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Bacteriostatic Water for Injection (USA)",
+          "setId": "87d6e9dc-fe3b-4593-ac9a-d7493d1959c7",
+          "quote": "When diluting or dissolving drugs, mix thoroughly and use promptly. Do not store reconstituted solutions of drugs for injection unless otherwise directed by the manufacturer of the solute.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "insulin_open_days",
+      "aspect": "storage",
+      "text": {
+        "en": "For human insulin in use, the recommendations range from 10 to 45 days, and the highest temperature ranges from 25 to 37 °C.",
+        "de": "Für angebrochenes Humaninsulin reichen die Empfehlungen von 10 bis 45 Tagen, und die höchste Temperatur reicht von 25 bis 37 °C."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "37930742",
+          "doi": "10.1002/14651858.CD015385.pub2",
+          "quote": "For human insulin, the recommendations of current shelf life in use may range from 10 to 45 days, and the maximum temperature in use varies between 25 °C and 37 °C.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "black_market_vials",
+      "text": {
+        "en": "Bacteria were found in 2 of 22 used vials with testosterone and related hormones from the black market, and in one of 41 unused vials and ampoules. None of the people taking part got an infection from them.",
+        "de": "In 2 von 22 benutzten Vials mit Testosteron und verwandten Hormonen vom Schwarzmarkt fanden sich Bakterien, und in einem von 41 unbenutzten Vials und Ampullen. Niemand, der teilnahm, bekam davon eine Infektion."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "22 used and 41 unused containers",
+            "de": "22 benutzte und 41 unbenutzte Behälter"
+          },
+          "pmid": "41350877",
+          "doi": "10.1186/s12954-025-01359-w",
+          "quote": "Bacterial contamination was detected in two of 22 used multidose vials (9%) and one of 41 unused ampules and multidose vials (2%). […] None of the participants developed injection-related infections linked to contaminated products. […] Both used and unused androgens from the black market can contain bacteria.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "Injection sites",
+    "de": "Injektionsstellen"
+  },
+  "facts": [
+    {
+      "id": "insulin_sites_spacing",
+      "text": {
+        "en": "Of 352 people who inject insulin, 42.9% had thickened fatty tissue at the injection sites. It went most strongly with injecting again and again without distance, and also with not changing the site.",
+        "de": "Von 352 Menschen, die Insulin spritzen, hatten 42,9 % verdicktes Fettgewebe an den Injektionsstellen. Am stärksten hing es damit zusammen, ohne Abstand zu spritzen, und auch damit, die Stelle nicht zu wechseln."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "352 people with diabetes who inject insulin",
+            "de": "352 Menschen mit Diabetes, die Insulin spritzen"
+          },
+          "pmid": "29098390",
+          "doi": "10.1007/s00592-017-1066-y",
+          "quote": "The presence of LH was assessed by inspection and palpation of injection sites. […] Overall, 352 patients were enrolled […] The prevalence of LH was 42.9%. At multivariate analysis, the strongest correlates of LH were not spacing injections (OR 20.4; 95% CI 10.5-39.6) and not rotating the site of injection (OR 2.01; 95% CI 1.08-3.75).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "insulin_sites_rotation",
+      "text": {
+        "en": "A review of 51 studies on insulin: of all influences, not changing the injection site properly went most strongly with thickened fatty tissue, with 8.85 times the odds. Two authors work or worked for the company embecta.",
+        "de": "Eine Übersicht über 51 Studien zu Insulin: Von allen Einflüssen hing falsches Wechseln der Stelle am stärksten mit verdicktem Fettgewebe zusammen, mit 8,85-facher Chance. Zwei Autoren arbeiten oder arbeiteten für die Firma embecta."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "40109173",
+          "doi": "10.1177/19322968251325569",
+          "quote": "Fifty-one studies of risk factors for lipohypertrophy were identified. Performed meta-analyses indicate that the strongest contributor to lipohypertrophy was incorrect injection site rotation (pOR = 8.85 [95% CI: 5.10-15.33]) […] JS was an employee of embecta as this research was conducted. […] TN is an employee of embecta.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a review of 45 studies with 26,865 people, only the years of injecting insulin clearly went with thickened fatty tissue. Changing the site had been looked at too.",
+            "de": "In einer Übersicht über 45 Studien mit 26.865 Menschen hing nur die Dauer der Insulinbehandlung deutlich mit verdicktem Fettgewebe zusammen. Das Wechseln der Stelle war auch geprüft worden."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "33958198",
+              "doi": "10.1016/j.therap.2021.04.002",
+              "quote": "to assess the influence of the following moderators on the pooled prevalence: male gender, mean age, type of DM, DM duration, duration of insulin therapy, needle re-users, rotation of injection site […] Forty-five studies were included. […] On meta-analysis of data from 26,865 participants […] Only insulin duration was found to significantly influence the prevalence of LH on meta-regression.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

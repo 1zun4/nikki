@@ -1,0 +1,42 @@
+{
+  "title": {
+    "en": "Peptides",
+    "de": "Peptide"
+  },
+  "facts": [
+    {
+      "id": "peptide_length",
+      "text": {
+        "en": "Peptides used as medicines are short chains of amino acids, generally fewer than 50, says a review.",
+        "de": "Als Medikament genutzte Peptide sind kurze Ketten aus Aminosäuren, im Allgemeinen weniger als 50, schreibt eine Übersichtsarbeit."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "28902203",
+          "doi": "10.1039/c7cs00536a",
+          "quote": "Therapeutic peptides are short amino acid sequences (generally considered <50 amino acids)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "peptide_making",
+      "text": {
+        "en": "Peptides for medicines are usually built chemically, says a review. Regulators call a medicine a biologic if its molecule comes from a living organism, for example from yeast or bacteria.",
+        "de": "Peptide für Medikamente werden meist chemisch aufgebaut, schreibt eine Übersichtsarbeit. Biologisch nennen Behörden ein Medikament, dessen Molekül aus einem Lebewesen stammt, zum Beispiel aus Hefe oder Bakterien."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "22776644",
+          "doi": "10.1016/B978-0-12-398339-8.00007-0",
+          "quote": "Where regulators state that a biologic is a molecule produced by a living organism, be it a mammalian, insect, yeast or bacteria cell, or whole animal, we prefer to include molecules such as oligonucleotides and peptides here, which are usually chemically synthesized.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
