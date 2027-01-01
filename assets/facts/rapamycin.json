@@ -108,6 +108,34 @@
       ]
     },
     {
+      "id": "rapamycin_healthy_year",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "With 5 or 10 mg of rapamycin once a week for 48 weeks, belly fat around the organs did not change clearly in healthy adults. In women, lean mass and pain improved with 10 mg. Side effects were similar in all groups. All authors work for AgelessRx and own shares in it.",
+        "de": "Mit 5 oder 10 mg Rapamycin einmal pro Woche über 48 Wochen änderte sich das Bauchfett um die Organe bei gesunden Erwachsenen nicht klar. Bei Frauen besserten sich mit 10 mg Magermasse und Schmerzen. Nebenwirkungen waren in allen Gruppen ähnlich. Alle Autoren arbeiten für AgelessRx und besitzen Anteile."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "114 healthy adults who finished the study",
+            "de": "114 gesunde Erwachsene, die die Studie beendeten"
+          },
+          "pmid": "40188830",
+          "doi": "10.18632/aging.206235",
+          "quote": "This 48-week decentralized, double-blinded, randomized, placebo-controlled trial […] in a healthy, normative-aging human cohort. Participants received placebo, 5 mg or 10 mg compounded rapamycin weekly. […] Adverse and serious adverse events were similar across all groups. Visceral adiposity did not change significantly […] Lean tissue mass […] and self-reported pain […] improved significantly for women using 10 mg rapamycin. […] A total of 114 participants completed the study […] GH, VL, AN, MM, SM, AI, and SZ are employees and shareholders of AgelessRx.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "rapamycin_ageing_safety",
       "compounds": [
         "rapamycin"
