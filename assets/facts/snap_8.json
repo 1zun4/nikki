@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "SNAP-8 (acetyl octapeptide-3)",
+    "de": "SNAP-8 (Acetyl-Octapeptid-3)"
+  },
+  "facts": [
+    {
+      "id": "snap_8_patch",
+      "compounds": [
+        "snap-8"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "People wore a patch with dissolving needles overnight near one eye: with acetyl octapeptide-3, a form of vitamin C and another substance. At the other eye it held none of them. Over 28 days, wrinkles eased more with the mixture. Acetyl octapeptide-3 was not tested alone.",
+        "de": "Menschen trugen nachts ein Pflaster mit sich auflösenden Nadeln an einem Auge: mit Acetyl-Octapeptid-3, einer Form von Vitamin C und einem weiteren Stoff. Am anderen Auge enthielt es nichts davon. Über 28 Tage gingen Falten mit der Mischung stärker zurück. Acetyl-Octapeptid-3 wurde nicht allein geprüft."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "24 healthy people",
+            "de": "24 gesunde Menschen"
+          },
+          "pmid": "39082657",
+          "doi": "10.5021/ad.23.136",
+          "quote": "A DA-MNP comprising hyaluronic acid (HA) polymer backbone, acetyl octapeptide-3, and L-ascorbic acid 2-glucoside and sodium cyclic lysophosphatidic acid was fabricated using DEN® technology. Placebo MNPs comprising only HA were also fabricated. Twenty-four healthy subjects were enrolled in this comparative clinical study. The DA-MNP or placebo MNP was separately applied to the left and right eyes of subjects for overnight. Assessments […] were evaluated at each scheduled visit day for 28 days. […] Compared to placebo MNP group, the DA-MNP treated group showed an effective eye wrinkles improvement",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
