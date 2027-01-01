@@ -1,9 +1,12 @@
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/household.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/personal_diary.dart';
+import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
@@ -28,6 +31,9 @@ PersonalDiary diaryIn(Database db, PreferencesService preferences) {
       supplies: SupplyItemProvider(repository: db.supplyRepository),
       bloodTests: BloodTestProvider(repository: db.bloodTestRepository),
       symptoms: SymptomProvider(db: db, person: preferences.person),
+      measurements: MeasurementProvider(repository: db.measurementRepository),
+      meals: MealProvider(repository: db.mealRepository),
+      photos: PhotoProvider(db: db, person: preferences.person),
     );
   } finally {
     selectedPerson = before;

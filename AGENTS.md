@@ -33,7 +33,7 @@ Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focu
 - `Household` (`data/providers/household.dart`) holds a `PersonalDiary` for everybody who is not archived: providers and a navigator of their own, kept alive. A page, a save or an import stays with the person it began with, so never look for "the selected person" in one; only `app.dart` and `PeopleStack` ask who is shown. Which person is shown is not stored.
 - `Repository`, `PreferencesService` and the providers take their `person`. A row written past a `Repository` needs `setOwner`. A row without an owner is yours, a supply without one is everybody's.
 - Of one person: schedules with states, history and skipped doses; doses; sites and their groups; blood tests with lab values; symptoms; curves; the settings in `nikki_settings`.
-- Only yours: body values, food, linked apps, the forecast, the home screen widget. Nobody else sees the Body tab.
+- Only yours: body values, food, linked apps, the forecast, the home screen widget. Nobody else sees the Body tab. Measurements, meals and photos are still read through the `PersonalDiary`, so a page of somebody else finds none.
 - Of everybody: compounds with typed half-lives, batches, stock limits, and supplies, powders and bottles unless they are kept for one person.
 - A dose with a schedule belongs to the person of the schedule (`batchSetOwner`). A supply that two people took from belongs to everybody (`shareCommonSupplies`).
 - People are added, archived and deleted and schedules handed over only through `Household`, each in one transaction of `PeopleStore`. `archived` is a row in `nikki_settings`.

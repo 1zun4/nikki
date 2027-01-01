@@ -3040,7 +3040,7 @@ class TranslationsDe extends Translations
       'Führe ein Tagebuch für mehr als eine Person';
   @override
   String get householdHint =>
-      'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Die Körperwerte bleiben deine.';
+      'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Körperwerte, Essen und Fotos gibt es nur für dich.';
   @override
   String diaryOf({required Object name}) => 'Tagebuch: ${name}';
   @override
@@ -5504,7 +5504,7 @@ extension on TranslationsDe {
           'householdDescription' =>
             'Führe ein Tagebuch für mehr als eine Person',
           'householdHint' =>
-            'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Die Körperwerte bleiben deine.',
+            'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Körperwerte, Essen und Fotos gibt es nur für dich.',
           'diaryOf' => ({required Object name}) => 'Tagebuch: ${name}',
           'switchPerson' => 'Person wechseln',
           'whoseDiary' => 'Wessen Tagebuch?',

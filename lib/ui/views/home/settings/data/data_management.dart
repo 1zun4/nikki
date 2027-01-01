@@ -8,6 +8,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -116,7 +117,11 @@ class _DataManagementState extends State<DataManagement> {
       null => '?',
     };
     final photosStay = !backup.hasPhotosOf(yourself) &&
-        (context.readOrNull<PhotoProvider>()?.photos.isNotEmpty ?? false);
+        ((context.readOrNull<Household>()?.yours.photos ??
+                    context.readOrNull<PhotoProvider>())
+                ?.photos
+                .isNotEmpty ??
+            false);
     final confirmed = await Dialogs.confirmDeleteDialog(
       context: context,
       title: t.restoreQuestion,
@@ -230,6 +235,7 @@ class _DataManagementState extends State<DataManagement> {
   Widget build(BuildContext context) {
     final daily = context.watch<DailyBackup>();
     final showDailyBackup = widget.showDailyBackup ?? isAndroid;
+    final isYours = context.read<PreferencesService>().person == yourself;
 
     return M3ESegmentedColumn(
       padding: EdgeInsets.zero,
@@ -248,13 +254,14 @@ class _DataManagementState extends State<DataManagement> {
           trailing: const Icon(Symbols.upload_rounded),
           onTap: _backUp,
         ),
-        TappableListTile(
-          key: const ValueKey('exportMeasurementsCsvTile'),
-          title: t.exportMeasurementsCsv,
-          subtitle: t.exportMeasurementsCsvDescription,
-          trailing: const Icon(Symbols.table_view_rounded),
-          onTap: _exportMeasurementsCsv,
-        ),
+        if (isYours)
+          TappableListTile(
+            key: const ValueKey('exportMeasurementsCsvTile'),
+            title: t.exportMeasurementsCsv,
+            subtitle: t.exportMeasurementsCsvDescription,
+            trailing: const Icon(Symbols.table_view_rounded),
+            onTap: _exportMeasurementsCsv,
+          ),
         TappableListTile(
           key: const ValueKey('restoreTile'),
           title: t.restore,
@@ -262,7 +269,7 @@ class _DataManagementState extends State<DataManagement> {
           trailing: const Icon(Symbols.settings_backup_restore_rounded),
           onTap: _restore,
         ),
-        const PhotosInBackupsTile(),
+        if (isYours) const PhotosInBackupsTile(),
         if (showDailyBackup)
           SwitchTile(
             key: const ValueKey('dailyBackupSwitch'),

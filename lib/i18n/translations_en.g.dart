@@ -4398,9 +4398,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Keep a diary for more than one person'
   String get householdDescription => 'Keep a diary for more than one person';
 
-  /// en: 'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.'
+  /// en: 'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.'
   String get householdHint =>
-      'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.';
+      'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.';
 
   /// en: 'Diary: {name}'
   String diaryOf({required Object name}) => 'Diary: ${name}';
@@ -7020,7 +7020,7 @@ extension on Translations {
           'household' => 'Household',
           'householdDescription' => 'Keep a diary for more than one person',
           'householdHint' =>
-            'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.',
+            'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.',
           'diaryOf' => ({required Object name}) => 'Diary: ${name}',
           'switchPerson' => 'Switch person',
           'whoseDiary' => 'Whose diary?',

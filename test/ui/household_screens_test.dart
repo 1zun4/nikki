@@ -12,6 +12,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/app.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
@@ -19,8 +20,7 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
-import 'package:mona/data/providers/meal_provider.dart';
-import 'package:mona/data/providers/measurement_provider.dart';
+import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -31,6 +31,8 @@ import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/theme/app_theme_controller.dart';
+import 'package:mona/ui/views/body/day_page.dart';
+import 'package:mona/ui/views/home/settings/data/data_management.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/home/settings/settings_page.dart';
@@ -42,12 +44,12 @@ import 'package:mona/ui/views/household/people_stack.dart';
 import 'package:mona/ui/views/household/person_bar.dart';
 import 'package:mona/ui/views/household/person_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
+import 'package:mona/ui/widgets/photos_in_backups_tile.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-import '../diary.dart';
 import '../fixtures.dart';
 import '../household.dart';
 import '../services/notification_service_test.dart'
@@ -161,11 +163,6 @@ void main() {
           ChangeNotifierProvider(create: (_) => ReminderNotesState()),
           ChangeNotifierProvider(
               create: (_) =>
-                  MeasurementProvider(repository: db.measurementRepository)),
-          ChangeNotifierProvider(
-              create: (_) => MealProvider(repository: db.mealRepository)),
-          ChangeNotifierProvider(
-              create: (_) =>
                   LinkedAppProvider(onStored: () async {}, apps: const [])),
           ChangeNotifierProvider(create: (_) => FactProvider(topics: const [])),
           ChangeNotifierProvider(create: (_) => AppThemeProvider(preferences)),
@@ -200,6 +197,12 @@ void main() {
 
   Future<void> open(WidgetTester tester, Widget page) async {
     navigator(tester).push(MaterialPageRoute<void>(builder: (_) => page));
+    await flush(tester);
+  }
+
+  Future<void> comeBack(WidgetTester tester) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await flush(tester);
   }
 
@@ -377,9 +380,7 @@ void main() {
       final alex = await launch(tester);
       await tester.runAsync(
           () => recordReminderAction(reminderOf(2, action: justTakenActionId)));
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await flush(tester);
+      await comeBack(tester);
 
       expect(schedulesOfDoses(alex), {2});
       expect(schedulesOfDoses(yourself), isEmpty);
@@ -388,6 +389,170 @@ void main() {
         await tester.runAsync(const SharedPreferencesNoteStore().readAll),
         isEmpty,
       );
+    });
+
+    testWidgets('two buttons tapped at once share the last dose',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        await household.yours.supplies.add(aMedicationSupplyItem(
+          id: 12,
+          name: 'Last one',
+          totalDose: Decimal.one,
+          usedDose: Decimal.zero,
+        ));
+        await household.yours.supplies
+            .deleteItem(household.yours.supplies.getItemById(11)!);
+        await household.settled();
+        await recordReminderAction(reminderOf(1, action: justTakenActionId));
+        await recordReminderAction(reminderOf(2, action: justTakenActionId));
+      });
+      await comeBack(tester);
+
+      expect(schedulesOfDoses(yourself), {1});
+      expect(household.yours.intakes.intakes.single.medicationSupplyItemId, 12);
+      expect(
+        household
+            .diaryOf(alex)!
+            .intakes
+            .intakes
+            .where((it) => it.medicationSupplyItemId == 12),
+        isEmpty,
+      );
+    });
+
+    testWidgets('a question of one person holds up nobody else',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        final yours = household.yours;
+        await yours.manager.takeMedication(
+          takenDose: Decimal.one,
+          takenDateTime: DateTime.now().toUtc(),
+          schedule: yours.schedules.getScheduleById(1)!,
+        );
+        await household.settled();
+        await recordReminderAction(reminderOf(1, action: justTakenActionId));
+      });
+      await comeBack(tester);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+
+      await tester.runAsync(
+          () => recordReminderAction(reminderOf(2, action: justTakenActionId)));
+      await comeBack(tester);
+
+      expect(schedulesOfDoses(alex), {2});
+      expect(
+        await tester.runAsync(const SharedPreferencesNoteStore().readAll),
+        hasLength(1),
+      );
+      navigator(tester).pop();
+      await flush(tester);
+      expect(
+        await tester.runAsync(const SharedPreferencesNoteStore().readAll),
+        isEmpty,
+      );
+    });
+
+    testWidgets('an archived person is asked again after the return',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        final diary = household.diaryOf(alex)!;
+        await diary.manager.takeMedication(
+          takenDose: Decimal.one,
+          takenDateTime: DateTime.now().toUtc(),
+          schedule: diary.schedules.getScheduleById(2)!,
+        );
+        await household.settled();
+        await recordReminderAction(reminderOf(2, action: justTakenActionId));
+      });
+      await comeBack(tester);
+      expect(inBar('Alex'), findsOneWidget);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+
+      await tester.runAsync(() => household.archive(alex));
+      await flush(tester);
+      expect(
+        await tester.runAsync(const SharedPreferencesNoteStore().readAll),
+        hasLength(1),
+      );
+
+      await tester.runAsync(() => household.restore(alex));
+      await comeBack(tester);
+      expect(inBar('Alex'), findsOneWidget);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+    });
+
+    testWidgets('a day of somebody else shows nothing of your body',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        await household.yours.measurements.add(Measurement(
+          time: Date.today().toDateTimeAt(const TimeOfDay(hour: 12, minute: 0)),
+          kind: MeasurementKind.weight,
+          value: 71.3,
+          unit: 'kg',
+        ));
+        await household.settled();
+      });
+      await open(tester, DayPage(Date.today()));
+      expect(find.textContaining('71.3'), findsWidgets);
+      expect(key('editDayValues'), findsOneWidget);
+
+      await show(tester, alex);
+      await open(tester, DayPage(Date.today()));
+      expect(find.byType(DayPage), findsOneWidget);
+      expect(find.textContaining('71.3'), findsNothing);
+      expect(key('editDayValues'), findsNothing);
+    });
+
+    testWidgets('the table and the photos of a backup are only yours',
+        (tester) async {
+      final alex = await launch(tester);
+      const page =
+          Scaffold(body: SingleChildScrollView(child: DataManagement()));
+      await open(tester, page);
+      expect(key('exportMeasurementsCsvTile'), findsOneWidget);
+      expect(find.byType(PhotosInBackupsTile), findsOneWidget);
+
+      await show(tester, alex);
+      await open(tester, page);
+      expect(key('backUpTile'), findsOneWidget);
+      expect(key('exportMeasurementsCsvTile'), findsNothing);
+      expect(find.byType(PhotosInBackupsTile), findsNothing);
+    });
+
+    testWidgets('a page left open follows the start of day of its person',
+        (tester) async {
+      final alex = await launch(tester);
+      var days = <int>[];
+      await open(tester, Builder(builder: (context) {
+        context.watch<TodayProvider>();
+        days.add(logicalDayStartMinutes);
+        return const SizedBox();
+      }));
+      await tester.runAsync(() => household
+          .diaryOf(alex)!
+          .preferences
+          .setLogicalDayStart(const TimeOfDay(hour: 9, minute: 0)));
+      await show(tester, alex);
+      days = [];
+      await show(tester, yourself);
+      expect(days, isNotEmpty);
+      expect(days.last, 240);
+    });
+
+    testWidgets('two taps on the bar ask once', (tester) async {
+      final alex = await launch(tester);
+      await tester.tap(key('personBar'));
+      await tester.tap(key('personBar'));
+      await flush(tester);
+      await tap(tester, key('showPerson_$alex').last);
+      await show(tester, yourself);
+      expect(key('showPerson_$alex'), findsNothing);
+      await tap(tester, key('personBar'));
+      expect(key('showPerson_$alex'), findsOneWidget);
     });
 
     testWidgets('a reminder names its person, whoever is shown',

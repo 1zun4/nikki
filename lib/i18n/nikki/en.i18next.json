@@ -1129,7 +1129,7 @@
   "you": "You",
   "household": "Household",
   "householdDescription": "Keep a diary for more than one person",
-  "householdHint": "Everybody here has their own schedules, doses, sites and curves. The body values stay yours.",
+  "householdHint": "Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.",
   "diaryOf": "Diary: {{name}}",
   "switchPerson": "Switch person",
   "whoseDiary": "Whose diary?",

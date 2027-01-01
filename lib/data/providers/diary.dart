@@ -50,10 +50,10 @@ extension Diary on BuildContext {
           if (states != null) states.fetchStates(),
           intakes.fetchIntakes(),
           if (symptoms != null) symptoms.fetchSymptoms(),
+          measurements.fetchMeasurements(),
+          meals.fetchMeals(),
+          if (photos != null) photos.fetchPhotos(),
         ],
-        measurements.fetchMeasurements(),
-        meals.fetchMeals(),
-        if (photos != null) photos.fetchPhotos(),
       ]);
     } finally {
       await notes?.release();

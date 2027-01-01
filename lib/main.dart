@@ -20,9 +20,6 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
-import 'package:mona/data/providers/meal_provider.dart';
-import 'package:mona/data/providers/measurement_provider.dart';
-import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
@@ -63,15 +60,12 @@ void main() async {
       providers: [
         ChangeNotifierProvider.value(value: household),
         ChangeNotifierProvider(create: (_) => ReminderNotesState()),
-        ChangeNotifierProvider(create: (_) => MeasurementProvider()),
-        ChangeNotifierProvider(create: (_) => MealProvider()),
-        ChangeNotifierProvider(create: (_) => PhotoProvider()),
         ChangeNotifierProvider(
             lazy: false,
-            create: (context) => LinkedAppProvider(
+            create: (_) => LinkedAppProvider(
                 onStored: () => Future.wait([
-                      context.read<MeasurementProvider>().fetchMeasurements(),
-                      context.read<MealProvider>().fetchMeals(),
+                      household.yours.measurements.fetchMeasurements(),
+                      household.yours.meals.fetchMeals(),
                     ]))),
         ChangeNotifierProvider(create: (_) => FactProvider()),
         ChangeNotifierProvider(

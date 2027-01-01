@@ -10,6 +10,8 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/meal.dart';
+import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -343,6 +345,46 @@ void main() {
 
       await household.keep(part(11, person: alex), person: null);
       expect(household.yours.supplies.items.single.id, 11);
+    });
+
+    test('a supply somebody else took from stays shared', () async {
+      final asked = part(11);
+      await take(diaryOf(alex), 2, 1, supply: 11);
+
+      await household.keep(asked, person: yourself);
+
+      expect(part(11).owner, isNull);
+      expect(part(11, person: alex).owner, isNull);
+    });
+
+    test('weight, food and photos are only in the own diary', () async {
+      final yours = household.yours;
+      await yours.measurements.add(Measurement(
+        time: _at(2),
+        kind: MeasurementKind.weight,
+        value: 71,
+        unit: 'kg',
+      ));
+      await yours.meals.repository.insert(const Meal(
+        day: '2026-06-02',
+        daytime: 'lunch',
+        source: 'yazio',
+        key: 'soup',
+      ));
+      await db.insert('nikki_photos', {
+        'id': 81,
+        'pose': 'front',
+        'takenOn': '2026-06-02T00:00:00.000Z',
+        'enteredAt': '2026-06-02T10:00:00.000Z',
+      });
+      await household.reload();
+
+      expect(yours.measurements.measurements, hasLength(1));
+      expect(yours.meals.meals, hasLength(1));
+      expect(yours.photos.photos, hasLength(1));
+      expect(diaryOf(alex).measurements.measurements, isEmpty);
+      expect(diaryOf(alex).meals.meals, isEmpty);
+      expect(diaryOf(alex).photos.photos, isEmpty);
     });
 
     test('a powder keeps its person when it is mixed', () async {

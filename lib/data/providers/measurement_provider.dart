@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/measurement.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/services/repository.dart';
 
 /// @agent gemini-4-neon
@@ -11,8 +12,10 @@ class MeasurementProvider extends ChangeNotifier {
 
   final Repository<Measurement> repository;
 
-  MeasurementProvider({Repository<Measurement>? repository})
-      : repository = repository ?? _measurementRepository {
+  MeasurementProvider({
+    Repository<Measurement>? repository,
+    int person = yourself,
+  }) : repository = repository ?? _repositoryOf(person) {
     _init();
   }
 
@@ -74,9 +77,10 @@ class MeasurementProvider extends ChangeNotifier {
     _dayTotals = [...rows.where((m) => !m.kind.isBody)];
   }
 
-  static final _measurementRepository = Repository<Measurement>(
-    tableName: 'nikki_measurements',
-    toMap: (m) => m.toMap(),
-    fromMap: Measurement.known,
-  );
+  static Repository<Measurement> _repositoryOf(int person) => Repository(
+        tableName: 'nikki_measurements',
+        toMap: (m) => m.toMap(),
+        fromMap: Measurement.known,
+        person: person,
+      );
 }

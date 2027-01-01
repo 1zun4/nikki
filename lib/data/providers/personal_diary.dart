@@ -5,8 +5,11 @@ import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
@@ -25,6 +28,9 @@ class PersonalDiary {
   final SupplyItemProvider supplies;
   final BloodTestProvider bloodTests;
   final SymptomProvider symptoms;
+  final MeasurementProvider measurements;
+  final MealProvider meals;
+  final PhotoProvider photos;
 
   PersonalDiary(
     this.preferences, {
@@ -34,6 +40,9 @@ class PersonalDiary {
     SupplyItemProvider? supplies,
     BloodTestProvider? bloodTests,
     SymptomProvider? symptoms,
+    MeasurementProvider? measurements,
+    MealProvider? meals,
+    PhotoProvider? photos,
   })  : person = preferences.person,
         schedules =
             schedules ?? MedicationScheduleProvider(preferences: preferences),
@@ -43,7 +52,11 @@ class PersonalDiary {
         supplies = supplies ?? SupplyItemProvider(person: preferences.person),
         bloodTests =
             bloodTests ?? BloodTestProvider(person: preferences.person),
-        symptoms = symptoms ?? SymptomProvider(person: preferences.person);
+        symptoms = symptoms ?? SymptomProvider(person: preferences.person),
+        measurements =
+            measurements ?? MeasurementProvider(person: preferences.person),
+        meals = meals ?? MealProvider(person: preferences.person),
+        photos = photos ?? PhotoProvider(person: preferences.person);
 
   List<SingleChildWidget> get providers => [
         ChangeNotifierProvider.value(value: preferences),
@@ -53,6 +66,9 @@ class PersonalDiary {
         ChangeNotifierProvider.value(value: supplies),
         ChangeNotifierProvider.value(value: bloodTests),
         ChangeNotifierProvider.value(value: symptoms),
+        ChangeNotifierProvider.value(value: measurements),
+        ChangeNotifierProvider.value(value: meals),
+        ChangeNotifierProvider.value(value: photos),
         ChangeNotifierProvider(create: (_) => IntakeTimeProvider(schedules)),
         ChangeNotifierProvider(
             create: (_) => TodayProvider(dayStart: preferences)),
@@ -97,5 +113,8 @@ class PersonalDiary {
         supplies.fetchItems(),
         bloodTests.fetchBloodTests(),
         symptoms.fetchSymptoms(),
+        measurements.fetchMeasurements(),
+        meals.fetchMeals(),
+        photos.fetchPhotos(),
       ]);
 }
