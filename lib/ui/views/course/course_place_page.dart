@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/course.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/ui/views/body/measurements_page.dart';
 import 'package:mona/ui/views/home/dose_calendar_page.dart';
 import 'package:mona/ui/views/home/settings/application_sites_page.dart';
@@ -16,6 +17,9 @@ import 'package:mona/ui/views/symptoms/symptoms_page.dart';
 
 /// @agent claude-opus-5-6
 extension CoursePlacePage on CoursePlace {
+  bool isFor(int person) =>
+      this != CoursePlace.measurements || person == yourself;
+
   Widget get page => switch (this) {
         CoursePlace.mixingCalculator => const MixingCalculatorPage(),
         CoursePlace.halfLifeCalculator => const HalfLifeCalculatorPage(),

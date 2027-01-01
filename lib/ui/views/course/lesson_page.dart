@@ -111,6 +111,7 @@ class _SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final facts = context.watch<FactProvider>();
+    final person = context.read<PreferencesService>().person;
     final compound = switch (section.compound) {
       final key? => context.watch<PreferencesService>().compoundByKey(key),
       null => null,
@@ -122,7 +123,7 @@ class _SectionCard extends StatelessWidget {
           if (facts.factById(id) case final fact?) FactTile(fact),
         if (section.example case final example?) _ExampleView(example),
         if (compound != null) AboutCompoundTile(compound.toMolecule()),
-        if (section.place case final place?)
+        if (section.place case final place? when place.isFor(person))
           TappableListTile(
             key: ValueKey('place_${place.name}'),
             leading: Icon(place.icon),
