@@ -49,11 +49,10 @@ void main() {
 
     await $.openImport(file);
     await $('Peptide Tracker').waitUntilVisible();
-    await $('Who is Kim?').tap();
+    await $('Who is Kim?').scrollTo().tap();
     await $('Leave out').tap();
     await $.waitUntilGone($("That's me"));
-    await $('Logged doses').scrollTo();
-    await $('2 of 3 can be imported').scrollTo();
+    await $('2 of 3 can be imported').scrollTo(maxScrolls: 40);
     await $(importConfirm).tap();
     await $.waitUntilGone($(importConfirm));
 
@@ -63,8 +62,10 @@ void main() {
     expect($('Jan 9, 2026'), findsOneWidget);
     expect($('Jan 11, 2026'), findsNothing);
     await $.openSupplies();
-    await $('Blue cap').waitUntilVisible();
-    expect($(find.textContaining('3.75', findRichText: true)), findsWidgets);
+    await $('Blue cap').tap();
+    await $('1.5\u00A0mL').waitUntilVisible();
+    await $(find.textContaining('3.75\u00A0mg')).waitUntilVisible();
+    await $(find.byTooltip('Close')).tap();
 
     await $(Symbols.home_rounded).tap();
     await $.openImport(file);
@@ -83,7 +84,7 @@ void main() {
       moreDoses: [aLoggedDose('Jan 12, 2026 9:00 PM GMT+1')],
     );
     await $.openImport(download(asExport(newer)));
-    await $('Notes: a bit sore → fine').scrollTo().tap();
+    await $('Notes: a bit sore → fine').scrollTo(maxScrolls: 60).tap();
     await $(importConfirm).tap();
     await $('2 entries imported').waitUntilVisible();
 
