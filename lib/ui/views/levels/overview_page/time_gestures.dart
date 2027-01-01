@@ -86,9 +86,8 @@ class _SidewaysScaleRecognizer extends ScaleGestureRecognizer {
     if (event is PointerUpEvent || event is PointerCancelEvent) {
       _downs.remove(event.pointer);
     } else if (event is PointerMoveEvent && down != null) {
-      final moved = event.position - down;
-      if (moved.dx.abs() > computeHitSlop(event.kind, gestureSettings) &&
-          moved.dx.abs() > moved.dy.abs()) {
+      final sideways = (event.position - down).dx.abs();
+      if (sideways > computeHitSlop(event.kind, gestureSettings)) {
         resolve(GestureDisposition.accepted);
       }
     }
