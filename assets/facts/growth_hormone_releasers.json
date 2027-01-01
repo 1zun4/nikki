@@ -155,6 +155,35 @@
       ]
     },
     {
+      "id": "ghrp_2_half_life",
+      "compounds": [
+        "ghrp-2"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of GHRP-2",
+        "de": "Halbwertszeit von GHRP-2"
+      },
+      "text": {
+        "en": "Measured after an injection into a vein: The half-life of GHRP-2 in 10 short children was 0.55 hours on average.",
+        "de": "Gemessen nach einer Spritze in eine Vene: Die Halbwertszeit von GHRP-2 betrug bei 10 kleinwüchsigen Kindern im Mittel 0,55 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 short children before puberty",
+            "de": "10 kleinwüchsige Kinder vor der Pubertät"
+          },
+          "pmid": "9543135",
+          "doi": "10.1210/jcem.83.4.4744",
+          "quote": "children with short stature. Ten prepubertal children (nine boys and one girl; 7.7 +/- 2.4 yr old) received a single 1 microg/kg i.v. dose of GHRP-2 over 1 min […] GHRP-2 PK parameters (mean +/- SD) were: alpha = 13.4 +/- 9.7 h(-1), beta = 1.3 +/- 0.3 h(-1), t(1/2beta) = 0.55 +/- 0.14 h",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "sermorelin_half_life",
       "compounds": [
         "sermorelin"
@@ -198,6 +227,590 @@
               "checkedOn": "2026-12-31"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "ghrh_analogs_mechanism",
+      "compounds": [
+        "sermorelin",
+        "tesamorelin",
+        "cjc-1295 dac",
+        "cjc-1295 no dac"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Sermorelin, tesamorelin and CJC-1295 are modeled on GHRH, the body's own hormone that makes the pituitary gland release growth hormone.",
+        "de": "Sermorelin, Tesamorelin und CJC-1295 sind GHRH nachgebaut, dem körpereigenen Hormon, das die Hirnanhangdrüse Wachstumshormon ausschütten lässt."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "18031173",
+          "doi": "10.2165/00063030-199912020-00007",
+          "quote": "Sermorelin, a 29 amino acid analogue of human growth hormone-releasing hormone (GHRH) […] stimulate growth hormone secretion from the anterior pituitary.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "21668043",
+          "doi": "10.2165/11202240-000000000-00000",
+          "quote": "Tesamorelin (Egrifta™) is a synthetic analogue of human growth hormone-releasing hormone (also known as growth hormone-releasing factor) that stimulates the synthesis and release of endogenous growth hormone.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "CJC-1295-related bulk drug substances are synthetic analogues of growth hormone releasing hormone (GHRH).",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "cjc_1295_dac_effect",
+      "compounds": [
+        "cjc-1295 dac"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In healthy adults, one injection under the skin raised growth hormone in the blood 2- to 10-fold for 6 days or more, and IGF-I 1.5- to 3-fold for 9 to 11 days. The FDA writes that this seems to have been the form with DAC.",
+        "de": "Bei gesunden Erwachsenen erhöhte eine Spritze unter die Haut das Wachstumshormon im Blut auf das 2- bis 10-Fache für 6 Tage oder mehr und IGF-I auf das 1,5- bis 3-Fache für 9 bis 11 Tage. Laut FDA war das anscheinend die Form mit DAC."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Healthy adults aged 21 to 61",
+            "de": "Gesunde Erwachsene von 21 bis 61 Jahren"
+          },
+          "pmid": "16352683",
+          "doi": "10.1210/jc.2005-1536",
+          "quote": "Healthy subjects, ages 21-61 yr, were studied. […] CJC-1295 or placebo was administered sc in one of four ascending single doses […] After a single injection of CJC-1295, there were dose-dependent increases in mean plasma GH concentrations by 2- to 10-fold for 6 d or more and in mean plasma IGF-I concentrations by 1.5- to 3-fold for 9-11 d.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "The available clinical safety information is derived from published studies conducted in healthy adults […] it appears that the active moiety may have been CJC-1295 DAC (free base), no salt was specified.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "sermorelin_test",
+      "compounds": [
+        "sermorelin"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "In a test for growth hormone deficiency, children got 1 µg of sermorelin per kg of body weight into a vein. Doctors then measured how much growth hormone the body released.",
+        "de": "In einem Test auf Wachstumshormonmangel bekamen Kinder 1 µg Sermorelin pro kg Körpergewicht in eine Vene. Danach wurde gemessen, wie viel Wachstumshormon der Körper ausschüttet."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "18031173",
+          "doi": "10.2165/00063030-199912020-00007",
+          "quote": "Hormone responses to intravenous sermorelin 1 microg/kg bodyweight appear to be a rapid and relatively specific test for the diagnosis of growth hormone deficiency. False positive growth hormone responses are observed in fewer children without growth hormone deficiency after sermorelin than after other provocative tests.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "sermorelin_children_growth",
+      "compounds": [
+        "sermorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "According to a review, some children with growth hormone deficiency grew faster for 12 months with 30 µg per kg of body weight under the skin once a day at bedtime. It calls the data limited.",
+        "de": "Laut einer Übersicht wuchsen manche Kinder mit Wachstumshormonmangel 12 Monate lang schneller mit 30 µg pro kg Körpergewicht unter die Haut, einmal täglich vor dem Schlafen. Sie nennt die Daten begrenzt."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "18031173",
+          "doi": "10.2165/00063030-199912020-00007",
+          "quote": "Limited data indicate that once daily subcutaneous sermorelin 30 microg/kg bodyweight given at bedtime is effective in treating some prepubertal children with idiopathic growth hormone deficiency. Significant increases in height velocity were sustained during 12 months' treatment with sermorelin",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "sermorelin_somatropin",
+      "compounds": [
+        "sermorelin",
+        "somatropin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "According to a review, growth sped up less in children with 30 µg of sermorelin per kg of body weight a day, as a constant infusion or in 3 doses, than in others with 30 µg of somatropin per kg once a day.",
+        "de": "Laut einer Übersicht beschleunigte sich das Wachstum von Kindern mit 30 µg Sermorelin pro kg Körpergewicht am Tag, als Dauerinfusion oder in 3 Dosen, weniger als bei anderen mit 30 µg Somatropin pro kg einmal am Tag."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "18031173",
+          "doi": "10.2165/00063030-199912020-00007",
+          "quote": "increases in height velocity from baseline values with subcutaneous sermorelin 30 microg/kg bodyweight per day, given as continuous infusion or as 3 divided doses, were less than those in children receiving once daily subcutaneous somatropin 30 microg/kg bodyweight.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "sermorelin_side_effects",
+      "compounds": [
+        "sermorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "A review of its use in children names brief flushing of the face and pain at the injection site as the most common side effects.",
+        "de": "Eine Übersicht zur Anwendung bei Kindern nennt kurze Gesichtsrötung und Schmerz an der Einstichstelle als häufigste Nebenwirkungen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "18031173",
+          "doi": "10.2165/00063030-199912020-00007",
+          "quote": "a review of its use in the diagnosis and treatment of children with idiopathic growth hormone deficiency. […] Transient facial flushing and pain at injection site were the most commonly reported adverse events.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ghrp_mechanism",
+      "compounds": [
+        "ghrp-2",
+        "ghrp-6",
+        "hexarelin"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "GHRP-6, GHRP-2 and hexarelin make the body release growth hormone. They aren't built like the body's own GHRH and act through other receptors. For GHRP-2, that is the receptor of ghrelin, another of the body's own hormones.",
+        "de": "GHRP-6, GHRP-2 und Hexarelin lassen den Körper Wachstumshormon ausschütten. Sie sind nicht wie das körpereigene GHRH gebaut und wirken über andere Rezeptoren. Bei GHRP-2 ist es der Rezeptor von Ghrelin, einem weiteren körpereigenen Hormon."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "9186261",
+          "doi": "10.1530/eje.0.1360445",
+          "quote": "Growth hormone-releasing peptides (GHRPs) are synthetic, non-natural peptides endowed with potent stimulatory effects on somatotrope secretion in animals and humans. They have no structural homology with GHRH and act via specific receptors present either at the pituitary or the hypothalamic level both in animals and in humans. […] GHRP-6 was the first hexapeptide to be extensively studied in humans. More recently, a heptapeptide, GHRP-1, and two other hexapeptides, GHRP-2 and Hexarelin, have been synthesized",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "254 patients examined for a pituitary gland that makes too little",
+            "de": "254 Patienten, untersucht auf eine Unterfunktion der Hirnanhangdrüse"
+          },
+          "pmid": "30324179",
+          "doi": "10.1210/js.2018-00102",
+          "quote": "GH-releasing peptide 2 (GHRP2) stimulates the hypothalamic-pituitary-adrenal axis (HPA) through the GH secretagogue receptor (GHSR) in the hypothalamus, in which ghrelin is a natural ligand. […] 254 patients admitted for evaluation of hypopituitarism",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ghrelin_receptor_mechanism",
+      "compounds": [
+        "ipamorelin",
+        "mk-677"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Ipamorelin and ibutamoren (MK-677) activate the receptor of ghrelin, one of the body's own hormones, and make the body release growth hormone. Ibutamoren is not a peptide.",
+        "de": "Ipamorelin und Ibutamoren (MK-677) aktivieren den Rezeptor von Ghrelin, einem körpereigenen Hormon, und lassen den Körper Wachstumshormon ausschütten. Ibutamoren ist kein Peptid."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Ibutamoren mesylate (also known as MK-677, MK-0677, MK0677, and LUM-201) […] Ibutamoren mesylate stimulates production of endogenous GH […] ibutamoren mesylate is the mesylate salt of a non-peptide small molecule that binds to and activates ghrelin receptors […] primary mechanism of action as a ghrelin receptor agonist, ipamorelin (free base) and ipamorelin acetate",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "8 healthy men per dose level",
+            "de": "8 gesunde Männer je Dosisstufe"
+          },
+          "pmid": "10496658",
+          "doi": "10.1023/a:1018955126402",
+          "quote": "with eight healthy male subjects at each dose level. […] Ipamorelin induces the release of GH at all dose levels",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ghrp_fading",
+      "compounds": [
+        "ghrp-2",
+        "ghrp-6",
+        "hexarelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "According to a review, the release of growth hormone by GHRP-6, GHRP-2 and hexarelin partly fades with further use, more with a constant infusion than with separate doses.",
+        "de": "Laut einer Übersicht lässt die Ausschüttung von Wachstumshormon durch GHRP-6, GHRP-2 und Hexarelin bei weiterer Anwendung teilweise nach, bei einer Dauerinfusion stärker als bei einzelnen Dosen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "9186261",
+          "doi": "10.1530/eje.0.1360445",
+          "quote": "GHRP-6 was the first hexapeptide to be extensively studied in humans. More recently, a heptapeptide, GHRP-1, and two other hexapeptides, GHRP-2 and Hexarelin, have been synthesized and are now available for human studies. […] The effect of GHRPs is reproducible and undergoes partial desensitization, more during continuous infusion, less during intermittent administration",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ghrp_age",
+      "compounds": [
+        "ghrp-2",
+        "ghrp-6",
+        "hexarelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "According to a review, GHRP-6, GHRP-2 and hexarelin release more growth hormone from birth to puberty, about the same through adulthood, and less after that. Sex makes no difference.",
+        "de": "Laut einer Übersicht setzen GHRP-6, GHRP-2 und Hexarelin von der Geburt bis zur Pubertät immer mehr Wachstumshormon frei, im Erwachsenenalter etwa gleich viel und danach weniger. Das Geschlecht macht keinen Unterschied."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "9186261",
+          "doi": "10.1530/eje.0.1360445",
+          "quote": "GHRP-6 was the first hexapeptide to be extensively studied in humans. More recently, a heptapeptide, GHRP-1, and two other hexapeptides, GHRP-2 and Hexarelin, have been synthesized and are now available for human studies. […] The GH-releasing effect of GHRPs does not depend on sex but undergoes age-related variations. It increases from birth to puberty, persists at a similar level in adulthood and decreases thereafter.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ghrp_2_status",
+      "compounds": [
+        "ghrp-2"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "GHRP-2 was approved in Japan for diagnosis, according to a review. It is used there to test for growth hormone deficiency.",
+        "de": "GHRP-2 wurde laut einer Übersicht in Japan für die Diagnostik zugelassen. Dort dient es als Test auf Wachstumshormonmangel."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "26551992",
+          "doi": "10.1055/s-0035-1564149",
+          "quote": "the exception of the approval of GHRP-2 for diagnostic purposes in Japan",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "25070016",
+          "doi": "10.2176/nmc.ra.2014-0088",
+          "quote": "in Japan, the growth hormone releasing peptide-2 (GHRP-2) test is available and is recommended as a convenient and safe GH stimulating test.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hexarelin_fading",
+      "compounds": [
+        "hexarelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "With 1.5 µg per kg of body weight under the skin twice a day, the growth hormone released by one injection fell over 16 weeks from 19.1 to 10.5 µg/L·h on average. 4 weeks after stopping it was 19.4.",
+        "de": "Mit 1,5 µg pro kg Körpergewicht zweimal täglich unter die Haut sank das von einer Spritze freigesetzte Wachstumshormon in 16 Wochen im Schnitt von 19,1 auf 10,5 µg/L·h. 4 Wochen nach dem Absetzen lag es bei 19,4."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Adults treated for 16 weeks",
+            "de": "16 Wochen behandelte Erwachsene"
+          },
+          "pmid": "9589671",
+          "doi": "10.1210/jcem.83.5.4812",
+          "quote": "The effect of long-term administration on GH levels in adults is unknown. We have, therefore, assessed the effects of 16 weeks of twice-daily s.c. hexarelin therapy (1.5 micrograms/kg BW) on the GH response to a single injection of hexarelin, and also the GH response to hexarelin 4 weeks after cessation of hexarelin therapy. […] The mean (+/- SEM) area under the GH curve (AUCGH) at weeks 0, 1, 4, 16, and 20 were 19.1 +/- 2.4 micrograms/L.h, 13.1 +/- 2.3 micrograms/L.h, 12.3 +/- 2.4 micrograms/L.h, 10.5 +/- 1.8 micrograms/L.h, and 19.4 +/- 3.7 micrograms/L.h, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hexarelin_body_composition",
+      "compounds": [
+        "hexarelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After 16 weeks with 1.5 µg of hexarelin per kg of body weight under the skin twice a day, body fat, lean mass and bone density had not changed significantly in adults.",
+        "de": "Nach 16 Wochen mit 1,5 µg Hexarelin pro kg Körpergewicht zweimal täglich unter die Haut hatten sich Körperfett, fettfreie Masse und Knochendichte bei Erwachsenen nicht signifikant verändert."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Adults treated for 16 weeks",
+            "de": "16 Wochen behandelte Erwachsene"
+          },
+          "pmid": "9589671",
+          "doi": "10.1210/jcem.83.5.4812",
+          "quote": "The effect of long-term administration on GH levels in adults is unknown. We have, therefore, assessed the effects of 16 weeks of twice-daily s.c. hexarelin therapy (1.5 micrograms/kg BW) […] Total body fat, lean body mass, and bone mineral density had not changed significantly at week 16, compared with baseline",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ipamorelin_effect",
+      "compounds": [
+        "ipamorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In healthy men, an infusion into a vein over 15 minutes led to a single release of growth hormone. It was highest at 0.67 hours and then fell to almost nothing.",
+        "de": "Bei gesunden Männern löste eine Infusion in die Vene über 15 Minuten eine einzige Ausschüttung von Wachstumshormon aus. Sie war nach 0,67 Stunden am höchsten und fiel dann auf fast nichts."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 dose levels with 8 healthy men each",
+            "de": "5 Dosisstufen mit je 8 gesunden Männern"
+          },
+          "pmid": "10496658",
+          "doi": "10.1023/a:1018955126402",
+          "quote": "5 different infusion rates (4.21, 14.02, 42.13, 84.27 and 140.45 nmol/kg over 15 minutes) with eight healthy male subjects at each dose level. […] The time course of GH stimulation by ipamorelin showed a single episode of GH release with a peak at 0.67 hours and an exponential decline to negligible GH concentration at all doses.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ipamorelin_bowel_surgery",
+      "compounds": [
+        "ipamorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After bowel surgery, half of the people tolerated a meal after 25.3 hours with ipamorelin into a vein (0.03 mg per kg of body weight twice a day) and after 32.6 hours with placebo. The difference was not significant.",
+        "de": "Nach einer Darmoperation vertrug die Hälfte nach 25,3 Stunden eine Mahlzeit mit Ipamorelin in die Vene (0,03 mg pro kg Körpergewicht zweimal täglich), mit Placebo nach 32,6 Stunden. Der Unterschied war nicht signifikant."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "114 adults after bowel surgery",
+            "de": "114 Erwachsene nach einer Darmoperation"
+          },
+          "pmid": "25331030",
+          "doi": "10.1007/s00384-014-2030-8",
+          "quote": "The patients were adults undergoing small and large bowel resection by open or laparoscopic surgery. […] intravenous infusions of 0.03-mg/kg ipamorelin vs placebo twice daily, on postoperative day 1 to 7 or hospital discharge. […] One hundred seventeen patients were enrolled, of whom 114 patients composed the safety and modified intent-to-treat populations. […] Median time to first tolerated meal was 25.3 and 32.6 h in the ipamorelin and placebo groups, respectively (p = 0.15). […] There were no significant differences between ipamorelin and placebo in the key and secondary efficacy analyses.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ipamorelin_bowel_surgery_complaints",
+      "compounds": [
+        "ipamorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In a study after bowel surgery, 87.5% had at least one new health problem while they got ipamorelin into a vein (0.03 mg per kg of body weight twice a day for up to 7 days). With placebo it was 94.8%.",
+        "de": "In einer Studie nach Darmoperationen hatten 87,5 % mindestens ein neues gesundheitliches Problem, während sie Ipamorelin in die Vene bekamen (0,03 mg pro kg Körpergewicht zweimal täglich, bis zu 7 Tage). Mit Placebo waren es 94,8 %."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "114 adults after bowel surgery",
+            "de": "114 Erwachsene nach einer Darmoperation"
+          },
+          "pmid": "25331030",
+          "doi": "10.1007/s00384-014-2030-8",
+          "quote": "The patients were adults undergoing small and large bowel resection by open or laparoscopic surgery. […] intravenous infusions of 0.03-mg/kg ipamorelin vs placebo twice daily, on postoperative day 1 to 7 or hospital discharge. […] One hundred seventeen patients were enrolled, of whom 114 patients composed the safety and modified intent-to-treat populations. […] Overall incidence of any treatment-emergent adverse events was 87.5 % in the ipamorelin group and 94.8 % in placebo group. […] Ipamorelin 0.03-mg/kg twice daily for up to 7 days",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "growth_hormone_releasers_blood_sugar",
+      "compounds": [
+        "ghrp-2",
+        "ghrp-6",
+        "hexarelin",
+        "ipamorelin",
+        "mk-677"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "A review of studies in people names some concern about higher blood sugar with peptides that release growth hormone and with ibutamoren (MK-677), because insulin works less well.",
+        "de": "Eine Übersicht von Studien am Menschen nennt gewisse Bedenken wegen höherem Blutzucker bei Peptiden, die Wachstumshormon freisetzen, und bei Ibutamoren (MK-677), weil Insulin schlechter wirkt."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "28400207",
+          "doi": "10.1016/j.sxmr.2017.02.004",
+          "quote": "To review the literature on GH secretagogues (GHSs), which include GH-releasing peptides and the orally available small-molecule drug ibutamoren mesylate. […] Available studies indicate that GHSs are well tolerated, with some concern for increases in blood glucose because of decreases in insulin sensitivity.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Ibutamoren mesylate (also known as MK-677,",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "growth_hormone_peptides_side_effects",
+      "compounds": [
+        "sermorelin",
+        "tesamorelin",
+        "cjc-1295 dac",
+        "cjc-1295 no dac",
+        "ghrp-2",
+        "ghrp-6",
+        "hexarelin",
+        "ipamorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "A review of peptides that act on growth hormone and IGF-1 names side effects reported in this group: raised prolactin and cortisol, changed appetite, disturbed blood sugar, water retention, muscle and joint pain and reactions at the injection site.",
+        "de": "Eine Übersicht zu Peptiden, die auf Wachstumshormon und IGF-1 wirken, nennt für diese Gruppe berichtete Nebenwirkungen: erhöhtes Prolaktin und Cortisol, veränderter Appetit, gestörter Blutzucker, Wassereinlagerungen, Muskel- und Gelenkschmerzen und Reaktionen an der Einstichstelle."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "42395176",
+          "doi": "10.3389/fendo.2026.1822475",
+          "quote": "peptides intended to modulate the growth hormone-insulin-like growth factor-1 (GH-IGF-1) axis. […] growth hormone-releasing hormone (GHRH) analogues (e.g., sermorelin, tesamorelin, CJC-1295 with Drug Affinity Complex [DAC], CJC-1295 without DAC), growth hormone secretagogues (GHS; e.g., growth hormone-releasing peptide-2 (GHRP-2), growth hormone-releasing peptide-6 (GHRP-6), hexarelin, ipamorelin) […] Reported adverse effects span endocrine and metabolic disturbances (including prolactin and cortisol elevations, appetite changes, and dysglycaemia), fluid retention syndromes, musculoskeletal symptoms (myalgia/arthralgia), and injection-site reactions.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "growth_hormone_releasers_fda_proposal",
+      "compounds": [
+        "cjc-1295 dac",
+        "cjc-1295 no dac",
+        "ipamorelin",
+        "mk-677"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The FDA proposed on 15 December 2026 not to put CJC-1295 (with and without DAC), ipamorelin and ibutamoren (MK-677) on the list of substances that US pharmacies can make medicines from. It looked at the first two as injections under the skin and at ibutamoren by mouth.",
+        "de": "Die FDA schlug am 15. Dezember 2026 vor, CJC-1295 (mit und ohne DAC), Ipamorelin und Ibutamoren (MK-677) nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Die ersten beiden betrachtete sie als Spritze unter die Haut, Ibutamoren zum Schlucken."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] the list of bulk drug substances that can be used in compounding under section 503A […] FDA proposes that 17 other substances that we have evaluated not be included on the list: […] CJC-1295-related bulk drug substances (CJC-1295 (free base), CJC-1295 acetate, CJC-1295 with drug affinity complex (DAC) (free base), CJC-1295 DAC acetate, and CJC-1295 DAC trifluoroacetate (TFA)), enclomiphene citrate, ibutamoren mesylate, ipamorelin-related bulk drug substances (ipamorelin (free base) and ipamorelin acetate) […] CJC-1295 DAC trifluoroacetate (TFA) for growth hormone deficiency (GHD) in a SC injection ROA. […] Ibutamoren mesylate (also known as MK-677, MK-0677, MK0677, and LUM-201) was evaluated for the treatment of GHD, osteoporosis, hip fracture, sarcopenia, obesity, and Alzheimer's disease via oral administration. […] Ipamorelin (free base) and ipamorelin acetate were evaluated for use for GHD and postoperative ileus (POI) in a 2000 mcg/mL lyophilized powder for SC injection.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "cjc_1295_names",
+      "compounds": [
+        "cjc-1295 dac",
+        "cjc-1295 no dac"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In its proposal of 15 December 2026, the FDA writes that CJC-1295 and its forms are not named the same way everywhere. Patients may therefore get another substance than the one the doctor ordered.",
+        "de": "In ihrem Vorschlag vom 15. Dezember 2026 schreibt die FDA, dass CJC-1295 und seine Formen nicht überall gleich benannt werden. Patienten könnten daher einen anderen Stoff bekommen als den verordneten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] FDA is proposing to amend its regulations […] None of the CJC-1295-related bulk drug substances is well characterized. This is, in part, because inconsistent naming conventions exist for the bulk drug substances. This represents a safety risk for patients as they may be dosed with a different bulk drug substance than the physician ordered.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ipamorelin_fda_safety",
+      "compounds": [
+        "ipamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In its proposal of 15 December 2026, the FDA writes that a study of ipamorelin into a vein after belly surgery reported high blood sugar, low potassium, vomiting and 2 deaths, among others. It is unclear if the deaths had to do with ipamorelin.",
+        "de": "In ihrem Vorschlag vom 15. Dezember 2026 schreibt die FDA, dass eine Studie mit Ipamorelin in die Vene nach Bauchoperationen unter anderem hohen Blutzucker, niedriges Kalium, Erbrechen und 2 Todesfälle meldete. Ob diese mit Ipamorelin zusammenhingen, ist unklar."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] FDA is proposing to amend its regulations […] It was studied for use in POI after abdominal surgery. […] In a clinical study conducted in subjects with POI who received ipamorelin via an IV ROA, the following adverse events were reported: hypokalemia, insomnia, hyperglycemia, nausea, vomiting, abdominal distention, and death. It is unclear whether the two deaths reported were related to ipamorelin.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "growth_hormone_releasers_doping",
+      "compounds": [
+        "sermorelin",
+        "tesamorelin",
+        "cjc-1295 dac",
+        "cjc-1295 no dac",
+        "ipamorelin",
+        "ghrp-2",
+        "ghrp-6",
+        "hexarelin",
+        "mk-677"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code prohibits CJC-1295, sermorelin, tesamorelin, ibutamoren (MK-677), ipamorelin, hexarelin, GHRP-2 and GHRP-6 at all times, in and out of competition.",
+        "de": "Im Sport verbietet die Verbotsliste 2027 des Welt-Anti-Doping-Codes CJC-1295, Sermorelin, Tesamorelin, Ibutamoren (MK-677), Ipamorelin, Hexarelin, GHRP-2 und GHRP-6 zu allen Zeiten, innerhalb und außerhalb des Wettkampfs."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S2. PEPTIDHORMONE, WACHSTUMSFAKTOREN, VERWANDTE SUBSTANZEN UND MIMETIKA ZU ALLEN ZEITEN VERBOTEN (INNERHALB UND AUSSERHALB DES WETTKAMPFS) […] zum Beispiel CJC-1293, CJC-1295, Sermorelin und Tesamorelin) […] Ibutamoren (MK-677), Ipamorelin […] Examorelin (Hexarelin), GHRP-1, GHRP-2 (Pralmorelin), GHRP-3, GHRP-4, GHRP-5 und GHRP-6]",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
         }
       ]
     }

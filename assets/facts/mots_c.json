@@ -1,0 +1,87 @@
+{
+  "title": {
+    "en": "MOTS-c",
+    "de": "MOTS-c"
+  },
+  "facts": [
+    {
+      "id": "mots_c_fda_committee",
+      "compounds": [
+        "mots-c"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "On 11 May 2026, FDA staff proposed not to put MOTS-c on the list of substances US pharmacies can make medicines from. They looked at its use in obesity and osteoporosis. On 23 July 2026, the advisory committee voted 7 for the list, 5 against, 2 abstaining. The vote is advice.",
+        "de": "Am 11. Mai 2026 schlugen FDA-Fachleute vor, MOTS-c nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Sie prüften es bei Adipositas und Osteoporose. Am 23. Juli 2026 stimmte der beratende Ausschuss ab: 7 für die Liste, 5 dagegen, 2 Enthaltungen. Das ist ein Rat."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193347/download",
+          "quote": "DATE: 5/11/2026 FROM: […] we propose not adding MOTS-c (free base) or MOTS-c acetate to the 503A Bulks List.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, summary minutes (2026)",
+          "url": "https://www.fda.gov/media/197541/download",
+          "quote": "Summary Minutes of the Pharmacy Compounding Advisory Committee Meeting July 23-24, 2026 […] On July 23, 2026 the Committee discussed the following bulk drug substances being considered for inclusion on the 503A Bulks List […] MOTS-c (free base) Obesity and osteoporosis […] VOTE: Should MOTS-c (free base) be placed on the list? Vote Result: Yes: 7 No: 5 Abstain: 2 […] VOTE: Should MOTS-c acetate be placed on the list? Vote Result: Yes: 7 No: 5 Abstain: 2",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, meeting notice (2026)",
+          "url": "https://www.federalregister.gov/documents/2026/04/16/2026-07361/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request",
+          "quote": "The general function of the Committee is to provide advice and recommendations to FDA on regulatory issues.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mots_c_people",
+      "compounds": [
+        "mots-c"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review from November 2026 writes that the only completed trial in people used a modified version instead of MOTS-c itself. A trial of the unmodified peptide started in 2026 and had not reported results yet.",
+        "de": "Eine Übersicht vom November 2026 schreibt, dass die einzige abgeschlossene Studie mit Menschen eine veränderte Form statt MOTS-c selbst verwendete. Eine Studie mit dem unveränderten Peptid begann 2026 und hatte noch keine Ergebnisse gemeldet."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "43087953",
+          "doi": "10.3390/biomedicines14112698",
+          "quote": "the only completed human trial used an engineered analog rather than the peptide sequence itself; a Phase 2a trial of the unmodified sequence began enrolling in 2026 without reported results.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mots_c_doping",
+      "compounds": [
+        "mots-c"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code prohibits MOTS-c at all times, in and out of competition.",
+        "de": "Im Sport verbietet die Verbotsliste 2027 des Welt-Anti-Doping-Codes MOTS-c zu allen Zeiten, innerhalb und außerhalb des Wettkampfs."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S4. HORMON- UND STOFFWECHSEL-MODULATOREN ZU ALLEN ZEITEN VERBOTEN (INNERHALB UND AUSSERHALB DES WETTKAMPFS) […] Aktivatoren der AMP-aktivierten Proteinkinase (AMPK) […] mitochondriales offenes Leseraster der 12S rRNA-c (MOTS-c)",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

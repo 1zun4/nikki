@@ -1,0 +1,240 @@
+{
+  "title": {
+    "en": "SS-31 (elamipretide)",
+    "de": "SS-31 (Elamipretid)"
+  },
+  "facts": [
+    {
+      "id": "ss_31_status",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "status",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In September 2025, the US approved elamipretide (SS-31) early (accelerated approval) to improve muscle strength in people with Barth syndrome, a very rare inherited disease, who weigh at least 30 kg. A further trial may have to confirm the benefit.",
+        "de": "Im September 2025 ließen die USA Elamipretid (SS-31) vorzeitig zu (beschleunigte Zulassung), um bei Menschen mit dem Barth-Syndrom, einer sehr seltenen Erbkrankheit, ab 30 kg die Muskelkraft zu verbessern. Eine weitere Studie muss den Nutzen womöglich bestätigen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "41335372",
+          "doi": "10.1007/s40265-025-02269-8",
+          "quote": "In September 2025, elamipretide was granted accelerated approval in the USA for use to improve muscle strength in adult and pediatric patients with Barth syndrome weighing ≥ 30 kg. With this accelerated approval, elamipretide became the first disease-specific treatment approved for Barth syndrome, an ultra-rare X-linked recessive genetic disorder.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Forzinity (USA)",
+          "setId": "146bf34c-76f2-48db-ac07-fb29cce2cd75",
+          "quote": "This indication is approved under accelerated approval based on an improvement in knee extensor muscle strength, an intermediate clinical endpoint [see Clinical Studies (14) ] . Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "39940712",
+          "doi": "10.3390/ijms26030944",
+          "quote": "such as Elamipretide (SS-31, MTP-131, Bendavia), have consequently emerged",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ss_31_barth_trial",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In the trial behind the US approval, 12 people with Barth syndrome got elamipretide and a placebo for 12 weeks each. Elamipretide was not better for walking distance or fatigue. Muscle strength increased only in the extension after it, in which all got elamipretide and nobody a placebo.",
+        "de": "In der Studie hinter der US-Zulassung bekamen 12 Menschen mit Barth-Syndrom Elamipretid und ein Placebo, jeweils 12 Wochen lang. Elamipretid war bei Gehstrecke und Erschöpfung nicht besser. Die Muskelkraft nahm erst in der Verlängerung danach zu, in der alle Elamipretid bekamen und niemand ein Placebo."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Forzinity (USA)",
+          "setId": "146bf34c-76f2-48db-ac07-fb29cce2cd75",
+          "quote": "FORZINITY was evaluated in a randomized, double-blind, placebo-controlled, crossover trial and its 192-week, open-label, single-arm extension period. The randomized trial evaluated the efficacy and safety of once daily FORZINITY 40 mg injected subcutaneously for 12 weeks in 12 subjects ≥12-years-old and >30 kg with genetically confirmed Barth syndrome. The primary endpoints for the randomized trial were distance walked during 6-minute walk test and Total Fatigue Score on the Barth syndrome Symptom Assessment. FORZINITY was not superior to placebo on these primary endpoints. […] Increases in knee extensor muscle strength were not observed during the randomized trial but were observed during the extension period.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ss_31_mitochondrial_myopathy",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In inherited muscle diseases of the mitochondria, 40 mg of elamipretide a day under the skin did no better than placebo after 24 weeks, neither for the distance walked in 6 minutes nor for fatigue. One author works for the maker.",
+        "de": "Bei erblichen Muskelkrankheiten der Mitochondrien waren 40 mg Elamipretid am Tag unter die Haut nach 24 Wochen nicht besser als Placebo, weder bei der Gehstrecke in 6 Minuten noch bei der Erschöpfung. Ein Autor arbeitet beim Hersteller."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "218 people with a genetically confirmed mitochondrial muscle disease",
+            "de": "218 Menschen mit genetisch bestätigter mitochondrialer Muskelkrankheit"
+          },
+          "pmid": "37268435",
+          "doi": "10.1212/WNL.0000000000207402",
+          "quote": "24 weeks of elamipretide at a dose of 40 mg/d or placebo subcutaneously. […] Participants (N = 218) were randomized (n = 109 elamipretide; n = 109 placebo). […] Subcutaneous elamipretide treatment did not improve outcomes in the 6MWT and PMMSA TFS in patients with PMM. […] This study provides Class I evidence that elamipretide does not improve the 6MWT or fatigue at 24 weeks compared with placebo in patients with primary mitochondrial myopathy. […] D. A. Brown is an employee of Stealth BioTherapeutics",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In the same trial, people whose disease came from changed DNA in the cell nucleus walked farther with elamipretide. With changed DNA in the mitochondria, there was no difference from placebo.",
+            "de": "In derselben Studie gingen Menschen, deren Krankheit von veränderter DNA im Zellkern kam, mit Elamipretid weiter. Bei veränderter DNA in den Mitochondrien gab es keinen Unterschied zum Placebo."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "people from the same trial, 74% with changed DNA in the mitochondria",
+                "de": "Menschen aus derselben Studie, 74 % mit veränderter DNA in den Mitochondrien"
+              },
+              "pmid": "39574155",
+              "doi": "10.1186/s13023-024-03421-5",
+              "quote": "the prespecified subgroup of subjects with disease-causing nuclear DNA (nDNA) pathogenic variants receiving elamipretide experienced an improvement in the six-minute walk test (6MWT), while the cohort of subjects with mitochondrial DNA (mtDNA) pathogenic variants showed no difference versus placebo. […] Subjects with mtDNA pathogenic variants or single large-scale mtDNA deletions represented 74% of the MMPOWER-3 population",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ss_31_dose",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For Barth syndrome, the US label of Forzinity (elamipretide) names 40 mg once a day under the skin from a weight of 30 kg. In adults whose kidneys work very poorly and who are not on dialysis, it is 20 mg.",
+        "de": "Bei Barth-Syndrom nennt die US-Fachinformation von Forzinity (Elamipretid) 40 mg einmal am Tag unter die Haut ab einem Gewicht von 30 kg. Bei Erwachsenen mit sehr schwacher Nierenfunktion ohne Dialyse sind es 20 mg."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Forzinity (USA)",
+          "setId": "146bf34c-76f2-48db-ac07-fb29cce2cd75",
+          "quote": "The recommended dosage of FORZINITY in patients weighing at least 30 kg is 40 mg subcutaneously once daily. […] Table 1: Recommended Dosage in Adults with Renal Impairment […] Less than 30 mL/minute and NOT on dialysis 20 mg subcutaneously once daily",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ss_31_missed_dose",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "injection"
+      ],
+      "label": {
+        "en": "Missed dose of elamipretide",
+        "de": "Vergessene Dosis Elamipretid"
+      },
+      "text": {
+        "en": "The US label of Forzinity (elamipretide) has it injected at the same time every day. A missed dose is skipped and not made up for with a double dose.",
+        "de": "Laut US-Fachinformation von Forzinity (Elamipretid) wird es jeden Tag zur gleichen Zeit gespritzt. Eine vergessene Dosis wird ausgelassen und nicht mit einer doppelten nachgeholt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Forzinity (USA)",
+          "setId": "146bf34c-76f2-48db-ac07-fb29cce2cd75",
+          "quote": "Patients should receive the dose at the same time each day. Missed Dose If a dose is missed, skip the dose and take the next dose of FORZINITY at the scheduled time. Do not take a double dose of FORZINITY.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ss_31_injection_site",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In the trial in Barth syndrome, all 12 people had a reaction where they injected elamipretide, against 8 of 12 with placebo. Most common were redness, pain, hardening and itching.",
+        "de": "In der Studie bei Barth-Syndrom hatten alle 12 Menschen eine Reaktion an der Einstichstelle von Elamipretid, mit Placebo waren es 8 von 12. Am häufigsten waren Rötung, Schmerz, Verhärtung und Juckreiz."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Forzinity (USA)",
+          "setId": "146bf34c-76f2-48db-ac07-fb29cce2cd75",
+          "quote": "Elamipretide Placebo N=12 N=12 n (%) n (%) Any local administration reaction 12 (100) 8 (67) Injection site erythema 12 (100) 3 (25) Injection site induration 8 (67) 2 (17) Injection site pruritus 8 (67) 2 (17) Injection site pain 9 (75) 5 (42)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ss_31_allergy",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Forzinity (elamipretide) warns of allergic reactions, some of them emergencies, with rash, eczema or cough. They can appear minutes to months after starting.",
+        "de": "Die US-Fachinformation von Forzinity (Elamipretid) warnt vor allergischen Reaktionen, darunter Notfälle, mit Ausschlag, Ekzem oder Husten. Sie können Minuten bis Monate nach Beginn auftreten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Forzinity (USA)",
+          "setId": "146bf34c-76f2-48db-ac07-fb29cce2cd75",
+          "quote": "Hypersensitivity reactions, including serious allergic reactions requiring emergency medical intervention, have been reported in patients receiving FORZINITY. These reactions have included skin manifestations such as rash, papular lesions, and eczematous dermatitis, as well as respiratory symptoms including cough [see Adverse Reactions (6.1) ] . Reactions may occur within minutes to months after treatment initiation.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ss_31_storage",
+      "compounds": [
+        "ss-31"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "According to its US label, Forzinity (elamipretide) is kept in the fridge at 2 to 8 °C and not frozen. After the first dose, it can also stay at 20 to 25 °C. The vial is thrown away 8 days after opening.",
+        "de": "Laut US-Fachinformation liegt Forzinity (Elamipretid) bei 2 bis 8 °C im Kühlschrank und wird nicht eingefroren. Nach der ersten Dosis darf es auch bei 20 bis 25 °C stehen. Das Fläschchen wird 8 Tage nach dem Öffnen weggeworfen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Forzinity (USA)",
+          "setId": "146bf34c-76f2-48db-ac07-fb29cce2cd75",
+          "quote": "Store refrigerated at 2°C to 8°C (36°F to 46°F). Do not freeze. Following the first dose, the opened vial can be stored either refrigerated 2°C to 8°C (36°F to 46°F) or at room temperature between 20°C to 25°C (68°F to 77°F). Discard vials 8 days after first opening.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

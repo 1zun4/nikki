@@ -1,0 +1,462 @@
+{
+  "title": {
+    "en": "Pentosan polysulfate",
+    "de": "Pentosanpolysulfat"
+  },
+  "facts": [
+    {
+      "id": "pentosan_status",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In the USA, pentosan polysulfate has been approved since 1996. The US label of Elmiron names it for bladder pain or discomfort in interstitial cystitis, a long-lasting disease of the bladder.",
+        "de": "In den USA ist Pentosanpolysulfat seit 1996 zugelassen. Die US-Fachinformation von Elmiron nennt es bei Schmerzen oder Beschwerden der Blase durch interstitielle Zystitis, eine lang anhaltende Erkrankung der Blase."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is indicated for the relief of bladder pain or discomfort associated with interstitial cystitis.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "15088863",
+          "quote": "The approval in 1996 of pentosan polysulfate sodium (PPS) provided IC patients with an effective and safe oral regimen",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_dose",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "For bladder pain in interstitial cystitis, the US label of Elmiron names 300 mg of pentosan polysulfate a day: one capsule of 100 mg three times a day, swallowed.",
+        "de": "Bei Blasenschmerzen durch interstitielle Zystitis nennt die US-Fachinformation von Elmiron 300 mg Pentosanpolysulfat am Tag: eine Kapsel mit 100 mg dreimal am Tag, geschluckt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is 300 mg/day taken as one 100 mg capsule orally three times daily.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is indicated for the relief of bladder pain or discomfort associated with interstitial cystitis.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_meals",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Elmiron and meals",
+        "de": "Elmiron und Mahlzeiten"
+      },
+      "text": {
+        "en": "The US label of Elmiron says to take the capsules with water, at least 1 hour before a meal or 2 hours after one.",
+        "de": "Laut US-Fachinformation von Elmiron nimmt man die Kapseln mit Wasser, mindestens 1 Stunde vor einer Mahlzeit oder 2 Stunden danach."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "The capsules should be taken with water at least 1 hour before meals or 2 hours after meals.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_absorption",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Little of swallowed pentosan polysulfate reaches the blood: in healthy women about 6% on average after a single dose of 300 or 450 mg.",
+        "de": "Von geschlucktem Pentosanpolysulfat gelangt wenig ins Blut: bei gesunden Frauen im Schnitt etwa 6 % nach einer einzelnen Dosis von 300 oder 450 mg."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "healthy female volunteers received a single oral 300 or 450 mg dose of pentosan polysulfate sodium containing radiolabeled drug as a solution under fasted conditions […] a mean of approximately 6% of a radiolabeled oral dose of pentosan polysulfate sodium is absorbed and reaches the systemic circulation.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_half_life",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "halfLife",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of pentosan polysulfate",
+        "de": "Halbwertszeit von Pentosanpolysulfat"
+      },
+      "text": {
+        "en": "Healthy people swallowed radioactively marked pentosan polysulfate. The radioactivity in the blood fell by half in 27 hours on average after 300 mg and in 20 hours after 450 mg.",
+        "de": "Gesunde Menschen schluckten radioaktiv markiertes Pentosanpolysulfat. Die Radioaktivität im Blut halbierte sich im Schnitt in 27 Stunden nach 300 mg und in 20 Stunden nach 450 mg."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "Following administration of an oral solution of a 300 or 450 mg dose of pentosan polysulfate sodium containing radiolabeled drug to groups of healthy subjects, plasma radioactivity declined with mean half-lives of 27 and 20 hours, respectively.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_bladder",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After 24 weeks, bladder symptoms had eased by at least 30% in 40.7% of people on placebo, in 39.8% with 100 mg of pentosan polysulfate once a day and in 42.6% with 100 mg 3 times a day. The differences were not clear.",
+        "de": "Nach 24 Wochen waren Blasenbeschwerden um mindestens 30 % gesunken bei 40,7 % der Menschen mit Placebo, bei 39,8 % mit 100 mg Pentosanpolysulfat einmal am Tag und bei 42,6 % mit 100 mg 3-mal am Tag. Die Unterschiede waren nicht klar."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "368 adults with interstitial cystitis",
+            "de": "368 Erwachsene mit interstitieller Zystitis"
+          },
+          "pmid": "25245489",
+          "doi": "10.1016/j.juro.2014.09.036",
+          "quote": "368 adults with interstitial cystitis/bladder pain syndrome […] received pentosan polysulfate sodium 100 mg once daily or 3 times daily, or matching placebo for 24 weeks. […] There was no statistically significant difference […] for the primary end point, defined as responder achieving a 30% or greater reduction from the baseline ICSI total score at study end. This primary end point was achieved by 48 of 118 patients (40.7%) in the placebo group, and by 51 of 128 (39.8%) and 52 of 122 (42.6%) in the pentosan polysulfate sodium 100 mg once daily and 3 times daily groups, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A review of 6 studies with placebo found that pentosan polysulfate improved the overall result, pain and urgency more than placebo.",
+            "de": "Eine Übersicht von 6 Studien mit Placebo fand, dass Pentosanpolysulfat das Gesamtergebnis, Schmerzen und Harndrang stärker besserte als Placebo."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "30849922",
+              "doi": "10.1080/03007995.2019.1586401",
+              "quote": "six randomized placebo-controlled studies met the pre-defined eligibility criteria. Analyses showed no indication of heterogeneity or publication bias. Treatment with PPS led to a statistically significant improvement in the patient's overall response assessment (p < .001), pain (p = .009) and urgency (p = .005).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pentosan_retina",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Elmiron warns of changes in the pigment of the retina after long use, mostly after 3 years or longer, but also sooner. Signs were trouble reading, slow adjusting to dim light and blurred sight. The changes may stay and may progress even after stopping.",
+        "de": "Die US-Fachinformation von Elmiron warnt vor Veränderungen des Pigments der Netzhaut nach langer Einnahme, meist nach 3 Jahren oder mehr, aber auch früher. Anzeichen waren Mühe beim Lesen, langsames Gewöhnen an Dunkelheit und verschwommenes Sehen. Die Veränderungen können bleiben und auch nach dem Absetzen fortschreiten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "have been identified with long-term use of ELMIRON […] Although most of these cases occurred after 3 years of use or longer, cases have been seen with a shorter duration of use. […] Visual symptoms in the reported cases included difficulty reading, slow adjustment to low or reduced light environments, and blurred vision. […] these changes may be irreversible. Follow-up retinal examinations should be continued given that retinal and vision changes may progress even after cessation of treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_retina_dose",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In a university database, 741 people had been prescribed pentosan polysulfate; 100 of them had their retina examined. 16% had damage typical of it. They had taken it for 19.5 years on average, the others for 7.1 years.",
+        "de": "In einer Universitätsdatenbank hatten 741 Menschen Pentosanpolysulfat verschrieben bekommen; 100 davon ließen ihre Netzhaut untersuchen. 16 % hatten dafür typische Schäden. Sie hatten es im Schnitt 19,5 Jahre lang genommen, die anderen 7,1 Jahre."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "100 people who had taken pentosan polysulfate",
+            "de": "100 Menschen, die Pentosanpolysulfat genommen hatten"
+          },
+          "pmid": "33651989",
+          "doi": "10.1016/j.ajo.2021.02.025",
+          "quote": "Of 741 patients prescribed PPS within a large university database, 100 (13.4%) with any consumption agreed to participate in a prospective screening investigation. […] The prevalence of PPS maculopathy was 16%. […] The affected cohort exhibited significantly greater mean PPS therapy duration, mean daily dosage, and mean cumulative dosage (19.5±5.5 years, 433.9±137.6 mg, 3,103.1±1,402.2 g) compared with the unaffected cohort (7.1±6.6 years, 291.6±177.6 mg, 768.4±754.8 g).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_retina_risk",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A review of 6 studies with 411,098 people found disease of the macula, the center of the retina, more often in people with interstitial cystitis who took pentosan polysulfate than in those who did not.",
+        "de": "Eine Übersicht von 6 Studien mit 411.098 Menschen fand Erkrankungen der Makula, der Mitte der Netzhaut, bei Menschen mit interstitieller Zystitis häufiger, wenn sie Pentosanpolysulfat nahmen, als wenn nicht."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "40034025",
+          "doi": "10.5534/wjmh.240295",
+          "quote": "identified 6 studies with 411,098 patients. The pooled risk for maculopathy due to PPS in patients with IC was significant (HR, 1.678; 95% confidence interval [95% CI], 1.066-2.642])",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a US insurance database, 2.37% of people with interstitial cystitis who filled a prescription for it were later diagnosed with a disease of the macula, and 2.77% of those who did not.",
+            "de": "In einer US-Versicherungsdatenbank bekamen 2,37 % der Menschen mit interstitieller Zystitis, die ein Rezept dafür einlösten, später die Diagnose einer Makula-Erkrankung, und 2,77 % derer, die keins einlösten."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "People with interstitial cystitis, followed for up to 5 years",
+                "de": "Menschen mit interstitieller Zystitis, bis zu 5 Jahre lang beobachtet"
+              },
+              "pmid": "31899034",
+              "doi": "10.1016/j.ophtha.2019.10.036",
+              "quote": "patients with IC who were enrolled continuously in the MarketScan database. […] followed up patients from index diagnosis of IC for 5 years, or until patients discontinued insurance coverage, or until patients' first diagnosis with a maculopathy. […] the percentage of patients who filled a PPS prescription and were diagnosed later with a maculopathy (2.37%) was very similar to the percentage of patients who did not fill a prescription (2.77%).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "A study by employees of Janssen found new cases about equally often with and without pentosan polysulfate: 2.13 to 2.81 and 2.38 per 100 people a year.",
+            "de": "Eine Studie von Angestellten von Janssen fand neue Fälle mit und ohne Pentosanpolysulfat etwa gleich oft: 2,13 bis 2,81 und 2,38 pro 100 Menschen im Jahr."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "name": "PLoS One (2025)",
+              "pmid": "39787060",
+              "doi": "10.1371/journal.pone.0313497",
+              "quote": "Crude incidence rates of PM/PR/Any (based on ITT analysis) varied slightly across 3 study cohorts (2.13-2.81 and 2.38 per 100-person-years for PPS-exposed cohorts and Non-PPS-exposed IC cohort, respectively). […] Crude incidence rates of PM/PR appeared similar across all patient cohorts regardless of PPS exposure.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            },
+            {
+              "kind": "report",
+              "name": "PLoS One (2025)",
+              "pmid": "39787060",
+              "doi": "10.1371/journal.pone.0313497",
+              "quote": "ZY, SV, CJ, PH, RY are employees of Janssen Pharmaceuticals and own stocks and/or stock options of Johnson and Johnson",
+              "checkedBy": "hand",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pentosan_eye_checks",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "For everybody who takes Elmiron, its US label suggests an examination of the retina within 6 months of starting and regularly afterwards.",
+        "de": "Für alle, die Elmiron nehmen, schlägt die US-Fachinformation eine Untersuchung der Netzhaut innerhalb von 6 Monaten nach Beginn und danach regelmäßig vor."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "A baseline retinal examination (including OCT and auto-fluorescence imaging) is suggested for all patients within six months of initiating treatment and periodically while continuing treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_bleeding",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Pentosan polysulfate slightly slows blood clotting, and bleeding may last longer. In a study of 32 weeks, 6.3% of people with interstitial cystitis had bleeding from the rectum with 300 mg a day and 15% with 900 mg, more than the approved dose.",
+        "de": "Pentosanpolysulfat hemmt leicht die Blutgerinnung, Blutungen können länger dauern. In einer Studie über 32 Wochen hatten 6,3 % der Menschen mit interstitieller Zystitis mit 300 mg am Tag eine Blutung aus dem Enddarm und 15 % mit 900 mg, mehr als die zugelassene Dosis."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "Phase 4 study conducted in 380 patients with interstitial cystitis dosed for 32 weeks. At a daily dose of 300 mg (n=128), rectal hemorrhage was reported as an adverse event in 6.3% of patients. […] 900 mg daily, a dose higher than the approved dose, experienced a higher incidence of rectal hemorrhage, 15%.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "has a weak anticoagulant effect. This effect may increase bleeding times.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_side_effects",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Of 2499 people who took Elmiron for interstitial cystitis, 4% had hair loss, 4% diarrhea, 4% nausea, 3% headache and 3% a rash. There was no comparison group, so it is hard to tell which complaints came from the medicine.",
+        "de": "Von 2499 Menschen, die Elmiron bei interstitieller Zystitis nahmen, hatten 4 % Haarausfall, 4 % Durchfall, 4 % Übelkeit, 3 % Kopfschmerzen und 3 % Hautausschlag. Eine Vergleichsgruppe gab es nicht, daher ist schwer zu sagen, welche Beschwerden vom Mittel kamen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "Because there was not a control group of patients with interstitial cystitis who were concurrently evaluated, it is difficult to determine which events are associated with ELMIRON […] The adverse events described below were reported in an unblinded clinical trial of 2499 interstitial cystitis patients […] Alopecia (4%), diarrhea (4%), nausea (4%), headache (3%), rash (3%)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_side_effects_placebo",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In a study of 24 weeks with pentosan polysulfate and placebo, 10.2% to 13.3% in each group stopped because of a side effect. The shares were similar.",
+        "de": "In einer Studie über 24 Wochen mit Pentosanpolysulfat und Placebo brachen in jeder Gruppe 10,2 % bis 13,3 % wegen einer Nebenwirkung ab. Die Anteile waren ähnlich."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "368 adults with interstitial cystitis",
+            "de": "368 Erwachsene mit interstitieller Zystitis"
+          },
+          "pmid": "25245489",
+          "doi": "10.1016/j.juro.2014.09.036",
+          "quote": "368 adults with interstitial cystitis/bladder pain syndrome […] received pentosan polysulfate sodium 100 mg once daily or 3 times daily, or matching placebo for 24 weeks. […] Pentosan polysulfate sodium was well tolerated with a similar percent of patients (range 10.2% to 13.3%) across the groups discontinuing due to an adverse event.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_contraindications",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Elmiron rules it out for people who are allergic to pentosan polysulfate, to substances built like it or to another ingredient.",
+        "de": "Die US-Fachinformation von Elmiron schließt es aus für Menschen, die allergisch auf Pentosanpolysulfat, ähnlich gebaute Stoffe oder einen anderen Bestandteil sind."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is contraindicated in patients with known hypersensitivity to the drug, structurally related compounds, or excipients.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_pregnancy",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Elmiron says to use it in pregnancy only if it is clearly needed.",
+        "de": "Laut US-Fachinformation von Elmiron soll man es in der Schwangerschaft nur nehmen, wenn es eindeutig nötig ist."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "this drug should be used in pregnancy only if clearly needed.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_storage",
+      "compounds": [
+        "pentosan polysulfate"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "Capsules of Elmiron are kept at 20 to 25 °C. The US label allows deviations to 15 to 30 °C.",
+        "de": "Kapseln von Elmiron lagern bei 20 bis 25 °C. Die US-Fachinformation erlaubt Abweichungen auf 15 bis 30 °C."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "Store at 20 °C to 25 °C (68 °F to 77 °F); excursions permitted to 15 °C to 30 °C (59 °F to 86 °F).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
