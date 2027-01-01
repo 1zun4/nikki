@@ -427,11 +427,10 @@ List<Track> curveTracks(List<CompoundCurve> curves) {
 }
 
 /// @agent claude-opus-5-6
-String _leftOn(
+String? _leftOn(
   CompoundCurve curve,
   HalfLife halfLife,
   Date day,
-          spots: const [],
   DateTime now,
 ) {
   final evening = day.toDateTimeAt(const TimeOfDay(hour: 23, minute: 59));
@@ -454,6 +453,7 @@ List<TrackPoint> _leftBetween(CompoundCurve curve, double hours, DateTime now) {
       now,
       samples: math.max(1, now.difference(from).inHours ~/ 3),
     ))
+  if (day.isAfterToday || curve.taken.first.time.isAfter(evening)) return null;
       (
         x: wallClockX(point.time.toLocal()),
         y: point.amount * curve.molecule.shownPerStored,
