@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/vial.dart';
@@ -52,7 +55,7 @@ class VialStore {
 
   Future<List<IntakeSupply>> partsOfDeletedVials() async => [
         for (final row in await _db.query('nikki_intake_supplies',
-            where: 'supplyItemId IS NULL AND id != intakeId'))
+            where: 'supplyItemId IS NULL'))
           IntakeSupply.fromMap(row),
       ];
 
@@ -75,6 +78,11 @@ class VialStore {
       _db.delete('nikki_mixing_liquids', where: 'id = ?', whereArgs: [id]);
 
   Future<void> saveVial(Vial vial) => _save(_db, 'nikki_vials', vial.toMap());
+
+  Future<void> track(MedicationSupplyItem item) => _db.transaction((txn) async {
+        await recordUnexplainedStock(txn, {item.id});
+        await _save(txn, 'nikki_vials', VialHistory(item).startedVial.toMap());
+      });
 
   Future<void> deletePowder(int id) => _db.delete('nikki_vials',
       where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
@@ -181,6 +189,9 @@ class VialStore {
 
   Future<VialProblem?> addLiquid(VialLiquid liquid) =>
       _changeLiquids(liquid.vialId, (before) {
+        if (!before.takesLiquid) {
+          throw const _Refused(VialProblem.takesNoLiquid);
+        }
         if (before.now.amount.round(scale: 12) <= Decimal.zero) {
           throw const _Refused(VialProblem.empty);
         }
@@ -248,26 +259,41 @@ class VialStore {
     int supplyItemId, {
     required Decimal totalDose,
     required Rational strength,
+    Molecule? molecule,
+    PenKind? pen,
+    Rational? sprayVolume,
   }) =>
       _changeStock(supplyItemId, (txn, before) async {
         if (totalDose <= Decimal.zero || strength <= Rational.zero) {
           throw const _Refused(VialProblem.notPositive);
         }
-        final after =
-            before.withStart(totalDose: totalDose, strength: strength);
+        final after = before.withStart(
+          totalDose: totalDose,
+          strength: strength,
+          molecule: molecule,
+          pen: pen,
+          sprayVolume: sprayVolume,
+        );
+        if (before.doses.isNotEmpty &&
+            (after.pen != before.pen ||
+                after.item.molecule.massUnit !=
+                    before.item.molecule.massUnit)) {
+          throw const _Refused(VialProblem.dosesInOtherUnit);
+        }
         await _save(txn, 'nikki_vials', after.vial!.toMap());
         await txn.update(
           'supply_items',
           {
             'totalDose': '$totalDose',
             'dosePerUnit': '${after.item.dosePerUnit}',
+            if (molecule != null) 'molecule': jsonEncode(molecule.toMap()),
           },
           where: 'id = ?',
           whereArgs: [supplyItemId],
         );
         for (final adjustment in after.adjustments) {
           if (!before.adjustments.contains(adjustment)) {
-            await txn.insert('nikki_supply_adjustments', adjustment.toMap());
+            await _save(txn, 'nikki_supply_adjustments', adjustment.toMap());
           }
         }
       });

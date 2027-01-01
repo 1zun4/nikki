@@ -1,12 +1,20 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/photo_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
@@ -22,8 +30,25 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../diary.dart';
 import '../../../../../fixtures.dart';
+import '../../../../../photos.dart';
+
+/// @agent claude-opus-5-6
+class _Picker extends FileSelectorPlatform {
+  final String path;
+
+  _Picker(this.path);
+
+  @override
+  Future<XFile?> openFile({
+    List<XTypeGroup>? acceptedTypeGroups,
+    String? initialDirectory,
+    String? confirmButtonText,
+  }) async =>
+      XFile(path);
+}
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 void main() {
   const channel = MethodChannel('net.ccbluex.nikki/backup_folder');
 
@@ -273,6 +298,129 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+
+  for (final choice in [
+    'chooseBesides',
+    'restoreWithoutFiles',
+    'daily',
+    'switched off',
+  ]) {
+    final isOff = choice == 'switched off';
+    testWidgets('photos beside a backup are looked for: $choice',
+        (tester) async {
+      final folder = Directory.systemTemp.createTempSync('chosen');
+      addTearDown(() => folder.deleteSync(recursive: true));
+      final calls = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel,
+          (call) async {
+        calls.add(call.method);
+        switch (call.method) {
+          case 'pick':
+            return {'uri': folder.path, 'name': 'Cloud'};
+          case 'write':
+            final file = call.arguments as Map;
+            final to = '${folder.path}/${file['name']}';
+            File(file['path'] as String).copySync(to);
+            return to;
+          case 'list':
+            return [
+              for (final file in folder.listSync())
+                {'uri': file.path, 'name': file.uri.pathSegments.last},
+            ];
+          case 'read':
+            final file = call.arguments as Map;
+            File(file['uri'] as String).copySync(file['path'] as String);
+        }
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null));
+      await initializeDateFormatting('en');
+
+      late PreferencesService preferences;
+      late DailyBackup daily;
+      late PhotoProvider photos;
+      late MeasurementProvider measurements;
+      late dynamic lists;
+      await tester.runAsync(() async {
+        SharedPreferences.setMockInitialValues({});
+        preferences = await PreferencesService.init();
+        final db = await AppDatabase.getInstance().database;
+        await db.insert(
+            'medication_schedules', aMedicationSchedule(id: 1).toMap());
+        lists = await db.providers(preferences);
+        measurements = lists.measurements as MeasurementProvider;
+        photos = PhotoProvider(db: db);
+        await photos.fetchPhotos();
+        await preferences.setPhotosInBackups(!isOff);
+        await photos.add(aPhoto(1, 3), path: aPickedPhoto().path);
+        daily = DailyBackup(BackupService(preferences));
+        await daily.running;
+        await daily.chooseFolder();
+        if (choice != 'daily') await daily.stop();
+        if (!isOff) await photos.deleteAll();
+      });
+      calls.clear();
+      final backup =
+          folder.listSync().firstWhere((it) => it.path.endsWith('.zip')).path;
+      FileSelectorPlatform.instance = _Picker(backup);
+
+      await tester.pumpWidget(MultiProvider(
+        providers: [
+          ChangeNotifierProvider.value(value: preferences),
+          ChangeNotifierProvider.value(value: daily),
+          ChangeNotifierProvider.value(value: photos),
+          ChangeNotifierProvider.value(value: measurements),
+          ChangeNotifierProvider.value(
+              value: lists.schedules as MedicationScheduleProvider),
+          ChangeNotifierProvider.value(
+              value: lists.intakes as MedicationIntakeProvider),
+          ChangeNotifierProvider.value(
+              value: lists.supplies as SupplyItemProvider),
+          ChangeNotifierProvider.value(
+              value: lists.bloodTests as BloodTestProvider),
+          ChangeNotifierProvider.value(value: lists.meals as MealProvider),
+          ChangeNotifierProvider(create: (_) => LocaleProvider(preferences)),
+        ],
+        child: const MaterialApp(
+          home: Scaffold(body: DataManagement(showDailyBackup: true)),
+        ),
+      ));
+      Future<void> flush(Finder shows) async {
+        for (var i = 0; i < 400 && !tester.any(shows); i++) {
+          await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 5)));
+          await tester.pump(const Duration(milliseconds: 20));
+        }
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+
+      final confirm = find.byKey(const ValueKey('confirmDeleteConfirmButton'));
+      await tester.tap(find.byKey(const ValueKey('restoreTile')));
+      await flush(confirm);
+      expect(find.textContaining(t.restoreKeepsPhotos),
+          isOff ? findsOneWidget : findsNothing);
+      await tester.tap(confirm);
+      if (choice != 'daily' && !isOff) {
+        await flush(find.byKey(ValueKey(choice)));
+        expect(find.text(t.besidesHint(count: 1)), findsOneWidget);
+        await tester.tap(find.byKey(ValueKey(choice)));
+      }
+      await flush(find.byType(SnackBar));
+
+      final comesBack = choice != 'restoreWithoutFiles';
+      expect(photos.photos, hasLength(1));
+      expect(photos.fileOf(photos.photos.single)?.existsSync() ?? false,
+          comesBack);
+      expect(
+          find.text(comesBack ? t.restoreDone : t.filesNotRestored(count: 1)),
+          findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(calls.contains('release'), choice == 'chooseBesides');
+      expect(File(backup).existsSync(), isTrue);
+    });
+  }
 
   testWidgets('SettingsPage switches reflect restored device settings',
       (tester) async {

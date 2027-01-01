@@ -279,6 +279,20 @@ class MockPreferencesService extends _i1.Mock
       ) as _i12.NavyFormulaChoice);
 
   @override
+  bool get photosInBackups => (super.noSuchMethod(
+        Invocation.getter(#photosInBackups),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
+  bool get allowsPhotoScreenshots => (super.noSuchMethod(
+        Invocation.getter(#allowsPhotoScreenshots),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   _i4.StockLimits get stockLimits => (super.noSuchMethod(
         Invocation.getter(#stockLimits),
         returnValue: _FakeStockLimits_2(
@@ -294,6 +308,13 @@ class MockPreferencesService extends _i1.Mock
   @override
   bool get asksForSymptoms => (super.noSuchMethod(
         Invocation.getter(#asksForSymptoms),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
+  bool get showsNightSky => (super.noSuchMethod(
+        Invocation.getter(#showsNightSky),
         returnValue: false,
         returnValueForMissingStub: false,
       ) as bool);
@@ -718,6 +739,27 @@ class MockPreferencesService extends _i1.Mock
       ) as _i13.Future<void>);
 
   @override
+  _i13.Future<void> setPhotosInBackups(bool? isOn) => (super.noSuchMethod(
+        Invocation.method(
+          #setPhotosInBackups,
+          [isOn],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  _i13.Future<void> setAllowsPhotoScreenshots(bool? isOn) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setAllowsPhotoScreenshots,
+          [isOn],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
   _i13.Future<void> setStockLimits(_i4.StockLimits? limits) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -740,9 +782,39 @@ class MockPreferencesService extends _i1.Mock
       ) as _i13.Future<void>);
 
   @override
+  _i13.Future<void> setOverviewRows(List<String>? rows) => (super.noSuchMethod(
+        Invocation.method(
+          #setOverviewRows,
+          [rows],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  _i13.Future<void> setShadedCompound(String? compound) => (super.noSuchMethod(
+        Invocation.method(
+          #setShadedCompound,
+          [compound],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
   _i13.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setAsksForSymptoms,
+          [isEnabled],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  _i13.Future<void> setShowsNightSky(bool? isEnabled) => (super.noSuchMethod(
+        Invocation.method(
+          #setShowsNightSky,
           [isEnabled],
         ),
         returnValue: _i13.Future<void>.value(),

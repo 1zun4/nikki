@@ -10,6 +10,7 @@ import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:mona/util/ids.dart';
@@ -93,6 +94,13 @@ Map<int, VialHistory> vialHistories(
     for (final item in supplies.whereType<MedicationSupplyItem>())
       item.id: <VialDose>[],
   };
+  final withSyringe = {
+    for (final item in supplies.whereType<MedicationSupplyItem>())
+      if (records.vials[item.id] == null ||
+          records.vials[item.id]!.pen == null &&
+              item.measureOf(null) == Measure.milliliters)
+        item.id,
+  };
   final decimals = <String, Decimal>{};
   final deadSpaces = <String, Decimal>{};
   Decimal parseDecimal(String raw) =>
@@ -126,7 +134,7 @@ Map<int, VialHistory> vialHistories(
     final wasted = row['wastedAmount'];
     final deadSpace = row['deadSpace'];
     var lost = wasted is String ? parseDecimal(wasted) : Decimal.zero;
-    if (deadSpace is String) {
+    if (deadSpace is String && withSyringe.contains(supplyId)) {
       lost += deadSpaces.putIfAbsent(
         deadSpace,
         () =>
@@ -362,6 +370,7 @@ void _batchIntakeSupplies(
               final it? => strengths.putIfAbsent(it, () => it.stored),
               null => null,
             },
+        measure: history.measure,
       );
       final before = records.intakeSupplies[dose.intakeId]
           ?.firstWhereOrNull((it) => it.id == dose.id);

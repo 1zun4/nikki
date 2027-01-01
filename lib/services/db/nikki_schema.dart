@@ -49,6 +49,17 @@ const Map<String, List<String>> nikkiSteps = {
     'ALTER TABLE nikki_files ADD COLUMN bloodTestId INTEGER '
         'REFERENCES blood_tests(id) ON DELETE CASCADE',
   ],
+  'pens': [
+    'ALTER TABLE nikki_vials ADD COLUMN pen TEXT',
+    'ALTER TABLE nikki_vials ADD COLUMN sprayVolume TEXT',
+    'ALTER TABLE nikki_intake_supplies ADD COLUMN measure TEXT',
+  ],
+  'photos': [
+    _createPhotos,
+    'ALTER TABLE nikki_files ADD COLUMN photoId INTEGER '
+        'REFERENCES nikki_photos(id) ON DELETE CASCADE',
+    'ALTER TABLE nikki_files ADD COLUMN hash TEXT',
+  ],
 };
 
 const _createPeople = '''
@@ -373,6 +384,15 @@ const _createLabResults = '''
 const _createLabResultsIndex = '''
     CREATE INDEX nikki_lab_results_blood_test
     ON nikki_lab_results(bloodTestId)
+    ''';
+
+const _createPhotos = '''
+    CREATE TABLE nikki_photos(
+      id INTEGER PRIMARY KEY,
+      pose TEXT NOT NULL,
+      takenOn TEXT NOT NULL,
+      enteredAt TEXT NOT NULL
+    )
     ''';
 
 /// @agent claude-opus-5-6

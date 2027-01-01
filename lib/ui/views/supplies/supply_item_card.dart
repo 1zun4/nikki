@@ -27,28 +27,31 @@ class SupplyItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final supplies = context.watch<SupplyItemProvider>();
+    final history = supplies.historyOf(item.id);
     final isConsumable = item is ConsumableSupplyItem;
     final heroBackground =
         isConsumable ? colorScheme.secondary : colorScheme.primary;
 
     return SupplyCard(
-      hero: _buildHeroIcon(context),
+      hero: _buildHeroIcon(context, isPen: history?.pen != null),
       background: heroBackground,
       title: item.name,
       stage: stage,
-      summary: context.watch<SupplyItemProvider>().localizedSummaryOf(item),
+      summary: supplies.localizedSummaryOf(item),
       notice: notice,
-      page: item.page,
+      page: item.page(hasHistory: history != null),
     );
   }
 
-  Widget _buildHeroIcon(BuildContext context) {
+  Widget _buildHeroIcon(BuildContext context, {required bool isPen}) {
     const size = 100.0;
     final colorScheme = Theme.of(context).colorScheme;
 
     return switch (item) {
       final MedicationSupplyItem m
-          when m.administrationRoute == AdministrationRoute.injection =>
+          when m.administrationRoute == AdministrationRoute.injection &&
+              !isPen =>
         VialDrawing(ratio: m.getRatio(), size: size),
       final MedicationSupplyItem m => Icon(
           m.administrationRoute.icon,

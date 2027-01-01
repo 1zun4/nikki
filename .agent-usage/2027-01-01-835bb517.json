@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-01",
+  "change": "feat: pens, sprays and capsules",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 135, "cachedInput": 14812214, "cacheWrite": 464308, "output": 74734 },
+      "usd": 8.17
+    }
+  ]
+}

@@ -656,6 +656,15 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i16.IntakeSupply>);
 
   @override
+  _i16.Measure? measureOfDeletedVial(int? intakeId) => (super.noSuchMethod(
+        Invocation.method(
+          #measureOfDeletedVial,
+          [intakeId],
+        ),
+        returnValueForMissingStub: null,
+      ) as _i16.Measure?);
+
+  @override
   _i16.VialStage stageOf(_i14.MedicationSupplyItem? item) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -768,6 +777,25 @@ class MockSupplyItemProvider extends _i1.Mock
       (super.noSuchMethod(
         Invocation.method(
           #getItemsForMedication,
+          [
+            molecule,
+            administrationRoute,
+            ester,
+          ],
+        ),
+        returnValue: <_i14.MedicationSupplyItem>[],
+        returnValueForMissingStub: <_i14.MedicationSupplyItem>[],
+      ) as List<_i14.MedicationSupplyItem>);
+
+  @override
+  List<_i14.MedicationSupplyItem> getItemsInOtherUnit(
+    _i25.Molecule? molecule,
+    _i26.AdministrationRoute? administrationRoute,
+    _i27.Ester? ester,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #getItemsInOtherUnit,
           [
             molecule,
             administrationRoute,
@@ -1038,6 +1066,20 @@ class MockPreferencesService extends _i1.Mock
       ) as _i32.NavyFormulaChoice);
 
   @override
+  bool get photosInBackups => (super.noSuchMethod(
+        Invocation.getter(#photosInBackups),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
+  bool get allowsPhotoScreenshots => (super.noSuchMethod(
+        Invocation.getter(#allowsPhotoScreenshots),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   _i7.StockLimits get stockLimits => (super.noSuchMethod(
         Invocation.getter(#stockLimits),
         returnValue: _FakeStockLimits_5(
@@ -1053,6 +1095,13 @@ class MockPreferencesService extends _i1.Mock
   @override
   bool get asksForSymptoms => (super.noSuchMethod(
         Invocation.getter(#asksForSymptoms),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
+  bool get showsNightSky => (super.noSuchMethod(
+        Invocation.getter(#showsNightSky),
         returnValue: false,
         returnValueForMissingStub: false,
       ) as bool);
@@ -1477,6 +1526,27 @@ class MockPreferencesService extends _i1.Mock
       ) as _i10.Future<void>);
 
   @override
+  _i10.Future<void> setPhotosInBackups(bool? isOn) => (super.noSuchMethod(
+        Invocation.method(
+          #setPhotosInBackups,
+          [isOn],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setAllowsPhotoScreenshots(bool? isOn) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setAllowsPhotoScreenshots,
+          [isOn],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
   _i10.Future<void> setStockLimits(_i7.StockLimits? limits) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1499,9 +1569,39 @@ class MockPreferencesService extends _i1.Mock
       ) as _i10.Future<void>);
 
   @override
+  _i10.Future<void> setOverviewRows(List<String>? rows) => (super.noSuchMethod(
+        Invocation.method(
+          #setOverviewRows,
+          [rows],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setShadedCompound(String? compound) => (super.noSuchMethod(
+        Invocation.method(
+          #setShadedCompound,
+          [compound],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
   _i10.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setAsksForSymptoms,
+          [isEnabled],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setShowsNightSky(bool? isEnabled) => (super.noSuchMethod(
+        Invocation.method(
+          #setShowsNightSky,
           [isEnabled],
         ),
         returnValue: _i10.Future<void>.value(),

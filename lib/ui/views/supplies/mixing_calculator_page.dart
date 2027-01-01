@@ -119,6 +119,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
     final vials = [
       for (final item in supplies.medicationItems)
         if (item.administrationRoute == AdministrationRoute.injection &&
+            supplies.historyOf(item.id)?.pen == null &&
             !supplies.isUsedUp(item))
           item,
     ];

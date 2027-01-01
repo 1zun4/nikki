@@ -19,12 +19,18 @@ import 'package:rational/rational.dart';
 const plannedDays = 365;
 
 /// @agent claude-opus-5-6
-typedef CurveKey = ({String compound, String unit, AdministrationRoute route});
+typedef CurveKey = ({
+  String compound,
+  String unit,
+  AdministrationRoute route,
+  bool isIntravenous,
+});
 
 /// @agent claude-opus-5-6
 class CompoundCurve {
   final Molecule molecule;
   final AdministrationRoute route;
+  final bool isIntravenous;
   final HalfLife? halfLife;
   final Fact? source;
   final List<AmountAt> taken;
@@ -33,13 +39,14 @@ class CompoundCurve {
   const CompoundCurve({
     required this.molecule,
     required this.route,
+    this.isIntravenous = false,
     this.halfLife,
     this.source,
     required this.taken,
     this.planned = const [],
   });
 
-  CurveKey get key => _keyOf(molecule, route);
+  CurveKey get key => _keyOf(molecule, route, isIntravenous);
 
   AmountAt? lastDoseAt(DateTime now) =>
       taken.lastWhereOrNull((dose) => !dose.time.isAfter(now));
@@ -51,10 +58,16 @@ class CompoundCurve {
       ];
 }
 
-CurveKey _keyOf(Molecule molecule, AdministrationRoute route) => (
+CurveKey _keyOf(
+  Molecule molecule,
+  AdministrationRoute route,
+  bool isIntravenous,
+) =>
+    (
       compound: molecule.normalizedName,
       unit: molecule.massUnit,
       route: route,
+      isIntravenous: isIntravenous,
     );
 
 bool _isEstradiol(Molecule molecule) =>
@@ -91,7 +104,7 @@ List<CompoundCurve> compoundCurves({
     )) {
       taken
           .putIfAbsent(
-            _keyOf(molecule, intake.administrationRoute),
+            _keyOf(molecule, intake.administrationRoute, intake.isIntravenous),
             () => (molecule, []),
           )
           .$2
@@ -106,6 +119,8 @@ List<CompoundCurve> compoundCurves({
   for (final schedule in schedules) {
     if (schedule.dosingBasis != DosingBasis.mass) continue;
     final blend = _blendFor(schedule, supplies, sorted, blends);
+    final isIntravenous =
+        isGivenIntravenously(bySchedule[schedule.id] ?? const []);
     final records = DoseHistory(
       regimenOf(schedule),
       bySchedule[schedule.id] ?? const [],
@@ -120,7 +135,8 @@ List<CompoundCurve> compoundCurves({
       )) {
         planned
             .putIfAbsent(
-                _keyOf(molecule, schedule.administrationRoute), () => [])
+                _keyOf(molecule, schedule.administrationRoute, isIntravenous),
+                () => [])
             .add((time: record.dateTime, amount: amount.toDouble()));
       }
     }
@@ -128,11 +144,12 @@ List<CompoundCurve> compoundCurves({
 
   return [
     for (final MapEntry(:key, value: (molecule, doses)) in taken.entries)
-      if (_halfLifeOf(molecule, key.route, compoundFor, facts)
+      if (_halfLifeOf(molecule, key, compoundFor, facts)
           case (final halfLife, final source))
         CompoundCurve(
           molecule: molecule,
           route: key.route,
+          isIntravenous: key.isIntravenous,
           halfLife: halfLife,
           source: source,
           taken: doses,
@@ -143,14 +160,19 @@ List<CompoundCurve> compoundCurves({
 
 (HalfLife?, Fact?) _halfLifeOf(
   Molecule molecule,
-  AdministrationRoute route,
+  CurveKey key,
   Compound? Function(Molecule molecule) compoundFor,
   Iterable<Fact> facts,
 ) {
   if (compoundFor(molecule)?.typedHalfLife case final typed?) {
     return (typed, null);
   }
-  final source = sourcedHalfLife(molecule, route, facts);
+  final source = sourcedHalfLife(
+    molecule,
+    key.route,
+    facts,
+    isIntravenous: key.isIntravenous,
+  );
   return (source?.halfLife, source);
 }
 
@@ -158,11 +180,12 @@ List<CompoundCurve> compoundCurves({
 Fact? sourcedHalfLife(
   Molecule molecule,
   AdministrationRoute route,
-  Iterable<Fact> facts,
-) =>
+  Iterable<Fact> facts, {
+  bool isIntravenous = false,
+}) =>
     facts.firstWhereOrNull((fact) =>
         fact.halfLife != null &&
-        fact.holdsFor(route.name) &&
+        fact.holdsFor(route.nameInFacts(isIntravenous: isIntravenous)) &&
         fact.compounds.contains(molecule.normalizedName));
 
 Map<int, List<(VialHistory, Decimal)>> _blendsOfDoses(

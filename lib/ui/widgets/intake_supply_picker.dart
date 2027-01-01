@@ -5,16 +5,20 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
+import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
+import 'package:mona/ui/views/supplies/counted_start_page.dart';
+import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
@@ -26,6 +30,8 @@ class IntakeSupplyPicker extends StatelessWidget {
   final List<ConsumableSupplyItem> consumables;
   final List<MedicationSupplyItem> medicationOptions;
   final List<ConsumableSupplyItem> consumableOptions;
+  final Molecule molecule;
+  final List<MedicationSupplyItem> inOtherUnit;
   final VoidCallback onRemoveMedication;
   final ValueChanged<int> onRemoveConsumableAt;
   final ValueChanged<MedicationSupplyItem> onAddMedication;
@@ -37,6 +43,8 @@ class IntakeSupplyPicker extends StatelessWidget {
     required this.consumables,
     required this.medicationOptions,
     required this.consumableOptions,
+    required this.molecule,
+    this.inOtherUnit = const [],
     required this.onRemoveMedication,
     required this.onRemoveConsumableAt,
     required this.onAddMedication,
@@ -44,9 +52,34 @@ class IntakeSupplyPicker extends StatelessWidget {
   });
 
   String _summaryOf(BuildContext context, MedicationSupplyItem item) =>
-      item.administrationRoute == AdministrationRoute.injection
+      context.read<SupplyItemProvider>().historyOf(item.id) != null
           ? context.read<SupplyItemProvider>().localizedVial(item)
           : item.localizedConcentrationAndRemaining;
+
+  Widget _repairTile(BuildContext context, MedicationSupplyItem item) {
+    final history = context.read<SupplyItemProvider>().historyOf(item.id)!;
+    final unit = molecule.localizedDisplayUnit(DosingBasis.mass);
+    return TappableListTile(
+      key: ValueKey('repairSupply_${item.id}'),
+      leading: const Icon(Symbols.build_rounded),
+      title: item.name,
+      subtitle: history.now.countsOnly(item.molecule)
+          ? t.penNeedsAmount(unit: unit)
+          : t.supplyInOtherUnit(
+              entered: item.molecule.localizedDisplayUnit(DosingBasis.mass),
+              unit: unit,
+            ),
+      trailing: const Icon(Symbols.chevron_right_rounded),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          fullscreenDialog: true,
+          builder: (_) => history.isCounted
+              ? CountedStartPage(itemId: item.id, wanted: molecule)
+              : EditItemPage(item: item),
+        ),
+      ),
+    );
+  }
 
   Future<void> _openAddSheet(BuildContext context) async {
     final addableMedications =
@@ -169,6 +202,7 @@ class IntakeSupplyPicker extends StatelessWidget {
             onPressed: () => onRemoveConsumableAt(index),
           ),
         ),
+      for (final item in inOtherUnit) _repairTile(context, item),
       TappableListTile(
         leading: const Icon(Symbols.add_rounded),
         title: t.chooseItem,

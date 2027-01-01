@@ -398,6 +398,7 @@
         "liraglutide"
       ],
       "aspect": "storage",
+      "routes": ["injection"],
       "text": {
         "en": "Unopened Victoza and Saxenda pens belong in the refrigerator at 2°C to 8°C and must not freeze. An opened pen keeps for 30 days at 15°C to 30°C or in the refrigerator, capped and without a needle.",
         "de": "Ungeöffnete Victoza- und Saxenda-Pens gehören bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Ein geöffneter Pen hält 30 Tage bei 15 °C bis 30 °C oder im Kühlschrank, mit Kappe und ohne Nadel."

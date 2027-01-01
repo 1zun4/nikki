@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:mona/controllers/compound_curves.dart';
 import 'package:mona/data/model/calculator/elimination.dart';
 import 'package:mona/data/model/half_life.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
@@ -15,6 +16,7 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/helpers/administration_route_l10n.dart';
 import 'package:mona/i18n/helpers/half_life_l10n.dart';
+import 'package:mona/i18n/helpers/injection_type_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/levels/amount_chart.dart';
@@ -52,7 +54,11 @@ extension CurveTitles on List<CompoundCurve> {
     final name = curve.molecule.localizedName;
     final same = where((it) => it.key.compound == curve.key.compound);
     final details = [
-      if (same.any((it) => it.route != curve.route)) curve.route.localizedName,
+      if (same.any((it) =>
+          it.route != curve.route || it.isIntravenous != curve.isIntravenous))
+        curve.isIntravenous
+            ? InjectionType.intravenous.localizedName
+            : curve.route.localizedName,
       if (same.any((it) => it.key.unit != curve.key.unit))
         curve.molecule.localizedUnitOfLeft,
     ];

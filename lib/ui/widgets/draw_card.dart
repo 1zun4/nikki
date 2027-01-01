@@ -23,6 +23,7 @@ class DrawCard extends StatelessWidget {
   final Draw? draw;
   final SyringeSize? syringe;
   final ValueChanged<SyringeSize?> onSyringeChanged;
+  final bool hasSyringe;
   final List<DrawSource> sources;
   final List<(CompoundPart, Rational)> parts;
   final List<Widget> actions;
@@ -34,6 +35,7 @@ class DrawCard extends StatelessWidget {
     required this.draw,
     required this.syringe,
     required this.onSyringeChanged,
+    this.hasSyringe = true,
     this.sources = const [],
     this.parts = const [],
     this.actions = const [],
@@ -42,13 +44,14 @@ class DrawCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final unitsFact =
-        context.watchOrNull<FactProvider>()?.factById('u100_units');
+    final unitsFact = hasSyringe
+        ? context.watchOrNull<FactProvider>()?.factById('u100_units')
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TitledCard(
-          title: t.drawTitle,
+          title: hasSyringe ? t.drawTitle : t.takeTitle,
           children: [
             if (draw case final draw?) _amount(theme, draw),
             for (final (index, source) in sources.indexed)
@@ -62,23 +65,25 @@ class DrawCard extends StatelessWidget {
                 ),
               ),
             ...actions,
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: FormDropdownField<SyringeSize?>(
-                key: const ValueKey('syringeSize'),
-                value: syringe,
-                label: t.syringeSize,
-                items: [
-                  DropdownMenuItem(child: Text(t.syringeNone)),
-                  for (final size in SyringeSize.values)
-                    DropdownMenuItem(
-                      value: size,
-                      child: Text(size.localizedName),
-                    ),
-                ],
-                onChanged: onSyringeChanged,
+            if (hasSyringe)
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: FormDropdownField<SyringeSize?>(
+                  key: const ValueKey('syringeSize'),
+                  value: syringe,
+                  label: t.syringeSize,
+                  items: [
+                    DropdownMenuItem(child: Text(t.syringeNone)),
+                    for (final size in SyringeSize.values)
+                      DropdownMenuItem(
+                        value: size,
+                        child: Text(size.localizedName),
+                      ),
+                  ],
+                  onChanged: onSyringeChanged,
+                ),
               ),
-            ),
           ],
         ),
         if (parts.isNotEmpty)
@@ -112,6 +117,12 @@ class DrawCard extends StatelessWidget {
         children: [
           if (volume == null || units == null)
             ProblemText(draw.volume.problem?.localizedText ?? '–')
+          else if (draw.measure != Measure.milliliters)
+            FittingText(
+              volume.localizedIn(draw.measure),
+              key: const ValueKey('drawAmount'),
+              style: style,
+            )
           else ...[
             Wrap(
               key: const ValueKey('drawAmount'),
@@ -126,9 +137,9 @@ class DrawCard extends StatelessWidget {
               ],
             ),
             if (syringe case final syringe?) _Syringe(draw, syringe),
-            for (final problem in draw.doesNotFit)
-              ProblemText(problem.localizedText),
           ],
+          for (final problem in draw.doesNotFit)
+            ProblemText(problem.localizedText),
         ],
       ),
     );
