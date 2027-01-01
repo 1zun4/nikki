@@ -129,15 +129,15 @@
         "injection"
       ],
       "text": {
-        "en": "Of 107 people in withdrawal who got DSIP into a vein, 9 had passing side effects such as sweating, headache, nausea and dizziness. 3 had serious ones, 2 of them low blood pressure at the start of the first injection, writes the FDA.",
-        "de": "Von 107 Menschen im Entzug, die DSIP in die Vene bekamen, hatten 9 vorübergehende Nebenwirkungen wie Schwitzen, Kopfschmerzen, Übelkeit und Schwindel. 3 hatten ernste, 2 davon niedrigen Blutdruck zu Beginn der ersten Spritze, schreibt die FDA."
+        "en": "Of 107 people in withdrawal who got DSIP into a vein, 9 had passing side effects such as sweating, headache, nausea and dizziness. 3 had serious ones, 2 of them low blood pressure at the start of the first injection. The FDA writes that the withdrawal itself makes this hard to judge.",
+        "de": "Von 107 Menschen im Entzug, die DSIP in die Vene bekamen, hatten 9 vorübergehende Nebenwirkungen wie Schwitzen, Kopfschmerzen, Übelkeit und Schwindel. 3 hatten ernste, 2 davon niedrigen Blutdruck zu Beginn der ersten Spritze. Die FDA schreibt, dass der Entzug selbst das schwer beurteilbar macht."
       },
       "sources": [
         {
           "kind": "report",
           "name": "FDA, staff evaluation (2026)",
           "url": "https://www.fda.gov/media/193344/download",
-          "quote": "IV emideltide for the treatment of withdrawal syndrome in alcohol and opiate addicts […] Although no significant AEs were reported in 95 of the 107 subjects with withdrawal syndrome, nine subjects experienced minor transient side effects such as perspiration, headaches, nausea, and vertigo. Three subjects presented with serious adverse effects: two subjects experienced hypotension at the beginning of the first injection",
+          "quote": "IV emideltide for the treatment of withdrawal syndrome in alcohol and opiate addicts […] Although no significant AEs were reported in 95 of the 107 subjects with withdrawal syndrome, nine subjects experienced minor transient side effects such as perspiration, headaches, nausea, and vertigo. Three subjects presented with serious adverse effects: two subjects experienced hypotension at the beginning of the first injection […] The adverse effects experienced by the subjects are confounded to interpretation because of the underlying nature of the symptoms experienced during opiate and alcohol withdrawal.",
           "checkedBy": "hand",
           "checkedOn": "2027-01-01"
         }

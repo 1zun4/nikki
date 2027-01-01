@@ -56,15 +56,15 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "In studies with swallowed AOD-9604, the FDA lists diarrhea, chest tightness and several types of cancer as serious events. With AOD-9604 into a vein, severe chest tightness and euphoria were reported as possibly related to it.",
-        "de": "In Studien mit geschlucktem AOD-9604 nennt die FDA Durchfall, Engegefühl in der Brust und mehrere Krebsarten als ernste Ereignisse. Mit AOD-9604 in die Vene wurden starkes Engegefühl in der Brust und Euphorie als möglicherweise dadurch ausgelöst gemeldet."
+        "en": "The FDA calls the information on safety in people limited. As serious events reported in studies with swallowed AOD-9604 it lists diarrhea, chest tightness and several types of cancer, without naming a cause. Into a vein, severe chest tightness and euphoria were possibly related to it.",
+        "de": "Die FDA nennt die Angaben zur Sicherheit beim Menschen begrenzt. Als ernste Ereignisse, die in Studien mit geschlucktem AOD-9604 gemeldet wurden, zählt sie Durchfall, Engegefühl in der Brust und mehrere Krebsarten auf, ohne eine Ursache zu nennen. In der Vene hingen starkes Engegefühl und Euphorie möglicherweise damit zusammen."
       },
       "sources": [
         {
           "kind": "report",
           "name": "FDA (2026, 91 FR 82916)",
           "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
-          "quote": "Tuesday, December 15, 2026 […] Based on available studies in humans who received AOD-9604 via an oral ROA, serious adverse events reported include diarrhea, chest tightness, and several types of cancers. In clinical studies conducted in subjects who received AOD-9604 via the IV ROA, adverse events reported as possibly related to AOD-9604 were feeling of chest tightness (severe intensity) and euphoria (mild to moderate intensity).",
+          "quote": "Tuesday, December 15, 2026 […] There is limited clinical safety information on the use of AOD-9604 (free base) or AOD-9604 acetate. […] Based on available studies in humans who received AOD-9604 via an oral ROA, serious adverse events reported include diarrhea, chest tightness, and several types of cancers. In clinical studies conducted in subjects who received AOD-9604 via the IV ROA, adverse events reported as possibly related to AOD-9604 were feeling of chest tightness (severe intensity) and euphoria (mild to moderate intensity).",
           "checkedBy": "hand",
           "checkedOn": "2027-01-01"
         }
