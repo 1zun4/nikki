@@ -842,6 +842,21 @@ void main() {
     expect((await regimen()).status.name, 'paused');
   });
 
+  test('a dose logged days late is the planned one, not weeks late', () async {
+    for (final (day, scheduled) in [(6, feb(2)), (12, null)]) {
+      final incoming = await read(_file({
+        'treatment_plans': [_entry(_plan)],
+        'planned_dose_history': [_entry(_planned)],
+        'dose_history': [
+          _entry(_dose, {'taken': 'Feb $day, 2026 10:05 PM CET'})
+        ],
+      }, exportedAt: 'Feb 20, 2026 9:00 AM CET'));
+      final dose =
+          incoming.rows.singleWhere((it) => it.table == 'medication_intakes');
+      expect(dose.values['scheduledDate'], scheduled?.toString());
+    }
+  });
+
   test('a schedule never mixes two units', () async {
     Map<String, Object?> period(String from, String amount, String unit) => {
           ...((_entry(_plan)['dosing_schedules'] as List).single as Map)
