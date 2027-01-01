@@ -59,12 +59,14 @@ class UnusedPart {
   final String? field;
   final UnusedReason reason;
   final int count;
+  final bool isMinor;
 
   const UnusedPart(
     this.section, {
     this.field,
     required this.reason,
     required this.count,
+    this.isMinor = false,
   });
 }
 

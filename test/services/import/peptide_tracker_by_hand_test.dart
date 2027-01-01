@@ -473,6 +473,29 @@ void main() {
       expect(incoming.questions, hasLength(1));
     });
 
+    test('is asked for in a handful of questions', () async {
+      final file = _file({
+        'dose_history': [
+          for (var day = 2; day <= 12; day++)
+            _entry(_dose, {
+              'taken': 'Feb $day, 2026 10:05 PM CET',
+              'added': 'Feb $day, 2026 10:05 PM CET',
+            }),
+        ],
+        'inventory': [
+          for (var day = 1; day <= 12; day++)
+            _entry(_vial, {
+              'mixed': 'Feb $day, 2026',
+              'added': 'Feb $day, 2026 6:05 PM CET',
+            }),
+        ],
+      });
+      final incoming = await read(file);
+      expect(incoming.questions, hasLength(5));
+      final answers = {for (final it in incoming.questions) it.id: ''};
+      expect((await read(file, answers)).questions, hasLength(10));
+    });
+
     test('is none that was mixed a day later', () async {
       await bring(_file({
         'dose_history': [_entry(_dose)],

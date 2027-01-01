@@ -252,7 +252,12 @@ void main() {
         findsOneWidget);
     expect(find.text('1 of 2 can be imported'), findsOneWidget);
     expect(find.text(t.importUnknown), findsOneWidget);
-    expect(find.textContaining('color, notes'), findsOneWidget);
+    expect(find.textContaining('notes: Nikki has no place'), findsWidgets);
+    final minor = find.byKey(const ValueKey('importMinorParts'));
+    for (final name in ['color', 'Answers about you: goal, experience']) {
+      expect(find.descendant(of: minor, matching: find.textContaining(name)),
+          findsOneWidget);
+    }
     expect(find.textContaining('evenings'), findsNothing);
     expect(await tester.runAsync(db.intakes), isEmpty);
     expect(await tester.runAsync(() => db.query('nikki_people')), hasLength(1));

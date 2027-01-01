@@ -3,6 +3,15 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/import/peptide_tracker/labels.dart';
 import 'package:mona/services/import/source.dart';
 
+const _minorSections = {'account', 'profile_answers', 'reminders'};
+const _minorFields = {
+  'color',
+  'device',
+  'by',
+  'containers',
+  'country_of_origin',
+};
+
 /// @agent claude-opus-5-6
 bool isFilled(Object? value) => switch (value) {
       null || false => false,
@@ -99,6 +108,11 @@ class UnusedFields {
             field: field == null ? null : fieldLabel(field),
             reason: reason,
             count: count,
+            isMinor: reason == UnusedReason.noPlace &&
+                    (_minorSections.contains(section) ||
+                        _minorFields.contains(field)) ||
+                section == 'symptom_checks' &&
+                    reason == UnusedReason.unanswered,
           ),
       ];
 }

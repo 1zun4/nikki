@@ -1162,6 +1162,7 @@
   "importOtherZone": "Manche Uhrzeiten in der Datei sind mit {{other}} markiert, was nicht zu {{zone}} passt. Nikki liest sie als Zeiten in {{zone}}.",
   "importNightMissing": "{{name}}: An die erste Dosis in der Nacht zum {{date}} erinnert Nikki nicht. Dosen vor 4:00 gehören in Nikki zum Vortag.",
   "importNightTooMany": "{{name}} erinnert einmal zu viel, in der Nacht zum {{date}}. Dosen vor 4:00 gehören in Nikki zum Vortag.",
+  "importNotNeeded": "Braucht Nikki nicht",
   "importWhoIs": "Wer ist {{name}}?",
   "importWhoMe": "Das bin ich",
   "importWhoAdd": "Jemand anderes, als Person hinzufügen",

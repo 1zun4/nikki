@@ -3111,6 +3111,8 @@ class TranslationsDe extends Translations
   String importNightTooMany({required Object name, required Object date}) =>
       '${name} erinnert einmal zu viel, in der Nacht zum ${date}. Dosen vor 4:00 gehören in Nikki zum Vortag.';
   @override
+  String get importNotNeeded => 'Braucht Nikki nicht';
+  @override
   String importWhoIs({required Object name}) => 'Wer ist ${name}?';
   @override
   String get importWhoMe => 'Das bin ich';
@@ -5778,6 +5780,7 @@ extension on TranslationsDe {
           'importNightTooMany' => (
                   {required Object name, required Object date}) =>
               '${name} erinnert einmal zu viel, in der Nacht zum ${date}. Dosen vor 4:00 gehören in Nikki zum Vortag.',
+          'importNotNeeded' => 'Braucht Nikki nicht',
           'importWhoIs' => ({required Object name}) => 'Wer ist ${name}?',
           'importWhoMe' => 'Das bin ich',
           'importWhoAdd' => 'Jemand anderes, als Person hinzufügen',
@@ -5958,10 +5961,10 @@ extension on TranslationsDe {
           'progressPhotos' => 'Verlaufsfotos',
           'addProgressPhoto' => 'Foto hinzufügen',
           'editProgressPhoto' => 'Foto ändern',
-          'deleteProgressPhoto' => 'Dieses Foto löschen?',
           _ => null,
         } ??
         switch (path) {
+          'deleteProgressPhoto' => 'Dieses Foto löschen?',
           'deleteProgressPhotos' => 'Alle Fotos löschen',
           'deleteProgressPhotoHint' =>
             'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.',

@@ -1159,6 +1159,7 @@
   "importOtherZone": "Some times in this file are marked {{other}}, which doesn't belong to {{zone}}. Nikki takes them for times in {{zone}}.",
   "importNightMissing": "{{name}}: the first dose in the night to {{date}} gets no reminder. In Nikki, doses before 4:00 belong to the day before.",
   "importNightTooMany": "{{name}} gives one reminder too many, in the night to {{date}}. In Nikki, doses before 4:00 belong to the day before.",
+  "importNotNeeded": "Not needed in Nikki",
   "importWhoIs": "Who is {{name}}?",
   "importWhoMe": "That's me",
   "importWhoAdd": "Someone else, add as a person",

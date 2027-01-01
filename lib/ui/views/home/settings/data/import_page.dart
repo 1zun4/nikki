@@ -247,7 +247,11 @@ class _ImportPageState extends State<ImportPage> {
         !_isReading && (added.isNotEmpty || _ticked.isNotEmpty || hasAnswers);
     final Incoming(:sections, :questions, :notices, :unusedParts) =
         content.incoming;
-    final unusedBySection = unusedParts.groupListsBy((part) => part.section);
+    final (minorParts, mainParts) = (
+      unusedParts.where((part) => part.isMinor),
+      unusedParts.whereNot((part) => part.isMinor),
+    );
+    final unusedBySection = mainParts.groupListsBy((part) => part.section);
     final hasAllRow = changed.length > 1;
 
     return LiquidGlassBottomClamp(
@@ -447,7 +451,7 @@ class _ImportPageState extends State<ImportPage> {
                     ),
                   ),
                 ),
-              if (unusedBySection.isNotEmpty)
+              if (unusedParts.isNotEmpty)
                 SliverPadding(
                   padding: pagePadding,
                   sliver: SliverToBoxAdapter(
@@ -459,6 +463,12 @@ class _ImportPageState extends State<ImportPage> {
                           TappableListTile(
                             title: section,
                             subtitle: parts.localizedReasons,
+                          ),
+                        if (minorParts.isNotEmpty)
+                          TappableListTile(
+                            key: const ValueKey('importMinorParts'),
+                            title: t.importNotNeeded,
+                            subtitle: minorParts.localizedNames,
                           ),
                       ],
                     ),

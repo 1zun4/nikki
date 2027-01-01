@@ -4500,6 +4500,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String importNightTooMany({required Object name, required Object date}) =>
       '${name} gives one reminder too many, in the night to ${date}. In Nikki, doses before 4:00 belong to the day before.';
 
+  /// en: 'Not needed in Nikki'
+  String get importNotNeeded => 'Not needed in Nikki';
+
   /// en: 'Who is {name}?'
   String importWhoIs({required Object name}) => 'Who is ${name}?';
 
@@ -7416,6 +7419,7 @@ extension on Translations {
           'importNightTooMany' => (
                   {required Object name, required Object date}) =>
               '${name} gives one reminder too many, in the night to ${date}. In Nikki, doses before 4:00 belong to the day before.',
+          'importNotNeeded' => 'Not needed in Nikki',
           'importWhoIs' => ({required Object name}) => 'Who is ${name}?',
           'importWhoMe' => 'That\'s me',
           'importWhoAdd' => 'Someone else, add as a person',
@@ -7572,10 +7576,10 @@ extension on Translations {
           'shadeNothing' => 'Nothing',
           'shadedCompound' => ({required Object compound}) =>
               'Shaded: ${compound}',
-          'compoundRan' => ({required Object compound}) => '${compound} ran',
           _ => null,
         } ??
         switch (path) {
+          'compoundRan' => ({required Object compound}) => '${compound} ran',
           'curvesAndHormones' => 'Hormones and curves',
           'bloodTest' => 'Blood test',
           'nightSky' => 'Night sky',

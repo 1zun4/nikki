@@ -397,6 +397,16 @@ extension UnusedReasonL10n on UnusedReason {
 
 /// @agent claude-opus-5-6
 extension UnusedPartsL10n on Iterable<UnusedPart> {
+  String get localizedNames => [
+        for (final MapEntry(key: section, value: parts)
+            in groupListsBy((part) => part.section).entries)
+          [
+            section,
+            if (parts.any((part) => part.field != null))
+              parts.map((part) => part.field).nonNulls.toSet().join(', '),
+          ].join(': '),
+      ].join('\n');
+
   String get localizedReasons => [
         for (final MapEntry(key: (reason, count), value: parts)
             in groupListsBy((part) => (part.reason, part.count)).entries)

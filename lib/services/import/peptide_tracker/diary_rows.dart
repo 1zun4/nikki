@@ -1509,8 +1509,14 @@ class DiaryRows {
         _seconds.add((dose, secondLabel, secondDrawn, usable));
       }
     }
+    var asked = 0;
     for (final MapEntry(key: id, value: (waiting, candidates))
-        in open.entries) {
+        in open.entries.sortedBy<num>((it) => -it.value.$1.length)) {
+      if (!_answers.containsKey(id) && ++asked > 5) {
+        _unused.add('dose_history', 'inventory_label', UnusedReason.unclear,
+            count: waiting.length);
+        continue;
+      }
       final chosen = candidates
           .firstWhereOrNull((it) => _markOf(it, vials) == _answers[id]);
       for (final dose in waiting) {
