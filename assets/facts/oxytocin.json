@@ -124,15 +124,15 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "A review of December 2026 covers 77 studies of oxytocin as a nasal spray in people with mental, developmental or cognitive disorders. Side effects and stopping early were not clearly more common than in the comparison groups; 6 people had serious events. The authors call the certainty low or very low.",
-        "de": "Eine Übersicht vom Dezember 2026 umfasst 77 Studien zu Oxytocin als Nasenspray bei psychischen, Entwicklungs- oder kognitiven Störungen. Nebenwirkungen und Abbrüche waren nicht klar häufiger als in den Vergleichsgruppen; 6 Menschen hatten ernste Ereignisse. Die Autoren nennen die Belege wenig oder sehr wenig sicher."
+        "en": "A review covers 77 studies of oxytocin as a nasal spray in people with mental, developmental or cognitive disorders. Side effects and stopping early were not clearly more common than in the comparison groups; 6 people had serious events. The authors call the certainty low or very low.",
+        "de": "Eine Übersicht umfasst 77 Studien zu Oxytocin als Nasenspray bei psychischen, Entwicklungs- oder kognitiven Störungen. Nebenwirkungen und Abbrüche waren nicht klar häufiger als in den Vergleichsgruppen; 6 Menschen hatten ernste Ereignisse. Die Autoren nennen die Belege wenig oder sehr wenig sicher."
       },
       "sources": [
         {
           "kind": "review",
           "pmid": "43243956",
           "doi": "10.1111/acps.70162",
-          "quote": "Acta Psychiatr Scand. 2026 Dec 27. […] Efficacy and Safety of Intranasal Oxytocin Across Psychiatric, Neurodevelopmental, and Neurocognitive Disorders […] Seventy-seven trials were included (Total N = 3319) […] Any adverse event (19 eligible studies; RR = 0.97, 95% CI 0.88 to 1.07) and all-cause discontinuation (42 eligible studies; RR = 1.07, 95% CI 0.87 to 1.31) did not differ clearly between groups. Six participants experienced serious adverse events. Certainty of evidence was low or very low.",
+          "quote": "Efficacy and Safety of Intranasal Oxytocin Across Psychiatric, Neurodevelopmental, and Neurocognitive Disorders […] Seventy-seven trials were included (Total N = 3319) […] Any adverse event (19 eligible studies; RR = 0.97, 95% CI 0.88 to 1.07) and all-cause discontinuation (42 eligible studies; RR = 1.07, 95% CI 0.87 to 1.31) did not differ clearly between groups. Six participants experienced serious adverse events. Certainty of evidence was low or very low.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }

@@ -435,7 +435,7 @@ void main() {
     });
 
     test(
-        'includes all 27 EU Annex XIII nutrients in order, 81 library names and IU units for HCG/Insulin/Somatropin',
+        'includes all 27 EU Annex XIII nutrients in order, 82 library names and IU units for HCG/Insulin/Somatropin',
         () {
       expect(CompoundCatalogue.euAnnexXiiiOrder, hasLength(27));
       expect(CompoundCatalogue.euAnnexXiiiOrder.first.compoundKey, 'vitamin a');
@@ -447,7 +447,7 @@ void main() {
           reason: 'Missing EU nutrient ${row.compoundKey}',
         );
       }
-      expect(CompoundCatalogue.library, hasLength(81));
+      expect(CompoundCatalogue.library, hasLength(82));
       expect(
         CompoundCatalogue.all.map((c) => c.key).toSet().length,
         CompoundCatalogue.all.length,

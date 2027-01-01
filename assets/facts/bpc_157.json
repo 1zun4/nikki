@@ -256,7 +256,8 @@
     {
       "id": "tb_500_name",
       "compounds": [
-        "tb-500"
+        "tb-500",
+        "thymosin beta-4"
       ],
       "aspect": "mechanism",
       "text": {
@@ -298,7 +299,8 @@
     {
       "id": "thymosin_beta_4_eyes",
       "compounds": [
-        "tb-500"
+        "tb-500",
+        "thymosin beta-4"
       ],
       "aspect": "studied",
       "text": {
@@ -331,7 +333,8 @@
     {
       "id": "thymosin_beta_4_ulcers",
       "compounds": [
-        "tb-500"
+        "tb-500",
+        "thymosin beta-4"
       ],
       "aspect": "studied",
       "text": {
