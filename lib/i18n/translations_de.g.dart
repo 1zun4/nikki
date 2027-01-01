@@ -3815,6 +3815,9 @@ class TranslationsDe extends Translations
   String importWhichUnit({required Object what, required Object value}) =>
       '${what} in der Datei: ${value}. Welche Einheit?';
   @override
+  String get importHeightOnlyYours =>
+      'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -6500,6 +6503,8 @@ extension on TranslationsDe {
           'importWhichUnit' => (
                   {required Object what, required Object value}) =>
               '${what} in der Datei: ${value}. Welche Einheit?',
+          'importHeightOnlyYours' =>
+            'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

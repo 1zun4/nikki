@@ -486,10 +486,72 @@ class DiaryRows {
         false => LengthUnit.inch,
         null => null,
       },
+      heightCm: _bodyValue(
+        'height',
+        label: t.bodyHeight,
+        parse: heightFrom,
+        units: [
+          for (final unit in LengthUnit.values)
+            (symbol: unit.symbol, convert: unit.toCm),
+        ],
+        isMetric: isMetric,
+      ),
+      goalWeightKg: _bodyValue(
+        'goal_weight',
+        label: t.bodyGoalWeight,
+        parse: weightFrom,
+        units: [
+          for (final unit in WeightUnit.values)
+            (symbol: unit.symbol, convert: unit.toKg),
+        ],
+        isMetric: isMetric,
+      ),
     );
     for (final MapEntry(:key, :value) in settings.entries) {
       _setting(key, value);
     }
+  }
+
+  double? _bodyValue(
+    String field, {
+    required String label,
+    required double? Function(String raw) parse,
+    required List<({String symbol, double Function(double value) convert})>
+        units,
+    required bool? isMetric,
+  }) {
+    final raw = _account.text(field);
+    if (raw == null) return null;
+    final number = bareNumber(raw);
+    if (number == null) return _parsed(_account, field, parse);
+    if (number <= 0) {
+      _unused.add(_account.section, field, UnusedReason.unreadable);
+      return null;
+    }
+    final id = 'unit/$field';
+    final given = _answers[id];
+    final answer = given == _leaveOut || units.any((it) => it.symbol == given)
+        ? given!
+        : switch (isMetric) {
+            true => units.first.symbol,
+            false => units.last.symbol,
+            null => _leaveOut,
+          };
+    _questions.add(SourceQuestion(
+      id: id,
+      title: t.importWhichUnit(what: label, value: raw),
+      options: [
+        for (final unit in units)
+          (value: unit.symbol, label: '$raw ${unit.symbol}'),
+        (value: _leaveOut, label: t.importWhoLeaveOut),
+      ],
+      answer: answer,
+    ));
+    final unit = units.firstWhereOrNull((it) => it.symbol == answer);
+    if (unit == null) {
+      _unused.add(_account.section, field, UnusedReason.leftOut);
+    }
+    return unit?.convert(number);
   }
 
   final Map<(String, String), List<RowLink>> _batchesByTime = {};

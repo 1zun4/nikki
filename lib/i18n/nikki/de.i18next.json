@@ -1521,5 +1521,7 @@
   "otherPagesOf": "Andere Seiten: {{name}}",
   "onlyOnePerson": "Diese Seite: {{name}}. Die Startseite zeigt alle.",
   "dueForOthers": "Dosis fällig: {{names}}",
-  "showEverybody": "Alle zeigen"
+  "showEverybody": "Alle zeigen",
+  "importWhichUnit": "{{what}} in der Datei: {{value}}. Welche Einheit?",
+  "importHeightOnlyYours": "Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie."
 }

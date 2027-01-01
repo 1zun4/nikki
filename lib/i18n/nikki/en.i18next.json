@@ -1518,5 +1518,7 @@
   "otherPagesOf": "Other pages: {{name}}",
   "onlyOnePerson": "This page: {{name}}. Home shows everybody.",
   "dueForOthers": "Dose due: {{names}}",
-  "showEverybody": "Show everybody"
+  "showEverybody": "Show everybody",
+  "importWhichUnit": "{{what}} in the file: {{value}}. Which unit?",
+  "importHeightOnlyYours": "Nikki keeps height and goal weight only for you. They are left out here."
 }

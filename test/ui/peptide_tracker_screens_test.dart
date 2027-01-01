@@ -190,6 +190,7 @@ void main() {
     Size size = const Size(412, 4000),
     double textScale = 1,
     Brightness brightness = Brightness.light,
+    PreferencesService? as,
   }) async {
     final picture = GlobalKey();
     tester.view.physicalSize = size;
@@ -200,7 +201,7 @@ void main() {
       key: picture,
       child: MultiProvider(
         providers: [
-          ChangeNotifierProvider.value(value: preferences),
+          ChangeNotifierProvider.value(value: as ?? preferences),
           ChangeNotifierProvider.value(value: providers.schedules),
           ChangeNotifierProvider.value(value: providers.intakes),
           ChangeNotifierProvider.value(value: providers.supplies),
@@ -308,6 +309,34 @@ void main() {
     ];
     expect(notes, contains('fine'));
     expect(notes, isNot(contains('a bit sore')));
+  });
+
+  testWidgets('a height without a unit is asked about, yours stays',
+      (tester) async {
+    await tester.runAsync(() => preferences.setGoalWeightKg(70));
+    final file = asExport(anExport(
+      account: {'height': '70', 'goal_weight': '64.5 kg'},
+    ));
+    await open(tester, file);
+    expect(find.text('Height in the file: 70. Which unit?'), findsOneWidget);
+    expect(find.textContaining('70.0 kg → 64.5 kg'), findsOneWidget);
+    await answer(tester, 'unit/height', '70 in');
+    await import(tester);
+    expect(preferences.heightCm, closeTo(177.8, 0.001));
+    expect(preferences.goalWeightKg, 70);
+  });
+
+  testWidgets('height and goal of an export are only yours', (tester) async {
+    final file = asExport(anExport(
+      account: {'height': '178 cm', 'goal_weight': '64.5 kg'},
+    ));
+    final theirs = (await tester.runAsync(() async {
+      await db.insert('nikki_people', {'id': 7, 'name': 'Alex'});
+      return preferences.of(7);
+    }))!;
+    await open(tester, file, as: theirs);
+    expect(find.text('Height'), findsNothing);
+    expect(find.text(t.importHeightOnlyYours), findsOneWidget);
   });
 
   testWidgets('going back writes nothing', (tester) async {

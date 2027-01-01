@@ -5521,6 +5521,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String importWhichUnit({required Object what, required Object value}) =>
       '${what} in the file: ${value}. Which unit?';
 
+  /// en: 'Nikki keeps height and goal weight only for you. They are left out here.'
+  String get importHeightOnlyYours =>
+      'Nikki keeps height and goal weight only for you. They are left out here.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -8254,6 +8258,8 @@ extension on Translations {
           'importWhichUnit' => (
                   {required Object what, required Object value}) =>
               '${what} in the file: ${value}. Which unit?',
+          'importHeightOnlyYours' =>
+            'Nikki keeps height and goal weight only for you. They are left out here.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

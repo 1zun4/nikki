@@ -1394,6 +1394,84 @@ void main() {
       expect(limits.daysBefore, 7);
     });
 
+    for (final (raw, cm) in [
+      ('178 cm', 178.0),
+      ('178,5cm', 178.5),
+      ('5\'10"', 177.8),
+      ('5 ft 10 in', 177.8),
+      ('6 ft', 182.88),
+      ('70 inches', 177.8),
+    ]) {
+      test('height "$raw"', () async {
+        final export = anExport(account: {'height': raw});
+        expect((await read(export)).questions, isEmpty);
+        await import(export);
+        expect(preferences.heightCm, closeTo(cm, 0.001));
+      });
+    }
+
+    for (final (raw, kg) in [('64.5 kg', 64.5), ('150 lbs', 68.0389)]) {
+      test('goal weight "$raw"', () async {
+        await import(anExport(account: {'goal_weight': raw}));
+        expect(preferences.goalWeightKg, closeTo(kg, 0.001));
+      });
+    }
+
+    for (final raw in ['tall', '12 apples', '0 cm', '-4', "0'0"]) {
+      test('a height of "$raw" is listed, not guessed', () async {
+        final export =
+            anExport(account: {'height': raw, 'measurement_system': 'Metric'});
+        final incoming = await read(export);
+        expect(unusedIn(incoming), {(UnusedReason.unreadable, 'height')});
+        await import(export);
+        expect(preferences.heightCm, isNull);
+      });
+    }
+
+    test('a number without a unit is asked about', () async {
+      final account = {'height': '70', 'goal_weight': '150'};
+      final unknown = await read(anExport(account: account));
+      expect({for (final it in unknown.questions) it.id: it.answer},
+          {'unit/height': 'leaveOut', 'unit/goal_weight': 'leaveOut'});
+      expect(unknown.rows, isEmpty);
+
+      final imperial =
+          anExport(account: {...account, 'measurement_system': 'Imperial'});
+      await import(imperial);
+      expect(preferences.heightCm, closeTo(177.8, 0.001));
+      expect(preferences.goalWeightKg, closeTo(68.0389, 0.001));
+
+      await import(
+        imperial,
+        answers: {'unit/height': 'cm', 'unit/goal_weight': 'kg'},
+        tick: (_) => true,
+      );
+      expect(preferences.heightCm, 70);
+      expect(preferences.goalWeightKg, 150);
+    });
+
+    test('height and goal never replace yours unasked', () async {
+      await preferences.setHeightCm(180);
+      await preferences.setGoalWeightKg(70, startKg: 90);
+      final export =
+          anExport(account: {'height': '178 cm', 'goal_weight': '65 kg'});
+      final merge = await import(export);
+      expect([for (final it in merge.rows) it.state],
+          [MergeState.changed, MergeState.changed]);
+      expect(preferences.heightCm, 180);
+      expect(preferences.goalWeightKg, 70);
+      expect(preferences.goalStartKg, 90);
+
+      await import(export, tick: (_) => true);
+      expect(preferences.heightCm, 178);
+      expect(preferences.goalWeightKg, 65);
+      expect(preferences.goalStartKg, isNull);
+
+      final again = await import(export, tick: (_) => true);
+      expect([for (final it in again.rows) it.state],
+          everyElement(MergeState.present));
+    });
+
     test('never replace yours unasked', () async {
       await preferences.setWeekStart(DateTime.saturday);
       await preferences.setStockLimits(
@@ -1848,7 +1926,7 @@ void main() {
         {
           ('Account', 'e-mail', UnusedReason.noPlace),
           ('Account', 'gender', UnusedReason.noPlace),
-          ('Account', 'height', UnusedReason.noPlace),
+          ('Account', 'height', UnusedReason.leftOut),
           ('Account', 'shoe size', UnusedReason.unknownShape),
           ('Schedules', 'color', UnusedReason.noPlace),
           ('Schedules', 'mood', UnusedReason.unknownShape),

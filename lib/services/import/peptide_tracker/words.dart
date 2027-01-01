@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/ester.dart';
@@ -136,3 +137,38 @@ SyringeSize? syringeFrom(Decimal volume) {
   }
   return null;
 }
+
+/// @agent claude-opus-5-6
+double? bareNumber(String raw) => double.tryParse(raw.replaceAll(',', '.'));
+
+/// @agent claude-opus-5-6
+({double number, String unit})? _measuredFrom(String raw) =>
+    switch (RegExp(r'^(\d+(?:[.,]\d+)?)\s*([a-z]+|")\.?$')
+        .firstMatch(raw.trim().toLowerCase())) {
+      final match? => (
+          number: bareNumber(match[1]!)!,
+          unit: match[2] == '"' ? 'in' : match[2]!,
+        ),
+      null => null,
+    };
+
+/// @agent claude-opus-5-6
+double? heightFrom(String raw) {
+  final feet = RegExp(
+    r"""^(\d+)\s*(?:'|ft\.?|feet|foot)\s*(?:(\d+(?:[.,]\d+)?)\s*(?:"|''|in\.?|inch|inches)?)?$""",
+  ).firstMatch(raw.trim().toLowerCase());
+  final cm = switch ((feet, _measuredFrom(raw))) {
+    (final match?, _) => LengthUnit.inch
+        .toCm(int.parse(match[1]!) * 12 + (bareNumber(match[2] ?? '0') ?? 0)),
+    (_, final it?) => LengthUnit.parse(it.unit)?.toCm(it.number),
+    _ => null,
+  };
+  return cm != null && cm > 0 ? cm : null;
+}
+
+/// @agent claude-opus-5-6
+double? weightFrom(String raw) => switch (_measuredFrom(raw)) {
+      final it? when it.number > 0 =>
+        WeightUnit.parse(it.unit)?.toKg(it.number),
+      _ => null,
+    };
