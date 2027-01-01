@@ -12,6 +12,7 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/demo_data.dart';
+import 'package:mona/util/ids.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 /// @agent claude-opus-5-6
@@ -40,7 +41,10 @@ class DemoModeService {
 
   Future<void> load() async {
     final timeZone = await FlutterTimezone.getLocalTimezone();
-    final data = DemoData.generate(timeZone.identifier);
+    final data = DemoData.generate(
+      timeZone.identifier,
+      firstId: randomId(),
+    );
 
     final db = await AppDatabase.getInstance().database;
     await db.transaction((txn) async {

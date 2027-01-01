@@ -29,6 +29,7 @@ import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/demo_mode_service.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:rational/rational.dart';
@@ -385,6 +386,79 @@ void main() {
       expect(diaryOf(alex).measurements.measurements, isEmpty);
       expect(diaryOf(alex).meals.meals, isEmpty);
       expect(diaryOf(alex).photos.photos, isEmpty);
+    });
+
+    test('both can fill their diary with the demo', () async {
+      Future<void> demoFor(int person) {
+        final diary = diaryOf(person);
+        return DemoModeService(
+          supplyItemProvider: diary.supplies,
+          medicationScheduleProvider: diary.schedules,
+          medicationIntakeProvider: diary.intakes,
+          bloodTestProvider: diary.bloodTests,
+        ).load();
+      }
+
+      await demoFor(yourself);
+      final yours = dosesOf(yourself);
+      await demoFor(alex);
+      await household.settled();
+
+      expect(dosesOf(yourself), yours);
+      expect(dosesOf(alex), hasLength(yours.length));
+    });
+
+    test('a page of a schedule that moved on saves it where it is now',
+        () async {
+      final opened = household.yours.schedules.schedules.single;
+      await household.handOver({1}, const {}, to: alex);
+
+      await household.yours.schedules
+          .updateSchedule(opened.copyWith(name: 'Renamed'));
+      final dose = await household.yours.manager.takeMedication(
+        takenDose: Decimal.one,
+        takenDateTime: _at(3),
+        schedule: opened,
+      );
+      await household.reload();
+
+      expect(household.yours.schedules.schedules, isEmpty);
+      expect(diaryOf(alex).schedules.getScheduleById(1)!.name, 'Renamed');
+      expect(dosesOf(yourself), isEmpty);
+      expect(dosesOf(alex), {dose.id});
+    });
+
+    test('what an archived person took stays taken', () async {
+      await take(diaryOf(alex), 2, 1, supply: 11, dose: 4);
+      await household.archive(alex);
+      await take(household.yours, 1, 1, supply: 11, dose: 3);
+      await household.reload();
+      expect(left(11), Decimal.fromInt(93));
+      expect(await household.usersOf(11), {yourself, alex});
+
+      await household.restore(alex);
+      expect(left(11, person: alex), Decimal.fromInt(93));
+    });
+
+    test('a backup of one person replaces everybody here', () async {
+      final backups = BackupService(household.yours.preferences);
+      await household.archive(alex);
+      await household.delete(alex);
+      final file = await (await backups.writeBackup('backup')).readAsBytes();
+      final sam = await household.add('Sam');
+      await diaryOf(sam).schedules.add(_injection(3));
+      await household.keep(part(11), person: sam);
+      household.show(sam);
+
+      await backups.restore(BackupService.restorable(file));
+      await household.reload();
+
+      expect(household.people.single.isYourself, isTrue);
+      expect(household.hasOthers, isFalse);
+      expect(household.shown, household.yours);
+      expect(household.yours.schedules.schedules.single.id, 1);
+      expect(part(11).owner, isNull);
+      expect(await db.query('nikki_owners'), isEmpty);
     });
 
     test('a powder keeps its person when it is mixed', () async {
