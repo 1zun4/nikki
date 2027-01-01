@@ -54,7 +54,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     db = await AppDatabase.getInstance().database;
     preferences = await PreferencesService.init();
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
   });
 
   Uint8List bytes(String text) => utf8.encode(text);

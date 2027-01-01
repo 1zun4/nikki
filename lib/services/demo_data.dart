@@ -55,7 +55,7 @@ class DemoData {
   final DateTime _now = clock.now();
   final Date _today = Date.today();
   final Random _random = Random(42);
-  int _nextId = 1;
+  int _nextId;
 
   late final Date _hrtStart = _daysAgo(270);
   late final Syringe _syringes;
@@ -65,7 +65,7 @@ class DemoData {
   late final OtherSupplyItem _wipes;
   late final OtherSupplyItem _bandages;
 
-  DemoData.generate(this._timeZone) {
+  DemoData.generate(this._timeZone, {int firstId = 1}) : _nextId = firstId {
     _addConsumableSupplies();
     final simulated = [
       ..._addEstradiolValerate(),

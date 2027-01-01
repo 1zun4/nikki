@@ -17,19 +17,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mona/data/model/date.dart';
-import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
-import 'package:mona/data/providers/intake_time_provider.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
-import 'package:mona/data/providers/meal_provider.dart';
-import 'package:mona/data/providers/measurement_provider.dart';
-import 'package:mona/data/providers/medication_intake_provider.dart';
-import 'package:mona/data/providers/medication_schedule_provider.dart';
-import 'package:mona/data/providers/photo_provider.dart';
-import 'package:mona/data/providers/schedule_state_provider.dart';
-import 'package:mona/data/providers/supply_item_provider.dart';
-import 'package:mona/data/providers/symptom_provider.dart';
-import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
@@ -47,6 +37,7 @@ void main() async {
   tzdata.initializeTimeZones();
 
   final preferencesService = await PreferencesService.init();
+  final household = await Household.open(preferencesService);
   logicalDayStartMinutes = preferencesService.logicalDayStartMinutesRaw;
 
   if (Platform.isAndroid) {
@@ -67,32 +58,16 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => SupplyItemProvider()),
-        ChangeNotifierProvider(create: (_) => MedicationIntakeProvider()),
-        ChangeNotifierProvider(
-            create: (_) =>
-                MedicationScheduleProvider(preferences: preferencesService)),
-        ChangeNotifierProvider(create: (_) => ScheduleStateProvider()),
+        ChangeNotifierProvider.value(value: household),
         ChangeNotifierProvider(create: (_) => ReminderNotesState()),
         ChangeNotifierProvider(
-            create: (context) =>
-                IntakeTimeProvider(context.read<MedicationScheduleProvider>())),
-        ChangeNotifierProvider(create: (_) => BloodTestProvider()),
-        ChangeNotifierProvider(create: (_) => MeasurementProvider()),
-        ChangeNotifierProvider(create: (_) => SymptomProvider()),
-        ChangeNotifierProvider(create: (_) => MealProvider()),
-        ChangeNotifierProvider(create: (_) => PhotoProvider()),
-        ChangeNotifierProvider(
             lazy: false,
-            create: (context) => LinkedAppProvider(
+            create: (_) => LinkedAppProvider(
                 onStored: () => Future.wait([
-                      context.read<MeasurementProvider>().fetchMeasurements(),
-                      context.read<MealProvider>().fetchMeals(),
+                      household.yours.measurements.fetchMeasurements(),
+                      household.yours.meals.fetchMeals(),
                     ]))),
         ChangeNotifierProvider(create: (_) => FactProvider()),
-        ChangeNotifierProvider(
-            create: (_) => TodayProvider(dayStart: preferencesService)),
-        ChangeNotifierProvider.value(value: preferencesService),
         ChangeNotifierProvider(
             create: (_) => AppThemeProvider(preferencesService)),
         ChangeNotifierProvider(

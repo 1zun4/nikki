@@ -2744,6 +2744,117 @@ class TranslationsDe extends Translations
   @override
   String lessThan({required Object value}) => 'weniger als ${value}';
   @override
+  String get intranasal => 'Nasal';
+  @override
+  String get otherRoute => 'Andere';
+  @override
+  String get intravenous => 'Intravenös';
+  @override
+  String thatIs({required Object count}) => 'das sind ${count}';
+  @override
+  String get takeTitle => 'Zu nehmen';
+  @override
+  String get pen => 'Pen';
+  @override
+  String get penHint => 'Nach Volumen, festen Dosen oder Klicks';
+  @override
+  String get newPen => 'Neuer Pen';
+  @override
+  String get penKind => 'Wie der Pen zählt';
+  @override
+  String get penByVolume => 'Nach Volumen';
+  @override
+  String get penByDoses => 'Feste Dosen';
+  @override
+  String get penByClicks => 'Klicks';
+  @override
+  String get penByVolumeHint =>
+      'Du kennst Menge und Flüssigkeit im ganzen Pen.';
+  @override
+  String get penByDosesHint => 'Er gibt eine feste Zahl gleicher Dosen ab.';
+  @override
+  String get penByClicksHint => 'Du stellst die Dosis in Klicks ein.';
+  @override
+  String get penDoses => 'Dosen im vollen Pen';
+  @override
+  String get penClicks => 'Klicks im vollen Pen';
+  @override
+  String get penAmount => 'Menge im Pen';
+  @override
+  String get penVolume => 'Flüssigkeit im Pen';
+  @override
+  String get amountPerDose => 'Menge pro Dosis';
+  @override
+  String penAmountOptional({required Object unit}) =>
+      'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.';
+  @override
+  String get nasalSpray => 'Nasen­spray';
+  @override
+  String get nasalSprayHint => 'Zählt die Sprühstöße in der Flasche';
+  @override
+  String get newNasalSpray => 'Neues Nasenspray';
+  @override
+  String get spraysPerBottle => 'Sprühstöße in der vollen Flasche';
+  @override
+  String get amountPerSpray => 'Menge pro Sprühstoß';
+  @override
+  String get sprayVolume => 'Flüssigkeit pro Sprühstoß';
+  @override
+  String get sprayVolumeHint =>
+      'Nur nötig, wenn du später Flüssigkeit zugibst.';
+  @override
+  String get tablets => 'Kapseln oder Tabletten';
+  @override
+  String get tabletsHint => 'Stückweise, mit Charge und Ablaufdatum';
+  @override
+  String get newTablets => 'Neue Kapseln oder Tabletten';
+  @override
+  String get piecesPerPack => 'Stück in der vollen Packung';
+  @override
+  String get amountPerPiece => 'Menge pro Stück';
+  @override
+  String get wholeHolds => 'Voll darin';
+  @override
+  String enterInstead({required Object unit}) => '${unit} eingeben';
+  @override
+  String get enterInsteadUnits => 'Einheiten';
+  @override
+  String penNeedsAmount({required Object unit}) =>
+      'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.';
+  @override
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.';
+  @override
+  String contentsInStart({required Object start}) =>
+      'Berichtige den Inhalt unter „${start}“ auf seiner Seite.';
+  @override
+  String get addSprayLiquidHint => 'Jeder Sprühstoß enthält dann weniger.';
+  @override
+  String get trackDetails => 'Status, Charge und Ablaufdatum';
+  @override
+  String get trackDetailsHint =>
+      'Öffnet eine Seite mit dem Verlauf dieses Vorrats';
+  @override
+  String get problemNoSprayVolume =>
+      'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.';
+  @override
+  String get problemTakesNoLiquid =>
+      'Hier lässt sich keine Flüssigkeit zugeben';
+  @override
+  String get problemNotWhole =>
+      'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.';
+  @override
+  String get problemDifferentMeasures =>
+      'Die beiden zählen verschieden. Sieh unten bei jedem nach.';
+  @override
+  String countsOnly({required Object unit}) => 'Zählt nur ${unit}';
+  @override
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} genommen, das waren ${dose}';
+  @override
+  String get unitStaysAfterDoses =>
+      'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.';
+  @override
   String get labMarkerLh => 'LH (luteinisierendes Hormon)';
   @override
   String get labMarkerFsh => 'FSH (follikelstimulierendes Hormon)';
@@ -2921,6 +3032,90 @@ class TranslationsDe extends Translations
   @override
   String get labAddReportHint => 'Als Foto oder PDF';
   @override
+  String get you => 'Du';
+  @override
+  String get household => 'Haushalt';
+  @override
+  String get householdDescription =>
+      'Führe ein Tagebuch für mehr als eine Person';
+  @override
+  String get householdHint =>
+      'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Körperwerte, Essen und Fotos gibt es nur für dich.';
+  @override
+  String diaryOf({required Object name}) => 'Tagebuch: ${name}';
+  @override
+  String get switchPerson => 'Person wechseln';
+  @override
+  String get whoseDiary => 'Wessen Tagebuch?';
+  @override
+  String get addPerson => 'Person hinzufügen';
+  @override
+  String get archivedPeople => 'Archiviert';
+  @override
+  String get nameTaken => 'Diesen Namen hat hier schon jemand';
+  @override
+  String get newPersonHint =>
+      'Hake an, was dieser Person gehört. Es zieht mit allen Dosen zu ihr um.';
+  @override
+  String get theirSchedules => 'Welche Pläne gehören dieser Person?';
+  @override
+  String schedulesOf({required Object name}) => 'Pläne: ${name}';
+  @override
+  String get goesAlong => 'Zieht mit um';
+  @override
+  String get goesAlongHint => 'Mit Verlauf, ausgelassenen Tagen und Stellen';
+  @override
+  String get keepSuppliesForThem => 'Vorrat nur für diese Person';
+  @override
+  String get onlyForThese => 'Nur hierfür benutzt';
+  @override
+  String get notUsedYet => 'Noch nicht benutzt';
+  @override
+  String get handOver => 'Übergeben';
+  @override
+  String get handOverDescription =>
+      'Gib diesen Plan jemand anderem im Haushalt';
+  @override
+  String handOverTo({required Object name}) => 'Wer bekommt ${name}?';
+  @override
+  String handedOver({required Object name, required Object person}) =>
+      '${name} gehört jetzt zu: ${person}';
+  @override
+  String get yourselfHint => 'Das bist du. Ohne Namen schreibt Nikki „Du“.';
+  @override
+  String get theirDiary => 'In diesem Tagebuch';
+  @override
+  String get archivePerson => 'Archivieren';
+  @override
+  String get archivePersonHint =>
+      'Nikki blendet dieses Tagebuch aus und erinnert nicht mehr daran. Nichts wird gelöscht.';
+  @override
+  String get restorePerson => 'Zurückholen';
+  @override
+  String get restorePersonHint =>
+      'Das Tagebuch und seine Erinnerungen kommen zurück.';
+  @override
+  String deletePersonQuestion({required Object name}) => '${name} löschen?';
+  @override
+  String get deletePersonHint =>
+      'Das Tagebuch und die Einstellungen dieser Person werden gelöscht. Das lässt sich nicht rückgängig machen.';
+  @override
+  String get deletePersonSupplies =>
+      'Gemeinsame Vorräte bleiben, mit dem, was noch drin ist.';
+  @override
+  String get everybody => 'Alle';
+  @override
+  String keptFor({required Object name}) => 'Nur für: ${name}';
+  @override
+  String get keptForEverybody => 'Für alle';
+  @override
+  String get keptForHint => 'Wer daraus Dosen nehmen kann';
+  @override
+  String usedBy({required Object name}) => 'Schon benutzt von: ${name}';
+  @override
+  String get importBodyOnlyYours =>
+      'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.';
+  @override
   String get allDoses => 'Alle Dosen';
   @override
   String get overviewTitle => 'Alles in einem Diagramm';
@@ -3087,117 +3282,6 @@ class TranslationsDe extends Translations
   String get besidesQuestion => 'Wo sind die Fotos?';
   @override
   String get restoreWithoutFiles => 'Ohne sie';
-  @override
-  String get intranasal => 'Nasal';
-  @override
-  String get otherRoute => 'Andere';
-  @override
-  String get intravenous => 'Intravenös';
-  @override
-  String thatIs({required Object count}) => 'das sind ${count}';
-  @override
-  String get takeTitle => 'Zu nehmen';
-  @override
-  String get pen => 'Pen';
-  @override
-  String get penHint => 'Nach Volumen, festen Dosen oder Klicks';
-  @override
-  String get newPen => 'Neuer Pen';
-  @override
-  String get penKind => 'Wie der Pen zählt';
-  @override
-  String get penByVolume => 'Nach Volumen';
-  @override
-  String get penByDoses => 'Feste Dosen';
-  @override
-  String get penByClicks => 'Klicks';
-  @override
-  String get penByVolumeHint =>
-      'Du kennst Menge und Flüssigkeit im ganzen Pen.';
-  @override
-  String get penByDosesHint => 'Er gibt eine feste Zahl gleicher Dosen ab.';
-  @override
-  String get penByClicksHint => 'Du stellst die Dosis in Klicks ein.';
-  @override
-  String get penDoses => 'Dosen im vollen Pen';
-  @override
-  String get penClicks => 'Klicks im vollen Pen';
-  @override
-  String get penAmount => 'Menge im Pen';
-  @override
-  String get penVolume => 'Flüssigkeit im Pen';
-  @override
-  String get amountPerDose => 'Menge pro Dosis';
-  @override
-  String penAmountOptional({required Object unit}) =>
-      'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.';
-  @override
-  String get nasalSpray => 'Nasen­spray';
-  @override
-  String get nasalSprayHint => 'Zählt die Sprühstöße in der Flasche';
-  @override
-  String get newNasalSpray => 'Neues Nasenspray';
-  @override
-  String get spraysPerBottle => 'Sprühstöße in der vollen Flasche';
-  @override
-  String get amountPerSpray => 'Menge pro Sprühstoß';
-  @override
-  String get sprayVolume => 'Flüssigkeit pro Sprühstoß';
-  @override
-  String get sprayVolumeHint =>
-      'Nur nötig, wenn du später Flüssigkeit zugibst.';
-  @override
-  String get tablets => 'Kapseln oder Tabletten';
-  @override
-  String get tabletsHint => 'Stückweise, mit Charge und Ablaufdatum';
-  @override
-  String get newTablets => 'Neue Kapseln oder Tabletten';
-  @override
-  String get piecesPerPack => 'Stück in der vollen Packung';
-  @override
-  String get amountPerPiece => 'Menge pro Stück';
-  @override
-  String get wholeHolds => 'Voll darin';
-  @override
-  String enterInstead({required Object unit}) => '${unit} eingeben';
-  @override
-  String get enterInsteadUnits => 'Einheiten';
-  @override
-  String penNeedsAmount({required Object unit}) =>
-      'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.';
-  @override
-  String supplyInOtherUnit({required Object entered, required Object unit}) =>
-      'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.';
-  @override
-  String contentsInStart({required Object start}) =>
-      'Berichtige den Inhalt unter „${start}“ auf seiner Seite.';
-  @override
-  String get addSprayLiquidHint => 'Jeder Sprühstoß enthält dann weniger.';
-  @override
-  String get trackDetails => 'Status, Charge und Ablaufdatum';
-  @override
-  String get trackDetailsHint =>
-      'Öffnet eine Seite mit dem Verlauf dieses Vorrats';
-  @override
-  String get problemNoSprayVolume =>
-      'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.';
-  @override
-  String get problemTakesNoLiquid =>
-      'Hier lässt sich keine Flüssigkeit zugeben';
-  @override
-  String get problemNotWhole =>
-      'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.';
-  @override
-  String get problemDifferentMeasures =>
-      'Die beiden zählen verschieden. Sieh unten bei jedem nach.';
-  @override
-  String countsOnly({required Object unit}) => 'Zählt nur ${unit}';
-  @override
-  String keepCountAnswer({required Object count, required Object dose}) =>
-      '${count} genommen, das waren ${dose}';
-  @override
-  String get unitStaysAfterDoses =>
-      'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -3615,11 +3699,74 @@ class TranslationsDe extends Translations
         other: 'Wochen',
       );
   @override
+  String unitDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Dosis',
+        other: 'Dosen',
+      );
+  @override
+  String unitClicks({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Klick',
+        other: 'Klicks',
+      );
+  @override
+  String unitSprays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Sprühstoß',
+        other: 'Sprühstöße',
+      );
+  @override
   String labMoreValues({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${count} weiterer Wert',
         other: '${count} weitere Werte',
+      );
+  @override
+  String countedDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis',
+        other: '${count} Dosen',
+      );
+  @override
+  String countedSchedules({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Plan',
+        other: '${count} Pläne',
+      );
+  @override
+  String countedSupplies({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Vorrat nur für diese Person',
+        other: '${count} Vorräte nur für diese Person',
+      );
+  @override
+  String countedSiteGroups({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Gruppe von Stellen',
+        other: '${count} Gruppen von Stellen',
+      );
+  @override
+  String countedBloodTests({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Bluttest',
+        other: '${count} Bluttests',
+      );
+  @override
+  String countedSymptoms({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Symptomeintrag',
+        other: '${count} Symptomeinträge',
       );
   @override
   String runOfDays({required num count}) =>
@@ -3659,27 +3806,6 @@ class TranslationsDe extends Translations
             'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
         other:
             'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
-      );
-  @override
-  String unitDoses({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: 'Dosis',
-        other: 'Dosen',
-      );
-  @override
-  String unitClicks({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: 'Klick',
-        other: 'Klicks',
-      );
-  @override
-  String unitSprays({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: 'Sprühstoß',
-        other: 'Sprühstöße',
       );
 }
 
@@ -5220,6 +5346,67 @@ extension on TranslationsDe {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} bis ${to}',
           'lessThan' => ({required Object value}) => 'weniger als ${value}',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Andere',
+          'intravenous' => 'Intravenös',
+          'thatIs' => ({required Object count}) => 'das sind ${count}',
+          'takeTitle' => 'Zu nehmen',
+          'pen' => 'Pen',
+          'penHint' => 'Nach Volumen, festen Dosen oder Klicks',
+          'newPen' => 'Neuer Pen',
+          'penKind' => 'Wie der Pen zählt',
+          'penByVolume' => 'Nach Volumen',
+          'penByDoses' => 'Feste Dosen',
+          'penByClicks' => 'Klicks',
+          'penByVolumeHint' => 'Du kennst Menge und Flüssigkeit im ganzen Pen.',
+          'penByDosesHint' => 'Er gibt eine feste Zahl gleicher Dosen ab.',
+          'penByClicksHint' => 'Du stellst die Dosis in Klicks ein.',
+          'penDoses' => 'Dosen im vollen Pen',
+          'penClicks' => 'Klicks im vollen Pen',
+          'penAmount' => 'Menge im Pen',
+          'penVolume' => 'Flüssigkeit im Pen',
+          'amountPerDose' => 'Menge pro Dosis',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.',
+          'nasalSpray' => 'Nasen­spray',
+          'nasalSprayHint' => 'Zählt die Sprühstöße in der Flasche',
+          'newNasalSpray' => 'Neues Nasenspray',
+          'spraysPerBottle' => 'Sprühstöße in der vollen Flasche',
+          'amountPerSpray' => 'Menge pro Sprühstoß',
+          'sprayVolume' => 'Flüssigkeit pro Sprühstoß',
+          'sprayVolumeHint' => 'Nur nötig, wenn du später Flüssigkeit zugibst.',
+          'tablets' => 'Kapseln oder Tabletten',
+          'tabletsHint' => 'Stückweise, mit Charge und Ablaufdatum',
+          'newTablets' => 'Neue Kapseln oder Tabletten',
+          'piecesPerPack' => 'Stück in der vollen Packung',
+          'amountPerPiece' => 'Menge pro Stück',
+          'wholeHolds' => 'Voll darin',
+          'enterInstead' => ({required Object unit}) => '${unit} eingeben',
+          'enterInsteadUnits' => 'Einheiten',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.',
+          'contentsInStart' => ({required Object start}) =>
+              'Berichtige den Inhalt unter „${start}“ auf seiner Seite.',
+          'addSprayLiquidHint' => 'Jeder Sprühstoß enthält dann weniger.',
+          'trackDetails' => 'Status, Charge und Ablaufdatum',
+          'trackDetailsHint' =>
+            'Öffnet eine Seite mit dem Verlauf dieses Vorrats',
+          'problemNoSprayVolume' =>
+            'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.',
+          'problemTakesNoLiquid' => 'Hier lässt sich keine Flüssigkeit zugeben',
+          'problemNotWhole' =>
+            'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.',
+          'problemDifferentMeasures' =>
+            'Die beiden zählen verschieden. Sieh unten bei jedem nach.',
+          'countsOnly' => ({required Object unit}) => 'Zählt nur ${unit}',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} genommen, das waren ${dose}',
+          'unitStaysAfterDoses' =>
+            'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.',
           'labMarkerLh' => 'LH (luteinisierendes Hormon)',
           'labMarkerFsh' => 'FSH (follikelstimulierendes Hormon)',
           'labMarkerProlactin' => 'Prolaktin',
@@ -5312,6 +5499,53 @@ extension on TranslationsDe {
           'labReport' => 'Befund',
           'labAddReport' => 'Speichern und Befund hinzufügen',
           'labAddReportHint' => 'Als Foto oder PDF',
+          'you' => 'Du',
+          'household' => 'Haushalt',
+          'householdDescription' =>
+            'Führe ein Tagebuch für mehr als eine Person',
+          'householdHint' =>
+            'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Körperwerte, Essen und Fotos gibt es nur für dich.',
+          'diaryOf' => ({required Object name}) => 'Tagebuch: ${name}',
+          'switchPerson' => 'Person wechseln',
+          'whoseDiary' => 'Wessen Tagebuch?',
+          'addPerson' => 'Person hinzufügen',
+          'archivedPeople' => 'Archiviert',
+          'nameTaken' => 'Diesen Namen hat hier schon jemand',
+          'newPersonHint' =>
+            'Hake an, was dieser Person gehört. Es zieht mit allen Dosen zu ihr um.',
+          'theirSchedules' => 'Welche Pläne gehören dieser Person?',
+          'schedulesOf' => ({required Object name}) => 'Pläne: ${name}',
+          'goesAlong' => 'Zieht mit um',
+          'goesAlongHint' => 'Mit Verlauf, ausgelassenen Tagen und Stellen',
+          'keepSuppliesForThem' => 'Vorrat nur für diese Person',
+          'onlyForThese' => 'Nur hierfür benutzt',
+          'notUsedYet' => 'Noch nicht benutzt',
+          'handOver' => 'Übergeben',
+          'handOverDescription' => 'Gib diesen Plan jemand anderem im Haushalt',
+          'handOverTo' => ({required Object name}) => 'Wer bekommt ${name}?',
+          'handedOver' => ({required Object name, required Object person}) =>
+              '${name} gehört jetzt zu: ${person}',
+          'yourselfHint' => 'Das bist du. Ohne Namen schreibt Nikki „Du“.',
+          'theirDiary' => 'In diesem Tagebuch',
+          'archivePerson' => 'Archivieren',
+          'archivePersonHint' =>
+            'Nikki blendet dieses Tagebuch aus und erinnert nicht mehr daran. Nichts wird gelöscht.',
+          'restorePerson' => 'Zurückholen',
+          'restorePersonHint' =>
+            'Das Tagebuch und seine Erinnerungen kommen zurück.',
+          'deletePersonQuestion' => ({required Object name}) =>
+              '${name} löschen?',
+          'deletePersonHint' =>
+            'Das Tagebuch und die Einstellungen dieser Person werden gelöscht. Das lässt sich nicht rückgängig machen.',
+          'deletePersonSupplies' =>
+            'Gemeinsame Vorräte bleiben, mit dem, was noch drin ist.',
+          'everybody' => 'Alle',
+          'keptFor' => ({required Object name}) => 'Nur für: ${name}',
+          'keptForEverybody' => 'Für alle',
+          'keptForHint' => 'Wer daraus Dosen nehmen kann',
+          'usedBy' => ({required Object name}) => 'Schon benutzt von: ${name}',
+          'importBodyOnlyYours' =>
+            'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.',
           'allDoses' => 'Alle Dosen',
           'overviewTitle' => 'Alles in einem Diagramm',
           'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
@@ -5402,67 +5636,6 @@ extension on TranslationsDe {
             'Deine Verlaufsfotos sind nicht in diesem Backup. Sie bleiben auf diesem Handy.',
           'besidesQuestion' => 'Wo sind die Fotos?',
           'restoreWithoutFiles' => 'Ohne sie',
-          'intranasal' => 'Nasal',
-          'otherRoute' => 'Andere',
-          'intravenous' => 'Intravenös',
-          'thatIs' => ({required Object count}) => 'das sind ${count}',
-          'takeTitle' => 'Zu nehmen',
-          'pen' => 'Pen',
-          'penHint' => 'Nach Volumen, festen Dosen oder Klicks',
-          'newPen' => 'Neuer Pen',
-          'penKind' => 'Wie der Pen zählt',
-          'penByVolume' => 'Nach Volumen',
-          'penByDoses' => 'Feste Dosen',
-          'penByClicks' => 'Klicks',
-          'penByVolumeHint' => 'Du kennst Menge und Flüssigkeit im ganzen Pen.',
-          'penByDosesHint' => 'Er gibt eine feste Zahl gleicher Dosen ab.',
-          'penByClicksHint' => 'Du stellst die Dosis in Klicks ein.',
-          'penDoses' => 'Dosen im vollen Pen',
-          'penClicks' => 'Klicks im vollen Pen',
-          'penAmount' => 'Menge im Pen',
-          'penVolume' => 'Flüssigkeit im Pen',
-          'amountPerDose' => 'Menge pro Dosis',
-          'penAmountOptional' => ({required Object unit}) =>
-              'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.',
-          'nasalSpray' => 'Nasen­spray',
-          'nasalSprayHint' => 'Zählt die Sprühstöße in der Flasche',
-          'newNasalSpray' => 'Neues Nasenspray',
-          'spraysPerBottle' => 'Sprühstöße in der vollen Flasche',
-          'amountPerSpray' => 'Menge pro Sprühstoß',
-          'sprayVolume' => 'Flüssigkeit pro Sprühstoß',
-          'sprayVolumeHint' => 'Nur nötig, wenn du später Flüssigkeit zugibst.',
-          'tablets' => 'Kapseln oder Tabletten',
-          'tabletsHint' => 'Stückweise, mit Charge und Ablaufdatum',
-          'newTablets' => 'Neue Kapseln oder Tabletten',
-          'piecesPerPack' => 'Stück in der vollen Packung',
-          'amountPerPiece' => 'Menge pro Stück',
-          'wholeHolds' => 'Voll darin',
-          'enterInstead' => ({required Object unit}) => '${unit} eingeben',
-          'enterInsteadUnits' => 'Einheiten',
-          'penNeedsAmount' => ({required Object unit}) =>
-              'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.',
-          'supplyInOtherUnit' => (
-                  {required Object entered, required Object unit}) =>
-              'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.',
-          'contentsInStart' => ({required Object start}) =>
-              'Berichtige den Inhalt unter „${start}“ auf seiner Seite.',
-          'addSprayLiquidHint' => 'Jeder Sprühstoß enthält dann weniger.',
-          'trackDetails' => 'Status, Charge und Ablaufdatum',
-          'trackDetailsHint' =>
-            'Öffnet eine Seite mit dem Verlauf dieses Vorrats',
-          'problemNoSprayVolume' =>
-            'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.',
-          'problemTakesNoLiquid' => 'Hier lässt sich keine Flüssigkeit zugeben',
-          'problemNotWhole' =>
-            'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.',
-          'problemDifferentMeasures' =>
-            'Die beiden zählen verschieden. Sieh unten bei jedem nach.',
-          'countsOnly' => ({required Object unit}) => 'Zählt nur ${unit}',
-          'keepCountAnswer' => (
-                  {required Object count, required Object dose}) =>
-              '${count} genommen, das waren ${dose}',
-          'unitStaysAfterDoses' =>
-            'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5824,11 +5997,65 @@ extension on TranslationsDe {
                 one: 'Woche',
                 other: 'Wochen',
               ),
+          'unitDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Dosis',
+                other: 'Dosen',
+              ),
+          'unitClicks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Klick',
+                other: 'Klicks',
+              ),
+          'unitSprays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Sprühstoß',
+                other: 'Sprühstöße',
+              ),
           'labMoreValues' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
                 one: '${count} weiterer Wert',
                 other: '${count} weitere Werte',
+              ),
+          'countedDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis',
+                other: '${count} Dosen',
+              ),
+          'countedSchedules' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Plan',
+                other: '${count} Pläne',
+              ),
+          'countedSupplies' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Vorrat nur für diese Person',
+                other: '${count} Vorräte nur für diese Person',
+              ),
+          'countedSiteGroups' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Gruppe von Stellen',
+                other: '${count} Gruppen von Stellen',
+              ),
+          'countedBloodTests' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Bluttest',
+                other: '${count} Bluttests',
+              ),
+          'countedSymptoms' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Symptomeintrag',
+                other: '${count} Symptomeinträge',
               ),
           'runOfDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -5863,24 +6090,6 @@ extension on TranslationsDe {
                     'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
                 other:
                     'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
-              ),
-          'unitDoses' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-                count,
-                one: 'Dosis',
-                other: 'Dosen',
-              ),
-          'unitClicks' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-                count,
-                one: 'Klick',
-                other: 'Klicks',
-              ),
-          'unitSprays' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-                count,
-                one: 'Sprühstoß',
-                other: 'Sprühstöße',
               ),
           _ => null,
         };

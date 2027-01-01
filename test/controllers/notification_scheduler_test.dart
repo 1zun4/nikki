@@ -15,7 +15,6 @@ import 'package:intl/intl.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/notification_planner.dart';
-import 'package:mona/controllers/notification_scheduler.dart';
 import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
@@ -32,6 +31,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../fixtures.dart';
+import '../reminders.dart';
 import '../util/test_clock.dart';
 import '../vials.dart';
 
@@ -66,6 +66,8 @@ void main() {
     NotificationService.createPlugin = () => plugin;
 
     when(preferences.notificationsEnabled).thenReturn(true);
+    when(preferences.logicalDayStartMinutesRaw)
+        .thenReturn(logicalDayStartMinutes);
     when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
         .thenReturn(const []);
     when(plugin.zonedSchedule(
@@ -123,7 +125,7 @@ void main() {
           notificationDetails: anyNamed('notificationDetails'),
           payload: anyNamed('payload'),
         )).thenAnswer((_) async {});
-        final sut = NotificationScheduler(planner, preferences);
+        final sut = schedulerFor(planner, preferences);
 
         await sut.regenerateAll('en');
 
@@ -156,7 +158,7 @@ void main() {
         });
 
         await withClock(Clock(() => now), () async {
-          await NotificationScheduler(planner, preferences).regenerateAll('en');
+          await schedulerFor(planner, preferences).regenerateAll('en');
         });
 
         verifyScheduled().called(1);
@@ -170,7 +172,7 @@ void main() {
                   '{"scheduledTime":"${clock.now().toIso8601String()}"}'),
             ]);
 
-        await NotificationScheduler(planner, preferences).regenerateAll('en');
+        await schedulerFor(planner, preferences).regenerateAll('en');
 
         verify(plugin.show(
           id: anyNamed('id'),
@@ -193,7 +195,7 @@ void main() {
         when(plugin.pendingNotificationRequests())
             .thenAnswer((_) async => [pending]);
         when(plugin.cancel(id: anyNamed('id'))).thenAnswer((_) async {});
-        final sut = NotificationScheduler(planner, preferences);
+        final sut = schedulerFor(planner, preferences);
 
         await sut.regenerateAll('en');
 
@@ -205,7 +207,7 @@ void main() {
   group('regenerateAll', () {
     test('returns early when notifications are disabled', () async {
       when(preferences.notificationsEnabled).thenReturn(false);
-      final sut = NotificationScheduler(planner, preferences);
+      final sut = schedulerFor(planner, preferences);
 
       await sut.regenerateAll('en');
 
@@ -235,7 +237,7 @@ void main() {
         aPlannedNotification(
             schedule: s, dateTime: DateTime.utc(2026, 6, 3, 20, 0)),
       ]);
-      final sut = NotificationScheduler(planner, preferences);
+      final sut = schedulerFor(planner, preferences);
 
       // Act
       await sut.regenerateAll('en');
@@ -248,7 +250,7 @@ void main() {
       // Arrange
       when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
           .thenReturn([aPlannedNotification(schedule: aMedicationSchedule())]);
-      final sut = NotificationScheduler(planner, preferences);
+      final sut = schedulerFor(planner, preferences);
 
       // Act
       await sut.regenerateAll('en');
@@ -297,7 +299,7 @@ void main() {
           aPlannedNotification(
               schedule: aMedicationSchedule(scheduling: scheduling))
         ]);
-        final sut = NotificationScheduler(planner, preferences);
+        final sut = schedulerFor(planner, preferences);
 
         // Act
         await sut.regenerateAll('en');
@@ -325,7 +327,7 @@ void main() {
       when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
           .thenReturn(
               [aPlannedNotification(schedule: aMedicationSchedule(id: 42))]);
-      final sut = NotificationScheduler(planner, preferences);
+      final sut = schedulerFor(planner, preferences);
 
       // Act
       await sut.regenerateAll('en');
@@ -338,6 +340,32 @@ void main() {
   });
 
   /// @agent claude-opus-5-6
+  test('a reminder carries the day of its person', () async {
+    when(preferences.logicalDayStartMinutesRaw).thenReturn(0);
+    when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
+        .thenReturn([
+      PlannedNotification(
+        aMedicationSchedule(
+            scheduling: const DynamicIntervalSchedule(intervalDays: 3)),
+        dateTime: DateTime(2026, 6, 5, 3),
+      ),
+    ]);
+
+    await schedulerFor(planner, preferences).regenerateAll('en');
+
+    final payload = verify(plugin.zonedSchedule(
+      id: anyNamed('id'),
+      title: anyNamed('title'),
+      body: anyNamed('body'),
+      scheduledDate: anyNamed('scheduledDate'),
+      notificationDetails: anyNamed('notificationDetails'),
+      androidScheduleMode: anyNamed('androidScheduleMode'),
+      matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+      payload: captureAnyNamed('payload'),
+    )).captured.single;
+    expect(payload, contains('"scheduledDate":"2026-06-05"'));
+  });
+
   group('dated schedules', () {
     final cycle = aMedicationSchedule(
       id: 9,
@@ -360,7 +388,7 @@ void main() {
         List<PlannedNotification> plans) async {
       when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
           .thenReturn(plans);
-      await NotificationScheduler(planner, preferences).regenerateAll('en');
+      await schedulerFor(planner, preferences).regenerateAll('en');
       final captured = verify(plugin.zonedSchedule(
         id: captureAnyNamed('id'),
         title: anyNamed('title'),
@@ -459,7 +487,7 @@ void main() {
         aPlannedNotification(
             schedule: c, dateTime: DateTime.utc(2026, 6, 2, 9, 0)),
       ]);
-      final sut = NotificationScheduler(planner, preferences);
+      final sut = schedulerFor(planner, preferences);
 
       // Act
       await sut.regenerateAll('en');
@@ -495,7 +523,7 @@ void main() {
     Future<List<(String, String, String)>> plannedAt(DateTime now) =>
         withClock(Clock.fixed(now), () async {
           clearInteractions(plugin);
-          await NotificationScheduler(
+          await schedulerFor(
             planner,
             preferences,
             stockNotices: () => notices,
@@ -524,7 +552,7 @@ void main() {
     Future<void> nothingAt(DateTime now) =>
         withClock(Clock.fixed(now), () async {
           clearInteractions(plugin);
-          await NotificationScheduler(
+          await schedulerFor(
             planner,
             preferences,
             stockNotices: () => notices,
@@ -646,8 +674,8 @@ void main() {
     test('are planned anew in another time zone', () async {
       notices = [StockNotice(part)];
       final now = DateTime(2026, 3, 1, 12);
-      final sut = NotificationScheduler(planner, preferences,
-          stockNotices: () => notices);
+      final sut =
+          schedulerFor(planner, preferences, stockNotices: () => notices);
       PendingNotificationRequest pending(int offset) {
         final [id, title, body, payload] = verify(plugin.zonedSchedule(
           id: captureAnyNamed('id'),
@@ -720,7 +748,7 @@ void main() {
     );
     when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
         .thenReturn([aPlannedNotification(schedule: schedule)]);
-    final scheduler = NotificationScheduler(
+    final scheduler = schedulerFor(
       planner,
       preferences,
       drawOf: diary.manager.drawOf,

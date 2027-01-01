@@ -9,6 +9,9 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/person.dart';
+import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -31,6 +34,7 @@ import 'package:mona/ui/views/home/settings/stock_limits_page.dart';
 import 'package:mona/ui/views/home/settings/theme_page.dart';
 import 'package:mona/ui/views/home/settings/time_on_hrt_page.dart';
 import 'package:mona/ui/views/home/settings/units_page.dart';
+import 'package:mona/ui/views/household/household_page.dart';
 import 'package:mona/ui/views/symptoms/symptoms_page.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
@@ -255,16 +259,28 @@ class _SettingsPageState extends State<SettingsPage>
                       builder: (context) => const StockLimitsPage()));
                 },
               ),
-              TappableListTile(
-                key: const ValueKey('settingsLinkedAppsTile'),
-                title: t.linkedApps,
-                subtitle: t.linkedAppsDescription,
-                trailing: const Icon(Symbols.chevron_right_rounded),
-                onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute<void>(
-                      builder: (context) => const LinkedAppsPage()));
-                },
-              ),
+              if (preferencesService.person == yourself)
+                TappableListTile(
+                  key: const ValueKey('settingsLinkedAppsTile'),
+                  title: t.linkedApps,
+                  subtitle: t.linkedAppsDescription,
+                  trailing: const Icon(Symbols.chevron_right_rounded),
+                  onTap: () {
+                    Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (context) => const LinkedAppsPage()));
+                  },
+                ),
+              if (context.watchOrNull<Household>() != null)
+                TappableListTile(
+                  key: const ValueKey('settingsHouseholdTile'),
+                  title: t.household,
+                  subtitle: t.householdDescription,
+                  trailing: const Icon(Symbols.chevron_right_rounded),
+                  onTap: () {
+                    Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (context) => const HouseholdPage()));
+                  },
+                ),
               TappableListTile(
                 key: const ValueKey('settingsStartOfDayTile'),
                 title: t.startOfDay,

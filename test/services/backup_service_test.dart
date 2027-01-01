@@ -25,6 +25,7 @@ import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -112,6 +113,7 @@ void main() {
       time: DateTime.utc(2026, 1, 25),
     ));
     final check = SymptomCheck(
+      person: yourself,
       firstDay: Date(year: 2026, day: 13),
       lastDay: Date(year: 2026, day: 20),
       feltFine: false,
@@ -280,11 +282,13 @@ void main() {
   test('restoring shows your own diary', () async {
     final content = await backup();
     await db.insert('nikki_people', {'id': 9, 'name': 'Kim'});
-    preferences.selectPerson(9);
+    final household = await Household.open(preferences);
+    household.show(9);
 
     await restore(content);
+    await household.reload();
 
-    expect(selectedPerson, yourself);
+    expect(household.shown, household.yours);
     final (
       :intakes,
       schedules: _,

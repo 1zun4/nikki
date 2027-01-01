@@ -59,7 +59,8 @@ void main() {
       {int dayStart = 240}) async {
     final incoming =
         await const MonaBackup().read(asFile(backup), dayStart: dayStart);
-    return Merge.prepare(db, 'mona', incoming!.rows);
+    return Merge.prepare(db, 'mona', incoming!.rows,
+        person: preferences.person);
   }
 
   Future<Merge> import(Map<String, dynamic> backup,
@@ -698,7 +699,7 @@ void main() {
     test('gets rows of their own from the same file', () async {
       await import(monaBackup(27));
 
-      preferences.selectPerson(sam);
+      preferences = preferences.select(sam);
       final merge = await import(monaBackup(27));
 
       expect(states(merge), {MergeState.added: 6, MergeState.present: 2});
@@ -713,10 +714,10 @@ void main() {
     });
 
     test('keeps the ids when nobody else has them', () async {
-      preferences.selectPerson(sam);
+      preferences = preferences.select(sam);
       await import(monaBackup(27));
 
-      preferences.selectPerson(yourself);
+      preferences = preferences.select(yourself);
       final tests = (await db.providers(preferences)).bloodTests;
 
       expect((await db.bloodTests()).keys, [bloodTest]);
@@ -1199,8 +1200,8 @@ void main() {
       () async {
     const sam = 7;
     await db.insert('nikki_people', {'id': sam, 'name': 'Sam'});
-    preferences.selectPerson(sam);
-    addTearDown(() => preferences.selectPerson(yourself));
+    preferences = preferences.select(sam);
+    addTearDown(() => preferences = preferences.select(yourself));
     Future<Merge> prepareGroup(List<Placement> sites) => Merge.prepare(
           db,
           'other',
@@ -1210,6 +1211,7 @@ void main() {
               'sites': placementsToJson(sites),
             }),
           ],
+          person: sam,
         );
     await initializeDateFormatting('en');
     const navel = CustomPlacement('Navel');

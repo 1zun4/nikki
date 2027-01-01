@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mona/data/model/person.dart';
 import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/file_store.dart';
@@ -120,18 +119,17 @@ void main() {
   test('everybody has photos of their own', () async {
     final sam = await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
     await photos.add(aPhoto(1, 3), path: aPickedPhoto().path);
-    selectedPerson = sam;
-    await photos.fetchPhotos();
-    expect(photos.photos, isEmpty);
-    await photos.add(aPhoto(2, 4), path: aPickedPhoto().path);
-    await photos.add(aPhoto(3, 5), path: aPickedPhoto().path);
-    expect(photos.photos.map((it) => it.id), [3, 2]);
+    final sams = PhotoProvider(db: db, person: sam);
+    await sams.fetchPhotos();
+    expect(sams.photos, isEmpty);
+    await sams.add(aPhoto(2, 4), path: aPickedPhoto().path);
+    await sams.add(aPhoto(3, 5), path: aPickedPhoto().path);
+    expect(sams.photos.map((it) => it.id), [3, 2]);
 
-    await photos.deleteAll();
+    await sams.deleteAll();
 
-    expect(photos.photos, isEmpty);
+    expect(sams.photos, isEmpty);
     expect(await db.query('nikki_owners'), isEmpty);
-    selectedPerson = yourself;
     await photos.fetchPhotos();
     expect(photos.photos.single.id, 1);
     expect(contents().single.path, photos.fileOf(aPhoto(1, 3))!.path);

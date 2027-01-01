@@ -25,18 +25,27 @@ class NotificationPlanner {
       this._medicationIntakeProvider, this._medicationScheduleProvider,
       [this._regimenOf = Regimen.new]);
 
-  List<PlannedNotification> planNotifications({required int maxScheduled}) {
-    final plansPerSchedule = [
-      for (final schedule in _medicationScheduleProvider.schedules)
-        if (_regimenOf(schedule) case final regimen
-            when schedule.scheduling.isNotifiable &&
-                regimen.status == RegimenStatus.active)
-          _plansForSchedule(
-                  regimen, maxScheduled + 1) // + 1 in case today is dropped
-              .where(_isNeeded(regimen))
-              .toList(),
-    ];
+  List<List<PlannedNotification>> plansPerSchedule(
+          {required int maxScheduled}) =>
+      [
+        for (final schedule in _medicationScheduleProvider.schedules)
+          if (_regimenOf(schedule) case final regimen
+              when schedule.scheduling.isNotifiable &&
+                  regimen.status == RegimenStatus.active)
+            _plansForSchedule(
+                    regimen, maxScheduled + 1) // + 1 in case today is dropped
+                .where(_isNeeded(regimen))
+                .toList(),
+      ];
 
+  List<PlannedNotification> planNotifications({required int maxScheduled}) =>
+      inRounds(plansPerSchedule(maxScheduled: maxScheduled),
+          maxScheduled: maxScheduled);
+
+  static List<PlannedNotification> inRounds(
+    List<List<PlannedNotification>> plansPerSchedule, {
+    required int maxScheduled,
+  }) {
     final plans = <PlannedNotification>[];
     for (int round = 0; plans.length < maxScheduled; round++) {
       final roundPlans = [

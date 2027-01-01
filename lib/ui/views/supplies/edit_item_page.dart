@@ -19,6 +19,7 @@ import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
@@ -26,6 +27,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
@@ -607,8 +609,15 @@ class _EditItemPageState extends State<EditItemPage> {
               ),
             ],
           ),
-        if (!_isVial)
+        if (!_isVial) ...[
+          if (context.watchOrNull<SupplyItemProvider>()?.partOf(
+                    FileHolder.supplyItem,
+                    widget.item.id,
+                  )
+              case final part?)
+            KeptForTile(part),
           FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
+        ],
       ],
     );
   }

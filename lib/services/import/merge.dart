@@ -80,31 +80,32 @@ class MergeRow {
 class Merge {
   final Database _db;
   final String _source;
+  final int _person;
   final Map<RowLink, MergeRow> _rows = {};
   final Map<int, Decimal> _unexplainedStock = {};
   final Map<Placement, Placement> _renamedPlacements = {};
   final VialRecords _records;
   int alreadyFilled = 0;
 
-  Merge._(this._db, this._source, this._records);
+  Merge._(this._db, this._source, this._person, this._records);
 
   Iterable<MergeRow> get rows => _rows.values;
 
   static Future<Merge> prepare(
       Database db, String source, List<IncomingRow> incoming,
-      {bool onlyMissingDays = false}) async {
+      {bool onlyMissingDays = false, int person = yourself}) async {
     await recordUnexplainedStock(db);
-    final merge = Merge._(db, source, await VialRecords.load(db));
+    final merge = Merge._(db, source, person, await VialRecords.load(db));
     final imported = {
       for (final row in await db.query(
         'nikki_imported_rows',
         where: 'source = ? AND person = ?',
-        whereArgs: [source, selectedPerson],
+        whereArgs: [source, person],
       ))
         RowLink(row['tableName'] as String, row['key'] as String): row,
     };
     if (onlyMissingDays) {
-      final missing = await _onMissingDays(db, incoming, imported);
+      final missing = await _onMissingDays(db, incoming, imported, person);
       merge.alreadyFilled = incoming.length - missing.length;
       incoming = missing;
     }
@@ -117,7 +118,7 @@ class Merge {
           },
           visible: {
             for (final row in await db.query(table,
-                columns: ['id'], where: visibleRows(table)))
+                columns: ['id'], where: visibleRows(table, person: person)))
               row['id'],
           },
           notNull: {
@@ -235,7 +236,7 @@ class Merge {
               : row.values;
           if (row.current == null) {
             batch.insert(row.table, values);
-            batchSetOwner(batch, row.table, row.id);
+            batchSetOwner(batch, row.table, row.id, person: _person);
           } else {
             if (row.table == 'medication_schedules' &&
                 row.differences.any(_ruleColumns.contains)) {
@@ -248,6 +249,10 @@ class Merge {
             }
             batch.update(row.table, values,
                 where: 'id = ?', whereArgs: [row.id]);
+            if (row.table == 'medication_intakes' &&
+                values['scheduleId'] != null) {
+              batchSetOwner(batch, row.table, row.id, person: _person);
+            }
             if (row.table == 'supply_items' &&
                 values['dosePerUnit'] != row.current!['dosePerUnit'] &&
                 (_vialHistory(row.current!)?.keepsStrengths ?? false)) {
@@ -331,9 +336,10 @@ class Merge {
       }
       await batch.commit(noResult: true);
       await settleStock(txn, touchedSupplies);
+      await shareCommonSupplies(txn);
     });
 
-    await preferences.reload(person: selectedPerson);
+    await preferences.reload();
   }
 
   List<MergeRow> _requiredParents(IncomingRow row, Set<String> notNull) {
@@ -373,7 +379,8 @@ class Merge {
         Set<String> notNull,
       })? intakes) async {
     if (intakes == null) return;
-    final listed = await PreferencesService.storedPlacements(_db);
+    final listed =
+        await PreferencesService.storedPlacements(_db, person: _person);
     final inUse = {
       ...listed,
       for (final id in intakes.visible)
@@ -436,7 +443,7 @@ class Merge {
         return own;
       }
     }
-    return idFor('$_source/$selectedPerson/${row.table}', row.key);
+    return idFor('$_source/$_person/${row.table}', row.key);
   }
 
   Map<String, Object?> _values(
@@ -470,10 +477,10 @@ class Merge {
     batch.insert(
       'nikki_imported_rows',
       {
-        'id': idFor('nikki_imported_rows',
-            '$_source/$selectedPerson/${row.table}/$key'),
+        'id':
+            idFor('nikki_imported_rows', '$_source/$_person/${row.table}/$key'),
         'source': _source,
-        'person': selectedPerson,
+        'person': _person,
         'tableName': row.table,
         'key': key,
         'rowId': row.id,
@@ -612,8 +619,8 @@ class Merge {
     }
   }
 
-  int _adjustmentId(int supplyItemId) => idFor(
-      'nikki_supply_adjustments', '$_source/$selectedPerson/$supplyItemId');
+  int _adjustmentId(int supplyItemId) =>
+      idFor('nikki_supply_adjustments', '$_source/$_person/$supplyItemId');
 }
 
 /// @agent claude-opus-5-6
@@ -621,6 +628,7 @@ Future<List<IncomingRow>> _onMissingDays(
   Database db,
   List<IncomingRow> incoming,
   Map<RowLink, Map<String, Object?>> imported,
+  int person,
 ) async {
   final own = {for (final row in incoming) imported[row.link]?['rowId']};
   const dayColumns = {
@@ -630,14 +638,15 @@ Future<List<IncomingRow>> _onMissingDays(
   final filled = {
     for (final MapEntry(key: table, value: day) in dayColumns.entries)
       for (final row in await db.query(table,
-          columns: ['id', 'source', '$day AS day'], where: visibleRows(table)))
+          columns: ['id', 'source', '$day AS day'],
+          where: visibleRows(table, person: person)))
         if (!own.contains(row['id'])) (table, row['source'], row['day']),
   };
   final corrected = {
     for (final row in await db.query('nikki_measurements',
         columns: ['id', 'key'],
         where: "source = 'manual' AND key IS NOT NULL "
-            "AND ${visibleRows('nikki_measurements')}"))
+            "AND ${visibleRows('nikki_measurements', person: person)}"))
       if (!own.contains(row['id'])) row['key'],
   };
   return [

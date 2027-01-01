@@ -191,6 +191,7 @@ void main() {
     await bloodTests.add(_test(1, 1), labResults: [_result('glucose', '90')]);
 
     selectedPerson = 7;
+    bloodTests = BloodTestProvider(repository: db.bloodTestRepository);
     await bloodTests.fetchBloodTests();
     expect(bloodTests.labEntriesSortedDesc, isEmpty);
     await bloodTests.add(_test(2, 2), labResults: [_result('glucose', '95')]);
@@ -199,6 +200,7 @@ void main() {
     expect(bloodTests.labResultsOf(_test(1, 1)), isEmpty);
 
     selectedPerson = yourself;
+    bloodTests = BloodTestProvider(repository: db.bloodTestRepository);
     await bloodTests.fetchBloodTests();
     expect(
         bloodTests.labEntriesSortedDesc['glucose']!.single.result.value, '90');
@@ -336,22 +338,27 @@ void main() {
       dayStart: 240,
     ))!
         .rows;
-    await (await Merge.prepare(db, 'mona', rows)).apply({}, preferences);
+    await (await Merge.prepare(db, 'mona', rows, person: 7))
+        .apply({}, preferences);
+    bloodTests = BloodTestProvider(repository: db.bloodTestRepository);
     await bloodTests.fetchBloodTests();
     final test = bloodTests.bloodTestsSortedDesc.first;
     await bloodTests
         .updateBloodTest(test, labResults: [_result('glucose', '90')]);
     final before = await db.dump();
 
-    await (await Merge.prepare(db, 'mona', rows)).apply({}, preferences);
+    await (await Merge.prepare(db, 'mona', rows, person: 7))
+        .apply({}, preferences);
 
     final after = await db.dump();
     for (final table in ['blood_tests', 'nikki_lab_results', 'nikki_owners']) {
       expect(after[table], before[table], reason: table);
     }
+    bloodTests = BloodTestProvider(repository: db.bloodTestRepository);
     await bloodTests.fetchBloodTests();
     expect(bloodTests.labEntriesSortedDesc.keys, ['glucose']);
     selectedPerson = yourself;
+    bloodTests = BloodTestProvider(repository: db.bloodTestRepository);
     await bloodTests.fetchBloodTests();
     expect(bloodTests.labEntriesSortedDesc, isEmpty);
   });

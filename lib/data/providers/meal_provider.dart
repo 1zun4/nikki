@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/meal.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/services/repository.dart';
 
 /// @agent claude-opus-5-6
@@ -9,8 +10,8 @@ class MealProvider extends ChangeNotifier {
 
   final Repository<Meal> repository;
 
-  MealProvider({Repository<Meal>? repository})
-      : repository = repository ?? _mealRepository {
+  MealProvider({Repository<Meal>? repository, int person = yourself})
+      : repository = repository ?? _repositoryOf(person) {
     fetchMeals();
   }
 
@@ -24,9 +25,10 @@ class MealProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  static final _mealRepository = Repository<Meal>(
-    tableName: 'nikki_meals',
-    toMap: (it) => it.toMap(),
-    fromMap: Meal.fromMap,
-  );
+  static Repository<Meal> _repositoryOf(int person) => Repository(
+        tableName: 'nikki_meals',
+        toMap: (it) => it.toMap(),
+        fromMap: Meal.fromMap,
+        person: person,
+      );
 }

@@ -3,41 +3,41 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i10;
+import 'dart:async' as _i11;
 import 'dart:io' as _i22;
-import 'dart:ui' as _i12;
+import 'dart:ui' as _i13;
 
 import 'package:decimal/decimal.dart' as _i34;
 import 'package:flutter/material.dart' as _i6;
 import 'package:mockito/mockito.dart' as _i1;
+import 'package:mockito/src/dummies.dart' as _i32;
 import 'package:mona/data/model/administration_route.dart' as _i26;
-import 'package:mona/data/model/body_units.dart' as _i32;
-import 'package:mona/data/model/compound.dart' as _i30;
-import 'package:mona/data/model/consumable_supply_item.dart' as _i15;
-import 'package:mona/data/model/date.dart' as _i11;
-import 'package:mona/data/model/dose_history.dart' as _i20;
+import 'package:mona/data/model/body_units.dart' as _i31;
+import 'package:mona/data/model/compound.dart' as _i29;
+import 'package:mona/data/model/consumable_supply_item.dart' as _i16;
+import 'package:mona/data/model/date.dart' as _i12;
 import 'package:mona/data/model/ester.dart' as _i27;
 import 'package:mona/data/model/forecast.dart' as _i35;
-import 'package:mona/data/model/medication_intake.dart' as _i9;
-import 'package:mona/data/model/medication_supply_item.dart' as _i14;
+import 'package:mona/data/model/medication_intake.dart' as _i10;
+import 'package:mona/data/model/medication_supply_item.dart' as _i15;
 import 'package:mona/data/model/molecule.dart' as _i25;
-import 'package:mona/data/model/placement.dart' as _i31;
+import 'package:mona/data/model/placement.dart' as _i30;
 import 'package:mona/data/model/stock_limits.dart' as _i7;
-import 'package:mona/data/model/stocked.dart' as _i19;
+import 'package:mona/data/model/stocked.dart' as _i20;
 import 'package:mona/data/model/stored_file.dart' as _i21;
-import 'package:mona/data/model/supply_batch.dart' as _i18;
+import 'package:mona/data/model/supply_batch.dart' as _i19;
 import 'package:mona/data/model/supply_item.dart' as _i4;
-import 'package:mona/data/model/units.dart' as _i29;
-import 'package:mona/data/model/vial.dart' as _i16;
+import 'package:mona/data/model/units.dart' as _i28;
+import 'package:mona/data/model/vial.dart' as _i17;
 import 'package:mona/data/model/vial_contents.dart' as _i3;
 import 'package:mona/data/model/vial_history.dart' as _i23;
-import 'package:mona/data/providers/medication_intake_provider.dart' as _i8;
-import 'package:mona/data/providers/supply_item_provider.dart' as _i13;
-import 'package:mona/services/preferences_service.dart' as _i28;
+import 'package:mona/data/providers/medication_intake_provider.dart' as _i9;
+import 'package:mona/data/providers/supply_item_provider.dart' as _i14;
+import 'package:mona/services/preferences_service.dart' as _i8;
 import 'package:mona/services/repository.dart' as _i2;
 import 'package:mona/services/vial_store.dart' as _i24;
 import 'package:mona/theme/custom_theme_settings.dart' as _i5;
-import 'package:rational/rational.dart' as _i17;
+import 'package:rational/rational.dart' as _i18;
 import 'package:sqflite/sqlite_api.dart' as _i33;
 
 // ignore_for_file: type=lint
@@ -116,23 +116,34 @@ class _FakeStockLimits_5 extends _i1.SmartFake implements _i7.StockLimits {
         );
 }
 
+class _FakePreferencesService_6 extends _i1.SmartFake
+    implements _i8.PreferencesService {
+  _FakePreferencesService_6(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(
+          parent,
+          parentInvocation,
+        );
+}
+
 /// A class which mocks [MedicationIntakeProvider].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockMedicationIntakeProvider extends _i1.Mock
-    implements _i8.MedicationIntakeProvider {
+    implements _i9.MedicationIntakeProvider {
   @override
-  _i2.Repository<_i9.MedicationIntake> get repository => (super.noSuchMethod(
+  _i2.Repository<_i10.MedicationIntake> get repository => (super.noSuchMethod(
         Invocation.getter(#repository),
-        returnValue: _FakeRepository_0<_i9.MedicationIntake>(
+        returnValue: _FakeRepository_0<_i10.MedicationIntake>(
           this,
           Invocation.getter(#repository),
         ),
-        returnValueForMissingStub: _FakeRepository_0<_i9.MedicationIntake>(
+        returnValueForMissingStub: _FakeRepository_0<_i10.MedicationIntake>(
           this,
           Invocation.getter(#repository),
         ),
-      ) as _i2.Repository<_i9.MedicationIntake>);
+      ) as _i2.Repository<_i10.MedicationIntake>);
 
   @override
   bool get isLoading => (super.noSuchMethod(
@@ -142,46 +153,46 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as bool);
 
   @override
-  List<_i9.MedicationIntake> get intakes => (super.noSuchMethod(
+  List<_i10.MedicationIntake> get intakes => (super.noSuchMethod(
         Invocation.getter(#intakes),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  List<_i9.MedicationIntake> get takenIntakesSortedDesc => (super.noSuchMethod(
+  List<_i10.MedicationIntake> get takenIntakesSortedDesc => (super.noSuchMethod(
         Invocation.getter(#takenIntakesSortedDesc),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  List<_i9.MedicationIntake> get hrtTakenIntakes => (super.noSuchMethod(
+  List<_i10.MedicationIntake> get hrtTakenIntakes => (super.noSuchMethod(
         Invocation.getter(#hrtTakenIntakes),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  List<_i9.MedicationIntake> get takenIntakes => (super.noSuchMethod(
+  List<_i10.MedicationIntake> get takenIntakes => (super.noSuchMethod(
         Invocation.getter(#takenIntakes),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  List<_i9.MedicationIntake> get notTakenIntakes => (super.noSuchMethod(
+  List<_i10.MedicationIntake> get notTakenIntakes => (super.noSuchMethod(
         Invocation.getter(#notTakenIntakes),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  List<_i9.MedicationIntake> get plottableIntakes => (super.noSuchMethod(
+  List<_i10.MedicationIntake> get plottableIntakes => (super.noSuchMethod(
         Invocation.getter(#plottableIntakes),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
   bool get hasListeners => (super.noSuchMethod(
@@ -191,104 +202,104 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as bool);
 
   @override
-  List<_i9.MedicationIntake> getTakenIntakesDescForSchedule(int? scheduleId) =>
+  List<_i10.MedicationIntake> getTakenIntakesDescForSchedule(int? scheduleId) =>
       (super.noSuchMethod(
         Invocation.method(
           #getTakenIntakesDescForSchedule,
           [scheduleId],
         ),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  _i10.Future<void> fetchIntakes() => (super.noSuchMethod(
+  _i11.Future<void> fetchIntakes() => (super.noSuchMethod(
         Invocation.method(
           #fetchIntakes,
           [],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> deleteIntakeFromId(int? id) => (super.noSuchMethod(
+  _i11.Future<void> deleteIntakeFromId(int? id) => (super.noSuchMethod(
         Invocation.method(
           #deleteIntakeFromId,
           [id],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> deleteIntake(_i9.MedicationIntake? intake) =>
+  _i11.Future<void> deleteIntake(_i10.MedicationIntake? intake) =>
       (super.noSuchMethod(
         Invocation.method(
           #deleteIntake,
           [intake],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> add(_i9.MedicationIntake? intake) => (super.noSuchMethod(
+  _i11.Future<void> add(_i10.MedicationIntake? intake) => (super.noSuchMethod(
         Invocation.method(
           #add,
           [intake],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> addAll(List<_i9.MedicationIntake>? intakes) =>
+  _i11.Future<void> addAll(List<_i10.MedicationIntake>? intakes) =>
       (super.noSuchMethod(
         Invocation.method(
           #addAll,
           [intakes],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> updateIntake(_i9.MedicationIntake? intake) =>
+  _i11.Future<void> updateIntake(_i10.MedicationIntake? intake) =>
       (super.noSuchMethod(
         Invocation.method(
           #updateIntake,
           [intake],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i11.Date? getLastIntakeLocalDateFromList(
-          List<_i9.MedicationIntake>? intakes) =>
+  _i12.Date? getLastIntakeLocalDateFromList(
+          List<_i10.MedicationIntake>? intakes) =>
       (super.noSuchMethod(
         Invocation.method(
           #getLastIntakeLocalDateFromList,
           [intakes],
         ),
         returnValueForMissingStub: null,
-      ) as _i11.Date?);
+      ) as _i12.Date?);
 
   @override
-  _i11.Date? getLastIntakeLocalDateForSchedule(int? scheduleId) =>
+  _i12.Date? getLastIntakeLocalDateForSchedule(int? scheduleId) =>
       (super.noSuchMethod(
         Invocation.method(
           #getLastIntakeLocalDateForSchedule,
           [scheduleId],
         ),
         returnValueForMissingStub: null,
-      ) as _i11.Date?);
+      ) as _i12.Date?);
 
   @override
-  List<_i9.MedicationIntake> getIntakesForScheduleTakenOn(
+  List<_i10.MedicationIntake> getIntakesForScheduleTakenOn(
     int? scheduleId,
-    _i11.Date? date,
+    _i12.Date? date,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -298,14 +309,14 @@ class MockMedicationIntakeProvider extends _i1.Mock
             date,
           ],
         ),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  List<_i9.MedicationIntake> getIntakesForSchedulePlannedOn(
+  List<_i10.MedicationIntake> getIntakesForSchedulePlannedOn(
     int? scheduleId,
-    _i11.Date? date,
+    _i12.Date? date,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -315,22 +326,22 @@ class MockMedicationIntakeProvider extends _i1.Mock
             date,
           ],
         ),
-        returnValue: <_i9.MedicationIntake>[],
-        returnValueForMissingStub: <_i9.MedicationIntake>[],
-      ) as List<_i9.MedicationIntake>);
+        returnValue: <_i10.MedicationIntake>[],
+        returnValueForMissingStub: <_i10.MedicationIntake>[],
+      ) as List<_i10.MedicationIntake>);
 
   @override
-  _i9.MedicationIntake? getLastTakenIntakeForSchedule(int? scheduleId) =>
+  _i10.MedicationIntake? getLastTakenIntakeForSchedule(int? scheduleId) =>
       (super.noSuchMethod(
         Invocation.method(
           #getLastTakenIntakeForSchedule,
           [scheduleId],
         ),
         returnValueForMissingStub: null,
-      ) as _i9.MedicationIntake?);
+      ) as _i10.MedicationIntake?);
 
   @override
-  void addListener(_i12.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i13.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -339,7 +350,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
       );
 
   @override
-  void removeListener(_i12.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i13.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
@@ -370,7 +381,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockSupplyItemProvider extends _i1.Mock
-    implements _i13.SupplyItemProvider {
+    implements _i14.SupplyItemProvider {
   @override
   _i2.Repository<_i4.SupplyItem> get repository => (super.noSuchMethod(
         Invocation.getter(#repository),
@@ -399,26 +410,26 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i4.SupplyItem>);
 
   @override
-  List<_i14.MedicationSupplyItem> get medicationItems => (super.noSuchMethod(
+  List<_i15.MedicationSupplyItem> get medicationItems => (super.noSuchMethod(
         Invocation.getter(#medicationItems),
-        returnValue: <_i14.MedicationSupplyItem>[],
-        returnValueForMissingStub: <_i14.MedicationSupplyItem>[],
-      ) as List<_i14.MedicationSupplyItem>);
+        returnValue: <_i15.MedicationSupplyItem>[],
+        returnValueForMissingStub: <_i15.MedicationSupplyItem>[],
+      ) as List<_i15.MedicationSupplyItem>);
 
   @override
-  List<_i15.ConsumableSupplyItem> get consumableItems => (super.noSuchMethod(
+  List<_i16.ConsumableSupplyItem> get consumableItems => (super.noSuchMethod(
         Invocation.getter(#consumableItems),
-        returnValue: <_i15.ConsumableSupplyItem>[],
-        returnValueForMissingStub: <_i15.ConsumableSupplyItem>[],
-      ) as List<_i15.ConsumableSupplyItem>);
+        returnValue: <_i16.ConsumableSupplyItem>[],
+        returnValueForMissingStub: <_i16.ConsumableSupplyItem>[],
+      ) as List<_i16.ConsumableSupplyItem>);
 
   @override
-  List<_i14.MedicationSupplyItem> get medicationItemsOrderedByRatio =>
+  List<_i15.MedicationSupplyItem> get medicationItemsOrderedByRatio =>
       (super.noSuchMethod(
         Invocation.getter(#medicationItemsOrderedByRatio),
-        returnValue: <_i14.MedicationSupplyItem>[],
-        returnValueForMissingStub: <_i14.MedicationSupplyItem>[],
-      ) as List<_i14.MedicationSupplyItem>);
+        returnValue: <_i15.MedicationSupplyItem>[],
+        returnValueForMissingStub: <_i15.MedicationSupplyItem>[],
+      ) as List<_i15.MedicationSupplyItem>);
 
   @override
   List<_i4.SupplyItem> get allItemsOrderedByName => (super.noSuchMethod(
@@ -442,46 +453,39 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i4.SupplyItem>);
 
   @override
-  List<_i16.Vial> get powders => (super.noSuchMethod(
+  List<_i17.Vial> get powders => (super.noSuchMethod(
         Invocation.getter(#powders),
-        returnValue: <_i16.Vial>[],
-        returnValueForMissingStub: <_i16.Vial>[],
-      ) as List<_i16.Vial>);
+        returnValue: <_i17.Vial>[],
+        returnValueForMissingStub: <_i17.Vial>[],
+      ) as List<_i17.Vial>);
 
   @override
-  List<(_i16.MixingLiquid, _i17.Rational)> get bottles => (super.noSuchMethod(
+  List<(_i17.MixingLiquid, _i18.Rational)> get bottles => (super.noSuchMethod(
         Invocation.getter(#bottles),
-        returnValue: <(_i16.MixingLiquid, _i17.Rational)>[],
-        returnValueForMissingStub: <(_i16.MixingLiquid, _i17.Rational)>[],
-      ) as List<(_i16.MixingLiquid, _i17.Rational)>);
+        returnValue: <(_i17.MixingLiquid, _i18.Rational)>[],
+        returnValueForMissingStub: <(_i17.MixingLiquid, _i18.Rational)>[],
+      ) as List<(_i17.MixingLiquid, _i18.Rational)>);
 
   @override
-  List<_i18.SupplyBatch> get batches => (super.noSuchMethod(
+  List<_i19.SupplyBatch> get batches => (super.noSuchMethod(
         Invocation.getter(#batches),
-        returnValue: <_i18.SupplyBatch>[],
-        returnValueForMissingStub: <_i18.SupplyBatch>[],
-      ) as List<_i18.SupplyBatch>);
+        returnValue: <_i19.SupplyBatch>[],
+        returnValueForMissingStub: <_i19.SupplyBatch>[],
+      ) as List<_i19.SupplyBatch>);
 
   @override
-  List<_i19.Stocked> get stock => (super.noSuchMethod(
+  List<_i20.Stocked> get stock => (super.noSuchMethod(
         Invocation.getter(#stock),
-        returnValue: <_i19.Stocked>[],
-        returnValueForMissingStub: <_i19.Stocked>[],
-      ) as List<_i19.Stocked>);
+        returnValue: <_i20.Stocked>[],
+        returnValueForMissingStub: <_i20.Stocked>[],
+      ) as List<_i20.Stocked>);
 
   @override
-  List<_i19.StockedBottle> get bottlesToMixWith => (super.noSuchMethod(
+  List<_i20.StockedBottle> get bottlesToMixWith => (super.noSuchMethod(
         Invocation.getter(#bottlesToMixWith),
-        returnValue: <_i19.StockedBottle>[],
-        returnValueForMissingStub: <_i19.StockedBottle>[],
-      ) as List<_i19.StockedBottle>);
-
-  @override
-  List<_i20.DoseHistory> get othersHistories => (super.noSuchMethod(
-        Invocation.getter(#othersHistories),
-        returnValue: <_i20.DoseHistory>[],
-        returnValueForMissingStub: <_i20.DoseHistory>[],
-      ) as List<_i20.DoseHistory>);
+        returnValue: <_i20.StockedBottle>[],
+        returnValueForMissingStub: <_i20.StockedBottle>[],
+      ) as List<_i20.StockedBottle>);
 
   @override
   Map<int, int> get dosesToAnswer => (super.noSuchMethod(
@@ -508,17 +512,17 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i4.SupplyItem>);
 
   @override
-  List<_i19.Stocked> membersOf(int? batchId) => (super.noSuchMethod(
+  List<_i20.Stocked> membersOf(int? batchId) => (super.noSuchMethod(
         Invocation.method(
           #membersOf,
           [batchId],
         ),
-        returnValue: <_i19.Stocked>[],
-        returnValueForMissingStub: <_i19.Stocked>[],
-      ) as List<_i19.Stocked>);
+        returnValue: <_i20.Stocked>[],
+        returnValueForMissingStub: <_i20.Stocked>[],
+      ) as List<_i20.Stocked>);
 
   @override
-  _i19.Stocked? partOf(
+  _i20.Stocked? partOf(
     _i21.FileHolder? holder,
     int? id,
   ) =>
@@ -531,7 +535,7 @@ class MockSupplyItemProvider extends _i1.Mock
           ],
         ),
         returnValueForMissingStub: null,
-      ) as _i19.Stocked?);
+      ) as _i20.Stocked?);
 
   @override
   List<_i21.StoredFile> filesOf(
@@ -569,7 +573,7 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as _i23.VialHistory?);
 
   @override
-  _i3.VialContents contentsOf(_i14.MedicationSupplyItem? item) =>
+  _i3.VialContents contentsOf(_i15.MedicationSupplyItem? item) =>
       (super.noSuchMethod(
         Invocation.method(
           #contentsOf,
@@ -593,7 +597,7 @@ class MockSupplyItemProvider extends _i1.Mock
 
   @override
   _i3.VialContents contentsAt(
-    _i14.MedicationSupplyItem? item,
+    _i15.MedicationSupplyItem? item,
     DateTime? time, {
     int? withoutIntake,
   }) =>
@@ -631,52 +635,52 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as _i3.VialContents);
 
   @override
-  List<(_i14.MedicationSupplyItem, _i23.VialStep)> vialsOfDose(int? intakeId) =>
+  List<(_i15.MedicationSupplyItem, _i23.VialStep)> vialsOfDose(int? intakeId) =>
       (super.noSuchMethod(
         Invocation.method(
           #vialsOfDose,
           [intakeId],
         ),
-        returnValue: <(_i14.MedicationSupplyItem, _i23.VialStep)>[],
+        returnValue: <(_i15.MedicationSupplyItem, _i23.VialStep)>[],
         returnValueForMissingStub: <(
-          _i14.MedicationSupplyItem,
+          _i15.MedicationSupplyItem,
           _i23.VialStep
         )>[],
-      ) as List<(_i14.MedicationSupplyItem, _i23.VialStep)>);
+      ) as List<(_i15.MedicationSupplyItem, _i23.VialStep)>);
 
   @override
-  List<_i16.IntakeSupply> deletedVialsOfDose(int? intakeId) =>
+  List<_i17.IntakeSupply> deletedVialsOfDose(int? intakeId) =>
       (super.noSuchMethod(
         Invocation.method(
           #deletedVialsOfDose,
           [intakeId],
         ),
-        returnValue: <_i16.IntakeSupply>[],
-        returnValueForMissingStub: <_i16.IntakeSupply>[],
-      ) as List<_i16.IntakeSupply>);
+        returnValue: <_i17.IntakeSupply>[],
+        returnValueForMissingStub: <_i17.IntakeSupply>[],
+      ) as List<_i17.IntakeSupply>);
 
   @override
-  _i16.Measure? measureOfDeletedVial(int? intakeId) => (super.noSuchMethod(
+  _i17.Measure? measureOfDeletedVial(int? intakeId) => (super.noSuchMethod(
         Invocation.method(
           #measureOfDeletedVial,
           [intakeId],
         ),
         returnValueForMissingStub: null,
-      ) as _i16.Measure?);
+      ) as _i17.Measure?);
 
   @override
-  _i16.VialStage stageOf(_i14.MedicationSupplyItem? item) =>
+  _i17.VialStage stageOf(_i15.MedicationSupplyItem? item) =>
       (super.noSuchMethod(
         Invocation.method(
           #stageOf,
           [item],
         ),
-        returnValue: _i16.VialStage.powder,
-        returnValueForMissingStub: _i16.VialStage.powder,
-      ) as _i16.VialStage);
+        returnValue: _i17.VialStage.powder,
+        returnValueForMissingStub: _i17.VialStage.powder,
+      ) as _i17.VialStage);
 
   @override
-  bool isSetAside(_i14.MedicationSupplyItem? item) => (super.noSuchMethod(
+  bool isSetAside(_i15.MedicationSupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #isSetAside,
           [item],
@@ -686,7 +690,7 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as bool);
 
   @override
-  bool isUsedUp(_i14.MedicationSupplyItem? item) => (super.noSuchMethod(
+  bool isUsedUp(_i15.MedicationSupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #isUsedUp,
           [item],
@@ -696,29 +700,29 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as bool);
 
   @override
-  _i10.Future<void> fetchItems() => (super.noSuchMethod(
+  _i11.Future<void> fetchItems() => (super.noSuchMethod(
         Invocation.method(
           #fetchItems,
           [],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<_i3.VialProblem?> changeVials(
-          _i10.Future<_i3.VialProblem?> Function(_i24.VialStore)? change) =>
+  _i11.Future<_i3.VialProblem?> changeVials(
+          _i11.Future<_i3.VialProblem?> Function(_i24.VialStore)? change) =>
       (super.noSuchMethod(
         Invocation.method(
           #changeVials,
           [change],
         ),
-        returnValue: _i10.Future<_i3.VialProblem?>.value(),
-        returnValueForMissingStub: _i10.Future<_i3.VialProblem?>.value(),
-      ) as _i10.Future<_i3.VialProblem?>);
+        returnValue: _i11.Future<_i3.VialProblem?>.value(),
+        returnValueForMissingStub: _i11.Future<_i3.VialProblem?>.value(),
+      ) as _i11.Future<_i3.VialProblem?>);
 
   @override
-  _i10.Future<_i21.StoredFile?> addFile(
+  _i11.Future<_i21.StoredFile?> addFile(
     _i21.FileHolder? holder,
     int? id, {
     required String? path,
@@ -736,22 +740,22 @@ class MockSupplyItemProvider extends _i1.Mock
             #name: name,
           },
         ),
-        returnValue: _i10.Future<_i21.StoredFile?>.value(),
-        returnValueForMissingStub: _i10.Future<_i21.StoredFile?>.value(),
-      ) as _i10.Future<_i21.StoredFile?>);
+        returnValue: _i11.Future<_i21.StoredFile?>.value(),
+        returnValueForMissingStub: _i11.Future<_i21.StoredFile?>.value(),
+      ) as _i11.Future<_i21.StoredFile?>);
 
   @override
-  _i10.Future<void> deleteFile(_i21.StoredFile? file) => (super.noSuchMethod(
+  _i11.Future<void> deleteFile(_i21.StoredFile? file) => (super.noSuchMethod(
         Invocation.method(
           #deleteFile,
           [file],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i14.MedicationSupplyItem? getMostUsedItemForMedication(
+  _i15.MedicationSupplyItem? getMostUsedItemForMedication(
     _i25.Molecule? molecule,
     _i26.AdministrationRoute? administrationRoute,
     _i27.Ester? ester,
@@ -766,10 +770,10 @@ class MockSupplyItemProvider extends _i1.Mock
           ],
         ),
         returnValueForMissingStub: null,
-      ) as _i14.MedicationSupplyItem?);
+      ) as _i15.MedicationSupplyItem?);
 
   @override
-  List<_i14.MedicationSupplyItem> getItemsForMedication(
+  List<_i15.MedicationSupplyItem> getItemsForMedication(
     _i25.Molecule? molecule,
     _i26.AdministrationRoute? administrationRoute,
     _i27.Ester? ester,
@@ -783,12 +787,12 @@ class MockSupplyItemProvider extends _i1.Mock
             ester,
           ],
         ),
-        returnValue: <_i14.MedicationSupplyItem>[],
-        returnValueForMissingStub: <_i14.MedicationSupplyItem>[],
-      ) as List<_i14.MedicationSupplyItem>);
+        returnValue: <_i15.MedicationSupplyItem>[],
+        returnValueForMissingStub: <_i15.MedicationSupplyItem>[],
+      ) as List<_i15.MedicationSupplyItem>);
 
   @override
-  List<_i14.MedicationSupplyItem> getItemsInOtherUnit(
+  List<_i15.MedicationSupplyItem> getItemsInOtherUnit(
     _i25.Molecule? molecule,
     _i26.AdministrationRoute? administrationRoute,
     _i27.Ester? ester,
@@ -802,28 +806,28 @@ class MockSupplyItemProvider extends _i1.Mock
             ester,
           ],
         ),
-        returnValue: <_i14.MedicationSupplyItem>[],
-        returnValueForMissingStub: <_i14.MedicationSupplyItem>[],
-      ) as List<_i14.MedicationSupplyItem>);
+        returnValue: <_i15.MedicationSupplyItem>[],
+        returnValueForMissingStub: <_i15.MedicationSupplyItem>[],
+      ) as List<_i15.MedicationSupplyItem>);
 
   @override
-  _i10.Future<void> deleteItem(_i4.SupplyItem? item) => (super.noSuchMethod(
+  _i11.Future<void> deleteItem(_i4.SupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #deleteItem,
           [item],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<_i4.SupplyItem> add(_i4.SupplyItem? supplyItem) =>
+  _i11.Future<_i4.SupplyItem> add(_i4.SupplyItem? supplyItem) =>
       (super.noSuchMethod(
         Invocation.method(
           #add,
           [supplyItem],
         ),
-        returnValue: _i10.Future<_i4.SupplyItem>.value(_FakeSupplyItem_2(
+        returnValue: _i11.Future<_i4.SupplyItem>.value(_FakeSupplyItem_2(
           this,
           Invocation.method(
             #add,
@@ -831,27 +835,27 @@ class MockSupplyItemProvider extends _i1.Mock
           ),
         )),
         returnValueForMissingStub:
-            _i10.Future<_i4.SupplyItem>.value(_FakeSupplyItem_2(
+            _i11.Future<_i4.SupplyItem>.value(_FakeSupplyItem_2(
           this,
           Invocation.method(
             #add,
             [supplyItem],
           ),
         )),
-      ) as _i10.Future<_i4.SupplyItem>);
+      ) as _i11.Future<_i4.SupplyItem>);
 
   @override
-  _i10.Future<void> updateItem(_i4.SupplyItem? item) => (super.noSuchMethod(
+  _i11.Future<void> updateItem(_i4.SupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #updateItem,
           [item],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  void addListener(_i12.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i13.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -860,7 +864,7 @@ class MockSupplyItemProvider extends _i1.Mock
       );
 
   @override
-  void removeListener(_i12.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i13.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
@@ -891,7 +895,14 @@ class MockSupplyItemProvider extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockPreferencesService extends _i1.Mock
-    implements _i28.PreferencesService {
+    implements _i8.PreferencesService {
+  @override
+  int get person => (super.noSuchMethod(
+        Invocation.getter(#person),
+        returnValue: 0,
+        returnValueForMissingStub: 0,
+      ) as int);
+
   @override
   Map<String, Object> get deviceSettings => (super.noSuchMethod(
         Invocation.getter(#deviceSettings),
@@ -934,18 +945,18 @@ class MockPreferencesService extends _i1.Mock
       ) as bool);
 
   @override
-  _i29.EstradiolUnit get estradiolUnit => (super.noSuchMethod(
+  _i28.EstradiolUnit get estradiolUnit => (super.noSuchMethod(
         Invocation.getter(#estradiolUnit),
-        returnValue: _i29.EstradiolUnit.pg_mL,
-        returnValueForMissingStub: _i29.EstradiolUnit.pg_mL,
-      ) as _i29.EstradiolUnit);
+        returnValue: _i28.EstradiolUnit.pg_mL,
+        returnValueForMissingStub: _i28.EstradiolUnit.pg_mL,
+      ) as _i28.EstradiolUnit);
 
   @override
-  _i29.TestosteroneUnit get testosteroneUnit => (super.noSuchMethod(
+  _i28.TestosteroneUnit get testosteroneUnit => (super.noSuchMethod(
         Invocation.getter(#testosteroneUnit),
-        returnValue: _i29.TestosteroneUnit.ng_dL,
-        returnValueForMissingStub: _i29.TestosteroneUnit.ng_dL,
-      ) as _i29.TestosteroneUnit);
+        returnValue: _i28.TestosteroneUnit.ng_dL,
+        returnValueForMissingStub: _i28.TestosteroneUnit.ng_dL,
+      ) as _i28.TestosteroneUnit);
 
   @override
   List<_i25.Molecule> get customMolecules => (super.noSuchMethod(
@@ -962,25 +973,25 @@ class MockPreferencesService extends _i1.Mock
       ) as List<_i25.Molecule>);
 
   @override
-  List<_i30.Compound> get allCompounds => (super.noSuchMethod(
+  List<_i29.Compound> get allCompounds => (super.noSuchMethod(
         Invocation.getter(#allCompounds),
-        returnValue: <_i30.Compound>[],
-        returnValueForMissingStub: <_i30.Compound>[],
-      ) as List<_i30.Compound>);
+        returnValue: <_i29.Compound>[],
+        returnValueForMissingStub: <_i29.Compound>[],
+      ) as List<_i29.Compound>);
 
   @override
-  List<_i30.Compound> get ownCompounds => (super.noSuchMethod(
+  List<_i29.Compound> get ownCompounds => (super.noSuchMethod(
         Invocation.getter(#ownCompounds),
-        returnValue: <_i30.Compound>[],
-        returnValueForMissingStub: <_i30.Compound>[],
-      ) as List<_i30.Compound>);
+        returnValue: <_i29.Compound>[],
+        returnValueForMissingStub: <_i29.Compound>[],
+      ) as List<_i29.Compound>);
 
   @override
-  List<_i31.Placement> get placementsList => (super.noSuchMethod(
+  List<_i30.Placement> get placementsList => (super.noSuchMethod(
         Invocation.getter(#placementsList),
-        returnValue: <_i31.Placement>[],
-        returnValueForMissingStub: <_i31.Placement>[],
-      ) as List<_i31.Placement>);
+        returnValue: <_i30.Placement>[],
+        returnValueForMissingStub: <_i30.Placement>[],
+      ) as List<_i30.Placement>);
 
   @override
   bool get hasOwnPlacements => (super.noSuchMethod(
@@ -1045,25 +1056,25 @@ class MockPreferencesService extends _i1.Mock
       ) as _i6.TimeOfDay);
 
   @override
-  _i32.WeightUnit get weightUnit => (super.noSuchMethod(
+  _i31.WeightUnit get weightUnit => (super.noSuchMethod(
         Invocation.getter(#weightUnit),
-        returnValue: _i32.WeightUnit.kg,
-        returnValueForMissingStub: _i32.WeightUnit.kg,
-      ) as _i32.WeightUnit);
+        returnValue: _i31.WeightUnit.kg,
+        returnValueForMissingStub: _i31.WeightUnit.kg,
+      ) as _i31.WeightUnit);
 
   @override
-  _i32.LengthUnit get lengthUnit => (super.noSuchMethod(
+  _i31.LengthUnit get lengthUnit => (super.noSuchMethod(
         Invocation.getter(#lengthUnit),
-        returnValue: _i32.LengthUnit.cm,
-        returnValueForMissingStub: _i32.LengthUnit.cm,
-      ) as _i32.LengthUnit);
+        returnValue: _i31.LengthUnit.cm,
+        returnValueForMissingStub: _i31.LengthUnit.cm,
+      ) as _i31.LengthUnit);
 
   @override
-  _i32.NavyFormulaChoice get navyFormula => (super.noSuchMethod(
+  _i31.NavyFormulaChoice get navyFormula => (super.noSuchMethod(
         Invocation.getter(#navyFormula),
-        returnValue: _i32.NavyFormulaChoice.both,
-        returnValueForMissingStub: _i32.NavyFormulaChoice.both,
-      ) as _i32.NavyFormulaChoice);
+        returnValue: _i31.NavyFormulaChoice.both,
+        returnValueForMissingStub: _i31.NavyFormulaChoice.both,
+      ) as _i31.NavyFormulaChoice);
 
   @override
   bool get photosInBackups => (super.noSuchMethod(
@@ -1114,42 +1125,94 @@ class MockPreferencesService extends _i1.Mock
       ) as bool);
 
   @override
-  void selectPerson(int? person) => super.noSuchMethod(
+  _i8.PreferencesService of(int? person) => (super.noSuchMethod(
         Invocation.method(
-          #selectPerson,
+          #of,
           [person],
+        ),
+        returnValue: _FakePreferencesService_6(
+          this,
+          Invocation.method(
+            #of,
+            [person],
+          ),
+        ),
+        returnValueForMissingStub: _FakePreferencesService_6(
+          this,
+          Invocation.method(
+            #of,
+            [person],
+          ),
+        ),
+      ) as _i8.PreferencesService);
+
+  @override
+  T inOwnDay<T>(T Function()? body) => (super.noSuchMethod(
+        Invocation.method(
+          #inOwnDay,
+          [body],
+        ),
+        returnValue: _i32.dummyValue<T>(
+          this,
+          Invocation.method(
+            #inOwnDay,
+            [body],
+          ),
+        ),
+        returnValueForMissingStub: _i32.dummyValue<T>(
+          this,
+          Invocation.method(
+            #inOwnDay,
+            [body],
+          ),
+        ),
+      ) as T);
+
+  @override
+  void applyDayStart() => super.noSuchMethod(
+        Invocation.method(
+          #applyDayStart,
+          [],
         ),
         returnValueForMissingStub: null,
       );
 
   @override
-  _i10.Future<void> reload({int? person = 0}) => (super.noSuchMethod(
+  void dispose() => super.noSuchMethod(
+        Invocation.method(
+          #dispose,
+          [],
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
+  _i11.Future<void> reload() => (super.noSuchMethod(
         Invocation.method(
           #reload,
           [],
-          {#person: person},
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setDeviceSettings(Map<String, Object?>? settings) =>
+  _i11.Future<void> setDeviceSettings(Map<String, Object?>? settings) =>
       (super.noSuchMethod(
         Invocation.method(
           #setDeviceSettings,
           [settings],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
   void batchSaveImported(
     _i33.Batch? batch, {
-    required Iterable<_i31.Placement>? placements,
+    required Iterable<_i30.Placement>? placements,
     required Iterable<_i25.Molecule>? molecules,
-    _i11.Date? hrtStart,
+    _i12.Date? hrtStart,
     bool? updateHrtStart = false,
     _i6.TimeOfDay? dayStart,
   }) =>
@@ -1169,133 +1232,133 @@ class MockPreferencesService extends _i1.Mock
       );
 
   @override
-  _i10.Future<void> setCustomThemeEnabled(bool? isEnabled) =>
+  _i11.Future<void> setCustomThemeEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setCustomThemeEnabled,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setCustomTheme(_i5.CustomThemeSettings? value) =>
+  _i11.Future<void> setCustomTheme(_i5.CustomThemeSettings? value) =>
       (super.noSuchMethod(
         Invocation.method(
           #setCustomTheme,
           [value],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setAutoCheckUpdatesEnabled(bool? isEnabled) =>
+  _i11.Future<void> setAutoCheckUpdatesEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setAutoCheckUpdatesEnabled,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setNotificationsEnabled(bool? isEnabled) =>
+  _i11.Future<void> setNotificationsEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setNotificationsEnabled,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setSavedLanguageTag(String? code) => (super.noSuchMethod(
+  _i11.Future<void> setSavedLanguageTag(String? code) => (super.noSuchMethod(
         Invocation.method(
           #setSavedLanguageTag,
           [code],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setEstradiolUnit(_i29.EstradiolUnit? unit) =>
+  _i11.Future<void> setEstradiolUnit(_i28.EstradiolUnit? unit) =>
       (super.noSuchMethod(
         Invocation.method(
           #setEstradiolUnit,
           [unit],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setTestosteroneUnit(_i29.TestosteroneUnit? unit) =>
+  _i11.Future<void> setTestosteroneUnit(_i28.TestosteroneUnit? unit) =>
       (super.noSuchMethod(
         Invocation.method(
           #setTestosteroneUnit,
           [unit],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i30.Compound? compoundFor(_i25.Molecule? molecule) => (super.noSuchMethod(
+  _i29.Compound? compoundFor(_i25.Molecule? molecule) => (super.noSuchMethod(
         Invocation.method(
           #compoundFor,
           [molecule],
         ),
         returnValueForMissingStub: null,
-      ) as _i30.Compound?);
+      ) as _i29.Compound?);
 
   @override
-  _i30.Compound? compoundByKey(String? key) => (super.noSuchMethod(
+  _i29.Compound? compoundByKey(String? key) => (super.noSuchMethod(
         Invocation.method(
           #compoundByKey,
           [key],
         ),
         returnValueForMissingStub: null,
-      ) as _i30.Compound?);
+      ) as _i29.Compound?);
 
   @override
-  _i30.Compound? compoundByName(String? name) => (super.noSuchMethod(
+  _i29.Compound? compoundByName(String? name) => (super.noSuchMethod(
         Invocation.method(
           #compoundByName,
           [name],
         ),
         returnValueForMissingStub: null,
-      ) as _i30.Compound?);
+      ) as _i29.Compound?);
 
   @override
-  _i10.Future<bool> isCompoundInUse(String? key) => (super.noSuchMethod(
+  _i11.Future<bool> isCompoundInUse(String? key) => (super.noSuchMethod(
         Invocation.method(
           #isCompoundInUse,
           [key],
         ),
-        returnValue: _i10.Future<bool>.value(false),
-        returnValueForMissingStub: _i10.Future<bool>.value(false),
-      ) as _i10.Future<bool>);
+        returnValue: _i11.Future<bool>.value(false),
+        returnValueForMissingStub: _i11.Future<bool>.value(false),
+      ) as _i11.Future<bool>);
 
   @override
-  _i10.Future<void> saveCompound(_i30.Compound? compound) =>
+  _i11.Future<void> saveCompound(_i29.Compound? compound) =>
       (super.noSuchMethod(
         Invocation.method(
           #saveCompound,
           [compound],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setCompoundDisplayUnit(
+  _i11.Future<void> setCompoundDisplayUnit(
     _i25.Molecule? molecule,
-    _i30.DoseUnit? unit,
+    _i29.DoseUnit? unit,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1305,12 +1368,12 @@ class MockPreferencesService extends _i1.Mock
             unit,
           ],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setHalfLife(
+  _i11.Future<void> setHalfLife(
     _i25.Molecule? molecule,
     _i34.Decimal? hours,
   ) =>
@@ -1322,46 +1385,46 @@ class MockPreferencesService extends _i1.Mock
             hours,
           ],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> addCustomMolecule(_i25.Molecule? molecule) =>
+  _i11.Future<void> addCustomMolecule(_i25.Molecule? molecule) =>
       (super.noSuchMethod(
         Invocation.method(
           #addCustomMolecule,
           [molecule],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> removeCustomMolecule(String? name) => (super.noSuchMethod(
+  _i11.Future<void> removeCustomMolecule(String? name) => (super.noSuchMethod(
         Invocation.method(
           #removeCustomMolecule,
           [name],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setPlacementsList(List<_i31.Placement>? placements) =>
+  _i11.Future<void> setPlacementsList(List<_i30.Placement>? placements) =>
       (super.noSuchMethod(
         Invocation.method(
           #setPlacementsList,
           [placements],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
   void batchSetPlacementsList(
     _i33.Batch? batch,
-    List<_i31.Placement>? placements,
+    List<_i30.Placement>? placements,
   ) =>
       super.noSuchMethod(
         Invocation.method(
@@ -1375,132 +1438,132 @@ class MockPreferencesService extends _i1.Mock
       );
 
   @override
-  _i10.Future<void> addPlacements(Iterable<_i31.Placement>? placements) =>
+  _i11.Future<void> addPlacements(Iterable<_i30.Placement>? placements) =>
       (super.noSuchMethod(
         Invocation.method(
           #addPlacements,
           [placements],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setScheduleOrder(List<int>? order) => (super.noSuchMethod(
+  _i11.Future<void> setScheduleOrder(List<int>? order) => (super.noSuchMethod(
         Invocation.method(
           #setScheduleOrder,
           [order],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setPlacementSuggestionPerSchedule(bool? isEnabled) =>
+  _i11.Future<void> setPlacementSuggestionPerSchedule(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setPlacementSuggestionPerSchedule,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setHrtCounterEnabled(bool? isEnabled) =>
+  _i11.Future<void> setHrtCounterEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setHrtCounterEnabled,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setHrtStartDate(_i11.Date? date) => (super.noSuchMethod(
+  _i11.Future<void> setHrtStartDate(_i12.Date? date) => (super.noSuchMethod(
         Invocation.method(
           #setHrtStartDate,
           [date],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setCalibrationEnabled(bool? isEnabled) =>
+  _i11.Future<void> setCalibrationEnabled(bool? isEnabled) =>
       (super.noSuchMethod(
         Invocation.method(
           #setCalibrationEnabled,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setSlimeModeEnabled(bool? isEnabled) => (super.noSuchMethod(
+  _i11.Future<void> setSlimeModeEnabled(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setSlimeModeEnabled,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setLogicalDayStart(_i6.TimeOfDay? time) =>
+  _i11.Future<void> setLogicalDayStart(_i6.TimeOfDay? time) =>
       (super.noSuchMethod(
         Invocation.method(
           #setLogicalDayStart,
           [time],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setWeekStart(int? weekday) => (super.noSuchMethod(
+  _i11.Future<void> setWeekStart(int? weekday) => (super.noSuchMethod(
         Invocation.method(
           #setWeekStart,
           [weekday],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setWeightUnit(_i32.WeightUnit? unit) => (super.noSuchMethod(
+  _i11.Future<void> setWeightUnit(_i31.WeightUnit? unit) => (super.noSuchMethod(
         Invocation.method(
           #setWeightUnit,
           [unit],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setLengthUnit(_i32.LengthUnit? unit) => (super.noSuchMethod(
+  _i11.Future<void> setLengthUnit(_i31.LengthUnit? unit) => (super.noSuchMethod(
         Invocation.method(
           #setLengthUnit,
           [unit],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setHeightCm(double? cm) => (super.noSuchMethod(
+  _i11.Future<void> setHeightCm(double? cm) => (super.noSuchMethod(
         Invocation.method(
           #setHeightCm,
           [cm],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setGoalWeightKg(
+  _i11.Future<void> setGoalWeightKg(
     double? kg, {
     double? startKg,
   }) =>
@@ -1510,106 +1573,106 @@ class MockPreferencesService extends _i1.Mock
           [kg],
           {#startKg: startKg},
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setNavyFormula(_i32.NavyFormulaChoice? choice) =>
+  _i11.Future<void> setNavyFormula(_i31.NavyFormulaChoice? choice) =>
       (super.noSuchMethod(
         Invocation.method(
           #setNavyFormula,
           [choice],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setPhotosInBackups(bool? isOn) => (super.noSuchMethod(
+  _i11.Future<void> setPhotosInBackups(bool? isOn) => (super.noSuchMethod(
         Invocation.method(
           #setPhotosInBackups,
           [isOn],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setAllowsPhotoScreenshots(bool? isOn) =>
+  _i11.Future<void> setAllowsPhotoScreenshots(bool? isOn) =>
       (super.noSuchMethod(
         Invocation.method(
           #setAllowsPhotoScreenshots,
           [isOn],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setStockLimits(_i7.StockLimits? limits) =>
+  _i11.Future<void> setStockLimits(_i7.StockLimits? limits) =>
       (super.noSuchMethod(
         Invocation.method(
           #setStockLimits,
           [limits],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setForecastPlan(_i35.ForecastPlan? plan) =>
+  _i11.Future<void> setForecastPlan(_i35.ForecastPlan? plan) =>
       (super.noSuchMethod(
         Invocation.method(
           #setForecastPlan,
           [plan],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setOverviewRows(List<String>? rows) => (super.noSuchMethod(
+  _i11.Future<void> setOverviewRows(List<String>? rows) => (super.noSuchMethod(
         Invocation.method(
           #setOverviewRows,
           [rows],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setShadedCompound(String? compound) => (super.noSuchMethod(
+  _i11.Future<void> setShadedCompound(String? compound) => (super.noSuchMethod(
         Invocation.method(
           #setShadedCompound,
           [compound],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
+  _i11.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setAsksForSymptoms,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  _i10.Future<void> setShowsNightSky(bool? isEnabled) => (super.noSuchMethod(
+  _i11.Future<void> setShowsNightSky(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setShowsNightSky,
           [isEnabled],
         ),
-        returnValue: _i10.Future<void>.value(),
-        returnValueForMissingStub: _i10.Future<void>.value(),
-      ) as _i10.Future<void>);
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
 
   @override
-  void addListener(_i12.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i13.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -1618,19 +1681,10 @@ class MockPreferencesService extends _i1.Mock
       );
 
   @override
-  void removeListener(_i12.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i13.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
-        ),
-        returnValueForMissingStub: null,
-      );
-
-  @override
-  void dispose() => super.noSuchMethod(
-        Invocation.method(
-          #dispose,
-          [],
         ),
         returnValueForMissingStub: null,
       );

@@ -19,6 +19,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../diary.dart';
 import '../../fixtures.dart';
 
 /// @agent gemini-4-neon

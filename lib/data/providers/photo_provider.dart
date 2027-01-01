@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/photo.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/services/db/owners.dart';
@@ -17,12 +18,13 @@ class PhotoProvider extends ChangeNotifier {
   Map<int, File> _files = {};
   bool _isLoading = true;
 
-  PhotoProvider({Database? db})
+  PhotoProvider({Database? db, int person = yourself})
       : _repository = Repository(
           db: db,
           tableName: 'nikki_photos',
           toMap: (it) => it.toMap(),
           fromMap: Photo.fromMap,
+          person: person,
         ) {
     fetchPhotos();
   }
@@ -81,7 +83,10 @@ class PhotoProvider extends ChangeNotifier {
 
   Future<void> deleteAll() async {
     final db = await _repository.database;
-    await db.delete('nikki_photos', where: visibleRows('nikki_photos'));
+    await db.delete(
+      'nikki_photos',
+      where: visibleRows('nikki_photos', person: _repository.person),
+    );
     await _forgetFiles();
   }
 

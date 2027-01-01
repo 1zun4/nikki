@@ -12,6 +12,7 @@ import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/lab_marker.dart';
 import 'package:mona/data/model/lab_result.dart';
 import 'package:mona/data/model/level_entry.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/file_store.dart';
@@ -27,8 +28,10 @@ class BloodTestProvider extends ChangeNotifier {
 
   final Repository<BloodTest> repository;
 
-  BloodTestProvider({Repository<BloodTest>? repository})
-      : repository = repository ?? _bloodTestRepository {
+  BloodTestProvider({
+    Repository<BloodTest>? repository,
+    int person = yourself,
+  }) : repository = repository ?? _repositoryOf(person) {
     _init();
   }
 
@@ -136,11 +139,13 @@ class BloodTestProvider extends ChangeNotifier {
     }
   }
 
-  static final _bloodTestRepository = Repository<BloodTest>(
-    tableName: 'blood_tests',
-    toMap: (BloodTest bloodtest) => bloodtest.toMap(),
-    fromMap: (map) => BloodTestMapper.fromMap(Map<String, dynamic>.from(map)),
-  );
+  static Repository<BloodTest> _repositoryOf(int person) => Repository(
+        tableName: 'blood_tests',
+        toMap: (BloodTest bloodtest) => bloodtest.toMap(),
+        fromMap: (map) =>
+            BloodTestMapper.fromMap(Map<String, dynamic>.from(map)),
+        person: person,
+      );
 
   Future<void> fetchBloodTests() async {
     await _load();
@@ -160,7 +165,7 @@ class BloodTestProvider extends ChangeNotifier {
     final rows = await db.query(
       'nikki_lab_results',
       where: 'bloodTestId IN '
-          "(SELECT id FROM blood_tests WHERE ${visibleRows('blood_tests')})",
+          "(SELECT id FROM blood_tests WHERE ${visibleRows('blood_tests', person: repository.person)})",
       orderBy: 'position',
     );
     final results = groupBy(rows, (row) => row['bloodTestId'] as int)

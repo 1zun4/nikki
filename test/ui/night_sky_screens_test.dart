@@ -495,25 +495,19 @@ void main() {
           weight(DateTime(2026, 7, 9, 21), 73, 'kg'),
         ]);
         await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
-        preferences.selectPerson(7);
-        await intakes.add(loose(4, DateTime(2026, 6, 2, 8)));
-        await measurements.add(weight(DateTime(2026, 6, 2, 7), 90, 'kg'));
+        preferences.select(7);
+        await db.intakeRepository.insert(loose(4, DateTime(2026, 6, 2, 8)));
+        await db.measurementRepository
+            .insert(weight(DateTime(2026, 6, 2, 7), 90, 'kg'));
+        preferences.select(yourself);
+        await intakes.fetchIntakes();
+        await measurements.fetchMeasurements();
       });
-      addTearDown(() => preferences.selectPerson(yourself));
 
       Finder line(String tile, String text) => find.descendant(
           of: find.byKey(ValueKey(tile)), matching: find.text(text));
 
       await tester.pumpWidget(wrap(const RecapPage()));
-      await tester.pumpAndSettle();
-      expect(line('recapDoses', '1'), findsOneWidget);
-      expect(line('recapWeight', 'Jun 2: 90.0 kg'), findsOneWidget);
-
-      preferences.selectPerson(yourself);
-      await tester.runAsync(() async {
-        await intakes.fetchIntakes();
-        await measurements.fetchMeasurements();
-      });
       await tester.pumpAndSettle();
       expect(line('recapDoses', '2'), findsOneWidget);
       expect(line('recapWeight', 'Jun 1: 72.6 kg\nJul 9: 72.5 kg'),
@@ -594,9 +588,7 @@ void main() {
       expect(find.byKey(const ValueKey('openNightSky')), findsNothing);
       expect(find.byKey(const ValueKey('openRecap')), findsNothing);
 
-      preferences.selectPerson(7);
-      expect(preferences.showsNightSky, isTrue);
-      preferences.selectPerson(yourself);
+      expect(preferences.of(7).showsNightSky, isTrue);
       await tester.runAsync(preferences.reload);
       expect(preferences.showsNightSky, isFalse);
     });

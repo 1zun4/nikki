@@ -6,6 +6,7 @@ import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -14,6 +15,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
 import 'package:mona/services/db/nikki_schema.dart';
 import 'package:mona/services/db/owners.dart';
+import 'package:mona/services/people_store.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -525,6 +527,52 @@ void main() {
     ),
     ('0.5.0', {'batches', 'files', 'lab results', 'pens', 'photos'}),
   ]) {
+    test('a diary of $release can be shared by two people', () async {
+      final db = await emptyDatabase();
+      await applyNikkiSteps(db,
+          only: nikkiSteps.keys.toSet().difference(missing));
+      for (final {'name': table} in await db.query('sqlite_master',
+          columns: ['name'], where: "type = 'table'")) {
+        final file = File('scripts/update_test/$table.sql');
+        if (!file.existsSync()) continue;
+        for (final line in file.readAsLinesSync()) {
+          if (line.trim().isNotEmpty) await db.execute(line);
+        }
+      }
+      await applyNikkiSteps(db);
+      await forgetOwnersOfDeletedRows(db);
+      await db.execute('PRAGMA foreign_keys = ON');
+      final store = PeopleStore(db);
+      final schedules = (await db.schedules()).keys.toSet();
+      final sam = await store.add('Sam');
+      final before = await db.dump();
+
+      final handed = await store.handOverOf(schedules);
+      expect(handed.doses, greaterThan(10));
+      await store.handOver(schedules, handed.supplies, to: sam);
+      expect((await store.belongingsOf(sam)).schedules, schedules.length);
+      expect((await store.belongingsOf(sam)).doses, handed.doses);
+      await store.handOver(schedules, const {}, to: yourself);
+      for (final id in handed.supplies) {
+        await keepFor(db, 'supply_items', id, person: null);
+      }
+      expect(
+        {...await db.dump()}
+          ..remove('nikki_settings')
+          ..remove('nikki_owners'),
+        {...before}
+          ..remove('nikki_settings')
+          ..remove('nikki_owners'),
+      );
+      expect(await ownersIn(db, 'supply_items'), isNot(containsValue(sam)));
+
+      await store.handOver(schedules, handed.supplies, to: sam);
+      await store.delete(sam);
+      expect(await db.schedules(), isEmpty);
+      expect(await db.query('blood_tests'), before['blood_tests']);
+      expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+    });
+
     test('update_test SQL files fit the tables of $release', () async {
       final db = await emptyDatabase();
       await applyNikkiSteps(db,
@@ -573,6 +621,8 @@ void main() {
     await db.execute('PRAGMA foreign_keys = ON');
 
     for (final file in [
+      'scripts/update_test/nikki_people.sql',
+      'scripts/update_test/nikki_owners.sql',
       'scripts/update_test/medication_schedules.sql',
       'scripts/update_test/nikki_compounds.sql',
       'scripts/update_test/nikki_schedule_states.sql',
@@ -602,6 +652,8 @@ void main() {
     }
 
     for (final table in [
+      'nikki_people',
+      'nikki_owners',
       'nikki_compounds',
       'nikki_schedule_states',
       'nikki_schedule_changes',

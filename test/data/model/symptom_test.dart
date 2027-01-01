@@ -2,6 +2,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/i18n/helpers/symptom_l10n.dart';
@@ -134,6 +135,7 @@ void main() {
 
     test('one answer per person and day', () {
       SymptomCheck answer(int day) => SymptomCheck(
+            person: yourself,
             firstDay: _day(1, 2),
             lastDay: _day(1, day),
             feltFine: true,

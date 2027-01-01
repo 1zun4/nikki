@@ -3970,6 +3970,164 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
+  /// en: 'Nasal'
+  String get intranasal => 'Nasal';
+
+  /// en: 'Other'
+  String get otherRoute => 'Other';
+
+  /// en: 'Intravenous'
+  String get intravenous => 'Intravenous';
+
+  /// en: 'that is {count}'
+  String thatIs({required Object count}) => 'that is ${count}';
+
+  /// en: 'To take'
+  String get takeTitle => 'To take';
+
+  /// en: 'Pen'
+  String get pen => 'Pen';
+
+  /// en: 'By volume, set doses or clicks'
+  String get penHint => 'By volume, set doses or clicks';
+
+  /// en: 'New pen'
+  String get newPen => 'New pen';
+
+  /// en: 'How the pen counts'
+  String get penKind => 'How the pen counts';
+
+  /// en: 'By volume'
+  String get penByVolume => 'By volume';
+
+  /// en: 'Set doses'
+  String get penByDoses => 'Set doses';
+
+  /// en: 'Clicks'
+  String get penByClicks => 'Clicks';
+
+  /// en: 'You know the amount and the liquid in the whole pen.'
+  String get penByVolumeHint =>
+      'You know the amount and the liquid in the whole pen.';
+
+  /// en: 'It gives the same dose a fixed number of times.'
+  String get penByDosesHint =>
+      'It gives the same dose a fixed number of times.';
+
+  /// en: 'You dial the dose in clicks.'
+  String get penByClicksHint => 'You dial the dose in clicks.';
+
+  /// en: 'Doses in the full pen'
+  String get penDoses => 'Doses in the full pen';
+
+  /// en: 'Clicks in the full pen'
+  String get penClicks => 'Clicks in the full pen';
+
+  /// en: 'Amount in the pen'
+  String get penAmount => 'Amount in the pen';
+
+  /// en: 'Liquid in the pen'
+  String get penVolume => 'Liquid in the pen';
+
+  /// en: 'Amount per dose'
+  String get amountPerDose => 'Amount per dose';
+
+  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
+  String penAmountOptional({required Object unit}) =>
+      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
+
+  /// en: 'Nasal spray'
+  String get nasalSpray => 'Nasal spray';
+
+  /// en: 'Counts the sprays in the bottle'
+  String get nasalSprayHint => 'Counts the sprays in the bottle';
+
+  /// en: 'New nasal spray'
+  String get newNasalSpray => 'New nasal spray';
+
+  /// en: 'Sprays in the full bottle'
+  String get spraysPerBottle => 'Sprays in the full bottle';
+
+  /// en: 'Amount per spray'
+  String get amountPerSpray => 'Amount per spray';
+
+  /// en: 'Liquid per spray'
+  String get sprayVolume => 'Liquid per spray';
+
+  /// en: 'Only needed if you add liquid later.'
+  String get sprayVolumeHint => 'Only needed if you add liquid later.';
+
+  /// en: 'Capsules or tablets'
+  String get tablets => 'Capsules or tablets';
+
+  /// en: 'By piece, with batch and expiry'
+  String get tabletsHint => 'By piece, with batch and expiry';
+
+  /// en: 'New capsules or tablets'
+  String get newTablets => 'New capsules or tablets';
+
+  /// en: 'Pieces in the full pack'
+  String get piecesPerPack => 'Pieces in the full pack';
+
+  /// en: 'Amount per piece'
+  String get amountPerPiece => 'Amount per piece';
+
+  /// en: 'Full it holds'
+  String get wholeHolds => 'Full it holds';
+
+  /// en: 'Enter in {unit}'
+  String enterInstead({required Object unit}) => 'Enter in ${unit}';
+
+  /// en: 'units'
+  String get enterInsteadUnits => 'units';
+
+  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
+  String penNeedsAmount({required Object unit}) =>
+      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
+
+  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
+
+  /// en: 'Correct the contents at "{start}" on its page.'
+  String contentsInStart({required Object start}) =>
+      'Correct the contents at "${start}" on its page.';
+
+  /// en: 'Each spray then holds less.'
+  String get addSprayLiquidHint => 'Each spray then holds less.';
+
+  /// en: 'Stage, batch and expiry'
+  String get trackDetails => 'Stage, batch and expiry';
+
+  /// en: 'Opens a page with the history of this supply'
+  String get trackDetailsHint => 'Opens a page with the history of this supply';
+
+  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
+  String get problemNoSprayVolume =>
+      'The liquid per spray is missing. Enter it at the start of this bottle.';
+
+  /// en: 'No liquid can be added to this'
+  String get problemTakesNoLiquid => 'No liquid can be added to this';
+
+  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
+  String get problemNotWhole =>
+      'This is not a whole number. Exactly this much is taken off what is left.';
+
+  /// en: 'The two count differently. See each below.'
+  String get problemDifferentMeasures =>
+      'The two count differently. See each below.';
+
+  /// en: 'Counts {unit} only'
+  String countsOnly({required Object unit}) => 'Counts ${unit} only';
+
+  /// en: '{count} taken, that was {dose}'
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} taken, that was ${dose}';
+
+  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
+  String get unitStaysAfterDoses =>
+      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
+
   /// en: 'LH (luteinizing hormone)'
   String get labMarkerLh => 'LH (luteinizing hormone)';
 
@@ -4231,6 +4389,125 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'As a photo or PDF'
   String get labAddReportHint => 'As a photo or PDF';
 
+  /// en: 'You'
+  String get you => 'You';
+
+  /// en: 'Household'
+  String get household => 'Household';
+
+  /// en: 'Keep a diary for more than one person'
+  String get householdDescription => 'Keep a diary for more than one person';
+
+  /// en: 'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.'
+  String get householdHint =>
+      'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.';
+
+  /// en: 'Diary: {name}'
+  String diaryOf({required Object name}) => 'Diary: ${name}';
+
+  /// en: 'Switch person'
+  String get switchPerson => 'Switch person';
+
+  /// en: 'Whose diary?'
+  String get whoseDiary => 'Whose diary?';
+
+  /// en: 'Add a person'
+  String get addPerson => 'Add a person';
+
+  /// en: 'Archived'
+  String get archivedPeople => 'Archived';
+
+  /// en: 'Somebody here already has this name'
+  String get nameTaken => 'Somebody here already has this name';
+
+  /// en: 'Tick what is theirs. It moves to them with all its doses.'
+  String get newPersonHint =>
+      'Tick what is theirs. It moves to them with all its doses.';
+
+  /// en: 'Which schedules are theirs?'
+  String get theirSchedules => 'Which schedules are theirs?';
+
+  /// en: 'Schedules: {name}'
+  String schedulesOf({required Object name}) => 'Schedules: ${name}';
+
+  /// en: 'Goes along'
+  String get goesAlong => 'Goes along';
+
+  /// en: 'With their history, skipped days and sites'
+  String get goesAlongHint => 'With their history, skipped days and sites';
+
+  /// en: 'Supplies only for them'
+  String get keepSuppliesForThem => 'Supplies only for them';
+
+  /// en: 'Only used for this'
+  String get onlyForThese => 'Only used for this';
+
+  /// en: 'Not used yet'
+  String get notUsedYet => 'Not used yet';
+
+  /// en: 'Hand over'
+  String get handOver => 'Hand over';
+
+  /// en: 'Give this schedule to somebody else in the household'
+  String get handOverDescription =>
+      'Give this schedule to somebody else in the household';
+
+  /// en: 'Who gets {name}?'
+  String handOverTo({required Object name}) => 'Who gets ${name}?';
+
+  /// en: '{name} moved to: {person}'
+  String handedOver({required Object name, required Object person}) =>
+      '${name} moved to: ${person}';
+
+  /// en: 'This is you. Without a name, Nikki writes “You”.'
+  String get yourselfHint => 'This is you. Without a name, Nikki writes “You”.';
+
+  /// en: 'In this diary'
+  String get theirDiary => 'In this diary';
+
+  /// en: 'Archive'
+  String get archivePerson => 'Archive';
+
+  /// en: 'Nikki hides this diary and sends no reminders for it. Nothing is deleted.'
+  String get archivePersonHint =>
+      'Nikki hides this diary and sends no reminders for it. Nothing is deleted.';
+
+  /// en: 'Bring back'
+  String get restorePerson => 'Bring back';
+
+  /// en: 'The diary and its reminders come back.'
+  String get restorePersonHint => 'The diary and its reminders come back.';
+
+  /// en: 'Delete {name}?'
+  String deletePersonQuestion({required Object name}) => 'Delete ${name}?';
+
+  /// en: 'The diary and the settings of this person are deleted. You can't undo this.'
+  String get deletePersonHint =>
+      'The diary and the settings of this person are deleted. You can\'t undo this.';
+
+  /// en: 'Shared supplies stay, with what is left in them.'
+  String get deletePersonSupplies =>
+      'Shared supplies stay, with what is left in them.';
+
+  /// en: 'Everybody'
+  String get everybody => 'Everybody';
+
+  /// en: 'Only for: {name}'
+  String keptFor({required Object name}) => 'Only for: ${name}';
+
+  /// en: 'For everybody'
+  String get keptForEverybody => 'For everybody';
+
+  /// en: 'Who can take doses from it'
+  String get keptForHint => 'Who can take doses from it';
+
+  /// en: 'Already used by: {name}'
+  String usedBy({required Object name}) => 'Already used by: ${name}';
+
+  /// en: 'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.'
+  String get importBodyOnlyYours =>
+      'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.';
+
   /// en: 'All doses'
   String get allDoses => 'All doses';
 
@@ -4470,164 +4747,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Without them'
   String get restoreWithoutFiles => 'Without them';
-
-  /// en: 'Nasal'
-  String get intranasal => 'Nasal';
-
-  /// en: 'Other'
-  String get otherRoute => 'Other';
-
-  /// en: 'Intravenous'
-  String get intravenous => 'Intravenous';
-
-  /// en: 'that is {count}'
-  String thatIs({required Object count}) => 'that is ${count}';
-
-  /// en: 'To take'
-  String get takeTitle => 'To take';
-
-  /// en: 'Pen'
-  String get pen => 'Pen';
-
-  /// en: 'By volume, set doses or clicks'
-  String get penHint => 'By volume, set doses or clicks';
-
-  /// en: 'New pen'
-  String get newPen => 'New pen';
-
-  /// en: 'How the pen counts'
-  String get penKind => 'How the pen counts';
-
-  /// en: 'By volume'
-  String get penByVolume => 'By volume';
-
-  /// en: 'Set doses'
-  String get penByDoses => 'Set doses';
-
-  /// en: 'Clicks'
-  String get penByClicks => 'Clicks';
-
-  /// en: 'You know the amount and the liquid in the whole pen.'
-  String get penByVolumeHint =>
-      'You know the amount and the liquid in the whole pen.';
-
-  /// en: 'It gives the same dose a fixed number of times.'
-  String get penByDosesHint =>
-      'It gives the same dose a fixed number of times.';
-
-  /// en: 'You dial the dose in clicks.'
-  String get penByClicksHint => 'You dial the dose in clicks.';
-
-  /// en: 'Doses in the full pen'
-  String get penDoses => 'Doses in the full pen';
-
-  /// en: 'Clicks in the full pen'
-  String get penClicks => 'Clicks in the full pen';
-
-  /// en: 'Amount in the pen'
-  String get penAmount => 'Amount in the pen';
-
-  /// en: 'Liquid in the pen'
-  String get penVolume => 'Liquid in the pen';
-
-  /// en: 'Amount per dose'
-  String get amountPerDose => 'Amount per dose';
-
-  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
-  String penAmountOptional({required Object unit}) =>
-      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
-
-  /// en: 'Nasal spray'
-  String get nasalSpray => 'Nasal spray';
-
-  /// en: 'Counts the sprays in the bottle'
-  String get nasalSprayHint => 'Counts the sprays in the bottle';
-
-  /// en: 'New nasal spray'
-  String get newNasalSpray => 'New nasal spray';
-
-  /// en: 'Sprays in the full bottle'
-  String get spraysPerBottle => 'Sprays in the full bottle';
-
-  /// en: 'Amount per spray'
-  String get amountPerSpray => 'Amount per spray';
-
-  /// en: 'Liquid per spray'
-  String get sprayVolume => 'Liquid per spray';
-
-  /// en: 'Only needed if you add liquid later.'
-  String get sprayVolumeHint => 'Only needed if you add liquid later.';
-
-  /// en: 'Capsules or tablets'
-  String get tablets => 'Capsules or tablets';
-
-  /// en: 'By piece, with batch and expiry'
-  String get tabletsHint => 'By piece, with batch and expiry';
-
-  /// en: 'New capsules or tablets'
-  String get newTablets => 'New capsules or tablets';
-
-  /// en: 'Pieces in the full pack'
-  String get piecesPerPack => 'Pieces in the full pack';
-
-  /// en: 'Amount per piece'
-  String get amountPerPiece => 'Amount per piece';
-
-  /// en: 'Full it holds'
-  String get wholeHolds => 'Full it holds';
-
-  /// en: 'Enter in {unit}'
-  String enterInstead({required Object unit}) => 'Enter in ${unit}';
-
-  /// en: 'units'
-  String get enterInsteadUnits => 'units';
-
-  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
-  String penNeedsAmount({required Object unit}) =>
-      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
-
-  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
-  String supplyInOtherUnit({required Object entered, required Object unit}) =>
-      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
-
-  /// en: 'Correct the contents at "{start}" on its page.'
-  String contentsInStart({required Object start}) =>
-      'Correct the contents at "${start}" on its page.';
-
-  /// en: 'Each spray then holds less.'
-  String get addSprayLiquidHint => 'Each spray then holds less.';
-
-  /// en: 'Stage, batch and expiry'
-  String get trackDetails => 'Stage, batch and expiry';
-
-  /// en: 'Opens a page with the history of this supply'
-  String get trackDetailsHint => 'Opens a page with the history of this supply';
-
-  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
-  String get problemNoSprayVolume =>
-      'The liquid per spray is missing. Enter it at the start of this bottle.';
-
-  /// en: 'No liquid can be added to this'
-  String get problemTakesNoLiquid => 'No liquid can be added to this';
-
-  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
-  String get problemNotWhole =>
-      'This is not a whole number. Exactly this much is taken off what is left.';
-
-  /// en: 'The two count differently. See each below.'
-  String get problemDifferentMeasures =>
-      'The two count differently. See each below.';
-
-  /// en: 'Counts {unit} only'
-  String countsOnly({required Object unit}) => 'Counts ${unit} only';
-
-  /// en: '{count} taken, that was {dose}'
-  String keepCountAnswer({required Object count, required Object dose}) =>
-      '${count} taken, that was ${dose}';
-
-  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
-  String get unitStaysAfterDoses =>
-      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -5104,12 +5223,84 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: 'weeks',
       );
 
+  /// en: '(one) {dose} (other) {doses}'
+  String unitDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'dose',
+        other: 'doses',
+      );
+
+  /// en: '(one) {click} (other) {clicks}'
+  String unitClicks({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'click',
+        other: 'clicks',
+      );
+
+  /// en: '(one) {spray} (other) {sprays}'
+  String unitSprays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'spray',
+        other: 'sprays',
+      );
+
   /// en: '(one) {{count} more value} (other) {{count} more values}'
   String labMoreValues({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
         one: '${count} more value',
         other: '${count} more values',
+      );
+
+  /// en: '(one) {{count} dose} (other) {{count} doses}'
+  String countedDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose',
+        other: '${count} doses',
+      );
+
+  /// en: '(one) {{count} schedule} (other) {{count} schedules}'
+  String countedSchedules({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} schedule',
+        other: '${count} schedules',
+      );
+
+  /// en: '(one) {{count} supply kept only for them} (other) {{count} supplies kept only for them}'
+  String countedSupplies({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} supply kept only for them',
+        other: '${count} supplies kept only for them',
+      );
+
+  /// en: '(one) {{count} group of sites} (other) {{count} groups of sites}'
+  String countedSiteGroups({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} group of sites',
+        other: '${count} groups of sites',
+      );
+
+  /// en: '(one) {{count} blood test} (other) {{count} blood tests}'
+  String countedBloodTests({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} blood test',
+        other: '${count} blood tests',
+      );
+
+  /// en: '(one) {{count} symptom entry} (other) {{count} symptom entries}'
+  String countedSymptoms({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} symptom entry',
+        other: '${count} symptom entries',
       );
 
   /// en: '(one) {{count} dose day} (other) {{count} dose days in a row}'
@@ -5153,30 +5344,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: 'Backup restored. One photo or certificate was not found.',
         other:
             'Backup restored. ${count} photos and certificates were not found.',
-      );
-
-  /// en: '(one) {dose} (other) {doses}'
-  String unitDoses({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: 'dose',
-        other: 'doses',
-      );
-
-  /// en: '(one) {click} (other) {clicks}'
-  String unitClicks({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: 'click',
-        other: 'clicks',
-      );
-
-  /// en: '(one) {spray} (other) {sprays}'
-  String unitSprays({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: 'spray',
-        other: 'sprays',
       );
 }
 
@@ -6697,6 +6864,67 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Other',
+          'intravenous' => 'Intravenous',
+          'thatIs' => ({required Object count}) => 'that is ${count}',
+          'takeTitle' => 'To take',
+          'pen' => 'Pen',
+          'penHint' => 'By volume, set doses or clicks',
+          'newPen' => 'New pen',
+          'penKind' => 'How the pen counts',
+          'penByVolume' => 'By volume',
+          'penByDoses' => 'Set doses',
+          'penByClicks' => 'Clicks',
+          'penByVolumeHint' =>
+            'You know the amount and the liquid in the whole pen.',
+          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
+          'penByClicksHint' => 'You dial the dose in clicks.',
+          'penDoses' => 'Doses in the full pen',
+          'penClicks' => 'Clicks in the full pen',
+          'penAmount' => 'Amount in the pen',
+          'penVolume' => 'Liquid in the pen',
+          'amountPerDose' => 'Amount per dose',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
+          'nasalSpray' => 'Nasal spray',
+          'nasalSprayHint' => 'Counts the sprays in the bottle',
+          'newNasalSpray' => 'New nasal spray',
+          'spraysPerBottle' => 'Sprays in the full bottle',
+          'amountPerSpray' => 'Amount per spray',
+          'sprayVolume' => 'Liquid per spray',
+          'sprayVolumeHint' => 'Only needed if you add liquid later.',
+          'tablets' => 'Capsules or tablets',
+          'tabletsHint' => 'By piece, with batch and expiry',
+          'newTablets' => 'New capsules or tablets',
+          'piecesPerPack' => 'Pieces in the full pack',
+          'amountPerPiece' => 'Amount per piece',
+          'wholeHolds' => 'Full it holds',
+          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
+          'enterInsteadUnits' => 'units',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
+          'contentsInStart' => ({required Object start}) =>
+              'Correct the contents at "${start}" on its page.',
+          'addSprayLiquidHint' => 'Each spray then holds less.',
+          'trackDetails' => 'Stage, batch and expiry',
+          'trackDetailsHint' => 'Opens a page with the history of this supply',
+          'problemNoSprayVolume' =>
+            'The liquid per spray is missing. Enter it at the start of this bottle.',
+          'problemTakesNoLiquid' => 'No liquid can be added to this',
+          'problemNotWhole' =>
+            'This is not a whole number. Exactly this much is taken off what is left.',
+          'problemDifferentMeasures' =>
+            'The two count differently. See each below.',
+          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} taken, that was ${dose}',
+          'unitStaysAfterDoses' =>
+            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
           'labMarkerLh' => 'LH (luteinizing hormone)',
           'labMarkerFsh' => 'FSH (follicle-stimulating hormone)',
           'labMarkerProlactin' => 'Prolactin',
@@ -6788,6 +7016,52 @@ extension on Translations {
           'labReport' => 'Report',
           'labAddReport' => 'Save and add the report',
           'labAddReportHint' => 'As a photo or PDF',
+          'you' => 'You',
+          'household' => 'Household',
+          'householdDescription' => 'Keep a diary for more than one person',
+          'householdHint' =>
+            'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.',
+          'diaryOf' => ({required Object name}) => 'Diary: ${name}',
+          'switchPerson' => 'Switch person',
+          'whoseDiary' => 'Whose diary?',
+          'addPerson' => 'Add a person',
+          'archivedPeople' => 'Archived',
+          'nameTaken' => 'Somebody here already has this name',
+          'newPersonHint' =>
+            'Tick what is theirs. It moves to them with all its doses.',
+          'theirSchedules' => 'Which schedules are theirs?',
+          'schedulesOf' => ({required Object name}) => 'Schedules: ${name}',
+          'goesAlong' => 'Goes along',
+          'goesAlongHint' => 'With their history, skipped days and sites',
+          'keepSuppliesForThem' => 'Supplies only for them',
+          'onlyForThese' => 'Only used for this',
+          'notUsedYet' => 'Not used yet',
+          'handOver' => 'Hand over',
+          'handOverDescription' =>
+            'Give this schedule to somebody else in the household',
+          'handOverTo' => ({required Object name}) => 'Who gets ${name}?',
+          'handedOver' => ({required Object name, required Object person}) =>
+              '${name} moved to: ${person}',
+          'yourselfHint' => 'This is you. Without a name, Nikki writes “You”.',
+          'theirDiary' => 'In this diary',
+          'archivePerson' => 'Archive',
+          'archivePersonHint' =>
+            'Nikki hides this diary and sends no reminders for it. Nothing is deleted.',
+          'restorePerson' => 'Bring back',
+          'restorePersonHint' => 'The diary and its reminders come back.',
+          'deletePersonQuestion' => ({required Object name}) =>
+              'Delete ${name}?',
+          'deletePersonHint' =>
+            'The diary and the settings of this person are deleted. You can\'t undo this.',
+          'deletePersonSupplies' =>
+            'Shared supplies stay, with what is left in them.',
+          'everybody' => 'Everybody',
+          'keptFor' => ({required Object name}) => 'Only for: ${name}',
+          'keptForEverybody' => 'For everybody',
+          'keptForHint' => 'Who can take doses from it',
+          'usedBy' => ({required Object name}) => 'Already used by: ${name}',
+          'importBodyOnlyYours' =>
+            'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.',
           'allDoses' => 'All doses',
           'overviewTitle' => 'Everything on one chart',
           'overviewSubtitle' => 'Doses, values and symptoms on one time axis',
@@ -6877,67 +7151,6 @@ extension on Translations {
             'Your progress photos are not in this backup. They stay on this phone.',
           'besidesQuestion' => 'Where are the photos?',
           'restoreWithoutFiles' => 'Without them',
-          'intranasal' => 'Nasal',
-          'otherRoute' => 'Other',
-          'intravenous' => 'Intravenous',
-          'thatIs' => ({required Object count}) => 'that is ${count}',
-          'takeTitle' => 'To take',
-          'pen' => 'Pen',
-          'penHint' => 'By volume, set doses or clicks',
-          'newPen' => 'New pen',
-          'penKind' => 'How the pen counts',
-          'penByVolume' => 'By volume',
-          'penByDoses' => 'Set doses',
-          'penByClicks' => 'Clicks',
-          'penByVolumeHint' =>
-            'You know the amount and the liquid in the whole pen.',
-          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
-          'penByClicksHint' => 'You dial the dose in clicks.',
-          'penDoses' => 'Doses in the full pen',
-          'penClicks' => 'Clicks in the full pen',
-          'penAmount' => 'Amount in the pen',
-          'penVolume' => 'Liquid in the pen',
-          'amountPerDose' => 'Amount per dose',
-          'penAmountOptional' => ({required Object unit}) =>
-              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
-          'nasalSpray' => 'Nasal spray',
-          'nasalSprayHint' => 'Counts the sprays in the bottle',
-          'newNasalSpray' => 'New nasal spray',
-          'spraysPerBottle' => 'Sprays in the full bottle',
-          'amountPerSpray' => 'Amount per spray',
-          'sprayVolume' => 'Liquid per spray',
-          'sprayVolumeHint' => 'Only needed if you add liquid later.',
-          'tablets' => 'Capsules or tablets',
-          'tabletsHint' => 'By piece, with batch and expiry',
-          'newTablets' => 'New capsules or tablets',
-          'piecesPerPack' => 'Pieces in the full pack',
-          'amountPerPiece' => 'Amount per piece',
-          'wholeHolds' => 'Full it holds',
-          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
-          'enterInsteadUnits' => 'units',
-          'penNeedsAmount' => ({required Object unit}) =>
-              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
-          'supplyInOtherUnit' => (
-                  {required Object entered, required Object unit}) =>
-              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
-          'contentsInStart' => ({required Object start}) =>
-              'Correct the contents at "${start}" on its page.',
-          'addSprayLiquidHint' => 'Each spray then holds less.',
-          'trackDetails' => 'Stage, batch and expiry',
-          'trackDetailsHint' => 'Opens a page with the history of this supply',
-          'problemNoSprayVolume' =>
-            'The liquid per spray is missing. Enter it at the start of this bottle.',
-          'problemTakesNoLiquid' => 'No liquid can be added to this',
-          'problemNotWhole' =>
-            'This is not a whole number. Exactly this much is taken off what is left.',
-          'problemDifferentMeasures' =>
-            'The two count differently. See each below.',
-          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
-          'keepCountAnswer' => (
-                  {required Object count, required Object dose}) =>
-              '${count} taken, that was ${dose}',
-          'unitStaysAfterDoses' =>
-            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7297,11 +7510,65 @@ extension on Translations {
                 one: 'week',
                 other: 'weeks',
               ),
+          'unitDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'dose',
+                other: 'doses',
+              ),
+          'unitClicks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'click',
+                other: 'clicks',
+              ),
+          'unitSprays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'spray',
+                other: 'sprays',
+              ),
           'labMoreValues' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
                 one: '${count} more value',
                 other: '${count} more values',
+              ),
+          'countedDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose',
+                other: '${count} doses',
+              ),
+          'countedSchedules' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} schedule',
+                other: '${count} schedules',
+              ),
+          'countedSupplies' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} supply kept only for them',
+                other: '${count} supplies kept only for them',
+              ),
+          'countedSiteGroups' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} group of sites',
+                other: '${count} groups of sites',
+              ),
+          'countedBloodTests' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} blood test',
+                other: '${count} blood tests',
+              ),
+          'countedSymptoms' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} symptom entry',
+                other: '${count} symptom entries',
               ),
           'runOfDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -7309,6 +7576,9 @@ extension on Translations {
                 one: '${count} dose day',
                 other: '${count} dose days in a row',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'starsInMonth' => ({required num count, required Object month}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7335,24 +7605,6 @@ extension on Translations {
                 one: 'Backup restored. One photo or certificate was not found.',
                 other:
                     'Backup restored. ${count} photos and certificates were not found.',
-              ),
-          'unitDoses' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: 'dose',
-                other: 'doses',
-              ),
-          'unitClicks' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: 'click',
-                other: 'clicks',
-              ),
-          'unitSprays' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: 'spray',
-                other: 'sprays',
               ),
           _ => null,
         };

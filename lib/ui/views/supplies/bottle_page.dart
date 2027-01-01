@@ -8,6 +8,7 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/vial_store.dart';
+import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/bought_together.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
@@ -229,6 +230,7 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
           TitledCard(children: [BatchTile(id: batchId)]),
         if (part != null) ...[
           TitledCard(children: stageTiles(part, _changeStage)),
+          KeptForTile(part),
           FilesCard(holder: part.holder, id: part.id),
         ],
       ],

@@ -27,7 +27,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     db = await AppDatabase.getInstance().database;
     preferences = await PreferencesService.init();
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
   });
 
   Uint8List bytesOf(String s) => Uint8List.fromList(utf8.encode(s));
@@ -263,7 +263,7 @@ void main() {
     const csv = 'date,weight_kg\n2026-06-01,75.0\n2026-06-01,75.4\n';
     const source = MeasurementsCsv();
 
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     final mSelf = await Merge.prepare(
       db,
       source.id,
@@ -271,25 +271,26 @@ void main() {
     );
     await mSelf.apply(const {}, preferences);
 
-    preferences.selectPerson(7);
+    preferences = preferences.select(7);
     final mOther = await Merge.prepare(
       db,
       source.id,
       (await source.read(bytesOf(csv), dayStart: 240))!.rows,
+      person: 7,
     );
     expect(mOther.rows.every((r) => r.state == MergeState.added), isTrue);
     await mOther.apply(const {}, preferences);
 
     final otherRows = await db.query(
       'nikki_measurements',
-      where: visibleRows('nikki_measurements'),
+      where: visibleRows('nikki_measurements', person: 7),
     );
     expect(otherRows, hasLength(2));
 
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     final selfRows = await db.query(
       'nikki_measurements',
-      where: visibleRows('nikki_measurements'),
+      where: visibleRows('nikki_measurements', person: yourself),
     );
     expect(selfRows, hasLength(2));
   });

@@ -644,12 +644,18 @@ void main() {
 
   testWidgets("another person's doses and schedules stay out", (tester) async {
     sized(tester);
-    addTearDown(() => preferences.selectPerson(yourself));
+    addTearDown(() => preferences = preferences.select(yourself));
     await run(() async {
       await fill(tester);
       await tester.runAsync(() async {
         await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
-        preferences.selectPerson(7);
+        preferences = preferences.select(7);
+        intakes = MedicationIntakeProvider(repository: db.intakeRepository);
+        schedules = MedicationScheduleProvider(
+          preferences: preferences,
+          repository: db.scheduleRepository,
+        );
+        states = ScheduleStateProvider(db: db, person: 7);
         await intakes.fetchIntakes();
         await schedules.fetchSchedules();
         await states.fetchStates();

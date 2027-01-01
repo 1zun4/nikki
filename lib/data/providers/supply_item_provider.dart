@@ -10,13 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
-import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/ester.dart';
-import 'package:mona/data/model/medication_intake.dart';
-import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
-import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/supply_batch.dart';
@@ -24,13 +21,11 @@ import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
-import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/file_store.dart';
 import 'package:mona/services/repository.dart';
 import 'package:mona/services/vial_store.dart';
 import 'package:rational/rational.dart';
-import 'package:sqflite/sqlite_api.dart';
 
 /// @agent claude-opus-5-6
 class SupplyItemProvider extends ChangeNotifier {
@@ -41,18 +36,20 @@ class SupplyItemProvider extends ChangeNotifier {
   List<Stocked> _stock = [];
   List<StoredFile> _files = [];
   Set<int> _missingFiles = {};
-  List<(Regimen, List<MedicationIntake>)> _othersRegimens = [];
+  Map<int, int> _takers = const {};
   FileStore? _fileStore;
   Map<int, VialHistory> _histories = {};
   List<IntakeSupply> _partsOfDeletedVials = [];
   bool _isLoading = true;
   final Repository<SupplyItem> repository;
 
-  static final defaultRepository = Repository<SupplyItem>(
-    tableName: 'supply_items',
-    toMap: (item) => item.toMap(),
-    fromMap: (map) => SupplyItemMapper.fromMap(Map<String, dynamic>.from(map)),
-  );
+  static Repository<SupplyItem> _repositoryOf(int person) => Repository(
+        tableName: 'supply_items',
+        toMap: (item) => item.toMap(),
+        fromMap: (map) =>
+            SupplyItemMapper.fromMap(Map<String, dynamic>.from(map)),
+        person: person,
+      );
 
   bool get isLoading => _isLoading;
 
@@ -89,8 +86,10 @@ class SupplyItemProvider extends ChangeNotifier {
   List<SupplyItem> getItemsByIds(List<int> ids) =>
       ids.map(getItemById).whereType<SupplyItem>().toList();
 
-  SupplyItemProvider({Repository<SupplyItem>? repository})
-      : repository = repository ?? defaultRepository {
+  SupplyItemProvider({
+    Repository<SupplyItem>? repository,
+    int person = yourself,
+  }) : repository = repository ?? _repositoryOf(person) {
     _init();
   }
 
@@ -115,10 +114,7 @@ class SupplyItemProvider extends ChangeNotifier {
   Stocked? partOf(FileHolder holder, int id) =>
       _stock.firstWhereOrNull((part) => part.holder == holder && part.id == id);
 
-  List<DoseHistory> get othersHistories => [
-        for (final (regimen, intakes) in _othersRegimens)
-          DoseHistory(regimen, intakes),
-      ];
+  int personTaking(int intakeId) => _takers[intakeId] ?? yourself;
 
   List<StoredFile> filesOf(FileHolder holder, int id) => [
         for (final file in _files)
@@ -209,17 +205,20 @@ class SupplyItemProvider extends ChangeNotifier {
   Future<void> _load() async {
     final items = await repository.getAll();
     final db = await repository.database;
-    final store = VialStore(db);
+    final store = VialStore(db, person: repository.person);
     final fileStore = _fileStore ?? await FileStore.open(db);
     if (_fileStore == null) await fileStore.sweep();
     final files = await fileStore.files();
     final batches = await store.batches();
-    final othersRegimens = await _readOthersRegimens(db);
     final vials = await store.vials();
     final bottles = [
       for (final bottle in await store.bottles())
         (bottle, await store.leftIn(bottle)),
     ];
+    final itemOwners = await ownersIn(db, 'supply_items');
+    final powderOwners = await ownersIn(db, 'nikki_vials');
+    final bottleOwners = await ownersIn(db, 'nikki_mixing_liquids');
+    final takers = await ownersIn(db, 'medication_intakes');
     final partsOfDeletedVials = await store.partsOfDeletedVials();
     final contained = {
       for (final item in items.whereType<MedicationSupplyItem>())
@@ -238,11 +237,14 @@ class SupplyItemProvider extends ChangeNotifier {
     _bottles = bottles;
     _histories = histories;
     _partsOfDeletedVials = partsOfDeletedVials;
+    _takers = takers;
     _batches = batches;
     _stock = [
-      for (final item in items) _stocked(item),
-      for (final powder in _powders) StockedPowder(powder),
-      for (final (bottle, left) in bottles) StockedBottle(bottle, left),
+      for (final item in items) _stocked(item, itemOwners[item.id]),
+      for (final powder in _powders)
+        StockedPowder(powder, owner: powderOwners[powder.id]),
+      for (final (bottle, left) in bottles)
+        StockedBottle(bottle, left, owner: bottleOwners[bottle.id]),
     ];
     _fileStore = fileStore;
     _files = files;
@@ -250,11 +252,10 @@ class SupplyItemProvider extends ChangeNotifier {
       for (final file in files)
         if (!fileStore.on(file).existsSync()) file.id,
     };
-    _othersRegimens = othersRegimens;
   }
 
-  Stocked _stocked(SupplyItem item) {
-    if (item is! MedicationSupplyItem) return StockedItem(item);
+  Stocked _stocked(SupplyItem item, int? owner) {
+    if (item is! MedicationSupplyItem) return StockedItem(item, owner: owner);
     final history = historyOf(item.id);
     return StockedItem(
       item,
@@ -264,38 +265,17 @@ class SupplyItemProvider extends ChangeNotifier {
           history.vial?.openedOn == null &&
           history.doses.isEmpty &&
           !item.isUsed,
+      owner: owner,
     );
-  }
-
-  Future<List<(Regimen, List<MedicationIntake>)>> _readOthersRegimens(
-    Database db,
-  ) async {
-    final regimens = <(Regimen, List<MedicationIntake>)>[];
-    for (final row in await db.query(
-      'medication_schedules',
-      where: 'NOT (${visibleRows('medication_schedules')})',
-    )) {
-      final schedule = MedicationScheduleMapper.fromMap(row);
-      regimens.add((
-        await readRegimen(db, schedule),
-        [
-          for (final intake in await db.query(
-            'medication_intakes',
-            where: 'scheduleId = ?',
-            whereArgs: [schedule.id],
-          ))
-            MedicationIntakeMapper.fromMap(intake),
-        ],
-      ));
-    }
-    return regimens;
   }
 
   Future<VialProblem?> changeVials(
     Future<VialProblem?> Function(VialStore store) change,
   ) async {
     try {
-      return await change(VialStore(await repository.database));
+      return await change(
+        VialStore(await repository.database, person: repository.person),
+      );
     } finally {
       await fetchItems();
       await _fileStore?.sweep();

@@ -725,6 +725,34 @@ void main() {
       expect(camera.disposed, [1, 2]);
     });
 
+    testWidgets('is let go while somebody else is shown', (tester) async {
+      final camera = CameraPlatform.instance = _Camera('taken.jpg');
+      final isShown = ValueNotifier(true);
+      addTearDown(isShown.dispose);
+      await show(
+        tester,
+        ValueListenableBuilder(
+          valueListenable: isShown,
+          child: CameraPage(choose: () async => null),
+          builder: (_, isShown, page) => IndexedStack(
+            index: isShown ? 0 : 1,
+            children: [page!, const SizedBox()],
+          ),
+        ),
+      );
+      await flush(tester);
+      expect(key('shutter'), findsOneWidget);
+
+      isShown.value = false;
+      await flush(tester);
+      expect(camera.disposed, [1]);
+
+      isShown.value = true;
+      await flush(tester);
+      expect(key('shutter'), findsOneWidget);
+      expect(camera.disposed, [1]);
+    });
+
     testWidgets('is let go when Nikki went away while it started',
         (tester) async {
       final started = Completer<void>();

@@ -1,5 +1,4 @@
 import 'package:mona/data/model/medication_intake.dart';
-import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -56,7 +55,7 @@ class PlacementManager {
         final rows = await txn.query(
           table,
           columns: ['id', column],
-          where: visibleRows(table),
+          where: visibleRows(table, person: _preferencesService.person),
         );
         for (final row in rows) {
           final placements = placementsFromJson(row[column] as String);
@@ -76,7 +75,7 @@ class PlacementManager {
       }
       await batch.commit(noResult: true);
     });
-    await _preferencesService.reload(person: selectedPerson);
+    await _preferencesService.reload();
     await _intakeProvider.fetchIntakes();
     await _stateProvider.fetchStates();
   }

@@ -9,12 +9,14 @@ import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/views/household/hand_over_page.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
@@ -85,6 +87,24 @@ class RegimenActions extends StatelessWidget {
         RegimenStatus.ended => [_Action.bringBack],
       };
 
+  Future<void> _handOver(BuildContext context) async {
+    final schedules = context.read<MedicationScheduleProvider>();
+    final navigator = Navigator.of(context);
+    await navigator.push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => HandOverPage(
+          schedule: regimen.schedule,
+          from: schedules.repository.person,
+        ),
+      ),
+    );
+    if (navigator.mounted &&
+        schedules.getScheduleById(regimen.schedule.id) == null) {
+      navigator.pop();
+    }
+  }
+
   Future<void> _run(BuildContext context, _Action action) async {
     final manager = ScheduleManager(
       context.read<MedicationScheduleProvider>(),
@@ -122,6 +142,14 @@ class RegimenActions extends StatelessWidget {
                 title: action.label,
                 subtitle: action.description,
                 onTap: () => _run(context, action),
+              ),
+            if (context.watchOrNull<Household>()?.hasOthers ?? false)
+              TappableListTile(
+                key: const ValueKey('handOver'),
+                leading: const Icon(Symbols.person_add_rounded),
+                title: t.handOver,
+                subtitle: t.handOverDescription,
+                onTap: () => _handOver(context),
               ),
           ],
         ),

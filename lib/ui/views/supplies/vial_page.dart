@@ -22,6 +22,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
 import 'package:mona/ui/views/supplies/batch_page.dart';
@@ -159,6 +160,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
               if (vial?.batchId case final batchId?)
                 TitledCard(children: [BatchTile(id: batchId)]),
               _details(context, history),
+              KeptForTile(part, closesItself: true),
               FilesCard(holder: part.holder, id: part.id),
               CollapsibleFactsCard(facts: _factsOf(context, history)),
               _history(context, history),
@@ -311,7 +313,10 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                     children: [
                       const Icon(Symbols.help_rounded),
                       Expanded(
-                        child: Text(
+                        child: Text([
+                          if (context.nameOfOtherTaking(step.dose!.intakeId)
+                              case final name?)
+                            name,
                           t.doseQuestion(
                             date: _dateOf(context, step.time),
                             typed: molecule.localizedStrength(
@@ -323,7 +328,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
                               measure: history.measure,
                             ),
                           ),
-                        ),
+                        ].join('\n')),
                       ),
                     ],
                   ),
@@ -571,6 +576,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
           if (volume != null) _drawText(volume, history.measure),
         ].join(' • ')),
         subtitle: Text([
+          if (context.nameOfOtherTaking(dose.intakeId) case final name?) name,
           date,
           if (dose.lost > Decimal.zero)
             t.historyWaste(

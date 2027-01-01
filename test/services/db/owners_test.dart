@@ -38,7 +38,7 @@ void main() {
     await db.bloodTestRepository
         .insert(aBloodTest(id: 4, dateTime: DateTime.utc(2026)));
 
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     await db.scheduleRepository.insert(aMedicationSchedule(id: 11));
     await db.intakeRepository.insert(aMedicationIntake(id: 12, scheduleId: 11));
     await db.supplyRepository.insert(aMedicationSupplyItem(id: 13));
@@ -68,7 +68,7 @@ void main() {
       {3, 13},
       {14},
     ]);
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     expect(await visible(), [
       {1},
       {2},
@@ -83,7 +83,7 @@ void main() {
         {'id': 1, 'tableName': 'supply_items', 'rowId': 3, 'person': yourself});
 
     expect(await db.supplyRepository.getAll(), hasLength(1));
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     expect(await db.supplyRepository.getAll(), isEmpty);
   });
 
@@ -91,7 +91,7 @@ void main() {
     await preferences.setPlacementsList([left, belly]);
     await db.intakeRepository.insert(anInjection(
         id: 2, takenDateTime: DateTime.utc(2026, 1, 5), placements: [left]));
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     await preferences.setPlacementsList([left, belly]);
     await db.intakeRepository.insert(anInjection(
         id: 12,
@@ -118,7 +118,7 @@ void main() {
     }
 
     final (samsSite, samsLevel) = await nextSiteAndLevel();
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     final (site, level) = await nextSiteAndLevel();
 
     expect([site, samsSite], [belly, left]);
@@ -127,7 +127,7 @@ void main() {
   });
 
   test('a deleted row takes its owner along', () async {
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     await db.scheduleRepository.insert(aMedicationSchedule(id: 11));
     await db.scheduleRepository.insert(aMedicationSchedule(id: 12));
 
@@ -139,7 +139,7 @@ void main() {
   });
 
   test('a person with rows cannot disappear', () async {
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     await db.scheduleRepository.insert(aMedicationSchedule(id: 11));
 
     expect(db.delete('nikki_people', where: 'id = ?', whereArgs: [sam]),
@@ -148,10 +148,10 @@ void main() {
 
   test('replacing another person row as yourself clears the old owner',
       () async {
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     await db.scheduleRepository.insert(aMedicationSchedule(id: 500));
 
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     await db.scheduleRepository
         .insert(aMedicationSchedule(id: 500, name: 'Mine'));
 
@@ -166,7 +166,7 @@ void main() {
 
   test('measurements and body settings follow the person and enforce owners',
       () async {
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     await db.measurementRepository.insert(Measurement(
       id: 601,
       time: DateTime(2026, 6, 1, 8),
@@ -177,7 +177,7 @@ void main() {
     await preferences.setHeightCm(170.0);
     await preferences.setWeightUnit(WeightUnit.kg);
 
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     await db.measurementRepository.insert(Measurement(
       id: 602,
       time: DateTime(2026, 6, 1, 8),
@@ -206,7 +206,7 @@ void main() {
       isEmpty,
     );
 
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     final selfList =
         (await db.providers(preferences)).measurements.measurements;
     expect(selfList.map((m) => m.id), [601]);

@@ -39,10 +39,8 @@ void main() {
   late ScheduleStateProvider states;
   late PlacementManager placements;
 
-  setUp(() async {
-    SharedPreferences.setMockInitialValues({});
-    db = await AppDatabase.getInstance().database;
-    preferences = await PreferencesService.init();
+  Future<void> openAs(int person) async {
+    preferences = preferences.select(person);
     (
       :intakes,
       :supplies,
@@ -51,9 +49,16 @@ void main() {
       measurements: _,
       meals: _
     ) = await db.providers(preferences);
-    states = ScheduleStateProvider(db: db);
+    states = ScheduleStateProvider(db: db, person: person);
     await states.fetchStates();
     placements = PlacementManager(intakes, preferences, states);
+  }
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    db = await AppDatabase.getInstance().database;
+    preferences = await PreferencesService.init();
+    await openAs(yourself);
     for (final id in [1, 2]) {
       await db.scheduleRepository.insert(aMedicationSchedule(
         id: id,
@@ -178,19 +183,17 @@ void main() {
     test('leaves the rows of another person alone', () async {
       final mine = await save('Mine', [thigh]);
       await db.insert('nikki_people', {'id': sam, 'name': 'Sam'});
-      preferences.selectPerson(sam);
-      addTearDown(() => preferences.selectPerson(yourself));
+      await openAs(sam);
       await preferences.setPlacementsList([thigh]);
-      await inject(11, [thigh]);
+      await db.scheduleRepository.insert(aMedicationSchedule(id: 3));
+      await inject(11, [thigh], schedule: 3);
       await save('Sams', [thigh]);
 
       await placements.rename(thigh, hip);
 
       expect(intakes.intakes.single.placements, [hip]);
       expect(states.siteGroups.single.sites, [hip]);
-      preferences.selectPerson(yourself);
-      await intakes.fetchIntakes();
-      await states.fetchStates();
+      await openAs(yourself);
       expect(preferences.placementsList, [thigh, belly]);
       expect(intakes.intakes.first.placements, [thigh, belly]);
       expect(states.siteGroups, [mine]);
@@ -357,14 +360,12 @@ void main() {
 
     test('belongs to one person and takes its owner along', () async {
       await db.insert('nikki_people', {'id': sam, 'name': 'Sam'});
-      preferences.selectPerson(sam);
-      addTearDown(() => preferences.selectPerson(yourself));
+      await openAs(sam);
       final sams = await save('Sams', [thigh]);
       await states.saveSiteGroup(sams);
       expect(states.siteGroups, [sams]);
 
-      preferences.selectPerson(yourself);
-      await states.fetchStates();
+      await openAs(yourself);
       expect(states.siteGroups, isEmpty);
 
       await states.deleteSiteGroup(sams);

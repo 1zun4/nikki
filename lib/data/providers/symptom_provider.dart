@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/services/db/owners.dart';
@@ -9,24 +10,27 @@ import 'package:sqflite/sqlite_api.dart';
 
 /// @agent claude-opus-5-6
 class SymptomProvider extends ChangeNotifier {
+  final int person;
   final Repository<Symptom> _symptomRepository;
   final Repository<SymptomCheck> _checkRepository;
   List<Symptom> _symptoms = [];
   List<SymptomCheck> _checks = [];
   bool _isLoading = true;
 
-  SymptomProvider({Database? db})
+  SymptomProvider({Database? db, this.person = yourself})
       : _symptomRepository = Repository(
           db: db,
           tableName: 'nikki_symptoms',
           toMap: (it) => it.toMap(),
           fromMap: Symptom.fromMap,
+          person: person,
         ),
         _checkRepository = Repository(
           db: db,
           tableName: 'nikki_symptom_checks',
           toMap: (it) => it.toMap(),
           fromMap: SymptomCheck.fromMap,
+          person: person,
         ) {
     fetchSymptoms();
   }
@@ -77,7 +81,7 @@ class SymptomProvider extends ChangeNotifier {
     await db.transaction((txn) async {
       if (check != null) await _insertCheck(txn, check);
       await txn.insert('nikki_symptoms', symptom.toMap());
-      await setOwner(txn, 'nikki_symptoms', symptom.id);
+      await setOwner(txn, 'nikki_symptoms', symptom.id, person: person);
     });
     await fetchSymptoms();
   }
@@ -103,6 +107,6 @@ class SymptomProvider extends ChangeNotifier {
       check.toMap(),
       conflictAlgorithm: ConflictAlgorithm.ignore,
     );
-    await setOwner(txn, 'nikki_symptom_checks', check.id);
+    await setOwner(txn, 'nikki_symptom_checks', check.id, person: person);
   }
 }
