@@ -3815,12 +3815,55 @@ class TranslationsDe extends Translations
   String importWhichUnit({required Object what, required Object value}) =>
       '${what} in der Datei: ${value}. Welche Einheit?';
   @override
-  String get importHeightOnlyYours =>
-      'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.';
-  @override
   String get longestGoalRun => 'Längste Serie bis zum Ziel';
   @override
   String get currentGoalRun => 'Serie bis jetzt';
+  @override
+  String get importHeightOnlyYours =>
+      'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.';
+  @override
+  String get LevelsCalibration => 'Kurve an Bluttests anpassen';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Gleicht die geschätzte Kurve an deine gemessenen Werte an';
+  @override
+  String get addWastedAmount => 'Verworfene Menge hinzufügen';
+  @override
+  String get clear => 'Leeren';
+  @override
+  String get addDeadSpace => 'Totraum hinzufügen';
+  @override
+  String get suggested => 'Vorschlag';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Spritze mit wenig Totraum';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Nadel mit wenig Totraum';
+  @override
+  String get deadSpaceFixedNeedle => 'Spritze mit fester Nadel';
+  @override
+  String get deadSpaceCustom => 'Eigener Wert';
+  @override
+  String get enterDeadSpace => 'Totraum eintippen';
+  @override
+  String get syringeType => 'Art der Spritze';
+  @override
+  String get needleType => 'Art der Nadel';
+  @override
+  String get notSpecified => 'Nicht angegeben';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Wenig Totraum';
+  @override
+  String get syringeTypeFixedNeedle => 'Feste Nadel';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Wenig Totraum';
+  @override
+  String get ok => 'OK';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -6514,10 +6557,32 @@ extension on TranslationsDe {
           'importWhichUnit' => (
                   {required Object what, required Object value}) =>
               '${what} in der Datei: ${value}. Welche Einheit?',
-          'importHeightOnlyYours' =>
-            'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.',
           'longestGoalRun' => 'Längste Serie bis zum Ziel',
           'currentGoalRun' => 'Serie bis jetzt',
+          'importHeightOnlyYours' =>
+            'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.',
+          'LevelsCalibration' => 'Kurve an Bluttests anpassen',
+          'LevelsCalibrationDescription' =>
+            'Gleicht die geschätzte Kurve an deine gemessenen Werte an',
+          'addWastedAmount' => 'Verworfene Menge hinzufügen',
+          'clear' => 'Leeren',
+          'addDeadSpace' => 'Totraum hinzufügen',
+          'suggested' => 'Vorschlag',
+          'deadSpaceStandard' => 'Standard',
+          'deadSpaceLowDeadSpaceSyringe' => 'Spritze mit wenig Totraum',
+          'deadSpaceLowDeadSpaceNeedle' => 'Nadel mit wenig Totraum',
+          'deadSpaceFixedNeedle' => 'Spritze mit fester Nadel',
+          'deadSpaceCustom' => 'Eigener Wert',
+          'enterDeadSpace' => 'Totraum eintippen',
+          'syringeType' => 'Art der Spritze',
+          'needleType' => 'Art der Nadel',
+          'notSpecified' => 'Nicht angegeben',
+          'syringeTypeStandard' => 'Standard',
+          'syringeTypeLowDeadSpace' => 'Wenig Totraum',
+          'syringeTypeFixedNeedle' => 'Feste Nadel',
+          'needleTypeStandard' => 'Standard',
+          'needleTypeLowDeadSpace' => 'Wenig Totraum',
+          'ok' => 'OK',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

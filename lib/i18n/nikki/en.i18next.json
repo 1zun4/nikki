@@ -1520,9 +1520,15 @@
   "dueForOthers": "Dose due: {{names}}",
   "showEverybody": "Show everybody",
   "importWhichUnit": "{{what}} in the file: {{value}}. Which unit?",
-  "importHeightOnlyYours": "Nikki keeps height and goal weight only for you. They are left out here.",
   "longestGoalRun": "Longest run up to the goal",
   "currentGoalRun": "Run up to now",
   "enteredDays_one": "{{count}} entered day",
-  "enteredDays_other": "{{count}} entered days"
+  "enteredDays_other": "{{count}} entered days",
+  "importHeightOnlyYours": "Nikki keeps height and goal weight only for you. They are left out here.",
+  "LevelsCalibration": "Fit the curve to blood tests",
+  "LevelsCalibrationDescription": "Scales the estimated curve to the values you measured",
+  "deadSpaceLowDeadSpaceSyringe": "Syringe with low dead space",
+  "deadSpaceLowDeadSpaceNeedle": "Needle with low dead space",
+  "deadSpaceFixedNeedle": "Syringe with a fixed needle",
+  "enterDeadSpace": "Type the dead space"
 }

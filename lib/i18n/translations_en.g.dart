@@ -414,12 +414,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Taken intakes will appear here'
   String get empty_intakes => 'Taken intakes will appear here';
 
-  /// en: 'Calibration'
-  String get LevelsCalibration => 'Calibration';
+  /// en: 'Fit the curve to blood tests'
+  String get LevelsCalibration => 'Fit the curve to blood tests';
 
-  /// en: 'Calibrate simulator based on blood tests'
+  /// en: 'Scales the estimated curve to the values you measured'
   String get LevelsCalibrationDescription =>
-      'Calibrate simulator based on blood tests';
+      'Scales the estimated curve to the values you measured';
 
   /// en: 'Time on HRT'
   String get HrtCounter => 'Time on HRT';
@@ -517,20 +517,20 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Standard'
   String get deadSpaceStandard => 'Standard';
 
-  /// en: 'Low dead space syringe'
-  String get deadSpaceLowDeadSpaceSyringe => 'Low dead space syringe';
+  /// en: 'Syringe with low dead space'
+  String get deadSpaceLowDeadSpaceSyringe => 'Syringe with low dead space';
 
-  /// en: 'Low dead space needle'
-  String get deadSpaceLowDeadSpaceNeedle => 'Low dead space needle';
+  /// en: 'Needle with low dead space'
+  String get deadSpaceLowDeadSpaceNeedle => 'Needle with low dead space';
 
-  /// en: 'Fixed needle syringe'
-  String get deadSpaceFixedNeedle => 'Fixed needle syringe';
+  /// en: 'Syringe with a fixed needle'
+  String get deadSpaceFixedNeedle => 'Syringe with a fixed needle';
 
   /// en: 'Custom'
   String get deadSpaceCustom => 'Custom';
 
-  /// en: 'Enter a dead space'
-  String get enterDeadSpace => 'Enter a dead space';
+  /// en: 'Type the dead space'
+  String get enterDeadSpace => 'Type the dead space';
 
   /// en: 'Notes'
   String get notes => 'Notes';
@@ -5521,15 +5521,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String importWhichUnit({required Object what, required Object value}) =>
       '${what} in the file: ${value}. Which unit?';
 
-  /// en: 'Nikki keeps height and goal weight only for you. They are left out here.'
-  String get importHeightOnlyYours =>
-      'Nikki keeps height and goal weight only for you. They are left out here.';
-
   /// en: 'Longest run up to the goal'
   String get longestGoalRun => 'Longest run up to the goal';
 
   /// en: 'Run up to now'
   String get currentGoalRun => 'Run up to now';
+
+  /// en: 'Nikki keeps height and goal weight only for you. They are left out here.'
+  String get importHeightOnlyYours =>
+      'Nikki keeps height and goal weight only for you. They are left out here.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -6320,9 +6320,9 @@ extension on Translations {
           'deleteSchedule' => ({required Object name}) => 'Delete ${name}?',
           'addNotification' => 'Add a notification',
           'empty_intakes' => 'Taken intakes will appear here',
-          'LevelsCalibration' => 'Calibration',
+          'LevelsCalibration' => 'Fit the curve to blood tests',
           'LevelsCalibrationDescription' =>
-            'Calibrate simulator based on blood tests',
+            'Scales the estimated curve to the values you measured',
           'HrtCounter' => 'Time on HRT',
           'HrtCounterDescription' =>
             'Show how long you\'ve been on HRT and your total intakes',
@@ -6357,11 +6357,11 @@ extension on Translations {
           'addDeadSpace' => 'Add dead space',
           'suggested' => 'Suggested',
           'deadSpaceStandard' => 'Standard',
-          'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
-          'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
-          'deadSpaceFixedNeedle' => 'Fixed needle syringe',
+          'deadSpaceLowDeadSpaceSyringe' => 'Syringe with low dead space',
+          'deadSpaceLowDeadSpaceNeedle' => 'Needle with low dead space',
+          'deadSpaceFixedNeedle' => 'Syringe with a fixed needle',
           'deadSpaceCustom' => 'Custom',
-          'enterDeadSpace' => 'Enter a dead space',
+          'enterDeadSpace' => 'Type the dead space',
           'notes' => 'Notes',
           'injectionType' => 'Injection type',
           'intramuscular' => 'Intramuscular',
@@ -8272,10 +8272,10 @@ extension on Translations {
           'importWhichUnit' => (
                   {required Object what, required Object value}) =>
               '${what} in the file: ${value}. Which unit?',
-          'importHeightOnlyYours' =>
-            'Nikki keeps height and goal weight only for you. They are left out here.',
           'longestGoalRun' => 'Longest run up to the goal',
           'currentGoalRun' => 'Run up to now',
+          'importHeightOnlyYours' =>
+            'Nikki keeps height and goal weight only for you. They are left out here.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
