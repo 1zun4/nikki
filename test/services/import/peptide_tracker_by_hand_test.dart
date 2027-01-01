@@ -857,6 +857,57 @@ void main() {
     }
   });
 
+  test('a time the clocks skipped is the one after the change', () async {
+    await bring(_file({
+      'dose_history': [
+        _entry(_dose, {'taken': 'Mar 29, 2026 2:30 AM'})
+      ],
+    }, exportedAt: 'Apr 2, 2026 9:00 AM CEST'));
+    expect((await intakes()).single.takenDateTime!.toUtc(),
+        DateTime.utc(2026, 3, 29, 1, 30));
+  });
+
+  test('a dose of two running schedules with one name has none', () async {
+    for (final (count, isLinked) in [(1, true), (2, false)]) {
+      final incoming = await read(_file({
+        'treatment_plans': [
+          for (var i = 0; i < count; i++)
+            _entry(_plan, {'added': 'Feb 1, 2026 6:0$i PM CET'}),
+        ],
+        'dose_history': [_entry(_dose)],
+      }));
+      final dose =
+          incoming.rows.singleWhere((it) => it.table == 'medication_intakes');
+      expect(dose.values['scheduleId'], isLinked ? isNotNull : isNull);
+      expect(
+          incoming.unusedParts
+              .any((it) => it.field == t.importFieldTreatmentPlan),
+          !isLinked);
+    }
+  });
+
+  test('a schedule with two doses at one time says it is not known', () async {
+    final period = (_entry(_plan)['dosing_schedules'] as List).single;
+    final file = _file({
+      'treatment_plans': [
+        _entry(_plan, {
+          'dosing_schedules': [
+            period,
+            {
+              ...period as Map<String, Object?>,
+              'weekdays': ['Mon'],
+            },
+          ],
+        }),
+      ],
+    });
+    expect((await read(file)).notices,
+        contains(t.importRhythmUnknown(name: 'Sermorelin - evenings')));
+    await bring(file);
+    expect((await regimen()).dosesOn(feb(9)).map((it) => it.time),
+        everyElement(isNull));
+  });
+
   test('a schedule never mixes two units', () async {
     Map<String, Object?> period(String from, String amount, String unit) => {
           ...((_entry(_plan)['dosing_schedules'] as List).single as Map)
