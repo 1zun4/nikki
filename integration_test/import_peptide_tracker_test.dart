@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/ui/views/household/person_bar.dart';
 import 'package:patrol/patrol.dart';
 
 import '../test/services/import/peptide_tracker_exports.dart';
@@ -91,6 +92,59 @@ void main() {
     await $.goBack();
     await $.openIntakes();
     await $('Jan 12, 2026').waitUntilVisible();
+  });
+
+  patrolTest('a file brings a second person with a diary of their own',
+      ($) async {
+    await $.launchApp();
+    await $.openImport(download(asExport(anExport(
+      plans: [
+        aPlan(
+          compound: 'Semaglutide',
+          person: 'Kim',
+          status: 'Ended',
+          dosing: [aDosing(ends: 'Jan 11, 2026')],
+          lastUpdated: 'Jan 12, 2026 9:00 AM GMT+1',
+        ),
+      ],
+      changes: [
+        aChange(
+          compound: 'Semaglutide',
+          person: 'Kim',
+          to: 'Ended',
+          changed: 'Jan 12, 2026 9:00 AM GMT+1',
+        ),
+      ],
+      doses: [
+        aLoggedDose('Jan 5, 2026 9:10 PM GMT+1'),
+        aLoggedDose('Jan 11, 2026 9:10 PM GMT+1',
+            compound: 'Semaglutide', person: 'Kim'),
+      ],
+      inventory: [
+        aStoredVial(label: 'Blue cap'),
+        aStoredVial(compound: 'Semaglutide', person: 'Kim', label: 'Green cap'),
+      ],
+    ))));
+    await $(importConfirm).tap();
+    await $.waitUntilGone($(importConfirm));
+    await $.goBack();
+
+    await $(PersonBar).$('You').waitUntilVisible();
+    await $.openIntakes();
+    await $('Jan 5, 2026').waitUntilVisible();
+    expect($('Jan 11, 2026'), findsNothing);
+
+    await $.showDiaryOf('Kim');
+    await $.openIntakes();
+    await $('Jan 11, 2026').waitUntilVisible();
+    expect($('Jan 5, 2026'), findsNothing);
+    await $.openSupplies();
+    await $('Green cap').waitUntilVisible();
+
+    await $.showDiaryOf('You');
+    await $.openSupplies();
+    await $('Blue cap').waitUntilVisible();
+    expect($('Green cap'), findsNothing);
   });
 
   patrolTest('a file with an unknown time zone changes nothing', ($) async {

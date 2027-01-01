@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/main.dart' as app;
+import 'package:mona/ui/views/household/person_bar.dart';
 import 'package:patrol/patrol.dart';
 
 /// Confirm button in the shared delete-confirmation dialog (see dialogs.dart).
@@ -100,6 +101,14 @@ extension MonaHelper on PatrolIntegrationTester {
       await pump(const Duration(milliseconds: 100));
     }
     expect(finder, findsNothing);
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> showDiaryOf(String name) async {
+    await this(PersonBar).$(Symbols.unfold_more_rounded).tap();
+    await this(SimpleDialog).$(name).tap();
+    await waitUntilGone(this(SimpleDialog));
+    await this(PersonBar).$(name).waitUntilVisible();
   }
 
   /// Switches to the Intakes tab via the bottom navigation bar.
