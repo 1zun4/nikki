@@ -35,9 +35,41 @@
           },
           "pmid": "33894838",
           "doi": "10.1016/S0140-6736(21)00845-X",
-          "quote": "individuals aged 18-55 years with a body-mass index 27·0-39·9 kg/m2 and who were otherwise healthy […] once-weekly subcutaneous cagrilintide (0·16, 0·30, 0·60, 1·2, 2·4, or 4·5 mg) or matched placebo, in combination with once-weekly subcutaneous semaglutide 2·4 mg […] of whom 95 were exposed to treatment […] Cagrilintide 0·16-4·5 mg had a half-life of 159-195 h, with a median tmax of 24-72 h. Semaglutide 2·4 mg had a half-life of 145-165 h, with a median tmax of 12-24 h.",
+          "quote": "individuals aged 18-55 years with a body-mass index 27·0-39·9 kg/m2 and who were otherwise healthy […] once-weekly subcutaneous cagrilintide (0·16, 0·30, 0·60, 1·2, 2·4, or 4·5 mg) or matched placebo, in combination with once-weekly subcutaneous semaglutide 2·4 mg […] of whom 95 were exposed to treatment […] individuals aged 18-55 years with a body-mass index 27·0-39·9 kg/m2 and who were otherwise healthy […] once-weekly subcutaneous cagrilintide (0·16, 0·30, 0·60, 1·2, 2·4, or 4·5 mg) or matched placebo, in combination with once-weekly subcutaneous semaglutide 2·4 mg […] of whom 95 were exposed to treatment […] Cagrilintide 0·16-4·5 mg had a half-life of 159-195 h, with a median tmax of 24-72 h. Semaglutide 2·4 mg had a half-life of 145-165 h, with a median tmax of 12-24 h. Semaglutide 2·4 mg had a half-life of 145-165 h, with a median tmax of 12-24 h.",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "cagrilintide_peak",
+      "compounds": [
+        "cagrilintide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 24,
+        "to": 72
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Injected under the skin once a week together with semaglutide, cagrilintide reached its highest level in the blood after 24 to 72 hours.",
+        "de": "Einmal pro Woche zusammen mit Semaglutid unter die Haut gespritzt, erreichte Cagrilintid seinen höchsten Stand im Blut nach 24 bis 72 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "95 adults with a BMI of 27 to 39.9, some on placebo",
+            "de": "95 Erwachsene mit einem BMI von 27 bis 39,9, einige mit Placebo"
+          },
+          "pmid": "33894838",
+          "doi": "10.1016/S0140-6736(21)00845-X",
+          "quote": "individuals aged 18-55 years with a body-mass index 27·0-39·9 kg/m2 and who were otherwise healthy […] once-weekly subcutaneous cagrilintide (0·16, 0·30, 0·60, 1·2, 2·4, or 4·5 mg) or matched placebo, in combination with once-weekly subcutaneous semaglutide 2·4 mg […] of whom 95 were exposed to treatment […] Cagrilintide 0·16-4·5 mg had a half-life of 159-195 h, with a median tmax of 24-72 h. Semaglutide 2·4 mg had a half-life of 145-165 h, with a median tmax of 12-24 h.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
         }
       ]
     },

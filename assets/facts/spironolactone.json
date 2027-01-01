@@ -37,6 +37,33 @@
       ]
     },
     {
+      "id": "spironolactone_peak",
+      "compounds": [
+        "spironolactone"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 2.6
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In healthy volunteers, spironolactone reaches its highest level in the blood 2.6 hours after a tablet, its breakdown product canrenone after 4.3 hours.",
+        "de": "Bei gesunden Freiwilligen erreicht Spironolacton 2,6 Stunden nach einer Tablette seinen höchsten Stand im Blut, sein Abbauprodukt Canrenon nach 4,3 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Spironolactone (USA)",
+          "setId": "0347c155-4164-46bb-a554-2d5b96489b6f",
+          "quote": "The mean time to reach peak plasma concentration of spironolactone and the active metabolite, canrenone, in healthy volunteers is 2.6 and 4.3 hours, respectively.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "spironolactone_food",
       "compounds": [
         "spironolactone"

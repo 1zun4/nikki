@@ -71,6 +71,33 @@
       ]
     },
     {
+      "id": "finasteride_peak",
+      "compounds": [
+        "finasteride"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 1.3
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In 12 healthy men aged 19 to 42 who took 1 mg a day, finasteride reached its highest level in the blood after 1.3 hours, with a spread of 0.5 hours.",
+        "de": "Bei 12 gesunden Männern zwischen 19 und 42 Jahren, die täglich 1 mg nahmen, erreichte Finasterid seinen höchsten Stand im Blut nach 1,3 Stunden, mit einer Streuung von 0,5 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Finasteride (USA)",
+          "setId": "00e934bb-c15b-490a-a852-839689a1231a",
+          "quote": "Noncompartmental Pharmacokinetic Parameters After Multiple Doses of 1 mg/day inHealthy Men (ages 19 to 42) AUC (ng•hr/mL) Mean (± SD) (n=12) 53 (33.8) Peak Concentration (ng/mL) 9.2 (2.6) Time to Peak (hours) 1.3 (0.5)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "finasteride_pregnancy",
       "compounds": [
         "finasteride"

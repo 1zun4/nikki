@@ -54,6 +54,33 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pioglitazone_peak",
+      "compounds": [
+        "pioglitazone"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 2
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After a tablet, pioglitazone reaches its highest level in the blood within 2 hours. With food it takes 3 to 4 hours, and just as much arrives.",
+        "de": "Nach einer Tablette erreicht Pioglitazon seinen höchsten Stand im Blut innerhalb von 2 Stunden. Mit Essen dauert es 3 bis 4 Stunden, und es kommt genauso viel an."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Pioglitazone (USA)",
+          "setId": "060e3169-46a7-419d-9acc-05586cb2406b",
+          "quote": "Following oral administration of pioglitazone, T max of pioglitazone was within two hours. Food delays the T max to three to four hours but does not alter the extent of absorption (AUC).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }

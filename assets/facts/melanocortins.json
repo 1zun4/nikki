@@ -37,6 +37,33 @@
       ]
     },
     {
+      "id": "bremelanotide_peak",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 1
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After an injection under the skin, bremelanotide reaches its highest level in the blood after about 1 hour, measured between 0.5 and 1 hour.",
+        "de": "Nach einer Spritze unter die Haut erreicht Bremelanotid seinen höchsten Stand im Blut nach etwa 1 Stunde, gemessen zwischen 0,5 und 1 Stunde."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Bremelanotide median T max is approximately 1.0 hour (range: 0.5 - 1.0 hours) in plasma.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "setmelanotide_half_life",
       "compounds": [
         "setmelanotide"
@@ -65,6 +92,33 @@
           "quote": "subcutaneous administration of IMCIVREE 3 mg once daily was estimated to be 75.2 L. […] The effective elimination half-life (t½) of setmelanotide was approximately 11 hours.",
           "checkedBy": "openFda",
           "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "setmelanotide_peak",
+      "compounds": [
+        "setmelanotide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 8
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After an injection of Imcivree under the skin, setmelanotide reaches its highest level in the blood after 8 hours.",
+        "de": "Nach einer Spritze Imcivree unter die Haut erreicht Setmelanotid seinen höchsten Stand im Blut nach 8 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Imcivree (USA)",
+          "setId": "70c3ccf7-4df0-4c75-ba07-fede9970c8d9",
+          "quote": "After subcutaneous injection of IMCIVREE, plasma concentrations of setmelanotide reached maximum concentrations at a median tmax of 8 h after dosing.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
         }
       ]
     },
