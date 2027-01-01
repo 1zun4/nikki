@@ -590,6 +590,8 @@ abstract final class CompoundCatalogue {
     _lib('Oxytocin', const []),
     _lib('P21', const ['P021']),
     _lib('PEG-MGF', const ['Pegylated Mechano Growth Factor']),
+    _lib('Pentosan Polysulfate',
+        const ['Elmiron', 'Pentosan', 'Pentosanpolysulfat', 'PPS']),
     _lib('Pinealon', const ['EDR']),
     _lib('PNC-27', const []),
     _lib('Retatrutide', const ['LY3437943']),
