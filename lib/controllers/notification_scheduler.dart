@@ -151,8 +151,12 @@ class NotificationScheduler {
       final title = person.titled(
         t.notificationMedicationReminderTitle(scheduleName: plan.schedule.name),
       );
-      final body = person._inOwnDay(() => _body(person, plan, localeName));
-      final scheduledDate = plan.scheduledDate ?? plan.dateTime.toDate;
+      final (body, scheduledDate) = person._inOwnDay(
+        () => (
+          _body(person, plan, localeName),
+          plan.scheduledDate ?? plan.dateTime.toDate,
+        ),
+      );
       final slotTime = plan.schedule.scheduling.hasSlots
           ? (plan.scheduledTime ?? TimeOfDay.fromDateTime(plan.dateTime))
           : null;

@@ -17,7 +17,7 @@ class TodayProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   TodayProvider({Listenable? dayStart}) : _dayStart = dayStart {
     WidgetsBinding.instance.addObserver(this);
-    _dayStart?.addListener(_restart);
+    _dayStart?.addListener(_rebuild);
     _scheduleDayChange();
   }
 
@@ -35,6 +35,12 @@ class TodayProvider extends ChangeNotifier with WidgetsBindingObserver {
   void _restart() {
     _refresh();
     _scheduleDayChange();
+  }
+
+  void _rebuild() {
+    _today = Date.today();
+    _scheduleDayChange();
+    notifyListeners();
   }
 
   void _refresh() {
@@ -66,7 +72,7 @@ class TodayProvider extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void dispose() {
     _dayChangeTimer?.cancel();
-    _dayStart?.removeListener(_restart);
+    _dayStart?.removeListener(_rebuild);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

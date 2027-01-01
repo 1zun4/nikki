@@ -340,6 +340,32 @@ void main() {
   });
 
   /// @agent claude-opus-5-6
+  test('a reminder carries the day of its person', () async {
+    when(preferences.logicalDayStartMinutesRaw).thenReturn(0);
+    when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
+        .thenReturn([
+      PlannedNotification(
+        aMedicationSchedule(
+            scheduling: const DynamicIntervalSchedule(intervalDays: 3)),
+        dateTime: DateTime(2026, 6, 5, 3),
+      ),
+    ]);
+
+    await schedulerFor(planner, preferences).regenerateAll('en');
+
+    final payload = verify(plugin.zonedSchedule(
+      id: anyNamed('id'),
+      title: anyNamed('title'),
+      body: anyNamed('body'),
+      scheduledDate: anyNamed('scheduledDate'),
+      notificationDetails: anyNamed('notificationDetails'),
+      androidScheduleMode: anyNamed('androidScheduleMode'),
+      matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+      payload: captureAnyNamed('payload'),
+    )).captured.single;
+    expect(payload, contains('"scheduledDate":"2026-06-05"'));
+  });
+
   group('dated schedules', () {
     final cycle = aMedicationSchedule(
       id: 9,
