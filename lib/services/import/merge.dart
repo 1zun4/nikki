@@ -117,6 +117,8 @@ class Merge {
   final Map<RowLink, Map<String, Object?>> _imported;
   final Map<String, Map<int, int>> _twins = {};
   final Map<MergeRow, Map<int, Decimal>> _similarDraws = {};
+  final Map<MergeRow, Map<int, Decimal>> _changedDraws = {};
+  final Set<MergeRow> _leftAsBefore = {};
   final Map<MergeRow, Map<String, Object?>> _similarTo = {};
   int alreadyFilled = 0;
 
@@ -265,6 +267,8 @@ class Merge {
               .difference(
                   placementsFromJson(current['value'] as String).toSet())
               .isNotEmpty;
+      final followsParent = requiredParents
+          .any((p) => p.state == MergeState.deletedHere || p.followsParent);
       final state = switch (current) {
         null when knownAs == null => MergeState.added,
         null
@@ -286,8 +290,6 @@ class Merge {
           hasNewPlacements ? MergeState.added : MergeState.present,
         _ => MergeState.changed,
       };
-      final followsParent = requiredParents
-          .any((p) => p.state == MergeState.deletedHere || p.followsParent);
       merge._rows[row.link] = MergeRow._(
         row,
         name,
@@ -350,6 +352,17 @@ class Merge {
             (_unexplainedStock[supplyId] ?? Decimal.zero) + amount;
       }
     }
+    final corrected = <int>{};
+    for (final MapEntry(key: row, value: draws) in _changedDraws.entries) {
+      if (written.contains(row)) {
+        corrected.addAll(draws.keys);
+        continue;
+      }
+      for (final MapEntry(key: supplyId, value: amount) in draws.entries) {
+        _unexplainedStock[supplyId] =
+            (_unexplainedStock[supplyId] ?? Decimal.zero) - amount;
+      }
+    }
 
     await _db.transaction((txn) async {
       final batch = txn.batch();
@@ -361,6 +374,11 @@ class Merge {
       final placementJson = <int, Set<String>>{};
       final moleculeJson = <String>{};
       final consumableJson = <String>{};
+      for (final row in _leftAsBefore) {
+        if (!corrected.contains(row.id)) continue;
+        touchedSupplies.add(row.id);
+        _batchAdjustment(batch, row, now);
+      }
 
       for (final row in rows) {
         if (written.contains(row)) {
@@ -950,6 +968,25 @@ class Merge {
         unwritten[id] = (unwritten[id] ?? Decimal.zero) + amount;
       }
     }
+    final corrections = <int, Decimal>{};
+    for (final row in rows) {
+      if (row.table != 'medication_intakes' ||
+          row.state != MergeState.changed) {
+        continue;
+      }
+      final inFile =
+          drawnFrom(incomingSupplies.values, [row._fullValues], fileRecords);
+      final here = drawnFrom(incomingSupplies.values, [row.current!], records);
+      final draws = {
+        for (final id in {...inFile.keys, ...here.keys})
+          id: (inFile[id] ?? Decimal.zero) - (here[id] ?? Decimal.zero),
+      }..removeWhere((_, change) => change == Decimal.zero);
+      if (draws.isEmpty) continue;
+      _changedDraws[row] = draws;
+      for (final MapEntry(key: id, value: change) in draws.entries) {
+        corrections[id] = (corrections[id] ?? Decimal.zero) + change;
+      }
+    }
     final addedIntakes = [
       for (final row in rows)
         if (row.table == 'medication_intakes' &&
@@ -1022,9 +1059,17 @@ class Merge {
           current.startedWith + all - (drawnWithout[item.id] ?? Decimal.zero));
       final (after, drawn) =
           row._isNews ? (item, drawnWith) : (current, drawnWithout);
-      final leftWith = after.clampLeft(
-          after.startedWith + rest + others - (drawn[item.id] ?? Decimal.zero));
-      if (leftWith != leftWithout) row.state = MergeState.changed;
+      final expected =
+          after.startedWith + rest + others - (drawn[item.id] ?? Decimal.zero);
+      final leftWith =
+          after.clampLeft(expected - (corrections[item.id] ?? Decimal.zero));
+      if (after.clampLeft(expected) != leftWithout) {
+        if (leftWith == leftWithout) {
+          _leftAsBefore.add(row);
+        } else {
+          row.state = MergeState.changed;
+        }
+      }
       if (row.state == MergeState.changed) {
         row.values =
             _withStrengthNow(after.withLeft(leftWith).toMap(), row.current!);
