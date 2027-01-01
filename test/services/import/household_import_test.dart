@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/placement_manager.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_intake.dart';
@@ -18,14 +20,17 @@ import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/import/merge.dart';
+import 'package:mona/services/import/mona_backup.dart';
 import 'package:mona/services/import/peptide_tracker.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/vial_store.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../../diary.dart';
+import 'mona_backups.dart';
 import 'peptide_tracker_exports.dart';
 
 const _tablesOfPeople = {
@@ -223,6 +228,17 @@ void main() {
           const [PresetPlacement(PlacementPreset.leftAbdomen)]);
       expect(diaryOf(yourself).preferences.placementsList,
           const [PresetPlacement(PlacementPreset.leftThigh)]);
+
+      final diary = diaryOf(id);
+      withClock(Clock.fixed(DateTime(2026, 1, 20, 12)), () {
+        final planned = NotificationPlanner(
+          diary.intakes,
+          diary.schedules,
+          diary.states.regimenOf,
+        ).planNotifications(maxScheduled: 5);
+        expect(planned, isNotEmpty);
+        expect({for (final it in planned) it.schedule.name}, {'Semaglutide'});
+      });
 
       await diaryOf(id)
           .preferences
@@ -541,6 +557,12 @@ void main() {
         'Our water': null,
         'Their water': kim(),
       });
+      for (final (person, others) in [(yourself, 'Theirs'), (kim(), 'Mine')]) {
+        final vials = await VialStore(db, person: person).vials();
+        final supplies = {for (final it in vials) it.supplyItemId};
+        expect(supplies, isNot(contains(part(others).id)));
+        expect(supplies, contains(part('Ours').id));
+      }
     });
 
     for (final (before, after) in [('Kim', null), ('Anyone', 'Kim')]) {
@@ -581,6 +603,15 @@ void main() {
       expect(await db.dump(), before);
     });
 
+    test('a used supply that alone moves on belongs to everybody', () async {
+      await bring(_export());
+      final merge =
+          await prepare(_export(), answers: const {'person/kim': 'me'});
+      await apply(merge, tick: (row) => row.table == 'supply_items');
+      expect(schedulesOf(kim()), {'Semaglutide'});
+      expect(part('Theirs').owner, isNull);
+    });
+
     test('a powder keeps its person when the file has it mixed', () async {
       final powder =
           aPowder(compound: 'Semaglutide', label: 'Powder', person: 'Kim');
@@ -593,7 +624,10 @@ void main() {
       expect(part('Powder').id, id);
       expect(part('Powder').owner, kim());
       await household.keep(part('Powder'), person: null);
-      expect(diaryOf(yourself).supplies.stock.map((it) => it.id), contains(id));
+      for (final person in [yourself, kim()]) {
+        expect(diaryOf(person).supplies.historyOf(id)?.vial?.mixedOn, isNotNull,
+            reason: '$person');
+      }
     });
 
     test('a powder made for everybody stays so when mixed', () async {
@@ -635,6 +669,8 @@ void main() {
     expect(sitesOn(id, 7), const [CustomPlacement('Belly')]);
     expect(sitesOn(yourself, 7),
         const [PresetPlacement(PlacementPreset.leftAbdomen)]);
+    expect(diaryOf(yourself).preferences.placementsList,
+        contains(const PresetPlacement(PlacementPreset.leftAbdomen)));
   });
 
   test('an answer that changes moves the schedule with all it has', () async {
@@ -683,6 +719,53 @@ void main() {
     expect(diaryOf(yourself).preferences.stockLimits.vialPercent, 35);
     expect(schedulesOf(kim()), {'Semaglutide'});
     expect(changesIn(await prepare(_export(), person: sam)), isEmpty);
+  });
+
+  test('an answer that says what is already so changes nothing', () async {
+    await bring(_export());
+    await household
+        .handOver({idOf('Semaglutide')}, {part('Theirs').id}, to: yourself);
+    final merge = await prepare(_export(), answers: const {'person/kim': 'me'});
+    expect(changesIn(merge), isEmpty);
+  });
+
+  test("one of Mona's backups fills several diaries, each once", () async {
+    final sam = await household.add('Sam');
+    Future<Merge> read(int person) async {
+      final incoming =
+          await const MonaBackup().read(asFile(monaBackup(27)), dayStart: 240);
+      return Merge.prepare(
+        db,
+        'mona',
+        [
+          for (final row in incoming!.rows)
+            if (row.table != 'nikki_measurements') row,
+        ],
+        person: person,
+      );
+    }
+
+    await apply(await read(sam), person: sam);
+    expect(schedulesOf(yourself), isEmpty);
+    expect(daysOf(yourself), isEmpty);
+    expect(diaryOf(yourself).bloodTests.bloodTestsSortedDesc, isEmpty);
+    final (schedules, days) = (schedulesOf(sam), daysOf(sam));
+    expect(days, isNotEmpty);
+
+    await apply(await read(yourself));
+    expect(schedulesOf(yourself), schedules);
+    expect(daysOf(yourself), days);
+    expect(daysOf(sam), days);
+    expect(diaryOf(sam).bloodTests.bloodTestsSortedDesc,
+        hasLength(diaryOf(yourself).bloodTests.bloodTestsSortedDesc.length));
+    final supplies = (await db.query('supply_items')).length;
+    final alex = await household.add('Alex');
+    await apply(await read(alex), person: alex);
+    expect(daysOf(alex), days);
+    expect(await db.query('supply_items'), hasLength(supplies));
+    for (final person in [yourself, sam, alex]) {
+      expect(changesIn(await read(person)), isEmpty);
+    }
   });
 
   for (var seed = 0; seed < 12; seed++) {
