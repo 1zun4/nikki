@@ -1,0 +1,112 @@
+{
+  "title": {
+    "en": "Eloralintide",
+    "de": "Eloralintid"
+  },
+  "facts": [
+    {
+      "id": "eloralintide_mechanism",
+      "compounds": [
+        "eloralintide"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Eloralintide activates the receptors of amylin, a hormone from the pancreas that makes you feel full.",
+        "de": "Eloralintid aktiviert die Rezeptoren von Amylin, einem Hormon der Bauchspeicheldrüse, das satt macht."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "42745233",
+          "doi": "10.1097/CRD.0000000000001468",
+          "quote": "eloralintide, a selective long-acting amylin receptor agonist",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "36883831",
+          "doi": "10.1097/CRD.0000000000000513",
+          "quote": "Amylin, released with insulin from beta cells in the pancreas, induces its satiating effect via both the homoeostatic and hedonic regions of the brain.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "eloralintide_weight",
+      "compounds": [
+        "eloralintide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 48 weeks, adults with obesity or overweight without type 2 diabetes lost 9% of their weight on average with 1 mg a week, 12% with 3 mg, 18% with 6 mg and 20% with 9 mg. With placebo it was 0.4%. The maker paid for the study.",
+        "de": "In 48 Wochen verloren Erwachsene mit Adipositas oder Übergewicht ohne Typ-2-Diabetes im Schnitt 9 % ihres Gewichts mit 1 mg pro Woche, 12 % mit 3 mg, 18 % mit 6 mg und 20 % mit 9 mg. Mit Placebo waren es 0,4 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "263 adults with obesity or overweight without type 2 diabetes",
+            "de": "263 Erwachsene mit Adipositas oder Übergewicht ohne Typ-2-Diabetes"
+          },
+          "pmid": "41207310",
+          "doi": "10.1016/S0140-6736(25)02155-5",
+          "quote": "Individuals aged 18-75 years with a BMI of 30 kg/m2 or higher, or a BMI of 27 kg/m2 or higher with at least one weight-related comorbidity and without type 2 diabetes were randomly assigned (2:1:1:1:2:1:2) to receive once-per-week subcutaneous injections of placebo or eloralintide at 1 mg, 3 mg, 6 mg, or 9 mg, or dose escalations of 6-9 mg or 3-9 mg for 48 weeks. […] 263 participants (mean age […] The mean percent change in bodyweight from baseline after 48 weeks (efficacy estimand) was -9% (1 mg, 95% CI -12·6 to -6·3), -12% (3 mg, -14·9 to -9·8), -18% (6 mg, -20·7 to -14·5), -20% (9 mg, -22·7 to -17·5) […] compared with -0·4% (-2·2 to 1·4) in the placebo group. […] Eli Lilly.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "eloralintide_nausea",
+      "compounds": [
+        "eloralintide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Over 48 weeks, 11% felt sick with 1 mg a week, 13% with 3 mg, 64% with 6 mg and 33% with 9 mg. With placebo it was 14%. The maker paid for the study.",
+        "de": "In 48 Wochen war 11 % mit 1 mg pro Woche übel, 13 % mit 3 mg, 64 % mit 6 mg und 33 % mit 9 mg. Mit Placebo waren es 14 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "263 adults with obesity or overweight without type 2 diabetes",
+            "de": "263 Erwachsene mit Adipositas oder Übergewicht ohne Typ-2-Diabetes"
+          },
+          "pmid": "41207310",
+          "doi": "10.1016/S0140-6736(25)02155-5",
+          "quote": "Individuals aged 18-75 years with a BMI of 30 kg/m2 or higher, or a BMI of 27 kg/m2 or higher with at least one weight-related comorbidity and without type 2 diabetes were randomly assigned (2:1:1:1:2:1:2) to receive once-per-week subcutaneous injections of placebo or eloralintide at 1 mg, 3 mg, 6 mg, or 9 mg, or dose escalations of 6-9 mg or 3-9 mg for 48 weeks. […] 263 participants (mean age […] nausea (1 mg 11%, 3 mg 13%, 6 mg 64%, 9 mg 33%, 6-9 mg 54%, 3-9 mg 25%, and placebo 14%) […] Eli Lilly.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "eloralintide_fatigue",
+      "compounds": [
+        "eloralintide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Over 48 weeks, 13% were fatigued with 3 mg a week, 29% with 6 mg and 43% with 9 mg. With 1 mg it was 0%, with placebo 12%. The maker paid for the study.",
+        "de": "In 48 Wochen litten 13 % mit 3 mg pro Woche an Erschöpfung, 29 % mit 6 mg und 43 % mit 9 mg. Mit 1 mg waren es 0 %, mit Placebo 12 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "263 adults with obesity or overweight without type 2 diabetes",
+            "de": "263 Erwachsene mit Adipositas oder Übergewicht ohne Typ-2-Diabetes"
+          },
+          "pmid": "41207310",
+          "doi": "10.1016/S0140-6736(25)02155-5",
+          "quote": "Individuals aged 18-75 years with a BMI of 30 kg/m2 or higher, or a BMI of 27 kg/m2 or higher with at least one weight-related comorbidity and without type 2 diabetes were randomly assigned (2:1:1:1:2:1:2) to receive once-per-week subcutaneous injections of placebo or eloralintide at 1 mg, 3 mg, 6 mg, or 9 mg, or dose escalations of 6-9 mg or 3-9 mg for 48 weeks. […] 263 participants (mean age […] fatigue (1 mg 0%, 3 mg 13%, 6 mg 29%, 9 mg 43%, 6-9 mg 46%, 3-9 mg 21%, and placebo 12%) […] Eli Lilly.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

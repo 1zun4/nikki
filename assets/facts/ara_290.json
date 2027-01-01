@@ -1,0 +1,116 @@
+{
+  "title": {
+    "en": "ARA-290 (cibinetide)",
+    "de": "ARA-290 (Cibinetid)"
+  },
+  "facts": [
+    {
+      "id": "ara_290_mechanism",
+      "compounds": [
+        "ara-290"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "ARA-290 (cibinetide) is a chain of 11 amino acids modelled on a part of EPO, the hormone that drives the making of red blood cells. It activates another receptor than the one EPO uses for that, called the innate repair receptor.",
+        "de": "ARA-290 (Cibinetid) ist eine Kette aus 11 Aminosäuren nach dem Vorbild eines Teils von EPO, dem Hormon, das die Bildung roter Blutkörperchen antreibt. Es aktiviert einen anderen Rezeptor als den, den EPO dafür nutzt, den „innate repair receptor“."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "25728128",
+          "doi": "10.1016/j.pharmthera.2015.02.005",
+          "quote": "Whereas EPO stimulates red cell progenitors by binding to an EPO receptor (EPOR) homodimer, a heterodimer receptor complex composed of EPOR and β common receptor (βcR) subunits, termed the innate repair receptor (IRR), activates tissue protection and repair. […] EPO derivatives have been developed which selectively activate the IRR without interacting with the EPOR homodimer. The latest generation of specific ligands of the IRR includes an 11 amino acid peptide modeled from the three dimensional structure of the EPO in the region of helix B called pyroglutamate helix B surface peptide (pHBSP; ARA-290).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ara_290_sarcoidosis_nerves",
+      "compounds": [
+        "ara-290"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In people with sarcoidosis, nerve damage and nerve pain, the area of fine nerves in the cornea grew more in 28 days with 4 mg of cibinetide a day than with placebo. With 1 mg and 8 mg there was no clear difference. Pain eased in all groups, also with placebo.",
+        "de": "Bei Menschen mit Sarkoidose, Nervenschäden und Nervenschmerzen wuchs die Fläche feiner Nerven in der Hornhaut in 28 Tagen mit 4 mg Cibinetid am Tag stärker als mit Placebo. Mit 1 mg und 8 mg gab es keinen klaren Unterschied. Der Schmerz ließ in allen Gruppen nach, auch mit Placebo."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "64 people with sarcoidosis, loss of fine nerves and nerve pain",
+            "de": "64 Menschen mit Sarkoidose, Verlust feiner Nerven und Nervenschmerzen"
+          },
+          "pmid": "28475703",
+          "doi": "10.1167/iovs.16-21291",
+          "quote": "This phase 2b, 28-day, randomized trial of 64 subjects with sarcoid-associated SNFL and neuropathic pain assessed the effect of cibinetide on corneal nerve fiber area (CNFA) […] Cibinetide (1, 4, or 8 mg/day) was compared to placebo. […] The placebo-corrected mean change from baseline CNFA (μm2) at day 28 was 109 (95% confidence interval [CI], -429, 647), 697 (159, 1236; P = 0.012), and 431 (-130, 992) in the 1, 4, and 8 mg groups, respectively. […] Pain improved significantly in all groups",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ara_290_sarcoidosis_symptoms",
+      "compounds": [
+        "ara-290"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "People with sarcoidosis and damaged fine nerves got 2 mg of ARA-290 into a vein 3 times a week for 4 weeks. A score of nerve symptoms fell by 11.5 points, with placebo by 2.9. Average pain and tiredness improved equally in both groups.",
+        "de": "Menschen mit Sarkoidose und geschädigten feinen Nerven bekamen 2 mg ARA-290 in eine Vene, 3-mal pro Woche, 4 Wochen lang. Ein Wert für Nervenbeschwerden sank um 11,5 Punkte, mit Placebo um 2,9. Schmerz und Müdigkeit besserten sich im Schnitt in beiden Gruppen gleich."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "22 people with sarcoidosis",
+            "de": "22 Menschen mit Sarkoidose"
+          },
+          "pmid": "23168581",
+          "doi": "10.2119/molmed.2012.00332",
+          "quote": "A total of 22 patients diagnosed with sarcoidosis and symptoms of SFN were enrolled in a double-blind, placebo-controlled exploratory trial consisting of three times weekly intravenous dosing of ARA 290 (2 mg; n = 12) or placebo (n = 10) for 4 wks. […] The ARA 290 group showed significant (p < 0.05) improvement at wk 4 in SFNSL score compared with placebo (Δ -11.5 ± 3.04 versus Δ -2.9 ± 3.34 [standard error of the mean]). […] The mean BPI and FAS scores improved significantly but equivalently in both patient groups.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ara_290_diabetic_eye",
+      "compounds": [
+        "ara-290"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "People with swelling of the retina from diabetes injected 4 mg of cibinetide under the skin every day for 12 weeks. Compared with the start, neither sight nor the thickness of the retina improved on average, a score from a questionnaire about seeing did. Some of the authors own shares in the maker.",
+        "de": "Menschen mit einer Schwellung der Netzhaut durch Diabetes spritzten sich täglich 4 mg Cibinetid unter die Haut, 12 Wochen lang. Verglichen mit dem Beginn besserten sich im Schnitt weder Sehschärfe noch Netzhautdicke, wohl aber der Wert eines Fragebogens zum Sehen. Einige Autoren besitzen Anteile am Hersteller."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "9 people with diabetic macular edema",
+            "de": "9 Menschen mit diabetischem Makulaödem"
+          },
+          "pmid": "32674280",
+          "doi": "10.3390/jcm9072225",
+          "quote": "Patients self-administered cibinetide 4 mg/day subcutaneously for 12 weeks. […] Nine patients were recruited; eight completed the study. There was no improvement in mean change baseline-week 12 in BCVA (-2.9 + 5.0), CRT (10 + 94.6 microns), central retinal sensitivity (-0.53 + 1.9 dB) or tear production (-0.13 + 7.7 mm), but there was an improvement in National Eye Institute Visual Function Questionnaire (NEI VFQ-25) composite scores",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "9 people with diabetic macular edema",
+            "de": "9 Menschen mit diabetischem Makulaödem"
+          },
+          "pmid": "32674280",
+          "doi": "10.3390/jcm9072225",
+          "quote": "Nine patients were recruited; eight completed the study. […] Rita I Kirk, Ann Dunne, Anthony Cerami and Michael Brines are officers and own stock in Araim Pharmaceuticals, which is developing cibinetide for clinical use.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

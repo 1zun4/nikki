@@ -1,0 +1,122 @@
+{
+  "title": {
+    "en": "Glutathione",
+    "de": "Glutathion"
+  },
+  "facts": [
+    {
+      "id": "glutathione_oral_levels",
+      "compounds": [
+        "glutathione"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After 6 months with 1,000 mg of glutathione by mouth a day, its level in red blood cells, blood plasma and lymphocytes was 30 to 35% higher than before. In most cases it was back at the starting value 1 month after stopping.",
+        "de": "Nach 6 Monaten mit 1.000 mg Glutathion am Tag zum Schlucken lag sein Gehalt in roten Blutkörperchen, Blutplasma und Lymphozyten 30 bis 35 % höher als davor. Meist war er 1 Monat nach dem Absetzen wieder beim Ausgangswert."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "54 adults who don't smoke, some on a lower dose or placebo",
+            "de": "54 Erwachsene, die nicht rauchen, einige mit niedrigerer Dosis oder Placebo"
+          },
+          "pmid": "24791752",
+          "doi": "10.1007/s00394-014-0706-z",
+          "quote": "A 6-month randomized, double-blinded, placebo-controlled trial of oral GSH (250 or 1,000 mg/day) on GSH levels in blood, erythrocytes, plasma, lymphocytes and exfoliated buccal mucosal cells was conducted in 54 non-smoking adults. […] At 6 months, mean GSH levels increased 30-35 % in erythrocytes, plasma and lymphocytes and 260 % in buccal cells in the high-dose group (P < 0.05). […] In most cases, the increases were dose and time dependent, and levels returned to baseline after a 1-month washout period.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "glutathione_oral_skin",
+      "compounds": [
+        "glutathione"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "With 500 mg of glutathione by mouth a day, skin became lighter than with placebo at 2 of 6 measured places within 4 weeks: on the right side of the face and the left forearm. A review of 5 controlled studies also saw lighter skin, but not for good.",
+        "de": "Mit 500 mg Glutathion am Tag zum Schlucken wurde die Haut an 2 von 6 gemessenen Stellen innerhalb von 4 Wochen heller als mit Placebo: an der rechten Gesichtshälfte und am linken Unterarm. Eine Übersicht von 5 Vergleichsstudien sah ebenfalls hellere Haut, aber nicht auf Dauer."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "60 healthy medical students in Bangkok",
+            "de": "60 gesunde Medizinstudierende in Bangkok"
+          },
+          "pmid": "20524875",
+          "doi": "10.3109/09546631003801619",
+          "quote": "King Chulalongkorn Memorial Hospital, Bangkok, Thailand […] Sixty otherwise healthy medical students were randomized to receive either glutathione capsules, 500 mg/day in two divided doses, or placebo for 4 weeks. […] At 4 weeks, the melanin indices decreased consistently at all six sites in subjects who received glutathione. The reductions were statistically significantly greater than those receiving placebo at two sites, namely the right side of the face and the sun-exposed left forearm",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "39444151",
+          "doi": "10.1111/ijd.17535",
+          "quote": "Five randomized controlled trials and a single open-arm clinical study on oral glutathione at doses of 250 mg once a day, 250 mg twice a day, and 500 mg once a day showed a significant reduction in the melanin index compared to placebo. […] Topical versus oral glutathione both provide moderately efficacious skin-lightening outcomes that are localized versus generalized and have minimal versus substantial adverse effects, but they are unsustainable",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A review with studies up to March 2026 calls the evidence limited: the improvements were small and varied, the studies mostly small and short. It says this is too little for routine cosmetic use.",
+            "de": "Eine Übersicht mit Studien bis März 2026 nennt die Belege begrenzt: Die Verbesserungen waren klein und unterschiedlich, die Studien meist klein und kurz. Für eine übliche kosmetische Anwendung sei das zu wenig."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "42751591",
+              "doi": "10.25122/jml-2026-0054",
+              "quote": "from inception through March 2026. […] Available literature provides limited evidence of modest, varied skin pigmentation improvements and is generally limited by small sample sizes, methodological differences, the absence of standardized outcomes, and limited follow-up. […] Current evidence is too limited to justify routine use for cosmetic skin lightening",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glutathione_vein_skin",
+      "compounds": [
+        "glutathione"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "A review advises against glutathione into a vein to lighten the skin, because of side effects and lacking effect. Another reports that the drug authority of the Philippines publicly warned about this use because of side effects.",
+        "de": "Eine Übersicht rät von Glutathion in die Vene zum Aufhellen der Haut ab, wegen Nebenwirkungen und fehlender Wirkung. Eine andere berichtet, dass die Arzneimittelbehörde der Philippinen wegen Nebenwirkungen öffentlich vor dieser Anwendung warnte."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "39444151",
+          "doi": "10.1111/ijd.17535",
+          "quote": "Our objective was to review the published evidence and literature on the efficacy and safety of glutathione as a skin-lightening agent and in the treatment of melasma. […] IV glutathione is contraindicated due to lack of efficacy and side effects.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "27088927",
+          "doi": "10.4103/0378-6323.179088",
+          "quote": "the adverse effects caused by intravenous glutathione have led the Food and Drug Administration of Philippines to issue a public warning condemning its use for off-label indications such as skin lightening.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

@@ -288,6 +288,7 @@ void main() {
         'metformin': (6.2, 6.2, 'oral'),
         'pioglitazone': (3, 7, 'oral'),
         'raloxifene': (27.7, 27.7, 'oral'),
+        'rapamycin': (62, 62, 'oral'),
         'retatrutide': (144, 144, 'injection'),
         'semaglutide': (168, 168, 'injection oral'),
         'setmelanotide': (11, 11, 'injection'),
@@ -295,6 +296,7 @@ void main() {
         'spironolactone': (1.4, 1.4, 'oral'),
         'ta-1': (2, 2, 'injection'),
         'tamoxifen': (120, 168, 'oral'),
+        'tesofensine': (234, 234, 'oral'),
         'tirzepatide': (120, 144, 'injection'),
       });
     });
@@ -450,14 +452,17 @@ void _expectOnlyKeys(
 }
 
 const _words = {
+  'seventy-seven': 77,
   'seventy-three': 73,
   'thirty-seven': 37,
   'twenty-nine': 29,
   'twenty-eight': 28,
+  'twenty-four': 24,
   'twenty-two': 22,
   'twenty-one': 21,
   'eight-hour': 8,
   'sixty-two': 62,
+  'sixty-one': 61,
   'fourteen': 14,
   'thirteen': 13,
   'one year': 1,
@@ -467,7 +472,9 @@ const _words = {
   'three': 3,
   'seven': 7,
   'eight': 8,
+  'thirty': 30,
   'fifty': 50,
+  'sixty': 60,
   'four': 4,
   'five': 5,
   'nine': 9,
