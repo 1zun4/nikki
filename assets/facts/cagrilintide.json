@@ -120,8 +120,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "Over 68 weeks, adults with obesity or overweight without diabetes lost 20.4% of their weight on average with CagriSema (2.4 mg each of semaglutide and cagrilintide), with placebo 3.0%. The maker paid for the study.",
-        "de": "In 68 Wochen verloren Erwachsene mit Adipositas oder Übergewicht ohne Diabetes im Schnitt 20,4 % ihres Gewichts mit CagriSema (je 2,4 mg Semaglutid und Cagrilintid), mit Placebo 3,0 %. Der Hersteller bezahlte die Studie."
+        "en": "Over 68 weeks, adults with obesity or overweight without diabetes lost 20.4% of their weight on average with CagriSema (2.4 mg each of semaglutide and cagrilintide a week), with placebo 3.0%. The maker paid for the study.",
+        "de": "In 68 Wochen verloren Erwachsene mit Adipositas oder Übergewicht ohne Diabetes im Schnitt 20,4 % ihres Gewichts mit CagriSema (je 2,4 mg Semaglutid und Cagrilintid pro Woche), mit Placebo 3,0 %. Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
@@ -133,6 +133,18 @@
           "pmid": "40544433",
           "doi": "10.1056/NEJMoa2502081",
           "quote": "we enrolled adults without diabetes […] the combination of semaglutide at a dose of 2.4 mg and cagrilintide at a dose of 2.4 mg […] A total of 3417 participants underwent randomization […] The estimated mean percent change in body weight from baseline to week 68 was -20.4% with cagrilintide-semaglutide as compared with -3.0% with placebo […] adults with overweight or obesity […] Funded by Novo Nordisk",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "3417 adults without diabetes with obesity or overweight",
+            "de": "3417 Erwachsene ohne Diabetes mit Adipositas oder Übergewicht"
+          },
+          "pmid": "41328546",
+          "doi": "10.1161/HYPERTENSIONAHA.125.26055",
+          "quote": "The phase 3a, 68-week REDEFINE 1 trial randomized adults without diabetes […] to once-weekly CagriSema 2.4 mg/2.4 mg",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -170,19 +182,19 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "Of adults with type 2 diabetes, 73.5% reached a long-term blood sugar of 6.5% or less over 68 weeks with CagriSema (2.4 mg each of cagrilintide and semaglutide a week), with placebo 15.9%. The maker paid for the study.",
-        "de": "Von Erwachsenen mit Typ-2-Diabetes erreichten 73,5 % einen Langzeitblutzucker von 6,5 % oder weniger in 68 Wochen mit CagriSema (je 2,4 mg Cagrilintid und Semaglutid pro Woche), mit Placebo 15,9 %. Der Hersteller bezahlte die Studie."
+        "en": "Of adults with type 2 diabetes whose long-term blood sugar was 7% to 10% at the start, 73.5% reached 6.5% or less over 68 weeks with CagriSema (2.4 mg each of cagrilintide and semaglutide a week), with placebo 15.9%. The maker paid for the study.",
+        "de": "Von Erwachsenen mit Typ-2-Diabetes und einem Langzeitblutzucker von anfangs 7 % bis 10 % erreichten 73,5 % in 68 Wochen 6,5 % oder weniger mit CagriSema (je 2,4 mg Cagrilintid und Semaglutid pro Woche), mit Placebo 15,9 %. Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "1206 adults with type 2 diabetes",
-            "de": "1206 Erwachsene mit Typ-2-Diabetes"
+            "en": "1206 adults with type 2 diabetes and a BMI of 27 or more",
+            "de": "1206 Erwachsene mit Typ-2-Diabetes und einem BMI ab 27"
           },
           "pmid": "40544432",
           "doi": "10.1056/NEJMoa2502082",
-          "quote": "type 2 diabetes in a 3:1 ratio to receive once-weekly cagrilintide-semaglutide (2.4 mg each) or placebo, along with lifestyle intervention, for 68 weeks. […] A total of 1206 patients underwent randomization […] The percentage of patients who had a glycated hemoglobin level of 6.5% or less was 73.5% in the cagrilintide-semaglutide group and 15.9% in the placebo group. […] Funded by Novo Nordisk",
+          "quote": "we assigned adults with a body-mass index of 27 or more, a glycated hemoglobin level of 7 to 10%, and type 2 diabetes in a 3:1 ratio to receive once-weekly cagrilintide-semaglutide (2.4 mg each) or placebo, along with lifestyle intervention, for 68 weeks. […] A total of 1206 patients underwent randomization […] The percentage of patients who had a glycated hemoglobin level of 6.5% or less was 73.5% in the cagrilintide-semaglutide group and 15.9% in the placebo group. […] Funded by Novo Nordisk",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -197,20 +209,16 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In a 32-week study in type 2 diabetes, weight fell by 15.6% on average with CagriSema, by 5.1% with semaglutide alone and by 8.1% with cagrilintide alone, each up to 2.4 mg a week. The maker of all three paid.",
-        "de": "In einer 32-Wochen-Studie bei Typ-2-Diabetes sank das Gewicht im Schnitt um 15,6 % mit CagriSema, um 5,1 % mit Semaglutid allein und um 8,1 % mit Cagrilintid allein, jeweils bis 2,4 mg pro Woche. Der Hersteller aller drei Mittel zahlte."
+        "en": "A review of 8 trials with 6898 people estimates that people lose 6.60 percentage points more weight with CagriSema than with semaglutide alone, and 8.15 more than with cagrilintide alone. The results of the trials differed a lot.",
+        "de": "Eine Auswertung von 8 Studien mit 6898 Menschen schätzt, dass Menschen mit CagriSema 6,60 Prozentpunkte mehr Gewicht verlieren als mit Semaglutid allein und 8,15 mehr als mit Cagrilintid allein. Die Ergebnisse der Studien unterschieden sich stark."
       },
       "sources": [
         {
-          "kind": "study",
-          "who": {
-            "en": "92 adults with type 2 diabetes",
-            "de": "92 Erwachsene mit Typ-2-Diabetes"
-          },
-          "pmid": "37364590",
-          "doi": "10.1016/S0140-6736(23)01163-7",
-          "quote": "This 32-week, multicentre, double-blind, phase 2 trial […] Adults with type 2 diabetes […] once-weekly subcutaneous CagriSema, semaglutide, or cagrilintide (all escalated to 2·4 mg). […] 92 participants were randomly assigned […] The mean change in bodyweight from baseline to week 32 (CagriSema: -15·6% [SE 1·26]; semaglutide: -5·1% [1·26]; cagrilintide: -8·1% [1·23]) was greater with CagriSema versus both […] Funding: Novo Nordisk.",
-          "checkedBy": "hand",
+          "kind": "review",
+          "pmid": "42763732",
+          "doi": "10.2147/DMSO.S616418",
+          "quote": "Eight RCTs comprising 6898 participants were included. CagriSema was associated with significantly greater percentage body weight reduction compared to semaglutide [MD -6.60%; 95%CI: -8.51 to -4.68; P<0.0001; I2 =82%], cagrilintide [MD -8.15%; 95%CI: -11.40 to -4.89; P<0.0001; I2 =95%] […] Substantial statistical heterogeneity was observed in several continuous outcomes",
+          "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
       ]
@@ -224,20 +232,16 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In a 32-week study in type 2 diabetes, long-term blood sugar fell on average by 2.2 percentage points with CagriSema, 1.8 with semaglutide alone and 0.9 with cagrilintide alone. The gap to semaglutide can be chance. The maker of all three paid.",
-        "de": "In einer 32-Wochen-Studie bei Typ-2-Diabetes sank der Langzeitblutzucker im Schnitt um 2,2 Prozentpunkte mit CagriSema, 1,8 mit Semaglutid allein und 0,9 mit Cagrilintid allein. Der Abstand zu Semaglutid kann Zufall sein. Der Hersteller aller drei zahlte."
+        "en": "A review of 8 trials with 6898 people estimates that long-term blood sugar falls by 0.09 percentage points more with CagriSema than with semaglutide alone, and by 0.87 more than with cagrilintide alone.",
+        "de": "Eine Auswertung von 8 Studien mit 6898 Menschen schätzt, dass der Langzeitblutzucker mit CagriSema um 0,09 Prozentpunkte stärker sinkt als mit Semaglutid allein und um 0,87 stärker als mit Cagrilintid allein."
       },
       "sources": [
         {
-          "kind": "study",
-          "who": {
-            "en": "92 adults with type 2 diabetes",
-            "de": "92 Erwachsene mit Typ-2-Diabetes"
-          },
-          "pmid": "37364590",
-          "doi": "10.1016/S0140-6736(23)01163-7",
-          "quote": "This 32-week, multicentre, double-blind, phase 2 trial […] Adults with type 2 diabetes […] 92 participants were randomly assigned […] CagriSema: -2·2 percentage points [SE 0·15]; semaglutide: -1·8 percentage points [0·16]; cagrilintide: -0·9 percentage points [0·15]) was greater with CagriSema versus cagrilintide (estimated treatment difference -1·3 percentage points [95% CI -1·7 to -0·8]; p<0·0001), but not versus semaglutide (-0·4 percentage points [-0·8 to 0·0]; p=0·075). […] Funding: Novo Nordisk.",
-          "checkedBy": "hand",
+          "kind": "review",
+          "pmid": "42763732",
+          "doi": "10.2147/DMSO.S616418",
+          "quote": "Eight RCTs comprising 6898 participants were included. […] A greater decrease in the percentage of glycated hemoglobin was also observed for CagriSema than for semaglutide [MD -0.09%; 95%CI: -0.14 to -0.04; P=0.0004; I2 =39%], cagrilintide [MD -0.87%; 95% CI -1.48 to -0.26; p = 0.005; I2 = 97%]",
+          "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
       ]
@@ -249,8 +253,8 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "Over 68 weeks, 79.6% of people without diabetes had stomach or bowel trouble such as nausea, vomiting or diarrhea with CagriSema, with placebo 39.9%. The authors call it mainly passing and mild to moderate. The maker paid for the study.",
-        "de": "In 68 Wochen hatten 79,6 % der Menschen ohne Diabetes mit CagriSema Magen-Darm-Beschwerden wie Übelkeit, Erbrechen oder Durchfall, mit Placebo 39,9 %. Die Autoren nennen sie meist vorübergehend und leicht bis mittelschwer. Der Hersteller bezahlte die Studie."
+        "en": "Over 68 weeks, 79.6% of people without diabetes had stomach or bowel trouble such as nausea, vomiting or diarrhea with CagriSema (2.4 mg each of its two parts), with placebo 39.9%. The authors call it mainly passing and mild to moderate. The maker paid for the study.",
+        "de": "In 68 Wochen hatten 79,6 % der Menschen ohne Diabetes mit CagriSema (je 2,4 mg der beiden Teile) Magen-Darm-Beschwerden wie Übelkeit, Erbrechen oder Durchfall, mit Placebo 39,9 %. Die Autoren nennen sie meist vorübergehend und leicht bis mittelschwer. Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
@@ -261,7 +265,7 @@
           },
           "pmid": "40544433",
           "doi": "10.1056/NEJMoa2502081",
-          "quote": "In a phase 3a, 68-week, multicenter, double-blind, placebo-controlled and active-controlled trial, we enrolled adults without diabetes […] A total of 3417 participants underwent randomization […] Gastrointestinal adverse events (affecting 79.6% in the cagrilintide-semaglutide group and 39.9% in the placebo group), including nausea, vomiting, diarrhea, constipation, or abdominal pain, were mainly transient and mild-to-moderate in severity. […] adults with overweight or obesity […] Funded by Novo Nordisk",
+          "quote": "In a phase 3a, 68-week, multicenter, double-blind, placebo-controlled and active-controlled trial, we enrolled adults without diabetes […] the combination of semaglutide at a dose of 2.4 mg and cagrilintide at a dose of 2.4 mg […] A total of 3417 participants underwent randomization […] Gastrointestinal adverse events (affecting 79.6% in the cagrilintide-semaglutide group and 39.9% in the placebo group), including nausea, vomiting, diarrhea, constipation, or abdominal pain, were mainly transient and mild-to-moderate in severity. […] adults with overweight or obesity […] Funded by Novo Nordisk",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -296,15 +300,15 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "A review of 262 trials estimates that within one year, 92 more of every 1000 people get fatigue with CagriSema than with a change of lifestyle alone.",
-        "de": "Eine Auswertung von 262 Studien schätzt, dass binnen eines Jahres 92 von 1000 Menschen mehr mit CagriSema an Erschöpfung leiden als mit geändertem Lebensstil allein."
+        "en": "According to a review of 262 trials, CagriSema raises the risk of fatigue: within one year, 92 more of every 1000 people get it.",
+        "de": "Laut einer Auswertung von 262 Studien erhöht CagriSema das Risiko für Erschöpfung: In einem Jahr bekommen sie 92 von 1000 Menschen mehr."
       },
       "sources": [
         {
           "kind": "review",
           "pmid": "42419792",
           "doi": "10.1136/bmj-2026-372161",
-          "quote": "This network meta-analysis comprised 262 trials (99 791 participants) […] Compared with lifestyle modification alone […] Fatigue risk increased, particularly with naltrexone-bupropion (risk ratio 8.9; absolute increase 331 per 1000 people over one year), orforglipron (3.4; 100 more per 1000), and CagriSema (3.2; 92 more per 1000).",
+          "quote": "This network meta-analysis comprised 262 trials (99 791 participants) […] Fatigue risk increased, particularly with naltrexone-bupropion (risk ratio 8.9; absolute increase 331 per 1000 people over one year), orforglipron (3.4; 100 more per 1000), and CagriSema (3.2; 92 more per 1000).",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
