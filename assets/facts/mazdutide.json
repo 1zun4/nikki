@@ -1,0 +1,198 @@
+{
+  "title": {
+    "en": "Mazdutide",
+    "de": "Mazdutid"
+  },
+  "facts": [
+    {
+      "id": "mazdutide_status",
+      "compounds": [
+        "mazdutide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "Approved in China since June 2025 for weight control in adults with a BMI of 28 or more, or 24 or more with an illness linked to weight, together with diet and more exercise.",
+        "de": "In China seit Juni 2025 zur Gewichtskontrolle bei Erwachsenen mit einem BMI ab 28 zugelassen, oder ab 24 mit einer Krankheit, die mit dem Gewicht zusammenhängt, zusammen mit Diät und mehr Bewegung."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "41028652",
+          "doi": "10.1007/s40265-025-02249-y",
+          "quote": "In June 2025, mazdutide received its first approval, in China, for use (in combination with diet control and increased physical activity) in long-term body weight management in adults with a body-mass index (BMI) of ≥ 28 kg/m2 or with a BMI ≥ 24 kg/m2 together with one or more weight-related comorbidity.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_status_diabetes",
+      "compounds": [
+        "mazdutide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "Also approved in China since September 2025 to control blood sugar in adults with type 2 diabetes.",
+        "de": "In China seit September 2025 auch zur Blutzuckerkontrolle bei Erwachsenen mit Typ-2-Diabetes zugelassen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "41028652",
+          "doi": "10.1007/s40265-025-02249-y",
+          "quote": "treatment of type 2 diabetes (T2D). […] in September 2025, mazdutide also received approval in China for use in glycaemic control in adults with T2D.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_mechanism",
+      "compounds": [
+        "mazdutide"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Mazdutide activates the receptors of two hormones: glucagon and GLP-1.",
+        "de": "Mazdutid aktiviert die Rezeptoren von zwei Hormonen: Glucagon und GLP-1."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "41028652",
+          "doi": "10.1007/s40265-025-02249-y",
+          "quote": "is a dual glucagon receptor (GcgR) and glucagon-like peptide-1 receptor (GLP-1R) agonist",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_weight",
+      "compounds": [
+        "mazdutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 48 weeks, adults in China with obesity or overweight lost 11.00% of their weight on average with 4 mg a week and 14.01% with 6 mg. With placebo they gained 0.30%. The maker paid for the study.",
+        "de": "In 48 Wochen verloren Erwachsene in China mit Adipositas oder Übergewicht im Schnitt 11,00 % ihres Gewichts mit 4 mg pro Woche und 14,01 % mit 6 mg. Mit Placebo nahmen sie 0,30 % zu. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "610 adults in China with obesity or overweight",
+            "de": "610 Erwachsene in China mit Adipositas oder Übergewicht"
+          },
+          "pmid": "40421736",
+          "doi": "10.1056/NEJMoa2411528",
+          "quote": "to receive 4 mg of mazdutide, 6 mg of mazdutide, or placebo for 48 weeks. […] Among 610 participants […] At week 48, the mean percentage change in body weight from baseline was -11.00% (95% CI, -12.27 to -9.73) in the 4-mg mazdutide group, -14.01% (95% CI, -15.36 to -12.66) in the 6-mg mazdutide group, and 0.30% (95% CI, -0.98 to 1.58) in the placebo group […] In Chinese adults with overweight or obesity, once-weekly mazdutide […] Funded by Innovent Biologics",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_blood_sugar",
+      "compounds": [
+        "mazdutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In adults in China with type 2 diabetes, long-term blood sugar fell over 24 weeks by 1.57 percentage points on average with 4 mg a week and 2.15 with 6 mg. With placebo it fell by 0.14. Some of the authors work for the maker.",
+        "de": "Bei Erwachsenen in China mit Typ-2-Diabetes sank der Langzeitblutzucker in 24 Wochen im Schnitt um 1,57 Prozentpunkte mit 4 mg pro Woche und 2,15 mit 6 mg. Mit Placebo sank er um 0,14. Einige der Autoren arbeiten beim Hersteller."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "320 adults in China with type 2 diabetes",
+            "de": "320 Erwachsene in China mit Typ-2-Diabetes"
+          },
+          "pmid": "41407859",
+          "doi": "10.1038/s41586-025-10026-w",
+          "quote": "Despite advances in type 2 diabetes (T2D) management […] versus placebo in Chinese adults with T2D controlled inadequately with diet and exercise alone. In this phase 3 trial, 320 participants […] weekly subcutaneous injections of mazdutide (4 mg or 6 mg) or placebo for 24 weeks […] mazdutide significantly reduced HbA1c versus placebo (primary endpoint): -1.57% with mazdutide 4 mg and -2.15% with mazdutide 6 mg, versus -0.14% with placebo […] are employees of Innovent Biologics.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_dulaglutide_blood_sugar",
+      "compounds": [
+        "mazdutide",
+        "dulaglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 28 weeks in type 2 diabetes, mazdutide lowered long-term blood sugar on average by 0.24 percentage points more with 4 mg a week and 0.30 more with 6 mg than 1.5 mg of dulaglutide. Some of the authors work for the maker of mazdutide.",
+        "de": "In 28 Wochen bei Typ-2-Diabetes senkte Mazdutid den Langzeitblutzucker im Schnitt um 0,24 Prozentpunkte mehr mit 4 mg pro Woche und 0,30 mehr mit 6 mg als 1,5 mg Dulaglutid. Einige der Autoren arbeiten beim Hersteller von Mazdutid."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "731 adults in China with type 2 diabetes",
+            "de": "731 Erwachsene in China mit Typ-2-Diabetes"
+          },
+          "pmid": "41407860",
+          "doi": "10.1038/s41586-025-10031-z",
+          "quote": "Mazdutide is a once-weekly glucagon and glucagon-like peptide 1 receptor dual agonist developed for the treatment of type 2 diabetes (T2D) […] 731 participants with T2D were randomized 1:1:1 to receive 4 mg mazdutide, 6 mg mazdutide or 1.5 mg dulaglutide for 28 weeks. […] with a least-squares mean treatment difference of -0.24% (P = 0.0032) for 4 mg mazdutide and -0.30% (P = 0.0003) for 6 mg mazdutide, relative to 1.5 mg dulaglutide. […] in Chinese participants with T2D […] are employees of Innovent Biologics.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_dulaglutide_weight",
+      "compounds": [
+        "mazdutide",
+        "dulaglutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 28 weeks in type 2 diabetes, people lost 3.78 percentage points more weight on average with 4 mg of mazdutide a week and 5.76 more with 6 mg than with 1.5 mg of dulaglutide. Some of the authors work for the maker of mazdutide.",
+        "de": "In 28 Wochen bei Typ-2-Diabetes verloren Menschen im Schnitt 3,78 Prozentpunkte mehr Gewicht mit 4 mg Mazdutid pro Woche und 5,76 mehr mit 6 mg als mit 1,5 mg Dulaglutid. Einige der Autoren arbeiten beim Hersteller von Mazdutid."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "731 adults in China with type 2 diabetes",
+            "de": "731 Erwachsene in China mit Typ-2-Diabetes"
+          },
+          "pmid": "41407860",
+          "doi": "10.1038/s41586-025-10031-z",
+          "quote": "Mazdutide is a once-weekly glucagon and glucagon-like peptide 1 receptor dual agonist developed for the treatment of type 2 diabetes (T2D) […] 731 participants with T2D were randomized 1:1:1 to receive 4 mg mazdutide, 6 mg mazdutide or 1.5 mg dulaglutide for 28 weeks. […] with a least-squares mean treatment difference of -3.78% for 4 mg mazdutide and -5.76% for 6 mg mazdutide (both P < 0.0001), relative to dulaglutide. […] in Chinese participants with T2D […] are employees of Innovent Biologics.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_stomach_bowel",
+      "compounds": [
+        "mazdutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In a 20-week study in type 2 diabetes, 36% had diarrhea with 3 to 6 mg of mazdutide a week, 29% less appetite, 23% nausea and 14% vomiting. Some of the authors worked for the maker.",
+        "de": "In einer 20-Wochen-Studie bei Typ-2-Diabetes hatten 36 % Durchfall mit 3 bis 6 mg Mazdutid pro Woche, 29 % weniger Appetit, 23 % Übelkeit und 14 % Erbrechen. Einige der Autoren arbeiteten beim Hersteller."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "51, 49 and 49 adults in China with type 2 diabetes on 3 mg, 4.5 mg and 6 mg",
+            "de": "51, 49 und 49 Erwachsene in China mit Typ-2-Diabetes mit 3 mg, 4,5 mg und 6 mg"
+          },
+          "pmid": "37943529",
+          "doi": "10.2337/dc23-1287",
+          "quote": "mazdutide, a once-weekly glucagon-like peptide 1 and glucagon receptor dual agonist, in Chinese patients with type 2 diabetes. […] were randomly assigned to receive 3 mg mazdutide (n = 51), 4.5 mg mazdutide (n = 49), 6 mg mazdutide (n = 49), 1.5 mg open-label dulaglutide (n = 50), or placebo (n = 51) subcutaneously for 20 weeks. […] The most common adverse events with mazdutide included diarrhea (36%), decreased appetite (29%), nausea (23%), vomiting (14%) […] were employees of Innovent Biologics, Inc.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
