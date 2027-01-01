@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:mona/data/model/date.dart';
@@ -306,8 +307,13 @@ class _AxisPainter extends _TimePainter {
     final now = _laidOut(t.curveNow, scheme.tertiary);
     final nowAt = shown.positionOf(nowX, size.width);
     final showsNow = nowAt >= 0 && nowAt <= size.width;
+    final bandEnd = shown
+        .rectsOf(shading?.ranges ?? const [], size)
+        .map((rect) => rect.right)
+        .firstWhereOrNull((end) => end > nowAt && end < nowAt + 4 + now.width);
+    final nowRight = (bandEnd ?? nowAt) + 4;
     final nowLeft =
-        nowAt + 4 + now.width <= size.width ? nowAt + 4 : nowAt - 4 - now.width;
+        nowRight + now.width <= size.width ? nowRight : nowAt - 4 - now.width;
     final middle = half + (half - now.height) / 2;
     if (showsNow) {
       paintNow(canvas, size, top: half);
