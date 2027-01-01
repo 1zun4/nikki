@@ -488,6 +488,26 @@ void main() {
       expect(key('takeTogether_23_59'), findsNothing);
     });
 
+    testWidgets('doses without a time are no doses of one time',
+        (tester) async {
+      await launch(tester);
+      await tester.runAsync(() async {
+        for (final (id, name) in [(3, 'Vitamin D3'), (4, 'Tablet')]) {
+          await household.yours.schedules.add(_pill(id, name).copyWith(
+            scheduling: const IntervalDaysSchedule(
+              intervalDays: 1,
+              notificationTimes: [],
+            ),
+          ));
+        }
+      });
+      await flush(tester);
+      expect(tester.takeException(), isNull);
+      expect(find.text('Vitamin D3'), findsOneWidget);
+      expect(find.text('Tablet'), findsOneWidget);
+      expect(find.byType(TakeTogetherTile), findsNothing);
+    });
+
     testWidgets('the button in a reminder writes for its person',
         (tester) async {
       final alex = await launch(tester);
@@ -1252,6 +1272,28 @@ void main() {
       expect(takenBy(yourself), unorderedEquals([1, 3]));
       expect(takenBy(alex), isEmpty);
       expect(household.showsEverybody, isTrue);
+    });
+
+    testWidgets('everybody: a dose at night counts in the day of its person',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        final diary = household.diaryOf(alex)!;
+        await diary.preferences
+            .setLogicalDayStart(const TimeOfDay(hour: 0, minute: 0));
+        final now = DateTime.now();
+        await diary.intakes.add(aMedicationIntake(
+          id: 70,
+          scheduleId: 2,
+          takenDateTime: DateTime(now.year, now.month, now.day, 2).toUtc(),
+        ).copyWith(takenTimeZone: 'Europe/Paris'));
+      });
+      await flush(tester);
+      await showEverybody(tester);
+      await tap(tester, key('quickTake_2_23_59'));
+      expect(takenBy(alex), [2]);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(find.textContaining('2:00'), findsWidgets);
     });
 
     testWidgets('everybody: two quick taps share the last dose',
