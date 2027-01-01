@@ -102,7 +102,9 @@ void main() {
         ChangeNotifierProvider.value(value: measurements),
       ],
       child: const MaterialApp(
-        home: Scaffold(body: DataManagement(showDailyBackup: true)),
+        home: Scaffold(
+            body: SingleChildScrollView(
+                child: DataManagement(showDailyBackup: true))),
       ),
     ));
 
@@ -111,6 +113,9 @@ void main() {
     expect(find.text(t.dailyBackupFailed), findsOneWidget);
     expect(find.text(t.dailyBackupFailedHint(folder: 'Cloud')), findsOneWidget);
 
+    await tester
+        .ensureVisible(find.byKey(const ValueKey('dailyBackupRetryTile')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('dailyBackupRetryTile')));
     await tester.pumpAndSettle();
     expect(find.text(t.dailyBackupHint), findsOneWidget);
