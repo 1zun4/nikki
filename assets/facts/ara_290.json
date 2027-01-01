@@ -26,31 +26,6 @@
       ]
     },
     {
-      "id": "ara_290_half_life",
-      "compounds": [
-        "ara-290"
-      ],
-      "aspect": "halfLife",
-      "label": {
-        "en": "Half-life of ARA-290",
-        "de": "Halbwertszeit von ARA-290"
-      },
-      "text": {
-        "en": "A review gives a half-life of about 2 minutes in the blood for ARA-290 (cibinetide). Its summary does not say in whom this was measured.",
-        "de": "Eine Übersicht nennt eine Halbwertszeit von etwa 2 Minuten im Blut für ARA-290 (Cibinetid). Ihre Zusammenfassung sagt nicht, bei wem das gemessen wurde."
-      },
-      "sources": [
-        {
-          "kind": "review",
-          "pmid": "25728128",
-          "doi": "10.1016/j.pharmthera.2015.02.005",
-          "quote": "(pHBSP; ARA-290). Despite a short plasma half-life (~2min), pHBSP activates a molecular switch",
-          "checkedBy": "pubMed",
-          "checkedOn": "2027-01-01"
-        }
-      ]
-    },
-    {
       "id": "ara_290_sarcoidosis_nerves",
       "compounds": [
         "ara-290"
@@ -76,14 +51,39 @@
       ]
     },
     {
+      "id": "ara_290_sarcoidosis_symptoms",
+      "compounds": [
+        "ara-290"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "People with sarcoidosis and damaged fine nerves got 2 mg of ARA-290 into a vein 3 times a week for 4 weeks. A score of nerve symptoms fell by 11.5 points, with placebo by 2.9. Average pain and tiredness improved equally in both groups.",
+        "de": "Menschen mit Sarkoidose und geschädigten feinen Nerven bekamen 2 mg ARA-290 in eine Vene, 3-mal pro Woche, 4 Wochen lang. Ein Wert für Nervenbeschwerden sank um 11,5 Punkte, mit Placebo um 2,9. Schmerz und Müdigkeit besserten sich im Schnitt in beiden Gruppen gleich."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "22 people with sarcoidosis",
+            "de": "22 Menschen mit Sarkoidose"
+          },
+          "pmid": "23168581",
+          "doi": "10.2119/molmed.2012.00332",
+          "quote": "A total of 22 patients diagnosed with sarcoidosis and symptoms of SFN were enrolled in a double-blind, placebo-controlled exploratory trial consisting of three times weekly intravenous dosing of ARA 290 (2 mg; n = 12) or placebo (n = 10) for 4 wks. […] The ARA 290 group showed significant (p < 0.05) improvement at wk 4 in SFNSL score compared with placebo (Δ -11.5 ± 3.04 versus Δ -2.9 ± 3.34 [standard error of the mean]). […] The mean BPI and FAS scores improved significantly but equivalently in both patient groups.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "ara_290_diabetic_eye",
       "compounds": [
         "ara-290"
       ],
       "aspect": "studied",
       "text": {
-        "en": "People with swelling of the retina from diabetes injected 4 mg of cibinetide under the skin every day for 12 weeks. On average neither sight nor the thickness of the retina improved, a score from a questionnaire about seeing did. Some of the authors own shares in the maker.",
-        "de": "Menschen mit einer Schwellung der Netzhaut durch Diabetes spritzten sich täglich 4 mg Cibinetid unter die Haut, 12 Wochen lang. Im Schnitt besserten sich weder Sehschärfe noch Dicke der Netzhaut, wohl aber der Wert eines Fragebogens zum Sehen. Einige der Autoren besitzen Anteile am Hersteller."
+        "en": "People with swelling of the retina from diabetes injected 4 mg of cibinetide under the skin every day for 12 weeks. Compared with the start, neither sight nor the thickness of the retina improved on average, a score from a questionnaire about seeing did. Some of the authors own shares in the maker.",
+        "de": "Menschen mit einer Schwellung der Netzhaut durch Diabetes spritzten sich täglich 4 mg Cibinetid unter die Haut, 12 Wochen lang. Verglichen mit dem Beginn besserten sich im Schnitt weder Sehschärfe noch Netzhautdicke, wohl aber der Wert eines Fragebogens zum Sehen. Einige Autoren besitzen Anteile am Hersteller."
       },
       "sources": [
         {

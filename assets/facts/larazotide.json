@@ -51,25 +51,89 @@
       ]
     },
     {
+      "id": "larazotide_gluten_free",
+      "compounds": [
+        "larazotide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Adults with celiac disease who still had symptoms on a gluten-free diet had fewer gut symptoms in 12 weeks with 0.5 mg of larazotide 3 times a day than with placebo. With 1 mg and 2 mg there was no difference in any measure.",
+        "de": "Erwachsene mit Zöliakie, die trotz glutenfreier Ernährung Beschwerden hatten, hatten in 12 Wochen mit 0,5 mg Larazotid 3-mal am Tag weniger Darmbeschwerden als mit Placebo. Mit 1 mg und 2 mg gab es bei keinem Maß einen Unterschied."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "342 adults with celiac disease",
+            "de": "342 Erwachsene mit Zöliakie"
+          },
+          "pmid": "25683116",
+          "doi": "10.1053/j.gastro.2015.02.008",
+          "quote": "we assessed larazotide acetate 0.5, 1, or 2 mg 3 times daily to relieve ongoing symptoms in 342 adults with CeD who had been on a GFD for 12 months or longer and maintained their current GFD during the study. The study included a 4-week placebo run-in, 12 weeks of treatment […] The primary end point was met with the 0.5-mg dose of larazotide acetate, with fewer symptoms compared with placebo […] The 1- and 2-mg doses were no different than placebo for any end point.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "A later review of 4 studies, 2 of them with people on a gluten-free diet, found no clear difference between larazotide and placebo in gut symptoms on that diet.",
+            "de": "Eine spätere Übersicht von 4 Studien, 2 davon mit Menschen mit glutenfreier Ernährung, fand bei dieser Ernährung keinen klaren Unterschied zwischen Larazotid und Placebo bei den Darmbeschwerden."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "34339872",
+              "doi": "10.1016/j.clinre.2021.101782",
+              "quote": "Four RCTs met our eligibility criteria, comprising 626 patients (AT-1001, n=465, placebo, n=161). Three and two RCTs reported outcomes of patients undergoing gluten challenge (intake of 2.4-2.7 grams of gluten/day) and GFD, respectively. […] However, no significant difference was noted among patients undergoing GFD for the abovementioned two efficacy endpoints.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "larazotide_gluten_6_weeks",
+      "compounds": [
+        "larazotide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In people with celiac disease who ate 2.7 g of gluten a day for 6 weeks, larazotide did not clearly change how much the gut lets through. With 1 mg 3 times a day, symptoms worsened less than with placebo.",
+        "de": "Bei Menschen mit Zöliakie, die 2,7 g Gluten am Tag aßen, 6 Wochen lang, veränderte Larazotid die Durchlässigkeit des Darms nicht klar. Mit 1 mg 3-mal am Tag nahmen die Beschwerden weniger zu als mit Placebo."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "184 people with celiac disease",
+            "de": "184 Menschen mit Zöliakie"
+          },
+          "pmid": "23163616",
+          "doi": "10.1111/apt.12147",
+          "quote": "included 184 patients maintaining a GFD before and during the study. After a GFD run-in, patients were randomised to larazotide acetate (1, 4, or 8 mg three times daily) or placebo and received 2.7 grams of gluten daily for 6 weeks. […] No significant differences in LAMA ratios were observed between larazotide acetate and placebo groups. Larazotide acetate 1-mg limited gluten-induced symptoms measured by GSRS (P = 0.002 vs. placebo).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "larazotide_side_effects",
       "compounds": [
         "larazotide"
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "In a study of 14 days in people with celiac disease, the most common complaints were headache and urinary tract infections. They took larazotide or placebo three times a day.",
-        "de": "In einer Studie über 14 Tage bei Menschen mit Zöliakie waren Kopfschmerzen und Harnwegsinfekte die häufigsten Beschwerden. Sie nahmen dreimal am Tag Larazotid oder Placebo."
+        "en": "In 4 studies with 626 people with celiac disease, side effects were about as common with larazotide as with placebo. Those who ate gluten for the study had diarrhea from it less often with larazotide.",
+        "de": "In 4 Studien mit 626 Menschen mit Zöliakie waren Nebenwirkungen mit Larazotid etwa so häufig wie mit Placebo. Wer für die Studie Gluten aß, hatte davon mit Larazotid seltener Durchfall."
       },
       "sources": [
         {
-          "kind": "study",
-          "who": {
-            "en": "86 people with celiac disease",
-            "de": "86 Menschen mit Zöliakie"
-          },
-          "pmid": "22825365",
-          "doi": "10.1038/ajg.2012.211",
-          "quote": "86 patients with celiac disease controlled through diet were randomly assigned to larazotide acetate (0.25, 1, 4, or 8 mg) or placebo three times per day with or without gluten challenge (2.4 g/day) for 14 days. […] The most common adverse events were headache and urinary tract infection.",
+          "kind": "review",
+          "pmid": "34339872",
+          "doi": "10.1016/j.clinre.2021.101782",
+          "quote": "Four RCTs met our eligibility criteria, comprising 626 patients (AT-1001, n=465, placebo, n=161). […] Compared with placebo, AT-1001 favorably reduced the adverse event (AE) of gluten-related diarrhea in patients who underwent gluten challenge. Other AEs were comparable between both AT-1001 and placebo groups.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }

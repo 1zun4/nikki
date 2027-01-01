@@ -92,55 +92,52 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In adults with sepsis, 23.4% died within 28 days with thymosin alpha-1 (TA-1), injected under the skin every 12 hours for 7 days, and 24.1% with placebo. The maker SciClone supported the study.",
-        "de": "Von Erwachsenen mit Sepsis starben 23,4 % innerhalb von 28 Tagen mit Thymosin alpha-1 (TA-1), alle 12 Stunden für 7 Tage unter die Haut gespritzt, und 24,1 % mit Placebo. Der Hersteller SciClone unterstützte die Studie."
+        "en": "In 11 studies, 967 people with sepsis got thymosin alpha-1 (TA-1) and 960 did not. Taken together, fewer died within 28 days with TA-1. In the well-made studies alone, and in those at several hospitals, the difference was not clear.",
+        "de": "In 11 Studien bekamen 967 Menschen mit Sepsis Thymosin alpha-1 (TA-1) und 960 nicht. Zusammengenommen starben innerhalb von 28 Tagen weniger mit TA-1. Nur in den gut gemachten Studien und in denen an mehreren Kliniken war der Unterschied nicht klar."
       },
       "sources": [
         {
-          "kind": "study",
-          "who": {
-            "en": "1106 adults with sepsis in China",
-            "de": "1106 Erwachsene mit Sepsis in China"
-          },
-          "pmid": "39814420",
-          "doi": "10.1136/bmj-2024-082583",
-          "quote": "22 centres in China, September 2016 to December 2020. […] 1106 adults aged 18-85 years with a diagnosis of sepsis according to sepsis-3 criteria and randomly assigned in a 1:1 ratio to receive thymosin α1 (n=552) or placebo (n=554). […] Subcutaneous injection of thymosin α1 or placebo every 12 hours for seven days […] 28 day all cause mortality occurred in 127 participants (23.4%) in the thymosin α1 group and 132 (24.1%) in the placebo group (hazard ratio 0.99, 95% confidence interval 0.77 to 1.27; P=0.93 with log-rank test).",
+          "kind": "review",
+          "pmid": "40969554",
+          "doi": "10.3389/fcimb.2025.1673959",
+          "quote": "Efficacy of thymosin α1 for sepsis […] 11 RCTs met the inclusion criteria (967 patients in Tα1 group and 960 patients in control group). The comprehensive meta-analysis demonstrated a significant reduction in 28-day mortality associated with Tα1 administration (OR 0.73, 95%CI: 0.59-0.90, P = 0.003). Nonetheless, analyses of high-quality (OR 0.82, 95%CI: 0.65-1.03, P = 0.09) and multi-center (OR 0.86, 95%CI: 0.68-1.08, P = 0.20) subgroups did not reveal a mortality benefit.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
-        },
+        }
+      ]
+    },
+    {
+      "id": "ta_1_covid",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In 9 studies, 1,152 adults with COVID-19 got thymosin alpha-1 (TA-1) and 4,200 did not. Taken together, the number of deaths did not clearly differ. The authors do not support its use in adults in hospital with COVID-19.",
+        "de": "In 9 Studien bekamen 1.152 Erwachsene mit COVID-19 Thymosin alpha-1 (TA-1) und 4.200 nicht. Zusammengenommen unterschied sich die Zahl der Todesfälle nicht klar. Die Autoren sprechen sich nicht für die Anwendung bei Erwachsenen mit COVID-19 im Krankenhaus aus."
+      },
+      "sources": [
         {
-          "kind": "study",
-          "who": {
-            "en": "1106 adults with sepsis in China",
-            "de": "1106 Erwachsene mit Sepsis in China"
-          },
-          "pmid": "39814420",
-          "doi": "10.1136/bmj-2024-082583",
-          "quote": "1106 adults aged 18-85 years with a diagnosis of sepsis […] support from the Sun Yat-sen University Clinical Research Program 5010, the Guangdong Clinical Research Center for Critical Care Medicine, and SciClone Pharmaceuticals for the submitted work",
-          "checkedBy": "hand",
-          "checkedOn": "2027-01-01"
-        },
-        {
-          "kind": "report",
-          "name": "FDA (2026, 91 FR 82916)",
-          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
-          "quote": "Tuesday, December 15, 2026 […] SciClone Pharmaceuticals, the maker of the internationally marketed drug product Zadaxin that contains Ta1 (free base, 1.6 mg/mL)",
-          "checkedBy": "hand",
+          "kind": "review",
+          "pmid": "36527881",
+          "doi": "10.1016/j.intimp.2022.109584",
+          "quote": "A total of 9 studies were included, on a total of 5352 (Ta1 = 1152, control = 4200) patient outcomes. Meta-analysis results indicated that Ta1 therapy had no statistically significant effect on mortality [RR 1.03 (0.60, 1.75), p = 0.92, I2 = 90 %]. […] The results of this meta-analysis do not support the use of Ta1 in hospitalized adult COVID-19 patients.",
+          "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
       ],
       "disagreeing": [
         {
           "text": {
-            "en": "An older analysis of 10 small studies with 530 people with sepsis found fewer deaths with thymosin alpha-1 (TA-1). Its authors call the quality of the evidence low.",
-            "de": "Eine ältere Auswertung von 10 kleinen Studien mit 530 Menschen mit Sepsis fand weniger Todesfälle mit Thymosin alpha-1 (TA-1). Ihre Autoren nennen die Qualität der Belege gering."
+            "en": "Another analysis of 8 studies with people moderately to critically ill with COVID-19 found fewer deaths with thymosin alpha-1 (TA-1), but no difference in how many needed a ventilator.",
+            "de": "Eine andere Auswertung von 8 Studien mit mittelschwer bis lebensbedrohlich an COVID-19 Erkrankten fand weniger Todesfälle mit Thymosin alpha-1 (TA-1), aber keinen Unterschied darin, wie viele beatmet werden mussten."
           },
           "sources": [
             {
               "kind": "review",
-              "pmid": "27633969",
-              "doi": "10.1186/s12879-016-1823-5",
-              "quote": "Mortality events were reported in 10 RCTs included 530 patients, and the meta-analysis showed significant decrease in Tα1 group compared with control group (RR 0.59, 95 % CI 0.45 to 0.77, p = 0.0001). […] the quality of evidence supporting the effectiveness is low considering the small sample sizes",
+              "pmid": "37845598",
+              "doi": "10.1007/s10787-023-01354-2",
+              "quote": "Pooled data from 8 studies indicated that moderate to critical Covid-19 patients who were receiving thymosin alpha-1 therapy had significantly lower mortality from COVID-19 (RR 0.59; 95% CI 0.37-0.93, p = 0.02, I2 = 84%), but without any difference in the needs for mechanical ventilation",
               "checkedBy": "pubMed",
               "checkedOn": "2027-01-01"
             }
@@ -155,15 +152,44 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "A review calls the results of thymosin alpha-1 (TA-1) in chronic hepatitis B and C mixed. In one study, the genetic material of the hepatitis B virus was no longer found in 40.6% after 6 months of TA-1, in 25.6% after 12 months and in 9.4% without treatment.",
-        "de": "Eine Übersicht nennt die Ergebnisse von Thymosin alpha-1 (TA-1) bei chronischer Hepatitis B und C gemischt. In einer Studie war das Erbgut des Hepatitis-B-Virus nicht mehr nachweisbar bei 40,6 % nach 6 Monaten TA-1, bei 25,6 % nach 12 Monaten und bei 9,4 % ohne Behandlung."
+        "en": "A review calls the results of thymosin alpha-1 (TA-1) in chronic hepatitis B and C mixed. In one study, the genetic material of the hepatitis B virus was no longer found in 40.6% of those treated for 6 months, in 25.6% of those treated for 12 months and in 9.4% without treatment.",
+        "de": "Eine Übersicht nennt die Ergebnisse von Thymosin alpha-1 (TA-1) bei chronischer Hepatitis B und C gemischt. In einer Studie war das Erbgut des Hepatitis-B-Virus nicht mehr nachweisbar bei 40,6 % der 6 Monate lang Behandelten, bei 25,6 % der 12 Monate lang Behandelten und bei 9,4 % ohne Behandlung."
       },
       "sources": [
         {
           "kind": "review",
           "pmid": "11381492",
           "doi": "10.1093/ajhp/58.10.886",
-          "quote": "One study found hepatitis B virus (HBV) DNA clearance at six months […] A randomized, controlled trial found HBV DNA clearance in 40.6% and 25.6% of patients treated with TA1 for 6 and 12 months, respectively, compared with 9.4% of untreated controls. […] Clinical trials of TA1 for chronic hepatitis B or C have had mixed results.",
+          "quote": "TA1's efficacy in hepatitis B has been evaluated in 195 patients in four clinical trials. […] A randomized, controlled trial found HBV DNA clearance in 40.6% and 25.6% of patients treated with TA1 for 6 and 12 months, respectively, compared with 9.4% of untreated controls. […] Clinical trials of TA1 for chronic hepatitis B or C have had mixed results.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ta_1_hepatitis_c",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a large study in Europe, people with hepatitis C whom earlier treatment had not helped did not get rid of the virus for good more often with thymosin alpha-1 (TA-1) added to the standard medicines. Among those who finished the treatment, relapses were rarer, says a review.",
+        "de": "In einer großen Studie in Europa wurden Menschen mit Hepatitis C, denen frühere Mittel nicht geholfen hatten, das Virus mit Thymosin alpha-1 (TA-1) zusätzlich zu den üblichen Mitteln nicht häufiger dauerhaft los. Bei denen, die die Behandlung beendeten, waren Rückfälle seltener, sagt eine Übersicht."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "15546253",
+          "doi": "10.1111/j.1440-1746.2004.03635.x",
+          "quote": "Thymalfasin (thymosin-alpha 1) is an immunomodulating agent",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "20536462",
+          "doi": "10.1111/j.1749-6632.2010.05487.x",
+          "quote": "a large phase-III randomized study conducted in Europe in HCV patients nonresponder to Peg-interferon with ribavirin, demonstrated that thymalfasin did not improve the rate of sustained virologic responses, but, in patients who completed therapy, thymalfasin significantly diminished the relapse rate. In conclusion, thymalfasin, in combination with the standard of care",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
