@@ -156,6 +156,15 @@ class VialContents {
       : liquidForVolume(
           amount.toRational() / wanted * (_countVolume ?? Rational.one));
 
+  int? fullDoses(Decimal dose) => dose <= Decimal.zero || strength.value == null
+      ? null
+      : (amount.toRational() / dose.toRational())
+          .stored
+          .round(scale: 9)
+          .floor()
+          .toBigInt()
+          .toInt();
+
   Draw draw(Decimal dose, {Decimal? lost, SyringeSize? syringe}) {
     final strength = this.strength.value;
     if (strength == null) return Draw._(this.strength, const {}, measure);
@@ -282,6 +291,9 @@ class SplitDraw {
   if (parts.isEmpty) return (value: null, problem: VialProblem.noDose);
   if (parts.map((part) => part.rawUnit).toSet().length > 1) {
     return (value: null, problem: VialProblem.differentUnits);
+  }
+  if (parts.any((part) => !part.hasAmount)) {
+    return (value: null, problem: VialProblem.noDose);
   }
   return (
     value: parts.fold(Decimal.zero, (sum, part) => sum! + part.amount),

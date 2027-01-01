@@ -55,6 +55,7 @@ class CompoundStore {
         _rows[key] = catalogue.copyWith(
           displayUnit: catalogue.rawUnit == 'mg' ? display : null,
           halfLifeHours: Compound.fromDbMap(row).halfLifeHours,
+          parts: _withAmounts(catalogue, Compound.fromDbMap(row).parts),
         );
       } else {
         _rows[key] = Compound.fromDbMap(row, category: CompoundCategory.custom);
@@ -138,10 +139,21 @@ class CompoundStore {
         return true;
       }
     }
+    final vials = await _db.query('nikki_vials', columns: ['parts']);
+    for (final vial in vials) {
+      for (final part in jsonDecode(vial['parts'] as String) as List) {
+        if (CompoundPart.fromMap(Map<String, Object?>.from(part as Map))
+                .normalizedCompound ==
+            target) {
+          return true;
+        }
+      }
+    }
     for (final table in const [
       'medication_schedules',
       'medication_intakes',
       'supply_items',
+      'nikki_vials',
     ]) {
       final rows = await _db.query(table, columns: ['molecule']);
       for (final row in rows) {
@@ -168,6 +180,7 @@ class CompoundStore {
       final updated = catalogue.copyWith(
         displayUnit: catalogue.rawUnit == 'mg' ? compound.displayUnit : null,
         halfLifeHours: compound.halfLifeHours,
+        parts: _withAmounts(catalogue, compound.parts),
       );
       await _db.insert(
         'nikki_compounds',
@@ -183,8 +196,11 @@ class CompoundStore {
         throw ArgumentError('A compound cannot contain itself');
       }
       final target = byKey(part.normalizedCompound);
-      if (target != null && target.isTablet) {
-        throw ArgumentError('A tablet cannot be an ingredient of another');
+      if (target != null && target.parts.isNotEmpty) {
+        throw ArgumentError('A tablet or blend cannot be an ingredient');
+      }
+      if (compound.isBlend && part.rawUnit != compound.rawUnit) {
+        throw ArgumentError('A blend has one unit');
       }
     }
 
@@ -215,6 +231,47 @@ class CompoundStore {
       whereArgs: [normalized],
     );
   }
+
+  List<CompoundPart> _withAmounts(
+          Compound catalogue, List<CompoundPart> typed) =>
+      [
+        for (final part in catalogue.parts)
+          typed.firstWhere(
+            (it) =>
+                it.normalizedCompound == part.normalizedCompound &&
+                it.rawUnit == part.rawUnit,
+            orElse: () => part,
+          ),
+      ];
+
+  void batchSaveBlends(
+    Batch batch,
+    Iterable<({Molecule molecule, List<CompoundPart> parts})> blends,
+  ) {
+    for (final (:molecule, :parts) in blends) {
+      final blend =
+          byKey(molecule.normalizedName) ?? Compound.fromMolecule(molecule);
+      if (blend.parts.isEmpty
+          ? !blend.isCustom || !_canHold(blend, parts)
+          : !blend.lacksSharesOf(parts)) {
+        continue;
+      }
+      batch.insert(
+        'nikki_compounds',
+        blend.copyWith(parts: parts).toDbMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+  }
+
+  bool _canHold(Compound blend, List<CompoundPart> parts) =>
+      blend.rawUnit != DoseUnit.pieces.symbol &&
+      parts.length >= 2 &&
+      parts.every((part) =>
+          part.hasAmount &&
+          part.rawUnit == blend.rawUnit &&
+          part.normalizedCompound != blend.key &&
+          (byKey(part.normalizedCompound)?.parts.isEmpty ?? true));
 
   void batchSaveImported(Batch batch, Iterable<Molecule> molecules) {
     final known = {

@@ -38,7 +38,7 @@ class ScheduleFactsCard extends StatelessWidget {
     final preferences = context.watch<PreferencesService>();
 
     final compound = preferences.compoundFor(molecule);
-    final isTablet = compound?.isTablet ?? false;
+    final isCombined = compound?.parts.isNotEmpty ?? false;
     final countsAsMultivitamin = compound?.countsAsMultivitamin ?? false;
     final thisCompounds = scheduleCompoundsOf(
       molecule,
@@ -59,7 +59,7 @@ class ScheduleFactsCard extends StatelessWidget {
       allFacts: factProvider.allFacts,
       scheduleCompounds: thisCompounds,
       otherActiveCompounds: otherActiveCompounds,
-      isTablet: isTablet,
+      isTablet: isCombined,
       countsAsMultivitamin: countsAsMultivitamin,
       compoundKey: molecule.normalizedName,
       route: route,
@@ -87,7 +87,7 @@ class ScheduleFactsCard extends StatelessWidget {
 
     return CollapsibleFactsCard(
       facts: scheduleFacts,
-      allFactsLabel: isTablet ? t.allFactsOnIngredients : null,
+      allFactsLabel: isCombined ? t.allFactsOnIngredients : null,
       allFactsOn: hasMore ? molecule : null,
     );
   }

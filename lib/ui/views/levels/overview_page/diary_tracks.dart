@@ -421,6 +421,8 @@ List<Track> curveTracks(List<CompoundCurve> curves) {
             curve.key.compound,
             curve.key.unit,
             curve.key.route.name,
+            if (curve.ester case final ester?) ester.name,
+            if (curve.injectionType case final type?) type.name,
           ].join(':'),
           group: TrackGroup.curves,
           name: '${curves.titleOf(curve)}, ${t.curveLeft.toLowerCase()}',

@@ -87,6 +87,7 @@ Decimal fromStoredDose(
 enum CompoundCategory { hormone, vitamin, medicine, library, custom }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class CompoundPart {
   final String compound;
   final Decimal amount;
@@ -101,6 +102,8 @@ class CompoundPart {
   });
 
   String get normalizedCompound => compound.trim().toLowerCase();
+
+  bool get hasAmount => amount > Decimal.zero;
 
   DoseUnit? get effectiveDisplayUnit {
     if (rawUnit != 'mg') return null;
@@ -188,6 +191,7 @@ const Set<String> euAnnexXiiiCompoundKeys = {
 };
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class Compound {
   final int id;
   final String name;
@@ -228,7 +232,21 @@ class Compound {
 
   bool get isCustom => category == CompoundCategory.custom;
 
-  bool get isTablet => parts.isNotEmpty;
+  bool get isTablet => parts.isNotEmpty && rawUnit == DoseUnit.pieces.symbol;
+
+  bool get isBlend => parts.isNotEmpty && !isTablet;
+
+  bool get knowsShares => isBlend && parts.every((part) => part.hasAmount);
+
+  bool lacksSharesOf(List<CompoundPart> typed) =>
+      isBlend &&
+      !knowsShares &&
+      typed.length == parts.length &&
+      typed.every((it) =>
+          it.hasAmount &&
+          parts.any((part) =>
+              part.normalizedCompound == it.normalizedCompound &&
+              part.rawUnit == it.rawUnit));
 
   /// @agent claude-opus-5-6
   HalfLife? get typedHalfLife => switch (halfLifeHours?.toDouble()) {
@@ -237,12 +255,13 @@ class Compound {
       };
 
   bool get countsAsMultivitamin =>
+      isTablet &&
       parts
-          .map((part) => part.normalizedCompound)
-          .toSet()
-          .intersection(euAnnexXiiiCompoundKeys)
-          .length >=
-      2;
+              .map((part) => part.normalizedCompound)
+              .toSet()
+              .intersection(euAnnexXiiiCompoundKeys)
+              .length >=
+          2;
 
   DoseUnit get effectiveDisplayUnit {
     if (rawUnit != 'mg') {

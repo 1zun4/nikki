@@ -35,6 +35,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/demo_mode_service.dart';
 import 'package:mona/services/file_store.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/home/doses_of_others.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:rational/rational.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -333,6 +334,53 @@ void main() {
 
       household.show(yourself);
       expect(logicalDayStartMinutes, 240);
+    });
+
+    test('each sees the doses of the own day, whoever is shown', () async {
+      await diaryOf(alex)
+          .preferences
+          .setLogicalDayStart(const TimeOfDay(hour: 9, minute: 0));
+      await household.yours.schedules.add(_injection(81));
+      await diaryOf(alex).schedules.add(_injection(82));
+      await household.settled();
+      List<Date> datesOf(List<DoseOf> doses, int schedule) => [
+            for (final it in doses)
+              if (it.slot.schedule.id == schedule) it.slot.date,
+          ];
+      withClock(Clock.fixed(DateTime(2026, 6, 2, 8, 30)), () {
+        for (final shown in [yourself, alex]) {
+          household.show(shown);
+          expect(
+            datesOf(household.yours.todaysDoses, 81),
+            [_june(2)],
+          );
+          expect(
+            datesOf(diaryOf(alex).todaysDoses, 82),
+            [_june(1)],
+          );
+          expect(datesOf(household.yours.overdueDoses, 81), [_june(1)]);
+          expect(datesOf(diaryOf(alex).overdueDoses, 82), isEmpty);
+        }
+      });
+      household.show(yourself);
+    });
+
+    test('a dose is due from its time on, until it is answered', () async {
+      final diary = diaryOf(await household.add('Robin'));
+      await diary.schedules.add(_injection(83));
+      await household.settled();
+      bool isDueAt(int hour) => withClock(
+          Clock.fixed(DateTime(2026, 6, 1, hour)), () => diary.hasDoseDue);
+      expect([isDueAt(7), isDueAt(9)], [false, true]);
+      await diary.manager.takeMedication(
+        takenDose: Decimal.one,
+        takenDateTime: _at(1),
+        scheduledDate: _june(1),
+        scheduledTime: _morning,
+        schedule: diary.schedules.getScheduleById(83)!,
+      );
+      await household.settled();
+      expect(isDueAt(9), isFalse);
     });
 
     test('a shared supply is counted in every diary at once', () async {

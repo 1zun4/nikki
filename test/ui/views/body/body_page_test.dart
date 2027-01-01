@@ -564,6 +564,51 @@ void main() {
     expect(find.text('${t.bodyFatPct} (%)'), findsOneWidget);
   });
 
+  testWidgets('BMI 25 never stands without what the WHO means by it',
+      (tester) async {
+    tester.view.physicalSize = const Size(412, 9000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await resetDb(tester);
+    await tester.runAsync(() async {
+      await prefs.setHeightCm(170);
+      await measurements.addAll([
+        for (var day = 0; day < 20; day++)
+          Measurement(
+            time: DateTime(2026, 5, 1 + day, 8),
+            kind: MeasurementKind.weight,
+            value: 76 - day / 2,
+            unit: 'kg',
+          ),
+      ]);
+    });
+    final classes = find.textContaining('the WHO calls 18.5 to 24.99');
+
+    await tester.pumpWidget(wrap(const Scaffold(body: BodyPage())));
+    await settle(tester);
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byKey(const ValueKey('bodySectionToggle')),
+            matching: find.text(t.bodyProgress),
+          )
+          .first,
+    );
+    await settle(tester);
+    expect(find.text('BMI 25'), findsOneWidget);
+    expect(classes, findsOneWidget);
+
+    await pushPage(tester, const WeightChartPage());
+    expect(find.textContaining('BMI 25 = '), findsOneWidget);
+    expect(classes, findsOneWidget);
+
+    await tester.runAsync(() => prefs.setHeightCm(null));
+    await settle(tester);
+    expect(find.textContaining('BMI 25'), findsNothing);
+    expect(classes, findsNothing);
+  });
+
   testWidgets(
       'NewWeightPage validates >100%, uses kind as edit title, preserves untouched value and deletes',
       (tester) async {

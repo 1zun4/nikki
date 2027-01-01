@@ -38,9 +38,10 @@ import 'package:provider/provider.dart';
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
 class IntakeTile extends StatelessWidget {
-  const IntakeTile(this.slot, {super.key});
+  const IntakeTile(this.slot, {super.key, this.person});
 
   final IntakeSlot slot;
+  final String? person;
 
   MedicationSchedule get schedule => slot.schedule;
   ScheduleStatus get status => slot.status;
@@ -53,7 +54,11 @@ class IntakeTile extends StatelessWidget {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => context
+      .watch<PreferencesService>()
+      .inOwnDay(() => _buildInOwnDay(context));
+
+  Widget _buildInOwnDay(BuildContext context) {
     final theme = Theme.of(context);
     final medicationIntakeProvider = context.watch<MedicationIntakeProvider>();
     final supplyItemProvider = context.watch<SupplyItemProvider>();
@@ -98,13 +103,13 @@ class IntakeTile extends StatelessWidget {
                 : ValueKey(
                     'quickTake_${schedule.id}_${slot.time!.hour}_${slot.time!.minute}',
                   ),
-            tooltip: t.enterAsTaken(name: schedule.name),
+            tooltip: t.enterAsTaken(name: schedule.nameFor(person)),
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             icon: Icon(
               Symbols.check_circle_rounded,
               color: theme.colorScheme.primary,
             ),
-            onPressed: () => context.takeDose(slot),
+            onPressed: () => context.takeDose(slot, person: person),
           )
         : null;
     final skipButton = isOpen && status != ScheduleStatus.asNeeded
@@ -115,7 +120,7 @@ class IntakeTile extends StatelessWidget {
               if (slot.time case final time?) ...[time.hour, time.minute],
               if (status == ScheduleStatus.overdue) slot.date.day,
             ].join('_')),
-            tooltip: t.skipDoseOf(name: schedule.name),
+            tooltip: t.skipDoseOf(name: schedule.nameFor(person)),
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             icon: Icon(
               Symbols.skip_next_rounded,
@@ -125,6 +130,7 @@ class IntakeTile extends StatelessWidget {
               schedule,
               date: slot.date,
               time: slot.time,
+              person: person,
             ),
           )
         : null;
@@ -144,6 +150,16 @@ class IntakeTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (person case final person?)
+              Row(
+                children: [
+                  const Icon(Symbols.person_rounded, size: 16),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Text(person, style: theme.textTheme.labelLarge),
+                  ),
+                ],
+              ),
             if (viewModel.scheduledText != null)
               Text(
                 viewModel.scheduledText!,

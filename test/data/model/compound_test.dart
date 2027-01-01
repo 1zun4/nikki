@@ -342,6 +342,137 @@ void main() {
       expect(await store.isInUse('lutein'), isTrue);
     });
 
+    CompoundPart blendPart(String name, String amount, {String unit = 'mg'}) =>
+        CompoundPart(
+            compound: name, amount: Decimal.parse(amount), rawUnit: unit);
+
+    Compound repair(List<CompoundPart> parts, {String unit = 'mg'}) =>
+        Compound(name: 'Repair Mix', rawUnit: unit, parts: parts);
+
+    test('a blend is no tablet and knows its shares once all are typed', () {
+      final typed = repair([blendPart('kpv', '10'), blendPart('bpc-157', '5')]);
+      expect((typed.isBlend, typed.isTablet, typed.knowsShares),
+          (true, false, true));
+      final open = repair([blendPart('kpv', '10'), blendPart('bpc-157', '0')]);
+      expect((open.isBlend, open.knowsShares), (true, false));
+      expect(open.lacksSharesOf(typed.parts), isTrue);
+      expect(open.lacksSharesOf(open.parts), isFalse);
+      expect(open.lacksSharesOf([typed.parts.first]), isFalse);
+      expect(typed.lacksSharesOf(typed.parts), isFalse);
+      final vitamins =
+          repair([blendPart('iron', '10'), blendPart('zinc', '5')]);
+      expect(vitamins.countsAsMultivitamin, isFalse);
+    });
+
+    test('a saved blend is read again with its shares', () async {
+      final db = await AppDatabase.getInstance().database;
+      final store = CompoundStore(db);
+      await store
+          .save(repair([blendPart('kpv', '10'), blendPart('bpc-157', '2.5')]));
+      final again = CompoundStore(db);
+      await again.load();
+      final read = again.byKey('repair mix')!;
+      expect((read.isBlend, read.isCustom), (true, true));
+      expect([for (final part in read.parts) '${part.amount}'], ['10', '2.5']);
+      expect(await again.isInUse('kpv'), isTrue);
+    });
+
+    test('a blend holds neither itself, a blend, nor another unit', () async {
+      final store = CompoundStore(await AppDatabase.getInstance().database);
+      await store.load();
+      for (final wrong in [
+        blendPart('repair mix', '1'),
+        blendPart('klow', '1'),
+        blendPart('hcg', '1', unit: 'IU'),
+      ]) {
+        await expectLater(store.save(repair([blendPart('kpv', '1'), wrong])),
+            throwsArgumentError,
+            reason: wrong.compound);
+      }
+      expect(store.byKey('repair mix'), isNull);
+    });
+
+    test('an imported blend comes whole or not at all', () async {
+      final db = await AppDatabase.getInstance().database;
+      final store = CompoundStore(db);
+      await store.load();
+      Future<List<String>> after(List<CompoundPart> parts) async {
+        final batch = db.batch();
+        store.batchSaveBlends(batch, [
+          (
+            molecule: const Molecule(name: 'Repair Mix', massUnit: 'mg'),
+            parts: parts,
+          ),
+        ]);
+        await batch.commit();
+        await store.load();
+        return [
+          for (final part in store.byKey('repair mix')?.parts ?? const [])
+            part.normalizedCompound,
+        ];
+      }
+
+      for (final wrong in [
+        [blendPart('kpv', '1')],
+        [blendPart('kpv', '1'), blendPart('bpc-157', '0')],
+        [blendPart('kpv', '1'), blendPart('hcg', '1', unit: 'IU')],
+        [blendPart('kpv', '1'), blendPart('repair mix', '1')],
+        [blendPart('kpv', '1'), blendPart('klow', '1')],
+      ]) {
+        expect(await after(wrong), isEmpty, reason: wrong.last.compound);
+      }
+      expect(await after([blendPart('kpv', '1'), blendPart('bpc-157', '2')]),
+          ['kpv', 'bpc-157']);
+    });
+
+    test('blends of the catalogue bring their parts, the amounts are typed',
+        () async {
+      final db = await AppDatabase.getInstance().database;
+      final store = CompoundStore(db);
+      await store.load();
+      for (final (key, parts) in [
+        ('klow', ['bpc-157', 'tb-500', 'ghk-cu', 'kpv']),
+        ('wolverine blend', ['bpc-157', 'tb-500']),
+        ('cagrisema', ['cagrilintide', 'semaglutide']),
+      ]) {
+        final blend = store.byKey(key)!;
+        expect(
+            [for (final part in blend.parts) part.normalizedCompound], parts);
+        expect((blend.isBlend, blend.knowsShares), (true, false));
+        expect(CompoundCatalogue.partsOf(blend), containsAll(parts));
+      }
+      await store.save(store.byKey('wolverine blend')!.copyWith(parts: [
+        blendPart('tb-500', '3'),
+        blendPart('bpc-157', '7'),
+        blendPart('kpv', '9'),
+      ]));
+      final again = CompoundStore(db);
+      await again.load();
+      final read = again.byKey('wolverine blend')!;
+      expect(read.isCustom, isFalse);
+      expect([for (final it in read.parts) (it.compound, '${it.amount}')],
+          [('bpc-157', '7'), ('tb-500', '3')]);
+    });
+
+    test('a compound in a vial or in the parts of one is in use', () async {
+      final db = await AppDatabase.getInstance().database;
+      final store = CompoundStore(db);
+      await store.load();
+      expect(await store.isInUse('repair mix'), isFalse);
+      expect(await store.isInUse('selank'), isFalse);
+      await db.insert('nikki_vials', {
+        'id': 71,
+        'stage': 'powder',
+        'name': 'Spare',
+        'molecule': '{"name":"Repair Mix","massUnit":"mg"}',
+        'amount': '12',
+        'parts': jsonEncode([blendPart('Selank', '12').toMap()]),
+      });
+      expect(await store.isInUse('repair mix'), isTrue);
+      expect(await store.isInUse('selank'), isTrue);
+      expect(await store.isInUse('semax'), isFalse);
+    });
+
     test('isInUse queries database across all persons in the household',
         () async {
       final db = await AppDatabase.getInstance().database;

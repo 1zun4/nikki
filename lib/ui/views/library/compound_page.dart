@@ -4,15 +4,19 @@ import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/compound_facts.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/compound_facts_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/narrow_screen.dart';
 import 'package:mona/ui/extensions/single_page.dart';
+import 'package:mona/ui/views/home/settings/compounds/blend_page.dart';
 import 'package:mona/ui/views/library/compound_diary_card.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
@@ -88,7 +92,29 @@ class _CompoundPageState extends State<CompoundPage> {
                       horizontal: contentInset, vertical: 4),
                   child: Text(synonyms.join(', ')),
                 ),
-              if (compound.parts.isNotEmpty)
+              if (compound.isBlend)
+                TitledCard(
+                  title: t.blend,
+                  children: [
+                    TappableListTile(
+                      key: const ValueKey('openBlend'),
+                      leading: const Icon(Symbols.group_work_rounded),
+                      title: compound.partsSummary,
+                      subtitle: compound.knowsShares
+                          ? null
+                          : VialProblem.noDose.localizedText,
+                      trailing: context.isNarrow
+                          ? null
+                          : const Icon(Symbols.chevron_right_rounded),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => BlendPage(compound: compound),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              else if (compound.parts.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(
                       horizontal: contentInset, vertical: 4),

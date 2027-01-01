@@ -85,11 +85,15 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
     if (like == null) return;
     _isPowder = like.stage == VialStage.powder;
     _isBlend = like.parts.isNotEmpty;
-    _parts = like.parts;
+    _parts = [...like.parts];
     final amount = like.amount;
-    if (amount == null) return;
-    _amount.text = _inputOf(amount);
-    if (like.startStrength case final strength? when strength > Rational.zero) {
+    final strength = like.startStrength;
+    _isByStrength = amount == null && strength != null;
+    if (amount != null) _amount.text = _inputOf(amount);
+    if (strength == null || strength <= Rational.zero) return;
+    if (amount == null) {
+      _strength.text = _inputOf(strength.stored);
+    } else {
       _volume.text = (amount.toRational() / strength)
           .stored
           .round(scale: 6)
@@ -170,7 +174,10 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
       for (final controller in [_amount, _strength])
         controller: _stored(controller),
     };
-    final compound = context.read<PreferencesService>().compoundFor(molecule);
+    final preferences = context.read<PreferencesService>();
+    final compound = preferences.compoundFor(molecule);
+    final wasBlend =
+        before != null && (preferences.compoundFor(before)?.isBlend ?? false);
     setState(() {
       _molecule = molecule;
       _unit = molecule.displayDoseUnit();
@@ -184,18 +191,19 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
           controller.text = staysSame && amount != null ? _inputOf(amount) : '';
         }
       }
-      if (compound != null &&
-          compound.parts.length >= 2 &&
-          compound.parts.length <= 5 &&
-          compound.rawUnit != 'pieces') {
+      if (compound != null && compound.isBlend) {
         _isBlend = true;
         _parts = [...compound.parts];
+      } else if (wasBlend) {
+        _isBlend = false;
+        _parts = [];
       }
     });
   }
 
   String _inputOf(Decimal stored) => _molecule!
       .toDisplayAmount(stored, DosingBasis.mass, unit: _unit)
+      .toRational()
       .localizedInput;
 
   void _onUnitChanged(DoseUnit unit) {
@@ -239,12 +247,16 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
         startStrength: contents.strength.value,
         mixedOn: _isPowder ? null : _mixedOn,
       ).withColumns(_details.toColumns());
-      return store.addVials(
+      final problem = await store.addVials(
         vial,
         count: _together.number!,
         batch: _together.batchNamed(_name.text.trim()),
         keptFor: _keptFor,
       );
+      if (problem == null && _isBlend) {
+        await preferences.rememberShares(molecule, _parts);
+      }
+      return problem;
     }, closes: false)
         .then((isSaved) {
       if (isSaved && mounted) {

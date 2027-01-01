@@ -84,6 +84,8 @@ class RepeatedDose {
 
   double get lowest => highest * shareLeftAtNext;
 
+  double get highestToLowest => 1 / shareLeftAtNext;
+
   double get hoursUntilNearlyLevel => halfLifeHours * countedHalfLives;
 
   static double get shareOfLevelReached =>

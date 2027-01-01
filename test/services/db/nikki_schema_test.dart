@@ -801,6 +801,7 @@ void main() {
     await store.load();
     expect(store.byKey('daily a-z')?.parts, hasLength(2));
     expect(store.byKey('vitamin d3')?.displayUnit, DoseUnit.iu);
+    expect(store.byKey('repair mix')?.knowsShares, isTrue);
 
     final states = ScheduleStateProvider(db: db);
     await states.fetchStates();

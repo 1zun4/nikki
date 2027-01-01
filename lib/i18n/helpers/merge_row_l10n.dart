@@ -473,6 +473,8 @@ String _settingTitle(Map<String, Object?> values, DateFormat _) =>
       PreferencesService.weekStartKey => t.weekStart,
       PreferencesService.weightUnitKey => t.bodyWeightUnit,
       PreferencesService.lengthUnitKey => t.bodyLengthUnit,
+      PreferencesService.heightCmKey => t.bodyHeight,
+      PreferencesService.goalWeightKgKey => t.bodyGoalWeight,
       PreferencesService.stockLimitsKey => t.stockLimits,
       PreferencesService.placementsListKey => t.importSectionInjectionLocations,
       _ => t.settingsTitle,
@@ -490,6 +492,16 @@ String? _settingPlain(
       WeightUnit.values.elementAtOrNull(number)?.localizedName,
     ('value', PreferencesService.lengthUnitKey) =>
       LengthUnit.values.elementAtOrNull(number)?.localizedName,
+    ('value', PreferencesService.heightCmKey) => switch (
+          double.tryParse(value)) {
+        final cm? => LengthUnit.cm.format(cm, format.locale),
+        null => value,
+      },
+    ('value', PreferencesService.goalWeightKgKey) => switch (
+          double.tryParse(value)) {
+        final kg? => WeightUnit.kg.format(kg, format.locale),
+        null => value,
+      },
     ('value', PreferencesService.stockLimitsKey) => [
         if (StockLimits.parse(value) case final limits) ...[
           if (limits.vialPercent case final it?) t.limitVialsValue(value: it),

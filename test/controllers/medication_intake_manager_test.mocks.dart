@@ -1277,6 +1277,8 @@ class MockPreferencesService extends _i1.Mock
   void batchSaveImported(
     _i33.Batch? batch, {
     required Iterable<_i26.Molecule>? molecules,
+    Iterable<({_i26.Molecule molecule, List<_i8.CompoundPart> parts})>? blends =
+        const [],
     _i12.Date? hrtStart,
     bool? updateHrtStart = false,
     _i5.TimeOfDay? dayStart,
@@ -1287,6 +1289,7 @@ class MockPreferencesService extends _i1.Mock
           [batch],
           {
             #molecules: molecules,
+            #blends: blends,
             #hrtStart: hrtStart,
             #updateHrtStart: updateHrtStart,
             #dayStart: dayStart,
@@ -1451,6 +1454,23 @@ class MockPreferencesService extends _i1.Mock
           [
             molecule,
             unit,
+          ],
+        ),
+        returnValue: _i11.Future<void>.value(),
+        returnValueForMissingStub: _i11.Future<void>.value(),
+      ) as _i11.Future<void>);
+
+  @override
+  _i11.Future<void> rememberShares(
+    _i26.Molecule? molecule,
+    List<_i8.CompoundPart>? parts,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #rememberShares,
+          [
+            molecule,
+            parts,
           ],
         ),
         returnValue: _i11.Future<void>.value(),

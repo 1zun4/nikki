@@ -6,12 +6,14 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/home/settings/compounds/blend_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/compound_form_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/multi_nutrient_tablet_page.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class CompoundsPage extends StatelessWidget {
   const CompoundsPage({super.key});
 
@@ -48,6 +50,21 @@ class CompoundsPage extends StatelessWidget {
                   );
                 },
               ),
+              TappableListTile(
+                key: const ValueKey('addBlend'),
+                leading: const Icon(Symbols.group_work_rounded),
+                title: t.newBlend,
+                subtitle: t.blendHint,
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      fullscreenDialog: true,
+                      builder: (_) => const BlendPage(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
           const SizedBox(height: borderPadding),
@@ -68,9 +85,11 @@ class CompoundsPage extends StatelessWidget {
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (_) => compound.isTablet
-                              ? MultiNutrientTabletPage(compound: compound)
-                              : CompoundFormPage(compound: compound),
+                          builder: (_) => compound.isBlend
+                              ? BlendPage(compound: compound)
+                              : compound.isTablet
+                                  ? MultiNutrientTabletPage(compound: compound)
+                                  : CompoundFormPage(compound: compound),
                         ),
                       );
                     },

@@ -478,7 +478,8 @@ void main() {
             compound: 'semaglutide',
             unit: 'mg',
             route: schedule.administrationRoute,
-            isIntravenous: false,
+            injectionType: null,
+            ester: null,
           )),
           _semaglutide);
       await follow(

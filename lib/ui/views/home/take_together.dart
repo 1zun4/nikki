@@ -40,9 +40,10 @@ extension on IntakeSlot {
 
 /// @agent claude-opus-5-6
 class TakeTogetherTile extends StatelessWidget {
-  const TakeTogetherTile(this.slots, {super.key});
+  const TakeTogetherTile(this.slots, {super.key, this.person});
 
   final List<IntakeSlot> slots;
+  final String? person;
 
   @override
   Widget build(BuildContext context) {
@@ -54,17 +55,21 @@ class TakeTogetherTile extends StatelessWidget {
         color: Theme.of(context).colorScheme.primary,
       ),
       title: t.enterAllAsTaken(time: time.format(context)),
-      subtitle: slots.map((it) => it.schedule.name).join(', '),
-      onTap: () => context.takeDoses(slots),
+      subtitle: [
+        if (person case final person?) person,
+        for (final slot in slots) slot.schedule.name,
+      ].join(', '),
+      onTap: () => context.takeDoses(slots, person: person),
     );
   }
 }
 
 /// @agent claude-opus-5-6
 class TakeTogetherDialog extends StatelessWidget {
-  const TakeTogetherDialog(this.slots, {super.key});
+  const TakeTogetherDialog(this.slots, {super.key, this.person});
 
   final List<IntakeSlot> slots;
+  final String? person;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +83,7 @@ class TakeTogetherDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (person case final person?) Text(person),
           for (final IntakeSlot(:schedule, :dose) in slots)
             Text([
               schedule.name,
@@ -95,7 +101,7 @@ class TakeTogetherDialog extends StatelessWidget {
           key: const ValueKey('allTaken'),
           onPressed: () {
             final navigator = Navigator.of(context)..pop();
-            navigator.context.takeDoses(slots);
+            navigator.context.takeDoses(slots, person: person);
           },
           child: Text(t.allTaken),
         ),

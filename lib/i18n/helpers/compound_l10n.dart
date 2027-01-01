@@ -50,9 +50,11 @@ extension CompoundL10n on Compound {
 
   String get partsSummary => parts
       .map(
-        (part) =>
-            '${part.displayAmount} ${localizedUnitString(part.displayUnitSymbol, count: part.displayAmount)} '
-            '${Molecule(name: part.compound, massUnit: part.rawUnit).localizedName}',
+        (part) => [
+          if (part.hasAmount)
+            '${part.displayAmount} ${localizedUnitString(part.displayUnitSymbol, count: part.displayAmount)}',
+          Molecule(name: part.compound, massUnit: part.rawUnit).localizedName,
+        ].join(' '),
       )
       .join(', ');
 
@@ -269,9 +271,7 @@ String? compoundDisplayName(Molecule molecule) {
   final key = molecule.normalizedName;
   final known = _catalogueNameForTranslations(key, t);
   if (known != null) return known;
-  final active = activeCompoundByKey(key);
-  if (active != null && active.isCustom) return active.name;
-  return null;
+  return activeCompoundByKey(key)?.name;
 }
 
 /// @agent gemini-4-neon

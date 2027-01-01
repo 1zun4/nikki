@@ -414,12 +414,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Taken intakes will appear here'
   String get empty_intakes => 'Taken intakes will appear here';
 
-  /// en: 'Calibration'
-  String get LevelsCalibration => 'Calibration';
+  /// en: 'Fit the curve to blood tests'
+  String get LevelsCalibration => 'Fit the curve to blood tests';
 
-  /// en: 'Calibrate simulator based on blood tests'
+  /// en: 'Scales the estimated curve to the values you measured'
   String get LevelsCalibrationDescription =>
-      'Calibrate simulator based on blood tests';
+      'Scales the estimated curve to the values you measured';
 
   /// en: 'Time on HRT'
   String get HrtCounter => 'Time on HRT';
@@ -517,20 +517,20 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Standard'
   String get deadSpaceStandard => 'Standard';
 
-  /// en: 'Low dead space syringe'
-  String get deadSpaceLowDeadSpaceSyringe => 'Low dead space syringe';
+  /// en: 'Syringe with low dead space'
+  String get deadSpaceLowDeadSpaceSyringe => 'Syringe with low dead space';
 
-  /// en: 'Low dead space needle'
-  String get deadSpaceLowDeadSpaceNeedle => 'Low dead space needle';
+  /// en: 'Needle with low dead space'
+  String get deadSpaceLowDeadSpaceNeedle => 'Needle with low dead space';
 
-  /// en: 'Fixed needle syringe'
-  String get deadSpaceFixedNeedle => 'Fixed needle syringe';
+  /// en: 'Syringe with a fixed needle'
+  String get deadSpaceFixedNeedle => 'Syringe with a fixed needle';
 
   /// en: 'Custom'
   String get deadSpaceCustom => 'Custom';
 
-  /// en: 'Enter a dead space'
-  String get enterDeadSpace => 'Enter a dead space';
+  /// en: 'Type the dead space'
+  String get enterDeadSpace => 'Type the dead space';
 
   /// en: 'Notes'
   String get notes => 'Notes';
@@ -826,8 +826,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Testosterone cypionate'
   String get medicationTestosteroneCypionate => 'Testosterone cypionate';
 
-  /// en: 'Testosterone undecylate'
-  String get medicationTestosteroneUndecylate => 'Testosterone undecylate';
+  /// en: 'Testosterone undecanoate'
+  String get medicationTestosteroneUndecylate => 'Testosterone undecanoate';
 
   /// en: 'Testosterone benzoate'
   String get medicationTestosteroneBenzoate => 'Testosterone benzoate';
@@ -1234,8 +1234,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Compounds'
   String get compounds => 'Compounds';
 
-  /// en: 'Own compounds and multi-nutrient tablets'
-  String get compoundsDescription => 'Own compounds and multi-nutrient tablets';
+  /// en: 'Own compounds, blends and multi-nutrient tablets'
+  String get compoundsDescription =>
+      'Own compounds, blends and multi-nutrient tablets';
 
   /// en: 'Choose compound'
   String get chooseCompound => 'Choose compound';
@@ -1267,9 +1268,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Delete {name}?'
   String deleteCompound({required Object name}) => 'Delete ${name}?';
 
-  /// en: 'Used by a schedule, intake, supply, tablet or symptom'
+  /// en: 'Used by a schedule, intake, supply, tablet, blend or symptom'
   String get compoundInUse =>
-      'Used by a schedule, intake, supply, tablet or symptom';
+      'Used by a schedule, intake, supply, tablet, blend or symptom';
 
   /// en: 'A compound with this name already exists'
   String get compoundDuplicate => 'A compound with this name already exists';
@@ -2205,8 +2206,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Blend'
   String get blend => 'Blend';
 
-  /// en: 'Two to five compounds in one vial'
-  String get blendHint => 'Two to five compounds in one vial';
+  /// en: 'Two to ten compounds in one vial'
+  String get blendHint => 'Two to ten compounds in one vial';
 
   /// en: 'Compounds in the vial'
   String get blendParts => 'Compounds in the vial';
@@ -3132,10 +3133,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get energyMeaning =>
       'Calculated from your entries, not measured. It says nothing about how much you should eat.';
 
-  /// en: 'With few weigh-ins the estimate can be off by a good deal.'
-  String get energySpread =>
-      'With few weigh-ins the estimate can be off by a good deal.';
-
   /// en: 'Still needed for an estimate'
   String get energyMissing => 'Still needed for an estimate';
 
@@ -3892,10 +3889,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Planned doses without a time count from noon.'
   String get curveNoonDoses => 'Planned doses without a time count from noon.';
-
-  /// en: 'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.'
-  String get curveLeavesOut =>
-      'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.';
 
   /// en: 'There are no doses of this compound anymore.'
   String get curveGone => 'There are no doses of this compound anymore.';
@@ -5567,6 +5560,89 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Search all facts'
   String get placeFacts => 'Search all facts';
 
+  /// en: 'New blend'
+  String get newBlend => 'New blend';
+
+  /// en: 'Edit blend'
+  String get editBlend => 'Edit blend';
+
+  /// en: 'Vials you already have stay as they are.'
+  String get blendKeepsVials => 'Vials you already have stay as they are.';
+
+  /// en: 'A blend needs at least two compounds.'
+  String get blendNeedsTwo => 'A blend needs at least two compounds.';
+
+  /// en: 'Still missing: {what}'
+  String calculatorMissing({required Object what}) => 'Still missing: ${what}';
+
+  /// en: 'amount of {name}'
+  String calculatorAmountOf({required Object name}) => 'amount of ${name}';
+
+  /// en: 'Take compound and dose from a schedule'
+  String get calculatorFromSchedule => 'Take compound and dose from a schedule';
+
+  /// en: 'The dose is that of'
+  String get calculatorDoseOf => 'The dose is that of';
+
+  /// en: 'Full doses in this vial'
+  String get calculatorFullDoses => 'Full doses in this vial';
+
+  /// en: 'Full doses left'
+  String get calculatorDosesLeft => 'Full doses left';
+
+  /// en: 'Save as a supply'
+  String get calculatorSave => 'Save as a supply';
+
+  /// en: 'Start over'
+  String get calculatorStartOver => 'Start over';
+
+  /// en: 'Today's and overdue doses of all on Home'
+  String get everybodyHint => 'Today\'s and overdue doses of all on Home';
+
+  /// en: 'Other pages: {name}'
+  String otherPagesOf({required Object name}) => 'Other pages: ${name}';
+
+  /// en: 'This page: {name}. Home shows everybody.'
+  String onlyOnePerson({required Object name}) =>
+      'This page: ${name}. Home shows everybody.';
+
+  /// en: 'Dose due: {names}'
+  String dueForOthers({required Object names}) => 'Dose due: ${names}';
+
+  /// en: 'Show everybody'
+  String get showEverybody => 'Show everybody';
+
+  /// en: '{what} in the file: {value}. Which unit?'
+  String importWhichUnit({required Object what, required Object value}) =>
+      '${what} in the file: ${value}. Which unit?';
+
+  /// en: 'Longest run up to the goal'
+  String get longestGoalRun => 'Longest run up to the goal';
+
+  /// en: 'Run up to now'
+  String get currentGoalRun => 'Run up to now';
+
+  /// en: 'Nikki keeps height and goal weight only for you. They are left out here.'
+  String get importHeightOnlyYours =>
+      'Nikki keeps height and goal weight only for you. They are left out here.';
+
+  /// en: 'Highest compared with lowest'
+  String get halfLifeHighestToLowest => 'Highest compared with lowest';
+
+  /// en: '{number} to 1'
+  String halfLifeRatio({required Object number}) => '${number} to 1';
+
+  /// en: 'over {number} to 1'
+  String halfLifeRatioAbove({required Object number}) => 'over ${number} to 1';
+
+  /// en: 'Counted from weigh-ins on {days} days.'
+  String energyCountedFrom({required Object days}) =>
+      'Counted from weigh-ins on ${days} days.';
+
+  /// en: 'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.'
+  String get curveOnlyArithmetic =>
+      'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -6220,6 +6296,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: 'After ${count} half-life',
         other: 'After ${count} half-lives',
       );
+
+  /// en: '(one) {{count} entered day} (other) {{count} entered days}'
+  String enteredDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} entered day',
+        other: '${count} entered days',
+      );
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -6364,9 +6448,9 @@ extension on Translations {
           'deleteSchedule' => ({required Object name}) => 'Delete ${name}?',
           'addNotification' => 'Add a notification',
           'empty_intakes' => 'Taken intakes will appear here',
-          'LevelsCalibration' => 'Calibration',
+          'LevelsCalibration' => 'Fit the curve to blood tests',
           'LevelsCalibrationDescription' =>
-            'Calibrate simulator based on blood tests',
+            'Scales the estimated curve to the values you measured',
           'HrtCounter' => 'Time on HRT',
           'HrtCounterDescription' =>
             'Show how long you\'ve been on HRT and your total intakes',
@@ -6401,11 +6485,11 @@ extension on Translations {
           'addDeadSpace' => 'Add dead space',
           'suggested' => 'Suggested',
           'deadSpaceStandard' => 'Standard',
-          'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
-          'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
-          'deadSpaceFixedNeedle' => 'Fixed needle syringe',
+          'deadSpaceLowDeadSpaceSyringe' => 'Syringe with low dead space',
+          'deadSpaceLowDeadSpaceNeedle' => 'Needle with low dead space',
+          'deadSpaceFixedNeedle' => 'Syringe with a fixed needle',
           'deadSpaceCustom' => 'Custom',
-          'enterDeadSpace' => 'Enter a dead space',
+          'enterDeadSpace' => 'Type the dead space',
           'notes' => 'Notes',
           'injectionType' => 'Injection type',
           'intramuscular' => 'Intramuscular',
@@ -6510,7 +6594,7 @@ extension on Translations {
           'medicationTestosteroneEnanthate' => 'Testosterone enanthate',
           'medicationTestosteroneValerate' => 'Testosterone valerate',
           'medicationTestosteroneCypionate' => 'Testosterone cypionate',
-          'medicationTestosteroneUndecylate' => 'Testosterone undecylate',
+          'medicationTestosteroneUndecylate' => 'Testosterone undecanoate',
           'medicationTestosteroneBenzoate' => 'Testosterone benzoate',
           'medicationTestosteroneCypionateSuspension' =>
             'Testosterone cypionate suspension',
@@ -6667,7 +6751,8 @@ extension on Translations {
           'undo' => 'Undo',
           'filterAll' => 'All',
           'compounds' => 'Compounds',
-          'compoundsDescription' => 'Own compounds and multi-nutrient tablets',
+          'compoundsDescription' =>
+            'Own compounds, blends and multi-nutrient tablets',
           'chooseCompound' => 'Choose compound',
           'searchCompounds' => 'Search compounds',
           'addCompound' => 'Add compound',
@@ -6679,7 +6764,7 @@ extension on Translations {
           'extraIngredients' => 'Other ingredients',
           'deleteCompound' => ({required Object name}) => 'Delete ${name}?',
           'compoundInUse' =>
-            'Used by a schedule, intake, supply, tablet or symptom',
+            'Used by a schedule, intake, supply, tablet, blend or symptom',
           'compoundDuplicate' => 'A compound with this name already exists',
           'compoundCategoryHormones' => 'Hormones',
           'compoundCategoryVitamins' => 'Vitamins',
@@ -7028,7 +7113,7 @@ extension on Translations {
           'vialReserveSwitch' => 'Keep in reserve',
           'vialReserveHint' => 'Nikki does not suggest it when you log a dose.',
           'blend' => 'Blend',
-          'blendHint' => 'Two to five compounds in one vial',
+          'blendHint' => 'Two to ten compounds in one vial',
           'blendParts' => 'Compounds in the vial',
           'blendTotalAmount' => 'Together',
           'stageInUse' => 'In use',
@@ -7375,8 +7460,6 @@ extension on Translations {
           'energyEstimate' => 'Estimate from food, weight and body fat',
           'energyMeaning' =>
             'Calculated from your entries, not measured. It says nothing about how much you should eat.',
-          'energySpread' =>
-            'With few weigh-ins the estimate can be off by a good deal.',
           'energyMissing' => 'Still needed for an estimate',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -7465,11 +7548,11 @@ extension on Translations {
           'healthBloodPressureDescription' =>
             'Both values, the average of each day',
           'healthStepsDescription' => 'The sum of each day',
+          'healthActiveEnergyDescription' =>
+            'What Health Connect counts as burned by moving',
           _ => null,
         } ??
         switch (path) {
-          'healthActiveEnergyDescription' =>
-            'What Health Connect counts as burned by moving',
           'healthWeightDescription' => 'The average of each day',
           'healthFoodDescription' =>
             'Energy, carbs, protein and fat of each day, not the single meals',
@@ -7707,8 +7790,6 @@ extension on Translations {
           'curveBand' =>
             'The band lies between the shorter and the longer half-life.',
           'curveNoonDoses' => 'Planned doses without a time count from noon.',
-          'curveLeavesOut' =>
-            'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.',
           'curveGone' => 'There are no doses of this compound anymore.',
           'halfLifeMissingTitle' => 'Without a half-life',
           'halfLifeMissingHow' =>
@@ -8104,11 +8185,11 @@ extension on Translations {
           'importFieldWeekFrom' => 'first day',
           'importFieldWeekTo' => 'last day',
           'importFieldGoal' => 'goal',
+          'importFieldExperienceLevel' => 'experience',
+          'importFieldSourcing' => 'where you buy',
           _ => null,
         } ??
         switch (path) {
-          'importFieldExperienceLevel' => 'experience',
-          'importFieldSourcing' => 'where you buy',
           'importFieldMonthlySpend' => 'monthly spending',
           'importFieldAgeRange' => 'age',
           'importFieldWearableType' => 'wearable',
@@ -8332,6 +8413,41 @@ extension on Translations {
           'placeMeasurements' => 'Open your measurements',
           'placeOverview' => 'See everything on one chart',
           'placeFacts' => 'Search all facts',
+          'newBlend' => 'New blend',
+          'editBlend' => 'Edit blend',
+          'blendKeepsVials' => 'Vials you already have stay as they are.',
+          'blendNeedsTwo' => 'A blend needs at least two compounds.',
+          'calculatorMissing' => ({required Object what}) =>
+              'Still missing: ${what}',
+          'calculatorAmountOf' => ({required Object name}) =>
+              'amount of ${name}',
+          'calculatorFromSchedule' => 'Take compound and dose from a schedule',
+          'calculatorDoseOf' => 'The dose is that of',
+          'calculatorFullDoses' => 'Full doses in this vial',
+          'calculatorDosesLeft' => 'Full doses left',
+          'calculatorSave' => 'Save as a supply',
+          'calculatorStartOver' => 'Start over',
+          'everybodyHint' => 'Today\'s and overdue doses of all on Home',
+          'otherPagesOf' => ({required Object name}) => 'Other pages: ${name}',
+          'onlyOnePerson' => ({required Object name}) =>
+              'This page: ${name}. Home shows everybody.',
+          'dueForOthers' => ({required Object names}) => 'Dose due: ${names}',
+          'showEverybody' => 'Show everybody',
+          'importWhichUnit' => (
+                  {required Object what, required Object value}) =>
+              '${what} in the file: ${value}. Which unit?',
+          'longestGoalRun' => 'Longest run up to the goal',
+          'currentGoalRun' => 'Run up to now',
+          'importHeightOnlyYours' =>
+            'Nikki keeps height and goal weight only for you. They are left out here.',
+          'halfLifeHighestToLowest' => 'Highest compared with lowest',
+          'halfLifeRatio' => ({required Object number}) => '${number} to 1',
+          'halfLifeRatioAbove' => ({required Object number}) =>
+              'over ${number} to 1',
+          'energyCountedFrom' => ({required Object days}) =>
+              'Counted from weigh-ins on ${days} days.',
+          'curveOnlyArithmetic' =>
+            'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -8826,6 +8942,12 @@ extension on Translations {
                 count,
                 one: 'After ${count} half-life',
                 other: 'After ${count} half-lives',
+              ),
+          'enteredDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} entered day',
+                other: '${count} entered days',
               ),
           _ => null,
         };

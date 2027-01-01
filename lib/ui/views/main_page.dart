@@ -5,9 +5,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/i18n/helpers/person_l10n.dart';
+import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/update_service.dart';
+import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/main_tab_config.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/update_banner.dart';
@@ -59,6 +64,9 @@ class _MainPageState extends State<MainPage> {
 
   @override
   Widget build(BuildContext context) {
+    final household = context.watchOrNull<Household>();
+    final person = context.read<PreferencesService>().person;
+    final tabs = this.tabs;
     return LiquidGlassBottomClamp(
       // woo back baby
       child: PopScope(
@@ -82,7 +90,17 @@ class _MainPageState extends State<MainPage> {
                     actions: tab.buildActions?.call(context),
                     backgroundColor: tab.backgroundColor,
                   ),
-                  body: SafeArea(child: tab.page),
+                  body: SafeArea(
+                    child: Column(
+                      children: [
+                        if (household != null &&
+                            household.showsEverybody &&
+                            tab != tabs.first)
+                          _OnlyOnePerson(household.personOf(person)!),
+                        Expanded(child: tab.page),
+                      ],
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -123,6 +141,33 @@ class _MainPageState extends State<MainPage> {
             ],
           ),
           floatingActionButton: currentTab.buildFab?.call(context),
+        ),
+      ),
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+class _OnlyOnePerson extends StatelessWidget {
+  final Person person;
+
+  const _OnlyOnePerson(this.person);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      key: const ValueKey('onlyOnePerson'),
+      padding: const EdgeInsets.symmetric(
+        horizontal: borderPadding + contentInset,
+        vertical: 8,
+      ),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(
+          t.onlyOnePerson(name: person.localizedName),
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
       ),
     );

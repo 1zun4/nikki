@@ -20,6 +20,8 @@ class HalfLifeCalculatorPage extends StatefulWidget {
 
 /// @agent claude-opus-5-6
 class _HalfLifeCalculatorPageState extends State<HalfLifeCalculatorPage> {
+  static const _mostShown = 1000;
+
   final _halfLife = HoursController();
   final _interval = HoursController();
 
@@ -74,7 +76,7 @@ class _HalfLifeCalculatorPageState extends State<HalfLifeCalculatorPage> {
                       percent:
                           localizedPercent(RepeatedDose.shareOfLevelReached),
                     ),
-                    t.curveLeavesOut,
+                    t.curveOnlyArithmetic,
                     t.calculatorArithmetic,
                   ].join('\n\n')),
                 ),
@@ -127,6 +129,13 @@ class _HalfLifeCalculatorPageState extends State<HalfLifeCalculatorPage> {
       _ResultCard(title: t.halfLifeOnceLevel, values: [
         (t.halfLifeHighest, timesDose(repeated.highest)),
         (t.halfLifeLowest, timesDose(repeated.lowest)),
+        (
+          t.halfLifeHighestToLowest,
+          repeated.highestToLowest > _mostShown
+              ? t.halfLifeRatioAbove(number: localizedNumber(_mostShown))
+              : t.halfLifeRatio(
+                  number: localizedNumber(repeated.highestToLowest)),
+        ),
       ]),
     ];
   }

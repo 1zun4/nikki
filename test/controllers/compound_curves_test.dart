@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
@@ -81,6 +82,7 @@ void main() {
     Date? scheduledDate,
     TimeOfDay? scheduledTime,
     InjectionType? injectionType,
+    Ester? ester,
   }) =>
       MedicationIntake(
         id: id,
@@ -94,6 +96,7 @@ void main() {
         scheduledDate: scheduledDate,
         scheduledTime: scheduledTime,
         injectionType: injectionType,
+        ester: ester,
       );
 
   MedicationSchedule schedule(
@@ -103,6 +106,7 @@ void main() {
     Molecule molecule = _semaglutide,
     Date? startDate,
     AdministrationRoute route = _injection,
+    Ester? ester,
   }) =>
       MedicationSchedule(
         id: id,
@@ -113,6 +117,7 @@ void main() {
         molecule: molecule,
         administrationRoute: route,
         dosingBasis: DosingBasis.mass,
+        ester: ester,
       );
 
   VialHistory blendVial(
@@ -157,6 +162,7 @@ void main() {
     List<Regimen> regimens = const [],
     Map<String, Decimal> typed = const {},
     List<Fact> facts = const [],
+    List<(String, String)> shares = const [],
   }) =>
       withClock(
         Clock.fixed(now),
@@ -171,6 +177,11 @@ void main() {
               : Compound(
                   name: molecule.name,
                   halfLifeHours: typed[molecule.normalizedName],
+                  parts: [
+                    if (molecule == _blend)
+                      for (final (name, amount) in shares)
+                        CompoundPart(compound: name, amount: mg(amount)),
+                  ],
                 ),
           facts: facts,
         ),
@@ -233,10 +244,11 @@ void main() {
         fact(['semaglutide'])
       ],
     );
-    expect((last.isIntravenous, last.halfLife), (true, null));
+    expect(
+        (last.injectionType, last.halfLife), (InjectionType.intravenous, null));
     expect(last.source, isNull);
     expect(last.planned, isNotEmpty);
-    expect(first.isIntravenous, isFalse);
+    expect(first.injectionType, isNull);
     expect(first.halfLife, isNotNull);
     expect(first.planned, isEmpty);
     expect(only([skin]).planned, isNotEmpty);
@@ -248,6 +260,200 @@ void main() {
     );
     expect(curvesOf([skin], regimens: [intoVein]).single.planned, isEmpty);
     expect(curvesOf([vein], regimens: [intoVein]).single.planned, isNotEmpty);
+  });
+
+  group('a half-life measured in a muscle', () {
+    final shipped = [
+      for (final name in ['testosterone', 'progesterone'])
+        ...FactTopicMapper.fromJson(
+          File('assets/facts/$name.json').readAsStringSync(),
+        ).facts,
+    ];
+    const testosterone = KnownMolecules.testosterone;
+    const progesterone = KnownMolecules.progesterone;
+
+    String? sourceOf(
+      Molecule molecule, {
+      AdministrationRoute route = _injection,
+      InjectionType? type,
+      Ester? ester,
+    }) =>
+        curvesOf(
+          [
+            intake(1, june(11), '50',
+                molecule: molecule,
+                route: route,
+                injectionType: type,
+                ester: ester),
+          ],
+          facts: shipped,
+        ).single.source?.id;
+
+    test('counts for its ester only', () {
+      expect({
+        for (final ester in [null, ...Ester.values])
+          ester: sourceOf(testosterone,
+              ester: ester, type: InjectionType.intramuscular),
+      }, {
+        for (final ester in [null, ...Ester.values]) ester: null,
+        Ester.cypionate: 'testosterone_cypionate_half_life',
+        Ester.undecylate: 'testosterone_undecanoate_half_life',
+      });
+      expect(sourceOf(progesterone, type: InjectionType.intramuscular),
+          'progesterone_injection_half_life');
+    });
+
+    test('needs to know that it was a muscle', () {
+      Fact? half(InjectionType? type) => sourcedHalfLife(
+            testosterone,
+            _injection,
+            shipped,
+            injectionType: type,
+            ester: Ester.cypionate,
+          );
+      expect(half(InjectionType.intramuscular), isNotNull);
+      expect(half(InjectionType.subcutaneous), isNull);
+      expect(half(null), isNull);
+    });
+
+    test('asks the schedule when a dose does not say how it was injected', () {
+      final weekly = schedule(
+        const DailySchedule(intakeTimes: [_eight]),
+        molecule: testosterone,
+        ester: Ester.cypionate,
+      );
+      CompoundCurve curveWith(InjectionType? type) => curvesOf(
+            [
+              intake(1, june(8), '50',
+                  molecule: testosterone,
+                  ester: Ester.cypionate,
+                  scheduleId: 1),
+            ],
+            regimens: [
+              Regimen(
+                weekly,
+                state: ScheduleState(scheduleId: 1, injectionType: type),
+              ),
+            ],
+            facts: shipped,
+          ).single;
+
+      for (final type in [null, ...InjectionType.values]) {
+        final curve = curveWith(type);
+        expect(curve.injectionType, type, reason: type?.name);
+        expect(
+          curve.source,
+          type == InjectionType.intramuscular ? isNotNull : isNull,
+          reason: type?.name,
+        );
+        expect(curve.planned, isNotEmpty, reason: type?.name);
+      }
+      expect(sourceOf(testosterone, ester: Ester.cypionate), isNull);
+    });
+
+    test('counts neither under the skin, nor in a vein, nor swallowed', () {
+      for (final (molecule, ester) in [
+        (testosterone, Ester.cypionate),
+        (testosterone, Ester.undecylate),
+        (progesterone, null),
+      ]) {
+        for (final type in InjectionType.values) {
+          expect(
+            sourceOf(molecule, ester: ester, type: type),
+            type == InjectionType.intramuscular ? isNotNull : isNull,
+            reason: '${molecule.name} ${type.name}',
+          );
+        }
+        for (final route in AdministrationRoute.values) {
+          if (route == _injection || route == AdministrationRoute.patch) {
+            continue;
+          }
+          expect(sourceOf(molecule, ester: ester, route: route), isNull,
+              reason: '${molecule.name} ${route.name}');
+        }
+      }
+    });
+
+    test('keeps esters and ways apart, with the planned doses of each', () {
+      final weekly = schedule(
+        const DailySchedule(intakeTimes: [_eight]),
+        molecule: testosterone,
+        ester: Ester.cypionate,
+      );
+      final curves = curvesOf(
+        [
+          intake(1, june(8), '50',
+              molecule: testosterone,
+              ester: Ester.cypionate,
+              injectionType: InjectionType.intramuscular),
+          intake(2, june(9), '60',
+              molecule: testosterone,
+              ester: Ester.cypionate,
+              injectionType: InjectionType.subcutaneous),
+          intake(3, june(10), '70',
+              molecule: testosterone, ester: Ester.enanthate),
+          intake(4, june(11), '80',
+              molecule: testosterone,
+              ester: Ester.cypionate,
+              injectionType: InjectionType.intramuscular,
+              scheduleId: 1),
+        ],
+        regimens: [Regimen(weekly)],
+        facts: shipped,
+      );
+
+      expect(
+        [
+          for (final curve in curves)
+            (
+              curve.ester,
+              [for (final dose in curve.taken) dose.amount],
+              curve.halfLife?.longestHours,
+              curve.planned.isNotEmpty,
+            ),
+        ].toString(),
+        [
+          (Ester.cypionate, [50.0, 80.0], 192.0, true),
+          (Ester.enanthate, [70.0], null, false),
+          (Ester.cypionate, [60.0], null, false),
+        ].toString(),
+      );
+    });
+
+    test('gives way to a typed one, for every ester together', () {
+      final curve = curvesOf(
+        [
+          intake(1, june(8), '50',
+              molecule: testosterone, ester: Ester.cypionate),
+          intake(2, june(9), '60',
+              molecule: testosterone,
+              ester: Ester.enanthate,
+              injectionType: InjectionType.subcutaneous),
+        ],
+        typed: {'testosterone': mg('100')},
+        facts: shipped,
+      ).single;
+
+      expect(curve.source, isNull);
+      expect(curve.halfLife!.longestHours, 100);
+      expect(curve.taken, hasLength(2));
+    });
+
+    test('leaves the injections of other compounds together', () {
+      final curve = curvesOf(
+        [
+          intake(1, june(8), '1'),
+          intake(2, june(9), '1', injectionType: InjectionType.subcutaneous),
+          intake(3, june(10), '1', injectionType: InjectionType.intramuscular),
+        ],
+        facts: [
+          fact(['semaglutide']),
+          ...shipped,
+        ],
+      ).single;
+
+      expect(curve.taken, hasLength(3));
+    });
   });
 
   test('the dose that was taken counts, not the one of the schedule', () {
@@ -271,6 +477,35 @@ void main() {
       ],
     );
 
+    expect(amounts(curves), {
+      'cagrilintide': [4],
+      'semaglutide': [2]
+    });
+  });
+
+  test('a blend without a vial counts by its shares, once they are typed', () {
+    Map<String, List<double>> of(String semaglutide) => amounts(curvesOf(
+          [intake(1, june(10), '6', molecule: _blend)],
+          shares: [('Cagrilintide', '10'), ('Semaglutide', semaglutide)],
+        ));
+    expect(of('5'), {
+      'cagrilintide': [4],
+      'semaglutide': [2]
+    });
+    expect(of('0'), {
+      _blend.normalizedName: [6]
+    });
+  });
+
+  test('a vial keeps its shares when the blend changes', () {
+    final curves = curvesOf(
+      [intake(1, june(10), '6', molecule: _blend)],
+      vials: [
+        blendVial(5, [('Cagrilintide', '10'), ('Semaglutide', '5')],
+            doses: {1: '6'}),
+      ],
+      shares: [('Cagrilintide', '1'), ('Semaglutide', '5')],
+    );
     expect(amounts(curves), {
       'cagrilintide': [4],
       'semaglutide': [2]

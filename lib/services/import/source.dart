@@ -96,6 +96,28 @@ class Incoming {
     this.questions = const [],
     this.notices = const [],
   });
+
+  Incoming without(
+    bool Function(IncomingRow row) isLeftOut, {
+    required String notice,
+  }) =>
+      rows.any(isLeftOut)
+          ? Incoming(
+              rows: [
+                for (final row in rows)
+                  if (!isLeftOut(row)) row,
+              ],
+              unknownParts: unknownParts,
+              skippedLines: skippedLines,
+              appVersion: appVersion,
+              savedAt: savedAt,
+              onlyMissingDays: onlyMissingDays,
+              sections: sections,
+              unusedParts: unusedParts,
+              questions: questions,
+              notices: [...notices, notice],
+            )
+          : this;
 }
 
 /// @agent claude-opus-5-6

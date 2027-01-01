@@ -5,6 +5,64 @@
   },
   "facts": [
     {
+      "id": "progesterone_injection_half_life",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 19.6,
+        "to": 28.05,
+        "unit": "hours"
+      },
+      "routes": [
+        "intramuscular"
+      ],
+      "label": {
+        "en": "Half-life of injected progesterone",
+        "de": "Halbwertszeit nach Progesteronspritzen"
+      },
+      "text": {
+        "en": "In 20 healthy women after menopause who also got estrogen, progesterone injected once into a muscle had an average half-life of 28.05 hours with 45 mg and 19.6 hours with 90 mg, says the US label of Crinone.",
+        "de": "Bei 20 gesunden Frauen nach den Wechseljahren, die auch Östrogen bekamen, hatte einmal in den Muskel gespritztes Progesteron im Mittel eine Halbwertszeit von 28,05 Stunden mit 45 mg und 19,6 Stunden mit 90 mg. Das steht in der US-Fachinformation von Crinone."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Crinone (USA)",
+          "setId": "75e97aa1-daa4-45f9-b2e2-1a371302914e",
+          "quote": "In a single dose crossover study, 20 healthy, estrogenized postmenopausal women received 45 mg or 90 mg progesterone vaginally in Crinone 4% or Crinone 8%, or 45 mg or 90 mg progesterone intramuscularly. The pharmacokinetic parameters (mean ± standard deviation) are shown in Table 1. TABLE 1 Single Dose Relative Bioavailability Crinone 4% 45 mg Intramuscular Progesterone Crinone 8% 90 mg Intramuscular Progesterone […] t 1/2 (hr) 55.13 ± 28.04 28.05 ± 16.87 34.8 ± 11.3 19.6 ± 6.0",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "progesterone_vaginal_half_life",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of a vaginal progesterone gel",
+        "de": "Halbwertszeit eines Vaginalgels"
+      },
+      "text": {
+        "en": "From the vaginal gel Crinone, progesterone reaches the blood slowly, with a half-life of about 25 to 50 hours. From the blood it disappears with a half-life of 5 to 20 minutes, says the US label.",
+        "de": "Aus dem Vaginalgel Crinone gelangt Progesteron langsam ins Blut, mit einer Halbwertszeit von etwa 25 bis 50 Stunden. Aus dem Blut verschwindet es mit einer Halbwertszeit von 5 bis 20 Minuten, so die US-Fachinformation."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Crinone (USA)",
+          "setId": "75e97aa1-daa4-45f9-b2e2-1a371302914e",
+          "quote": "Due to the sustained release properties of Crinone, progesterone absorption is prolonged with an absorption half-life of approximately 25 to 50 hours, and an elimination half-life of 5 to 20 minutes.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "progesterone_bedtime",
       "compounds": [
         "progesterone"

@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
@@ -985,6 +986,50 @@ void main() {
           bottle['id']);
     });
 
+    test('a blend becomes a compound with its shares', () async {
+      final blend = anExport(inventory: [
+        aStoredVial(
+          compound: 'CJC/Ipa',
+          amount: '10',
+          components: [
+            {'compound': 'CJC-1295', 'amount': '4', 'unit': 'mg'},
+            {'compound': 'Ipamorelin', 'amount': '6000', 'unit': 'mcg'},
+          ],
+        ),
+        aStoredVial(
+          compound: 'Wolverine Blend',
+          label: 'Second',
+          amount: '10',
+          components: [
+            {'compound': 'TB-500', 'amount': '4', 'unit': 'mg'},
+            {'compound': 'BPC-157', 'amount': '6', 'unit': 'mg'},
+          ],
+        ),
+      ]);
+      List<(String, String)> shares(String key) => [
+            for (final part in preferences.compoundByName(key)!.parts)
+              (part.normalizedCompound, '${part.amount}'),
+          ];
+      await import(blend);
+      expect(shares('cjc/ipa'), [('cjc-1295', '4'), ('ipamorelin', '6')]);
+      expect(shares('wolverine blend'), [('bpc-157', '6'), ('tb-500', '4')]);
+
+      await preferences
+          .saveCompound(preferences.compoundByName('cjc/ipa')!.copyWith(parts: [
+        CompoundPart(compound: 'CJC-1295', amount: Decimal.fromInt(5)),
+        CompoundPart(compound: 'Ipamorelin', amount: Decimal.fromInt(5)),
+      ]));
+      final before = await db.query('nikki_vials', columns: ['id', 'parts']);
+      await import(blend);
+      expect(shares('cjc/ipa'), [('cjc-1295', '5'), ('ipamorelin', '5')]);
+      expect(await db.query('nikki_vials', columns: ['id', 'parts']), before);
+
+      await preferences.saveCompound(
+          Compound(name: 'CJC/Ipa', key: 'cjc/ipa', rawUnit: 'mg'));
+      await import(blend);
+      expect(shares('cjc/ipa'), [('cjc-1295', '4'), ('ipamorelin', '6')]);
+    });
+
     test('parts that do not add up are listed', () async {
       final incoming = await read(anExport(inventory: [
         aStoredVial(components: [
@@ -1411,6 +1456,84 @@ void main() {
       expect(limits.bottleMilliliters, 4);
       expect(limits.pieces, 12);
       expect(limits.daysBefore, 7);
+    });
+
+    for (final (raw, cm) in [
+      ('178 cm', 178.0),
+      ('178,5cm', 178.5),
+      ('5\'10"', 177.8),
+      ('5 ft 10 in', 177.8),
+      ('6 ft', 182.88),
+      ('70 inches', 177.8),
+    ]) {
+      test('height "$raw"', () async {
+        final export = anExport(account: {'height': raw});
+        expect((await read(export)).questions, isEmpty);
+        await import(export);
+        expect(preferences.heightCm, closeTo(cm, 0.001));
+      });
+    }
+
+    for (final (raw, kg) in [('64.5 kg', 64.5), ('150 lbs', 68.0389)]) {
+      test('goal weight "$raw"', () async {
+        await import(anExport(account: {'goal_weight': raw}));
+        expect(preferences.goalWeightKg, closeTo(kg, 0.001));
+      });
+    }
+
+    for (final raw in ['tall', '12 apples', '0 cm', '-4', "0'0"]) {
+      test('a height of "$raw" is listed, not guessed', () async {
+        final export =
+            anExport(account: {'height': raw, 'measurement_system': 'Metric'});
+        final incoming = await read(export);
+        expect(unusedIn(incoming), {(UnusedReason.unreadable, 'height')});
+        await import(export);
+        expect(preferences.heightCm, isNull);
+      });
+    }
+
+    test('a number without a unit is asked about', () async {
+      final account = {'height': '70', 'goal_weight': '150'};
+      final unknown = await read(anExport(account: account));
+      expect({for (final it in unknown.questions) it.id: it.answer},
+          {'unit/height': 'leaveOut', 'unit/goal_weight': 'leaveOut'});
+      expect(unknown.rows, isEmpty);
+
+      final imperial =
+          anExport(account: {...account, 'measurement_system': 'Imperial'});
+      await import(imperial);
+      expect(preferences.heightCm, closeTo(177.8, 0.001));
+      expect(preferences.goalWeightKg, closeTo(68.0389, 0.001));
+
+      await import(
+        imperial,
+        answers: {'unit/height': 'cm', 'unit/goal_weight': 'kg'},
+        tick: (_) => true,
+      );
+      expect(preferences.heightCm, 70);
+      expect(preferences.goalWeightKg, 150);
+    });
+
+    test('height and goal never replace yours unasked', () async {
+      await preferences.setHeightCm(180);
+      await preferences.setGoalWeightKg(70, startKg: 90);
+      final export =
+          anExport(account: {'height': '178 cm', 'goal_weight': '65 kg'});
+      final merge = await import(export);
+      expect([for (final it in merge.rows) it.state],
+          [MergeState.changed, MergeState.changed]);
+      expect(preferences.heightCm, 180);
+      expect(preferences.goalWeightKg, 70);
+      expect(preferences.goalStartKg, 90);
+
+      await import(export, tick: (_) => true);
+      expect(preferences.heightCm, 178);
+      expect(preferences.goalWeightKg, 65);
+      expect(preferences.goalStartKg, isNull);
+
+      final again = await import(export, tick: (_) => true);
+      expect([for (final it in again.rows) it.state],
+          everyElement(MergeState.present));
     });
 
     test('never replace yours unasked', () async {
@@ -1868,7 +1991,7 @@ void main() {
         {
           ('Account', 'e-mail', UnusedReason.noPlace),
           ('Account', 'gender', UnusedReason.noPlace),
-          ('Account', 'height', UnusedReason.noPlace),
+          ('Account', 'height', UnusedReason.leftOut),
           ('Account', 'shoe size', UnusedReason.unknownShape),
           ('Schedules', 'color', UnusedReason.noPlace),
           ('Schedules', 'mood', UnusedReason.unknownShape),

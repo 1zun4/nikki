@@ -314,34 +314,10 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     PersonalDiary diary,
     WidgetBuilder page, {
     bool isDialog = false,
-  }) async {
-    if (!_household.diaries.contains(diary)) return false;
-    final before = _household.shown.person;
-    final navigator = await _peopleKey.currentState?.open(diary.person);
-    if (navigator == null || !navigator.mounted) return false;
-    final gone = Completer<void>();
-    void check() {
-      if (!_household.diaries.contains(diary) && !gone.isCompleted) {
-        gone.complete();
-      }
-    }
-
-    _household.addListener(check);
-    try {
-      await Future.any([
-        navigator.push(
-          isDialog
-              ? DialogRoute<void>(context: navigator.context, builder: page)
-              : MaterialPageRoute<void>(fullscreenDialog: true, builder: page),
-        ),
-        gone.future,
-      ]);
-    } finally {
-      _household.removeListener(check);
-    }
-    if (mounted && _household.shown == diary) _household.show(before);
-    return !gone.isCompleted;
-  }
+  }) async =>
+      await _peopleKey.currentState
+          ?.openFor(diary.person, page, isDialog: isDialog) ??
+      false;
 
   void _routeLaunchTap() {
     final tap = _pendingLaunchTap;
@@ -379,7 +355,14 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
             ...payload.together,
           ]));
       if (slots.length > 1) {
-        _openFor(diary, (_) => TakeTogetherDialog(slots), isDialog: true);
+        final person = _household.hasOthers
+            ? _household.personOf(diary.person)?.localizedName
+            : null;
+        _openFor(
+          diary,
+          (_) => TakeTogetherDialog(slots, person: person),
+          isDialog: true,
+        );
         return;
       }
       if (slots.isEmpty) return;
