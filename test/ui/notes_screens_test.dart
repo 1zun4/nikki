@@ -31,7 +31,6 @@ import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/home_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_main_info_page.dart';
-import 'package:mona/ui/views/home/settings/schedules/new_schedule_scheduling_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
@@ -297,23 +296,27 @@ void main() {
             () => db.query('nikki_schedule_states', where: 'id = 1')))!,
         isEmpty,
       );
+      expect(supplies.bottles.single.$1.note, isNull);
     });
   });
 
   testWidgets('a note of a new schedule is stored with it', (tester) async {
     await run(tester, () async {}, () async {
-      await show(
-        tester,
-        NewScheduleSchedulingPage(
-          name: 'Second',
-          dose: mg('1'),
-          molecule: _tirzepatide,
-          administrationRoute: AdministrationRoute.oral,
-          startDate: Date(year: 2026, month: 6, day: 10),
-          dosingBasis: DosingBasis.mass,
-          note: 'Take it with breakfast',
-        ),
-      );
+      await show(tester, const NewScheduleMainInfoPage());
+      await type(tester, 'newScheduleName', 'Second');
+      await tapKey(tester, 'moleculeField');
+      await tester.enterText(key('compoundSearch'), 'Tirzepatide');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, 'Tirzepatide').first);
+      await flush(tester);
+      await tester
+          .tap(find.byType(DropdownButtonFormField<AdministrationRoute>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Injection').last);
+      await tester.pumpAndSettle();
+      await type(tester, 'newScheduleAmount', '1');
+      await type(tester, 'newScheduleNote', ' Take it with breakfast ');
+      await tapKey(tester, 'newScheduleNext');
       await tapKey(tester, 'schedulingTypePicker');
       await tester.tap(find.text('As needed').last);
       await tester.pumpAndSettle();
@@ -334,7 +337,7 @@ void main() {
     });
   });
 
-  testWidgets('a note survives what happens to the supply', (tester) async {
+  testWidgets('a note survives other changes', (tester) async {
     await run(tester, () => fill(note: 'Mine'), () async {
       await tester.runAsync(() async {
         final powder = supplies.powders.single;
@@ -360,9 +363,15 @@ void main() {
           return null;
         });
       });
+      expect(
+        const ScheduleState(scheduleId: 1, note: 'Mine'),
+        isNot(const ScheduleState(scheduleId: 1, note: 'Yours')),
+      );
+      await tester.runAsync(() => states.setMealTiming(1, MealTiming.withMeal));
       for (final row in [
         ...(await tester.runAsync(() => db.query('nikki_vials')))!,
         ...(await tester.runAsync(() => db.query('nikki_mixing_liquids')))!,
+        ...(await tester.runAsync(() => db.query('nikki_schedule_states')))!,
       ]) {
         expect(row['note'], 'Mine', reason: '$row');
       }
