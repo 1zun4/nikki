@@ -101,29 +101,31 @@ class VialStore {
         }
       });
 
-  Future<void> setStage(Stocked part, VialStage stage) =>
-      _db.transaction((txn) async {
-        switch (part) {
-          case StockedItem(:final id):
-            if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
-              await openVials(txn, {id}, on: Date.today());
-              return;
-            }
-            final vial = (await _history(txn, id))!.startedVial;
-            await _save(txn, 'nikki_vials',
-                vial.withColumns({'stage': stage.name}).toMap());
-          case StockedPowder(:final id):
-            await txn.update('nikki_vials', {'stage': stage.name},
-                where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
-          case StockedBottle(:final id):
-            if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
-              await _openBottle(txn, id, Date.today());
-              return;
-            }
-            await txn.update('nikki_mixing_liquids', {'stage': stage.name},
-                where: 'id = ?', whereArgs: [id]);
-        }
-      });
+  Future<void> setStage(Stocked part, VialStage stage) {
+    final today = Date.today();
+    return _db.transaction((txn) async {
+      switch (part) {
+        case StockedItem(:final id):
+          if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
+            await openVials(txn, {id}, on: today);
+            return;
+          }
+          final vial = (await _history(txn, id))!.startedVial;
+          await _save(txn, 'nikki_vials',
+              vial.withColumns({'stage': stage.name}).toMap());
+        case StockedPowder(:final id):
+          await txn.update('nikki_vials', {'stage': stage.name},
+              where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
+        case StockedBottle(:final id):
+          if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
+            await _openBottle(txn, id, today);
+            return;
+          }
+          await txn.update('nikki_mixing_liquids', {'stage': stage.name},
+              where: 'id = ?', whereArgs: [id]);
+      }
+    });
+  }
 
   Future<void> markEmpty(Stocked part) => part is StockedItem
       ? adjust(part.id, left: Decimal.zero, reason: AdjustmentReason.counted)
