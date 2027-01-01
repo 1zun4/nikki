@@ -747,6 +747,84 @@
       ]
     },
     {
+      "id": "estradiol_esters_compared",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After a single injection of 5 mg into a muscle, estradiol in the blood peaked after about 2 days with estradiol valerate or benzoate and about 4 days with cypionate. It stayed raised for 4 to 5 days with benzoate, 7 to 8 with valerate and about 11 with cypionate.",
+        "de": "Nach einer einzelnen Spritze mit 5 mg in den Muskel war Estradiol im Blut mit Estradiolvalerat oder -benzoat nach etwa 2 Tagen am höchsten, mit -cypionat nach etwa 4. Erhöht blieb es mit -benzoat 4 bis 5 Tage, mit -valerat 7 bis 8 und mit -cypionat etwa 11."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "groups of 10, 9 and 10 people on a contraceptive pill",
+            "de": "Gruppen von 10, 9 und 10 Menschen mit Antibabypille"
+          },
+          "pmid": "7389356",
+          "doi": "10.1016/s0010-7824(80)80018-7",
+          "quote": "were analysed in groups of 10, 9 and 10 subjects, respectively, before and during 3 weeks after the intramuscular administration of a single dose of 5.0 mg in 1.0 ml arachis oil. […] all subjects were receiving a combined oral contraceptive […] Peak plasma levels of estradiol and estrone were reached in approximately 4 days following the administration of estradiol cypionate and in a significantly shorter time (approximately 2 days) following the administration of both the valerate and benzoate. […] The average duration of elevated estrogen levels was shortest in the benzoate group (4-5 days) followed by the valerate (7-8 days) and cypionate (approximately 11 days).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In another study, estradiol peaked about 2 days after the third monthly injection of cypionate, given together with medroxyprogesterone acetate.",
+            "de": "In einer anderen Studie war Estradiol etwa 2 Tage nach der dritten monatlichen Spritze Cypionat am höchsten, zusammen mit Medroxyprogesteronacetat gegeben."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "14 women",
+                "de": "14 Frauen"
+              },
+              "pmid": "10640167",
+              "doi": "10.1016/s0010-7824(99)00086-4",
+              "quote": "These 14 women (13 white, one black) ranged in age from 28 to 43.4 years […] Mean concentrations of E2 peaked at approximately 2 days after the third injection",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estradiol_valerate_peak",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After a single injection of 10 mg of estradiol valerate into a muscle, the highest estradiol level in the blood averaged 543.5 pg/mL with one product and 505.7 pg/mL with another.",
+        "de": "Nach einer einzelnen Spritze mit 10 mg Estradiolvalerat in den Muskel lag der höchste Estradiolwert im Blut im Schnitt bei 543,5 pg/mL mit einem Präparat und bei 505,7 pg/mL mit einem anderen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "24 women after menopause",
+            "de": "24 Frauen nach den Wechseljahren"
+          },
+          "pmid": "22257576",
+          "doi": "10.5414/cp201589",
+          "quote": "two i.m. estradiol valerate (E2V) depot formulations […] A total of 24 postmenopausal females […] Single doses of 10-mg E2V of each product were administered […] The geometric means (Gmeans) of the measured values of Cmax and AUC0-t for E2 were 543.5 pg/ ml and 84,734 pg × h/ml for test and 505.7 pg/ml and 82,660 pg × h/ml for reference",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "estradiol_levels_us_injection",
       "compounds": [
         "estradiol"
