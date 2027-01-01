@@ -18,6 +18,7 @@ import 'package:mona/services/backup_folder.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/nikki_schema.dart';
 import 'package:mona/services/file_store.dart';
+import 'package:mona/services/mona_diary.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart';
@@ -164,16 +165,40 @@ class BackupService {
     return folder.path;
   }
 
-  static String fileName(String kind) {
-    final ts =
-        clock.now().toIso8601String().split('.').first.replaceAll(':', '-');
-    return 'nikki_${kind}_$ts.zip';
+  static String get _timestamp =>
+      clock.now().toIso8601String().split('.').first.replaceAll(':', '-');
+
+  static String fileName(String kind) => 'nikki_${kind}_$_timestamp.zip';
+
+  Future<File> writeForMona(MonaDiary diary) async {
+    final folder = await _emptyFolder('for_mona');
+    return File(join(folder, 'mona_backup_$_timestamp.json'))
+        .writeAsString(diary.json(clock.now()));
   }
 
-  Future<bool> exportData({Rect? sharePositionOrigin}) async {
-    final file = await writeBackup('backup');
+  Future<bool> exportData({Rect? sharePositionOrigin}) async => _share(
+        await writeBackup('backup'),
+        mimeType: 'application/zip',
+        sharePositionOrigin: sharePositionOrigin,
+      );
+
+  Future<bool> exportForMona(
+    MonaDiary diary, {
+    Rect? sharePositionOrigin,
+  }) async =>
+      _share(
+        await writeForMona(diary),
+        mimeType: 'application/json',
+        sharePositionOrigin: sharePositionOrigin,
+      );
+
+  Future<bool> _share(
+    File file, {
+    required String mimeType,
+    Rect? sharePositionOrigin,
+  }) async {
     final result = await Share.shareXFiles(
-      [XFile(file.path, mimeType: 'application/zip')],
+      [XFile(file.path, mimeType: mimeType)],
       subject: basename(file.path),
       sharePositionOrigin: sharePositionOrigin,
     );

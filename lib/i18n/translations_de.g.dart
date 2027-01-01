@@ -3955,6 +3955,87 @@ class TranslationsDe extends Translations
   String get curveOnlyArithmetic =>
       'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.';
   @override
+  String get exportForMona => 'Für Mona speichern';
+  @override
+  String get exportForMonaDescription =>
+      'Eine Datei, die Mona wiederherstellen kann, falls du Nikki verlässt';
+  @override
+  String get monaFileReplaces =>
+      'Stellst du die Datei in Mona wieder her, ersetzt sie dort alles. In Nikki ändert sich nichts.';
+  @override
+  String get monaFileEmpty =>
+      'In diesem Tagebuch ist nichts, was Mona lesen kann.';
+  @override
+  String get monaFileHolds => 'In der Datei';
+  @override
+  String monaFileHoldsDiaryOf({required Object name}) =>
+      'In der Datei, nur aus diesem Tagebuch: ${name}';
+  @override
+  String get monaFileLeavesOut =>
+      'Nicht in der Datei, Mona kann es nicht lesen';
+  @override
+  String get monaFileLacks => 'Nicht in der Datei, Mona hat keinen Platz dafür';
+  @override
+  String get monaFileLacksSettings => 'Monas Backups enthalten keine';
+  @override
+  String get monaFileLacksPeople => 'Nicht in der Datei, andere Personen';
+  @override
+  String get monaLacksScheduleRhythm =>
+      'Zeitpläne mit freien Tagen, Dosisstufen oder Zeiten je nach Wochentag';
+  @override
+  String get monaLacksScheduleRoute =>
+      'Zeitpläne mit der Anwendungsart „Nasal“ oder „Andere“';
+  @override
+  String get monaLacksScheduleAmount => 'Zeitpläne ohne Menge';
+  @override
+  String get monaLacksDoseRoute =>
+      'Dosen mit der Anwendungsart „Nasal“ oder „Andere“';
+  @override
+  String get monaLacksDoseIntravenous => 'Intravenöse Dosen';
+  @override
+  String get monaLacksDoseAmount => 'Dosen ohne Menge';
+  @override
+  String get monaLacksDoseWaste => 'Dosen mit Verlust in Klicks oder Dosen';
+  @override
+  String get monaLacksSupplyRoute =>
+      'Vorräte mit der Anwendungsart „Nasal“ oder „Andere“';
+  @override
+  String get monaLacksSupplyMeasure => 'Pens, die Dosen oder Klicks zählen';
+  @override
+  String get monaLacksSupplyAmount => 'Vorräte ohne Menge';
+  @override
+  String get monaLacksScheduleChanges =>
+      'Pausen, Enden und Änderungen der Zeitpläne';
+  @override
+  String get monaLacksScheduleNotes => 'Notizen der Zeitpläne';
+  @override
+  String get monaLacksScheduleColors => 'Farben der Zeitpläne';
+  @override
+  String get monaLacksScheduleDetails =>
+      'Zeitpläne mit Enddatum, Mahlzeit, Aufziehmenge, Stellengruppe oder Art der Injektion';
+  @override
+  String get monaLacksFurtherVials =>
+      'Dosen aus zwei Vials, Mona bekommt nur das erste';
+  @override
+  String get monaLacksSiteGroups => 'Gruppen von Stellen';
+  @override
+  String get monaLacksPens => 'Details der Pens';
+  @override
+  String get monaLacksSprays => 'Details der Sprays';
+  @override
+  String get monaLacksPacks => 'Details der Tabletten und anderer Stücke';
+  @override
+  String get monaLacksPowders => 'Pulver';
+  @override
+  String get monaLacksSupplyNotes => 'Notizen der Vorräte und Packungen';
+  @override
+  String get monaLacksBodyValues => 'Gewicht und Körperwerte';
+  @override
+  String get monaLacksCompounds =>
+      'Wirkstoffe, die du hinzugefügt oder geändert hast';
+  @override
+  String get monaLacksHalfLives => 'Eingetragene Halbwertszeiten';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4534,6 +4615,29 @@ class TranslationsDe extends Translations
         count,
         one: '${count} eingetragener Tag',
         other: '${count} eingetragene Tage',
+      );
+  @override
+  String monaFileEndless({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            '${count} Zeitplan ist pausiert oder hat ein Ende. Mona kennt beides nicht, dort läuft er weiter.',
+        other:
+            '${count} Zeitpläne sind pausiert oder haben ein Ende. Mona kennt beides nicht, dort laufen sie weiter.',
+      );
+  @override
+  String monaFileDosesWithoutSchedule({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis kommt ohne ihren Zeitplan mit',
+        other: '${count} Dosen kommen ohne ihren Zeitplan mit',
+      );
+  @override
+  String monaFileDosesWithoutSupply({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis kommt ohne ihren Vorrat mit',
+        other: '${count} Dosen kommen ohne ihren Vorrat mit',
       );
 }
 
@@ -6738,6 +6842,52 @@ extension on TranslationsDe {
               'Berechnet aus Wiegungen an ${days} Tagen.',
           'curveOnlyArithmetic' =>
             'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.',
+          'exportForMona' => 'Für Mona speichern',
+          'exportForMonaDescription' =>
+            'Eine Datei, die Mona wiederherstellen kann, falls du Nikki verlässt',
+          'monaFileReplaces' =>
+            'Stellst du die Datei in Mona wieder her, ersetzt sie dort alles. In Nikki ändert sich nichts.',
+          'monaFileEmpty' =>
+            'In diesem Tagebuch ist nichts, was Mona lesen kann.',
+          'monaFileHolds' => 'In der Datei',
+          'monaFileHoldsDiaryOf' => ({required Object name}) =>
+              'In der Datei, nur aus diesem Tagebuch: ${name}',
+          'monaFileLeavesOut' => 'Nicht in der Datei, Mona kann es nicht lesen',
+          'monaFileLacks' => 'Nicht in der Datei, Mona hat keinen Platz dafür',
+          'monaFileLacksSettings' => 'Monas Backups enthalten keine',
+          'monaFileLacksPeople' => 'Nicht in der Datei, andere Personen',
+          'monaLacksScheduleRhythm' =>
+            'Zeitpläne mit freien Tagen, Dosisstufen oder Zeiten je nach Wochentag',
+          'monaLacksScheduleRoute' =>
+            'Zeitpläne mit der Anwendungsart „Nasal“ oder „Andere“',
+          'monaLacksScheduleAmount' => 'Zeitpläne ohne Menge',
+          'monaLacksDoseRoute' =>
+            'Dosen mit der Anwendungsart „Nasal“ oder „Andere“',
+          'monaLacksDoseIntravenous' => 'Intravenöse Dosen',
+          'monaLacksDoseAmount' => 'Dosen ohne Menge',
+          'monaLacksDoseWaste' => 'Dosen mit Verlust in Klicks oder Dosen',
+          'monaLacksSupplyRoute' =>
+            'Vorräte mit der Anwendungsart „Nasal“ oder „Andere“',
+          'monaLacksSupplyMeasure' => 'Pens, die Dosen oder Klicks zählen',
+          'monaLacksSupplyAmount' => 'Vorräte ohne Menge',
+          'monaLacksScheduleChanges' =>
+            'Pausen, Enden und Änderungen der Zeitpläne',
+          'monaLacksScheduleNotes' => 'Notizen der Zeitpläne',
+          'monaLacksScheduleColors' => 'Farben der Zeitpläne',
+          'monaLacksScheduleDetails' =>
+            'Zeitpläne mit Enddatum, Mahlzeit, Aufziehmenge, Stellengruppe oder Art der Injektion',
+          'monaLacksFurtherVials' =>
+            'Dosen aus zwei Vials, Mona bekommt nur das erste',
+          'monaLacksSiteGroups' => 'Gruppen von Stellen',
+          'monaLacksPens' => 'Details der Pens',
+          'monaLacksSprays' => 'Details der Sprays',
+          'monaLacksPacks' => 'Details der Tabletten und anderer Stücke',
+          'monaLacksPowders' => 'Pulver',
+          'monaLacksSupplyNotes' => 'Notizen der Vorräte und Packungen',
+          'monaLacksBodyValues' => 'Gewicht und Körperwerte',
+          'monaLacksCompounds' =>
+            'Wirkstoffe, die du hinzugefügt oder geändert hast',
+          'monaLacksHalfLives' => 'Eingetragene Halbwertszeiten',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -7241,6 +7391,26 @@ extension on TranslationsDe {
                 count,
                 one: '${count} eingetragener Tag',
                 other: '${count} eingetragene Tage',
+              ),
+          'monaFileEndless' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    '${count} Zeitplan ist pausiert oder hat ein Ende. Mona kennt beides nicht, dort läuft er weiter.',
+                other:
+                    '${count} Zeitpläne sind pausiert oder haben ein Ende. Mona kennt beides nicht, dort laufen sie weiter.',
+              ),
+          'monaFileDosesWithoutSchedule' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis kommt ohne ihren Zeitplan mit',
+                other: '${count} Dosen kommen ohne ihren Zeitplan mit',
+              ),
+          'monaFileDosesWithoutSupply' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis kommt ohne ihren Vorrat mit',
+                other: '${count} Dosen kommen ohne ihren Vorrat mit',
               ),
           _ => null,
         };
