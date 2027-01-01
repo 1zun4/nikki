@@ -139,6 +139,7 @@ void main() {
     await $('This page: You. Home shows everybody.').waitUntilVisible();
     expect($(_intakes).$(find.textContaining(RegExp(r'^3\smg'))), findsNothing);
     await $.showDiaryOf('Alex');
+    await $.openIntakes();
     await $(_intakes)
         .$(find.textContaining(RegExp(r'^3\smg')))
         .waitUntilVisible();
