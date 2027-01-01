@@ -67,6 +67,8 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   bool _initialLoadComplete = false;
   bool _drainingNotes = false;
   bool _drainAgain = false;
+  final List<(PersonalDiary, ReminderNeedsForm)> _questions = [];
+  Future<void>? _asking;
   Object? _lastPreferences;
 
   @override
@@ -226,6 +228,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     _reminderNotesState.registerReloadHandler(_drainPendingNotes);
 
     await _drainPendingNotes();
+    await _asking;
     if (!mounted) return;
     _routeLaunchTap();
     _regenerateNotifications();
@@ -244,12 +247,15 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       do {
         _drainAgain = false;
         for (final diary in _household.diaries) {
+          await _household.settled();
+          if (!mounted) return;
           final result = await diary.preferences.inOwnDay(
             () => drainReminderNotes(
               scheduleProvider: diary.schedules,
               intakeManager: diary.manager,
               scheduleStateProvider: diary.states,
               store: store,
+              except: {for (final (_, item) in _questions) item.noteKey},
             ),
           );
           if (!mounted) return;
@@ -257,26 +263,38 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
             _regenerateNotifications();
             _regenerateHomeWidget();
           }
-          for (final item in result.needsForm) {
-            await _openFor(
-              diary,
-              (context) => TakeMedicationPage(
-                item.schedule,
-                scheduledTime: item.time,
-                scheduledDate: item.date,
-                takenDateTime: item.tappedAtUtc,
-                existingIntakeNotice:
-                    _noticeAbout(item.existingIntake, context),
-              ),
-            );
-            if (!mounted) return;
-            await store.remove(item.noteKey);
-          }
+          _questions.addAll([
+            for (final item in result.needsForm) (diary, item),
+          ]);
         }
       } while (_drainAgain && mounted);
     } finally {
       _drainingNotes = false;
       if (mounted) _reminderNotesState.markReady();
+    }
+    _asking ??= _ask().whenComplete(() => _asking = null);
+  }
+
+  Future<void> _ask() async {
+    while (_questions.isNotEmpty && mounted) {
+      final (diary, item) = _questions.first;
+      try {
+        final isAnswered = await _openFor(
+          diary,
+          (context) => TakeMedicationPage(
+            item.schedule,
+            scheduledTime: item.time,
+            scheduledDate: item.date,
+            takenDateTime: item.tappedAtUtc,
+            existingIntakeNotice: _noticeAbout(item.existingIntake, context),
+          ),
+        );
+        if (mounted && isAnswered) {
+          await const SharedPreferencesNoteStore().remove(item.noteKey);
+        }
+      } finally {
+        _questions.removeAt(0);
+      }
     }
   }
 
@@ -289,10 +307,11 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
               ).format(context),
             );
 
-  Future<void> _openFor(PersonalDiary diary, WidgetBuilder page) async {
+  Future<bool> _openFor(PersonalDiary diary, WidgetBuilder page) async {
+    if (!_household.diaries.contains(diary)) return false;
     final before = _household.shown.person;
     final navigator = await _peopleKey.currentState?.open(diary.person);
-    if (navigator == null) return;
+    if (navigator == null) return false;
     final gone = Completer<void>();
     void check() {
       if (!_household.diaries.contains(diary) && !gone.isCompleted) {
@@ -312,6 +331,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _household.removeListener(check);
     }
     if (mounted && _household.shown == diary) _household.show(before);
+    return !gone.isCompleted;
   }
 
   void _routeLaunchTap() {

@@ -263,8 +263,12 @@ Future<ReminderDrainResult> drainReminderNotes({
   ScheduleStateProvider? scheduleStateProvider,
   Database? db,
   ReminderNoteStore store = const SharedPreferencesNoteStore(),
+  Set<String> except = const {},
 }) async {
-  final rawNotes = await store.readAll();
+  final rawNotes = {
+    for (final MapEntry(:key, :value) in (await store.readAll()).entries)
+      if (!except.contains(key)) key: value,
+  };
   if (rawNotes.isEmpty) {
     return const ReminderDrainResult(loggedCount: 0, needsForm: []);
   }
