@@ -712,6 +712,7 @@ void main() {
         );
         final vial = await only();
         expect('${vial.totalDose} ${vial.remainingDose}', '9 $remaining');
+        expect('${vial.usedDose}', left == '0' ? '9' : '0');
       }
     });
 
