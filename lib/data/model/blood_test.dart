@@ -9,6 +9,7 @@ import 'package:dart_mappable/dart_mappable.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/mapping_hooks.dart';
 import 'package:mona/data/model/units.dart';
+import 'package:mona/i18n/helpers/lab_l10n.dart';
 import 'package:mona/util/timezone_location.dart';
 import 'package:mona/util/validators.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -51,6 +52,6 @@ class BloodTest with BloodTestMappable {
   // coverage:ignore-start
   static String? validateDate(DateTime? value) => requiredDateTime(value);
 
-  static String? validateLevel(String? value) => positiveDecimal(value);
+  static String? validateLevel(String? value) => labValueError(value ?? '');
   // coverage:ignore-end
 }

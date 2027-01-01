@@ -1,4 +1,5 @@
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/lab_result.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -19,5 +20,6 @@ Map<String, Object?> asMonaWrites(String table, Map<String, Object?> row) =>
       'nikki_site_groups' => SiteGroup.fromMap(row).toMap(),
       'nikki_symptoms' => Symptom.fromMap(row).toMap(),
       'nikki_symptom_checks' => SymptomCheck.fromMap(row).toMap(),
+      'nikki_lab_results' => LabResult.checked(row),
       _ => row,
     };

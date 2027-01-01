@@ -224,6 +224,7 @@ void main() {
                 'id',
                 'compounds',
                 'alongside',
+                'markers',
                 'aspect',
                 'halfLife',
                 'routes',

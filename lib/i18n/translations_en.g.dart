@@ -3971,6 +3971,267 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
+  /// en: 'LH (luteinizing hormone)'
+  String get labMarkerLh => 'LH (luteinizing hormone)';
+
+  /// en: 'FSH (follicle-stimulating hormone)'
+  String get labMarkerFsh => 'FSH (follicle-stimulating hormone)';
+
+  /// en: 'Prolactin'
+  String get labMarkerProlactin => 'Prolactin';
+
+  /// en: 'Progesterone'
+  String get labMarkerProgesterone => 'Progesterone';
+
+  /// en: 'Estrone (E1)'
+  String get labMarkerEstrone => 'Estrone (E1)';
+
+  /// en: 'SHBG (sex hormone-binding globulin)'
+  String get labMarkerShbg => 'SHBG (sex hormone-binding globulin)';
+
+  /// en: 'Free testosterone'
+  String get labMarkerFreeTestosterone => 'Free testosterone';
+
+  /// en: 'Dihydrotestosterone (DHT)'
+  String get labMarkerDihydrotestosterone => 'Dihydrotestosterone (DHT)';
+
+  /// en: 'DHEA sulfate (DHEA-S)'
+  String get labMarkerDheaSulfate => 'DHEA sulfate (DHEA-S)';
+
+  /// en: 'IGF-I (insulin-like growth factor 1, IGF-1)'
+  String get labMarkerIgf1 => 'IGF-I (insulin-like growth factor 1, IGF-1)';
+
+  /// en: 'Cortisol'
+  String get labMarkerCortisol => 'Cortisol';
+
+  /// en: 'Insulin'
+  String get labMarkerInsulin => 'Insulin';
+
+  /// en: 'TSH (thyroid-stimulating hormone)'
+  String get labMarkerTsh => 'TSH (thyroid-stimulating hormone)';
+
+  /// en: 'Free T3 (fT3)'
+  String get labMarkerFreeT3 => 'Free T3 (fT3)';
+
+  /// en: 'Free T4 (fT4)'
+  String get labMarkerFreeT4 => 'Free T4 (fT4)';
+
+  /// en: 'HbA1c (glycated haemoglobin)'
+  String get labMarkerHba1c => 'HbA1c (glycated haemoglobin)';
+
+  /// en: 'Glucose'
+  String get labMarkerGlucose => 'Glucose';
+
+  /// en: 'Total cholesterol'
+  String get labMarkerTotalCholesterol => 'Total cholesterol';
+
+  /// en: 'LDL cholesterol (LDL)'
+  String get labMarkerLdlCholesterol => 'LDL cholesterol (LDL)';
+
+  /// en: 'HDL cholesterol (HDL)'
+  String get labMarkerHdlCholesterol => 'HDL cholesterol (HDL)';
+
+  /// en: 'Triglycerides'
+  String get labMarkerTriglycerides => 'Triglycerides';
+
+  /// en: 'Lipoprotein(a)'
+  String get labMarkerLipoproteinA => 'Lipoprotein(a)';
+
+  /// en: 'Apolipoprotein B (ApoB)'
+  String get labMarkerApolipoproteinB => 'Apolipoprotein B (ApoB)';
+
+  /// en: 'ALT (alanine aminotransferase, GPT)'
+  String get labMarkerAlt => 'ALT (alanine aminotransferase, GPT)';
+
+  /// en: 'AST (aspartate aminotransferase, GOT)'
+  String get labMarkerAst => 'AST (aspartate aminotransferase, GOT)';
+
+  /// en: 'GGT (gamma-glutamyl transferase, γ-GT)'
+  String get labMarkerGgt => 'GGT (gamma-glutamyl transferase, γ-GT)';
+
+  /// en: 'Alkaline phosphatase (ALP)'
+  String get labMarkerAlkalinePhosphatase => 'Alkaline phosphatase (ALP)';
+
+  /// en: 'Lipase'
+  String get labMarkerLipase => 'Lipase';
+
+  /// en: 'Creatine kinase (CK)'
+  String get labMarkerCreatineKinase => 'Creatine kinase (CK)';
+
+  /// en: 'Bilirubin'
+  String get labMarkerBilirubin => 'Bilirubin';
+
+  /// en: 'Albumin'
+  String get labMarkerAlbumin => 'Albumin';
+
+  /// en: 'Creatinine'
+  String get labMarkerCreatinine => 'Creatinine';
+
+  /// en: 'Cystatin C'
+  String get labMarkerCystatinC => 'Cystatin C';
+
+  /// en: 'eGFR (estimated glomerular filtration rate)'
+  String get labMarkerEgfr => 'eGFR (estimated glomerular filtration rate)';
+
+  /// en: 'Urea'
+  String get labMarkerUrea => 'Urea';
+
+  /// en: 'Uric acid'
+  String get labMarkerUricAcid => 'Uric acid';
+
+  /// en: 'Sodium'
+  String get labMarkerSodium => 'Sodium';
+
+  /// en: 'Potassium'
+  String get labMarkerPotassium => 'Potassium';
+
+  /// en: 'Calcium'
+  String get labMarkerCalcium => 'Calcium';
+
+  /// en: 'Magnesium'
+  String get labMarkerMagnesium => 'Magnesium';
+
+  /// en: 'Phosphate'
+  String get labMarkerPhosphate => 'Phosphate';
+
+  /// en: 'Haemoglobin (Hb)'
+  String get labMarkerHaemoglobin => 'Haemoglobin (Hb)';
+
+  /// en: 'Haematocrit (Hct)'
+  String get labMarkerHaematocrit => 'Haematocrit (Hct)';
+
+  /// en: 'Red blood cells (RBC)'
+  String get labMarkerRedCells => 'Red blood cells (RBC)';
+
+  /// en: 'MCV (mean corpuscular volume)'
+  String get labMarkerMcv => 'MCV (mean corpuscular volume)';
+
+  /// en: 'White blood cells (WBC)'
+  String get labMarkerWhiteCells => 'White blood cells (WBC)';
+
+  /// en: 'Platelets (PLT)'
+  String get labMarkerPlatelets => 'Platelets (PLT)';
+
+  /// en: 'Ferritin'
+  String get labMarkerFerritin => 'Ferritin';
+
+  /// en: 'Iron'
+  String get labMarkerIron => 'Iron';
+
+  /// en: 'Transferrin saturation'
+  String get labMarkerTransferrinSaturation => 'Transferrin saturation';
+
+  /// en: 'Vitamin D (25-OH)'
+  String get labMarkerVitaminD => 'Vitamin D (25-OH)';
+
+  /// en: 'Parathyroid hormone (PTH)'
+  String get labMarkerParathyroidHormone => 'Parathyroid hormone (PTH)';
+
+  /// en: 'Vitamin B12'
+  String get labMarkerVitaminB12 => 'Vitamin B12';
+
+  /// en: 'Holotranscobalamin (Holo-TC)'
+  String get labMarkerHolotranscobalamin => 'Holotranscobalamin (Holo-TC)';
+
+  /// en: 'Folate'
+  String get labMarkerFolate => 'Folate';
+
+  /// en: 'Zinc'
+  String get labMarkerZinc => 'Zinc';
+
+  /// en: 'CRP (C-reactive protein)'
+  String get labMarkerCrp => 'CRP (C-reactive protein)';
+
+  /// en: 'PSA (prostate-specific antigen)'
+  String get labMarkerPsa => 'PSA (prostate-specific antigen)';
+
+  /// en: 'Other lab values'
+  String get labOtherValues => 'Other lab values';
+
+  /// en: 'Add a lab value'
+  String get labAddValue => 'Add a lab value';
+
+  /// en: 'Choose a lab value'
+  String get labChooseMarker => 'Choose a lab value';
+
+  /// en: 'Name'
+  String get labSearch => 'Name';
+
+  /// en: 'Already in your diary'
+  String get labInDiary => 'Already in your diary';
+
+  /// en: 'All'
+  String get labAllMarkers => 'All';
+
+  /// en: 'Estradiol and testosterone have fields of their own in the blood test.'
+  String get labOwnField =>
+      'Estradiol and testosterone have fields of their own in the blood test.';
+
+  /// en: 'Value'
+  String get labValue => 'Value';
+
+  /// en: 'Write the number without a thousands separator, and “{separator}” before the decimals.'
+  String labThousands({required Object separator}) =>
+      'Write the number without a thousands separator, and “${separator}” before the decimals.';
+
+  /// en: 'Only the number, with at most 15 digits. The unit has its own field.'
+  String get labOnlyNumber =>
+      'Only the number, with at most 15 digits. The unit has its own field.';
+
+  /// en: 'Unit'
+  String get labUnit => 'Unit';
+
+  /// en: 'Another unit'
+  String get labOtherUnit => 'Another unit';
+
+  /// en: 'As on the report. Nikki does not convert it.'
+  String get labUnitHint => 'As on the report. Nikki does not convert it.';
+
+  /// en: 'Reference range'
+  String get labReferenceRange => 'Reference range';
+
+  /// en: 'As printed there. Nikki knows no ranges of its own.'
+  String get labReferenceRangeHint =>
+      'As printed there. Nikki knows no ranges of its own.';
+
+  /// en: 'Reference range on this report: {range}'
+  String labReferenceOf({required Object range}) =>
+      'Reference range on this report: ${range}';
+
+  /// en: 'The value itself'
+  String get labExact => 'The value itself';
+
+  /// en: 'Below this number'
+  String get labBelow => 'Below this number';
+
+  /// en: 'Above this number'
+  String get labAbove => 'Above this number';
+
+  /// en: 'Report says “<”: below the number shown'
+  String get labBelowLegend => 'Report says “<”: below the number shown';
+
+  /// en: 'Report says “>”: above the number shown'
+  String get labAboveLegend => 'Report says “>”: above the number shown';
+
+  /// en: 'Done'
+  String get labDone => 'Done';
+
+  /// en: 'Values in different units are not joined. Each unit has its own chart.'
+  String get labUnitsApart =>
+      'Values in different units are not joined. Each unit has its own chart.';
+
+  /// en: 'Without a unit'
+  String get labWithoutUnit => 'Without a unit';
+
+  /// en: 'Report'
+  String get labReport => 'Report';
+
+  /// en: 'Save and add the report'
+  String get labAddReport => 'Save and add the report';
+
+  /// en: 'As a photo or PDF'
+  String get labAddReportHint => 'As a photo or PDF';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4444,6 +4705,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'week',
         other: 'weeks',
+      );
+
+  /// en: '(one) {{count} more value} (other) {{count} more values}'
+  String labMoreValues({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} more value',
+        other: '${count} more values',
       );
 }
 
@@ -5965,6 +6234,97 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
+          'labMarkerLh' => 'LH (luteinizing hormone)',
+          'labMarkerFsh' => 'FSH (follicle-stimulating hormone)',
+          'labMarkerProlactin' => 'Prolactin',
+          'labMarkerProgesterone' => 'Progesterone',
+          'labMarkerEstrone' => 'Estrone (E1)',
+          'labMarkerShbg' => 'SHBG (sex hormone-binding globulin)',
+          'labMarkerFreeTestosterone' => 'Free testosterone',
+          'labMarkerDihydrotestosterone' => 'Dihydrotestosterone (DHT)',
+          'labMarkerDheaSulfate' => 'DHEA sulfate (DHEA-S)',
+          'labMarkerIgf1' => 'IGF-I (insulin-like growth factor 1, IGF-1)',
+          'labMarkerCortisol' => 'Cortisol',
+          'labMarkerInsulin' => 'Insulin',
+          'labMarkerTsh' => 'TSH (thyroid-stimulating hormone)',
+          'labMarkerFreeT3' => 'Free T3 (fT3)',
+          'labMarkerFreeT4' => 'Free T4 (fT4)',
+          'labMarkerHba1c' => 'HbA1c (glycated haemoglobin)',
+          'labMarkerGlucose' => 'Glucose',
+          'labMarkerTotalCholesterol' => 'Total cholesterol',
+          'labMarkerLdlCholesterol' => 'LDL cholesterol (LDL)',
+          'labMarkerHdlCholesterol' => 'HDL cholesterol (HDL)',
+          'labMarkerTriglycerides' => 'Triglycerides',
+          'labMarkerLipoproteinA' => 'Lipoprotein(a)',
+          'labMarkerApolipoproteinB' => 'Apolipoprotein B (ApoB)',
+          'labMarkerAlt' => 'ALT (alanine aminotransferase, GPT)',
+          'labMarkerAst' => 'AST (aspartate aminotransferase, GOT)',
+          'labMarkerGgt' => 'GGT (gamma-glutamyl transferase, γ-GT)',
+          'labMarkerAlkalinePhosphatase' => 'Alkaline phosphatase (ALP)',
+          'labMarkerLipase' => 'Lipase',
+          'labMarkerCreatineKinase' => 'Creatine kinase (CK)',
+          'labMarkerBilirubin' => 'Bilirubin',
+          'labMarkerAlbumin' => 'Albumin',
+          'labMarkerCreatinine' => 'Creatinine',
+          'labMarkerCystatinC' => 'Cystatin C',
+          'labMarkerEgfr' => 'eGFR (estimated glomerular filtration rate)',
+          'labMarkerUrea' => 'Urea',
+          'labMarkerUricAcid' => 'Uric acid',
+          'labMarkerSodium' => 'Sodium',
+          'labMarkerPotassium' => 'Potassium',
+          'labMarkerCalcium' => 'Calcium',
+          'labMarkerMagnesium' => 'Magnesium',
+          'labMarkerPhosphate' => 'Phosphate',
+          'labMarkerHaemoglobin' => 'Haemoglobin (Hb)',
+          'labMarkerHaematocrit' => 'Haematocrit (Hct)',
+          'labMarkerRedCells' => 'Red blood cells (RBC)',
+          'labMarkerMcv' => 'MCV (mean corpuscular volume)',
+          'labMarkerWhiteCells' => 'White blood cells (WBC)',
+          'labMarkerPlatelets' => 'Platelets (PLT)',
+          'labMarkerFerritin' => 'Ferritin',
+          'labMarkerIron' => 'Iron',
+          'labMarkerTransferrinSaturation' => 'Transferrin saturation',
+          'labMarkerVitaminD' => 'Vitamin D (25-OH)',
+          'labMarkerParathyroidHormone' => 'Parathyroid hormone (PTH)',
+          'labMarkerVitaminB12' => 'Vitamin B12',
+          'labMarkerHolotranscobalamin' => 'Holotranscobalamin (Holo-TC)',
+          'labMarkerFolate' => 'Folate',
+          'labMarkerZinc' => 'Zinc',
+          'labMarkerCrp' => 'CRP (C-reactive protein)',
+          'labMarkerPsa' => 'PSA (prostate-specific antigen)',
+          'labOtherValues' => 'Other lab values',
+          'labAddValue' => 'Add a lab value',
+          'labChooseMarker' => 'Choose a lab value',
+          'labSearch' => 'Name',
+          'labInDiary' => 'Already in your diary',
+          'labAllMarkers' => 'All',
+          'labOwnField' =>
+            'Estradiol and testosterone have fields of their own in the blood test.',
+          'labValue' => 'Value',
+          'labThousands' => ({required Object separator}) =>
+              'Write the number without a thousands separator, and “${separator}” before the decimals.',
+          'labOnlyNumber' =>
+            'Only the number, with at most 15 digits. The unit has its own field.',
+          'labUnit' => 'Unit',
+          'labOtherUnit' => 'Another unit',
+          'labUnitHint' => 'As on the report. Nikki does not convert it.',
+          'labReferenceRange' => 'Reference range',
+          'labReferenceRangeHint' =>
+            'As printed there. Nikki knows no ranges of its own.',
+          'labReferenceOf' => ({required Object range}) =>
+              'Reference range on this report: ${range}',
+          'labExact' => 'The value itself',
+          'labBelow' => 'Below this number',
+          'labAbove' => 'Above this number',
+          'labBelowLegend' => 'Report says “<”: below the number shown',
+          'labAboveLegend' => 'Report says “>”: above the number shown',
+          'labDone' => 'Done',
+          'labUnitsApart' =>
+            'Values in different units are not joined. Each unit has its own chart.',
+          'labWithoutUnit' => 'Without a unit',
+          'labReport' => 'Report',
+          'labAddReport' => 'Save and add the report',
+          'labAddReportHint' => 'As a photo or PDF',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6323,6 +6683,12 @@ extension on Translations {
                 count,
                 one: 'week',
                 other: 'weeks',
+              ),
+          'labMoreValues' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} more value',
+                other: '${count} more values',
               ),
           _ => null,
         };
