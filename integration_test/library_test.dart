@@ -21,7 +21,13 @@ const _semaglutide = 'Semaglutide';
 const _topics = 'By topic';
 const _inDiary = 'In your diary';
 const _weeklyPen = 'Weekly pen';
+const _unitsLesson = 'IU, mg and µg';
 const _noFacts = 'Nikki has no facts on Adipotide';
+
+final _list = find.descendant(
+  of: find.byType(CustomScrollView),
+  matching: find.byType(Scrollable),
+);
 
 /// @agent claude-opus-5-6
 void main() {
@@ -45,7 +51,7 @@ void main() {
       ($) async {
     await $.launchApp();
     await $(_openLibrary).tap();
-    await $('Weight and blood sugar').scrollTo().tap();
+    await $('Weight and blood sugar').scrollTo(view: _list).tap();
     await $('Adipotide').scrollTo().tap();
     await $(find.textContaining(_noFacts)).waitUntilVisible();
   });
@@ -61,7 +67,7 @@ void main() {
           dose: Decimal.one,
           scheduling: const IntervalDaysSchedule(intervalDays: 7),
           startDate: Date.today(),
-          molecule: const Molecule(name: 'semaglutide', massUnit: 'mg'),
+          molecule: const Molecule(name: 'Semaglutide', massUnit: 'mg'),
           administrationRoute: AdministrationRoute.injection,
           dosingBasis: DosingBasis.mass,
         ));
@@ -72,5 +78,30 @@ void main() {
     await $(_weeklyPen).tap();
     await $('About $_semaglutide').scrollTo().tap();
     await $(_inDiary).waitUntilVisible();
+  });
+
+  patrolTest('reads a lesson, opens its place and marks it as done', ($) async {
+    await $.launchApp();
+    await $(_openLibrary).tap();
+    await $('Course').scrollTo(view: _list).tap();
+    await $(_unitsLesson).scrollTo().tap();
+
+    await $('Try the mixing calculator').scrollTo().tap();
+    await $('Mixing calculator').waitUntilVisible();
+    await $.goBack();
+
+    await $('Mark as done').scrollTo().tap();
+    await $('Mark as not done').waitUntilVisible();
+    await $.goBack();
+    await $('3 facts • Done').waitUntilVisible();
+    await $('Continue').scrollTo(scrollDirection: AxisDirection.up);
+    expect($('Who was studied?'), findsWidgets);
+    await $.goBack();
+    await $('Continue: Who was studied?').waitUntilVisible();
+
+    await $('Course').tap();
+    await $(_unitsLesson).scrollTo().tap();
+    await $('Mark as not done').scrollTo().tap();
+    await $('Mark as done').waitUntilVisible();
   });
 }

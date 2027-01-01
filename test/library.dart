@@ -10,6 +10,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/course.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/fact.dart';
@@ -19,7 +20,10 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/course_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -48,6 +52,10 @@ List<FactTopic> factTopics() => [
     ];
 
 /// @agent claude-opus-5-6
+Course nikkisCourse() =>
+    CourseMapper.fromJson(File(CourseProvider.asset).readAsStringSync());
+
+/// @agent claude-opus-5-6
 Future<void> loadFonts() async {
   TestWidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('en');
@@ -73,11 +81,22 @@ class ReadersDiary {
   final MedicationIntakeProvider intakes;
   final SupplyItemProvider supplies;
   final BloodTestProvider bloodTests;
+  final MeasurementProvider measurements;
+  final MealProvider meals;
   final ScheduleStateProvider states;
   final FactProvider facts;
 
-  ReadersDiary._(this.db, this.preferences, this.schedules, this.intakes,
-      this.supplies, this.bloodTests, this.states, this.facts);
+  ReadersDiary._(
+      this.db,
+      this.preferences,
+      this.schedules,
+      this.intakes,
+      this.supplies,
+      this.bloodTests,
+      this.measurements,
+      this.meals,
+      this.states,
+      this.facts);
 
   static Future<ReadersDiary> open(List<FactTopic> topics) async {
     tzdata.initializeTimeZones();
@@ -97,6 +116,8 @@ class ReadersDiary {
       lists.intakes,
       lists.supplies,
       lists.bloodTests,
+      lists.measurements,
+      lists.meals,
       states,
       FactProvider(topics: topics),
     );
@@ -145,6 +166,7 @@ class ReadersDiary {
     double textScale = 1,
     Brightness brightness = Brightness.light,
     Locale locale = const Locale('en'),
+    Course? course,
     List<SingleChildWidget> more = const [],
   }) =>
       MultiProvider(
@@ -156,6 +178,8 @@ class ReadersDiary {
           ChangeNotifierProvider.value(value: bloodTests),
           ChangeNotifierProvider.value(value: states),
           ChangeNotifierProvider.value(value: facts),
+          ChangeNotifierProvider(
+              create: (_) => CourseProvider(course: course ?? nikkisCourse())),
           ChangeNotifierProvider(create: (_) => TodayProvider()),
           ...more,
         ],
