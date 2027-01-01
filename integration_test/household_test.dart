@@ -14,6 +14,11 @@ const _intakes = ValueKey('intakesList');
 extension on PatrolIntegrationTester {
   Future<void> tapKey(String key) => this(ValueKey(key)).scrollTo().tap();
 
+  Future<void> tapTile(String key) =>
+      this(ValueKey(key)).$(Text).first.scrollTo().tap();
+
+  Future<void> closes(String key) => waitUntilGone(this(ValueKey(key)));
+
   Future<void> leavePage() async {
     await this(find.byWidgetPredicate(
       (it) => it is BackButton || it is CloseButton,
@@ -39,7 +44,7 @@ extension on PatrolIntegrationTester {
 
   Future<void> openHousehold() async {
     await this(Symbols.settings_rounded).tap();
-    await tapKey('settingsHouseholdTile');
+    await tapTile('settingsHouseholdTile');
   }
 
   Future<void> addPerson(String name, {String? schedule}) async {
@@ -47,17 +52,19 @@ extension on PatrolIntegrationTester {
     await tapKey('addPerson');
     await this(const ValueKey('personName')).enterText(name);
     if (schedule != null) {
-      await this(CheckboxListTile).containing(schedule).scrollTo().tap();
+      await this(CheckboxListTile).$(schedule).scrollTo().tap();
+      await this('Goes along').waitUntilExists();
     }
     await tapKey('savePerson');
-    await waitUntilGone(this(const ValueKey('savePerson')));
+    await closes('savePerson');
     await leavePage();
     await leavePage();
   }
 
   Future<void> showDiaryOf(String name) async {
-    await this(const ValueKey('personBar')).tap();
+    await this(PersonBar).$(Symbols.unfold_more_rounded).tap();
     await this(SimpleDialog).$(name).tap();
+    await waitUntilGone(this(SimpleDialog));
     await this(PersonBar).$(name).waitUntilVisible();
   }
 
@@ -71,7 +78,7 @@ extension on PatrolIntegrationTester {
 
   Future<void> take() async {
     await tapKey('takeIntakeSubmit');
-    await waitUntilGone(this(const ValueKey('takeIntakeSubmit')));
+    await closes('takeIntakeSubmit');
   }
 }
 
@@ -115,9 +122,11 @@ void main() {
 
     await $.openSchedules();
     await $('My shot').tap();
-    await $.tapKey('handOver');
+    await $.tapTile('handOver');
+    await $('Goes along').waitUntilExists();
     await $.tapKey('confirmHandOver');
-    await $.waitUntilGone($(const ValueKey('confirmHandOver')));
+    await $.closes('confirmHandOver');
+    await $.closes('handOver');
     await $.leavePage();
     await $.leavePage();
     await $.showDiaryOf('Alex');
@@ -129,16 +138,19 @@ void main() {
 
     await $.openHousehold();
     await $('Alex').tap();
-    await $.tapKey('archivePerson');
+    await $.tapTile('archivePerson');
+    await $.closes('savePerson');
     await $.waitUntilGone($(PersonBar));
     await $('Alex').tap();
-    await $.tapKey('restorePerson');
+    await $.tapTile('restorePerson');
+    await $.closes('savePerson');
     await $(PersonBar).waitUntilVisible();
 
     await $('Alex').tap();
     await $.tapKey('deletePerson');
     await $(find.textContaining('1 dose')).waitUntilVisible();
     await $(confirmDeleteButton).tap();
+    await $.closes('savePerson');
     await $.waitUntilGone($(PersonBar));
     await $.waitUntilGone($('Alex'));
   });
