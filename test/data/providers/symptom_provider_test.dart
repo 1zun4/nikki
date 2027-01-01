@@ -11,6 +11,8 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 
+import '../../diary.dart';
+
 Date _june(int day) => Date(year: 2026, month: 6, day: day);
 
 SymptomCheck _check({bool feltFine = false, int lastDay = 9}) => SymptomCheck(
@@ -40,7 +42,7 @@ void main() {
     await symptoms.answerFeltFine(_check(feltFine: true));
     await preferences.setAsksForSymptoms(false);
 
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     await symptoms.fetchSymptoms();
     expect(symptoms.isEmpty, isTrue);
     expect(symptoms.questionOn(_june(10), firstDose: _june(1)), isNotNull);
@@ -53,7 +55,7 @@ void main() {
     await symptoms.update(Symptom(id: 2, name: 'headache', days: [_june(4)]));
     expect(symptoms.symptoms.single.name, 'headache');
 
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     await symptoms.fetchSymptoms();
     expect(symptoms.symptoms.map((it) => it.id), [1]);
     expect(symptoms.checks, hasLength(1));
@@ -157,7 +159,7 @@ void main() {
           ),
         ];
 
-    preferences.selectPerson(sam);
+    preferences = preferences.select(sam);
     final incoming = rows(note: 'mornings');
     await (await Merge.prepare(db, 'other', incoming)).apply({}, preferences);
     await symptoms.fetchSymptoms();
@@ -172,7 +174,7 @@ void main() {
     final changed = await Merge.prepare(db, 'other', incoming);
     expect(changed.rows.last.differences, ['note']);
 
-    preferences.selectPerson(yourself);
+    preferences = preferences.select(yourself);
     await symptoms.fetchSymptoms();
     expect(symptoms.isEmpty, isTrue);
   });

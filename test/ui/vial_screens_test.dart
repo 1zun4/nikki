@@ -30,12 +30,14 @@ import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
@@ -75,6 +77,7 @@ import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../diary.dart';
+import '../household.dart';
 import '../schedule_table.dart';
 import '../services/notification_service_test.dart'
     show FakeFlutterLocalNotificationsPlugin;
@@ -1373,8 +1376,20 @@ void main() {
           plugin.launchDetails =
               NotificationAppLaunchDetails(true, notificationResponse: tap);
         }
+        final household = (await tester.runAsync(() => openHousehold(
+              db,
+              preferences,
+              diary: PersonalDiary(
+                preferences,
+                schedules: schedules,
+                states: states,
+                intakes: intakes,
+                supplies: supplies,
+              ),
+            )))!;
         await tester.pumpWidget(MultiProvider(
           providers: [
+            ChangeNotifierProvider<Household>.value(value: household),
             ChangeNotifierProvider(
                 create: (_) => ReminderNotesState()..markReady()),
             ChangeNotifierProvider(create: (_) => BloodTestProvider()),

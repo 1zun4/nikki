@@ -27,12 +27,14 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
@@ -71,6 +73,7 @@ import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../diary.dart';
 import '../services/notification_service_test.dart'
     show FakeFlutterLocalNotificationsPlugin;
 
@@ -954,8 +957,20 @@ void main() {
         );
         await store.write(note.storageKey, note.toJson());
       });
+      final household = (await tester.runAsync(() => Household.open(
+            preferences,
+            diaryWith: (_) => PersonalDiary(
+              preferences,
+              schedules: scheduleProvider,
+              states: stateProvider,
+              intakes: intakeProvider,
+              supplies: supplyProvider,
+              bloodTests: bloodTestProvider,
+            ),
+          )))!;
       await tester.pumpWidget(MultiProvider(
         providers: [
+          ChangeNotifierProvider.value(value: household),
           ChangeNotifierProvider.value(value: preferences),
           ChangeNotifierProvider.value(value: scheduleProvider),
           ChangeNotifierProvider.value(value: intakeProvider),
