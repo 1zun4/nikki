@@ -631,7 +631,7 @@ void main() {
     final source =
         File('lib/services/preferences_service.dart').readAsStringSync();
     final keyPattern =
-        RegExp(r'''static const(?: String)? (_\w+Key) = ['"]([^'"]+)['"];''');
+        RegExp(r'''static const(?: String)? (\w+Key) = ['"]([^'"]+)['"];''');
     final namesToValues = {
       for (final match in keyPattern.allMatches(source))
         match.group(1)!: match.group(2)!,
@@ -641,7 +641,7 @@ void main() {
         multiLine: true);
     final listed = <String>{};
     for (final block in listPattern.allMatches(source)) {
-      for (final name in RegExp(r'_\w+Key').allMatches(block.group(0)!)) {
+      for (final name in RegExp(r'\w+Key').allMatches(block.group(0)!)) {
         final value = namesToValues[name.group(0)!];
         if (value != null) listed.add(value);
       }

@@ -90,6 +90,7 @@ class PreferencesService extends ChangeNotifier {
     stockLimitsKey,
     _forecastPlanKey,
     _symptomQuestionKey,
+    _importAnswersKey,
   };
 
   static const _deviceKeys = <String, Type>{
