@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
@@ -46,6 +47,8 @@ class _ImportPageState extends State<ImportPage> {
   final Set<MergeRow> _ticked = {};
   String? _error;
   bool _isWriting = false;
+  bool _isReading = false;
+  final Map<String, String> _answers = {};
 
   @override
   void initState() {
@@ -60,19 +63,29 @@ class _ImportPageState extends State<ImportPage> {
         setState(() {
           _content = content;
           _preview = null;
+          _isReading = false;
         });
       }
     } on FormatException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      _showError(e.message);
     } catch (e) {
-      if (mounted) setState(() => _error = t.importFailed(error: e));
+      _showError(t.importFailed(error: e));
     }
+  }
+
+  void _showError(String error) {
+    if (!mounted) return;
+    setState(() {
+      _content = null;
+      _error = error;
+    });
   }
 
   Future<({Source source, Incoming incoming, Merge merge})> _compare() async {
     for (final source in sources) {
       final incoming = await source.read(widget.file,
-          dayStart: _dayStart.hour * 60 + _dayStart.minute);
+          dayStart: _dayStart.hour * 60 + _dayStart.minute,
+          answers: {..._preferences.importAnswers(source.id), ..._answers});
       if (incoming == null) continue;
       final db = await AppDatabase.getInstance().database;
       return (
@@ -120,6 +133,10 @@ class _ImportPageState extends State<ImportPage> {
           hrtStart: _hrtStart,
           updateHrtStart: hrtChanged,
           dayStart: dayStartChanged ? _dayStart : null,
+          answers: {
+            for (final question in content.incoming.questions)
+              question.id: question.answer,
+          },
         ),
       );
       messenger.showSnackBar(
@@ -165,6 +182,37 @@ class _ImportPageState extends State<ImportPage> {
     await _read();
   }
 
+  Future<void> _answer(SourceQuestion question) async {
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final option in question.options)
+              ListTile(
+                title: Text(option.label),
+                selected: option.value == question.answer,
+                trailing: option.value == question.answer
+                    ? const Icon(Symbols.check_rounded)
+                    : null,
+                onTap: () => Navigator.of(sheetContext).pop(option.value),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || picked == question.answer || !mounted) return;
+    setState(() {
+      _answers[question.id] = picked;
+      _isReading = true;
+      _ticked.clear();
+    });
+    await _read();
+  }
+
   @override
   Widget build(BuildContext context) {
     final content = _content;
@@ -195,7 +243,11 @@ class _ImportPageState extends State<ImportPage> {
     final hasAnswers = asksForSettings &&
         (_hrtStart != _preferences.hrtStartDate ||
             _dayStart != _preferences.logicalDayStart);
-    final isFormValid = added.isNotEmpty || _ticked.isNotEmpty || hasAnswers;
+    final isFormValid =
+        !_isReading && (added.isNotEmpty || _ticked.isNotEmpty || hasAnswers);
+    final Incoming(:sections, :questions, :notices, :unusedParts) =
+        content.incoming;
+    final unusedBySection = unusedParts.groupListsBy((part) => part.section);
     final hasAllRow = changed.length > 1;
 
     return LiquidGlassBottomClamp(
@@ -229,6 +281,53 @@ class _ImportPageState extends State<ImportPage> {
                   ),
                 ),
               ),
+              if (questions.isNotEmpty)
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _Section(
+                      title: t.importQuestions,
+                      children: [
+                        for (final question in questions)
+                          TappableListTile(
+                            key: ValueKey('importQuestion_${question.id}'),
+                            leading: const Icon(Symbols.help_rounded),
+                            title: question.title,
+                            subtitle: [question.hint, question.answerLabel]
+                                .nonNulls
+                                .join('\n'),
+                            trailing: const Icon(Symbols.edit_rounded),
+                            onTap: _isReading ? null : () => _answer(question),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (sections.isNotEmpty)
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _Section(
+                      title: t.importInFile,
+                      children: [
+                        for (final section in sections)
+                          TappableListTile(
+                            title: section.name,
+                            subtitle: section.read == section.inFile
+                                ? null
+                                : t.importSectionRead(
+                                    read: section.read,
+                                    count: section.inFile,
+                                  ),
+                            trailing: Text(
+                              '${section.inFile}',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               if (preview.addedGroups.isNotEmpty)
                 SliverPadding(
                   padding: pagePadding,
@@ -330,6 +429,39 @@ class _ImportPageState extends State<ImportPage> {
                           trailing: const Icon(Symbols.access_time_rounded),
                           onTap: _pickDayStart,
                         ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (notices.isNotEmpty)
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _Section(
+                      title: t.importNotices,
+                      children: [
+                        for (final notice in notices)
+                          TappableListTile(
+                            leading: const Icon(Symbols.info_rounded),
+                            title: notice,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (unusedBySection.isNotEmpty)
+                SliverPadding(
+                  padding: pagePadding,
+                  sliver: SliverToBoxAdapter(
+                    child: _Section(
+                      title: t.importUnknown,
+                      children: [
+                        for (final MapEntry(key: section, value: parts)
+                            in unusedBySection.entries)
+                          TappableListTile(
+                            title: section,
+                            subtitle: parts.localizedReasons,
+                          ),
                       ],
                     ),
                   ),
@@ -443,7 +575,7 @@ class _Preview {
         present++;
         continue;
       }
-      if (row.followsParent) continue;
+      if (row.followsParent || row.goesWithParent) continue;
       if (row.state == MergeState.added) {
         added.add(row);
         (byTable[row.table] ??= []).add(row);

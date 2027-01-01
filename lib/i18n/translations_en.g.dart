@@ -1077,9 +1077,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Import from another app'
   String get importFromApp => 'Import from another app';
 
-  /// en: 'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary'
+  /// en: 'Adds a backup of Mona, the export of Peptide Tracker, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary'
   String get importFromAppDescription =>
-      'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary';
+      'Adds a backup of Mona, the export of Peptide Tracker, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary';
 
   /// en: 'This is a backup of Nikki. Use “Restore” for it.'
   String get importIsNikkiBackup =>
@@ -1115,9 +1115,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importUnknownHint =>
       'Nikki doesn\'t know these parts of the file.';
 
-  /// en: 'Nikki can't read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.'
+  /// en: 'Nikki can't read this file. Nikki reads backups of Mona, the JSON export of Peptide Tracker, measurement CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.'
   String get importUnreadable =>
-      'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.';
+      'Nikki can\'t read this file. Nikki reads backups of Mona, the JSON export of Peptide Tracker, measurement CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.';
 
   /// en: 'Open {source}'
   String openSource({required Object source}) => 'Open ${source}';
@@ -4389,6 +4389,81 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'As a photo or PDF'
   String get labAddReportHint => 'As a photo or PDF';
 
+  /// en: 'In the file'
+  String get importInFile => 'In the file';
+
+  /// en: '{read} of {count} can be imported'
+  String importSectionRead({required Object read, required Object count}) =>
+      '${read} of ${count} can be imported';
+
+  /// en: 'Good to know'
+  String get importNotices => 'Good to know';
+
+  /// en: 'Is this right?'
+  String get importQuestions => 'Is this right?';
+
+  /// en: 'Nikki already has such a dose. Tick it only if this is another one.'
+  String get importSimilar =>
+      'Nikki already has such a dose. Tick it only if this is another one.';
+
+  /// en: 'People'
+  String get importPeople => 'People';
+
+  /// en: 'Person'
+  String get importPerson => 'Person';
+
+  /// en: 'Schedule details'
+  String get importScheduleStates => 'Schedule details';
+
+  /// en: 'Schedule changes'
+  String get importScheduleChanges => 'Schedule changes';
+
+  /// en: 'Skipped and missed doses'
+  String get importSkippedDoses => 'Skipped and missed doses';
+
+  /// en: 'Dose details'
+  String get importIntakeDetails => 'Dose details';
+
+  /// en: 'Vials of the doses'
+  String get importIntakeSupplies => 'Vials of the doses';
+
+  /// en: 'Vial details'
+  String get importVials => 'Vial details';
+
+  /// en: 'Photos and PDFs'
+  String get importFiles => 'Photos and PDFs';
+
+  /// en: 'Nikki has no place for this'
+  String get importNoPlace => 'Nikki has no place for this';
+
+  /// en: 'Nikki doesn't know this kind of entry yet'
+  String get importUnknownShape => 'Nikki doesn\'t know this kind of entry yet';
+
+  /// en: 'Nikki doesn't know this word'
+  String get importUnknownWord => 'Nikki doesn\'t know this word';
+
+  /// en: 'Could not be read'
+  String get importPartUnreadable => 'Could not be read';
+
+  /// en: 'You left this out'
+  String get importLeftOut => 'You left this out';
+
+  /// en: 'Nikki can't tell what it belongs to'
+  String get importUnclear => 'Nikki can\'t tell what it belongs to';
+
+  /// en: 'Marked as taken, but there is no dose for it'
+  String get importNoDose => 'Marked as taken, but there is no dose for it';
+
+  /// en: 'Twice in the file'
+  String get importDoubled => 'Twice in the file';
+
+  /// en: 'Without an answer'
+  String get importUnanswered => 'Without an answer';
+
+  /// en: '{reason} ({count})'
+  String importUnusedCount({required Object reason, required Object count}) =>
+      '${reason} (${count})';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -5279,7 +5354,7 @@ extension on Translations {
           'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
           'importFromApp' => 'Import from another app',
           'importFromAppDescription' =>
-            'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary',
+            'Adds a backup of Mona, the export of Peptide Tracker, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary',
           'importIsNikkiBackup' =>
             'This is a backup of Nikki. Use “Restore” for it.',
           'importMissing' => 'Not in the file',
@@ -5294,7 +5369,7 @@ extension on Translations {
           'importUnknown' => 'Not imported',
           'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
           'importUnreadable' =>
-            'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.',
+            'Nikki can\'t read this file. Nikki reads backups of Mona, the JSON export of Peptide Tracker, measurement CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.',
           'openSource' => ({required Object source}) => 'Open ${source}',
           'quoteCheckedByHand' => ({required Object date}) =>
               'Quote checked by hand, ${date}',
@@ -6566,6 +6641,35 @@ extension on Translations {
           'labReport' => 'Report',
           'labAddReport' => 'Save and add the report',
           'labAddReportHint' => 'As a photo or PDF',
+          'importInFile' => 'In the file',
+          'importSectionRead' => (
+                  {required Object read, required Object count}) =>
+              '${read} of ${count} can be imported',
+          'importNotices' => 'Good to know',
+          'importQuestions' => 'Is this right?',
+          'importSimilar' =>
+            'Nikki already has such a dose. Tick it only if this is another one.',
+          'importPeople' => 'People',
+          'importPerson' => 'Person',
+          'importScheduleStates' => 'Schedule details',
+          'importScheduleChanges' => 'Schedule changes',
+          'importSkippedDoses' => 'Skipped and missed doses',
+          'importIntakeDetails' => 'Dose details',
+          'importIntakeSupplies' => 'Vials of the doses',
+          'importVials' => 'Vial details',
+          'importFiles' => 'Photos and PDFs',
+          'importNoPlace' => 'Nikki has no place for this',
+          'importUnknownShape' => 'Nikki doesn\'t know this kind of entry yet',
+          'importUnknownWord' => 'Nikki doesn\'t know this word',
+          'importPartUnreadable' => 'Could not be read',
+          'importLeftOut' => 'You left this out',
+          'importUnclear' => 'Nikki can\'t tell what it belongs to',
+          'importNoDose' => 'Marked as taken, but there is no dose for it',
+          'importDoubled' => 'Twice in the file',
+          'importUnanswered' => 'Without an answer',
+          'importUnusedCount' => (
+                  {required Object reason, required Object count}) =>
+              '${reason} (${count})',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

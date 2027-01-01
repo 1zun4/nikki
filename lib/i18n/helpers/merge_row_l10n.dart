@@ -7,16 +7,21 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/delivery_form.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
@@ -24,8 +29,12 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/helpers/symptom_l10n.dart';
+import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/import/merge.dart';
+import 'package:mona/services/import/source.dart';
+import 'package:mona/services/preferences_service.dart';
+import 'package:mona/util/fractions.dart';
 import 'package:mona/util/timezone_location.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -54,6 +63,24 @@ class MergeTableDisplay {
 
 final List<MergeTableDisplay> mergeTables = [
   MergeTableDisplay(
+    table: 'nikki_people',
+    icon: Symbols.group_rounded,
+    label: () => t.importPeople,
+    rowTitle: _nameTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_compounds',
+    icon: Symbols.science_rounded,
+    label: () => t.compounds,
+    rowTitle: _nameTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
     table: 'medication_schedules',
     icon: Symbols.event_repeat_rounded,
     label: () => t.schedules,
@@ -61,6 +88,26 @@ final List<MergeTableDisplay> mergeTables = [
     groupSummary: _joinedTitles,
     columnLabels: _monaLabels,
     formatValue: _monaPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_schedule_states',
+    icon: Symbols.tune_rounded,
+    label: () => t.importScheduleStates,
+    rowTitle: _noTitle,
+    groupSummary: _joinedParents,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_schedule_changes',
+    icon: Symbols.history_rounded,
+    label: () => t.importScheduleChanges,
+    rowTitle: _dayTitle,
+    groupSummary: (rows, format) => _dayRangeSummary([
+      for (final row in rows) Date.fromString(row.values['date'] as String),
+    ], format),
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
   ),
   MergeTableDisplay(
     table: 'medication_intakes',
@@ -77,6 +124,35 @@ final List<MergeTableDisplay> mergeTables = [
     formatValue: _monaPlain,
   ),
   MergeTableDisplay(
+    table: 'nikki_skipped_doses',
+    icon: Symbols.event_busy_rounded,
+    label: () => t.importSkippedDoses,
+    rowTitle: _skippedTitle,
+    groupSummary: (rows, format) => _dayRangeSummary([
+      for (final row in rows) Date.fromString(row.values['date'] as String),
+    ], format),
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_intake_details',
+    icon: Symbols.syringe_rounded,
+    label: () => t.importIntakeDetails,
+    rowTitle: _noTitle,
+    groupSummary: _joinedParents,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_intake_supplies',
+    icon: Symbols.humidity_percentage_rounded,
+    label: () => t.importIntakeSupplies,
+    rowTitle: _noTitle,
+    groupSummary: _joinedParents,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
     table: 'supply_items',
     icon: Symbols.medication_rounded,
     label: () => t.nav_supplies,
@@ -84,6 +160,42 @@ final List<MergeTableDisplay> mergeTables = [
     groupSummary: _joinedTitles,
     columnLabels: _monaLabels,
     formatValue: _monaPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_vials',
+    icon: Symbols.experiment_rounded,
+    label: () => t.importVials,
+    rowTitle: _vialTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_vial_liquids',
+    icon: Symbols.water_drop_rounded,
+    label: () => t.mixingLiquidAdded,
+    rowTitle: _liquidTitle,
+    groupSummary: _joinedParents,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_supply_adjustments',
+    icon: Symbols.balance_rounded,
+    label: () => t.historyAdjustment,
+    rowTitle: _noTitle,
+    groupSummary: _joinedParents,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_mixing_liquids',
+    icon: Symbols.water_bottle_rounded,
+    label: () => t.mixingLiquids,
+    rowTitle: _bottleTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
   ),
   MergeTableDisplay(
     table: 'nikki_batches',
@@ -116,6 +228,24 @@ final List<MergeTableDisplay> mergeTables = [
     ),
     columnLabels: _monaLabels,
     formatValue: _monaPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_lab_results',
+    icon: Symbols.lab_panel_rounded,
+    label: () => t.labOtherValues,
+    rowTitle: _noTitle,
+    groupSummary: _joinedParents,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_files',
+    icon: Symbols.attach_file_rounded,
+    label: () => t.importFiles,
+    rowTitle: _nameTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
   ),
   MergeTableDisplay(
     table: 'nikki_measurements',
@@ -187,6 +317,24 @@ final List<MergeTableDisplay> mergeTables = [
       _ => null,
     },
   ),
+  MergeTableDisplay(
+    table: 'nikki_foods',
+    icon: Symbols.grocery_rounded,
+    label: () => t.bodyFood,
+    rowTitle: _nameTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: _nikkiLabels,
+    formatValue: _nikkiPlain,
+  ),
+  MergeTableDisplay(
+    table: 'nikki_settings',
+    icon: Symbols.settings_rounded,
+    label: () => t.settingsTitle,
+    rowTitle: _settingTitle,
+    groupSummary: _joinedTitles,
+    columnLabels: _nikkiLabels,
+    formatValue: _settingPlain,
+  ),
 ];
 
 final Map<String, MergeTableDisplay> _mergeTableByName = {
@@ -200,18 +348,26 @@ MergeTableDisplay? mergeTableFor(String table) => _mergeTableByName[table];
 /// @agent gemini-4-neon
 extension MergeRowL10n on MergeRow {
   String title(DateFormat format) {
-    final spec = mergeTableFor(table);
-    if (spec != null) return spec.rowTitle(values, format);
-    return '${values['name'] ?? id}';
+    final own = switch (mergeTableFor(table)) {
+      final spec? => spec.rowTitle(values, format),
+      null => '${values['name'] ?? id}',
+    };
+    return [
+      if (parent case final parent?) parent.title(format),
+      if (own.isNotEmpty) own,
+    ].join('\n');
   }
 
   String localizedChange(DateFormat format) {
     final current = this.current;
+    if (state == MergeState.similar) return t.importSimilar;
     if (current == null) return t.importDeleted;
     final spec = mergeTableFor(table);
     return {
       for (final column in differences)
-        if (spec?.columnLabels[column]?.call() ?? column case final label)
+        if (column == 'person' && isForAnother)
+          t.importPerson
+        else if (spec?.columnLabels[column]?.call() ?? column case final label)
           switch ((
             spec?.formatValue(column, current, format),
             spec?.formatValue(column, values, format),
@@ -221,6 +377,159 @@ extension MergeRowL10n on MergeRow {
           },
     }.join('\n');
   }
+}
+
+/// @agent claude-opus-5-6
+extension UnusedReasonL10n on UnusedReason {
+  String get localizedName => switch (this) {
+        UnusedReason.noPlace => t.importNoPlace,
+        UnusedReason.unknownShape => t.importUnknownShape,
+        UnusedReason.unknownWord => t.importUnknownWord,
+        UnusedReason.unreadable => t.importPartUnreadable,
+        UnusedReason.leftOut => t.importLeftOut,
+        UnusedReason.unclear => t.importUnclear,
+        UnusedReason.noDose => t.importNoDose,
+        UnusedReason.doubled => t.importDoubled,
+        UnusedReason.unanswered => t.importUnanswered,
+      };
+}
+
+/// @agent claude-opus-5-6
+extension UnusedPartsL10n on Iterable<UnusedPart> {
+  String get localizedReasons => [
+        for (final MapEntry(key: (reason, count), value: parts)
+            in groupListsBy((part) => (part.reason, part.count)).entries)
+          [
+            if (parts.any((part) => part.field != null))
+              parts.map((part) => part.field).nonNulls.join(', '),
+            count == 1
+                ? reason.localizedName
+                : t.importUnusedCount(
+                    reason: reason.localizedName, count: count),
+          ].join(': '),
+      ].join('\n');
+}
+
+/// @agent claude-opus-5-6
+String _noTitle(Map<String, Object?> values, DateFormat _) => '';
+
+/// @agent claude-opus-5-6
+String _dayTitle(Map<String, Object?> values, DateFormat format) =>
+    Date.fromString(values['date'] as String).format(format);
+
+/// @agent claude-opus-5-6
+String _skippedTitle(Map<String, Object?> values, DateFormat format) => [
+      _dayTitle(values, format),
+      if (values['time'] case final String time) time,
+      _nikkiPlain('state', values, format),
+    ].join(', ');
+
+/// @agent claude-opus-5-6
+String _vialTitle(Map<String, Object?> values, DateFormat _) =>
+    switch ((values['name'], values['molecule'])) {
+      (final String name, _) => name,
+      (_, final String raw) =>
+        MoleculeMapper.fromMap(jsonDecode(raw)).localizedName,
+      _ => '',
+    };
+
+/// @agent claude-opus-5-6
+String _liquidTitle(Map<String, Object?> values, DateFormat format) => [
+      _formatLocalTime('${values['time']}', format),
+      _nikkiPlain('volume', values, format),
+    ].join(', ');
+
+/// @agent claude-opus-5-6
+String _bottleTitle(Map<String, Object?> values, DateFormat format) => [
+      if (values['brand'] case final String brand) brand,
+      if (values['lot'] case final String lot) lot,
+      _nikkiPlain('volume', values, format),
+    ].join(', ');
+
+/// @agent claude-opus-5-6
+String _joinedParents(List<MergeRow> rows, DateFormat format) => {
+      for (final row in rows)
+        if (row.parent case final parent?) parent.title(format),
+    }.join(', ');
+
+/// @agent claude-opus-5-6
+String _settingTitle(Map<String, Object?> values, DateFormat _) =>
+    switch (values['key']) {
+      PreferencesService.weekStartKey => t.weekStart,
+      PreferencesService.weightUnitKey => t.bodyWeightUnit,
+      PreferencesService.lengthUnitKey => t.bodyLengthUnit,
+      PreferencesService.stockLimitsKey => t.stockLimits,
+      PreferencesService.placementsListKey => t.applicationSites,
+      _ => t.settingsTitle,
+    };
+
+/// @agent claude-opus-5-6
+String? _settingPlain(
+    String column, Map<String, Object?> row, DateFormat format) {
+  final value = '${row['value']}';
+  final number = int.tryParse(value) ?? -1;
+  return switch ((column, row['key'])) {
+    ('value', PreferencesService.weekStartKey) =>
+      format.dateSymbols.STANDALONEWEEKDAYS[number % 7],
+    ('value', PreferencesService.weightUnitKey) =>
+      WeightUnit.values.elementAtOrNull(number)?.localizedName,
+    ('value', PreferencesService.lengthUnitKey) =>
+      LengthUnit.values.elementAtOrNull(number)?.localizedName,
+    ('value', PreferencesService.stockLimitsKey) => [
+        if (StockLimits.parse(value) case final limits) ...[
+          if (limits.vialPercent case final it?) t.limitVialsValue(value: it),
+          if (limits.bottleMilliliters case final it?)
+            t.limitBottlesValue(value: it),
+          if (limits.pieces case final it?) t.limitPiecesValue(count: it),
+        ],
+      ].join(', '),
+    ('value', PreferencesService.placementsListKey) =>
+      placementsFromJson(value).localizedNames,
+    _ => null,
+  };
+}
+
+/// @agent claude-opus-5-6
+String? _nikkiPlain(
+    String column, Map<String, Object?> row, DateFormat format) {
+  final value = row[column];
+  if (value == null) return t.none;
+  return switch (column) {
+    'state' => value == DoseState.missed.name ? t.doseMissed : t.doseSkipped,
+    'stage' => switch (VialStage.values.asNameMap()[value]) {
+        final stage? => stage.localizedName,
+        null => '$value',
+      },
+    'status' => switch (RegimenStatus.values.asNameMap()[value]) {
+        RegimenStatus.paused => t.schedulePaused,
+        RegimenStatus.ended => t.scheduleEnded,
+        _ => null,
+      },
+    'volume' => '$value'.toFraction.localizedVolume,
+    'scheduling' =>
+      SchedulingStrategyMapper.fromMap(jsonDecode('$value')).localizedFrequency,
+    'mixedOn' => format.format(DateTime.parse('$value').toLocal()),
+    'time' when row.containsKey('vialId') => _formatLocalTime('$value', format),
+    'date' ||
+    'startDate' ||
+    'endDate' ||
+    'openedOn' ||
+    'expiresOn' ||
+    'discardOn' =>
+      Date.fromString('$value').format(format),
+    'name' ||
+    'draw' ||
+    'reason' ||
+    'symptoms' ||
+    'brand' ||
+    'lot' ||
+    'pharmacy' ||
+    'note' ||
+    'notes' ||
+    'time' =>
+      '$value',
+    _ => null,
+  };
 }
 
 /// @agent gemini-4-neon
@@ -419,6 +728,72 @@ String? _siteGroupPlain(
         : '${row[column]}';
 
 const _doses = {'dose', 'takenDose', 'totalDose', 'usedDose'};
+
+final _nikkiLabels = <String, String Function()>{
+  'name': () => t.name,
+  'mealTiming': () => t.mealTiming,
+  'endDate': () => t.endDate,
+  'reminderOnly': () => t.reminderOnly,
+  'draw': () => t.draw,
+  'siteGroup': () => t.siteGroups,
+  'date': () => t.date,
+  'dateTime': () => t.date,
+  'time': () => t.date,
+  'addedOn': () => t.date,
+  'status': () => t.scheduling,
+  'startDate': () => t.startDate,
+  'dose': () => t.amount,
+  'scheduling': () => t.scheduling,
+  'scheduleId': () => t.scheduling,
+  'reason': () => t.reason,
+  'symptoms': () => t.symptoms,
+  'state': () => t.doseHistory,
+  'extraDoseCounts': () => t.extraDoseCounts,
+  'syringe': () => t.syringeSize,
+  'intakeId': () => t.nav_intakes,
+  'supplyItemId': () => t.vial,
+  'vialId': () => t.vial,
+  'amount': () => t.amount,
+  'change': () => t.amount,
+  'strength': () => t.concentration,
+  'startStrength': () => t.concentration,
+  'keepsStrengths': () => t.concentration,
+  'measure': () => t.units,
+  'unit': () => t.units,
+  'displayUnit': () => t.units,
+  'rateUnit': () => t.units,
+  'stage': () => t.openPart,
+  'molecule': () => t.molecule,
+  'moleculeName': () => t.molecule,
+  'normalizedName': () => t.name,
+  'synonyms': () => t.compoundSynonyms,
+  'halfLifeHours': () => t.halfLife,
+  'administrationRoute': () => t.adminRoute,
+  'ester': () => t.ester,
+  'parts': () => t.blendParts,
+  'mixedOn': () => t.mixedOn,
+  'openedOn': () => t.openedOn,
+  'expiresOn': () => t.expiresOn,
+  'discardOn': () => t.discardOn,
+  'brand': () => t.brand,
+  'producer': () => t.brand,
+  'lot': () => t.lotNumber,
+  'pharmacy': () => t.pharmacy,
+  'batchId': () => t.batch,
+  'bottleId': () => t.mixingLiquid,
+  'pen': () => t.penKind,
+  'sprayVolume': () => t.sprayVolume,
+  'volume': () => t.mixingLiquid,
+  'note': () => t.notes,
+  'notes': () => t.notes,
+  'nutrients': () => t.nutrients,
+  'value': () => t.labValue,
+  'marker': () => t.name,
+  'type': () => t.supplyType,
+  'key': () => t.name,
+  'source': () => t.bodyColumnSource,
+  'bloodTestId': () => t.bloodTestsTitle,
+};
 
 final _measurementLabels = <String, String Function()>{
   'time': () => t.bodyColumnTime,

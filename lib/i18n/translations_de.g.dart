@@ -725,7 +725,7 @@ class TranslationsDe extends Translations
   String get importFromApp => 'Aus einer anderen App importieren';
   @override
   String get importFromAppDescription =>
-      'Fügt ein Backup von Mona, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu';
+      'Fügt ein Backup von Mona, den Export von Peptide Tracker, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu';
   @override
   String get importIsNikkiBackup =>
       'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
@@ -751,7 +751,7 @@ class TranslationsDe extends Translations
   String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
   @override
   String get importUnreadable =>
-      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.';
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, den JSON-Export von Peptide Tracker, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.';
   @override
   String openSource({required Object source}) => '${source} öffnen';
   @override
@@ -3032,6 +3032,58 @@ class TranslationsDe extends Translations
   @override
   String get labAddReportHint => 'Als Foto oder PDF';
   @override
+  String get importInFile => 'In der Datei';
+  @override
+  String importSectionRead({required Object read, required Object count}) =>
+      '${read} von ${count} können importiert werden';
+  @override
+  String get importNotices => 'Gut zu wissen';
+  @override
+  String get importQuestions => 'Stimmt das?';
+  @override
+  String get importSimilar =>
+      'So eine Dosis ist schon in Nikki. Kreuze sie nur an, wenn es eine andere ist.';
+  @override
+  String get importPeople => 'Personen';
+  @override
+  String get importPerson => 'Person';
+  @override
+  String get importScheduleStates => 'Details der Zeitpläne';
+  @override
+  String get importScheduleChanges => 'Änderungen der Zeitpläne';
+  @override
+  String get importSkippedDoses => 'Ausgelassene und verpasste Dosen';
+  @override
+  String get importIntakeDetails => 'Details der Dosen';
+  @override
+  String get importIntakeSupplies => 'Vials der Dosen';
+  @override
+  String get importVials => 'Details der Vials';
+  @override
+  String get importFiles => 'Fotos und PDFs';
+  @override
+  String get importNoPlace => 'Dafür hat Nikki keinen Platz';
+  @override
+  String get importUnknownShape =>
+      'Diese Art von Eintrag kennt Nikki noch nicht';
+  @override
+  String get importUnknownWord => 'Dieses Wort kennt Nikki nicht';
+  @override
+  String get importPartUnreadable => 'Konnte nicht gelesen werden';
+  @override
+  String get importLeftOut => 'Das hast du weggelassen';
+  @override
+  String get importUnclear => 'Nikki kann nicht erkennen, wozu es gehört';
+  @override
+  String get importNoDose => 'Als genommen markiert, aber ohne Dosis dazu';
+  @override
+  String get importDoubled => 'Doppelt in der Datei';
+  @override
+  String get importUnanswered => 'Ohne Antwort';
+  @override
+  String importUnusedCount({required Object reason, required Object count}) =>
+      '${reason} (${count})';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3853,7 +3905,7 @@ extension on TranslationsDe {
             'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
           'importFromApp' => 'Aus einer anderen App importieren',
           'importFromAppDescription' =>
-            'Fügt ein Backup von Mona, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu',
+            'Fügt ein Backup von Mona, den Export von Peptide Tracker, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu',
           'importIsNikkiBackup' =>
             'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
           'importMissing' => 'Fehlt in der Datei',
@@ -3869,7 +3921,7 @@ extension on TranslationsDe {
           'importUnknown' => 'Wird nicht importiert',
           'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
           'importUnreadable' =>
-            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.',
+            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, den JSON-Export von Peptide Tracker, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.',
           'openSource' => ({required Object source}) => '${source} öffnen',
           'quoteCheckedByHand' => ({required Object date}) =>
               'Zitat von Hand geprüft, ${date}',
@@ -5167,6 +5219,36 @@ extension on TranslationsDe {
           'labReport' => 'Befund',
           'labAddReport' => 'Speichern und Befund hinzufügen',
           'labAddReportHint' => 'Als Foto oder PDF',
+          'importInFile' => 'In der Datei',
+          'importSectionRead' => (
+                  {required Object read, required Object count}) =>
+              '${read} von ${count} können importiert werden',
+          'importNotices' => 'Gut zu wissen',
+          'importQuestions' => 'Stimmt das?',
+          'importSimilar' =>
+            'So eine Dosis ist schon in Nikki. Kreuze sie nur an, wenn es eine andere ist.',
+          'importPeople' => 'Personen',
+          'importPerson' => 'Person',
+          'importScheduleStates' => 'Details der Zeitpläne',
+          'importScheduleChanges' => 'Änderungen der Zeitpläne',
+          'importSkippedDoses' => 'Ausgelassene und verpasste Dosen',
+          'importIntakeDetails' => 'Details der Dosen',
+          'importIntakeSupplies' => 'Vials der Dosen',
+          'importVials' => 'Details der Vials',
+          'importFiles' => 'Fotos und PDFs',
+          'importNoPlace' => 'Dafür hat Nikki keinen Platz',
+          'importUnknownShape' =>
+            'Diese Art von Eintrag kennt Nikki noch nicht',
+          'importUnknownWord' => 'Dieses Wort kennt Nikki nicht',
+          'importPartUnreadable' => 'Konnte nicht gelesen werden',
+          'importLeftOut' => 'Das hast du weggelassen',
+          'importUnclear' => 'Nikki kann nicht erkennen, wozu es gehört',
+          'importNoDose' => 'Als genommen markiert, aber ohne Dosis dazu',
+          'importDoubled' => 'Doppelt in der Datei',
+          'importUnanswered' => 'Ohne Antwort',
+          'importUnusedCount' => (
+                  {required Object reason, required Object count}) =>
+              '${reason} (${count})',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
