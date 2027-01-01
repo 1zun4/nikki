@@ -10,6 +10,7 @@ import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/lab_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/body/chart.dart';
+import 'package:mona/ui/views/levels/chart_time_axis.dart';
 
 /// @agent claude-opus-5-6
 class LabChart extends StatelessWidget {
@@ -28,24 +29,20 @@ class LabChart extends StatelessWidget {
         math.min(MediaQuery.textScalerOf(context).scale(10) / 10, 1.3);
     final isNarrow = textScale > 1.1 || MediaQuery.sizeOf(context).width < 400;
 
-    final firstDay = entries.first.test.localDate;
-    final days = entries.last.test.localDate.differenceInDays(firstDay) + 1;
+    final firstDay = wallClockX(entries.first.test.localDateTime).floor();
+    final days =
+        wallClockX(entries.last.test.localDateTime).floor() - firstDay + 1;
     final steps = isNarrow ? 2 : 3;
     final step = (days / steps).ceil();
-    final origin =
-        firstDay.subtract(Duration(days: (step * steps - days) ~/ 2));
+    final origin = firstDay - (step * steps - days) ~/ 2;
     final dateFormat = days > 300
         ? DateFormat.yMMM(languageTag)
         : DateFormat.MMMd(languageTag);
 
-    FlSpot spotOf(LabEntry entry) {
-      final time = entry.test.localDateTime;
-      return FlSpot(
-        entry.test.localDate.differenceInDays(origin) +
-            (time.hour * 60 + time.minute) / Duration.minutesPerDay,
-        entry.result.number,
-      );
-    }
+    FlSpot spotOf(LabEntry entry) => FlSpot(
+          wallClockX(entry.test.localDateTime) - origin,
+          entry.result.number,
+        );
 
     final lines = entries
         .splitBetween((a, b) =>
@@ -131,9 +128,7 @@ class LabChart extends StatelessWidget {
                       reservedSize: 28 * textScale,
                       interval: step.toDouble(),
                       getTitlesWidget: (value, meta) {
-                        final date = origin
-                            .add(Duration(days: value.round()))
-                            .format(dateFormat);
+                        final date = dayAt(origin + value).format(dateFormat);
                         return SideTitleWidget(
                           key: ValueKey((date, textScale)),
                           meta: meta,
