@@ -38,6 +38,23 @@ void main() {
         ('β-Carotin', 'beta-carotene'),
         ('NAD', 'nad+'),
         ('K2', 'vitamin k2'),
+        ('Oestradiol', 'estradiol'),
+        ('Estradiolvalerat', 'estradiol'),
+        ('testosterone enanthate', 'testosterone'),
+        ('Progynova', 'estradiol'),
+        ('Folsaeure', 'folate'),
+        ('Ascorbinsaeure', 'vitamin c'),
+        ('Fischoel', 'omega-3'),
+        ('O\u0308stradiol', 'estradiol'),
+        ('BPC\u2011157', 'bpc-157'),
+        ('Ozempic®', 'semaglutide'),
+        ('Semaglutide (Ozempic)', 'semaglutide'),
+        ('Vit. D', 'vitamin d3'),
+        ('K2 MK7', 'vitamin k2'),
+        ('NAD plus', 'nad+'),
+        ('Melanotan 2', 'melanotan ii'),
+        ('CJC 1295 ohne DAC', 'cjc-1295 no dac'),
+        ('CJC no dac', 'cjc-1295 no dac'),
       ]) {
         test('$query finds $key', () => expect(found(query), contains(key)));
       }
@@ -65,6 +82,23 @@ void main() {
     expect(iron.matchOf('eis'), NameMatch.startOfOtherName);
     LocaleSettings.setLocaleRawSync('de');
     expect(iron.matchOf('eis'), NameMatch.start);
+  });
+
+  test('signs alone find nothing', () {
+    for (final query in ['-', '®', '()']) {
+      expect(found(query), isEmpty, reason: query);
+    }
+    expect(found(''), hasLength(CompoundCatalogue.all.length));
+  });
+
+  test('a single letter counts only in the name it stands in', () {
+    expect(found('Vit. D'), ['vitamin d3']);
+  });
+
+  test('a name of signs only is no other name of signs only', () {
+    final own = Compound(name: '💊');
+    expect(own.isNamed('💊'), isTrue);
+    expect(own.isNamed('🧪'), isFalse);
   });
 
   test('an own compound is found by its name and synonyms', () {
