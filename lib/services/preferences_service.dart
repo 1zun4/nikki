@@ -50,6 +50,8 @@ class PreferencesService extends ChangeNotifier {
   static const _stockLimitsKey = 'stock_limits';
   static const _forecastPlanKey = 'forecast_plan';
   static const _symptomQuestionKey = 'symptom_question';
+  static const _overviewRowsKey = 'overview_rows';
+  static const _shadedCompoundKey = 'shaded_compound';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -89,6 +91,8 @@ class PreferencesService extends ChangeNotifier {
     _stockLimitsKey,
     _forecastPlanKey,
     _symptomQuestionKey,
+    _overviewRowsKey,
+    _shadedCompoundKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -588,6 +592,33 @@ class PreferencesService extends ChangeNotifier {
       await _settings.setString(_forecastPlanKey, plan.toJson());
     }
     notifyListeners();
+  }
+
+  /// @agent claude-opus-5-6
+  List<String>? get overviewRows {
+    final raw = _settings.getString(_overviewRowsKey);
+    return raw == null ? null : (jsonDecode(raw) as List).cast<String>();
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> setOverviewRows(List<String>? rows) async {
+    final write = rows == null
+        ? _settings.remove(_overviewRowsKey)
+        : _settings.setString(_overviewRowsKey, jsonEncode(rows));
+    notifyListeners();
+    await write;
+  }
+
+  /// @agent claude-opus-5-6
+  String? get shadedCompound => _settings.getString(_shadedCompoundKey);
+
+  /// @agent claude-opus-5-6
+  Future<void> setShadedCompound(String? compound) async {
+    final write = compound == null
+        ? _settings.remove(_shadedCompoundKey)
+        : _settings.setString(_shadedCompoundKey, compound);
+    notifyListeners();
+    await write;
   }
 
   /// @agent claude-opus-5-6

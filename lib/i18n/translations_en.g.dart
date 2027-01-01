@@ -4232,6 +4232,71 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'As a photo or PDF'
   String get labAddReportHint => 'As a photo or PDF';
 
+  /// en: 'All doses'
+  String get allDoses => 'All doses';
+
+  /// en: 'Everything on one chart'
+  String get overviewTitle => 'Everything on one chart';
+
+  /// en: 'Doses, values and symptoms on one time axis'
+  String get overviewSubtitle => 'Doses, values and symptoms on one time axis';
+
+  /// en: 'Choose rows'
+  String get overviewRows => 'Choose rows';
+
+  /// en: 'Shown'
+  String get overviewShown => 'Shown';
+
+  /// en: 'Hold a row and drag it to move it.'
+  String get overviewOrderHint => 'Hold a row and drag it to move it.';
+
+  /// en: 'Back to the suggestion'
+  String get overviewSuggestion => 'Back to the suggestion';
+
+  /// en: 'No row is chosen.'
+  String get overviewNoRows => 'No row is chosen.';
+
+  /// en: 'Nothing is entered yet that could stand on a chart.'
+  String get overviewEmpty =>
+      'Nothing is entered yet that could stand on a chart.';
+
+  /// en: 'All'
+  String get overviewAllTime => 'All';
+
+  /// en: 'Show {name}'
+  String showRow({required Object name}) => 'Show ${name}';
+
+  /// en: 'Hide {name}'
+  String hideRow({required Object name}) => 'Hide ${name}';
+
+  /// en: 'Move up'
+  String get moveUp => 'Move up';
+
+  /// en: 'Move down'
+  String get moveDown => 'Move down';
+
+  /// en: 'Shade days'
+  String get shadeDays => 'Shade days';
+
+  /// en: 'Shades the days on which a compound ran, without pauses and weeks off.'
+  String get shadeDaysHint =>
+      'Shades the days on which a compound ran, without pauses and weeks off.';
+
+  /// en: 'Nothing'
+  String get shadeNothing => 'Nothing';
+
+  /// en: 'Shaded: {compound}'
+  String shadedCompound({required Object compound}) => 'Shaded: ${compound}';
+
+  /// en: '{compound} ran'
+  String compoundRan({required Object compound}) => '${compound} ran';
+
+  /// en: 'Hormones and curves'
+  String get curvesAndHormones => 'Hormones and curves';
+
+  /// en: 'Blood test'
+  String get bloodTest => 'Blood test';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -6325,6 +6390,30 @@ extension on Translations {
           'labReport' => 'Report',
           'labAddReport' => 'Save and add the report',
           'labAddReportHint' => 'As a photo or PDF',
+          'allDoses' => 'All doses',
+          'overviewTitle' => 'Everything on one chart',
+          'overviewSubtitle' => 'Doses, values and symptoms on one time axis',
+          'overviewRows' => 'Choose rows',
+          'overviewShown' => 'Shown',
+          'overviewOrderHint' => 'Hold a row and drag it to move it.',
+          'overviewSuggestion' => 'Back to the suggestion',
+          'overviewNoRows' => 'No row is chosen.',
+          'overviewEmpty' =>
+            'Nothing is entered yet that could stand on a chart.',
+          'overviewAllTime' => 'All',
+          'showRow' => ({required Object name}) => 'Show ${name}',
+          'hideRow' => ({required Object name}) => 'Hide ${name}',
+          'moveUp' => 'Move up',
+          'moveDown' => 'Move down',
+          'shadeDays' => 'Shade days',
+          'shadeDaysHint' =>
+            'Shades the days on which a compound ran, without pauses and weeks off.',
+          'shadeNothing' => 'Nothing',
+          'shadedCompound' => ({required Object compound}) =>
+              'Shaded: ${compound}',
+          'compoundRan' => ({required Object compound}) => '${compound} ran',
+          'curvesAndHormones' => 'Hormones and curves',
+          'bloodTest' => 'Blood test',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

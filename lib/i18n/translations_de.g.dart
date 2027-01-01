@@ -2922,6 +2922,53 @@ class TranslationsDe extends Translations
   @override
   String get labAddReportHint => 'Als Foto oder PDF';
   @override
+  String get allDoses => 'Alle Dosen';
+  @override
+  String get overviewTitle => 'Alles in einem Diagramm';
+  @override
+  String get overviewSubtitle =>
+      'Dosen, Werte und Symptome auf einer Zeitachse';
+  @override
+  String get overviewRows => 'Zeilen wählen';
+  @override
+  String get overviewShown => 'Angezeigt';
+  @override
+  String get overviewOrderHint =>
+      'Halte eine Zeile gedrückt und zieh sie an ihren Platz.';
+  @override
+  String get overviewSuggestion => 'Zurück zum Vorschlag';
+  @override
+  String get overviewNoRows => 'Keine Zeile ist ausgewählt.';
+  @override
+  String get overviewEmpty =>
+      'Noch ist nichts eingetragen, das in ein Diagramm passt.';
+  @override
+  String get overviewAllTime => 'Alles';
+  @override
+  String showRow({required Object name}) => '${name} anzeigen';
+  @override
+  String hideRow({required Object name}) => '${name} ausblenden';
+  @override
+  String get moveUp => 'Nach oben';
+  @override
+  String get moveDown => 'Nach unten';
+  @override
+  String get shadeDays => 'Tage hinterlegen';
+  @override
+  String get shadeDaysHint =>
+      'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und freie Wochen.';
+  @override
+  String get shadeNothing => 'Nichts';
+  @override
+  String shadedCompound({required Object compound}) =>
+      'Hinterlegt: ${compound}';
+  @override
+  String compoundRan({required Object compound}) => '${compound} lief';
+  @override
+  String get curvesAndHormones => 'Hormone und Kurven';
+  @override
+  String get bloodTest => 'Bluttest';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4977,6 +5024,31 @@ extension on TranslationsDe {
           'labReport' => 'Befund',
           'labAddReport' => 'Speichern und Befund hinzufügen',
           'labAddReportHint' => 'Als Foto oder PDF',
+          'allDoses' => 'Alle Dosen',
+          'overviewTitle' => 'Alles in einem Diagramm',
+          'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
+          'overviewRows' => 'Zeilen wählen',
+          'overviewShown' => 'Angezeigt',
+          'overviewOrderHint' =>
+            'Halte eine Zeile gedrückt und zieh sie an ihren Platz.',
+          'overviewSuggestion' => 'Zurück zum Vorschlag',
+          'overviewNoRows' => 'Keine Zeile ist ausgewählt.',
+          'overviewEmpty' =>
+            'Noch ist nichts eingetragen, das in ein Diagramm passt.',
+          'overviewAllTime' => 'Alles',
+          'showRow' => ({required Object name}) => '${name} anzeigen',
+          'hideRow' => ({required Object name}) => '${name} ausblenden',
+          'moveUp' => 'Nach oben',
+          'moveDown' => 'Nach unten',
+          'shadeDays' => 'Tage hinterlegen',
+          'shadeDaysHint' =>
+            'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und freie Wochen.',
+          'shadeNothing' => 'Nichts',
+          'shadedCompound' => ({required Object compound}) =>
+              'Hinterlegt: ${compound}',
+          'compoundRan' => ({required Object compound}) => '${compound} lief',
+          'curvesAndHormones' => 'Hormone und Kurven',
+          'bloodTest' => 'Bluttest',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
