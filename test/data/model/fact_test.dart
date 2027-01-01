@@ -292,7 +292,6 @@ void main() {
         'retatrutide': (144, 144, 'injection'),
         'semaglutide': (168, 168, 'injection oral'),
         'setmelanotide': (11, 11, 'injection'),
-        'sirolimus': (62, 62, 'oral'),
         'somatropin': (2.5, 2.8, 'injection'),
         'spironolactone': (1.4, 1.4, 'oral'),
         'ta-1': (2, 2, 'injection'),

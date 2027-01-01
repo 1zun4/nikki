@@ -7,8 +7,7 @@
     {
       "id": "rapamycin_status",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "status",
       "routes": [
@@ -32,8 +31,7 @@
     {
       "id": "rapamycin_half_life",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "halfLife",
       "halfLife": {
@@ -66,8 +64,7 @@
     {
       "id": "rapamycin_ageing_people",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "studied",
       "text": {
@@ -88,8 +85,7 @@
     {
       "id": "rapamycin_dose",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "dose",
       "routes": [
@@ -113,8 +109,7 @@
     {
       "id": "rapamycin_food",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "taking",
       "routes": [
@@ -142,8 +137,7 @@
     {
       "id": "rapamycin_grapefruit",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "taking",
       "routes": [
@@ -171,8 +165,7 @@
     {
       "id": "rapamycin_immune",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "warnings",
       "text": {
@@ -193,8 +186,7 @@
     {
       "id": "rapamycin_fertility",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "warnings",
       "text": {
@@ -215,8 +207,7 @@
     {
       "id": "rapamycin_side_effects",
       "compounds": [
-        "rapamycin",
-        "sirolimus"
+        "rapamycin"
       ],
       "aspect": "sideEffects",
       "routes": [

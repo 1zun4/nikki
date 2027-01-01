@@ -592,6 +592,7 @@ abstract final class CompoundCatalogue {
     _lib('PEG-MGF', const ['Pegylated Mechano Growth Factor']),
     _lib('Pinealon', const ['EDR']),
     _lib('PNC-27', const []),
+    _lib('Rapamycin', const ['Sirolimus']),
     _lib('Retatrutide', const ['LY3437943']),
     _lib('Selank', const []),
     _lib('Semaglutide', const ['Ozempic', 'Wegovy', 'Rybelsus', 'Semaglutid']),
