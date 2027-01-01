@@ -1513,5 +1513,10 @@
   "calculatorFullDoses": "Full doses in this vial",
   "calculatorDosesLeft": "Full doses left",
   "calculatorSave": "Save as a supply",
-  "calculatorStartOver": "Start over"
+  "calculatorStartOver": "Start over",
+  "everybodyHint": "Today's and overdue doses of all on Home",
+  "otherPagesOf": "Other pages: {{name}}",
+  "onlyOnePerson": "This page: {{name}}. Home shows everybody.",
+  "dueForOthers": "Dose due: {{names}}",
+  "showEverybody": "Show everybody"
 }

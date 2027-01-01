@@ -3800,6 +3800,21 @@ class TranslationsDe extends Translations
   @override
   String get calculatorStartOver => 'Neu anfangen';
   @override
+  String get everybodyHint =>
+      'Heutige und überfällige Dosen von allen auf der Startseite';
+  @override
+  String otherPagesOf({required Object name}) => 'Andere Seiten: ${name}';
+  @override
+  String onlyOnePerson({required Object name}) =>
+      'Diese Seite: ${name}. Die Startseite zeigt alle.';
+  @override
+  String dueForOthers({required Object names}) => 'Dosis fällig: ${names}';
+  @override
+  String get showEverybody => 'Alle zeigen';
+  @override
+  String importWhichUnit({required Object what, required Object value}) =>
+      '${what} in der Datei: ${value}. Welche Einheit?';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -6473,6 +6488,18 @@ extension on TranslationsDe {
           'calculatorDosesLeft' => 'Volle Dosen übrig',
           'calculatorSave' => 'Als Vorrat speichern',
           'calculatorStartOver' => 'Neu anfangen',
+          'everybodyHint' =>
+            'Heutige und überfällige Dosen von allen auf der Startseite',
+          'otherPagesOf' => ({required Object name}) =>
+              'Andere Seiten: ${name}',
+          'onlyOnePerson' => ({required Object name}) =>
+              'Diese Seite: ${name}. Die Startseite zeigt alle.',
+          'dueForOthers' => ({required Object names}) =>
+              'Dosis fällig: ${names}',
+          'showEverybody' => 'Alle zeigen',
+          'importWhichUnit' => (
+                  {required Object what, required Object value}) =>
+              '${what} in der Datei: ${value}. Welche Einheit?',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

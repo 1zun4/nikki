@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/personal_diary.dart';
@@ -33,6 +35,40 @@ class PeopleStackState extends State<PeopleStack> {
       await WidgetsBinding.instance.endOfFrame;
     }
     return navigatorOf(person);
+  }
+
+  bool isPageOf(int person, NavigatorState navigator) =>
+      !_household.showsEverybody && navigatorOf(person) == navigator;
+
+  Future<bool> openFor(int person, WidgetBuilder page) async {
+    final diary = _household.diaryOf(person);
+    if (diary == null) return false;
+    final before = _household.shown.person;
+    final wasEverybody = _household.showsEverybody;
+    final navigator = await open(person);
+    if (navigator == null) return false;
+    final gone = Completer<void>();
+    void check() {
+      if (_household.diaryOf(person) != diary && !gone.isCompleted) {
+        gone.complete();
+      }
+    }
+
+    final household = _household..addListener(check);
+    try {
+      await Future.any([
+        navigator.push(
+          MaterialPageRoute<void>(fullscreenDialog: true, builder: page),
+        ),
+        gone.future,
+      ]);
+    } finally {
+      household.removeListener(check);
+    }
+    if (mounted && household.shown == diary && !household.showsEverybody) {
+      household.show(before, withEverybody: wasEverybody);
+    }
+    return !gone.isCompleted;
   }
 
   @override
@@ -100,18 +136,22 @@ class PeopleStackState extends State<PeopleStack> {
         if (_household.hasOthers)
           PersonBar(
             person: _household.shownPerson,
+            isEverybody: _household.showsEverybody,
             onTap: () async {
               final pages = _pages[_household.shown.person];
               final navigator = pages?.navigator.currentState;
               if (navigator == null || pages!.isChoosing) return;
               pages.isChoosing = true;
-              final person = await choosePerson(
+              final choice = await choosePerson(
                 navigator.context,
                 people: _household.present,
                 selected: _household.shown.person,
+                isEverybody: _household.showsEverybody,
               );
               pages.isChoosing = false;
-              if (person != null) _household.show(person);
+              if (choice case (:final person, :final isEverybody)?) {
+                _household.show(person, withEverybody: isEverybody);
+              }
             },
           ),
         Expanded(

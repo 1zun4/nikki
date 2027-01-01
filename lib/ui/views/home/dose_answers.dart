@@ -17,9 +17,15 @@ import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/views/household/people_stack.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:provider/provider.dart';
+
+/// @agent claude-opus-5-6
+extension NamedSchedule on MedicationSchedule {
+  String nameFor(String? person) => person == null ? name : '$person, $name';
+}
 
 /// @agent claude-opus-5-6
 extension DoseAnswers on BuildContext {
@@ -30,23 +36,32 @@ extension DoseAnswers on BuildContext {
     MedicationIntake? intake,
     DateTime? takenAt,
     String? existingIntakeNotice,
-  }) =>
-      Navigator.of(this).push(
-        MaterialPageRoute<void>(
-          fullscreenDialog: true,
-          builder: (_) => intake != null
-              ? EditIntakePage(intake)
-              : TakeMedicationPage(
-                  schedule,
-                  scheduledTime: time,
-                  scheduledDate: date,
-                  takenDateTime: takenAt,
-                  existingIntakeNotice: existingIntakeNotice,
-                ),
-        ),
-      );
+  }) async {
+    Widget page(BuildContext context) => intake != null
+        ? EditIntakePage(intake)
+        : TakeMedicationPage(
+            schedule,
+            scheduledTime: time,
+            scheduledDate: date,
+            takenDateTime: takenAt,
+            existingIntakeNotice: existingIntakeNotice,
+          );
+    final person = read<PreferencesService>().person;
+    final people = findAncestorStateOfType<PeopleStackState>();
+    final own = Navigator.of(this, rootNavigator: true);
+    if (people != null && !people.isPageOf(person, own)) {
+      await people.openFor(person, page);
+      return;
+    }
+    await Navigator.of(this)
+        .push(MaterialPageRoute<void>(fullscreenDialog: true, builder: page));
+  }
 
-  Future<void> takeDose(IntakeSlot slot, {DateTime? takenAt}) async {
+  Future<void> takeDose(
+    IntakeSlot slot, {
+    DateTime? takenAt,
+    String? person,
+  }) async {
     final manager = MedicationIntakeManager(
       read<MedicationIntakeProvider>(),
       read<SupplyItemProvider>(),
@@ -96,7 +111,10 @@ extension DoseAnswers on BuildContext {
           SnackBar(
             duration: const Duration(seconds: 8),
             persist: false,
-            content: Text(t.takenAt(name: slot.schedule.name, time: time)),
+            content: Text(t.takenAt(
+              name: slot.schedule.nameFor(person),
+              time: time,
+            )),
             action: SnackBarAction(
               label: t.undo,
               onPressed: () {
@@ -115,10 +133,12 @@ extension DoseAnswers on BuildContext {
     required Date date,
     TimeOfDay? time,
     String? reason,
+    String? person,
   }) async {
     final answer = await showDialog<({String? reason})>(
       context: this,
-      builder: (_) => _SkipDialog(name: schedule.name, reason: reason),
+      builder: (_) =>
+          _SkipDialog(name: schedule.nameFor(person), reason: reason),
     );
     if (answer == null || !mounted) return false;
     await _answerWith(
@@ -129,6 +149,7 @@ extension DoseAnswers on BuildContext {
         time: time,
         reason: answer.reason,
       ),
+      person: person,
     );
     return true;
   }
@@ -145,8 +166,9 @@ extension DoseAnswers on BuildContext {
 
   Future<void> _answerWith(
     MedicationSchedule schedule,
-    SkippedDose dose,
-  ) async {
+    SkippedDose dose, {
+    String? person,
+  }) async {
     final states = read<ScheduleStateProvider>();
     final messenger = ScaffoldMessenger.of(this);
     final before = states
@@ -160,7 +182,7 @@ extension DoseAnswers on BuildContext {
       SnackBar(
         duration: const Duration(seconds: 8),
         persist: false,
-        content: Text('${schedule.name}: ${dose.localizedSummary}'),
+        content: Text('${schedule.nameFor(person)}: ${dose.localizedSummary}'),
         action: SnackBarAction(
           label: t.undo,
           onPressed: () =>

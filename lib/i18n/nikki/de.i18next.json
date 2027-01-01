@@ -1516,5 +1516,10 @@
   "calculatorFullDoses": "Volle Dosen in diesem Vial",
   "calculatorDosesLeft": "Volle Dosen übrig",
   "calculatorSave": "Als Vorrat speichern",
-  "calculatorStartOver": "Neu anfangen"
+  "calculatorStartOver": "Neu anfangen",
+  "everybodyHint": "Heutige und überfällige Dosen von allen auf der Startseite",
+  "otherPagesOf": "Andere Seiten: {{name}}",
+  "onlyOnePerson": "Diese Seite: {{name}}. Die Startseite zeigt alle.",
+  "dueForOthers": "Dosis fällig: {{names}}",
+  "showEverybody": "Alle zeigen"
 }

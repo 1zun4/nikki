@@ -71,7 +71,10 @@ class PersonalDiary {
         ChangeNotifierProvider.value(value: photos),
         ChangeNotifierProvider(create: (_) => IntakeTimeProvider(schedules)),
         ChangeNotifierProvider(
-            create: (_) => TodayProvider(dayStart: preferences)),
+            create: (_) => TodayProvider(
+                  dayStart: preferences,
+                  inOwnDay: preferences.inOwnDay,
+                )),
       ];
 
   late final Listenable changes =

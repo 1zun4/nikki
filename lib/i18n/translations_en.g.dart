@@ -5501,6 +5501,26 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Start over'
   String get calculatorStartOver => 'Start over';
 
+  /// en: 'Today's and overdue doses of all on Home'
+  String get everybodyHint => 'Today\'s and overdue doses of all on Home';
+
+  /// en: 'Other pages: {name}'
+  String otherPagesOf({required Object name}) => 'Other pages: ${name}';
+
+  /// en: 'This page: {name}. Home shows everybody.'
+  String onlyOnePerson({required Object name}) =>
+      'This page: ${name}. Home shows everybody.';
+
+  /// en: 'Dose due: {names}'
+  String dueForOthers({required Object names}) => 'Dose due: ${names}';
+
+  /// en: 'Show everybody'
+  String get showEverybody => 'Show everybody';
+
+  /// en: '{what} in the file: {value}. Which unit?'
+  String importWhichUnit({required Object what, required Object value}) =>
+      '${what} in the file: ${value}. Which unit?';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -8225,6 +8245,15 @@ extension on Translations {
           'calculatorDosesLeft' => 'Full doses left',
           'calculatorSave' => 'Save as a supply',
           'calculatorStartOver' => 'Start over',
+          'everybodyHint' => 'Today\'s and overdue doses of all on Home',
+          'otherPagesOf' => ({required Object name}) => 'Other pages: ${name}',
+          'onlyOnePerson' => ({required Object name}) =>
+              'This page: ${name}. Home shows everybody.',
+          'dueForOthers' => ({required Object names}) => 'Dose due: ${names}',
+          'showEverybody' => 'Show everybody',
+          'importWhichUnit' => (
+                  {required Object what, required Object value}) =>
+              '${what} in the file: ${value}. Which unit?',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

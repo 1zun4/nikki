@@ -20,6 +20,7 @@ class Household extends ChangeNotifier {
   final Map<PersonalDiary, int> _ownReloads = {};
   List<Person> _people = const [];
   int _shown = yourself;
+  bool _showsEverybody = false;
   Future<void> _sharing = Future.value();
 
   Household._(this._db, this._diaryWith) : _store = PeopleStore(_db);
@@ -68,16 +69,21 @@ class Household extends ChangeNotifier {
 
   Person get shownPerson => personOf(_shown)!;
 
+  bool get showsEverybody => _showsEverybody && hasOthers;
+
   PersonalDiary? diaryOfSchedule(int id) => diaries
       .firstWhereOrNull((it) => it.schedules.getScheduleById(id) != null);
 
   PersonalDiary? diaryOfSupply(int id) => [shown, ...diaries]
       .firstWhereOrNull((it) => it.supplies.stock.any((part) => part.id == id));
 
-  void show(int person) {
-    if (person == _shown || !_diaries.containsKey(person)) return;
+  void show(int person, {bool withEverybody = false}) {
+    if (!_diaries.containsKey(person)) return;
+    final isOther = person != _shown;
+    if (!isOther && withEverybody == _showsEverybody) return;
     _shown = person;
-    shown.preferences.applyDayStart();
+    _showsEverybody = withEverybody;
+    if (isOther) shown.preferences.applyDayStart();
     notifyListeners();
   }
 
@@ -192,6 +198,7 @@ class Household extends ChangeNotifier {
       _shown = yourself;
       shown.preferences.applyDayStart();
     }
+    if (!hasOthers) _showsEverybody = false;
     notifyListeners();
     for (final diary in gone) {
       diary.supplies.removeListener(_listeners.remove(diary)!);

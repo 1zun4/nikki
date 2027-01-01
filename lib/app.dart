@@ -307,32 +307,8 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
               ).format(context),
             );
 
-  Future<bool> _openFor(PersonalDiary diary, WidgetBuilder page) async {
-    if (!_household.diaries.contains(diary)) return false;
-    final before = _household.shown.person;
-    final navigator = await _peopleKey.currentState?.open(diary.person);
-    if (navigator == null) return false;
-    final gone = Completer<void>();
-    void check() {
-      if (!_household.diaries.contains(diary) && !gone.isCompleted) {
-        gone.complete();
-      }
-    }
-
-    _household.addListener(check);
-    try {
-      await Future.any([
-        navigator.push(
-          MaterialPageRoute<void>(fullscreenDialog: true, builder: page),
-        ),
-        gone.future,
-      ]);
-    } finally {
-      _household.removeListener(check);
-    }
-    if (mounted && _household.shown == diary) _household.show(before);
-    return !gone.isCompleted;
-  }
+  Future<bool> _openFor(PersonalDiary diary, WidgetBuilder page) async =>
+      await _peopleKey.currentState?.openFor(diary.person, page) ?? false;
 
   void _routeLaunchTap() {
     final tap = _pendingLaunchTap;
