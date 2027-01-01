@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' show ImageByteFormat;
 
 import 'package:decimal/decimal.dart';
+import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -54,6 +55,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../fixtures.dart';
 import '../household.dart';
+import '../photos.dart';
 import '../services/import/mona_backups.dart';
 import '../services/notification_service_test.dart'
     show FakeFlutterLocalNotificationsPlugin;
@@ -75,6 +77,21 @@ MedicationSupplyItem _box(int id, String name) => aMedicationSupplyItem(
       totalDose: Decimal.fromInt(40),
       usedDose: Decimal.zero,
     );
+
+/// @agent claude-opus-5-6
+class _Picker extends FileSelectorPlatform {
+  final File _file;
+
+  _Picker(this._file);
+
+  @override
+  Future<XFile?> openFile({
+    List<XTypeGroup>? acceptedTypeGroups,
+    String? initialDirectory,
+    String? confirmButtonText,
+  }) async =>
+      XFile(_file.path);
+}
 
 /// @agent claude-opus-5-6
 void main() {
@@ -573,6 +590,24 @@ void main() {
       await tester.runAsync(() => household.restore(alex));
       await flush(tester);
       expect(planned(), before);
+    });
+
+    testWidgets('a restore asks about your photos in every diary',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        await household.yours.photos
+            .add(aPhoto(1, 3), path: aPickedPhoto().path);
+        FileSelectorPlatform.instance =
+            _Picker(await BackupService(preferences).writeBackup('backup'));
+      });
+      await show(tester, alex);
+      await open(
+        tester,
+        const Scaffold(body: SingleChildScrollView(child: DataManagement())),
+      );
+      await tap(tester, key('restoreTile'));
+      expect(find.textContaining('Your progress photos'), findsOneWidget);
     });
 
     testWidgets('a hidden page that closes leaves the back gesture alone',
