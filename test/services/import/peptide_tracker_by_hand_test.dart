@@ -626,6 +626,26 @@ void main() {
       expect('${dose.values['takenDose']}', '3');
     });
 
+    test('never gives more to a dose than the dose holds', () async {
+      for (final (drawn, isShared) in [('0.06', true), ('0.12', false)]) {
+        final incoming = await read(_file({
+          'dose_history': [
+            _entry(_dose, {
+              'inventory_label': 'old',
+              'dose.second_vial_label': 'new',
+              'dose.second_vial_draw_volume_ml': drawn,
+            }),
+          ],
+          'inventory': [
+            _entry(_vial, {'label': 'old'}),
+            _entry(_vial, {'label': 'new', 'added': 'Feb 1, 2026 6:07 PM CET'}),
+          ],
+        }));
+        expect(incoming.rows.any((it) => it.table == 'nikki_intake_supplies'),
+            isShared);
+      }
+    });
+
     test('is never fuller than full or emptier than empty', () async {
       for (final (left, remaining) in [('3.4', '9'), ('0', '0')]) {
         await bring(
