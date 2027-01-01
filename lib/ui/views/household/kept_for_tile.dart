@@ -33,11 +33,16 @@ class KeptForTile extends StatelessWidget {
     if (answer == null || answer.person == part.owner || !context.mounted) {
       return;
     }
-    final navigator = Navigator.of(context);
+    final page = ModalRoute.of(context);
     final person = context.read<SupplyItemProvider>().repository.person;
     await household.keep(part, person: answer.person);
     final isGone = answer.person != null && answer.person != person;
-    if (isGone && !closesItself && context.mounted) navigator.pop();
+    if (!isGone || closesItself || page == null || !page.isActive) return;
+    if (page.isCurrent) {
+      page.navigator?.pop();
+    } else {
+      page.navigator?.removeRoute(page);
+    }
   }
 
   @override
