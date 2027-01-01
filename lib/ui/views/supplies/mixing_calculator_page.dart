@@ -233,17 +233,21 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
         _added = null;
       });
 
-  Future<void> _saveAsSupply(VialContents? contents) async {
+  void _doseInTotal() {
+    if (_dosedPart == null) return;
+    _dosedPart = null;
+    _clear([_dose]);
+  }
+
+  Future<void> _saveAsSupply() async {
     final preferences = context.read<PreferencesService>();
-    final strength = contents?.strength.value ?? _stored(_strength, _vialUnit);
-    final parts = _isBlend ? _parts : const <CompoundPart>[];
     var compound = _compound;
     if (compound == null) {
       final picked = await Navigator.of(context).push<Object>(
         MaterialPageRoute<Object>(
           fullscreenDialog: true,
           builder: (_) => _isBlend
-              ? BlendPage(initialParts: parts)
+              ? BlendPage(initialParts: _parts)
               : const CompoundPickerPage(),
         ),
       );
@@ -255,9 +259,16 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
       if (compound == null || !mounted) return;
       final isOther = compound.massUnit != _molecule.massUnit ||
           !_isBlend && (preferences.compoundFor(compound)?.isBlend ?? false);
-      setState(() => _choose(compound!));
+      setState(() {
+        _choose(compound!);
+        if (picked is Compound && _isBlend) {
+          _parts = [...picked.parts];
+          _use(_newMolecule);
+        }
+      });
       if (isOther) return;
     }
+    final contents = _newVial;
     await Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
@@ -269,8 +280,9 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
             molecule: compound,
             ester: _ester,
             amount: contents?.amount,
-            parts: parts,
-            startStrength: strength,
+            parts: _isBlend ? _parts : const [],
+            startStrength:
+                contents?.strength.value ?? _stored(_strength, _vialUnit),
             syringe: _syringe,
           ),
         ),
@@ -406,7 +418,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
                 selected: _isInUse ? 1 : 0,
                 onSelected: (index) => setState(() {
                   _isInUse = index == 1;
-                  _dosedPart = null;
+                  _doseInTotal();
                   _use(_isInUse ? item?.molecule : _newMolecule);
                 }),
               ),
@@ -517,7 +529,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
                       leading: const Icon(Symbols.vaccines_rounded),
                       title: t.calculatorSave,
                       trailing: const Icon(Symbols.chevron_right_rounded),
-                      onTap: () => _saveAsSupply(contents),
+                      onTap: _saveAsSupply,
                     ),
                   TappableListTile(
                     key: const ValueKey('calculatorStartOver'),
@@ -550,7 +562,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
     _compound = molecule;
     _ester = null;
     if (!keepsParts) {
-      _dosedPart = null;
+      _doseInTotal();
       _parts = isBlend ? [...compound!.parts] : [];
     }
     _isBlend = isBlend;
@@ -600,7 +612,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
               if (id == _vialId) return;
               _vialId = id;
               _added = null;
-              _dosedPart = null;
+              _doseInTotal();
               final vial = vials.firstWhere((it) => it.id == id);
               _syringe ??= supplies.historyOf(vial.id)?.vial?.syringe;
               _use(vial.molecule);
@@ -635,7 +647,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
                 _isBlend = isBlend;
                 _compound = null;
                 _ester = null;
-                _dosedPart = null;
+                _doseInTotal();
                 _use(_newMolecule);
               }),
             ),
@@ -646,7 +658,7 @@ class _MixingCalculatorPageState extends State<MixingCalculatorPage> {
             parts: _parts,
             onChanged: (parts) => setState(() {
               _parts = parts;
-              if (_partOf(parts) == null) _dosedPart = null;
+              if (_partOf(parts) == null) _doseInTotal();
               _use(_newMolecule);
             }),
             problem: _parts.isEmpty ? null : blendTotal(_parts).problem,

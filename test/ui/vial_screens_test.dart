@@ -777,6 +777,8 @@ void main() {
 
       await show(tester,
           consumable.EditItemPage(item: supplies.consumableItems.single));
+      expect(find.text('Everything filled in but lot, dates, notes and files'),
+          findsNothing);
       await tapKey(tester, 'anotherLikeThis');
       expect(textOf(tester, 'newConsumableItemAmount'), isEmpty);
       await type(tester, 'newConsumableItemAmount', '50');
@@ -1587,6 +1589,69 @@ void main() {
       expect(vialNamed('Repair Mix').totalDose, mg('15'));
       expect(sharesOf(preferences.compoundByName('Repair Mix')!.parts),
           [('bpc-157', '10'), ('kpv', '5')]);
+    });
+  });
+
+  testWidgets('the dose of an ingredient never becomes that of the whole blend',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+    }, () async {
+      Future<void> mixByDoseOfKpv() async {
+        await type(tester, 'calculatorVolume', '3');
+        await doseOf(tester, 'KPV');
+        await type(tester, 'calculatorDose', '0.5');
+        expect(find.text('30\u00A0units'), findsOneWidget);
+      }
+
+      await show(tester, const MixingCalculatorPage());
+      await tapKey(tester, 'calculatorBlend');
+      await addPart(tester, 'BPC-157', '10');
+      await addPart(tester, 'KPV', '5');
+      await mixByDoseOfKpv();
+      await tester.ensureVisible(find.byTooltip('Delete: KPV'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Delete: KPV'));
+      await tester.pumpAndSettle();
+      expect(textOf(tester, 'calculatorDose'), '');
+
+      await addPart(tester, 'KPV', '5');
+      await mixByDoseOfKpv();
+      await tapKey(tester, 'calculatorInUse');
+      expect(textOf(tester, 'calculatorDose'), '');
+
+      await tapKey(tester, 'calculatorNewVial');
+      await mixByDoseOfKpv();
+      await tapKey(tester, 'calculatorBlend');
+      expect(textOf(tester, 'calculatorDose'), '');
+
+      await type(tester, 'calculatorDose', '2');
+      await tapKey(tester, 'calculatorInUse');
+      expect(textOf(tester, 'calculatorDose'), '2');
+    });
+  });
+
+  testWidgets('amounts changed while a mixture is named reach the supply',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const MixingCalculatorPage());
+      await tapKey(tester, 'calculatorBlend');
+      await addPart(tester, 'BPC-157', '10');
+      await addPart(tester, 'KPV', '5');
+      await type(tester, 'calculatorVolume', '3');
+      await tapKey(tester, 'calculatorSave');
+      await type(tester, 'blendName', 'Repair Mix');
+      await tapKey(tester, 'blendPart_kpv');
+      await type(tester, 'extraIngredientAmount', '20');
+      await tapKey(tester, 'confirmExtraIngredient');
+      await tapKey(tester, 'blendSave');
+      await waitFor(tester, find.byKey(const ValueKey('newVialAdd')));
+      await tapKey(tester, 'newVialAdd');
+      final vial = vialNamed('Repair Mix');
+      expect(vial.totalDose, mg('30'));
+      expect(sharesOf(supplies.historyOf(vial.id)!.vial!.parts),
+          [('bpc-157', '10'), ('kpv', '20')]);
+      expect(supplies.contentsOf(vial).volume.value, '3'.toFraction);
     });
   });
 

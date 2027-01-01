@@ -97,7 +97,10 @@ class AnotherTile extends StatelessWidget {
         key: const ValueKey('anotherLikeThis'),
         leading: const Icon(Symbols.content_copy_rounded),
         title: t.anotherLikeThis,
-        subtitle: t.anotherLikeThisHint,
+        subtitle: switch (part) {
+          StockedItem(item: ConsumableSupplyItem()) => null,
+          _ => t.anotherLikeThisHint,
+        },
         trailing: const Icon(Symbols.chevron_right_rounded),
         onTap: () {
           final history = context.read<SupplyItemProvider>().historyOf(part.id);
