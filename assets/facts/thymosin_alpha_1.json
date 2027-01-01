@@ -35,6 +35,223 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "ta_1_fda_proposal",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The FDA proposed on 15 December 2026 not to put thymosin alpha-1 (TA-1) on the list of substances that US pharmacies can make medicines from. It looked at an injection under the skin. Its advisory committee had advised the same in December 2024, by a majority.",
+        "de": "Die FDA schlug am 15. Dezember 2026 vor, Thymosin alpha-1 (TA-1) nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Sie betrachtete eine Spritze unter die Haut. Ihr beratender Ausschuss hatte im Dezember 2024 mehrheitlich dasselbe geraten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] FDA proposes that 17 other substances that we have evaluated not be included on the list: […] thymosin alpha-1 (Ta1)-related bulk drug substances (thymosin alpha-1 (free base) and thymosin alpha-1 acetate). […] FDA evaluated Ta1 (free base) and Ta1 acetate in a 3 mg/mL injection for SC administration […] At its meeting on December 4, 2024, the PCAC voted to recommend against inclusion of Ta1 (free base) or Ta1 acetate on the 503A Bulks List (Refs. 22-24). A majority of the committee members voted against placing Ta1 (free base) on the list. […] A majority of the committee members also voted against placing Ta1 acetate on the 503A Bulks List",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ta_1_licensed_abroad",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "According to the FDA, thymosin alpha-1 (TA-1) is licensed and sold in several countries. An older review names Argentina, China, Peru, the Philippines and Singapore, for chronic hepatitis B.",
+        "de": "Laut FDA ist Thymosin alpha-1 (TA-1) in mehreren Ländern zugelassen und im Handel. Eine ältere Übersicht nennt Argentinien, China, Peru, die Philippinen und Singapur, bei chronischer Hepatitis B."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] Ta1 (free base) is licensed and marketed in several countries.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "12090542",
+          "quote": "Talpha1 has been launched in Argentina, China, Peru, the Philippines and Singapore for the treatment of chronic HBV infection.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ta_1_sepsis",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In adults with sepsis, 23.4% died within 28 days with thymosin alpha-1 (TA-1), injected under the skin every 12 hours for 7 days, and 24.1% with placebo. The maker SciClone supported the study.",
+        "de": "Von Erwachsenen mit Sepsis starben 23,4 % innerhalb von 28 Tagen mit Thymosin alpha-1 (TA-1), alle 12 Stunden für 7 Tage unter die Haut gespritzt, und 24,1 % mit Placebo. Der Hersteller SciClone unterstützte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1106 adults with sepsis in China",
+            "de": "1106 Erwachsene mit Sepsis in China"
+          },
+          "pmid": "39814420",
+          "doi": "10.1136/bmj-2024-082583",
+          "quote": "22 centres in China, September 2016 to December 2020. […] 1106 adults aged 18-85 years with a diagnosis of sepsis according to sepsis-3 criteria and randomly assigned in a 1:1 ratio to receive thymosin α1 (n=552) or placebo (n=554). […] Subcutaneous injection of thymosin α1 or placebo every 12 hours for seven days […] 28 day all cause mortality occurred in 127 participants (23.4%) in the thymosin α1 group and 132 (24.1%) in the placebo group (hazard ratio 0.99, 95% confidence interval 0.77 to 1.27; P=0.93 with log-rank test).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "1106 adults with sepsis in China",
+            "de": "1106 Erwachsene mit Sepsis in China"
+          },
+          "pmid": "39814420",
+          "doi": "10.1136/bmj-2024-082583",
+          "quote": "1106 adults aged 18-85 years with a diagnosis of sepsis […] support from the Sun Yat-sen University Clinical Research Program 5010, the Guangdong Clinical Research Center for Critical Care Medicine, and SciClone Pharmaceuticals for the submitted work",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] SciClone Pharmaceuticals, the maker of the internationally marketed drug product Zadaxin that contains Ta1 (free base, 1.6 mg/mL)",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "An older analysis of 10 small studies with 530 people with sepsis found fewer deaths with thymosin alpha-1 (TA-1). Its authors call the quality of the evidence low.",
+            "de": "Eine ältere Auswertung von 10 kleinen Studien mit 530 Menschen mit Sepsis fand weniger Todesfälle mit Thymosin alpha-1 (TA-1). Ihre Autoren nennen die Qualität der Belege gering."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "27633969",
+              "doi": "10.1186/s12879-016-1823-5",
+              "quote": "Mortality events were reported in 10 RCTs included 530 patients, and the meta-analysis showed significant decrease in Tα1 group compared with control group (RR 0.59, 95 % CI 0.45 to 0.77, p = 0.0001). […] the quality of evidence supporting the effectiveness is low considering the small sample sizes",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ta_1_hepatitis_b",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review calls the results of thymosin alpha-1 (TA-1) in chronic hepatitis B and C mixed. In one study, the genetic material of the hepatitis B virus was no longer found in 40.6% after 6 months of TA-1, in 25.6% after 12 months and in 9.4% without treatment.",
+        "de": "Eine Übersicht nennt die Ergebnisse von Thymosin alpha-1 (TA-1) bei chronischer Hepatitis B und C gemischt. In einer Studie war das Erbgut des Hepatitis-B-Virus nicht mehr nachweisbar bei 40,6 % nach 6 Monaten TA-1, bei 25,6 % nach 12 Monaten und bei 9,4 % ohne Behandlung."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "11381492",
+          "doi": "10.1093/ajhp/58.10.886",
+          "quote": "One study found hepatitis B virus (HBV) DNA clearance at six months […] A randomized, controlled trial found HBV DNA clearance in 40.6% and 25.6% of patients treated with TA1 for 6 and 12 months, respectively, compared with 9.4% of untreated controls. […] Clinical trials of TA1 for chronic hepatitis B or C have had mixed results.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ta_1_dose_in_studies",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "According to the FDA, the most common dose of thymosin alpha-1 (TA-1) in studies with people was 1.6 mg, injected under the skin.",
+        "de": "Laut FDA war die häufigste Dosis von Thymosin alpha-1 (TA-1) in Studien mit Menschen 1,6 mg, unter die Haut gespritzt."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] In most clinical studies, Ta1 has been found to be well tolerated […] The most common dose in clinical studies was 1.6 mg via SC administration.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ta_1_side_effects",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In most studies with people, thymosin alpha-1 (TA-1) was well tolerated at 1 to 16 mg under the skin for up to 12 months, writes the FDA. Irritation, redness or discomfort where it was injected was most common.",
+        "de": "In den meisten Studien mit Menschen wurde Thymosin alpha-1 (TA-1) mit 1 bis 16 mg unter die Haut über bis zu 12 Monate gut vertragen, schreibt die FDA. Am häufigsten waren Reizung, Rötung oder Beschwerden an der Einstichstelle."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] In most clinical studies, Ta1 has been found to be well tolerated and not associated with significant adverse events attributable to Ta1 when administered in doses in the range of 1 to 16 mg via the SC ROA for up to 12 months. […] The most common adverse reactions reported are local irritation, redness, or discomfort at the injection site.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ta_1_warnings_abroad",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "According to the FDA, labels of thymosin alpha-1 (TA-1) from outside the USA warn about or rule out its use in children, in pregnancy, while breastfeeding, with autoimmune diseases and with a suppressed immune system.",
+        "de": "Laut FDA warnen Fachinformationen von Thymosin alpha-1 (TA-1) außerhalb der USA vor der Anwendung bei Kindern, in Schwangerschaft und Stillzeit, bei Autoimmunerkrankungen und bei unterdrücktem Immunsystem oder schließen sie aus."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] Information in the labels of Ta1 products marketed outside the United States includes warnings and contraindications when used in children, pregnant and lactating women, subjects with autoimmune diseases, and immunosuppressed populations.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ta_1_immune_reactions",
+      "compounds": [
+        "ta-1"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In its proposal of 15 December 2026, the FDA writes that thymosin alpha-1 (TA-1) injected under the skin may pose a significant risk of immune reactions, which clumping and impurities could increase.",
+        "de": "In ihrem Vorschlag vom 15. Dezember 2026 schreibt die FDA, dass Thymosin alpha-1 (TA-1), unter die Haut gespritzt, ein erhebliches Risiko für Immunreaktionen haben kann, das Verklumpen und Verunreinigungen erhöhen könnten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] As a peptide with 28 amino acids that is administered through the SC ROA, Ta1 may pose a significant risk for immunogenicity, potentially amplified by aggregation and potential peptide-related impurities.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }

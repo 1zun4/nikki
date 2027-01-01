@@ -1,0 +1,479 @@
+{
+  "title": {
+    "en": "PT-141 (bremelanotide)",
+    "de": "PT-141 (Bremelanotid)"
+  },
+  "facts": [
+    {
+      "id": "bremelanotide_status",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "Approved in the USA since 2019. The US label of Vyleesi names bremelanotide for women before menopause whose sexual desire used to be normal and is now low in every situation, which distresses them or strains a relationship.",
+        "de": "In den USA seit 2019 zugelassen. Die US-Fachinformation von Vyleesi nennt Bremelanotid für Frauen vor den Wechseljahren, deren sexuelle Lust früher normal war und nun in jeder Situation gering ist, was sie belastet oder die Beziehung erschwert."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "VYLEESI is indicated for the treatment of premenopausal women with acquired, generalized hypoactive sexual desire disorder (HSDD), as characterized by low sexual desire that causes marked distress or interpersonal difficulty […] Acquired HSDD refers to HSDD that develops in a patient who previously had no problems with sexual desire. Generalized HSDD refers to HSDD that occurs regardless of the type of stimulation, situation or partner.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "34642243",
+          "doi": "10.1136/dtb.2021.000020",
+          "quote": "The US Food and Drug Administration (FDA) has approved two drugs for 'hypoactive sexual desire disorder' in women, flibanserin (Addyi) in 2015 and bremelanotide (Vyleesi) in 2019.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_not_for",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of Vyleesi says that bremelanotide is not meant for women after menopause, for men or for enhancing sexual performance.",
+        "de": "Laut US-Fachinformation von Vyleesi ist Bremelanotid nicht für Frauen nach den Wechseljahren, nicht für Männer und nicht zur Steigerung der sexuellen Leistung gedacht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "VYLEESI is not indicated for the treatment of HSDD in postmenopausal women or in men. VYLEESI is not indicated to enhance sexual performance.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_mechanism",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Bremelanotide activates melanocortin receptors. One of them sits in many areas of the brain, another on the pigment cells of the skin. How it changes desire is unknown, says the US label of Vyleesi.",
+        "de": "Bremelanotid aktiviert Melanocortin-Rezeptoren. Einer davon sitzt in vielen Bereichen des Gehirns, ein anderer auf den Pigmentzellen der Haut. Wie es die Lust verändert, ist laut US-Fachinformation von Vyleesi unbekannt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Bremelanotide is a melanocortin receptor (MCR) agonist […] Neurons expressing MC4R are present in many areas of the central nervous system (CNS). The mechanism by which VYLEESI improves HSDD in women is unknown. The MC1R is expressed on melanocytes",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_desire",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "On a scale of desire from 1.2 to 6, women before menopause gained 0.5 and 0.6 points on average in two studies of 24 weeks with bremelanotide, and 0.2 points with placebo in both. The makers paid for the studies.",
+        "de": "Auf einer Skala der Lust von 1,2 bis 6 gewannen Frauen vor den Wechseljahren im Schnitt 0,5 und 0,6 Punkte in zwei Studien über 24 Wochen mit Bremelanotid, und 0,2 Punkte mit Placebo in beiden. Die Hersteller bezahlten die Studien."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "The trials consisted of two phases: a Core Study Phase (24-week placebo-controlled, double-blind treatment period) […] The FSFI Desire Domain score ranged from 1.2 to 6. An increase in the FSFI Desire domain score over time denotes improvement in sexual desire. […] VYLEESI 1.75 mg (N= 313) Placebo (N= 315) VYLEESI 1.75 mg (N= 282) Placebo (N=288) […] Mean Change from Baseline (SD) 0.5 (1.1) 0.2 (1.0) 0.6 (1.0) 0.2 (0.9)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,267 women before menopause with low sexual desire that distressed them",
+            "de": "1.267 Frauen vor den Wechseljahren mit geringer sexueller Lust, die sie belastete"
+          },
+          "pmid": "31599840",
+          "doi": "10.1097/AOG.0000000000003500",
+          "quote": "Of the 1,267 women randomized, 1,247 and 1,202 were in the safety and efficacy (modified intent-to-treat) populations, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,267 women before menopause with low sexual desire that distressed them",
+            "de": "1.267 Frauen vor den Wechseljahren mit geringer sexueller Lust, die sie belastete"
+          },
+          "pmid": "31599840",
+          "doi": "10.1097/AOG.0000000000003500",
+          "quote": "Of the 1,267 women randomized, 1,247 and 1,202 were in the safety and efficacy (modified intent-to-treat) populations, respectively. […] FUNDING SOURCE: Palatin Technologies, Inc., and AMAG Pharmaceuticals, Inc.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Other researchers examined the results of both studies again. They call the benefits modest and say that the scales used are hardly proven for these women.",
+            "de": "Andere Forschende werteten die Ergebnisse beider Studien erneut aus. Sie nennen den Nutzen gering und sagen, dass die genutzten Skalen für diese Frauen kaum belegt sind."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "36809187",
+              "doi": "10.1080/00224499.2023.2175192",
+              "quote": "Across RECONNECT trial data from two prior publications and the current study, bremelanotide's benefits are statistically modest and limited to outcomes for which scant evidence of validity among women with HSDD exists.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_satisfying_sex",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In two studies of 24 weeks with women before menopause, the number of satisfying sexual events did not change clearly more with bremelanotide than with placebo.",
+        "de": "In zwei Studien über 24 Wochen mit Frauen vor den Wechseljahren änderte sich die Zahl befriedigender sexueller Erlebnisse mit Bremelanotid nicht klar stärker als mit Placebo."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Both trials included premenopausal women with acquired, generalized HSDD of at least 6 months' duration. […] (24-week placebo-controlled, double-blind treatment period) […] There was no significant difference between treatment groups in the change from baseline to end of study visit in the number of satisfying sexual events (SSEs), a secondary endpoint.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_stopped_early",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "More women stopped early with bremelanotide than with placebo: 40% against 13% in one study of 24 weeks and 39% against 25% in the other.",
+        "de": "Mit Bremelanotid brachen mehr Frauen vorzeitig ab als mit Placebo: 40 % gegenüber 13 % in einer Studie über 24 Wochen und 39 % gegenüber 25 % in der anderen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "a greater percentage of MITT patients in the VYLEESI group prematurely discontinued the 24-week double-blind treatment period compared to placebo patients (40% vs. 13% for Study 1 and 39% vs. 25% for Study 2)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_dose",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For women before menopause with low desire that distresses them, the US label of Vyleesi names 1.75 mg under the skin of the belly or thigh, at least 45 minutes before sex. At most one dose in 24 hours; more than 8 a month are not recommended.",
+        "de": "Für Frauen vor den Wechseljahren mit geringer Lust, die sie belastet, nennt die US-Fachinformation von Vyleesi 1,75 mg unter die Haut von Bauch oder Oberschenkel, mindestens 45 Minuten vor dem Sex. Höchstens eine Dosis in 24 Stunden; mehr als 8 im Monat werden nicht empfohlen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "is indicated for the treatment of premenopausal women with acquired, generalized hypoactive sexual desire disorder (HSDD)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "The recommended dosage of VYLEESI is 1.75 mg administered subcutaneously in the abdomen or thigh, as needed, at least 45 minutes before anticipated sexual activity. […] Patients should not administer more than one dose within 24 hours. […] Administering more than 8 doses per month is not recommended.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_stop",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "injection"
+      ],
+      "label": {
+        "en": "When to stop Vyleesi",
+        "de": "Wann man Vyleesi absetzt"
+      },
+      "text": {
+        "en": "The US label of Vyleesi says to stop after 8 weeks if the low desire has not improved.",
+        "de": "Laut US-Fachinformation von Vyleesi setzt man es nach 8 Wochen ab, wenn sich die geringe Lust nicht gebessert hat."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Discontinue VYLEESI after 8 weeks if the patient does not report an improvement in her symptoms.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_oral_medicines",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "taking",
+      "label": {
+        "en": "PT-141 and swallowed medicines",
+        "de": "PT-141 und geschluckte Mittel"
+      },
+      "text": {
+        "en": "Bremelanotide may slow the emptying of the stomach, so swallowed medicines may work less or later. The US label of Vyleesi names antibiotics and painkillers such as indomethacin.",
+        "de": "Bremelanotid kann die Entleerung des Magens verlangsamen, sodass geschluckte Mittel schwächer oder später wirken können. Die US-Fachinformation von Vyleesi nennt Antibiotika und Schmerzmittel wie Indometacin."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "VYLEESI may slow gastric emptying and thus has the potential to reduce the rate and extent of absorption of concomitantly administered oral medications. Instruct patients to avoid the use of VYLEESI when taking concomitant oral drugs that are dependent on threshold concentrations for efficacy (e.g., antibiotics). In addition, patients should consider discontinuing VYLEESI if there is a delayed drug effect of concomitant oral medications when a quick onset of drug effect is desired (e.g. drugs for pain relief such as indomethacin).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_naltrexone",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Bremelanotide may clearly lower the amount of swallowed naltrexone in the body. The US label of Vyleesi says to avoid it with swallowed naltrexone against alcohol or opioid addiction, as that treatment could fail.",
+        "de": "Bremelanotid kann die Menge von geschlucktem Naltrexon im Körper deutlich senken. Laut US-Fachinformation von Vyleesi meidet man es mit geschlucktem Naltrexon gegen Alkohol- oder Opioidsucht, da diese Behandlung versagen könnte."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "As VYLEESI may significantly decrease the systemic exposure of orally-administered naltrexone, patients should avoid using VYLEESI with an orally administered naltrexone-containing product that is intended to treat alcohol and opioid addiction due to the severe consequence of naltrexone treatment failure",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_side_effects",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In studies with women before menopause, 40.0% felt sick with bremelanotide and 1.3% with placebo. 20.3% and 0.3% had flushing, 13.2% and 8.4% reactions where it was injected, 11.3% and 1.9% headache, 4.8% and 0.2% vomited.",
+        "de": "In Studien mit Frauen vor den Wechseljahren war 40,0 % mit Bremelanotid übel und 1,3 % mit Placebo. 20,3 % und 0,3 % hatten einen Flush (plötzliche Rötung), 13,2 % und 8,4 % hatten Reaktionen an der Einstichstelle, 11,3 % und 1,9 % Kopfschmerzen, 4,8 % und 0,2 % erbrachen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Randomized, Double-Blind Controlled Trials with VYLEESI in Premenopausal Women with HSDD […] VYLEESI (n = 627) % Placebo (n= 620) % Nausea 40.0 1.3 Flushing 20.3 0.3 Injection site reactions a 13.2 8.4 Headache 11.3 1.9 Vomiting 4.8 0.2",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_nausea",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Nausea from bremelanotide typically began within an hour of the injection and lasted about 2 hours. It was most common after the first dose, in 21%, and then fell to about 3%.",
+        "de": "Übelkeit durch Bremelanotid begann typischerweise innerhalb einer Stunde nach der Spritze und hielt etwa 2 Stunden an. Am häufigsten war sie nach der ersten Dosis, bei 21 %, danach sank sie auf etwa 3 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "The median onset of nausea was within one-hour post-dose and lasted about two hours in duration. The incidence of nausea was highest after the first VYLEESI dose (reported in 21% of patients) then declined to about 3% after subsequent doses.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_pigment",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Dark patches on the face, gums or breasts appeared in 1% of women with up to 8 doses of bremelanotide a month. In another study with a dose every day for 8 days it was 38%. Dark skin was affected more often. Fading was not confirmed in everybody.",
+        "de": "Dunkle Flecken an Gesicht, Zahnfleisch oder Brüsten traten bei 1 % der Frauen mit bis zu 8 Dosen Bremelanotid im Monat auf. In einer anderen Studie mit einer Dosis täglich über 8 Tage waren es 38 %. Dunkle Haut war öfter betroffen. Nicht bei allen war bestätigt, dass die Flecken verschwanden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "focal hyperpigmentation, including involvement of the face, gingiva, and breasts, was reported in 1% of patients who received up to 8 doses per month of VYLEESI compared to no placebo-treated patients. In another clinical study, 38% of patients developed focal hyperpigmentation after receiving VYLEESI daily for 8 days […] Patients with dark skin were more likely to develop focal hyperpigmentation. Resolution of the focal hyperpigmentation was not confirmed in all patients after discontinuation of VYLEESI.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_blood_pressure",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "After every dose, bremelanotide raises blood pressure for a while: in studies by up to 6 mmHg (upper value) and 3 mmHg (lower value), most after 2 to 4 hours. It was usually back to normal within 12 hours.",
+        "de": "Nach jeder Dosis erhöht Bremelanotid eine Zeit lang den Blutdruck: in Studien um bis zu 6 mmHg (oberer Wert) und 3 mmHg (unterer Wert), am stärksten nach 2 bis 4 Stunden. Meist war er innerhalb von 12 Stunden wieder normal."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "VYLEESI transiently increases blood pressure and reduces heart rate after each dose. In clinical studies, VYLEESI induced maximal increases of 6 mmHg in systolic blood pressure (SBP) and 3 mmHg in diastolic blood pressure (DBP) that peaked between 2 to 4 hours post dose. […] Blood pressure and heart rate returned to baseline usually within 12 hours post-dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_contraindications",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Vyleesi rules out bremelanotide for people with uncontrolled high blood pressure or a known disease of the heart or blood vessels. It does not recommend it for people at high risk of such a disease.",
+        "de": "Die US-Fachinformation von Vyleesi schließt Bremelanotid aus bei unkontrolliertem Bluthochdruck oder einer bekannten Erkrankung von Herz oder Gefäßen. Bei hohem Risiko für eine solche Erkrankung rät sie davon ab."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "VYLEESI is not recommended for patients at high risk for cardiovascular disease and is contraindicated in patients with uncontrolled hypertension or known cardiovascular disease",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_hepatitis",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Vyleesi describes one woman with acute liver inflammation after 10 doses in one year. Her liver values were normal again 4 months after stopping. No other cause was found, so the medicine could not be ruled out.",
+        "de": "Die US-Fachinformation von Vyleesi beschreibt eine Frau mit akuter Leberentzündung nach 10 Dosen in einem Jahr. Ihre Leberwerte waren 4 Monate nach dem Absetzen wieder normal. Eine andere Ursache fand sich nicht, daher ließ sich das Mittel nicht ausschließen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "a single case of acute hepatitis was reported in a patient who had received 10 doses of VYLEESI over one year. […] Liver tests returned to normal 4 months after study drug discontinuation. Because another etiology was not identified, the role of VYLEESI could not definitively be excluded.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_pregnancy",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Vyleesi says to use effective contraception with bremelanotide and to stop it if a pregnancy is suspected.",
+        "de": "Laut US-Fachinformation von Vyleesi verhütet man mit Bremelanotid wirksam und setzt es bei Verdacht auf eine Schwangerschaft ab."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "women should use effective contraception while taking VYLEESI and discontinue VYLEESI if pregnancy is suspected.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_breast_milk",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "After one dose of 1.75 mg, very little bremelanotide passed into the breast milk of 10 women. The US label of Vyleesi does not expect effects on the child; they were not measured.",
+        "de": "Nach einer Dosis von 1,75 mg ging sehr wenig Bremelanotid in die Muttermilch von 10 Frauen über. Die US-Fachinformation von Vyleesi erwartet keine Wirkung auf das Kind; gemessen wurde sie nicht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Bremelanotide is transferred into breast milk in clinically insignificant amounts. In a clinical lactation study, following subcutaneous administration of a single 1.75 mg dose to 10 healthy lactating adult women […] The effects of bremelanotide on breastfed infants were not evaluated in the lactation study; however, effects on the breastfed infant are not expected based on the clinically insignificant amount transferred into breast milk.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bremelanotide_storage",
+      "compounds": [
+        "bremelanotide"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "Pens of Vyleesi are kept at 25 °C or below, protected from light and never frozen, says the US label.",
+        "de": "Pens von Vyleesi lagern bei höchstens 25 °C, vor Licht geschützt und nie gefroren, sagt die US-Fachinformation."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Vyleesi (USA)",
+          "setId": "f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf",
+          "quote": "Store at or below 25°C (77°F). Do not freeze. Protect from light.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "title": {
+    "en": "Pentosan polysulfate",
+    "de": "Pentosanpolysulfat"
+  },
+  "facts": [
+    {
+      "id": "pentosan_status",
+      "aspect": "status",
+      "text": {
+        "en": "In the USA, pentosan polysulfate has been approved since 1996. The US label of Elmiron names it for bladder pain or discomfort in interstitial cystitis, a long-lasting disease of the bladder.",
+        "de": "In den USA ist Pentosanpolysulfat seit 1996 zugelassen. Die US-Fachinformation von Elmiron nennt es bei Schmerzen oder Beschwerden der Blase durch interstitielle Zystitis, eine lang anhaltende Erkrankung der Blase."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is indicated for the relief of bladder pain or discomfort associated with interstitial cystitis.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "15088863",
+          "quote": "The approval in 1996 of pentosan polysulfate sodium (PPS) provided IC patients with an effective and safe oral regimen",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_dose",
+      "aspect": "dose",
+      "text": {
+        "en": "For bladder pain in interstitial cystitis, the US label of Elmiron names 300 mg of pentosan polysulfate a day: one capsule of 100 mg three times a day, swallowed.",
+        "de": "Bei Blasenschmerzen durch interstitielle Zystitis nennt die US-Fachinformation von Elmiron 300 mg Pentosanpolysulfat am Tag: eine Kapsel mit 100 mg dreimal am Tag, geschluckt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is 300 mg/day taken as one 100 mg capsule orally three times daily.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is indicated for the relief of bladder pain or discomfort associated with interstitial cystitis.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_meals",
+      "aspect": "taking",
+      "label": {
+        "en": "Elmiron and meals",
+        "de": "Elmiron und Mahlzeiten"
+      },
+      "text": {
+        "en": "The US label of Elmiron says to take the capsules with water, at least 1 hour before a meal or 2 hours after one.",
+        "de": "Laut US-Fachinformation von Elmiron nimmt man die Kapseln mit Wasser, mindestens 1 Stunde vor einer Mahlzeit oder 2 Stunden danach."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "The capsules should be taken with water at least 1 hour before meals or 2 hours after meals.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_absorption",
+      "aspect": "mechanism",
+      "text": {
+        "en": "Little of swallowed pentosan polysulfate reaches the blood: in healthy women about 6% on average after a single dose of 300 or 450 mg.",
+        "de": "Von geschlucktem Pentosanpolysulfat gelangt wenig ins Blut: bei gesunden Frauen im Schnitt etwa 6 % nach einer einzelnen Dosis von 300 oder 450 mg."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "healthy female volunteers received a single oral 300 or 450 mg dose of pentosan polysulfate sodium containing radiolabeled drug as a solution under fasted conditions […] a mean of approximately 6% of a radiolabeled oral dose of pentosan polysulfate sodium is absorbed and reaches the systemic circulation.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_retina",
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Elmiron warns of changes in the pigment of the retina after long use, mostly after 3 years or longer, but also sooner. Signs were trouble reading, slow adjusting to dim light and blurred sight. The changes may stay and may progress even after stopping.",
+        "de": "Die US-Fachinformation von Elmiron warnt vor Veränderungen des Pigments der Netzhaut nach langer Einnahme, meist nach 3 Jahren oder mehr, aber auch früher. Anzeichen waren Mühe beim Lesen, langsames Gewöhnen an Dunkelheit und verschwommenes Sehen. Die Veränderungen können bleiben und auch nach dem Absetzen fortschreiten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "have been identified with long-term use of ELMIRON […] Although most of these cases occurred after 3 years of use or longer, cases have been seen with a shorter duration of use. […] Visual symptoms in the reported cases included difficulty reading, slow adjustment to low or reduced light environments, and blurred vision. […] these changes may be irreversible. Follow-up retinal examinations should be continued given that retinal and vision changes may progress even after cessation of treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_retina_dose",
+      "aspect": "warnings",
+      "text": {
+        "en": "A review of the published reports sees a strong link between pentosan polysulfate and a progressive disease of the retina. It depends on the amount taken.",
+        "de": "Eine Übersicht der veröffentlichten Berichte sieht einen starken Zusammenhang zwischen Pentosanpolysulfat und einer fortschreitenden Erkrankung der Netzhaut. Er hängt von der eingenommenen Menge ab."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "34000253",
+          "doi": "10.1016/j.survophthal.2021.05.005",
+          "quote": "We reviewed all publications concerning PPS maculopathy […] Current literature supports a strong dose-dependent association between PPS exposure and a progressive maculopathy impacting the retinal pigment epithelium (RPE)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_eye_checks",
+      "aspect": "warnings",
+      "text": {
+        "en": "For everybody who takes Elmiron, its US label suggests an examination of the retina within 6 months of starting and regularly afterwards.",
+        "de": "Für alle, die Elmiron nehmen, schlägt die US-Fachinformation eine Untersuchung der Netzhaut innerhalb von 6 Monaten nach Beginn und danach regelmäßig vor."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "A baseline retinal examination (including OCT and auto-fluorescence imaging) is suggested for all patients within six months of initiating treatment and periodically while continuing treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_bleeding",
+      "aspect": "warnings",
+      "text": {
+        "en": "Pentosan polysulfate slightly slows blood clotting, and bleeding may last longer. In a study of 32 weeks, 6.3% of people with interstitial cystitis had bleeding from the rectum with 300 mg a day and 15% with 900 mg, more than the approved dose.",
+        "de": "Pentosanpolysulfat hemmt leicht die Blutgerinnung, Blutungen können länger dauern. In einer Studie über 32 Wochen hatten 6,3 % der Menschen mit interstitieller Zystitis mit 300 mg am Tag eine Blutung aus dem Enddarm und 15 % mit 900 mg, mehr als die zugelassene Dosis."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "Phase 4 study conducted in 380 patients with interstitial cystitis dosed for 32 weeks. At a daily dose of 300 mg (n=128), rectal hemorrhage was reported as an adverse event in 6.3% of patients. […] 900 mg daily, a dose higher than the approved dose, experienced a higher incidence of rectal hemorrhage, 15%.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "has a weak anticoagulant effect. This effect may increase bleeding times.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_side_effects",
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Of 2499 people who took Elmiron for interstitial cystitis, 4% had hair loss, 4% diarrhea, 4% nausea, 3% headache and 3% a rash. There was no comparison group, so it is hard to tell which complaints came from the medicine.",
+        "de": "Von 2499 Menschen, die Elmiron bei interstitieller Zystitis nahmen, hatten 4 % Haarausfall, 4 % Durchfall, 4 % Übelkeit, 3 % Kopfschmerzen und 3 % Hautausschlag. Eine Vergleichsgruppe gab es nicht, daher ist schwer zu sagen, welche Beschwerden vom Mittel kamen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "Because there was not a control group of patients with interstitial cystitis who were concurrently evaluated, it is difficult to determine which events are associated with ELMIRON […] The adverse events described below were reported in an unblinded clinical trial of 2499 interstitial cystitis patients […] Alopecia (4%), diarrhea (4%), nausea (4%), headache (3%), rash (3%)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_contraindications",
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Elmiron rules it out for people who are allergic to pentosan polysulfate, to substances built like it or to another ingredient.",
+        "de": "Die US-Fachinformation von Elmiron schließt es aus für Menschen, die allergisch auf Pentosanpolysulfat, ähnlich gebaute Stoffe oder einen anderen Bestandteil sind."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "is contraindicated in patients with known hypersensitivity to the drug, structurally related compounds, or excipients.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_pregnancy",
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Elmiron says to use it in pregnancy only if it is clearly needed.",
+        "de": "Laut US-Fachinformation von Elmiron soll man es in der Schwangerschaft nur nehmen, wenn es eindeutig nötig ist."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "this drug should be used in pregnancy only if clearly needed.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pentosan_storage",
+      "aspect": "storage",
+      "text": {
+        "en": "Capsules of Elmiron are kept at 20 to 25 °C. The US label allows deviations to 15 to 30 °C.",
+        "de": "Kapseln von Elmiron lagern bei 20 bis 25 °C. Die US-Fachinformation erlaubt Abweichungen auf 15 bis 30 °C."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Elmiron (USA)",
+          "setId": "f0ba651e-3d8a-11df-8fbe-119855d89593",
+          "quote": "Store at 20 °C to 25 °C (68 °F to 77 °F); excursions permitted to 15 °C to 30 °C (59 °F to 86 °F).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
