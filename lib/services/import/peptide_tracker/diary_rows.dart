@@ -278,6 +278,12 @@ class DiaryRows {
       ...limits,
       ...checks,
     ]);
+    if (_account.text('email') case final email?) {
+      _notices.add(t.importFromAccount(email: email));
+    }
+    if ([supplies, bottles, batches].every((list) => list.isEmpty)) {
+      _notices.add(t.importNoSupplies);
+    }
     if (_times.otherZones.isNotEmpty) {
       _notices.add(t.importOtherZone(
         other: _times.otherZones.join(', '),

@@ -1206,6 +1206,8 @@
   "importUnknownZone": "Nikki kennt die Zeitzone „{{zone}}“ aus dieser Datei nicht und weiß deshalb nicht, wann deine Dosen waren. Stell deine Zeitzone in Peptide Tracker ein und exportiere noch mal.",
   "importNewerExport": "Dieser Export ist neuer als die, die Nikki kennt. Nikki nimmt, was es versteht, und listet den Rest auf.",
   "importRhythmUnknown": "Den Rhythmus von {{name}} kann Nikki nicht übernehmen. Der Zeitplan kommt als „Nach Bedarf“, die bisherigen Dosen bleiben, wie sie waren.",
+  "importFromAccount": "Diese Datei ist aus dem Konto {{email}}. Peptide Tracker schreibt ein Konto in eine Datei.",
+  "importNoSupplies": "In dieser Datei sind keine Vorräte.",
   "importStockAsInFile": "Was in deinen Vials übrig ist, kommt aus der Datei. Importierte Dosen werden nicht noch mal abgezogen.",
   "importEntryTimesUnused": "Wann ein Eintrag gemacht oder zuletzt geändert wurde, speichert Nikki nicht.",
   "importTwoPeople": "„{{name}}“ hat dieselbe Stelle doppelt. Falls zwei Leute so heißen, kann Nikki sie nicht unterscheiden und hält sie für eine Person.",

@@ -4600,6 +4600,13 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String importRhythmUnknown({required Object name}) =>
       'Nikki can\'t take over the rhythm of ${name}. It comes in as needed, its past doses stay as they were.';
 
+  /// en: 'This file is from the account {email}. Peptide Tracker puts one account into a file.'
+  String importFromAccount({required Object email}) =>
+      'This file is from the account ${email}. Peptide Tracker puts one account into a file.';
+
+  /// en: 'There are no supplies in this file.'
+  String get importNoSupplies => 'There are no supplies in this file.';
+
   /// en: 'What is left in your vials comes from the file. Imported doses are not subtracted again.'
   String get importStockAsInFile =>
       'What is left in your vials comes from the file. Imported doses are not subtracted again.';
@@ -8071,6 +8078,9 @@ extension on Translations {
             'This export is newer than the ones Nikki knows. Nikki takes what it understands and lists the rest.',
           'importRhythmUnknown' => ({required Object name}) =>
               'Nikki can\'t take over the rhythm of ${name}. It comes in as needed, its past doses stay as they were.',
+          'importFromAccount' => ({required Object email}) =>
+              'This file is from the account ${email}. Peptide Tracker puts one account into a file.',
+          'importNoSupplies' => 'There are no supplies in this file.',
           'importStockAsInFile' =>
             'What is left in your vials comes from the file. Imported doses are not subtracted again.',
           'importEntryTimesUnused' =>
@@ -8200,11 +8210,11 @@ extension on Translations {
           'importFieldAnswer' => 'answer',
           'importFieldAsked' => 'asked on',
           'importFieldOptionsOffered' => 'choices offered',
-          'importFieldWeekFrom' => 'first day',
-          'importFieldWeekTo' => 'last day',
           _ => null,
         } ??
         switch (path) {
+          'importFieldWeekFrom' => 'first day',
+          'importFieldWeekTo' => 'last day',
           'importFieldGoal' => 'goal',
           'importFieldExperienceLevel' => 'experience',
           'importFieldSourcing' => 'where you buy',

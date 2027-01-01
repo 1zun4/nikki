@@ -1929,7 +1929,8 @@ void main() {
           await read(anExport(formatVersion: 10, plans: [aPlan()]));
       expect(incoming.notices.first, contains('newer'));
       expect(incoming.sections.single.read, 1);
-      expect((await read(anExport())).notices, hasLength(1));
+      expect((await read(anExport())).notices,
+          isNot(contains(t.importNewerExport)));
     });
 
     test('that fail while they are written leave nothing behind', () async {
@@ -1948,6 +1949,20 @@ void main() {
           merge.apply({}, preferences), throwsA(isA<DatabaseException>()));
       expect(await db.dump(), before);
       await db.execute('DROP TRIGGER refuse');
+    });
+
+    test('say whose account it is and that supplies are missing', () async {
+      final bare = await read(anExport(
+        account: {'email': 'robin@example.org'},
+        doses: [aLoggedDose('Jan 5, 2026 9:10 PM GMT+1')],
+      ));
+      expect(bare.notices.take(2), [
+        t.importFromAccount(email: 'robin@example.org'),
+        t.importNoSupplies,
+      ]);
+      final stocked = await read(anExport(inventory: [aStoredVial()]));
+      expect(stocked.notices, isNot(contains(t.importNoSupplies)));
+      expect(stocked.notices.join(), isNot(contains('from the account')));
     });
 
     test('list every filled field that has no place', () async {

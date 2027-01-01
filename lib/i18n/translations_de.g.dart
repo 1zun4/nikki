@@ -3181,6 +3181,11 @@ class TranslationsDe extends Translations
   String importRhythmUnknown({required Object name}) =>
       'Den Rhythmus von ${name} kann Nikki nicht übernehmen. Der Zeitplan kommt als „Nach Bedarf“, die bisherigen Dosen bleiben, wie sie waren.';
   @override
+  String importFromAccount({required Object email}) =>
+      'Diese Datei ist aus dem Konto ${email}. Peptide Tracker schreibt ein Konto in eine Datei.';
+  @override
+  String get importNoSupplies => 'In dieser Datei sind keine Vorräte.';
+  @override
   String get importStockAsInFile =>
       'Was in deinen Vials übrig ist, kommt aus der Datei. Importierte Dosen werden nicht noch mal abgezogen.';
   @override
@@ -6308,6 +6313,9 @@ extension on TranslationsDe {
             'Dieser Export ist neuer als die, die Nikki kennt. Nikki nimmt, was es versteht, und listet den Rest auf.',
           'importRhythmUnknown' => ({required Object name}) =>
               'Den Rhythmus von ${name} kann Nikki nicht übernehmen. Der Zeitplan kommt als „Nach Bedarf“, die bisherigen Dosen bleiben, wie sie waren.',
+          'importFromAccount' => ({required Object email}) =>
+              'Diese Datei ist aus dem Konto ${email}. Peptide Tracker schreibt ein Konto in eine Datei.',
+          'importNoSupplies' => 'In dieser Datei sind keine Vorräte.',
           'importStockAsInFile' =>
             'Was in deinen Vials übrig ist, kommt aus der Datei. Importierte Dosen werden nicht noch mal abgezogen.',
           'importEntryTimesUnused' =>
@@ -6459,11 +6467,11 @@ extension on TranslationsDe {
           'importFieldSkipReason' => 'Grund',
           'importFieldSkipReasonText' => 'Grund',
           'importLiquids' => 'Flüssigkeiten',
-          'importSectionInjectionLocations' => 'Stellen',
-          'allDoses' => 'Alle Dosen',
           _ => null,
         } ??
         switch (path) {
+          'importSectionInjectionLocations' => 'Stellen',
+          'allDoses' => 'Alle Dosen',
           'overviewTitle' => 'Alles in einem Diagramm',
           'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
           'overviewRows' => 'Zeilen wählen',
