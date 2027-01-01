@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/week_start.dart';
+import 'package:mona/ui/widgets/period_switcher.dart';
 
 /// @agent claude-opus-5-6
 class MonthSwitcher extends StatelessWidget {
@@ -22,31 +22,15 @@ class MonthSwitcher extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        IconButton(
-          key: const ValueKey('previousMonth'),
-          tooltip: t.previousMonth,
-          icon: const Icon(Symbols.chevron_left_rounded),
-          onPressed: hasPrevious ? () => onChanged(month.addMonths(-1)) : null,
-        ),
-        Expanded(
-          child: Text(
-            month.format(DateFormat.yMMMM(context.intlLanguageTag)),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-        ),
-        IconButton(
-          key: const ValueKey('nextMonth'),
-          tooltip: t.nextMonth,
-          icon: const Icon(Symbols.chevron_right_rounded),
-          onPressed: hasNext ? () => onChanged(month.addMonths(1)) : null,
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => PeriodSwitcher(
+        title: month.format(DateFormat.yMMMM(context.intlLanguageTag)),
+        previousKey: const ValueKey('previousMonth'),
+        previousTooltip: t.previousMonth,
+        onPrevious: hasPrevious ? () => onChanged(month.addMonths(-1)) : null,
+        nextKey: const ValueKey('nextMonth'),
+        nextTooltip: t.nextMonth,
+        onNext: hasNext ? () => onChanged(month.addMonths(1)) : null,
+      );
 }
 
 /// @agent claude-opus-5-6

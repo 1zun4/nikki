@@ -2744,6 +2744,37 @@ class TranslationsDe extends Translations
   @override
   String lessThan({required Object value}) => 'weniger als ${value}';
   @override
+  String get nightSky => 'Nachthimmel';
+  @override
+  String get nightSkyHint => 'Ein Stern für jeden Tag mit allen Einnahmen';
+  @override
+  String get nightSkyEmpty =>
+      'Hier erscheint ein Stern für jeden Tag, an dem du alles Fällige genommen hast.';
+  @override
+  String get nightSkyTap => 'Tippe auf einen Stern, um seinen Tag zu sehen';
+  @override
+  String get recap => 'Rückblick';
+  @override
+  String get recapHint => 'Drei Monate in Zahlen';
+  @override
+  String get recapEmpty => 'In diesen drei Monaten wurde nichts eingetragen.';
+  @override
+  String get recapRunning => 'Diese drei Monate laufen noch.';
+  @override
+  String get previousSeason => 'Vorige drei Monate';
+  @override
+  String get nextSeason => 'Nächste drei Monate';
+  @override
+  String get dosesTaken => 'Einnahmen';
+  @override
+  String get longestRun => 'Längste Serie';
+  @override
+  String get mostUsedSites => 'Meistgenutzte Stellen';
+  @override
+  String get showsNightSky => 'Nachthimmel und Rückblick';
+  @override
+  String get showsNightSkyHint => 'Beide stehen auf der Seite „Einnahmen“.';
+  @override
   String get progressPhotos => 'Verlaufsfotos';
   @override
   String get addProgressPhoto => 'Foto hinzufügen';
@@ -3535,6 +3566,20 @@ class TranslationsDe extends Translations
         count,
         one: 'Woche',
         other: 'Wochen',
+      );
+  @override
+  String runOfDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Einnahmetag',
+        other: '${count} Einnahmetage in Folge',
+      );
+  @override
+  String starsInMonth({required num count, required Object month}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${month}, ${count} Stern',
+        other: '${month}, ${count} Sterne',
       );
   @override
   String deleteProgressPhotosQuestion({required num count}) =>
@@ -5128,6 +5173,22 @@ extension on TranslationsDe {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} bis ${to}',
           'lessThan' => ({required Object value}) => 'weniger als ${value}',
+          'nightSky' => 'Nachthimmel',
+          'nightSkyHint' => 'Ein Stern für jeden Tag mit allen Einnahmen',
+          'nightSkyEmpty' =>
+            'Hier erscheint ein Stern für jeden Tag, an dem du alles Fällige genommen hast.',
+          'nightSkyTap' => 'Tippe auf einen Stern, um seinen Tag zu sehen',
+          'recap' => 'Rückblick',
+          'recapHint' => 'Drei Monate in Zahlen',
+          'recapEmpty' => 'In diesen drei Monaten wurde nichts eingetragen.',
+          'recapRunning' => 'Diese drei Monate laufen noch.',
+          'previousSeason' => 'Vorige drei Monate',
+          'nextSeason' => 'Nächste drei Monate',
+          'dosesTaken' => 'Einnahmen',
+          'longestRun' => 'Längste Serie',
+          'mostUsedSites' => 'Meistgenutzte Stellen',
+          'showsNightSky' => 'Nachthimmel und Rückblick',
+          'showsNightSkyHint' => 'Beide stehen auf der Seite „Einnahmen“.',
           'progressPhotos' => 'Verlaufsfotos',
           'addProgressPhoto' => 'Foto hinzufügen',
           'editProgressPhoto' => 'Foto ändern',
@@ -5690,6 +5751,18 @@ extension on TranslationsDe {
                 count,
                 one: 'Woche',
                 other: 'Wochen',
+              ),
+          'runOfDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Einnahmetag',
+                other: '${count} Einnahmetage in Folge',
+              ),
+          'starsInMonth' => ({required num count, required Object month}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${month}, ${count} Stern',
+                other: '${month}, ${count} Sterne',
               ),
           'deleteProgressPhotosQuestion' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
