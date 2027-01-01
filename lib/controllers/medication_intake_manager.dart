@@ -95,6 +95,7 @@ class MedicationIntakeManager {
     if (!takenDateTime.isUtc) {
       throw ArgumentError('takenDateTime must be in UTC');
     }
+    final openedOn = takenDateTime.toLocal().toDate;
     final timezone = await FlutterTimezone.getLocalTimezone();
     final tzName = timezone.identifier;
 
@@ -128,7 +129,7 @@ class MedicationIntakeManager {
         ...intake.consumableSupplyItemIds,
       };
       await recordUnexplainedStock(txn, touched);
-      await openVials(txn, touched, on: takenDateTime.toLocal().toDate);
+      await openVials(txn, touched, on: openedOn);
       await _medicationIntakeProvider.repository.insert(intake, txn: txn);
       await _writeParts(txn, intake, parts);
       await settleStock(txn, touched);
@@ -484,6 +485,7 @@ class MedicationIntakeManager {
       throw ArgumentError('takenDateTime must be in UTC');
     }
 
+    final openedOn = takenDateTime.toLocal().toDate;
     final edited = intake.copyWith(
       takenDateTime: takenDateTime,
       takenTimeZone: takenTimeZone,
@@ -528,8 +530,7 @@ class MedicationIntakeManager {
       };
       final strengths = await _keptStrengths(txn, intake, takenDateTime, parts);
       await recordUnexplainedStock(txn, {...before, ...after});
-      await openVials(txn, after.difference(before),
-          on: takenDateTime.toLocal().toDate);
+      await openVials(txn, after.difference(before), on: openedOn);
       await _medicationIntakeProvider.repository
           .update(edited, edited.id, txn: txn);
       await _writeParts(
