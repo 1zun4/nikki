@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:decimal/decimal.dart';
@@ -14,10 +15,12 @@ import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/personal_diary.dart';
+import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/services/import/peptide_tracker.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -100,6 +103,13 @@ void main() {
       (call) async => call.method == 'getLocalTimezone' ? 'Etc/UTC' : null,
     );
     SharedPreferences.setMockInitialValues({});
+    PackageInfo.setMockInitialValues(
+      appName: 'Nikki',
+      packageName: 'net.ccbluex.nikki',
+      version: '0.5.0',
+      buildNumber: '500',
+      buildSignature: '',
+    );
     db = await AppDatabase.getInstance().database;
     household = await Household.open(await PreferencesService.init());
     await household.settled();
@@ -300,6 +310,130 @@ void main() {
       expect(daysOf(id), [5, 7]);
       expect(changesIn(await prepare(_export(moreDoses: [_kimsDose(7)]))),
           isEmpty);
+    });
+  });
+
+  group('notes', () {
+    Map<String, Object?> noted(String note, {String? amount}) => _export(
+          kimsAmount: amount ?? '0.5',
+          morePlans: [
+            aPlan(compound: 'Retatrutide', person: 'Kim', notes: 'Plan $note'),
+          ],
+          moreStock: [
+            aStoredVial(
+                compound: 'Retatrutide',
+                person: 'Kim',
+                label: 'Noted vial',
+                notes: 'Vial $note'),
+            aPowder(
+                compound: 'Retatrutide',
+                person: 'Kim',
+                label: 'Noted powder',
+                notes: 'Powder $note'),
+          ],
+          liquids: [
+            aLiquid(brand: 'Noted water', person: 'Kim', notes: 'Water $note'),
+          ],
+        );
+
+    Map<String, String?> notes() {
+      final supplies = household.diaries
+          .firstWhere((it) => it.schedules.schedules
+              .any((schedule) => schedule.name == 'Retatrutide'))
+          .supplies;
+      final diary = household.diaries.firstWhere((it) => it.schedules.schedules
+          .any((schedule) => schedule.name == 'Retatrutide'));
+      return {
+        'schedule': diary.states
+            .regimenOf(diary.schedules.getScheduleById(idOf('Retatrutide'))!)
+            .state
+            .note,
+        for (final part in supplies.stock)
+          if (switch (part) {
+            StockedItem(:final item) => item.name,
+            StockedPowder(:final vial) => vial.name!,
+            StockedBottle(:final bottle) => bottle.brand!,
+          }
+              .startsWith('Noted'))
+            part.runtimeType.toString(): switch (part) {
+              StockedItem(:final item) =>
+                supplies.historyOf(item.id)!.vial?.note,
+              StockedPowder(:final vial) => vial.note,
+              StockedBottle(:final bottle) => bottle.note,
+            },
+      };
+    }
+
+    Map<String, String> all(String note) => {
+          'schedule': 'Plan $note',
+          'StockedItem': 'Vial $note',
+          'StockedPowder': 'Powder $note',
+          'StockedBottle': 'Water $note',
+        };
+
+    test('come with the file, once', () async {
+      await bring(noted('one'));
+      expect(notes(), all('one'));
+      expect(changesIn(await prepare(noted('one'))), isEmpty);
+    });
+
+    test('changed in the file are offered, mine stays', () async {
+      await bring(noted('one'));
+      final diary = diaryOf(kim());
+      final state = diary.states
+          .regimenOf(diary.schedules.getScheduleById(idOf('Retatrutide'))!)
+          .state;
+      await diary.states.setState(state.copyWith(note: () => 'Mine'));
+      await bring(noted('one'));
+      expect(notes()['schedule'], 'Mine');
+
+      final merge = await prepare(noted('two'));
+      expect(
+        merge.rows
+            .where((row) => row.state != MergeState.present)
+            .expand((row) => row.differences)
+            .toSet(),
+        {'note'},
+      );
+      await apply(merge);
+      expect(notes(), {...all('one'), 'schedule': 'Mine'});
+      await bring(noted('two'), tick: (_) => true);
+      expect(notes(), all('two'));
+    });
+
+    test('follow a schedule and its supplies', () async {
+      await bring(noted('one'));
+      final before = notes();
+      await household.handOver(
+          {idOf('Retatrutide')}, {(part('Noted vial') as StockedItem).item.id},
+          to: yourself);
+      expect(schedulesOf(yourself), contains('Retatrutide'));
+      expect(notes()['schedule'], before['schedule']);
+      expect(notes()['StockedItem'], before['StockedItem']);
+      expect(changesIn(await prepare(noted('one'))), isEmpty);
+
+      await household.delete(kim());
+      expect(
+        {
+          for (final table in ['nikki_vials', 'nikki_mixing_liquids'])
+            for (final row in await db.query(table)) row['note'],
+        }.nonNulls,
+        ['Vial one'],
+      );
+    });
+
+    test('come back from a backup', () async {
+      await bring(noted('one'));
+      final preferences = diaryOf(yourself).preferences;
+      final saved = await BackupService(preferences).backupJson();
+      final before = await db.dump();
+      await household.delete(kim());
+      await BackupService(preferences)
+          .restore(BackupService.restorable(utf8.encode(saved)));
+      await household.reload();
+      expect(await db.dump(), before);
+      expect(notes(), all('one'));
+      expect(changesIn(await prepare(noted('one'))), isEmpty);
     });
   });
 

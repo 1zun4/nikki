@@ -575,6 +575,7 @@ class DiaryRows {
               discardOn: _date(entry, 'discard_after'),
               expiresOn: _date(entry, 'printed_expiration'),
               stage: stage,
+              note: entry.text('notes'),
             ).toMap()
               ..remove('id'),
             'batchId': batch,
@@ -705,6 +706,7 @@ class DiaryRows {
         lot: entry.text('lot'),
         pharmacy: entry.text('pharmacy'),
         syringe: syringe,
+        note: entry.text('notes'),
       ).toMap()
         ..removeWhere((column, _) => const {
               'id',
@@ -1277,6 +1279,7 @@ class DiaryRows {
         endDate: current.endDate,
         reminderOnly: current.reminderOnly,
         draw: current.draw,
+        note: plan.entry.text('notes'),
       ).toMap()
         ..remove('id')
         ..remove('mealTiming')

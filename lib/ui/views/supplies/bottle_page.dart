@@ -45,6 +45,7 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
   late final _brand =
       TextEditingController(text: widget.bottle?.brand ?? widget.brand);
   late final _lot = TextEditingController(text: widget.bottle?.lot);
+  late final _note = TextEditingController(text: widget.bottle?.note);
   late Date? _openedOn = widget.bottle?.openedOn;
   late Date? _discardOn = widget.bottle?.discardOn;
   late Date? _expiresOn = widget.bottle?.expiresOn;
@@ -55,6 +56,7 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
     _volume.dispose();
     _brand.dispose();
     _lot.dispose();
+    _note.dispose();
     _together.dispose();
     super.dispose();
   }
@@ -84,6 +86,7 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
     final isSaved = await save((store) async {
       final brand = _brand.text.trim();
       final lot = _lot.text.trim();
+      final note = _note.text.trim();
       final before = (await store.bottles())
               .where((it) => it.id == widget.bottle?.id)
               .firstOrNull ??
@@ -99,6 +102,7 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
         'openedOn': _openedOn?.toString(),
         'discardOn': _discardOn?.toString(),
         'expiresOn': _expiresOn?.toString(),
+        'note': note.isEmpty ? null : note,
       });
       if (widget.bottle == null) {
         await store.addBottles(
@@ -214,6 +218,14 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
           label: t.expiresOn,
           onChanged: (date) => setState(() => _expiresOn = date),
           onCleared: () => setState(() => _expiresOn = null),
+        ),
+        FormTextField(
+          controller: _note,
+          label: t.notes,
+          fieldKey: const ValueKey('bottleNote'),
+          inputType: TextInputType.multiline,
+          multiline: true,
+          onChanged: _refresh,
         ),
         if (widget.bottle == null) ...[
           FormTextField(

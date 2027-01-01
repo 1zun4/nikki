@@ -304,6 +304,7 @@ Map<String, Object?> aPowder({
   String amount = '5',
   String unit = 'mg',
   String? brand,
+  String? notes,
   String added = _added,
 }) =>
     aStoredVial(
@@ -314,6 +315,7 @@ Map<String, Object?> aPowder({
       amount: amount,
       unit: unit,
       brand: brand,
+      notes: notes,
       liquid: null,
       left: null,
       mixed: null,
@@ -332,6 +334,7 @@ Map<String, Object?> aLiquid({
   String? opened,
   String? expires,
   String? discardAfter,
+  String? notes,
   String? batchAdded,
   String added = _added,
 }) =>
@@ -348,7 +351,7 @@ Map<String, Object?> aLiquid({
       'discard_after': discardAfter,
       'flagged': null,
       'warnings': const <Object?>[],
-      'notes': null,
+      'notes': notes,
       'batch_added': batchAdded,
       'added': added,
       'last_updated': added,

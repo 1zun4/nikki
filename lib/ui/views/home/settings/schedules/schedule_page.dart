@@ -116,6 +116,13 @@ class SchedulePage extends StatelessWidget {
                     leading: const Icon(Symbols.info_rounded),
                     title: status,
                   ),
+                if (regimen.state.note case final note?)
+                  TappableListTile(
+                    key: const ValueKey('scheduleNote'),
+                    leading: const Icon(Symbols.notes_rounded),
+                    title: note,
+                    subtitle: t.notes,
+                  ),
               ]),
               ..._steps(context, regimen),
               if (!isAsNeeded || adherence.total > 0)

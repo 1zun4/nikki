@@ -417,6 +417,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
           (t.brand, vial?.brand),
           (t.lotNumber, vial?.lot),
           (t.pharmacy, vial?.pharmacy),
+          (t.notes, vial?.note),
         ])
           if (value != null) TappableListTile(title: value, subtitle: label),
         TappableListTile(

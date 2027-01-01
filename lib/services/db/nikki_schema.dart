@@ -60,6 +60,11 @@ const Map<String, List<String>> nikkiSteps = {
         'REFERENCES nikki_photos(id) ON DELETE CASCADE',
     'ALTER TABLE nikki_files ADD COLUMN hash TEXT',
   ],
+  'notes': [
+    'ALTER TABLE nikki_schedule_states ADD COLUMN note TEXT',
+    'ALTER TABLE nikki_vials ADD COLUMN note TEXT',
+    'ALTER TABLE nikki_mixing_liquids ADD COLUMN note TEXT',
+  ],
 };
 
 const _createPeople = '''

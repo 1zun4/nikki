@@ -330,6 +330,33 @@ void main() {
     ]);
   });
 
+  test('notes come to a diary that is already full', () async {
+    final db = await emptyDatabase();
+    await applyNikkiSteps(db,
+        only: nikkiSteps.keys.toSet().difference({'notes'}));
+    final tables = [
+      'nikki_schedule_states',
+      'nikki_vials',
+      'nikki_mixing_liquids',
+    ];
+    for (final table in ['medication_schedules', 'supply_items', ...tables]) {
+      for (final line
+          in File('scripts/update_test/$table.sql').readAsLinesSync()) {
+        if (line.trim().isNotEmpty) await db.execute(line);
+      }
+    }
+    final before = {for (final table in tables) table: await db.query(table)};
+
+    await applyNikkiSteps(db);
+
+    for (final table in tables) {
+      expect(before[table], isNotEmpty);
+      expect(await db.query(table), [
+        for (final row in before[table]!) {...row, 'note': null},
+      ]);
+    }
+  });
+
   test('a deleted schedule takes its meal timing with it', () async {
     final db = await AppDatabase.getInstance().database;
     final schedule =
@@ -523,9 +550,17 @@ void main() {
   for (final (release, missing) in [
     (
       '0.4.0',
-      {'batches', 'files', 'symptoms', 'lab results', 'pens', 'photos'}
+      {
+        'batches',
+        'files',
+        'symptoms',
+        'lab results',
+        'pens',
+        'photos',
+        'notes',
+      }
     ),
-    ('0.5.0', {'batches', 'files', 'lab results', 'pens', 'photos'}),
+    ('0.5.0', {'batches', 'files', 'lab results', 'pens', 'photos', 'notes'}),
   ]) {
     test('a diary of $release can be shared by two people', () async {
       final db = await emptyDatabase();
@@ -645,6 +680,9 @@ void main() {
       'scripts/update_test/nikki_symptom_checks.sql',
       'scripts/update_test/nikki_symptoms.sql',
       'scripts/update_test/nikki_photos.sql',
+      'scripts/update_test/nikki_schedule_states.note.sql',
+      'scripts/update_test/nikki_vials.note.sql',
+      'scripts/update_test/nikki_mixing_liquids.note.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);

@@ -62,6 +62,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   bool _reminderOnly = false;
   int? _siteGroup;
   final _drawController = TextEditingController();
+  final _noteController = TextEditingController();
   late PreferencesService _preferencesService;
 
   String? get _nameError =>
@@ -220,6 +221,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
     final name = _nameController.text;
     final molecule = _molecule!;
     final draw = _drawController.text.trim();
+    final note = _noteController.text.trim();
     final Decimal dose = _reminderOnly
         ? Decimal.zero
         : _storedDose ??
@@ -241,6 +243,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           endDate: _endDate,
           reminderOnly: _reminderOnly,
           siteGroup: _administrationRoute!.usesPlacements ? _siteGroup : null,
+          note: note.isEmpty ? null : note,
           draw: _usesDraw && draw.isNotEmpty ? draw : null,
           dosingBasis: _dosingBasis,
           displayUnit:
@@ -267,6 +270,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
     _nameController.dispose();
     _doseController.dispose();
     _drawController.dispose();
+    _noteController.dispose();
     super.dispose();
   }
 
@@ -376,6 +380,14 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           endDate: _endDate,
           startDate: _startDate,
           onChanged: (date) => setState(() => _endDate = date),
+        ),
+        FormTextField(
+          controller: _noteController,
+          label: t.notes,
+          fieldKey: const ValueKey('newScheduleNote'),
+          onChanged: _refresh,
+          inputType: TextInputType.multiline,
+          multiline: true,
         ),
       ],
     );
