@@ -80,6 +80,31 @@
       ]
     },
     {
+      "id": "mk_677_older_adults",
+      "compounds": [
+        "mk-677"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In healthy people from 60 to 81 years, the body mass without fat rose by 1.1 kg in 1 year with 25 mg of MK-677 a day and fell by 0.5 kg with placebo. Strength and function did not change with it.",
+        "de": "Bei gesunden Menschen von 60 bis 81 Jahren stieg die Körpermasse ohne Fett in 1 Jahr mit 25 mg MK-677 am Tag um 1,1 kg und sank mit Placebo um 0,5 kg. Kraft und Beweglichkeit änderten sich dadurch nicht."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "65 healthy adults from 60 to 81 years",
+            "de": "65 gesunde Erwachsene von 60 bis 81 Jahren"
+          },
+          "pmid": "18981485",
+          "doi": "10.7326/0003-4819-149-9-200811040-00003",
+          "quote": "65 healthy adults (men, women receiving hormone replacement therapy, and women not receiving hormone replacement therapy) ranging from 60 to 81 years of age. […] Oral administration of MK-677, 25 mg, or placebo once daily. […] Fat-free mass and abdominal visceral fat were the primary end points after 1 year of treatment. […] Mean fat-free mass decreased in the placebo group but increased in the MK-677 group (change, -0.5 kg [95% CI, -1.1 to 0.2 kg] vs. 1.1 kg [CI, 0.7 to 1.5 kg], respectively; P < 0.001) […] Increased fat-free mass did not result in changes in strength or function.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "mk_677_hip_fracture",
       "compounds": [
         "mk-677"
@@ -167,6 +192,31 @@
           "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
           "quote": "Tuesday, December 15, 2026 […] FDA is proposing to amend its regulations […] Ibutamoren mesylate (also known as MK-677, MK-0677, MK0677, and LUM-201) was evaluated […] Other adverse events reported in clinical trials include musculoskeletal pain, increase in appetite, and hyperprolactinemia.",
           "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mk_677_older_adults_blood_sugar",
+      "compounds": [
+        "mk-677"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In healthy people from 60 to 81 years, 25 mg of MK-677 a day raised the fasting blood sugar by 0.3 mmol/L (5 mg/dL) on average in 1 year. Body weight rose by 2.7 kg, with placebo by 0.8 kg.",
+        "de": "Bei gesunden Menschen von 60 bis 81 Jahren stieg der Nüchternblutzucker mit 25 mg MK-677 am Tag in 1 Jahr im Schnitt um 0,3 mmol/L (5 mg/dL). Das Körpergewicht stieg um 2,7 kg, mit Placebo um 0,8 kg."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "65 healthy adults from 60 to 81 years",
+            "de": "65 gesunde Erwachsene von 60 bis 81 Jahren"
+          },
+          "pmid": "18981485",
+          "doi": "10.7326/0003-4819-149-9-200811040-00003",
+          "quote": "65 healthy adults (men, women receiving hormone replacement therapy, and women not receiving hormone replacement therapy) ranging from 60 to 81 years of age. […] Oral administration of MK-677, 25 mg, or placebo once daily. […] Fat-free mass and abdominal visceral fat were the primary end points after 1 year of treatment. […] Body weight increased 0.8 kg (CI, -0.3 to 1.8 kg) in the placebo group and 2.7 kg (CI, 2.0 to 3.5 kg) in the MK-677 group (P = 0.003). Fasting blood glucose level increased an average of 0.3 mmol/L (5 mg/dL) in the MK-677 group (P = 0.015), and insulin sensitivity decreased.",
+          "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
       ]
