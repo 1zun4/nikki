@@ -9,12 +9,15 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/body/chart.dart';
+import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
 enum SingleBodyMetric {
@@ -279,6 +282,8 @@ class _MilestonesCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final fullDate = DateFormat.yMMMd(locale);
+    final bmiClasses =
+        context.watch<FactProvider>().factById('bmi_who_classes');
 
     return M3ESegmentedColumn(
       padding: EdgeInsets.zero,
@@ -289,7 +294,7 @@ class _MilestonesCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
           child: Text(t.bodyMilestones, style: theme.textTheme.titleMedium),
         ),
-        for (final m in milestones)
+        for (final m in milestones) ...[
           TappableListTile(
             leading: Icon(
               m.reached
@@ -314,6 +319,9 @@ class _MilestonesCard extends StatelessWidget {
                     style: theme.textTheme.titleSmall,
                   ),
           ),
+          if (m.kind == MilestoneKind.bmi25 && bmiClasses != null)
+            FactTile(bmiClasses),
+        ],
       ],
     );
   }

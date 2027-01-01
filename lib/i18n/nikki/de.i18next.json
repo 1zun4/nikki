@@ -736,7 +736,6 @@
   "perDay": "{{value}} am Tag",
   "energyEstimate": "Schätzung aus Essen, Gewicht und Körperfett",
   "energyMeaning": "Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.",
-  "energySpread": "Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.",
   "energyMissing": "Für eine Schätzung fehlt noch",
   "energyNeedsFood": "Essen an {{needed}} von {{days}} Tagen, bisher an {{have}}",
   "energyNeedsWeighIns": "Wiegungen an {{needed}} Tagen, die erste und letzte {{span}} Tage auseinander. Bisher an {{have}}, {{apart}} Tage auseinander",
@@ -956,7 +955,6 @@
   "curveNow": "Jetzt",
   "curveBand": "Das Band liegt zwischen der kürzeren und der längeren Halbwertszeit.",
   "curveNoonDoses": "Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.",
-  "curveLeavesOut": "Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.",
   "curveGone": "Von diesem Stoff gibt es keine Dosen mehr.",
   "halfLifeMissing_one": "{{count}} Stoff ohne Halbwertszeit",
   "halfLifeMissing_other": "{{count}} Stoffe ohne Halbwertszeit",
@@ -1552,5 +1550,7 @@
   "halfLifeHighestToLowest": "Höchster zu niedrigstem Stand",
   "halfLifeRatio": "{{number}} zu 1",
   "halfLifeRatioAbove": "über {{number}} zu 1",
-  "medicationTestosteroneUndecylate": "Testosteronundecanoat"
+  "medicationTestosteroneUndecylate": "Testosteronundecanoat",
+  "energyCountedFrom": "Gerechnet mit Wiegungen an {{days}} Tagen.",
+  "curveOnlyArithmetic": "Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert."
 }

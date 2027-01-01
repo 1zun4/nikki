@@ -3133,10 +3133,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get energyMeaning =>
       'Calculated from your entries, not measured. It says nothing about how much you should eat.';
 
-  /// en: 'With few weigh-ins the estimate can be off by a good deal.'
-  String get energySpread =>
-      'With few weigh-ins the estimate can be off by a good deal.';
-
   /// en: 'Still needed for an estimate'
   String get energyMissing => 'Still needed for an estimate';
 
@@ -3893,10 +3889,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Planned doses without a time count from noon.'
   String get curveNoonDoses => 'Planned doses without a time count from noon.';
-
-  /// en: 'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.'
-  String get curveLeavesOut =>
-      'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.';
 
   /// en: 'There are no doses of this compound anymore.'
   String get curveGone => 'There are no doses of this compound anymore.';
@@ -5539,6 +5531,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'over {number} to 1'
   String halfLifeRatioAbove({required Object number}) => 'over ${number} to 1';
+
+  /// en: 'Counted from weigh-ins on {days} days.'
+  String energyCountedFrom({required Object days}) =>
+      'Counted from weigh-ins on ${days} days.';
+
+  /// en: 'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.'
+  String get curveOnlyArithmetic =>
+      'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -7341,8 +7341,6 @@ extension on Translations {
           'energyEstimate' => 'Estimate from food, weight and body fat',
           'energyMeaning' =>
             'Calculated from your entries, not measured. It says nothing about how much you should eat.',
-          'energySpread' =>
-            'With few weigh-ins the estimate can be off by a good deal.',
           'energyMissing' => 'Still needed for an estimate',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -7431,11 +7429,11 @@ extension on Translations {
           'healthBloodPressureDescription' =>
             'Both values, the average of each day',
           'healthStepsDescription' => 'The sum of each day',
+          'healthActiveEnergyDescription' =>
+            'What Health Connect counts as burned by moving',
           _ => null,
         } ??
         switch (path) {
-          'healthActiveEnergyDescription' =>
-            'What Health Connect counts as burned by moving',
           'healthWeightDescription' => 'The average of each day',
           'healthFoodDescription' =>
             'Energy, carbs, protein and fat of each day, not the single meals',
@@ -7673,8 +7671,6 @@ extension on Translations {
           'curveBand' =>
             'The band lies between the shorter and the longer half-life.',
           'curveNoonDoses' => 'Planned doses without a time count from noon.',
-          'curveLeavesOut' =>
-            'Pure arithmetic: a dose counts in full from the moment it is taken, also what never gets into the blood. Every half-life, half of the rest is gone. Left out: how a dose is absorbed, liver and kidneys, food, and differences from person to person. It is not a blood level.',
           'curveGone' => 'There are no doses of this compound anymore.',
           'halfLifeMissingTitle' => 'Without a half-life',
           'halfLifeMissingHow' =>
@@ -8070,11 +8066,11 @@ extension on Translations {
           'importFieldWeekFrom' => 'first day',
           'importFieldWeekTo' => 'last day',
           'importFieldGoal' => 'goal',
+          'importFieldExperienceLevel' => 'experience',
+          'importFieldSourcing' => 'where you buy',
           _ => null,
         } ??
         switch (path) {
-          'importFieldExperienceLevel' => 'experience',
-          'importFieldSourcing' => 'where you buy',
           'importFieldMonthlySpend' => 'monthly spending',
           'importFieldAgeRange' => 'age',
           'importFieldWearableType' => 'wearable',
@@ -8289,6 +8285,10 @@ extension on Translations {
           'halfLifeRatio' => ({required Object number}) => '${number} to 1',
           'halfLifeRatioAbove' => ({required Object number}) =>
               'over ${number} to 1',
+          'energyCountedFrom' => ({required Object days}) =>
+              'Counted from weigh-ins on ${days} days.',
+          'curveOnlyArithmetic' =>
+            'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

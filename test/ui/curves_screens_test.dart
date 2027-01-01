@@ -468,8 +468,7 @@ void main() {
         ester: null,
       ))));
       await flush(tester);
-      expect(find.textContaining('also what never gets into the blood'),
-          findsOneWidget);
+      expect(find.textContaining('a dose counts in full'), findsOneWidget);
       expect(find.textContaining('Patches are not counted'), findsOneWidget);
 
       await tapKey(tester, 'curveSource');

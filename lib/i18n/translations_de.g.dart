@@ -2147,9 +2147,6 @@ class TranslationsDe extends Translations
   String get energyMeaning =>
       'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.';
   @override
-  String get energySpread =>
-      'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.';
-  @override
   String get energyMissing => 'Für eine Schätzung fehlt noch';
   @override
   String energyNeedsFood(
@@ -2690,9 +2687,6 @@ class TranslationsDe extends Translations
       'Das Band liegt zwischen der kürzeren und der längeren Halbwertszeit.';
   @override
   String get curveNoonDoses => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.';
-  @override
-  String get curveLeavesOut =>
-      'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.';
   @override
   String get curveGone => 'Von diesem Stoff gibt es keine Dosen mehr.';
   @override
@@ -3870,6 +3864,12 @@ class TranslationsDe extends Translations
   String halfLifeRatio({required Object number}) => '${number} zu 1';
   @override
   String halfLifeRatioAbove({required Object number}) => 'über ${number} zu 1';
+  @override
+  String energyCountedFrom({required Object days}) =>
+      'Gerechnet mit Wiegungen an ${days} Tagen.';
+  @override
+  String get curveOnlyArithmetic =>
+      'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -5608,8 +5608,6 @@ extension on TranslationsDe {
           'energyEstimate' => 'Schätzung aus Essen, Gewicht und Körperfett',
           'energyMeaning' =>
             'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.',
-          'energySpread' =>
-            'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.',
           'energyMissing' => 'Für eine Schätzung fehlt noch',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -5730,11 +5728,11 @@ extension on TranslationsDe {
           'valueFromMeals' =>
             'Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.',
           'deleteDayValues' => 'Diese Werte löschen?',
+          'deleteDayValuesHint' =>
+            'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.',
           _ => null,
         } ??
         switch (path) {
-          'deleteDayValuesHint' =>
-            'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.',
           'typedByHand' => 'von dir eingetragen',
           'importedValue' => 'importiert',
           'addSymptom' => 'Symptom hinzufügen',
@@ -5945,8 +5943,6 @@ extension on TranslationsDe {
           'curveBand' =>
             'Das Band liegt zwischen der kürzeren und der längeren Halbwertszeit.',
           'curveNoonDoses' => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.',
-          'curveLeavesOut' =>
-            'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.',
           'curveGone' => 'Von diesem Stoff gibt es keine Dosen mehr.',
           'halfLifeMissingTitle' => 'Ohne Halbwertszeit',
           'halfLifeMissingHow' =>
@@ -6367,11 +6363,11 @@ extension on TranslationsDe {
           'importSectionInjectionLocations' => 'Stellen',
           'allDoses' => 'Alle Dosen',
           'overviewTitle' => 'Alles in einem Diagramm',
+          'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
+          'overviewRows' => 'Zeilen wählen',
           _ => null,
         } ??
         switch (path) {
-          'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
-          'overviewRows' => 'Zeilen wählen',
           'overviewShown' => 'Angezeigt',
           'overviewOrderHint' =>
             'Halte eine Zeile gedrückt und zieh sie an ihren Platz.',
@@ -6593,6 +6589,10 @@ extension on TranslationsDe {
           'halfLifeRatio' => ({required Object number}) => '${number} zu 1',
           'halfLifeRatioAbove' => ({required Object number}) =>
               'über ${number} zu 1',
+          'energyCountedFrom' => ({required Object days}) =>
+              'Gerechnet mit Wiegungen an ${days} Tagen.',
+          'curveOnlyArithmetic' =>
+            'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

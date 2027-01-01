@@ -162,7 +162,7 @@ class EnergyPage extends StatelessWidget {
                       if (period.balance != null) ...[
                         t.energyEstimate,
                         t.energyMeaning,
-                        t.energySpread,
+                        t.energyCountedFrom(days: period.weighInDays),
                         t.energyUnlogged,
                       ],
                     ].join('\n'),

@@ -80,7 +80,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                 for (final fact in _otherFactsOf(curve)) FactTile(fact),
                 Padding(
                   padding: const EdgeInsets.all(contentInset),
-                  child: Text(t.curveLeavesOut),
+                  child: Text(t.curveOnlyArithmetic),
                 ),
               ],
             ),
@@ -139,7 +139,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                       [
                         if (halfLife?.isRange ?? false) t.curveBand,
                         if (curve.planned.isNotEmpty) t.curveNoonDoses,
-                        t.curveLeavesOut,
+                        t.curveOnlyArithmetic,
                         t.curvePatches,
                       ].join('\n\n'),
                     ),

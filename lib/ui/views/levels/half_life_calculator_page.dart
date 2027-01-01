@@ -76,7 +76,7 @@ class _HalfLifeCalculatorPageState extends State<HalfLifeCalculatorPage> {
                       percent:
                           localizedPercent(RepeatedDose.shareOfLevelReached),
                     ),
-                    t.curveLeavesOut,
+                    t.curveOnlyArithmetic,
                     t.calculatorArithmetic,
                   ].join('\n\n')),
                 ),

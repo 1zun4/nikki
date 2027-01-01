@@ -386,6 +386,8 @@ void main() {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60);
     await show(tester, const EnergyPage());
+    expect(find.textContaining('Counted from weigh-ins on 28 days.'),
+        findsOneWidget);
     for (final (id, count) in [
       ('expenditure', 2),
       ('intake', 0),
