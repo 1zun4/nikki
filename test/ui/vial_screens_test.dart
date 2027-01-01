@@ -1281,6 +1281,15 @@ void main() {
     });
   });
 
+  testWidgets('the form of a vial leaves its files to the page of the vial',
+      (tester) async {
+    await run(tester, () => addVial(aVial()), () async {
+      await show(tester, EditItemPage(item: supplies.medicationItems.single));
+      expect(find.byType(EditItemPage), findsOneWidget);
+      expect(find.byType(FilesCard, skipOffstage: false), findsNothing);
+    });
+  });
+
   testWidgets('a file is attached once, opened and deleted', (tester) async {
     await run(tester, () => addVial(aVial()), () async {
       final id = supplies.medicationItems.single.id;

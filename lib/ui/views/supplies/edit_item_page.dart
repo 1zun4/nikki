@@ -609,14 +609,15 @@ class _EditItemPageState extends State<EditItemPage> {
               ),
             ],
           ),
-        if (!_isVial)
+        if (!_isVial) ...[
           if (context.watchOrNull<SupplyItemProvider>()?.partOf(
                     FileHolder.supplyItem,
                     widget.item.id,
                   )
               case final part?)
             KeptForTile(part),
-        FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
+          FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
+        ],
       ],
     );
   }
