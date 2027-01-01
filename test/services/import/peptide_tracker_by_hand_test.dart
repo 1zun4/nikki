@@ -446,6 +446,71 @@ void main() {
         expect(news(await bring(file)), isEmpty);
       });
     }
+
+    for (final end in [16, 18, 20, 28]) {
+      test('that starts later and ends on Feb $end says which night is off',
+          () async {
+        final file = _file({
+          'treatment_plans': [
+            _entry(_plan, {
+              'dosing_schedules': [
+                {
+                  'dosing_pattern': 'Days',
+                  'weekdays': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                  'dose_times': ['1:00 AM', '8:00 PM'],
+                  'starts': 'Feb 16, 2026',
+                  'ends': 'Feb $end, 2026',
+                  'dose': {'amount': '300', 'unit': 'mcg'},
+                },
+              ],
+            }),
+          ],
+        }, exportedAt: 'Feb 12, 2026 9:00 AM CET');
+        final notices = (await read(file)).notices.join('\n');
+        await bring(file);
+        final plan = await regimen();
+        DateTime at(int day, int hour) =>
+            feb(day).toDateTimeAt(TimeOfDay(hour: hour, minute: 0));
+        final due = {
+          for (final (date, dose)
+              in plan.dosesBetween(feb(1), Date(year: 2026, month: 4, day: 1)))
+            date.toDateTimeAt(dose.time!),
+        };
+        final expected = {
+          for (var day = 16; day <= end; day++) ...[at(day - 1, 1), at(day, 20)]
+        };
+        final missing = expected.difference(due);
+        final tooMany = due.difference(expected);
+        expect({at(15, 1)}.containsAll(missing), isTrue, reason: '$missing');
+        expect({at(end, 1)}.containsAll(tooMany), isTrue, reason: '$tooMany');
+        expect(notices.contains('night to Feb 16, 2026 gets no reminder'),
+            missing.isNotEmpty);
+        expect(notices.contains('one reminder too many'), tooMany.isNotEmpty);
+        expect(news(await bring(file)), isEmpty);
+      });
+    }
+
+    test('deleted in Nikki stays deleted, its new doses come', () async {
+      Uint8List file({bool isNewer = false}) => _file({
+            'treatment_plans': [_entry(_plan)],
+            'dose_history': [
+              _entry(_dose),
+              if (isNewer)
+                _entry(_dose, {
+                  'taken': 'Feb 3, 2026 10:05 PM CET',
+                  'added': 'Feb 3, 2026 10:06 PM CET',
+                }),
+            ],
+          }, exportedAt: 'Feb ${isNewer ? 4 : 3}, 2026 9:00 AM CET');
+      await bring(file());
+      final lists = await db.providers(preferences);
+      await lists.schedules
+          .deleteSchedule((await db.schedules()).values.single);
+      await bring(file(isNewer: true));
+      expect(await db.schedules(), isEmpty);
+      expect(await intakes(), hasLength(2));
+      expect((await intakes()).map((it) => it.scheduleId), everyElement(null));
+    });
   });
 
   group('the vial of a dose', () {
