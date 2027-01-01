@@ -16,13 +16,16 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/lab_result.dart';
+import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/time_window.dart';
 import 'package:mona/data/model/units.dart';
@@ -505,6 +508,39 @@ void main() {
           [(first: start, last: today)]);
     });
 
+    testDiary('joins two schedules and keeps the doses of a deleted one',
+        (tester) async {
+      await tester.runAsync(() async {
+        for (final (id, from, to) in const [(1, 40, 25), (2, 30, 12)]) {
+          final schedule = aMedicationSchedule(
+            id: id,
+            scheduling: anIntervalStrategy(),
+            startDate: ago(from),
+          );
+          await db.insert('medication_schedules', schedule.toMap());
+          await db.insert('nikki_schedule_states',
+              ScheduleState(scheduleId: id, endDate: ago(to)).toMap());
+        }
+        for (final (id, days) in const [(21, 70), (22, 63), (23, 62)]) {
+          await db.insert(
+            'medication_intakes',
+            anInjection(
+              id: id,
+              takenDateTime: ago(days).toDateTime().toUtc(),
+            ).toMap(),
+          );
+        }
+        await load();
+      });
+      final doses = keyed<MarkTrack>(await tracksOf(tester), 'doses:estradiol');
+      expect(doses.running, [
+        (first: ago(70), last: ago(70)),
+        (first: ago(63), last: ago(62)),
+        (first: ago(40), last: ago(12)),
+      ]);
+      expect(doses.marks[ago(70)], {markOfDose(DoseState.taken)});
+    });
+
     testDiary('is chosen in a sheet, named and kept', (tester) async {
       await fill(tester);
       await show(tester, const OverviewPage());
@@ -919,7 +955,8 @@ void main() {
       expect(estradiol.spots.first.y, closeTo(300 / 3.671, 0.1));
       expect(
         estradiol.dotData.getDotPainter(estradiol.spots.first, 0, estradiol, 0),
-        isA<LabBoundPainter>(),
+        isA<LabBoundPainter>()
+            .having((it) => it.bound, 'bound', LabBound.below),
       );
     });
 
@@ -1000,9 +1037,52 @@ void main() {
       final share = math.pow(0.5, (later.x - points[peak].x) / 2);
       expect(later.y, closeTo(points[peak].y * share, 0.01));
       expect(points.last.x, wallClockX(now));
+      expect(points.first.y, 4);
       expect(curve.valueOn(today), isNotNull);
       expect(curve.valueOn(today.add(const Duration(days: 1))), isNull);
       expect(curve.valueOn(ago(121)), isNull);
+    });
+
+    testDiary('of food leave out today and days that are not complete',
+        (tester) async {
+      await fill(tester);
+      await tester.runAsync(() async {
+        await db.insert(
+          'nikki_meals',
+          Meal(
+            day: '2026-12-09',
+            time: DateTime(2026, 12, 9, 18),
+            daytime: 'dinner',
+            name: 'Bread',
+            food: 'Bread',
+            amount: 1,
+            unit: 'portion',
+            nutrients: const {'energy_kcal': 200.0},
+            source: 'yazio',
+            key: 'bread',
+          ).toMap(),
+        );
+        await load();
+      });
+      final tracks = await tracksOf(tester);
+      expect(keyed(tracks, 'energy').days.last, ago(1));
+      expect(keyed(tracks, 'energy').days, contains(ago(3)));
+      expect(keyed(tracks, 'systolic').days.last, today);
+      final fiber = tracks.firstWhere((track) => track.name == t.fiber).days;
+      expect(fiber, isNot(contains(ago(3))));
+      expect(fiber, contains(ago(4)));
+    });
+
+    testDiary('start at zero only where an amount is drawn', (tester) async {
+      await fill(tester);
+      await show(tester, const OverviewPage(), size: const Size(412, 4000));
+      double lowest(String key) => tester
+          .widget<LineChart>(
+              find.descendant(of: plot(key), matching: find.byType(LineChart)))
+          .data
+          .minY;
+      expect(lowest('estradiol'), 0);
+      expect(lowest('weight'), greaterThan(60));
     });
 
     testDiary('of two units are two rows, a bound is a mark of its own',

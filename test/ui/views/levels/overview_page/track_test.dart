@@ -53,6 +53,15 @@ void main() {
       }
     });
 
+    test('of neighbouring days stand in the middle of their stretch', () {
+      final track = _marks({
+        for (var i = 0; i < 6; i++) i: {DoseState.taken},
+      });
+      expect(start % 2, 0);
+      expect([for (final group in track.marksPer(2)) group.x],
+          [start + 1, start + 3, start + 5]);
+    });
+
     test('never stand closer than they are wide', () {
       final sets = [
         {for (var i = 0; i < 400; i++) i},
