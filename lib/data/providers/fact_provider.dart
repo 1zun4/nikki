@@ -127,6 +127,7 @@ bool hasMoreFactsForCompounds({
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 List<Fact> factsForBloodTest({
   required Iterable<Fact> allFacts,
   required DateTime testLocalDateTime,
@@ -134,37 +135,41 @@ List<Fact> factsForBloodTest({
   Iterable<MedicationIntake> intakes = const [],
   required Compound? Function(Molecule) compoundFor,
   Regimen Function(MedicationSchedule) regimenOf = Regimen.new,
+  Set<String> markers = const {},
 }) {
-  final windowStart = testLocalDateTime.subtract(const Duration(days: 7));
-  final hasBiotinIntake = intakes.any((intake) {
-    if (!intake.isTaken) return false;
-    final takenAt = intake.takenLocalDateTime;
-    if (takenAt == null) return false;
-    if (takenAt.isAfter(testLocalDateTime) || takenAt.isBefore(windowStart)) {
-      return false;
-    }
-    return scheduleCompoundsOf(intake.molecule, compoundFor).contains('biotin');
-  });
+  bool isTaken(String compound, {required int withinDays}) {
+    final windowStart = testLocalDateTime.subtract(Duration(days: withinDays));
+    bool holds(Molecule molecule) =>
+        scheduleCompoundsOf(molecule, compoundFor).contains(compound);
 
-  final hasBiotinSchedule = !hasBiotinIntake &&
-      schedules.any((schedule) {
-        if (!scheduleCompoundsOf(schedule.molecule, compoundFor)
-            .contains('biotin')) {
-          return false;
-        }
-        return _hasDueTimeInWindow(
-          regimenOf(schedule),
-          windowStart: windowStart,
-          windowEnd: testLocalDateTime,
-          intakes: intakes,
-        );
-      });
+    return intakes.any((intake) {
+          if (!intake.isTaken) return false;
+          final takenAt = intake.takenLocalDateTime;
+          if (takenAt == null) return false;
+          if (takenAt.isAfter(testLocalDateTime) ||
+              takenAt.isBefore(windowStart)) {
+            return false;
+          }
+          return holds(intake.molecule);
+        }) ||
+        schedules.any((schedule) =>
+            holds(schedule.molecule) &&
+            _hasDueTimeInWindow(
+              regimenOf(schedule),
+              windowStart: windowStart,
+              windowEnd: testLocalDateTime,
+              intakes: intakes,
+            ));
+  }
 
-  if (!hasBiotinIntake && !hasBiotinSchedule) return const [];
+  final hasBiotin = isTaken('biotin', withinDays: 7);
   return [
     for (final fact in allFacts)
-      if (fact.aspect == FactAspect.labs && fact.compounds.contains('biotin'))
-        fact,
+      if (fact.aspect == FactAspect.labs)
+        if (hasBiotin && fact.compounds.contains('biotin') ||
+            fact.markers.any(markers.contains) &&
+                fact.compounds.any((it) => isTaken(it, withinDays: 30)))
+          fact,
   ];
 }
 

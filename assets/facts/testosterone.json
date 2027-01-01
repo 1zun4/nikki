@@ -107,6 +107,681 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "testosterone_injection_dose",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For men with too little testosterone, US labels name 50 to 400 mg of testosterone cypionate or enanthate every 2 to 4 weeks, injected into a muscle.",
+        "de": "Für Männer mit Testosteronmangel nennen US-Fachinformationen 50 bis 400 mg Testosteroncypionat oder -enantat alle 2 bis 4 Wochen, in einen Muskel gespritzt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Depo-Testosterone (USA)",
+          "setId": "cfbb53d4-b868-4a28-8436-f9112eb01c39",
+          "quote": "DEPO-Testosterone Injection is for intramuscular use only. […] For replacement in the hypogonadal male, 50 - 400 mg should be administered every two to four weeks.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Testosterone enanthate injection (USA)",
+          "setId": "82a98132-9d5f-40a5-8c4f-f52f2a5de60e",
+          "quote": "inject the preparation deeply into the gluteal muscle […] As replacement therapy, i.e., for eunuchism, the suggested dosage is 50 to 400 mg every 2 to 4 weeks.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_capsule_food",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Testosterone capsules and food",
+        "de": "Testosteronkapseln und Essen"
+      },
+      "text": {
+        "en": "Testosterone undecanoate capsules (Jatenzo) are taken with food. With a breakfast of 15 g of fat, 25% less testosterone reached the blood than with 30 g.",
+        "de": "Kapseln mit Testosteronundecanoat (Jatenzo) werden mit Essen genommen. Mit einem Frühstück mit 15 g Fett gelangten 25 % weniger Testosteron ins Blut als mit 30 g."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Jatenzo (USA)",
+          "setId": "ed7b5d41-7475-4c10-99b9-b62b3434ae60",
+          "quote": "JATENZO was taken orally at a starting dose of 237 mg twice per day with meals […] The 15 g fat breakfast had a 25% decrease in testosterone exposure compared to the 30 g fat breakfast.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Jatenzo (USA)",
+          "setId": "ed7b5d41-7475-4c10-99b9-b62b3434ae60",
+          "quote": "Take JATENZO with food.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_skin_transfer",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "gel",
+        "transdermalSpray",
+        "transdermalDrops"
+      ],
+      "label": {
+        "en": "Testosterone on the skin and others",
+        "de": "Testosteron auf der Haut und andere"
+      },
+      "text": {
+        "en": "The US label of a testosterone solution for the skin warns in a box: children who touched treated skin developed signs of male puberty. The spot is covered with clothes once dry, and washed before anyone else touches it.",
+        "de": "Die US-Fachinformation einer Testosteronlösung für die Haut warnt im Kasten: Kinder, die behandelte Haut berührten, bekamen Zeichen einer männlichen Pubertät. Die Stelle wird nach dem Trocknen mit Kleidung bedeckt und gewaschen, bevor jemand anderes sie berührt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Testosterone topical solution (USA)",
+          "setId": "ca5d4865-356b-45e7-b603-fe299e450abc",
+          "quote": "Virilization has been reported in children who were secondarily exposed to topical testosterone products […] Children should avoid contact with unwashed or unclothed application sites in men using Testosterone Topical Solution",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Testosterone topical solution (USA)",
+          "setId": "ca5d4865-356b-45e7-b603-fe299e450abc",
+          "quote": "cover the application site with clothing after the solution has dried. Wash the application site thoroughly with soap and water prior to any situation where skin-to-skin contact of the application with another person is anticipated.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_contraindications",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "US labels of testosterone injections rule them out for men with breast cancer or known or suspected prostate cancer, in pregnancy, with an allergy to them, and one of them also with serious disease of the heart, liver or kidneys.",
+        "de": "US-Fachinformationen von Testosteronspritzen schließen sie aus für Männer mit Brustkrebs oder bekanntem oder vermutetem Prostatakrebs, in der Schwangerschaft, bei Allergie dagegen, eine davon auch bei schwerer Krankheit von Herz, Leber oder Nieren."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Depo-Testosterone (USA)",
+          "setId": "cfbb53d4-b868-4a28-8436-f9112eb01c39",
+          "quote": "1. Known hypersensitivity to the drug 2. Males with carcinoma of the breast 3. Males with known or suspected carcinoma of the prostate gland 4. Women who are pregnant (see PRECAUTIONS, Pregnancy ) 5. Patients with serious cardiac, hepatic or renal disease",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Testosterone enanthate injection (USA)",
+          "setId": "82a98132-9d5f-40a5-8c4f-f52f2a5de60e",
+          "quote": "Androgens are contraindicated in men with carcinomas of the breast or with known or suspected carcinomas of the prostate and in women who are or may become pregnant. […] also contraindicated in patients with a history of hypersensitivity to any of its components.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_pregnancy",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In pregnancy, testosterone can make the genitals of a female fetus develop in a male direction, most likely in the first trimester, says a US label.",
+        "de": "In der Schwangerschaft kann Testosteron die Genitalien eines weiblichen Fötus vermännlichen, am ehesten im ersten Drittel, so eine US-Fachinformation."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Testosterone enanthate injection (USA)",
+          "setId": "82a98132-9d5f-40a5-8c4f-f52f2a5de60e",
+          "quote": "When administered to pregnant women, androgens cause virilization of the external genitalia of the female fetus. […] is most likely to occur in the female fetus when the drugs are given in the first trimester.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_hematocrit_label",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A US label warns that testosterone can raise the share of red blood cells in the blood (hematocrit), which may raise the risk of blood clots. It has the value checked before the start, after 3 to 6 months and then once a year.",
+        "de": "Eine US-Fachinformation warnt, dass Testosteron den Anteil roter Blutkörperchen im Blut (Hämatokrit) erhöhen kann, was das Risiko für Blutgerinnsel erhöhen kann. Sie lässt den Wert vor dem Beginn, nach 3 bis 6 Monaten und dann jährlich prüfen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Testosterone topical solution (USA)",
+          "setId": "ca5d4865-356b-45e7-b603-fe299e450abc",
+          "quote": "Increases in hematocrit, reflective of increases in red blood cell mass, may require lowering or discontinuation of testosterone. Check hematocrit prior to initiating testosterone treatment. It would be appropriate to re-evaluate the hematocrit 3 to 6 months after starting testosterone treatment, and then annually. If hematocrit becomes elevated, stop therapy until hematocrit decreases to an acceptable level. An increase in red blood cell mass may increase the risk of thromboembolic events.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_trans_men_two_years",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Trans men got 1,000 mg of testosterone undecanoate into a muscle every 12 weeks. Over 24 months, bleeding stopped, lean mass, hematocrit, triglycerides and the upper blood pressure value rose, HDL cholesterol fell, and bone density did not change.",
+        "de": "Trans Männer bekamen 1.000 mg Testosteronundecanoat alle 12 Wochen in einen Muskel. Über 24 Monate blieb die Blutung aus, Magermasse, Hämatokrit, Triglyceride und der obere Blutdruckwert stiegen, HDL-Cholesterin sank, und die Knochendichte änderte sich nicht."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Trans men, over 24 months",
+            "de": "Trans Männer, über 24 Monate"
+          },
+          "pmid": "20584125",
+          "doi": "10.1111/j.1743-6109.2010.01912.x",
+          "quote": "were treated with injections of testosterone undecanoate 1,000 mg intramuscularly every 12 weeks over 24 months. […] There was a significant increase in lean mass in the FtMs during the study period in comparison with baseline values, whereas no change in BMI, fat mass, and bone mineral density was observed. There was a significant decline in gonadotropins, estradiol, dehydroepiandrosterone sulphate, sex hormone-binding globulin, and high-density lipoprotein, while testosterone and triglyceride levels increased significantly after 12 and 24 months. […] We observed a cessation of menstrual bleeding […] There was a significant increase in hemoglobin, hematocrit, glutamic-pyruvic transaminase, gamma-glutamyl transferase, and an increase in systolic blood pressure during the study period.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_ovulation",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Over 12 weeks, trans men who injected testosterone checked their urine daily. One ovulation was seen in 61 combined months of use, and in 7 people the values suggested disturbed cycles. The authors write that some may ovulate despite long use, which makes contraception a question.",
+        "de": "Über 12 Wochen prüften trans Männer, die Testosteron spritzten, täglich ihren Urin. In zusammen 61 Monaten Anwendung wurde ein Eisprung gesehen, und bei 7 Personen deuteten die Werte auf gestörte Zyklen. Manche könnten trotz langer Anwendung einen Eisprung haben, schreibt das Team, was die Verhütung zur Frage macht."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "20 trans men who completed the study",
+            "de": "20 trans Männer, die die Studie beendeten"
+          },
+          "pmid": "32044312",
+          "doi": "10.1016/j.ajog.2020.01.059",
+          "quote": "Over a 12-week study period, participants collected daily urine samples […] we enrolled 32 individuals; 20 completed the study (14 continuing testosterone users, 6 new users). […] A single ovulation was observed out of a total of 61 combined months of testosterone use; however, several transient rises in pregnanediol-3-glucoronide followed by bleeding episodes were suggestive of 7 dysfunctional ovulatory cycles among 7 individuals. […] some long-term testosterone users break through the hormonal suppression and experience an ovulatory event, thereby raising concerns pertaining to the need for contraception in transmasculine individuals engaged in sexual intercourse with sperm-producing partners.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_under_skin",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Testosterone undecanoate, 1,000 mg, peaked in the blood after 8.0 days when injected under the skin and after 3.3 days when injected into a muscle. The peaks were similarly high. A day later, it hurt more under the skin, but both ways were equally acceptable to the men.",
+        "de": "Testosteronundecanoat, 1.000 mg, erreichte im Blut den Höchstwert unter die Haut gespritzt nach 8,0 Tagen und in einen Muskel gespritzt nach 3,3 Tagen. Die Höchstwerte waren ähnlich hoch. Einen Tag danach schmerzte es unter der Haut mehr, aber beides war für die Männer gleich annehmbar."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "11 men with low testosterone, 9 trans men",
+            "de": "11 Männer mit Testosteronmangel, 9 trans Männer"
+          },
+          "pmid": "31384715",
+          "doi": "10.1210/js.2019-00134",
+          "quote": "Twenty men (11 hypogonadal, 9 transgender men) who were long-term users of TU. […] Injection of 1000 mg TU (in 4 mL castor oil vehicle) by SC or IM route. […] Pain was greater after SC compared with IM injection 24 hours (but not immediately) after injection but both routes were equally acceptable. […] a later time of peak testosterone concentration after SC vs IM injection (8.0 vs 3.3 days) but no significant route differences in model-predicted peak testosterone concentration",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_heart_trans_men",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Compared with women in the general population, trans men on hormones in Amsterdam had heart attacks 4.20 times as often (possible: 2.72 to 6.01) and strokes 1.55 times (possible: 1.01 to 2.20). Blood clots in veins were about as frequent.",
+        "de": "Verglichen mit Frauen in der Bevölkerung hatten trans Männer mit Hormonen in Amsterdam 4,20-mal so oft Herzinfarkte (möglich: 2,72 bis 6,01) und 1,55-mal so oft Schlaganfälle (möglich: 1,01 bis 2,20). Blutgerinnsel in Venen waren etwa gleich häufig."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1,617 trans men",
+            "de": "1.617 trans Männer"
+          },
+          "pmid": "41187090",
+          "doi": "10.1093/eurheartj/ehaf837",
+          "quote": "at the Amsterdam gender clinic. […] Transgender men (N = 1617, 13 457 person-years) had higher myocardial infarction risk (4.20 [2.72; 6.01]), higher cerebrovascular accident risk (1.55 [1.01; 2.20]), and similar venous thromboembolism risk (1.00 [.53; 1.61]) compared with general population women.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_blood_pressure",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "oral",
+        "injection"
+      ],
+      "text": {
+        "en": "In men, blood pressure was 4.9/2.5 mmHg higher on average after 4 months of testosterone undecanoate capsules (Jatenzo), and 3.9/1.5 mmHg after 12 weeks of testosterone enanthate under the skin (Xyosted). The US labels do not recommend them with high blood pressure that is not under control.",
+        "de": "Bei Männern war der Blutdruck mit Testosteronundecanoat-Kapseln (Jatenzo) im Mittel 4,9/2,5 mmHg höher, nach 4 Monaten, und mit Testosteronenantat unter die Haut (Xyosted) 3,9/1,5 mmHg, nach 12 Wochen. US-Fachinformationen empfehlen sie nicht bei Bluthochdruck, der nicht eingestellt ist."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Jatenzo (USA)",
+          "setId": "ed7b5d41-7475-4c10-99b9-b62b3434ae60",
+          "quote": "JATENZO increased systolic /diastolic BP by an average of 4.9/2.5 mm Hg from baseline after 4 months of treatment in a clinical trial […] Monitor blood pressure periodically in men using JATENZO, especially men with hypertension. JATENZO is not recommended for use in patients with uncontrolled hypertension.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Xyosted (USA)",
+          "setId": "8a3d204c-be26-49e0-8599-0ac12a272e81",
+          "quote": "XYOSTED increased systolic/diastolic BP by an average of 3.9/1.5 mm Hg from baseline after 12 weeks of treatment in clinical trials […] XYOSTED is not recommended for use in patients with uncontrolled hypertension.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_gel_apply",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "gel"
+      ],
+      "label": {
+        "en": "Where testosterone gel goes",
+        "de": "Wohin Testosterongel kommt"
+      },
+      "text": {
+        "en": "The US label of a testosterone gel (AndroGel 1.62%) names once a day in the morning, on clean, dry, intact skin of the shoulders and upper arms, not on the belly, genitals, chest, armpits or knees. Doses of different gels are not interchangeable.",
+        "de": "Die US-Fachinformation eines Testosterongels (AndroGel 1,62 %) nennt einmal am Tag morgens, auf saubere, trockene, heile Haut an Schultern und Oberarmen, nicht auf Bauch, Genitalien, Brust, Achseln oder Knie. Dosen verschiedener Gele sind nicht austauschbar."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "AndroGel 1.62% (USA)",
+          "setId": "f4e8d29b-8707-4d47-e053-2a95a90aecee",
+          "quote": "applied topically once daily in the morning. ( 2.1 ) Apply to clean, dry, intact skin of the shoulders and upper arms. Do not apply AndroGel 1.62% to any other parts of the body including the abdomen, genitals, chest, armpits (axillae), or knees. […] The application site and dose of AndroGel 1.62% are not substitutable with other topical testosterone products.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_gel_transfer",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "gel"
+      ],
+      "label": {
+        "en": "Testosterone gel rubbing off on others",
+        "de": "Testosterongel geht auf andere über"
+      },
+      "text": {
+        "en": "Men put on 81 mg of testosterone as a gel. 2 hours later, women rubbed the spot for 15 minutes: over the next day, their testosterone was 280% higher on average. When a T-shirt covered the spot, it was 6% higher.",
+        "de": "Männer trugen 81 mg Testosteron als Gel auf. 2 Stunden später rieben Frauen 15 Minuten an der Stelle: Am Tag danach lag ihr Testosteron im Mittel 280 % höher. War die Stelle von einem T-Shirt bedeckt, waren es 6 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "AndroGel 1.62% (USA)",
+          "setId": "f4e8d29b-8707-4d47-e053-2a95a90aecee",
+          "quote": "8 male subjects applied a single dose of AndroGel 1.62% 81 mg to their shoulders and upper arms. Two (2) hours after application, female subjects rubbed their hands, wrists, arms, and shoulders to the application site of the male subjects for 15 minutes. Serum concentrations of testosterone were monitored in female subjects for 24 hours after contact occurred. After direct skin-to-skin contact with the site of application, mean testosterone C avg and C max in female subjects increased by 280% and 267%, respectively […] When a t-shirt was used to cover the site of application, mean testosterone C avg and C max in female subjects increased by 6% and 11%, respectively",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_gel_dose",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "gel"
+      ],
+      "text": {
+        "en": "For men with too little testosterone, the US label of AndroGel 1.62% starts with 40.5 mg a day and names a range of 20.25 to 81 mg. The label of Testim, another gel, starts with 50 mg and names at most 100 mg a day.",
+        "de": "Für Männer mit Testosteronmangel beginnt die US-Fachinformation von AndroGel 1,62 % mit 40,5 mg am Tag und nennt eine Spanne von 20,25 bis 81 mg. Die von Testim, einem anderen Gel, beginnt mit 50 mg und nennt höchstens 100 mg am Tag."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "AndroGel 1.62% (USA)",
+          "setId": "f4e8d29b-8707-4d47-e053-2a95a90aecee",
+          "quote": "Starting dose of AndroGel 1.62% is 40.5 mg of testosterone […] AndroGel 1.62% can be dose adjusted between a minimum of 20.25 mg of testosterone (1 pump actuation or a single 20.25 mg packet) and a maximum of 81 mg of testosterone",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Testim (USA)",
+          "setId": "9f2aae1f-898d-4955-be31-678e0cf85395",
+          "quote": "The recommended starting dose of TESTIM is 50 mg of testosterone (one tube) applied once daily […] The maximum recommended dose of TESTIM is 100 mg once daily.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_gel_stop",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "gel"
+      ],
+      "text": {
+        "en": "After the last dose of a testosterone gel (AndroGel 1.62%), testosterone in the blood is back at about its starting level within 48 to 72 hours, the US label says.",
+        "de": "Nach der letzten Dosis eines Testosterongels (AndroGel 1,62 %) liegt das Testosteron im Blut innerhalb von 48 bis 72 Stunden wieder etwa beim Ausgangswert, schreibt die US-Fachinformation."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "AndroGel 1.62% (USA)",
+          "setId": "f4e8d29b-8707-4d47-e053-2a95a90aecee",
+          "quote": "When AndroGel 1.62% treatment is discontinued, serum testosterone concentrations return to approximately baseline concentrations within 48-72 hours after administration of the last dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_undecanoate_dose",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For men with too little testosterone, the US label of testosterone undecanoate (Aveed) names 750 mg injected deep into the buttock muscle, again after 4 weeks and then every 10 weeks.",
+        "de": "Für Männer mit Testosteronmangel nennt die US-Fachinformation von Testosteronundecanoat (Aveed) 750 mg, tief in den Gesäßmuskel gespritzt, noch einmal nach 4 Wochen und dann alle 10 Wochen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Aveed (USA)",
+          "setId": "f80f025b-17d8-40af-8739-20ce07902045",
+          "quote": "Inject AVEED deeply into the gluteal muscle […] The recommended dose of AVEED is 3 mL (750 mg) injected intramuscularly, followed by 3 mL (750 mg) injected after 4 weeks, then 3 mL (750 mg) injected every 10 weeks thereafter.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_undecanoate_lungs",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "warnings",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The US label of testosterone undecanoate injections (Aveed) warns in a box: oil can reach the lungs and cause coughing, shortness of breath, chest pain or fainting, and severe allergic reactions occurred. After every injection, the person is observed for 30 minutes.",
+        "de": "Die US-Fachinformation von Testosteronundecanoat-Spritzen (Aveed) warnt im Kasten: Öl kann in die Lunge gelangen und Husten, Atemnot, Brustschmerzen oder Ohnmacht auslösen, und es gab schwere allergische Reaktionen. Nach jeder Spritze wird die Person 30 Minuten beobachtet."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Aveed (USA)",
+          "setId": "f80f025b-17d8-40af-8739-20ce07902045",
+          "quote": "Serious POME reactions, involving urge to cough, dyspnea, throat tightening, chest pain, dizziness, and syncope; and episodes of anaphylaxis, including life-threatening reactions, have been reported to occur during or immediately after the administration of testosterone undecanoate injection. […] observe patients in the healthcare setting for 30 minutes",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_enanthate_skin_dose",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "For men with too little testosterone, the US label of testosterone enanthate for injection under the belly skin (Xyosted) starts with 75 mg once a week. The level in the blood typically peaked 11.9 hours after an injection, in some only after several days.",
+        "de": "Für Männer mit Testosteronmangel beginnt die US-Fachinformation von Testosteronenantat zum Spritzen unter die Bauchhaut (Xyosted) mit 75 mg einmal pro Woche. Der Blutspiegel war typischerweise 11,9 Stunden nach der Spritze am höchsten, bei manchen erst nach Tagen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Xyosted (USA)",
+          "setId": "8a3d204c-be26-49e0-8599-0ac12a272e81",
+          "quote": "Starting dose: 75 mg subcutaneously in the abdominal region once weekly.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Xyosted (USA)",
+          "setId": "8a3d204c-be26-49e0-8599-0ac12a272e81",
+          "quote": "serum testosterone concentrations reached a maximum after a median of 11.9 hours post-dose (range: 5.8-168.7 hours) then slowly declined",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_heart_men",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "gel"
+      ],
+      "text": {
+        "en": "Of 5,198 men aged 45 to 80 with too little testosterone and heart disease or a high risk of it, 7.0% on testosterone gel had a heart attack, a stroke or died of heart or vessel disease, and 7.3% on placebo. They were followed for 33 months on average; about 61% stopped treatment early.",
+        "de": "Von 5.198 Männern zwischen 45 und 80 mit Testosteronmangel und Herzkrankheit oder hohem Risiko dafür hatten 7,0 % mit Testosterongel einen Herzinfarkt, einen Schlaganfall oder starben an Herz- oder Gefäßkrankheit, mit Placebo 7,3 %. Beobachtet wurden sie im Mittel 33 Monate; etwa 61 % brachen die Behandlung ab."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Jatenzo (USA)",
+          "setId": "ed7b5d41-7475-4c10-99b9-b62b3434ae60",
+          "quote": "topical testosterone gel compared to placebo in 5198 hypogonadal men aged 45 to 80 years with a history of CV disease or with multiple CV risk factors. The primary outcome was the incidence of the composite endpoint of major adverse cardiovascular events (MACE), consisting of CV death, non-fatal myocardial infarction (MI), and non-fatal stroke. […] The mean duration of follow-up was 33 months. Approximately 61% of all patients discontinued topical testosterone gel or placebo therapy. […] the incidence of MACE was 7.0% (n=182 events) and for those receiving placebo, the incidence of MACE was 7.3% (n=190 events).",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_clots_men",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "gel"
+      ],
+      "text": {
+        "en": "In a large study of men with too little testosterone and a raised heart risk, 1.7% had a blood clot in a vein or the lungs on testosterone gel and 1.2% on placebo, 3.5% and 2.4% atrial fibrillation, an irregular heartbeat, and 3.5% and 2.5% a broken bone.",
+        "de": "In einer großen Studie mit Männern mit Testosteronmangel und erhöhtem Herzrisiko hatten mit Testosterongel 1,7 % ein Blutgerinnsel in Vene oder Lunge und mit Placebo 1,2 %, 3,5 % und 2,4 % Vorhofflimmern, einen unregelmäßigen Herzschlag, und 3,5 % und 2,5 % einen Knochenbruch."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Jatenzo (USA)",
+          "setId": "ed7b5d41-7475-4c10-99b9-b62b3434ae60",
+          "quote": "compared to placebo, topical testosterone gel was associated with a numerically higher incidence of VTE (1.7% vs 1.2%) which included DVT (0.6% vs 0.5%) and PE events (0.9% vs 0.5%)",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Jatenzo (USA)",
+          "setId": "ed7b5d41-7475-4c10-99b9-b62b3434ae60",
+          "quote": "atrial fibrillation (3.5% vs 2.4%), acute kidney injury (2.3% vs 1.5%) and bone fracture (3.5% vs 2.5%).",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_pellets_dose",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "implant"
+      ],
+      "text": {
+        "en": "For men with too little testosterone, the US label of testosterone pellets names 150 to 450 mg under the skin every 3 to 6 months. About a third is absorbed in the first month, a quarter in the second and a sixth in the third.",
+        "de": "Für Männer mit Testosteronmangel nennt die US-Fachinformation von Testosteron-Pellets 150 bis 450 mg unter die Haut alle 3 bis 6 Monate. Etwa ein Drittel wird im ersten Monat aufgenommen, ein Viertel im zweiten und ein Sechstel im dritten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Testopel (USA)",
+          "setId": "03b9c0b1-5884-11e4-8ed6-0800200c9a66",
+          "quote": "The dosage guideline for the testosterone pellets for replacement therapy in androgen-deficient males is 150mg to 450mg subcutaneously every 3 to 6 months. […] approximately one-third of the material is absorbed in the first month, one-fourth in the second month and one-sixth in the third month.",
+          "checkedBy": "openFda",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_hematocrit_us",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Of 519 trans people on testosterone in the US, 20% at some point had a hematocrit, the share of red blood cells in the blood, above 50%. Among all 923 in the study, blood clots including one stroke occurred in 0.9%, mostly in people with raised values.",
+        "de": "Von 519 trans Menschen mit Testosteron in den USA hatten 20 % irgendwann einen Hämatokrit, den Anteil roter Blutkörperchen im Blut, über 50 %. Unter allen 923 der Studie gab es Blutgerinnsel, darunter ein Schlaganfall, bei 0,9 %, meist bei Menschen mit erhöhten Werten."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "519 trans people on testosterone",
+            "de": "519 trans Menschen mit Testosteron"
+          },
+          "pmid": "34592628",
+          "doi": "10.1016/j.thromres.2021.09.005",
+          "quote": "923 transgender individuals receiving testosterone were identified with 519 having documented pre- and post-testosterone hemoglobin and hematocrit (Hgb/Hct). […] 20% developed a hematocrit of >50%. […] Thromboembolic events occurred in 0.9%, of which 80% had developed erythrocytosis by either Hgb or Hct, including two cases each of superficial and calf vein thrombosis as well as one ischemic stroke.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_hematocrit_injection",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "People injected testosterone cypionate as part of a transition, typically 100 mg a week. Within 20 months, the hematocrit, the share of red blood cells in the blood, rose above 50.4% in 12.6% of them, and above 54% in 0.6%.",
+        "de": "Menschen spritzten für ihre Transition Testosteroncypionat, typischerweise 100 mg pro Woche. Innerhalb von 20 Monaten stieg der Hämatokrit, der Anteil roter Blutkörperchen im Blut, über 50,4 % bei 12,6 % von ihnen und über 54 % bei 0,6 %."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "282 people on testosterone as part of a transition",
+            "de": "282 Menschen mit Testosteron für ihre Transition"
+          },
+          "pmid": "37748907",
+          "doi": "10.1370/afm.3018",
+          "quote": "the charts of 282 people taking testosterone for GAHT. […] During the first 20 months of testosterone therapy, the cumulative incidence of hematocrit >50.4% was 12.6%, hematocrit >52% was 1.0%, and hematocrit >54% was 0.6%. All people were taking injectable testosterone cypionate, with a median dose of 100 mg weekly.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "testosterone_hematocrit_pellets",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "implant"
+      ],
+      "text": {
+        "en": "Of 30 trans men with testosterone pellets under the skin, 46.67% got too many red blood cells, more than the authors had expected. None had a blood clot or a heart problem.",
+        "de": "Von 30 trans Männern mit Testosteron-Pellets unter der Haut bekamen 46,67 % zu viele rote Blutkörperchen, mehr als das Team erwartet hatte. Niemand hatte ein Blutgerinnsel oder ein Herzproblem."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "30 trans men",
+            "de": "30 trans Männer"
+          },
+          "pmid": "38130978",
+          "doi": "10.1089/trgh.2021.0205",
+          "quote": "30 transgender men who started testosterone pellets between 2018 and 2020. […] Adverse events were notable for a rate of polycythemia that was unexpectedly high at 46.67%. […] No thromboembolic or cardiovascular events occurred in any of the patients.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2026-12-31"
+        }
+      ]
     }
   ]
 }

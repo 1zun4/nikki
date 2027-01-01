@@ -43,6 +43,12 @@ const Map<String, List<String>> nikkiSteps = {
   ],
   'files': [_createFiles],
   'symptoms': [_createSymptomChecks, _createSymptoms],
+  'lab results': [
+    _createLabResults,
+    _createLabResultsIndex,
+    'ALTER TABLE nikki_files ADD COLUMN bloodTestId INTEGER '
+        'REFERENCES blood_tests(id) ON DELETE CASCADE',
+  ],
   'pens': [
     'ALTER TABLE nikki_vials ADD COLUMN pen TEXT',
     'ALTER TABLE nikki_vials ADD COLUMN sprayVolume TEXT',
@@ -353,6 +359,25 @@ const _createSymptoms = '''
       enteredAt TEXT NOT NULL,
       FOREIGN KEY (checkId) REFERENCES nikki_symptom_checks(id) ON DELETE SET NULL
     )
+    ''';
+
+const _createLabResults = '''
+    CREATE TABLE nikki_lab_results(
+      id INTEGER PRIMARY KEY,
+      bloodTestId INTEGER NOT NULL,
+      position INTEGER NOT NULL,
+      marker TEXT NOT NULL,
+      bound TEXT NOT NULL,
+      value TEXT NOT NULL,
+      unit TEXT NOT NULL,
+      referenceRange TEXT,
+      FOREIGN KEY (bloodTestId) REFERENCES blood_tests(id) ON DELETE CASCADE
+    )
+    ''';
+
+const _createLabResultsIndex = '''
+    CREATE INDEX nikki_lab_results_blood_test
+    ON nikki_lab_results(bloodTestId)
     ''';
 
 /// @agent claude-opus-5-6

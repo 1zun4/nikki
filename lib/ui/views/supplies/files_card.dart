@@ -23,8 +23,14 @@ import 'package:provider/provider.dart';
 class FilesCard extends StatefulWidget {
   final FileHolder holder;
   final int id;
+  final String? title;
 
-  const FilesCard({super.key, required this.holder, required this.id});
+  const FilesCard({
+    super.key,
+    required this.holder,
+    required this.id,
+    this.title,
+  });
 
   @override
   State<FilesCard> createState() => _FilesCardState();
@@ -117,7 +123,7 @@ class _FilesCardState extends State<FilesCard> {
   Widget build(BuildContext context) {
     final supplies = context.watch<SupplyItemProvider>();
     return TitledCard(
-      title: t.photosAndCertificates,
+      title: widget.title ?? t.photosAndCertificates,
       children: [
         for (final file in supplies.filesOf(widget.holder, widget.id))
           _tile(file, supplies.contentOf(file)),

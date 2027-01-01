@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:mona/data/model/half_life.dart';
+import 'package:mona/data/model/lab_marker.dart';
 
 part 'fact.mapper.dart';
 
@@ -40,6 +41,7 @@ class Fact extends Statement with FactMappable {
   final String id;
   final List<String> compounds;
   final List<String> alongside;
+  final List<String> markers;
   final FactAspect? aspect;
   final LocalizedText? label;
   final List<String> routes;
@@ -49,6 +51,7 @@ class Fact extends Statement with FactMappable {
     required this.id,
     this.compounds = const [],
     this.alongside = const [],
+    this.markers = const [],
     this.aspect,
     this.label,
     super.halfLife,
@@ -61,6 +64,11 @@ class Fact extends Statement with FactMappable {
     for (final name in [...compounds, ...alongside]) {
       if (name.isEmpty || name != name.trim().toLowerCase()) {
         throw ArgumentError('"$name" is not a normalized name');
+      }
+    }
+    for (final marker in markers) {
+      if (LabMarker.named(marker) == null || aspect != FactAspect.labs) {
+        throw ArgumentError('$id cannot stand at the lab value "$marker"');
       }
     }
     if (compounds.isEmpty && alongside.isNotEmpty) {

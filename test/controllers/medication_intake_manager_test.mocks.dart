@@ -656,6 +656,15 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i16.IntakeSupply>);
 
   @override
+  _i16.Measure? measureOfDeletedVial(int? intakeId) => (super.noSuchMethod(
+        Invocation.method(
+          #measureOfDeletedVial,
+          [intakeId],
+        ),
+        returnValueForMissingStub: null,
+      ) as _i16.Measure?);
+
+  @override
   _i16.VialStage stageOf(_i14.MedicationSupplyItem? item) =>
       (super.noSuchMethod(
         Invocation.method(

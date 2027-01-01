@@ -9,6 +9,9 @@
       "compounds": [
         "estradiol"
       ],
+      "markers": [
+        "igf1"
+      ],
       "aspect": "labs",
       "label": {
         "en": "IGF-I and oral estrogen",
@@ -50,6 +53,9 @@
       "compounds": [
         "estradiol"
       ],
+      "markers": [
+        "igf1"
+      ],
       "aspect": "labs",
       "label": {
         "en": "IGF-I and estrogen",
@@ -78,6 +84,9 @@
       "id": "igf1_patches",
       "compounds": [
         "estradiol"
+      ],
+      "markers": [
+        "igf1"
       ],
       "aspect": "labs",
       "label": {
