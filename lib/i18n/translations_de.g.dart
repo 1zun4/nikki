@@ -725,7 +725,7 @@ class TranslationsDe extends Translations
   String get importFromApp => 'Aus einer anderen App importieren';
   @override
   String get importFromAppDescription =>
-      'Fügt ein Backup von Mona, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu';
+      'Fügt ein Backup von Mona, den Export von Peptide Tracker, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu';
   @override
   String get importIsNikkiBackup =>
       'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.';
@@ -751,7 +751,7 @@ class TranslationsDe extends Translations
   String get importUnknownHint => 'Diese Teile der Datei kennt Nikki nicht.';
   @override
   String get importUnreadable =>
-      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.';
+      'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, den JSON-Export von Peptide Tracker, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.';
   @override
   String openSource({required Object source}) => '${source} öffnen';
   @override
@@ -3116,6 +3116,355 @@ class TranslationsDe extends Translations
   String get importBodyOnlyYours =>
       'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.';
   @override
+  String get importInFile => 'In der Datei';
+  @override
+  String importSectionRead({required Object read, required Object count}) =>
+      '${read} von ${count} können importiert werden';
+  @override
+  String get importNotices => 'Gut zu wissen';
+  @override
+  String get importQuestions => 'Stimmt das?';
+  @override
+  String get importSimilar =>
+      'So eine Dosis ist schon in Nikki. Kreuze sie nur an, wenn es eine andere ist.';
+  @override
+  String get importPeople => 'Personen';
+  @override
+  String get importPerson => 'Person';
+  @override
+  String get importScheduleStates => 'Details der Zeitpläne';
+  @override
+  String get importScheduleChanges => 'Änderungen der Zeitpläne';
+  @override
+  String get importSkippedDoses => 'Ausgelassene und verpasste Dosen';
+  @override
+  String get importIntakeDetails => 'Details der Dosen';
+  @override
+  String get importIntakeSupplies => 'Vials der Dosen';
+  @override
+  String get importVials => 'Details der Vials';
+  @override
+  String get importFiles => 'Fotos und PDFs';
+  @override
+  String get importNoPlace => 'Dafür hat Nikki keinen Platz';
+  @override
+  String get importUnknownShape =>
+      'Diese Art von Eintrag kennt Nikki noch nicht';
+  @override
+  String get importUnknownWord => 'Dieses Wort kennt Nikki nicht';
+  @override
+  String get importPartUnreadable => 'Konnte nicht gelesen werden';
+  @override
+  String get importLeftOut => 'Das hast du weggelassen';
+  @override
+  String get importUnclear => 'Nikki kann nicht erkennen, wozu es gehört';
+  @override
+  String get importNoDose => 'Als genommen markiert, aber ohne Dosis dazu';
+  @override
+  String get importDoubled => 'Doppelt in der Datei';
+  @override
+  String get importUnanswered => 'Ohne Antwort';
+  @override
+  String importUnusedCount({required Object reason, required Object count}) =>
+      '${reason} (${count})';
+  @override
+  String importUnknownZone({required Object zone}) =>
+      'Nikki kennt die Zeitzone „${zone}“ aus dieser Datei nicht und weiß deshalb nicht, wann deine Dosen waren. Stell deine Zeitzone in Peptide Tracker ein und exportiere noch mal.';
+  @override
+  String get importNewerExport =>
+      'Dieser Export ist neuer als die, die Nikki kennt. Nikki nimmt, was es versteht, und listet den Rest auf.';
+  @override
+  String importRhythmUnknown({required Object name}) =>
+      'Den Rhythmus von ${name} kann Nikki nicht übernehmen. Der Zeitplan kommt als „Nach Bedarf“, die bisherigen Dosen bleiben, wie sie waren.';
+  @override
+  String get importStockAsInFile =>
+      'Was in deinen Vials übrig ist, kommt aus der Datei. Importierte Dosen werden nicht noch mal abgezogen.';
+  @override
+  String get importEntryTimesUnused =>
+      'Wann ein Eintrag gemacht oder zuletzt geändert wurde, speichert Nikki nicht.';
+  @override
+  String importTwoPeople({required Object name}) =>
+      '„${name}“ hat dieselbe Stelle doppelt. Falls zwei Leute so heißen, kann Nikki sie nicht unterscheiden und hält sie für eine Person.';
+  @override
+  String importOtherZone({required Object other, required Object zone}) =>
+      'Manche Uhrzeiten in der Datei sind mit ${other} markiert, was nicht zu ${zone} passt. Nikki liest sie als Zeiten in ${zone}.';
+  @override
+  String importNightMissing({required Object name, required Object date}) =>
+      '${name}: An die erste Dosis in der Nacht zum ${date} erinnert Nikki nicht. Dosen vor 4:00 gehören in Nikki zum Vortag.';
+  @override
+  String importNightTooMany({required Object name, required Object date}) =>
+      '${name} erinnert einmal zu viel, in der Nacht zum ${date}. Dosen vor 4:00 gehören in Nikki zum Vortag.';
+  @override
+  String get importNotNeeded => 'Braucht Nikki nicht';
+  @override
+  String importWhoIs({required Object name}) => 'Wer ist ${name}?';
+  @override
+  String get importWhoMe => 'Das bin ich';
+  @override
+  String get importWhoAdd => 'Jemand anderes, als Person hinzufügen';
+  @override
+  String get importWhoLeaveOut => 'Weglassen';
+  @override
+  String importWhichVial({required Object compound}) =>
+      'Aus welchem Vial ist ${compound}?';
+  @override
+  String get importVialUnknown => 'Weiß ich nicht';
+  @override
+  String importVialMixedOn({required Object name, required Object date}) =>
+      '${name}, gemischt am ${date}';
+  @override
+  String importVialLeft({required Object amount}) => 'noch ${amount}';
+  @override
+  String get importSectionAccount => 'Konto';
+  @override
+  String get importSectionPlannedDoseHistory => 'Geplante Dosen';
+  @override
+  String get importSectionDoseHistory => 'Eingetragene Dosen';
+  @override
+  String get importSectionVolumeAdjustments => 'Korrigierte Mengen';
+  @override
+  String get importSectionCoas => 'Analysezertifikate';
+  @override
+  String get importSectionHealthConnection => 'Verbundene Gesundheits-App';
+  @override
+  String get importSectionLabReports => 'Laborberichte';
+  @override
+  String get importSectionLabReportUploads => 'Hochgeladene Laborberichte';
+  @override
+  String get importSectionHealthExports => 'Gesundheits-Exporte';
+  @override
+  String get importSectionProfileAnswers => 'Antworten über dich';
+  @override
+  String get importSectionReminders => 'Einstellungen der Erinnerungen';
+  @override
+  String get importSectionLearningProgress => 'Kurse';
+  @override
+  String get importSectionCommunityQuestions => 'Fragen in der Community';
+  @override
+  String get importSectionCommunityReplies => 'Antworten in der Community';
+  @override
+  String get importSectionCommunityWins => 'Erfolge in der Community';
+  @override
+  String get importSectionCommunityIntro => 'Vorstellung in der Community';
+  @override
+  String get importSectionAssistantConversation => 'Chat mit dem Assistenten';
+  @override
+  String get importFieldEmail => 'E-Mail';
+  @override
+  String get importFieldPhone => 'Telefon';
+  @override
+  String get importFieldCountryAtSignup => 'Land bei der Anmeldung';
+  @override
+  String get importFieldLatestCountry => 'Letztes Land';
+  @override
+  String get importFieldPrivacyRegion => 'Datenschutz-Region';
+  @override
+  String get importFieldClockFormat => '12 oder 24 Stunden';
+  @override
+  String get importFieldGender => 'Geschlecht';
+  @override
+  String get importFieldHeight => 'Größe';
+  @override
+  String get importFieldGoalWeight => 'Zielgewicht';
+  @override
+  String get importFieldJoined => 'Dabei seit';
+  @override
+  String get importFieldMeasurementSystem => 'Einheiten';
+  @override
+  String get importFieldCalendarWeekStartsOn => 'Wochenstart';
+  @override
+  String get importFieldColor => 'Farbe';
+  @override
+  String get importFieldNotes => 'Notizen';
+  @override
+  String get importFieldDeliveryMethod => 'Art der Einnahme';
+  @override
+  String get importFieldRotationGroup => 'Gruppe von Stellen';
+  @override
+  String get importFieldDoseWhenNeeded => 'Dosis bei Bedarf';
+  @override
+  String get importFieldDosingSchedules => 'Tage und Uhrzeiten';
+  @override
+  String get importFieldDosingPattern => 'Rhythmus';
+  @override
+  String get importFieldWeekdays => 'Wochentage';
+  @override
+  String get importFieldDoseTimes => 'Uhrzeiten';
+  @override
+  String get importFieldRepeatEveryDays => 'Abstand in Tagen';
+  @override
+  String get importFieldDaysOn => 'Tage mit Dosis';
+  @override
+  String get importFieldDaysOff => 'Tage ohne Dosis';
+  @override
+  String get importFieldCountingFrom => 'Gezählt ab';
+  @override
+  String get importFieldSteps => 'Dosis-Stufen';
+  @override
+  String get importFieldWashouts => 'Pausen';
+  @override
+  String get importFieldPaused => 'Pausiert';
+  @override
+  String get importFieldStatus => 'Status';
+  @override
+  String get importFieldFrom => 'Alter Status';
+  @override
+  String get importFieldTo => 'Neuer Status';
+  @override
+  String get importFieldBy => 'Geändert von';
+  @override
+  String get importFieldTreatmentPlan => 'Zeitplan';
+  @override
+  String get importFieldDose => 'Dosis';
+  @override
+  String get importFieldAmount => 'Menge';
+  @override
+  String get importFieldUnit => 'Einheit';
+  @override
+  String get importFieldDrawAmount => 'Aufziehmenge';
+  @override
+  String get importFieldDrawVolumeMl => 'Aufgezogenes Volumen';
+  @override
+  String get importFieldSecondVialLabel => 'Zweites Vial';
+  @override
+  String get importFieldSecondVialDrawVolumeMl =>
+      'Volumen aus dem zweiten Vial';
+  @override
+  String get importFieldQuantityUsed => 'Stückzahl';
+  @override
+  String get importFieldSyringeSizeMl => 'Spritze';
+  @override
+  String get importFieldDevice => 'Gerät';
+  @override
+  String get importFieldInventoryKind => 'Art des Vorrats';
+  @override
+  String get importFieldInventoryLabel => 'Name des Vials';
+  @override
+  String get importFieldInjectionLocation => 'Stelle';
+  @override
+  String get importFieldKind => 'Art';
+  @override
+  String get importFieldCompound => 'Wirkstoff';
+  @override
+  String get importFieldLabel => 'Name';
+  @override
+  String get importFieldName => 'Name';
+  @override
+  String get importFieldUsedFor => 'Person, für die es ist';
+  @override
+  String get importFieldFor => 'Person';
+  @override
+  String get importFieldPowder => 'Menge im Vial';
+  @override
+  String get importFieldComponents => 'Bestandteile';
+  @override
+  String get importFieldBrand => 'Marke';
+  @override
+  String get importFieldProductName => 'Produktname';
+  @override
+  String get importFieldPharmacy => 'Apotheke';
+  @override
+  String get importFieldLot => 'Chargennummer';
+  @override
+  String get importFieldBatch => 'Packungsnummer';
+  @override
+  String get importFieldMixingLiquidVolumeMl => 'Mischflüssigkeit';
+  @override
+  String get importFieldRemainingVolumeMl => 'Restmenge';
+  @override
+  String get importFieldMixingLiquidLabel => 'Name der Mischflüssigkeit';
+  @override
+  String get importFieldMixingLiquidContributions =>
+      'Flüssigkeit aus mehreren Flaschen';
+  @override
+  String get importFieldBatchAdded => 'Packung';
+  @override
+  String get importFieldMixed => 'Gemischt am';
+  @override
+  String get importFieldOpened => 'Angebrochen am';
+  @override
+  String get importFieldExpires => 'Haltbar bis';
+  @override
+  String get importFieldPrintedExpiration => 'Aufgedrucktes Ablaufdatum';
+  @override
+  String get importFieldDiscardAfter => 'Wegwerfen am';
+  @override
+  String get importFieldFlagged => 'Markierung';
+  @override
+  String get importFieldWarnings => 'Warnungen';
+  @override
+  String get importFieldCountryOfOrigin => 'Herkunftsland';
+  @override
+  String get importFieldContainers => 'Anzahl der Behälter';
+  @override
+  String get importFieldVolumeMl => 'Volumen';
+  @override
+  String get importFieldContainer => 'Art des Vorrats';
+  @override
+  String get importFieldStarts => 'Beginn';
+  @override
+  String get importFieldEnds => 'Ende';
+  @override
+  String get importFieldTaken => 'Zeitpunkt';
+  @override
+  String get importFieldChanged => 'Zeitpunkt';
+  @override
+  String get importFieldScheduledFor => 'Zeitpunkt';
+  @override
+  String get importFieldAnswered => 'Antwort';
+  @override
+  String get importFieldAnswer => 'Antwort';
+  @override
+  String get importFieldAsked => 'Gefragt am';
+  @override
+  String get importFieldOptionsOffered => 'Angebotene Antworten';
+  @override
+  String get importFieldWeekFrom => 'Erster Tag';
+  @override
+  String get importFieldWeekTo => 'Letzter Tag';
+  @override
+  String get importFieldGoal => 'Ziel';
+  @override
+  String get importFieldExperienceLevel => 'Erfahrung';
+  @override
+  String get importFieldSourcing => 'Bezugsquelle';
+  @override
+  String get importFieldMonthlySpend => 'Monatliche Ausgaben';
+  @override
+  String get importFieldAgeRange => 'Alter';
+  @override
+  String get importFieldWearableType => 'Wearable';
+  @override
+  String get importFieldBloodTestingFrequency => 'Häufigkeit der Bluttests';
+  @override
+  String get importFieldReferralSource => 'Wie du die App gefunden hast';
+  @override
+  String get importFieldReferralDetail =>
+      'Details, wie du die App gefunden hast';
+  @override
+  String get importFieldProviderInterest => 'Interesse an Behandlern';
+  @override
+  String get importFieldPeptideTestingInterests => 'Interesse an Peptid-Tests';
+  @override
+  String get importFieldPeptideTestingFrequency =>
+      'Häufigkeit der Peptid-Tests';
+  @override
+  String get importFieldPeptideTestingBudget => 'Budget für Peptid-Tests';
+  @override
+  String get importFieldCompleted => 'Beantwortet am';
+  @override
+  String get importFieldType => 'Art der Erinnerung';
+  @override
+  String get importFieldEnabled => 'An oder aus';
+  @override
+  String get importFieldSkipReason => 'Grund';
+  @override
+  String get importFieldSkipReasonText => 'Grund';
+  @override
+  String get importLiquids => 'Flüssigkeiten';
+  @override
+  String get importSectionInjectionLocations => 'Stellen';
+  @override
   String get allDoses => 'Alle Dosen';
   @override
   String get overviewTitle => 'Alles in einem Diagramm';
@@ -3769,6 +4118,13 @@ class TranslationsDe extends Translations
         other: '${count} Symptomeinträge',
       );
   @override
+  String importWhichVialHint({required num count, required Object days}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis, ${days}',
+        other: '${count} Dosen, ${days}',
+      );
+  @override
   String runOfDays({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4185,7 +4541,7 @@ extension on TranslationsDe {
             'In Nikki gelöscht. Kreuze es an, um es zurückzuholen.',
           'importFromApp' => 'Aus einer anderen App importieren',
           'importFromAppDescription' =>
-            'Fügt ein Backup von Mona, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu',
+            'Fügt ein Backup von Mona, den Export von Peptide Tracker, eine Messwerte-CSV oder die Dateien von mifit-exporter und yazio-exporter zu deinem Tagebuch hinzu',
           'importIsNikkiBackup' =>
             'Das ist ein Backup von Nikki. Nimm dafür „Wiederherstellen“.',
           'importMissing' => 'Fehlt in der Datei',
@@ -4201,7 +4557,7 @@ extension on TranslationsDe {
           'importUnknown' => 'Wird nicht importiert',
           'importUnknownHint' => 'Diese Teile der Datei kennt Nikki nicht.',
           'importUnreadable' =>
-            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.',
+            'Diese Datei kann Nikki nicht lesen. Nikki liest Backups von Mona, den JSON-Export von Peptide Tracker, Messwerte-CSV-Dateien und die CSV- und Zip-Dateien von mifit-exporter und yazio-exporter.',
           'openSource' => ({required Object source}) => '${source} öffnen',
           'quoteCheckedByHand' => ({required Object date}) =>
               'Zitat von Hand geprüft, ${date}',
@@ -5546,8 +5902,199 @@ extension on TranslationsDe {
           'usedBy' => ({required Object name}) => 'Schon benutzt von: ${name}',
           'importBodyOnlyYours' =>
             'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.',
+          'importInFile' => 'In der Datei',
+          'importSectionRead' => (
+                  {required Object read, required Object count}) =>
+              '${read} von ${count} können importiert werden',
+          'importNotices' => 'Gut zu wissen',
+          'importQuestions' => 'Stimmt das?',
+          'importSimilar' =>
+            'So eine Dosis ist schon in Nikki. Kreuze sie nur an, wenn es eine andere ist.',
+          'importPeople' => 'Personen',
+          'importPerson' => 'Person',
+          'importScheduleStates' => 'Details der Zeitpläne',
+          'importScheduleChanges' => 'Änderungen der Zeitpläne',
+          'importSkippedDoses' => 'Ausgelassene und verpasste Dosen',
+          'importIntakeDetails' => 'Details der Dosen',
+          'importIntakeSupplies' => 'Vials der Dosen',
+          'importVials' => 'Details der Vials',
+          'importFiles' => 'Fotos und PDFs',
+          'importNoPlace' => 'Dafür hat Nikki keinen Platz',
+          'importUnknownShape' =>
+            'Diese Art von Eintrag kennt Nikki noch nicht',
+          'importUnknownWord' => 'Dieses Wort kennt Nikki nicht',
+          'importPartUnreadable' => 'Konnte nicht gelesen werden',
+          'importLeftOut' => 'Das hast du weggelassen',
+          'importUnclear' => 'Nikki kann nicht erkennen, wozu es gehört',
+          'importNoDose' => 'Als genommen markiert, aber ohne Dosis dazu',
+          'importDoubled' => 'Doppelt in der Datei',
+          'importUnanswered' => 'Ohne Antwort',
+          'importUnusedCount' => (
+                  {required Object reason, required Object count}) =>
+              '${reason} (${count})',
+          'importUnknownZone' => ({required Object zone}) =>
+              'Nikki kennt die Zeitzone „${zone}“ aus dieser Datei nicht und weiß deshalb nicht, wann deine Dosen waren. Stell deine Zeitzone in Peptide Tracker ein und exportiere noch mal.',
+          'importNewerExport' =>
+            'Dieser Export ist neuer als die, die Nikki kennt. Nikki nimmt, was es versteht, und listet den Rest auf.',
+          'importRhythmUnknown' => ({required Object name}) =>
+              'Den Rhythmus von ${name} kann Nikki nicht übernehmen. Der Zeitplan kommt als „Nach Bedarf“, die bisherigen Dosen bleiben, wie sie waren.',
+          'importStockAsInFile' =>
+            'Was in deinen Vials übrig ist, kommt aus der Datei. Importierte Dosen werden nicht noch mal abgezogen.',
+          'importEntryTimesUnused' =>
+            'Wann ein Eintrag gemacht oder zuletzt geändert wurde, speichert Nikki nicht.',
+          'importTwoPeople' => ({required Object name}) =>
+              '„${name}“ hat dieselbe Stelle doppelt. Falls zwei Leute so heißen, kann Nikki sie nicht unterscheiden und hält sie für eine Person.',
+          'importOtherZone' => (
+                  {required Object other, required Object zone}) =>
+              'Manche Uhrzeiten in der Datei sind mit ${other} markiert, was nicht zu ${zone} passt. Nikki liest sie als Zeiten in ${zone}.',
+          'importNightMissing' => (
+                  {required Object name, required Object date}) =>
+              '${name}: An die erste Dosis in der Nacht zum ${date} erinnert Nikki nicht. Dosen vor 4:00 gehören in Nikki zum Vortag.',
+          'importNightTooMany' => (
+                  {required Object name, required Object date}) =>
+              '${name} erinnert einmal zu viel, in der Nacht zum ${date}. Dosen vor 4:00 gehören in Nikki zum Vortag.',
+          'importNotNeeded' => 'Braucht Nikki nicht',
+          'importWhoIs' => ({required Object name}) => 'Wer ist ${name}?',
+          'importWhoMe' => 'Das bin ich',
+          'importWhoAdd' => 'Jemand anderes, als Person hinzufügen',
+          'importWhoLeaveOut' => 'Weglassen',
+          'importWhichVial' => ({required Object compound}) =>
+              'Aus welchem Vial ist ${compound}?',
+          'importVialUnknown' => 'Weiß ich nicht',
+          'importVialMixedOn' => (
+                  {required Object name, required Object date}) =>
+              '${name}, gemischt am ${date}',
+          'importVialLeft' => ({required Object amount}) => 'noch ${amount}',
+          'importSectionAccount' => 'Konto',
+          'importSectionPlannedDoseHistory' => 'Geplante Dosen',
+          'importSectionDoseHistory' => 'Eingetragene Dosen',
+          'importSectionVolumeAdjustments' => 'Korrigierte Mengen',
+          'importSectionCoas' => 'Analysezertifikate',
+          'importSectionHealthConnection' => 'Verbundene Gesundheits-App',
+          'importSectionLabReports' => 'Laborberichte',
+          'importSectionLabReportUploads' => 'Hochgeladene Laborberichte',
+          'importSectionHealthExports' => 'Gesundheits-Exporte',
+          'importSectionProfileAnswers' => 'Antworten über dich',
+          'importSectionReminders' => 'Einstellungen der Erinnerungen',
+          'importSectionLearningProgress' => 'Kurse',
+          'importSectionCommunityQuestions' => 'Fragen in der Community',
+          'importSectionCommunityReplies' => 'Antworten in der Community',
+          'importSectionCommunityWins' => 'Erfolge in der Community',
+          'importSectionCommunityIntro' => 'Vorstellung in der Community',
+          'importSectionAssistantConversation' => 'Chat mit dem Assistenten',
+          'importFieldEmail' => 'E-Mail',
+          'importFieldPhone' => 'Telefon',
+          'importFieldCountryAtSignup' => 'Land bei der Anmeldung',
+          'importFieldLatestCountry' => 'Letztes Land',
+          'importFieldPrivacyRegion' => 'Datenschutz-Region',
+          'importFieldClockFormat' => '12 oder 24 Stunden',
+          'importFieldGender' => 'Geschlecht',
+          'importFieldHeight' => 'Größe',
+          'importFieldGoalWeight' => 'Zielgewicht',
+          'importFieldJoined' => 'Dabei seit',
+          'importFieldMeasurementSystem' => 'Einheiten',
+          'importFieldCalendarWeekStartsOn' => 'Wochenstart',
+          'importFieldColor' => 'Farbe',
+          'importFieldNotes' => 'Notizen',
+          'importFieldDeliveryMethod' => 'Art der Einnahme',
+          'importFieldRotationGroup' => 'Gruppe von Stellen',
+          'importFieldDoseWhenNeeded' => 'Dosis bei Bedarf',
+          'importFieldDosingSchedules' => 'Tage und Uhrzeiten',
+          'importFieldDosingPattern' => 'Rhythmus',
+          'importFieldWeekdays' => 'Wochentage',
+          'importFieldDoseTimes' => 'Uhrzeiten',
+          'importFieldRepeatEveryDays' => 'Abstand in Tagen',
+          'importFieldDaysOn' => 'Tage mit Dosis',
+          'importFieldDaysOff' => 'Tage ohne Dosis',
+          'importFieldCountingFrom' => 'Gezählt ab',
+          'importFieldSteps' => 'Dosis-Stufen',
+          'importFieldWashouts' => 'Pausen',
+          'importFieldPaused' => 'Pausiert',
+          'importFieldStatus' => 'Status',
+          'importFieldFrom' => 'Alter Status',
+          'importFieldTo' => 'Neuer Status',
+          'importFieldBy' => 'Geändert von',
+          'importFieldTreatmentPlan' => 'Zeitplan',
+          'importFieldDose' => 'Dosis',
+          'importFieldAmount' => 'Menge',
+          'importFieldUnit' => 'Einheit',
+          'importFieldDrawAmount' => 'Aufziehmenge',
+          'importFieldDrawVolumeMl' => 'Aufgezogenes Volumen',
+          'importFieldSecondVialLabel' => 'Zweites Vial',
+          'importFieldSecondVialDrawVolumeMl' => 'Volumen aus dem zweiten Vial',
+          'importFieldQuantityUsed' => 'Stückzahl',
+          'importFieldSyringeSizeMl' => 'Spritze',
+          'importFieldDevice' => 'Gerät',
+          'importFieldInventoryKind' => 'Art des Vorrats',
+          'importFieldInventoryLabel' => 'Name des Vials',
+          'importFieldInjectionLocation' => 'Stelle',
+          'importFieldKind' => 'Art',
+          'importFieldCompound' => 'Wirkstoff',
+          'importFieldLabel' => 'Name',
+          'importFieldName' => 'Name',
+          'importFieldUsedFor' => 'Person, für die es ist',
+          'importFieldFor' => 'Person',
+          'importFieldPowder' => 'Menge im Vial',
+          'importFieldComponents' => 'Bestandteile',
+          'importFieldBrand' => 'Marke',
+          'importFieldProductName' => 'Produktname',
+          'importFieldPharmacy' => 'Apotheke',
+          'importFieldLot' => 'Chargennummer',
+          'importFieldBatch' => 'Packungsnummer',
+          'importFieldMixingLiquidVolumeMl' => 'Mischflüssigkeit',
+          'importFieldRemainingVolumeMl' => 'Restmenge',
+          'importFieldMixingLiquidLabel' => 'Name der Mischflüssigkeit',
+          'importFieldMixingLiquidContributions' =>
+            'Flüssigkeit aus mehreren Flaschen',
+          'importFieldBatchAdded' => 'Packung',
+          'importFieldMixed' => 'Gemischt am',
+          'importFieldOpened' => 'Angebrochen am',
+          'importFieldExpires' => 'Haltbar bis',
+          'importFieldPrintedExpiration' => 'Aufgedrucktes Ablaufdatum',
+          'importFieldDiscardAfter' => 'Wegwerfen am',
+          'importFieldFlagged' => 'Markierung',
+          'importFieldWarnings' => 'Warnungen',
+          'importFieldCountryOfOrigin' => 'Herkunftsland',
+          'importFieldContainers' => 'Anzahl der Behälter',
+          'importFieldVolumeMl' => 'Volumen',
+          'importFieldContainer' => 'Art des Vorrats',
+          'importFieldStarts' => 'Beginn',
+          'importFieldEnds' => 'Ende',
+          'importFieldTaken' => 'Zeitpunkt',
+          'importFieldChanged' => 'Zeitpunkt',
+          'importFieldScheduledFor' => 'Zeitpunkt',
+          'importFieldAnswered' => 'Antwort',
+          'importFieldAnswer' => 'Antwort',
+          'importFieldAsked' => 'Gefragt am',
+          'importFieldOptionsOffered' => 'Angebotene Antworten',
+          'importFieldWeekFrom' => 'Erster Tag',
+          'importFieldWeekTo' => 'Letzter Tag',
+          'importFieldGoal' => 'Ziel',
+          'importFieldExperienceLevel' => 'Erfahrung',
+          'importFieldSourcing' => 'Bezugsquelle',
+          'importFieldMonthlySpend' => 'Monatliche Ausgaben',
+          'importFieldAgeRange' => 'Alter',
+          'importFieldWearableType' => 'Wearable',
+          'importFieldBloodTestingFrequency' => 'Häufigkeit der Bluttests',
+          'importFieldReferralSource' => 'Wie du die App gefunden hast',
+          'importFieldReferralDetail' =>
+            'Details, wie du die App gefunden hast',
+          'importFieldProviderInterest' => 'Interesse an Behandlern',
+          'importFieldPeptideTestingInterests' => 'Interesse an Peptid-Tests',
+          'importFieldPeptideTestingFrequency' => 'Häufigkeit der Peptid-Tests',
+          'importFieldPeptideTestingBudget' => 'Budget für Peptid-Tests',
+          'importFieldCompleted' => 'Beantwortet am',
+          'importFieldType' => 'Art der Erinnerung',
+          'importFieldEnabled' => 'An oder aus',
+          'importFieldSkipReason' => 'Grund',
+          'importFieldSkipReasonText' => 'Grund',
+          'importLiquids' => 'Flüssigkeiten',
+          'importSectionInjectionLocations' => 'Stellen',
           'allDoses' => 'Alle Dosen',
           'overviewTitle' => 'Alles in einem Diagramm',
+          _ => null,
+        } ??
+        switch (path) {
           'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
           'overviewRows' => 'Zeilen wählen',
           'overviewShown' => 'Angezeigt',
@@ -6056,6 +6603,13 @@ extension on TranslationsDe {
                 count,
                 one: '${count} Symptomeintrag',
                 other: '${count} Symptomeinträge',
+              ),
+          'importWhichVialHint' => (
+                  {required num count, required Object days}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis, ${days}',
+                other: '${count} Dosen, ${days}',
               ),
           'runOfDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(

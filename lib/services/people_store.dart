@@ -69,7 +69,7 @@ class PeopleStore {
       _db.transaction((txn) async {
         final id = randomId();
         await txn.insert('nikki_people', {'id': id, 'name': name});
-        await _handOver(txn, schedules, supplies, to: id);
+        await handOverIn(txn, schedules, supplies, to: id);
         return id;
       });
 
@@ -118,7 +118,7 @@ class PeopleStore {
     Set<int> supplies, {
     required int to,
   }) =>
-      _db.transaction((txn) => _handOver(txn, schedules, supplies, to: to));
+      _db.transaction((txn) => handOverIn(txn, schedules, supplies, to: to));
 
   Future<void> keep(Stocked part, {required int? person}) =>
       _db.transaction((txn) async {
@@ -134,98 +134,6 @@ class PeopleStore {
         );
         await shareCommonSupplies(txn);
       });
-
-  Future<void> _handOver(
-    Transaction txn,
-    Set<int> schedules,
-    Set<int> supplies, {
-    required int to,
-  }) async {
-    final moved = await _dosesOf(txn, schedules);
-    final batch = txn.batch();
-    for (final id in schedules) {
-      batchSetOwner(batch, 'medication_schedules', id, person: to);
-    }
-    for (final id in moved) {
-      batchSetOwner(batch, 'medication_intakes', id, person: to);
-    }
-    await batch.commit(noResult: true);
-    await _copySites(txn, schedules, moved, to: to);
-
-    final powders = {
-      for (final row in await txn.query(
-        'nikki_vials',
-        columns: ['id'],
-        where: 'supplyItemId IS NULL',
-      ))
-        row['id'],
-    };
-    for (final id in supplies) {
-      await keepFor(
-        txn,
-        powders.contains(id) ? 'nikki_vials' : 'supply_items',
-        id,
-        person: to,
-      );
-    }
-    await shareCommonSupplies(txn);
-  }
-
-  Future<void> _copySites(
-    Transaction txn,
-    Set<int> schedules,
-    Set<int> doses, {
-    required int to,
-  }) async {
-    final groups = {
-      for (final row in await txn.query('nikki_site_groups'))
-        row['id'] as int: row,
-    };
-    final groupOf = {
-      for (final row in await txn.query(
-        'nikki_schedule_states',
-        columns: ['id', 'siteGroup'],
-        where: 'siteGroup IS NOT NULL',
-      ))
-        row['id'] as int: row['siteGroup'] as int,
-    };
-    final sites = <Placement>{
-      for (final row in await txn.query(
-        'medication_intakes',
-        columns: ['id', 'placements'],
-        where: "placements != '[]'",
-        orderBy: 'takenDateTime',
-      ))
-        if (doses.contains(row['id']))
-          ...placementsFromJson(row['placements'] as String),
-    };
-    final copies = <int, int>{};
-    for (final schedule in schedules) {
-      final group = groups[groupOf[schedule]];
-      if (group == null) continue;
-      final id = group['id'] as int;
-      sites.addAll(placementsFromJson(group['sites'] as String));
-      final isOnlyTheirs = groupOf.entries
-          .where((it) => it.value == id)
-          .every((it) => schedules.contains(it.key));
-      if (isOnlyTheirs) {
-        await setOwner(txn, 'nikki_site_groups', id, person: to);
-        continue;
-      }
-      if (!copies.containsKey(id)) {
-        final copy = copies[id] = randomId();
-        await txn.insert('nikki_site_groups', {...group, 'id': copy});
-        await setOwner(txn, 'nikki_site_groups', copy, person: to);
-      }
-      await txn.update(
-        'nikki_schedule_states',
-        {'siteGroup': copies[id]},
-        where: 'id = ?',
-        whereArgs: [schedule],
-      );
-    }
-    await PreferencesService.addStoredPlacements(txn, sites, person: to);
-  }
 
   Future<Set<int>> usersOf(int supplyId) async {
     final people = await ownersIn(_db, 'medication_intakes');
@@ -351,13 +259,108 @@ class PeopleStore {
       );
     }
   }
-
-  Future<Set<int>> _dosesOf(DatabaseExecutor db, Set<int> schedules) async => {
-        for (final row in await db.query(
-          'medication_intakes',
-          columns: ['id'],
-          where: 'scheduleId IN (${schedules.join(',')})',
-        ))
-          row['id'] as int,
-      };
 }
+
+/// @agent claude-opus-5-6
+Future<void> handOverIn(
+  Transaction txn,
+  Set<int> schedules,
+  Set<int> supplies, {
+  required int to,
+}) async {
+  final moved = await _dosesOf(txn, schedules);
+  final batch = txn.batch();
+  for (final id in schedules) {
+    batchSetOwner(batch, 'medication_schedules', id, person: to);
+  }
+  for (final id in moved) {
+    batchSetOwner(batch, 'medication_intakes', id, person: to);
+  }
+  await batch.commit(noResult: true);
+  await _copySites(txn, schedules, moved, to: to);
+
+  final powders = {
+    for (final row in await txn.query(
+      'nikki_vials',
+      columns: ['id'],
+      where: 'supplyItemId IS NULL',
+    ))
+      row['id'],
+  };
+  for (final id in supplies) {
+    await keepFor(
+      txn,
+      powders.contains(id) ? 'nikki_vials' : 'supply_items',
+      id,
+      person: to,
+    );
+  }
+  await shareCommonSupplies(txn);
+}
+
+/// @agent claude-opus-5-6
+Future<void> _copySites(
+  Transaction txn,
+  Set<int> schedules,
+  Set<int> doses, {
+  required int to,
+}) async {
+  final groups = {
+    for (final row in await txn.query('nikki_site_groups'))
+      row['id'] as int: row,
+  };
+  final groupOf = {
+    for (final row in await txn.query(
+      'nikki_schedule_states',
+      columns: ['id', 'siteGroup'],
+      where: 'siteGroup IS NOT NULL',
+    ))
+      row['id'] as int: row['siteGroup'] as int,
+  };
+  final sites = <Placement>{
+    for (final row in await txn.query(
+      'medication_intakes',
+      columns: ['id', 'placements'],
+      where: "placements != '[]'",
+      orderBy: 'takenDateTime',
+    ))
+      if (doses.contains(row['id']))
+        ...placementsFromJson(row['placements'] as String),
+  };
+  final copies = <int, int>{};
+  for (final schedule in schedules) {
+    final group = groups[groupOf[schedule]];
+    if (group == null) continue;
+    final id = group['id'] as int;
+    sites.addAll(placementsFromJson(group['sites'] as String));
+    final isOnlyTheirs = groupOf.entries
+        .where((it) => it.value == id)
+        .every((it) => schedules.contains(it.key));
+    if (isOnlyTheirs) {
+      await setOwner(txn, 'nikki_site_groups', id, person: to);
+      continue;
+    }
+    if (!copies.containsKey(id)) {
+      final copy = copies[id] = randomId();
+      await txn.insert('nikki_site_groups', {...group, 'id': copy});
+      await setOwner(txn, 'nikki_site_groups', copy, person: to);
+    }
+    await txn.update(
+      'nikki_schedule_states',
+      {'siteGroup': copies[id]},
+      where: 'id = ?',
+      whereArgs: [schedule],
+    );
+  }
+  await PreferencesService.addStoredPlacements(txn, sites, person: to);
+}
+
+/// @agent claude-opus-5-6
+Future<Set<int>> _dosesOf(DatabaseExecutor db, Set<int> schedules) async => {
+      for (final row in await db.query(
+        'medication_intakes',
+        columns: ['id'],
+        where: 'scheduleId IN (${schedules.join(',')})',
+      ))
+        row['id'] as int,
+    };

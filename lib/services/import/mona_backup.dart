@@ -20,7 +20,11 @@ class MonaBackup implements Source {
   bool get usesDayStart => true;
 
   @override
-  Future<Incoming?> read(Uint8List file, {required int dayStart}) async {
+  Future<Incoming?> read(
+    Uint8List file, {
+    required int dayStart,
+    Map<String, String> answers = const {},
+  }) async {
     final backup = await BackupFile.parseAsync(file);
     if (backup == null) return null;
     if (backup.isNikkis) throw FormatException(t.importIsNikkiBackup);

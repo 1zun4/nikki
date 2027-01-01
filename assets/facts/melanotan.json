@@ -1,0 +1,387 @@
+{
+  "title": {
+    "en": "Melanotan I and II",
+    "de": "Melanotan I und II"
+  },
+  "facts": [
+    {
+      "id": "melanotan_i_status",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of Scenesse, an implant with melanotan I (afamelanotide), names it for adults with erythropoietic protoporphyria, a disease in which light causes painful reactions. It is meant to let them be in the light longer without pain.",
+        "de": "Die US-Fachinformation von Scenesse, einem Implantat mit Melanotan I (Afamelanotid), nennt es für Erwachsene mit erythropoetischer Protoporphyrie, einer Krankheit, bei der Licht schmerzhafte Reaktionen auslöst. Damit sollen sie länger ohne Schmerzen ins Licht können."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "is indicated to increase pain free light exposure in adult patients with a history of phototoxic reactions from erythropoietic protoporphyria (EPP).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_sun_usa",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In the USA, people with erythropoietic protoporphyria spent 69.4 hours in the sun without pain within 6 months with implants of melanotan I (afamelanotide), and 40.8 with placebo (middle values). The maker and others paid for the study.",
+        "de": "In den USA verbrachten Menschen mit erythropoetischer Protoporphyrie 69,4 Stunden ohne Schmerzen in der Sonne in 6 Monaten mit Implantaten mit Melanotan I (Afamelanotid), und 40,8 mit Placebo (mittlere Werte). Der Hersteller und andere bezahlten die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "94 people with erythropoietic protoporphyria in the USA",
+            "de": "94 Menschen mit erythropoetischer Protoporphyrie in den USA"
+          },
+          "pmid": "26132941",
+          "doi": "10.1056/NEJMoa1411481",
+          "quote": "Patients in the European Union (74 patients) and the United States (94 patients) were randomly assigned, in a 1:1 ratio, to receive a subcutaneous implant containing either afamelanotide or placebo every 60 days […] In the U.S. study, the duration of pain-free time after 6 months was longer in the afamelanotide group (median, 69.4 hours, vs. 40.8 hours in the placebo group; P=0.04). […] (Funded by Clinuvel Pharmaceuticals and others",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_sun_eu",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In the EU, people with erythropoietic protoporphyria spent 6.0 hours in the sun without pain within 9 months with implants of melanotan I (afamelanotide), and 0.8 with placebo (middle values). The maker and others paid for the study.",
+        "de": "In der EU verbrachten Menschen mit erythropoetischer Protoporphyrie 6,0 Stunden ohne Schmerzen in der Sonne in 9 Monaten mit Implantaten mit Melanotan I (Afamelanotid), und 0,8 mit Placebo (mittlere Werte). Der Hersteller und andere bezahlten die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "74 people with erythropoietic protoporphyria in the EU",
+            "de": "74 Menschen mit erythropoetischer Protoporphyrie in der EU"
+          },
+          "pmid": "26132941",
+          "doi": "10.1056/NEJMoa1411481",
+          "quote": "Patients in the European Union (74 patients) and the United States (94 patients) were randomly assigned, in a 1:1 ratio, to receive a subcutaneous implant containing either afamelanotide or placebo every 60 days […] In the European Union study, the duration of pain-free time after 9 months was also longer in the afamelanotide group than in the placebo group (median, 6.0 hours vs. 0.8 hours; P=0.005) […] (Funded by Clinuvel Pharmaceuticals and others",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_dose",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "implant"
+      ],
+      "text": {
+        "en": "For adults with erythropoietic protoporphyria, the US label of Scenesse names one implant with 16 mg of melanotan I (afamelanotide) every 2 months. A trained professional puts it under the skin.",
+        "de": "Für Erwachsene mit erythropoetischer Protoporphyrie nennt die US-Fachinformation von Scenesse ein Implantat mit 16 mg Melanotan I (Afamelanotid) alle 2 Monate. Eine geschulte Fachkraft setzt es unter die Haut."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "in adult patients with a history of phototoxic reactions from erythropoietic protoporphyria (EPP)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "SCENESSE should be administered by a healthcare professional who is proficient in the subcutaneous implantation procedure and has completed training prior to administration . Insert a single implant, containing 16 mg of afamelanotide, using an Cannula . Administer SCENESSE subcutaneously every 2 months",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_sun_protection",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "implant"
+      ],
+      "label": {
+        "en": "Scenesse and sun protection",
+        "de": "Scenesse und Sonnenschutz"
+      },
+      "text": {
+        "en": "People with erythropoietic protoporphyria keep protecting themselves from sun and light while they use the implant Scenesse, says its US label.",
+        "de": "Menschen mit erythropoetischer Protoporphyrie schützen sich auch mit dem Implantat Scenesse weiter vor Sonne und Licht, sagt die US-Fachinformation."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "Maintain sun and light protection measures during treatment with SCENESSE to prevent phototoxic reactions related to EPP.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_side_effects",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "implant"
+      ],
+      "text": {
+        "en": "In studies over 6 months, 21% had a reaction where the implant with melanotan I (afamelanotide) was put in, and 10% with an empty implant. 19% and 14% felt sick, in 4% and 0% the skin turned darker.",
+        "de": "In Studien über 6 Monate hatten 21 % eine Reaktion an der Stelle des Implantats mit Melanotan I (Afamelanotid), und 10 % mit einem leeren Implantat. 19 % und 14 % war übel, bei 4 % und 0 % wurde die Haut dunkler."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "Adverse Reactions Occurring in More Than 2% of Subjects with EPP Through Month 6 […] SCENESSE n (%) N = 125 Vehicle n (%) N = 119 Implant site reaction 1 26 (21%) 12 (10%) Nausea 24 (19%) 17 (14%) […] Skin hyperpigmentation 2 5 (4%) 0 (0%)",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_allergy",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Severe allergic reactions, also life-threatening ones, have been reported with the implant Scenesse. Its US label rules it out after a severe allergic reaction to melanotan I (afamelanotide) or another ingredient.",
+        "de": "Mit dem Implantat Scenesse wurden schwere allergische Reaktionen gemeldet, auch lebensbedrohliche. Die US-Fachinformation schließt es aus nach einer schweren allergischen Reaktion auf Melanotan I (Afamelanotid) oder einen anderen Bestandteil."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "SCENESSE is contraindicated in patients with a history of severe hypersensitivity reaction to afamelanotide or to any of the excipients in SCENESSE .",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "Serious hypersensitivity reactions, including anaphylaxis, have been reported with postmarket use of SCENESSE.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_moles",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The implant Scenesse with melanotan I (afamelanotide) may darken the whole skin as well as moles and freckles. Its US label recommends an examination of the whole skin twice a year.",
+        "de": "Das Implantat Scenesse mit Melanotan I (Afamelanotid) kann die ganze Haut sowie Muttermale und Sommersprossen dunkler machen. Die US-Fachinformation empfiehlt zweimal im Jahr eine Untersuchung der ganzen Haut."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "SCENESSE may lead to generalized increased skin pigmentation and darkening of pre-existing nevi and ephelides because of its pharmacologic effect. A full body skin examination (twice yearly) is recommended to monitor pre-existing and new skin pigmentary lesions.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_moles_melanoma",
+      "compounds": [
+        "melanotan i",
+        "melanotan ii"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A review of uncontrolled use of melanotan I and II describes changes in moles and new, also atypical ones. In 4 case reports, melanoma arose from a mole during or shortly after use. There is no conclusive proof of a link, the authors write.",
+        "de": "Eine Übersicht zur unkontrollierten Anwendung von Melanotan I und II beschreibt Veränderungen von Muttermalen und neue, auch auffällige. In 4 Fallberichten entstand während oder kurz nach der Anwendung schwarzer Hautkrebs aus einem Muttermal. Einen schlüssigen Beweis für einen Zusammenhang gebe es nicht."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "28266027",
+          "doi": "10.1111/ijd.13585",
+          "quote": "unregulated use of both melanotan I and II is associated with cutaneous complications, particularly melanocytic changes in existing moles and newly emerging (dysplastic) nevi. Four case reports have described melanomas emerging from existing moles either during or shortly after the use of melanotan. Although conclusive evidence linking these phenomena is lacking, publications have stressed the importance of awareness",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_pregnancy",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Scenesse says that there are no data on its use in pregnancy, nor on whether melanotan I (afamelanotide) passes into breast milk.",
+        "de": "Laut US-Fachinformation von Scenesse gibt es keine Daten zur Anwendung in der Schwangerschaft und auch nicht dazu, ob Melanotan I (Afamelanotid) in die Muttermilch übergeht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "There are no data on SCENESSE use in pregnant women […] There are no data on the presence of afamelanotide or any of its metabolites in human or animal milk",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_i_storage",
+      "compounds": [
+        "melanotan i"
+      ],
+      "aspect": "storage",
+      "routes": [
+        "implant"
+      ],
+      "text": {
+        "en": "The implant Scenesse is kept in the fridge at 2 to 8 °C and protected from light, says its US label.",
+        "de": "Das Implantat Scenesse lagert im Kühlschrank bei 2 bis 8 °C und vor Licht geschützt, sagt die US-Fachinformation."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Scenesse (USA)",
+          "setId": "94f53286-11dd-7fbb-e053-2a95a90a7c48",
+          "quote": "Store in a refrigerator at 2°C – 8°C (36°F-46°F). Protect from light.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_priapism",
+      "compounds": [
+        "melanotan i",
+        "melanotan ii"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "After injecting melanotan II under the skin, one patient had an erection that would not go away and needed surgery. Another patient, after an injection of melanotan, could not yet have erections again 4 weeks later.",
+        "de": "Nachdem ein Patient Melanotan II unter die Haut gespritzt hatte, bekam er eine Dauererektion und musste operiert werden. Ein anderer konnte nach einer Spritze Melanotan 4 Wochen später noch keine Erektionen haben."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "One patient, described in 2021",
+            "de": "Ein Patient, 2021 beschrieben"
+          },
+          "pmid": "33460908",
+          "doi": "10.1016/j.esxm.2020.100298",
+          "quote": "We describe in this case report a patient presenting with acute ischemic priapism after subcutaneous injection of melanotan II. […] After failing initial management, the patient underwent operative management with penoscrotal decompression […] Melanotan Tanning Injection: A Rare Cause of Priapism. Sex Med 2021",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "One patient, followed for 4 weeks",
+            "de": "Ein Patient, 4 Wochen lang beobachtet"
+          },
+          "pmid": "30796078",
+          "doi": "10.1136/bcr-2018-227644",
+          "quote": "This case study presents a patient attending the accident and emergency department, in a tertiary urology centre, with acute priapism after abdominal subcutaneous injection of melanotan. […] The patient avoided requiring surgical shunting but had not yet recovered erectile function at 4-week follow-up.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_ii_poisoning",
+      "compounds": [
+        "melanotan ii"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A man injected 6 mg of melanotan II under the skin, 6 times the starting dose he knew of. He sweated, trembled, his heart beat up to 146 times a minute, muscle broke down and his kidneys worked poorly. After 3 days he left intensive care.",
+        "de": "Ein Mann spritzte sich 6 mg Melanotan II unter die Haut, das 6-Fache der ihm bekannten Startdosis. Er schwitzte und zitterte, sein Herz schlug bis zu 146-mal in der Minute, Muskeln zerfielen und die Nieren arbeiteten schlecht. Nach 3 Tagen verließ er die Intensivstation."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "One man, 39 years old",
+            "de": "Ein Mann, 39 Jahre alt"
+          },
+          "pmid": "23121206",
+          "doi": "10.3109/15563650.2012.740637",
+          "quote": "A 39 year-old Caucasian male injected subcutaneously 6 mg of Melanotan II purchased over the Internet […] This dose was six times the recommended starting dose per the patient. […] HR 130 bpm that peaked at 146 bpm […] diaphoresis, tachycardia, and diffuse muscle tremors. […] upon discharge from the ICU after 3 days. The substance, which he injected, was analyzed via mass spectrometry and was confirmed to be Melanotan II […] Melanotan II use resulted in systemic toxicity including apparent sympathomimetic symptoms, rhabdomyolysis, and renal dysfunction.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_ii_purity",
+      "compounds": [
+        "melanotan ii"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A forensic laboratory examined the powder from vials labelled melanotan II. It was melanotan II, with a purity of 30%. It is not approved because of safety concerns, the authors write.",
+        "de": "Ein forensisches Labor untersuchte das Pulver aus Fläschchen mit der Aufschrift Melanotan II. Es war Melanotan II, mit einer Reinheit von 30 %. Wegen Sicherheitsbedenken sei es nicht zugelassen, schreiben die Autoren."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "J Forensic Sci (2024)",
+          "pmid": "39302005",
+          "doi": "10.1111/1556-4029.15633",
+          "quote": "the vials were labeled as \"Melanotan II\" […] the reference standard allowed us to confirm the identification with both instruments, and determine the purity of 30%. Melanotan II is not approved on the market due to safety concerns.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_new_moles",
+      "compounds": [
+        "melanotan i",
+        "melanotan ii"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A review collected 179 people in whom many moles appeared suddenly. In 41% the suspected cause was a medicine that suppresses the immune system, chemotherapy or melanotan. Its summary does not say how many of them had used melanotan.",
+        "de": "Eine Übersicht sammelte 179 Menschen, bei denen plötzlich viele Muttermale auftraten. Bei 41 % wurde als Ursache ein Mittel vermutet, das das Immunsystem unterdrückt, eine Chemotherapie oder Melanotan. Wie viele davon Melanotan genommen hatten, nennt die Zusammenfassung nicht."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "31119650",
+          "doi": "10.1007/s40257-019-00444-8",
+          "quote": "Eruptive melanocytic nevi (EMN) is a phenomenon characterized by the sudden onset of nevi. […] 93 articles, representing 179 patients with EMN. The suspected causes were skin and other diseases (50%); immunosuppressive agents, chemotherapy or melanotan (41%)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

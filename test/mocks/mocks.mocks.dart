@@ -241,6 +241,15 @@ class MockSupplyItemProvider extends _i1.Mock
       )) as _i13.Stocked?);
 
   @override
+  int personTaking(int? intakeId) => (super.noSuchMethod(
+        Invocation.method(
+          #personTaking,
+          [intakeId],
+        ),
+        returnValue: 0,
+      ) as int);
+
+  @override
   List<_i14.StoredFile> filesOf(
     _i14.FileHolder? holder,
     int? id,

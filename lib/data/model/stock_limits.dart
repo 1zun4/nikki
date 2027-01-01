@@ -20,11 +20,14 @@ class StockLimits {
   factory StockLimits.parse(String? raw) {
     if (raw == null) return const StockLimits();
     final map = jsonDecode(raw) as Map<String, Object?>;
+    const usual = StockLimits();
+    int? limit(String key, int? usual) =>
+        map.containsKey(key) ? map[key] as int? : usual;
     return StockLimits(
-      vialPercent: map['vialPercent'] as int?,
-      bottleMilliliters: map['bottleMilliliters'] as int?,
-      pieces: map['pieces'] as int?,
-      daysBefore: map['daysBefore'] as int?,
+      vialPercent: limit('vialPercent', usual.vialPercent),
+      bottleMilliliters: limit('bottleMilliliters', usual.bottleMilliliters),
+      pieces: limit('pieces', usual.pieces),
+      daysBefore: limit('daysBefore', usual.daysBefore),
     );
   }
 

@@ -174,10 +174,11 @@ class FactCheck {
   void _checkQuote(_Citation citation, Iterable<String> texts) {
     if (citation.source.checkedBy == QuoteCheck.hand) return;
 
-    final text = texts.map(_withSingleSpaces).join('\n');
+    final sections = [...texts.map(_withSingleSpaces)];
+    final text = sections.join('\n');
     var end = 0;
     for (final part in citation.source.quoteParts.map(_withSingleSpaces)) {
-      if (_wordCount(part) < 3) {
+      if (_wordCount(part) < 3 && !sections.contains(part)) {
         return _problem(
             citation, 'has a quote part shorter than 3 words: "$part"');
       }

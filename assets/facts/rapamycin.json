@@ -1,0 +1,389 @@
+{
+  "title": {
+    "en": "Rapamycin (sirolimus)",
+    "de": "Rapamycin (Sirolimus)"
+  },
+  "facts": [
+    {
+      "id": "rapamycin_status",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "status",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In the US, sirolimus tablets are approved so that the body doesn't reject a transplanted kidney, from the age of 13, and for the disease lymphangioleiomyomatosis.",
+        "de": "In den USA sind Sirolimus-Tabletten zugelassen, damit der Körper eine verpflanzte Niere nicht abstößt, ab 13 Jahren, und für die Krankheit Lymphangioleiomyomatose."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Sirolimus tablet is an mTOR inhibitor indicated for the treatment of patients with lymphangioleiomyomatosis ( 1.3 ). […] Sirolimus is indicated for the prophylaxis of organ rejection in patients aged 13 years or older receiving renal transplants.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_half_life",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 62,
+        "to": 62,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of sirolimus",
+        "de": "Halbwertszeit von Sirolimus"
+      },
+      "text": {
+        "en": "In people with a stable transplanted kidney who took sirolimus repeatedly, its half-life was about 62 hours on average, with a spread of ± 16 hours.",
+        "de": "Bei Menschen mit stabiler verpflanzter Niere, die Sirolimus wiederholt nahmen, lag die Halbwertszeit im Schnitt bei etwa 62 Stunden, mit einer Streuung von ± 16 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Sirolimus pharmacokinetics activity have been determined following oral administration […] The mean ± SD terminal elimination half-life (t ½ ) of sirolimus after multiple dosing in stable renal transplant patients was estimated to be about 62 ± 16 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_ageing_people",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a review of 19 studies on ageing, rapamycin and related substances improved measurements of immune system, heart, vessels and skin in healthy people or people with age-related diseases. The review saw no clear effects on hormones, muscles or nerves.",
+        "de": "In einer Übersicht von 19 Studien zum Altern verbesserten Rapamycin und verwandte Stoffe Messwerte von Immunsystem, Herz, Gefäßen und Haut bei gesunden Menschen oder Menschen mit Alterskrankheiten. Klare Wirkungen auf Hormone, Muskeln oder Nerven sah die Übersicht nicht."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "38310895",
+          "doi": "10.1016/S2666-7568(23)00258-1",
+          "quote": "resulting in 19 included studies. Rapamycin and its derivatives improved physiological parameters associated with ageing in the immune, cardiovascular, and integumentary systems of healthy individuals or individuals with ageing-related diseases. Overall, no significant effects on the endocrine, muscular, or neurological systems were found.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_exercise",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "For 13 weeks, people trained at home 3 times a week and took 6 mg of sirolimus or a placebo once a week. In both groups they then stood up from a chair more often in 30 seconds. With sirolimus they gained 2.13 repetitions less on average. In the main analysis this may be chance, in two others hardly.",
+        "de": "Menschen trainierten 13 Wochen lang 3-mal pro Woche zu Hause und nahmen wöchentlich 6 mg Sirolimus oder ein Placebo. In beiden Gruppen standen sie danach in 30 Sekunden öfter von einem Stuhl auf. Mit Sirolimus gewannen sie im Schnitt 2,13-mal weniger dazu. In der Hauptauswertung kann das Zufall sein, in zwei anderen kaum."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "40 people aged 65 to 85 who moved little",
+            "de": "40 Menschen von 65 bis 85 Jahren, die sich wenig bewegten"
+          },
+          "pmid": "41985884",
+          "doi": "10.1002/jcsm.70274",
+          "quote": "40 sedentary adults aged 65-85 years (mean 72.2 years; 47.5% female) were assigned (1:1) to sirolimus (rapamycin) 6 mg or matched placebo once weekly for 13 weeks. Both groups performed a standardised home-based resistance (chair-stands) and endurance (exercycle) programme three times/week. The primary outcome was the change in 30-s chair-stand repetitions at 13 weeks […] Both groups improved chair-stand performance. The primary intention-to-treat analysis showed an adjusted mean difference (sirolimus-placebo) of -2.13 repetitions (95% CI -4.61 to 0.34; p = 0.089). Sensitivity analyses favoured placebo and reached statistical significance: complete-case analysis (16 sirolimus, 19 placebo) showed a difference of -2.46 repetitions (95% CI -4.87 to -0.06; p = 0.045) and per-protocol analysis (15 sirolimus, 16 placebo) showed -3.44 repetitions",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_healthy_year",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "With 5 or 10 mg of rapamycin once a week for 48 weeks, belly fat around the organs did not change clearly in healthy adults. In women, lean mass and pain improved with 10 mg. Side effects were similar in all groups. All authors work for AgelessRx and own shares in it.",
+        "de": "Mit 5 oder 10 mg Rapamycin einmal pro Woche über 48 Wochen änderte sich das Bauchfett um die Organe bei gesunden Erwachsenen nicht klar. Bei Frauen besserten sich mit 10 mg Magermasse und Schmerzen. Nebenwirkungen waren in allen Gruppen ähnlich. Alle Autoren arbeiten für AgelessRx und besitzen Anteile."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "114 healthy adults who finished the study",
+            "de": "114 gesunde Erwachsene, die die Studie beendeten"
+          },
+          "pmid": "40188830",
+          "doi": "10.18632/aging.206235",
+          "quote": "This 48-week decentralized, double-blinded, randomized, placebo-controlled trial […] in a healthy, normative-aging human cohort. Participants received placebo, 5 mg or 10 mg compounded rapamycin weekly. […] Adverse and serious adverse events were similar across all groups. Visceral adiposity did not change significantly […] Lean tissue mass […] and self-reported pain […] improved significantly for women using 10 mg rapamycin. […] A total of 114 participants completed the study […] GH, VL, AN, MM, SM, AI, and SZ are employees and shareholders of AgelessRx.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_ageing_safety",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "A review of 5 studies with 2,294 people aged 40 or older saw neither side effects nor serious events more often with rapamycin or related medicines by mouth.",
+        "de": "Eine Übersicht von 5 Studien mit 2.294 Menschen ab 40 Jahren sah mit Rapamycin oder verwandten Mitteln zum Schlucken weder Nebenwirkungen noch ernste Ereignisse häufiger."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "43123800",
+          "doi": "10.36849/JDD.10010",
+          "quote": "randomized controlled trials (RCTs) involving adults 40 or older treated with oral mTOR inhibitors. […] 5 RCTs (2,294 participants) met inclusion criteria. Interventions included rapamycin, everolimus, and RTB101. […] Meta-analysis showed no increase in adverse events (RR 0.99; […] or serious adverse events (RR 0.87;",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a later trial over 13 weeks, people who took 6 mg of sirolimus a week reported 99 side effects, and with placebo 63. One of them was a pneumonia that sirolimus may have caused.",
+            "de": "In einer späteren Studie über 13 Wochen wurden mit 6 mg Sirolimus pro Woche 99 Nebenwirkungen gemeldet und mit Placebo 63. Eine davon war eine Lungenentzündung, die Sirolimus ausgelöst haben könnte."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "40 people aged 65 to 85 who moved little",
+                "de": "40 Menschen von 65 bis 85 Jahren, die sich wenig bewegten"
+              },
+              "pmid": "41985884",
+              "doi": "10.1002/jcsm.70274",
+              "quote": "40 sedentary adults aged 65-85 years (mean 72.2 years; 47.5% female) were assigned (1:1) to sirolimus (rapamycin) 6 mg or matched placebo once weekly for 13 weeks. […] the total burden was higher with sirolimus (99 vs. 63 events), including one possibly drug-related serious adverse event (pneumonia).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "An earlier review saw more infections and higher cholesterol in people with age-related diseases who got rapamycin or related substances.",
+            "de": "Eine frühere Übersicht sah bei Menschen mit Alterskrankheiten, die Rapamycin oder verwandte Stoffe bekamen, mehr Infektionen und höheres Cholesterin."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "38310895",
+              "doi": "10.1016/S2666-7568(23)00258-1",
+              "quote": "there were increased numbers of infections and increases in total cholesterol, LDL cholesterol, and triglycerides in individuals with ageing-related diseases.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_dose",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "dose",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "For the disease lymphangioleiomyomatosis, the US label names 2 mg of sirolimus a day to start. The dose is then adjusted until the blood holds 5 to 15 ng/mL at the lowest point, before the next dose.",
+        "de": "Bei der Krankheit Lymphangioleiomyomatose nennt die US-Fachinformation 2 mg Sirolimus am Tag zu Beginn. Danach wird die Dosis angepasst, bis im Blut am tiefsten Punkt, vor der nächsten Einnahme, 5 bis 15 ng/mL sind."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Lymphangioleiomyomatosis Patients: • Administer once daily by mouth, consistently with or without food ( 2 ). • Recommended initial sirolimus dose is 2 mg/day ( 2.4 ). • Adjust the sirolimus dose to achieve sirolimus trough concentrations between 5-15 ng/mL ( 2.4 ).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_food",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Sirolimus and food",
+        "de": "Sirolimus und Essen"
+      },
+      "text": {
+        "en": "The US label has sirolimus taken always with food or always without. In healthy people, a high-fat meal raised the amount that got into the blood by 23 to 35%.",
+        "de": "Laut US-Fachinformation wird Sirolimus immer mit oder immer ohne Essen genommen. Bei gesunden Menschen erhöhte eine fettreiche Mahlzeit die Menge, die ins Blut gelangte, um 23 bis 35 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "both sirolimus oral solution and tablets should be taken consistently with or without food [see Dosage and Administration ( 2 )]. In healthy subjects, a high-fat meal (861.8 kcal, 54.9% kcal from fat) increased the mean total exposure (AUC) of sirolimus by 23 to 35%, compared with fasting.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_grapefruit",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "taking",
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Sirolimus and grapefruit juice",
+        "de": "Sirolimus und Grapefruitsaft"
+      },
+      "text": {
+        "en": "According to the US label, sirolimus must not be taken with grapefruit juice, because the juice slows its breakdown.",
+        "de": "Laut US-Fachinformation darf Sirolimus nicht mit Grapefruitsaft genommen werden, weil der Saft den Abbau hemmt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Because grapefruit juice inhibits the CYP3A4-mediated metabolism of sirolimus, it must not be taken with or be used for dilution of sirolimus tablets",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_immune",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label, written for people with a transplanted kidney among others, warns in a box: because sirolimus weakens the immune system, infections become more likely, and lymphoma and other cancers may develop.",
+        "de": "Die US-Fachinformation, geschrieben unter anderem für Menschen mit verpflanzter Niere, warnt in einem Kasten: Weil Sirolimus das Immunsystem schwächt, werden Infektionen wahrscheinlicher, und Lymphome und andere Krebsarten können entstehen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Increased susceptibility to infection and the possible development of lymphoma and other malignancies may result from immunosuppression […] Only physicians experienced in immunosuppressive therapy and management of renal transplant patients should use sirolimus for prophylaxis of organ rejection in patients receiving renal transplants.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_fertility",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "According to the US label, sirolimus can impair fertility. Reported were ovarian cysts, heavy or missing periods, and semen without sperm. The last mostly returned to normal after stopping.",
+        "de": "Laut US-Fachinformation kann Sirolimus die Fruchtbarkeit beeinträchtigen. Berichtet wurden Zysten an den Eierstöcken, starke oder ausbleibende Regelblutungen und Sperma ohne Samenzellen. Letzteres bildete sich nach dem Absetzen meist zurück."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "male and female fertility may be compromised by the treatment with sirolimus [see Adverse Reactions ( 6.7 ), Nonclinical Toxicology ( 13.1 )] . Ovarian cysts and menstrual disorders (including amenorrhea and menorrhagia) have been reported in females with the use of sirolimus. Azoospermia has been reported in males with the use of sirolimus tablets and has been reversible upon discontinuation of sirolimus in most cases.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_pregnancy",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label says that sirolimus can harm an unborn child. It recommends highly effective contraception to women who can become pregnant, during the treatment and for 12 weeks after it.",
+        "de": "Laut US-Fachinformation kann Sirolimus einem ungeborenen Kind schaden. Sie empfiehlt Frauen, die schwanger werden können, eine sehr sichere Verhütung während der Behandlung und noch 12 Wochen danach."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Can cause fetal harm. Use of highly effective contraception is recommended for females of reproductive potential during treatment and for 12 weeks after final dose of sirolimus",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_interactions",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "According to the US label, sirolimus is not to be taken together with medicines that strongly lower its level, such as rifampin and rifabutin, or strongly raise it, such as ketoconazole, itraconazole, erythromycin and clarithromycin.",
+        "de": "Laut US-Fachinformation soll Sirolimus nicht zusammen mit Mitteln genommen werden, die seinen Spiegel stark senken, etwa Rifampicin und Rifabutin, oder stark erhöhen, etwa Ketoconazol, Itraconazol, Erythromycin und Clarithromycin."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Inducers of CYP3A4 and P-gp may decrease sirolimus concentrations whereas inhibitors of CYP3A4 and P-gp may increase sirolimus concentrations. […] Avoid concomitant use of sirolimus with strong inducers (e.g., rifampin, rifabutin) and strong inhibitors (e.g., ketoconazole, voriconazole, itraconazole, erythromycin, telithromycin, clarithromycin) of CYP3A4 and P-gp.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_side_effects",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In studies of people with a transplanted kidney, each of these affected at least 30% on sirolimus: among others swollen arms or legs, high blood fats, high blood pressure, constipation, diarrhea, headache, anemia and joint pain.",
+        "de": "In Studien mit Menschen mit verpflanzter Niere trafen mit Sirolimus jeweils mindestens 30 % unter anderem: geschwollene Arme oder Beine, hohe Blutfette, hoher Blutdruck, Verstopfung, Durchfall, Kopfschmerzen, Blutarmut und Gelenkschmerzen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "The most common (≥30%) adverse reactions observed with sirolimus in clinical studies for organ rejection prophylaxis in recipients of renal transplantation are: peripheral edema, hypertriglyceridemia, hypertension, hypercholesterolemia, creatinine increased, constipation, abdominal pain, diarrhea, headache, fever, urinary tract infection, anemia, nausea, arthralgia, pain, and thrombocytopenia.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

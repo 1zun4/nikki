@@ -91,7 +91,11 @@ class MeasurementsCsv implements Source {
   bool get usesDayStart => false;
 
   @override
-  Future<Incoming?> read(Uint8List file, {required int dayStart}) async {
+  Future<Incoming?> read(
+    Uint8List file, {
+    required int dayStart,
+    Map<String, String> answers = const {},
+  }) async {
     final String text;
     try {
       text = utf8.decode(file);
