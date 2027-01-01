@@ -9,6 +9,7 @@ import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
@@ -53,6 +54,7 @@ void main() {
     Molecule molecule = KnownMolecules.estradiol,
     Date? expiresOn,
     Date? discardOn,
+    int? owner,
   }) =>
       StockedItem(
         aMedicationSupplyItem(
@@ -70,6 +72,7 @@ void main() {
           discardOn: discardOn,
         ),
         stage: stage,
+        owner: owner,
       );
 
   StockedPowder powder(int id, String amount) => StockedPowder(Vial(
@@ -208,6 +211,39 @@ void main() {
           ),
         ]),
         isEmpty,
+      );
+    });
+  });
+
+  group('with two people', () {
+    List<StockNotice> notices(List<Stocked> stock) => today(() => stockNotices(
+          stock,
+          [DoseHistory(Regimen(schedule()), const [])],
+          const StockLimits(),
+          others: {
+            7: [DoseHistory(Regimen(schedule()), const [])],
+          },
+        ));
+    Map<int, Date?> dates(List<Stocked> stock) =>
+        {for (final it in notices(stock)) it.part.id: it.runsOutOn};
+
+    test('a shared vial runs out for both', () {
+      expect(dates([vial(1, '10')]), {1: _on(3, 6)});
+    });
+
+    test('what is kept for one person lasts for them alone', () {
+      final stock = [vial(1, '6', owner: yourself), vial(2, '3', owner: 7)];
+      expect(dates(stock), {1: _on(3, 7), 2: _on(3, 4)});
+      expect(
+        {for (final it in notices(stock)) it.runOutKey},
+        hasLength(2),
+      );
+    });
+
+    test('their own goes first and leaves the shared one to the other', () {
+      expect(
+        dates([vial(1, '5', owner: yourself), vial(2, '5')]),
+        {1: _on(3, 6), 2: _on(3, 6)},
       );
     });
   });

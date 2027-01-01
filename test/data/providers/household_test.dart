@@ -482,6 +482,13 @@ void main() {
       expect(dosesOf(alex), {dose.id});
     });
 
+    test('a shared supply runs out sooner with the doses of both', () async {
+      Date runsOut() => household.supplyNotices().single.runsOutOn!;
+      final withBoth = runsOut();
+      await household.archive(alex);
+      expect(runsOut().isAfter(withBoth), isTrue);
+    });
+
     test('what an archived person took stays taken', () async {
       await take(diaryOf(alex), 2, 1, supply: 11, dose: 4);
       await household.archive(alex);
