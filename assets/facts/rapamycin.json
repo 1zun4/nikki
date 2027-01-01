@@ -68,17 +68,104 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In a review of 19 studies on ageing, rapamycin and its relatives improved some measurements of immune system, heart, vessels and skin, with no significant effects on hormones, muscles or nerves. Infections and cholesterol rose in people with age-related diseases. Healthy people had no serious side effects put down to them.",
-        "de": "In einer Übersicht von 19 Studien zum Altern verbesserten Rapamycin und Verwandte einige Messwerte von Immunsystem, Herz, Gefäßen und Haut, ohne signifikante Wirkung auf Hormone, Muskeln oder Nerven. Infektionen und Cholesterin stiegen bei Menschen mit Alterskrankheiten. Gesunde hatten keine ernsten Nebenwirkungen dadurch."
+        "en": "In a review of 19 studies on ageing, rapamycin and related substances improved measurements of immune system, heart, vessels and skin in healthy people or people with age-related diseases. The review saw no clear effects on hormones, muscles or nerves.",
+        "de": "In einer Übersicht von 19 Studien zum Altern verbesserten Rapamycin und verwandte Stoffe Messwerte von Immunsystem, Herz, Gefäßen und Haut bei gesunden Menschen oder Menschen mit Alterskrankheiten. Klare Wirkungen auf Hormone, Muskeln oder Nerven sah die Übersicht nicht."
       },
       "sources": [
         {
           "kind": "review",
           "pmid": "38310895",
           "doi": "10.1016/S2666-7568(23)00258-1",
-          "quote": "resulting in 19 included studies. Rapamycin and its derivatives improved physiological parameters associated with ageing in the immune, cardiovascular, and integumentary systems of healthy individuals or individuals with ageing-related diseases. Overall, no significant effects on the endocrine, muscular, or neurological systems were found. […] No serious adverse events attributed to rapamycin and its derivatives were reported in healthy individuals; however, there were increased numbers of infections and increases in total cholesterol, LDL cholesterol, and triglycerides in individuals with ageing-related diseases.",
+          "quote": "resulting in 19 included studies. Rapamycin and its derivatives improved physiological parameters associated with ageing in the immune, cardiovascular, and integumentary systems of healthy individuals or individuals with ageing-related diseases. Overall, no significant effects on the endocrine, muscular, or neurological systems were found.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_exercise",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "For 13 weeks, people trained at home 3 times a week and took 6 mg of sirolimus or a placebo once a week. In both groups they then stood up from a chair more often in 30 seconds. With sirolimus they gained 2.13 repetitions less on average, which may be chance.",
+        "de": "Menschen trainierten 13 Wochen lang 3-mal pro Woche zu Hause und nahmen einmal pro Woche 6 mg Sirolimus oder ein Placebo. In beiden Gruppen standen sie danach in 30 Sekunden öfter von einem Stuhl auf. Mit Sirolimus gewannen sie im Schnitt 2,13 Wiederholungen weniger, was Zufall sein kann."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "40 people aged 65 to 85 who moved little",
+            "de": "40 Menschen von 65 bis 85 Jahren, die sich wenig bewegten"
+          },
+          "pmid": "41985884",
+          "doi": "10.1002/jcsm.70274",
+          "quote": "40 sedentary adults aged 65-85 years (mean 72.2 years; 47.5% female) were assigned (1:1) to sirolimus (rapamycin) 6 mg or matched placebo once weekly for 13 weeks. Both groups performed a standardised home-based resistance (chair-stands) and endurance (exercycle) programme three times/week. The primary outcome was the change in 30-s chair-stand repetitions at 13 weeks […] Both groups improved chair-stand performance. The primary intention-to-treat analysis showed an adjusted mean difference (sirolimus-placebo) of -2.13 repetitions (95% CI -4.61 to 0.34; p = 0.089).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_ageing_safety",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "A review of 5 studies with 2,294 people aged 40 or older saw neither side effects nor serious events more often with rapamycin or related medicines by mouth.",
+        "de": "Eine Übersicht von 5 Studien mit 2.294 Menschen ab 40 Jahren sah mit Rapamycin oder verwandten Mitteln zum Schlucken weder Nebenwirkungen noch ernste Ereignisse häufiger."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "43123800",
+          "doi": "10.36849/JDD.10010",
+          "quote": "randomized controlled trials (RCTs) involving adults 40 or older treated with oral mTOR inhibitors. […] 5 RCTs (2,294 participants) met inclusion criteria. Interventions included rapamycin, everolimus, and RTB101. […] Meta-analysis showed no increase in adverse events (RR 0.99; […] or serious adverse events (RR 0.87;",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In a later trial over 13 weeks, 99 side effects were reported with 6 mg of sirolimus a week and 63 with placebo. One of them was a pneumonia that sirolimus may have caused.",
+            "de": "In einer späteren Studie über 13 Wochen wurden mit 6 mg Sirolimus pro Woche 99 Nebenwirkungen gemeldet und mit Placebo 63. Eine davon war eine Lungenentzündung, die Sirolimus ausgelöst haben könnte."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "40 people aged 65 to 85 who moved little",
+                "de": "40 Menschen von 65 bis 85 Jahren, die sich wenig bewegten"
+              },
+              "pmid": "41985884",
+              "doi": "10.1002/jcsm.70274",
+              "quote": "40 sedentary adults aged 65-85 years (mean 72.2 years; 47.5% female) were assigned (1:1) to sirolimus (rapamycin) 6 mg or matched placebo once weekly for 13 weeks. […] the total burden was higher with sirolimus (99 vs. 63 events), including one possibly drug-related serious adverse event (pneumonia).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        },
+        {
+          "text": {
+            "en": "An earlier review saw more infections and higher cholesterol in people with age-related diseases who got rapamycin or related substances.",
+            "de": "Eine frühere Übersicht sah bei Menschen mit Alterskrankheiten, die Rapamycin oder verwandte Stoffe bekamen, mehr Infektionen und höheres Cholesterin."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "38310895",
+              "doi": "10.1016/S2666-7568(23)00258-1",
+              "quote": "there were increased numbers of infections and increases in total cholesterol, LDL cholesterol, and triglycerides in individuals with ageing-related diseases.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
         }
       ]
     },
@@ -169,15 +256,15 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "The US label warns in a box: because sirolimus weakens the immune system, infections become more likely, and lymphoma and other cancers may develop.",
-        "de": "Die US-Fachinformation warnt in einem Kasten: Weil Sirolimus das Immunsystem schwächt, werden Infektionen wahrscheinlicher, und Lymphome und andere Krebsarten können entstehen."
+        "en": "The US label, written for people with a transplanted kidney among others, warns in a box: because sirolimus weakens the immune system, infections become more likely, and lymphoma and other cancers may develop.",
+        "de": "Die US-Fachinformation, geschrieben unter anderem für Menschen mit verpflanzter Niere, warnt in einem Kasten: Weil Sirolimus das Immunsystem schwächt, werden Infektionen wahrscheinlicher, und Lymphome und andere Krebsarten können entstehen."
       },
       "sources": [
         {
           "kind": "medicineLabel",
           "name": "Sirolimus (USA)",
           "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
-          "quote": "Increased susceptibility to infection and the possible development of lymphoma and other malignancies may result from immunosuppression",
+          "quote": "Increased susceptibility to infection and the possible development of lymphoma and other malignancies may result from immunosuppression […] Only physicians experienced in immunosuppressive therapy and management of renal transplant patients should use sirolimus for prophylaxis of organ rejection in patients receiving renal transplants.",
           "checkedBy": "openFda",
           "checkedOn": "2027-01-01"
         }
@@ -199,6 +286,48 @@
           "name": "Sirolimus (USA)",
           "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
           "quote": "male and female fertility may be compromised by the treatment with sirolimus [see Adverse Reactions ( 6.7 ), Nonclinical Toxicology ( 13.1 )] . Ovarian cysts and menstrual disorders (including amenorrhea and menorrhagia) have been reported in females with the use of sirolimus. Azoospermia has been reported in males with the use of sirolimus tablets and has been reversible upon discontinuation of sirolimus in most cases.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_pregnancy",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label says that sirolimus can harm an unborn child. It recommends highly effective contraception to women who can become pregnant, during the treatment and for 12 weeks after it.",
+        "de": "Laut US-Fachinformation kann Sirolimus einem ungeborenen Kind schaden. Sie empfiehlt Frauen, die schwanger werden können, eine sehr sichere Verhütung während der Behandlung und noch 12 Wochen danach."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Can cause fetal harm. Use of highly effective contraception is recommended for females of reproductive potential during treatment and for 12 weeks after final dose of sirolimus",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "rapamycin_interactions",
+      "compounds": [
+        "rapamycin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "According to the US label, sirolimus is not to be taken together with medicines that strongly lower its level, such as rifampin and rifabutin, or strongly raise it, such as ketoconazole, itraconazole, erythromycin and clarithromycin.",
+        "de": "Laut US-Fachinformation soll Sirolimus nicht zusammen mit Mitteln genommen werden, die seinen Spiegel stark senken, etwa Rifampicin und Rifabutin, oder stark erhöhen, etwa Ketoconazol, Itraconazol, Erythromycin und Clarithromycin."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Sirolimus (USA)",
+          "setId": "1bef7d8f-524b-4218-8fef-6c3f3628d33e",
+          "quote": "Inducers of CYP3A4 and P-gp may decrease sirolimus concentrations whereas inhibitors of CYP3A4 and P-gp may increase sirolimus concentrations. […] Avoid concomitant use of sirolimus with strong inducers (e.g., rifampin, rifabutin) and strong inhibitors (e.g., ketoconazole, voriconazole, itraconazole, erythromycin, telithromycin, clarithromycin) of CYP3A4 and P-gp.",
           "checkedBy": "openFda",
           "checkedOn": "2027-01-01"
         }
