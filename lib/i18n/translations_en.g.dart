@@ -826,8 +826,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Testosterone cypionate'
   String get medicationTestosteroneCypionate => 'Testosterone cypionate';
 
-  /// en: 'Testosterone undecylate'
-  String get medicationTestosteroneUndecylate => 'Testosterone undecylate';
+  /// en: 'Testosterone undecanoate'
+  String get medicationTestosteroneUndecylate => 'Testosterone undecanoate';
 
   /// en: 'Testosterone benzoate'
   String get medicationTestosteroneBenzoate => 'Testosterone benzoate';
@@ -5531,6 +5531,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importHeightOnlyYours =>
       'Nikki keeps height and goal weight only for you. They are left out here.';
 
+  /// en: 'Highest compared with lowest'
+  String get halfLifeHighestToLowest => 'Highest compared with lowest';
+
+  /// en: '{number} to 1'
+  String halfLifeRatio({required Object number}) => '${number} to 1';
+
+  /// en: 'over {number} to 1'
+  String halfLifeRatioAbove({required Object number}) => 'over ${number} to 1';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -6466,7 +6475,7 @@ extension on Translations {
           'medicationTestosteroneEnanthate' => 'Testosterone enanthate',
           'medicationTestosteroneValerate' => 'Testosterone valerate',
           'medicationTestosteroneCypionate' => 'Testosterone cypionate',
-          'medicationTestosteroneUndecylate' => 'Testosterone undecylate',
+          'medicationTestosteroneUndecylate' => 'Testosterone undecanoate',
           'medicationTestosteroneBenzoate' => 'Testosterone benzoate',
           'medicationTestosteroneCypionateSuspension' =>
             'Testosterone cypionate suspension',
@@ -8276,6 +8285,10 @@ extension on Translations {
           'currentGoalRun' => 'Run up to now',
           'importHeightOnlyYours' =>
             'Nikki keeps height and goal weight only for you. They are left out here.',
+          'halfLifeHighestToLowest' => 'Highest compared with lowest',
+          'halfLifeRatio' => ({required Object number}) => '${number} to 1',
+          'halfLifeRatioAbove' => ({required Object number}) =>
+              'over ${number} to 1',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

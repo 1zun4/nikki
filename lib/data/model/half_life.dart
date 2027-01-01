@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:dart_mappable/dart_mappable.dart';
 
 part 'half_life.mapper.dart';
@@ -44,11 +46,20 @@ class HalfLife with HalfLifeMappable {
 
   bool isIn(String quote) => _mention.allMatches(quote).any((mention) {
         final sentence = _sentenceAround(quote, mention);
+        if (_tableRow.firstMatch(sentence.after) case final row?) {
+          final values = [
+            for (final value in _rowValue.allMatches(row[2]!))
+              _valueOf(value[1]!),
+          ];
+          return _unitOf(row[1]!) == unit &&
+              values.contains(from) &&
+              values.contains(to);
+        }
         final quoted = _quantityAfter(mention, sentence);
         return quoted != null &&
             quoted.unit == unit &&
-            quoted.from == from &&
-            quoted.to == to;
+            math.min(quoted.from, quoted.to) == from &&
+            math.max(quoted.from, quoted.to) == to;
       });
 }
 
@@ -78,9 +89,14 @@ final _tableCell = RegExp(
   '^$_halfLife\\s*\\($_time\\)\\*?\\s+($_number)(?![\\w.·])',
   caseSensitive: false,
 );
+final _tableRow = RegExp(
+  '^$_halfLife\\s*\\($_time\\)((?:\\s+$_number\\s*±\\s*$_number)+)',
+  caseSensitive: false,
+);
+final _rowValue = RegExp('($_number)\\s*±');
 final _quantity = RegExp(
   '(?<![\\w.,·-])($_number)$_deviation'
-  '(?:\\s*(?:-|–|to)\\s*($_number)$_deviation)?'
+  '(?:\\s*(?:-|–|to|vs)\\s*($_number)$_deviation)?'
   '\\s*$_time(?![\\w/^-])',
   caseSensitive: false,
 );

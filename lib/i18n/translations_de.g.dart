@@ -419,7 +419,7 @@ class TranslationsDe extends Translations
   @override
   String get medicationTestosteroneCypionate => 'Testosteroncypionat';
   @override
-  String get medicationTestosteroneUndecylate => 'Testosteronundecylat';
+  String get medicationTestosteroneUndecylate => 'Testosteronundecanoat';
   @override
   String get medicationTestosteroneBenzoate => 'Testosteronbenzoat';
   @override
@@ -3865,6 +3865,12 @@ class TranslationsDe extends Translations
   @override
   String get ok => 'OK';
   @override
+  String get halfLifeHighestToLowest => 'Höchster zu niedrigstem Stand';
+  @override
+  String halfLifeRatio({required Object number}) => '${number} zu 1';
+  @override
+  String halfLifeRatioAbove({required Object number}) => 'über ${number} zu 1';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4642,7 +4648,7 @@ extension on TranslationsDe {
           'medicationTestosteroneEnanthate' => 'Testosteronenantat',
           'medicationTestosteroneValerate' => 'Testosteronvalerat',
           'medicationTestosteroneCypionate' => 'Testosteroncypionat',
-          'medicationTestosteroneUndecylate' => 'Testosteronundecylat',
+          'medicationTestosteroneUndecylate' => 'Testosteronundecanoat',
           'medicationTestosteroneBenzoate' => 'Testosteronbenzoat',
           'medicationTestosteroneCypionateSuspension' =>
             'Testosteroncypionat-Suspension',
@@ -6583,6 +6589,10 @@ extension on TranslationsDe {
           'needleTypeStandard' => 'Standard',
           'needleTypeLowDeadSpace' => 'Wenig Totraum',
           'ok' => 'OK',
+          'halfLifeHighestToLowest' => 'Höchster zu niedrigstem Stand',
+          'halfLifeRatio' => ({required Object number}) => '${number} zu 1',
+          'halfLifeRatioAbove' => ({required Object number}) =>
+              'über ${number} zu 1',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

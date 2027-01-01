@@ -6,6 +6,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/model/injection_type.dart';
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -228,6 +229,7 @@ void main() {
                 'aspect',
                 'halfLife',
                 'routes',
+                'ester',
                 'label',
                 'text',
                 'sources',
@@ -262,7 +264,8 @@ void main() {
         for (final fact in facts)
           if (fact.halfLife case final halfLife?)
             for (final compound in fact.compounds)
-              compound: (
+              [compound, if (fact.ester case final ester?) ester.name]
+                  .join(' '): (
                 _rounded(halfLife.shortestHours),
                 _rounded(halfLife.longestHours),
                 fact.routes.join(' '),
@@ -287,6 +290,7 @@ void main() {
         'liraglutide': (13, 13, 'injection'),
         'metformin': (6.2, 6.2, 'oral'),
         'pioglitazone': (3, 7, 'oral'),
+        'progesterone': (19.6, 28.1, 'intramuscular'),
         'raloxifene': (27.7, 27.7, 'oral'),
         'rapamycin': (62, 62, 'oral'),
         'retatrutide': (144, 144, 'injection'),
@@ -297,12 +301,17 @@ void main() {
         'ta-1': (2, 2, 'injection'),
         'tamoxifen': (120, 168, 'oral'),
         'tesofensine': (234, 234, 'oral'),
+        'testosterone cypionate': (192, 192, 'intramuscular'),
+        'testosterone undecylate': (501.6, 813.6, 'intramuscular'),
         'tirzepatide': (120, 144, 'injection'),
       });
     });
 
     test('routes that exist', () {
-      final routes = AdministrationRoute.values.map((it) => it.name).toSet();
+      final routes = {
+        for (final route in AdministrationRoute.values) route.name,
+        for (final type in InjectionType.values) type.name,
+      };
       expect(
           facts
               .where((fact) => !routes.containsAll(fact.routes))

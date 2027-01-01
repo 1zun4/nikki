@@ -1548,5 +1548,9 @@
   "syringeTypeFixedNeedle": "Feste Nadel",
   "needleTypeStandard": "Standard",
   "needleTypeLowDeadSpace": "Wenig Totraum",
-  "ok": "OK"
+  "ok": "OK",
+  "halfLifeHighestToLowest": "Höchster zu niedrigstem Stand",
+  "halfLifeRatio": "{{number}} zu 1",
+  "halfLifeRatioAbove": "über {{number}} zu 1",
+  "medicationTestosteroneUndecylate": "Testosteronundecanoat"
 }

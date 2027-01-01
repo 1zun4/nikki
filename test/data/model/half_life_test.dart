@@ -109,6 +109,29 @@ void main() {
       HalfLife(from: 3),
       [HalfLife(from: 9)],
     ),
+    (
+      'two groups compared',
+      'had a longer half-life than TU in tea seed oil (33.9+/-4.9 vs '
+          '20.9+/-6.0 days (mean pm S.E.M.)).',
+      HalfLife(from: 20.9, to: 33.9, unit: TimeUnit.days),
+      [
+        HalfLife(from: 4.9, to: 33.9, unit: TimeUnit.days),
+        HalfLife(from: 20.9, unit: TimeUnit.days),
+        HalfLife(from: 20.9, to: 33.9),
+      ],
+    ),
+    (
+      'a row of a table',
+      'T max (hr) 5.6 ± 1.84 8.2 ± 6.43 t 1/2 (hr) 55.13 ± 28.04 28.05 ± '
+          '16.87 34.8 ± 11.3 19.6 ± 6.0',
+      HalfLife(from: 19.6, to: 28.05),
+      [
+        HalfLife(from: 16.87),
+        HalfLife(from: 6),
+        HalfLife(from: 8.2),
+        HalfLife(from: 19.6, to: 28.05, unit: TimeUnit.days),
+      ],
+    ),
   ]) {
     test('reads $name', () {
       expect(right.isIn(quote), isTrue);

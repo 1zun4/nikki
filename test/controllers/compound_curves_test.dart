@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
@@ -81,6 +82,7 @@ void main() {
     Date? scheduledDate,
     TimeOfDay? scheduledTime,
     InjectionType? injectionType,
+    Ester? ester,
   }) =>
       MedicationIntake(
         id: id,
@@ -94,6 +96,7 @@ void main() {
         scheduledDate: scheduledDate,
         scheduledTime: scheduledTime,
         injectionType: injectionType,
+        ester: ester,
       );
 
   MedicationSchedule schedule(
@@ -103,6 +106,7 @@ void main() {
     Molecule molecule = _semaglutide,
     Date? startDate,
     AdministrationRoute route = _injection,
+    Ester? ester,
   }) =>
       MedicationSchedule(
         id: id,
@@ -113,6 +117,7 @@ void main() {
         molecule: molecule,
         administrationRoute: route,
         dosingBasis: DosingBasis.mass,
+        ester: ester,
       );
 
   VialHistory blendVial(
@@ -239,13 +244,156 @@ void main() {
         fact(['semaglutide'])
       ],
     );
-    expect((last.isIntravenous, last.halfLife), (true, null));
+    expect(
+        (last.injectionType, last.halfLife), (InjectionType.intravenous, null));
     expect(last.source, isNull);
     expect(last.planned, isNotEmpty);
-    expect(first.isIntravenous, isFalse);
+    expect(first.injectionType, isNull);
     expect(first.halfLife, isNotNull);
     expect(first.planned, isEmpty);
     expect(only([skin]).planned, isNotEmpty);
+  });
+
+  group('a half-life measured in a muscle', () {
+    final shipped = [
+      for (final name in ['testosterone', 'progesterone'])
+        ...FactTopicMapper.fromJson(
+          File('assets/facts/$name.json').readAsStringSync(),
+        ).facts,
+    ];
+    const testosterone = KnownMolecules.testosterone;
+    const progesterone = KnownMolecules.progesterone;
+
+    String? sourceOf(
+      Molecule molecule, {
+      AdministrationRoute route = _injection,
+      InjectionType? type,
+      Ester? ester,
+    }) =>
+        curvesOf(
+          [
+            intake(1, june(11), '50',
+                molecule: molecule,
+                route: route,
+                injectionType: type,
+                ester: ester),
+          ],
+          facts: shipped,
+        ).single.source?.id;
+
+    test('counts for its ester only', () {
+      expect({
+        for (final ester in [null, ...Ester.values])
+          ester: sourceOf(testosterone, ester: ester),
+      }, {
+        for (final ester in [null, ...Ester.values]) ester: null,
+        Ester.cypionate: 'testosterone_cypionate_half_life',
+        Ester.undecylate: 'testosterone_undecanoate_half_life',
+      });
+      expect(sourceOf(progesterone), 'progesterone_injection_half_life');
+    });
+
+    test('counts neither under the skin, nor in a vein, nor swallowed', () {
+      for (final (molecule, ester) in [
+        (testosterone, Ester.cypionate),
+        (testosterone, Ester.undecylate),
+        (progesterone, null),
+      ]) {
+        for (final type in InjectionType.values) {
+          expect(
+            sourceOf(molecule, ester: ester, type: type),
+            type == InjectionType.intramuscular ? isNotNull : isNull,
+            reason: '${molecule.name} ${type.name}',
+          );
+        }
+        for (final route in AdministrationRoute.values) {
+          if (route == _injection || route == AdministrationRoute.patch) {
+            continue;
+          }
+          expect(sourceOf(molecule, ester: ester, route: route), isNull,
+              reason: '${molecule.name} ${route.name}');
+        }
+      }
+    });
+
+    test('keeps esters and ways apart, with the planned doses of each', () {
+      final weekly = schedule(
+        const DailySchedule(intakeTimes: [_eight]),
+        molecule: testosterone,
+        ester: Ester.cypionate,
+      );
+      final curves = curvesOf(
+        [
+          intake(1, june(8), '50',
+              molecule: testosterone, ester: Ester.cypionate),
+          intake(2, june(9), '60',
+              molecule: testosterone,
+              ester: Ester.cypionate,
+              injectionType: InjectionType.subcutaneous),
+          intake(3, june(10), '70',
+              molecule: testosterone, ester: Ester.enanthate),
+          intake(4, june(11), '80',
+              molecule: testosterone,
+              ester: Ester.cypionate,
+              injectionType: InjectionType.intramuscular,
+              scheduleId: 1),
+        ],
+        regimens: [Regimen(weekly)],
+        facts: shipped,
+      );
+
+      expect(
+        [
+          for (final curve in curves)
+            (
+              curve.ester,
+              [for (final dose in curve.taken) dose.amount],
+              curve.halfLife?.longestHours,
+              curve.planned.isNotEmpty,
+            ),
+        ].toString(),
+        [
+          (Ester.cypionate, [50.0, 80.0], 192.0, true),
+          (Ester.enanthate, [70.0], null, false),
+          (Ester.cypionate, [60.0], null, false),
+        ].toString(),
+      );
+    });
+
+    test('gives way to a typed one, for every ester together', () {
+      final curve = curvesOf(
+        [
+          intake(1, june(8), '50',
+              molecule: testosterone, ester: Ester.cypionate),
+          intake(2, june(9), '60',
+              molecule: testosterone,
+              ester: Ester.enanthate,
+              injectionType: InjectionType.subcutaneous),
+        ],
+        typed: {'testosterone': mg('100')},
+        facts: shipped,
+      ).single;
+
+      expect(curve.source, isNull);
+      expect(curve.halfLife!.longestHours, 100);
+      expect(curve.taken, hasLength(2));
+    });
+
+    test('leaves the injections of other compounds together', () {
+      final curve = curvesOf(
+        [
+          intake(1, june(8), '1'),
+          intake(2, june(9), '1', injectionType: InjectionType.subcutaneous),
+          intake(3, june(10), '1', injectionType: InjectionType.intramuscular),
+        ],
+        facts: [
+          fact(['semaglutide']),
+          ...shipped,
+        ],
+      ).single;
+
+      expect(curve.taken, hasLength(3));
+    });
   });
 
   test('the dose that was taken counts, not the one of the schedule', () {

@@ -134,9 +134,9 @@ extension SiteHistory on List<MedicationIntake> {
 }
 
 /// @agent claude-opus-5-6
+MedicationIntake? lastTaken(Iterable<MedicationIntake> intakes) =>
+    maxBy(intakes.where((it) => it.isTaken), (it) => it.takenDateTime!);
+
+/// @agent claude-opus-5-6
 bool isGivenIntravenously(Iterable<MedicationIntake> intakes) =>
-    maxBy(
-      intakes.where((it) => it.isTaken),
-      (it) => it.takenDateTime!,
-    )?.isIntravenous ??
-    false;
+    lastTaken(intakes)?.isIntravenous ?? false;

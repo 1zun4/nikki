@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/half_life.dart';
 import 'package:mona/data/model/lab_marker.dart';
 
@@ -45,6 +46,7 @@ class Fact extends Statement with FactMappable {
   final FactAspect? aspect;
   final LocalizedText? label;
   final List<String> routes;
+  final Ester? ester;
   final List<Statement> disagreeing;
 
   Fact({
@@ -56,6 +58,7 @@ class Fact extends Statement with FactMappable {
     this.label,
     super.halfLife,
     this.routes = const [],
+    this.ester,
     required super.text,
     required super.sources,
     this.disagreeing = const [],
@@ -79,6 +82,8 @@ class Fact extends Statement with FactMappable {
         throw ArgumentError('$id is not about a half-life');
       }
       if (routes.isEmpty) throw ArgumentError('$id has no route');
+    } else if (ester != null) {
+      throw ArgumentError('$id names an ester without its half-life');
     }
   }
 
