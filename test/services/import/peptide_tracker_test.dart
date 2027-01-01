@@ -6,6 +6,7 @@ import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/schedule_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
@@ -25,8 +26,10 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/i18n/helpers/merge_row_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/db/app_database.dart';
+import 'package:mona/services/db/nikki_schema.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/services/import/peptide_tracker.dart';
 import 'package:mona/services/import/source.dart';
@@ -1390,6 +1393,33 @@ void main() {
           ],
         );
 
+    for (final locale in AppLocale.values) {
+      if (!const {AppLocale.en, AppLocale.de}.contains(locale)) continue;
+      test('is shown in words, ${locale.languageCode}', () async {
+        LocaleSettings.setLocaleSync(locale);
+        final format = DateFormat.yMMMd(locale.languageCode);
+        final raw = RegExp(r'[{}\[\]|]|T\d\d:|null|\d{4}-\d\d|\d:\d\b|true');
+        final merge = await prepare(export());
+        for (final row in merge.rows) {
+          final words = '${row.title(format)}\n'
+              '${row.localizedChange(format)}';
+          expect(words.trim(), isNotEmpty, reason: row.table);
+          expect(words, isNot(contains(raw)), reason: row.table);
+        }
+      });
+    }
+
+    test('has words for every table a source can fill', () async {
+      final shown = {for (final display in mergeTables) display.table};
+      expect(
+          await diaryTables(db),
+          everyElement(isIn({
+            ...shown,
+            'nikki_imported_rows',
+            'nikki_owners',
+          })));
+    });
+
     test('twice changes nothing', () async {
       await import(export());
       final before = await db.dump();
@@ -1425,6 +1455,21 @@ void main() {
       expect((await vials()).single.remainingDose, number('3.5'));
       expect({for (final (table, _) in news(merge)) table},
           {'medication_intakes'});
+    });
+
+    test('a new dose does not lower a level that stayed', () async {
+      await import(export());
+      final more = export(
+        moreDoses: [aLoggedDose('Jan 12, 2026 9:05 PM GMT+1')],
+        morePlanned: [aPlannedDose('Jan 12, 2026 9:00 PM GMT+1')],
+      );
+      final merge = await import(more);
+      expect(news(merge), {('medication_intakes', MergeState.added)});
+      final vial = (await vials()).single;
+      expect(vial.remainingDose, number('3.75'));
+      expect((await readVialHistories(db, {vial.id}))[vial.id]!.left,
+          number('3.75'));
+      expect(news(await prepare(more)), isEmpty);
     });
 
     test('a dose changed there is offered', () async {
