@@ -1110,13 +1110,31 @@ void main() {
       final peak = List.generate(points.length, (index) => index).lastWhere(
           (index) =>
               index > 0 &&
-              points[index].x < dayX(ago(7)) &&
-              points[index].y > points[index - 1].y + 1);
-      final later = points.firstWhere((it) => it.x >= points[peak].x + 2);
-      final share = math.pow(0.5, (later.x - points[peak].x) / 2);
-      expect(later.y, closeTo(points[peak].y * share, 0.01));
+              index + 1 < points.length &&
+              points[index + 1].x < dayX(ago(7)) &&
+              points[index].y > points[index - 1].y &&
+              points[index].y >= points[index + 1].y);
+      var rose = peak;
+      while (rose > 0 && points[rose].y > points[rose - 1].y) {
+        rose--;
+      }
+      expect(points[peak].x - points[rose].x, closeTo(2, 0.25));
+      var falling = (0, 0);
+      var since = 0;
+      for (var index = 1; index < points.length; index++) {
+        if (points[index].y > points[index - 1].y) {
+          since = index;
+        } else if (index - since > falling.$2 - falling.$1) {
+          falling = (since, index);
+        }
+      }
+      final earlier =
+          points.firstWhere((it) => it.x >= points[falling.$1].x + 6);
+      final later = points.firstWhere((it) => it.x >= earlier.x + 2);
+      expect(later.y / earlier.y, closeTo(math.pow(0.5, 2 * 24 / 48), 0.02));
       expect(points.last.x, wallClockX(now));
-      expect(points.first.y, 4);
+      expect(points.first.y, 0);
+      expect(points[1].y, greaterThan(0));
       expect(curve.valueOn(today), isNotNull);
       expect(curve.valueOn(today.add(const Duration(days: 1))), isNull);
       expect(curve.valueOn(ago(121)), isNull);
