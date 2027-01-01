@@ -186,6 +186,9 @@
         "bremelanotide"
       ],
       "aspect": "dose",
+      "routes": [
+        "injection"
+      ],
       "text": {
         "en": "For women before menopause with low desire that distresses them, the US label of Vyleesi names 1.75 mg under the skin of the belly or thigh, at least 45 minutes before sex. At most one dose in 24 hours; more than 8 a month are not recommended.",
         "de": "Für Frauen vor den Wechseljahren mit geringer Lust, die sie belastet, nennt die US-Fachinformation von Vyleesi 1,75 mg unter die Haut von Bauch oder Oberschenkel, mindestens 45 Minuten vor dem Sex. Höchstens eine Dosis in 24 Stunden; mehr als 8 im Monat werden nicht empfohlen."
@@ -215,6 +218,9 @@
         "bremelanotide"
       ],
       "aspect": "taking",
+      "routes": [
+        "injection"
+      ],
       "label": {
         "en": "When to stop Vyleesi",
         "de": "Wann man Vyleesi absetzt"

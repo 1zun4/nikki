@@ -81,6 +81,9 @@
         "melanotan i"
       ],
       "aspect": "dose",
+      "routes": [
+        "implant"
+      ],
       "text": {
         "en": "For adults with erythropoietic protoporphyria, the US label of Scenesse names one implant with 16 mg of melanotan I (afamelanotide) every 2 months. A trained professional puts it under the skin.",
         "de": "Für Erwachsene mit erythropoetischer Protoporphyrie nennt die US-Fachinformation von Scenesse ein Implantat mit 16 mg Melanotan I (Afamelanotid) alle 2 Monate. Eine geschulte Fachkraft setzt es unter die Haut."
@@ -110,6 +113,9 @@
         "melanotan i"
       ],
       "aspect": "taking",
+      "routes": [
+        "implant"
+      ],
       "label": {
         "en": "Scenesse and sun protection",
         "de": "Scenesse und Sonnenschutz"
@@ -135,6 +141,9 @@
         "melanotan i"
       ],
       "aspect": "sideEffects",
+      "routes": [
+        "implant"
+      ],
       "text": {
         "en": "In studies over 6 months, 21% had a reaction where the implant with melanotan I (afamelanotide) was put in, and 10% with an empty implant. 19% and 14% felt sick, in 4% and 0% the skin turned darker.",
         "de": "In Studien über 6 Monate hatten 21 % eine Reaktion an der Stelle des Implantats mit Melanotan I (Afamelanotid), und 10 % mit einem leeren Implantat. 19 % und 14 % war übel, bei 4 % und 0 % wurde die Haut dunkler."
@@ -248,6 +257,9 @@
         "melanotan i"
       ],
       "aspect": "storage",
+      "routes": [
+        "implant"
+      ],
       "text": {
         "en": "The implant Scenesse is kept in the fridge at 2 to 8 °C and protected from light, says its US label.",
         "de": "Das Implantat Scenesse lagert im Kühlschrank bei 2 bis 8 °C und vor Licht geschützt, sagt die US-Fachinformation."
@@ -298,7 +310,7 @@
       "aspect": "warnings",
       "text": {
         "en": "A review collected 179 people in whom many moles appeared suddenly. In 41% the suspected cause was a medicine that suppresses the immune system, chemotherapy or melanotan. Its summary does not say how many of them had used melanotan.",
-        "de": "Eine Übersicht sammelte 179 Menschen, bei denen plötzlich viele Muttermale auftraten. Bei 41 % galt als Ursache ein Mittel, das das Immunsystem unterdrückt, eine Chemotherapie oder Melanotan. Wie viele davon Melanotan genommen hatten, nennt die Zusammenfassung nicht."
+        "de": "Eine Übersicht sammelte 179 Menschen, bei denen plötzlich viele Muttermale auftraten. Bei 41 % wurde als Ursache ein Mittel vermutet, das das Immunsystem unterdrückt, eine Chemotherapie oder Melanotan. Wie viele davon Melanotan genommen hatten, nennt die Zusammenfassung nicht."
       },
       "sources": [
         {
