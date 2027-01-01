@@ -76,7 +76,7 @@ void main() {
     await tester.settle();
     await tester.pageBack();
     await tester.settle();
-    expect(inTile('libraryCourse', find.text('Continue: IU, mg and µg')),
+    expect(inTile('libraryCourse', find.text('Continue: What is an IU?')),
         findsOneWidget);
   });
 
@@ -91,8 +91,7 @@ void main() {
       expect(inTile('lesson_${lesson.id}', find.text(lesson.title.en)),
           findsOneWidget);
     }
-    expect(inTile('lesson_iu', find.text('3 facts')), findsOneWidget);
-    expect(inTile('lesson_drawing', find.text('1 fact')), findsOneWidget);
+    expect(inTile('lesson_iu', find.text('4 facts')), findsOneWidget);
   });
 
   testWidgets('a lesson is done when somebody says so, and can be undone',
@@ -107,7 +106,7 @@ void main() {
     expect(key('lessonMarkDone'), findsNothing);
     await tester.pageBack();
     await tester.settle();
-    expect(inTile('lesson_iu', find.text('3 facts • Done')), findsOneWidget);
+    expect(inTile('lesson_iu', find.text('4 facts • Done')), findsOneWidget);
     expect(inTile('lesson_iu', find.byIcon(Symbols.check_circle_rounded)),
         findsOneWidget);
     expect(find.byIcon(Symbols.check_circle_rounded), findsOneWidget);
@@ -134,11 +133,11 @@ void main() {
         findsOneWidget);
 
     await mark(tester, 'storage');
-    expect(inTile('courseContinue', find.text('Was it the medicine?')),
+    expect(inTile('courseContinue', find.text('Does a diary help?')),
         findsOneWidget);
     await tester.tapShown(key('courseContinue'));
-    expect(tester.widget<LessonPage>(find.byType(LessonPage)).lesson.id,
-        'complaints');
+    expect(
+        tester.widget<LessonPage>(find.byType(LessonPage)).lesson.id, 'diary');
   });
 
   testWidgets('nothing is left to continue when all is done', (tester) async {
@@ -179,11 +178,11 @@ void main() {
       preferences: diary.preferences.of(7),
     ));
     await tester.settle();
-    expect(inTile('lesson_iu', find.text('3 facts')), findsOneWidget);
+    expect(inTile('lesson_iu', find.text('4 facts')), findsOneWidget);
     expect(inTile('courseContinue', find.text(t.courseStart)), findsOneWidget);
 
     await show(tester, const CoursePage());
-    expect(inTile('lesson_iu', find.text('3 facts • Done')), findsOneWidget);
+    expect(inTile('lesson_iu', find.text('4 facts • Done')), findsOneWidget);
   });
 
   testWidgets('a lesson shows its facts in order, each with its source',
@@ -268,6 +267,30 @@ void main() {
       expect(tester.getBottomLeft(find.text('Hello')).dy,
           lessThan(tester.getTopLeft(find.byType(FactTile)).dy));
     });
+
+    for (final (language, text) in [
+      ('en', 'One.\n\nTwo.'),
+      ('de', 'Eins.\n\nZwei.'),
+    ]) {
+      for (final textScale in [1.0, 2.0]) {
+        testWidgets('is whole in $language at $textScale', (tester) async {
+          tester.sized(const Size(320, 3000));
+          LocaleSettings.setLocaleRawSync(language);
+          final filled = lesson(LessonText(
+            en: 'One.\n\nTwo.',
+            de: 'Eins.\n\nZwei.',
+          ));
+          await tester.pumpWidget(diary.wrap(
+            LessonPage(filled),
+            textScale: textScale,
+            locale: Locale(language),
+          ));
+          await tester.pumpAndSettle();
+          expect(inTile('lessonText', find.text(text)), findsOneWidget);
+          expect(cutTexts(tester), isEmpty);
+        });
+      }
+    }
   });
 
   for (final language in ['en', 'de']) {

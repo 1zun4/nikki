@@ -81,7 +81,8 @@ void main() {
 
     test('asks questions and says nothing itself', () {
       for (final lesson in course.lessons) {
-        expect(lesson.text?.isEmpty, isTrue, reason: lesson.id);
+        expect(lesson.title.en, endsWith('?'), reason: lesson.id);
+        expect(lesson.title.de, endsWith('?'), reason: lesson.id);
         for (final section in lesson.sections) {
           expect(section.question?.en, endsWith('?'), reason: lesson.id);
           expect(section.question?.de, endsWith('?'), reason: lesson.id);

@@ -21,7 +21,7 @@ const _semaglutide = 'Semaglutide';
 const _topics = 'By topic';
 const _inDiary = 'In your diary';
 const _weeklyPen = 'Weekly pen';
-const _unitsLesson = 'IU, mg and µg';
+const _unitsLesson = 'What is an IU?';
 const _noFacts = 'Nikki has no facts on Adipotide';
 
 final _list = find.descendant(
@@ -93,7 +93,7 @@ void main() {
     await $('Mark as done').scrollTo().tap();
     await $('Mark as not done').waitUntilVisible();
     await $.goBack();
-    await $('3 facts • Done').waitUntilVisible();
+    await $('4 facts • Done').waitUntilVisible();
     await $('Continue').scrollTo(scrollDirection: AxisDirection.up);
     expect($('Who was studied?'), findsWidgets);
     await $.goBack();

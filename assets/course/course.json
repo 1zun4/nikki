@@ -20,6 +20,15 @@
           "sections": [
             {
               "question": {
+                "en": "How long is the chain?",
+                "de": "Wie lang ist die Kette?"
+              },
+              "facts": [
+                "peptide_length"
+              ]
+            },
+            {
+              "question": {
                 "en": "What are they made of?",
                 "de": "Woraus bestehen sie?"
               },
@@ -27,6 +36,15 @@
                 "ghk_cu_mechanism",
                 "kpv_mechanism",
                 "ara_290_mechanism"
+              ]
+            },
+            {
+              "question": {
+                "en": "How are they made?",
+                "de": "Wie werden sie hergestellt?"
+              },
+              "facts": [
+                "peptide_making"
               ]
             },
             {
@@ -58,8 +76,7 @@
                 "de": "Welche bildet der Körper selbst?"
               },
               "facts": [
-                "gonadorelin_mechanism",
-                "cagrilintide_mechanism"
+                "gonadorelin_mechanism"
               ]
             },
             {
@@ -70,7 +87,8 @@
               "facts": [
                 "semaglutide_mechanism",
                 "tirzepatide_mechanism",
-                "ghrh_analogs_mechanism"
+                "ghrh_analogs_mechanism",
+                "cagrilintide_mechanism"
               ],
               "compound": "semaglutide"
             }
@@ -173,6 +191,16 @@
           "sections": [
             {
               "question": {
+                "en": "What does it say?",
+                "de": "Was sagt sie?"
+              },
+              "facts": [
+                "half_life_meaning",
+                "half_life_exceptions"
+              ]
+            },
+            {
+              "question": {
                 "en": "What is left after each one?",
                 "de": "Was bleibt nach jeder übrig?"
               },
@@ -222,6 +250,16 @@
             },
             {
               "question": {
+                "en": "How long does it take?",
+                "de": "Wie lange dauert es?"
+              },
+              "facts": [
+                "steady_state_days",
+                "steady_state_weeks"
+              ]
+            },
+            {
+              "question": {
                 "en": "How does this look in a label?",
                 "de": "Wie steht das in einer Fachinformation?"
               },
@@ -234,14 +272,23 @@
         {
           "id": "iu",
           "title": {
-            "en": "IU, mg and µg",
-            "de": "IE, mg und µg"
+            "en": "What is an IU?",
+            "de": "Was ist eine IE?"
           },
           "text": {
             "en": "",
             "de": ""
           },
           "sections": [
+            {
+              "question": {
+                "en": "Is it a weight?",
+                "de": "Ist das ein Gewicht?"
+              },
+              "facts": [
+                "iu_clotting_factors"
+              ]
+            },
             {
               "question": {
                 "en": "How much is 1 IU?",
@@ -300,7 +347,8 @@
               },
               "facts": [
                 "bpc_157_knee",
-                "semaglutide_heart"
+                "semaglutide_heart",
+                "study_small_effects"
               ]
             },
             {
@@ -353,6 +401,25 @@
                 "semax_pain",
                 "dsip_withdrawal"
               ]
+            },
+            {
+              "question": {
+                "en": "Did chance decide?",
+                "de": "Hat der Zufall entschieden?"
+              },
+              "facts": [
+                "study_random_draw"
+              ]
+            },
+            {
+              "question": {
+                "en": "Who knew the treatment?",
+                "de": "Wer kannte die Behandlung?"
+              },
+              "facts": [
+                "study_patients_blinded",
+                "study_raters_blinded"
+              ]
             }
           ]
         },
@@ -367,6 +434,15 @@
             "de": ""
           },
           "sections": [
+            {
+              "question": {
+                "en": "What was measured?",
+                "de": "Was wurde gemessen?"
+              },
+              "facts": [
+                "study_stand_ins"
+              ]
+            },
             {
               "question": {
                 "en": "Is the difference clear?",
@@ -437,14 +513,24 @@
               "facts": [
                 "rapamycin_healthy_year"
               ]
+            },
+            {
+              "question": {
+                "en": "Does it change the result?",
+                "de": "Ändert das das Ergebnis?"
+              },
+              "facts": [
+                "study_industry_results",
+                "study_industry_blinding"
+              ]
             }
           ]
         },
         {
           "id": "disagreement",
           "title": {
-            "en": "When studies disagree",
-            "de": "Wenn Studien sich widersprechen"
+            "en": "What if studies disagree?",
+            "de": "Was, wenn Studien sich widersprechen?"
           },
           "text": {
             "en": "",
@@ -511,8 +597,8 @@
         {
           "id": "products",
           "title": {
-            "en": "Same substance, other product",
-            "de": "Gleicher Stoff, anderes Präparat"
+            "en": "Same substance, same medicine?",
+            "de": "Gleicher Stoff, gleiches Medikament?"
           },
           "text": {
             "en": "",
@@ -569,8 +655,8 @@
         {
           "id": "missed",
           "title": {
-            "en": "After a missed dose",
-            "de": "Nach einer vergessenen Dosis"
+            "en": "What after a missed dose?",
+            "de": "Was nach einer vergessenen Dosis?"
           },
           "text": {
             "en": "",
@@ -671,6 +757,15 @@
             },
             {
               "question": {
+                "en": "Are there germs in it?",
+                "de": "Sind Keime drin?"
+              },
+              "facts": [
+                "black_market_vials"
+              ]
+            },
+            {
+              "question": {
                 "en": "What can impurities do?",
                 "de": "Was können Verunreinigungen tun?"
               },
@@ -684,14 +779,24 @@
         {
           "id": "mixing",
           "title": {
-            "en": "Mixing a powder",
-            "de": "Ein Pulver anmischen"
+            "en": "How do I mix a powder?",
+            "de": "Wie mische ich ein Pulver an?"
           },
           "text": {
             "en": "",
             "de": ""
           },
           "sections": [
+            {
+              "question": {
+                "en": "What is in the water?",
+                "de": "Was ist im Wasser?"
+              },
+              "facts": [
+                "water_preservative",
+                "water_newborns"
+              ]
+            },
             {
               "question": {
                 "en": "What does a label say?",
@@ -715,8 +820,8 @@
         {
           "id": "drawing",
           "title": {
-            "en": "Drawing a dose",
-            "de": "Eine Dosis aufziehen"
+            "en": "How much do I draw?",
+            "de": "Wie viel ziehe ich auf?"
           },
           "text": {
             "en": "",
@@ -739,6 +844,17 @@
               },
               "example": "drawing",
               "place": "mixingCalculator"
+            },
+            {
+              "question": {
+                "en": "How exact are small doses?",
+                "de": "Wie genau sind kleine Dosen?"
+              },
+              "facts": [
+                "syringe_small_doses",
+                "syringe_overdrawn",
+                "pen_small_doses"
+              ]
             }
           ]
         },
@@ -762,6 +878,16 @@
                 "semaglutide_taking_injection",
                 "tirzepatide_taking",
                 "tesamorelin_site"
+              ]
+            },
+            {
+              "question": {
+                "en": "What happens at the same site?",
+                "de": "Was passiert an der immer gleichen Stelle?"
+              },
+              "facts": [
+                "insulin_sites_spacing",
+                "insulin_sites_rotation"
               ]
             },
             {
@@ -816,6 +942,8 @@
                 "de": "Nach dem Öffnen oder Anmischen?"
               },
               "facts": [
+                "water_mixed_solution",
+                "insulin_open_days",
                 "tirzepatide_storage_multi",
                 "tesamorelin_use_at_once",
                 "tesamorelin_wr_after_mixing"
@@ -833,6 +961,39 @@
         "de": "Aufschreiben"
       },
       "lessons": [
+        {
+          "id": "diary",
+          "title": {
+            "en": "Does a diary help?",
+            "de": "Hilft ein Tagebuch?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What do apps change?",
+                "de": "Was ändern Apps?"
+              },
+              "facts": [
+                "diary_apps_heart",
+                "diary_apps_blood_pressure"
+              ]
+            },
+            {
+              "question": {
+                "en": "How good is my memory?",
+                "de": "Wie gut ist mein Gedächtnis?"
+              },
+              "facts": [
+                "diary_memory_headache",
+                "diary_memory_pain"
+              ]
+            }
+          ]
+        },
         {
           "id": "complaints",
           "title": {
@@ -869,8 +1030,8 @@
         {
           "id": "blood_tests",
           "title": {
-            "en": "Blood tests",
-            "de": "Bluttests"
+            "en": "What changes a blood value?",
+            "de": "Was verändert einen Blutwert?"
           },
           "text": {
             "en": "",
@@ -918,8 +1079,8 @@
         {
           "id": "weight",
           "title": {
-            "en": "Weight from day to day",
-            "de": "Gewicht von Tag zu Tag"
+            "en": "How much does weight vary?",
+            "de": "Wie stark schwankt das Gewicht?"
           },
           "text": {
             "en": "",
@@ -928,8 +1089,8 @@
           "sections": [
             {
               "question": {
-                "en": "How much does it vary?",
-                "de": "Wie stark schwankt es?"
+                "en": "From day to day?",
+                "de": "Von Tag zu Tag?"
               },
               "facts": [
                 "weight_day_to_day",
@@ -962,8 +1123,8 @@
           "sections": [
             {
               "question": {
-                "en": "What do the people behind the model say?",
-                "de": "Was sagen die Leute hinter dem Modell?"
+                "en": "What do the people behind the estradiol model say?",
+                "de": "Was sagen die Leute hinter dem Estradiol-Modell?"
               },
               "facts": [
                 "estradiol_curve_uncertainty",
