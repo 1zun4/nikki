@@ -194,6 +194,53 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "progestogens_trans_women_review",
+      "compounds": [
+        "progesterone",
+        "cyproterone acetate"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review on trans women with studies from 2000 to March 2022 included 10 articles, some on cyproterone acetate. It calls the evidence for better breast growth or quality of life with progestogens inconclusive. Blood clots were more common with them, and the HDL cholesterol was lower.",
+        "de": "Eine Übersicht zu trans Frauen mit Studien von 2000 bis März 2022 schloss 10 Arbeiten ein, auch zu Cyproteronacetat. Die Belege für besseres Brustwachstum oder mehr Lebensqualität mit Gestagenen nennt sie nicht schlüssig. Blutgerinnsel waren damit häufiger, und das HDL-Cholesterin war niedriger."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "36007714",
+          "doi": "10.1016/j.eprac.2022.08.012",
+          "quote": "Manuscripts were reviewed from January 2000 to March 2022 to identify effects of progestogens in transgender women over the age of 16 years […] Ten articles were deemed eligible based on specific inclusion and exclusion criteria. Studies analyzing users of cyproterone acetate were also included if there was a comparator group. […] a decreased high-density lipoprotein level and increased thromboembolism risk in transgender women using progestogens. No conclusive evidence was found regarding improved quality of life or breast development.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "progestogens_trans_women_survey",
+      "compounds": [
+        "progesterone"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In an online survey in the US, 79.6% of those who used progestogens, mostly progesterone, felt that their breasts developed better. As side effects, 28.7% named breast pain and 21.9% mood swings. Some reported blood clots or strokes.",
+        "de": "In einer Online-Umfrage in den USA hatten 79,6 % derer, die Gestagene nahmen, meist Progesteron, das Gefühl, dass sich ihre Brust besser entwickelte. Als Nebenwirkungen nannten 28,7 % Brustschmerzen und 21,9 % Stimmungsschwankungen. Manche berichteten von Blutgerinnseln oder Schlaganfällen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "310 trans women and nonbinary people who used progestogens",
+            "de": "310 trans Frauen und nichtbinäre Menschen, die Gestagene nahmen"
+          },
+          "pmid": "40633693",
+          "doi": "10.1016/j.eprac.2025.06.028",
+          "quote": "an online cohort of TGD AMAB adults with feminine/transfeminine or nonbinary gender identity in the United States was surveyed about progestogen use patterns […] Among 310 progestogen users, the most common progestogens were oral micronized progesterone (58.4%), rectal micronized progesterone (10.6%), and oral medroxyprogesterone acetate (7.7%). […] Most progestogen users perceived improvement in breast development (79.6%) […] Common side effects were breast pain (28.7%) and mood fluctuation (21.9%). Cases of lower extremity venous thrombosis (n = 6), pulmonary embolism (n = 4), and stroke (n = 4) were reported.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }
