@@ -301,6 +301,19 @@ void main() {
       }
     });
 
+    testWidgets('leaves out a box that is empty', (tester) async {
+      tester.sized(const Size(412, 4000));
+      await tester.runAsync(() async {
+        await diary.supply(2, _adipotide);
+        await diary.supply(3, _adipotide);
+        final box = diary.supplies.getItemById(2)! as MedicationSupplyItem;
+        await diary.supplies.updateItem(box.copyWith(usedDose: box.totalDose));
+      });
+      await show(tester, const CompoundPage(molecule: _adipotide));
+      expect(key('librarySupply_2'), findsNothing);
+      expect(key('librarySupply_3'), findsOneWidget);
+    });
+
     testWidgets('leads to the schedule, the supply and the curve',
         (tester) async {
       tester.sized(const Size(412, 4000));
