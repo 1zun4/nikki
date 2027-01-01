@@ -530,6 +530,9 @@ void main() {
       expect(find.textContaining('Patches are not counted'), findsOneWidget);
 
       await tapKey(tester, 'curveSource');
+      expect(
+          find.textContaining('a dose rises until the moment a source names'),
+          findsNWidgets(2));
       expect(find.textContaining('oral dose of 25'), findsNothing);
       expect(
           find.textContaining('The half-life is about 1 week'), findsOneWidget);

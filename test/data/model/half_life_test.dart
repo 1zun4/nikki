@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/half_life.dart';
+import 'package:mona/data/model/time_to_peak.dart';
 
 /// @agent claude-opus-5-6
 void main() {
@@ -167,12 +168,15 @@ void main() {
     FactAspect aspect = FactAspect.halfLife,
     List<String> compounds = const ['liraglutide'],
     HalfLife? halfLife,
+    TimeToPeak? timeToPeak,
+    String quote = single,
   }) =>
       Fact(
         id: 'fact',
         aspect: aspect,
         compounds: compounds,
         halfLife: halfLife,
+        timeToPeak: timeToPeak,
         routes: [for (final route in routes) route.name],
         text: LocalizedText(en: 'Text', de: 'Text'),
         sources: [
@@ -180,7 +184,7 @@ void main() {
             kind: SourceKind.medicineLabel,
             name: 'Label',
             setId: '5a9ef4ea-c76a-4d34-a604-27c5b505f5a4',
-            quote: single,
+            quote: quote,
             checkedBy: QuoteCheck.openFda,
             checkedOn: DateTime.utc(2026, 12, 31),
           ),
@@ -195,6 +199,32 @@ void main() {
     expect(() => fact(halfLife: HalfLife(from: 13), compounds: const []),
         throwsArgumentError);
     expect(() => fact(halfLife: HalfLife(from: 13), routes: const []),
+        throwsArgumentError);
+  });
+
+  test('a fact carries only the peak of its quote', () {
+    const peak = 'maximum plasma concentrations are reached after 8 to 12 '
+        'hours following a single injection in 12 healthy men';
+    TimeToPeak eightToTwelve() => TimeToPeak(from: 8, to: 12);
+
+    expect(fact(timeToPeak: eightToTwelve(), quote: peak).timeToPeak!.to, 12);
+    expect(() => fact(timeToPeak: eightToTwelve()), throwsArgumentError);
+    expect(() => fact(timeToPeak: TimeToPeak(from: 9, to: 12), quote: peak),
+        throwsArgumentError);
+    expect(
+        () => fact(timeToPeak: eightToTwelve(), quote: peak, routes: const []),
+        throwsArgumentError);
+    expect(
+        () => fact(
+            timeToPeak: eightToTwelve(),
+            quote: peak,
+            aspect: FactAspect.studied),
+        throwsArgumentError);
+    expect(
+        () => fact(
+            halfLife: HalfLife(from: 13),
+            timeToPeak: eightToTwelve(),
+            quote: '$single, and $peak'),
         throwsArgumentError);
   });
 }

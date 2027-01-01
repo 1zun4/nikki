@@ -212,6 +212,12 @@ void main() {
           reason: '$hours');
     }
     expect(rising.leftAt(after(0)), 0);
+
+    final none = Elimination(24, [dose(0, 8)], timeToPeakHours: 0);
+    for (final hours in [0.5, 1, 24, 48, 120]) {
+      expect(none.leftAt(after(hours)), jumping.leftAt(after(hours)),
+          reason: '$hours');
+    }
   });
 
   test('rising doses add up', () {
