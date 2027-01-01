@@ -27,7 +27,7 @@ import 'package:provider/provider.dart';
 
 import 'support/helpers.dart';
 
-const _semaglutide = Molecule(name: 'semaglutide', massUnit: 'mg');
+const _semaglutide = Molecule(name: 'Semaglutide', massUnit: 'mg');
 
 /// @agent claude-opus-5-6
 extension on PatrolIntegrationTester {
@@ -83,7 +83,7 @@ void main() {
     Date ago(int days) => today.subtract(Duration(days: days));
     final schedule = MedicationSchedule(
       id: 1,
-      name: 'Weekly',
+      name: 'Semaglutide',
       dose: Decimal.one,
       scheduling: const IntervalDaysSchedule(
         intervalDays: 7,
