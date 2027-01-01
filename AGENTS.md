@@ -30,7 +30,15 @@ Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focu
 - A new table is a step in `nikkiSteps` (`services/db/nikki_schema.dart`). A released step never changes. Backups hold every table that isn't in `_notInBackups`.
 - Mona's models take the current millisecond as id, and `Repository.insert` replaces a row with the same id. Rows made in a loop need ids of their own, from `util/ids.dart`: `idFor` for what exists once, `randomId` for the rest. Never SQLite's counter, never `<<`: a browser cuts it to 32 bits.
 - Settings that belong to a person are in `nikki_settings`, behind `PreferencesService`. The preferences keep only what belongs to the device.
-- `Repository` hands out the rows of `selectedPerson`. A row written past it needs `setOwner`. A row without an owner is yours, a supply without one is everybody's.
+- `Household` (`data/providers/household.dart`) holds a `PersonalDiary` for everybody who is not archived: providers and a navigator of their own, kept alive. A page, a save or an import stays with the person it began with, so never look for "the selected person" in one; only `app.dart` and `PeopleStack` ask who is shown. Which person is shown is not stored.
+- `Repository`, `PreferencesService` and the providers take their `person`. A row written past a `Repository` needs `setOwner`. A row without an owner is yours, a supply without one is everybody's.
+- Of one person: schedules with states, history and skipped doses; doses; sites and their groups; blood tests with lab values; symptoms; curves; the settings in `nikki_settings`.
+- Only yours: body values, food, linked apps, the forecast, the home screen widget. Nobody else sees the Body tab.
+- Of everybody: compounds with typed half-lives, batches, stock limits, and supplies, powders and bottles unless they are kept for one person.
+- A dose with a schedule belongs to the person of the schedule (`batchSetOwner`). A supply that two people took from belongs to everybody (`shareCommonSupplies`).
+- People are added, archived and deleted and schedules handed over only through `Household`, each in one transaction of `PeopleStore`. `archived` is a row in `nikki_settings`.
+- Reminders are planned for everybody who is not archived, in their own start of day, and name the person as soon as there are two.
+- Without a second person nothing but the tile in the settings mentions a household.
 - Triggers on Mona's tables are `TEMP` and made in `_onOpen`: they end with the connection, so Mona's upgrades never run under them.
 - What is left of a supply is what it started with plus its `nikki_supply_adjustments` minus its doses (`controllers/draws.dart`: `drawnFrom`, `recordUnexplainedStock`, `settleStock`).
 - `VialHistory` (`data/model/vial_history.dart`) is the only place that works out mg, mL and strength of a vial, at any time. mg are `Decimal`, mL and strength `Rational`; `Rational.stored` turns a strength into the text of a row. Added liquid (`nikki_vial_liquids`) never touches `totalDose` and `usedDose`. `dosePerUnit` is written by `settleStock`.
