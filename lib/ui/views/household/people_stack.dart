@@ -101,13 +101,16 @@ class PeopleStackState extends State<PeopleStack> {
           PersonBar(
             person: _household.shownPerson,
             onTap: () async {
-              final navigator = navigatorOf(_household.shown.person);
-              if (navigator == null) return;
+              final pages = _pages[_household.shown.person];
+              final navigator = pages?.navigator.currentState;
+              if (navigator == null || pages!.isChoosing) return;
+              pages.isChoosing = true;
               final person = await choosePerson(
                 navigator.context,
                 people: _household.present,
                 selected: _household.shown.person,
               );
+              pages.isChoosing = false;
               if (person != null) _household.show(person);
             },
           ),
@@ -147,4 +150,5 @@ class _Pages {
   NavigationNotification canHandlePop =
       const NavigationNotification(canHandlePop: false);
   bool isShown = true;
+  bool isChoosing = false;
 }
