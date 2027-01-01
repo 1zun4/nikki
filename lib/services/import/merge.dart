@@ -119,6 +119,7 @@ class Merge {
   final Map<MergeRow, Map<int, Decimal>> _similarDraws = {};
   final Map<MergeRow, Map<int, Decimal>> _changedDraws = {};
   final Set<MergeRow> _leftAsBefore = {};
+  final Set<MergeRow> _leftAsShown = {};
   final Map<MergeRow, Map<String, Object?>> _similarTo = {};
   int alreadyFilled = 0;
 
@@ -374,8 +375,11 @@ class Merge {
       final placementJson = <int, Set<String>>{};
       final moleculeJson = <String>{};
       final consumableJson = <String>{};
-      for (final row in _leftAsBefore) {
-        if (!corrected.contains(row.id)) continue;
+      for (final row in {
+        ..._leftAsShown,
+        for (final row in _leftAsBefore)
+          if (corrected.contains(row.id)) row,
+      }) {
         touchedSupplies.add(row.id);
         _batchAdjustment(batch, row, now);
       }
@@ -1066,6 +1070,8 @@ class Merge {
       if (after.clampLeft(expected) != leftWithout) {
         if (leftWith == leftWithout) {
           _leftAsBefore.add(row);
+        } else if (leftWith == current.left && !row._isNews) {
+          _leftAsShown.add(row);
         } else {
           row.state = MergeState.changed;
         }
