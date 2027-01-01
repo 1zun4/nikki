@@ -164,6 +164,7 @@ void main() {
     GlobalKey? picture,
     String yourName = '',
     Duration supplyDelay = Duration.zero,
+    bool isOnlyTheirsSlow = false,
   }) async {
     tester.platformDispatcher.platformBrightnessTestValue = brightness;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
@@ -173,7 +174,12 @@ void main() {
       await preferences.setNotificationsEnabled(true);
       household = supplyDelay == Duration.zero
           ? await Household.open(preferences)
-          : await openHousehold(db, preferences, supplyDelay: supplyDelay);
+          : await openHousehold(
+              db,
+              preferences,
+              diary: isOnlyTheirsSlow ? diaryIn(db, preferences) : null,
+              supplyDelay: supplyDelay,
+            );
       await household.yours.schedules.add(_pill(1, 'Your pill'));
       await household.yours.supplies.add(_box(11, 'Box'));
       await household.settled();
@@ -810,6 +816,27 @@ void main() {
         expect(style.statusBarIconBrightness, isNot(brightness));
       });
     }
+
+    testWidgets('the page of a supply that goes to somebody else closes',
+        (tester) async {
+      final alex = await launch(
+        tester,
+        supplyDelay: const Duration(milliseconds: 150),
+        isOnlyTheirsSlow: true,
+      );
+      await open(
+          tester,
+          EditItemPage(
+              item: household.yours.supplies.getItemById(11)!
+                  as MedicationSupplyItem));
+      await tap(tester, key('keptFor'));
+      await tap(tester, key('keepFor_$alex'));
+      await flush(tester);
+
+      expect(household.yours.supplies.items, isEmpty);
+      expect(find.byType(EditItemPage), findsNothing);
+      expect(navigator(tester).canPop(), isFalse);
+    });
 
     testWidgets('a supply is kept for who nobody else shares it with',
         (tester) async {
