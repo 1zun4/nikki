@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-01",
+  "change": "feat: progress photos",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 186, "cachedInput": 46001356, "cacheWrite": 201719, "output": 70230 },
+      "usd": 12.22
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": {
+    "en": "LL-37",
+    "de": "LL-37"
+  },
+  "facts": [
+    {
+      "id": "ll_37_mechanism",
+      "compounds": [
+        "ll-37"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "LL-37 is a peptide that cells of the immune system and the surfaces of the human body make. It is part of the natural defense against bacteria, viruses and fungi.",
+        "de": "LL-37 ist ein Peptid, das Zellen des Immunsystems und der Oberflächen des menschlichen Körpers bilden. Es gehört zur natürlichen Abwehr gegen Bakterien, Viren und Pilze."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "39858288",
+          "doi": "10.3390/antibiotics14010001",
+          "quote": "Produced by immune and epithelial cells, they serve as natural defenses against a wide range of pathogens, including bacteria, viruses, and fungi. In humans, the cathelicidin LL-37 is essential for wound healing",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ll_37_leg_ulcers",
+      "compounds": [
+        "ll-37"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In people with leg ulcers that hardly heal, LL-37 put on the wound (0.5 or 1.6 mg/mL) did not clearly heal it better than placebo. In those with large wounds, a later analysis saw a benefit. Employees of the maker were among the authors.",
+        "de": "Bei Menschen mit schwer heilenden offenen Beinen heilte LL-37, auf die Wunde aufgetragen (0,5 oder 1,6 mg/mL), nicht klar besser als Placebo. Bei großen Wunden sah eine nachträgliche Auswertung einen Nutzen. Angestellte des Herstellers waren unter den Autoren."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "148 people with venous leg ulcers",
+            "de": "148 Menschen mit venösen Beingeschwüren"
+          },
+          "pmid": "34687253",
+          "doi": "10.1111/wrr.12977",
+          "quote": "in 148 patients suffering from hard-to-heal venous leg ulcers. The study had three arms, consisting of two groups treated with LL-37 at concentrations of 0.5 or 1.6 mg/mL, and a placebo cohort. […] Efficacy analysis performed on the full study population did not identify any significant improvement in healing in patients treated with LL-37 as compared with the placebo. In contrast, a post hoc analysis revealed statistically significant improvement with LL-37 treatment in several interrelated healing parameters in the subgroup of patients with large target wounds",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "148 people with venous leg ulcers",
+            "de": "148 Menschen mit venösen Beingeschwüren"
+          },
+          "pmid": "34687253",
+          "doi": "10.1111/wrr.12977",
+          "quote": "in 148 patients […] At the time of the investigation, Margit Mahlapuu, Jakob Björk, and Jonas Ekblom were employees at Promore Pharma AB.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "An earlier study with 34 people saw wounds heal faster than with placebo at 0.5 mg/mL. At 3.2 mg/mL there was no difference.",
+            "de": "Eine frühere Studie mit 34 Menschen sah Wunden mit 0,5 mg/mL schneller heilen als mit Placebo. Mit 3,2 mg/mL gab es keinen Unterschied."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "34 people with venous leg ulcers",
+                "de": "34 Menschen mit venösen Beingeschwüren"
+              },
+              "pmid": "25041740",
+              "doi": "10.1111/wrr.12211",
+              "quote": "This first-in-man trial included 34 participants with VLUs […] The healing rate constants for 0.5 and 1.6 mg/mL of LL-37 were approximately six- and threefold higher than for placebo (p = 0.003 for 0.5 mg/mL and p = 0.088 for 1.6 mg/mL). […] No difference in healing was observed between the groups receiving 3.2 mg/mL of LL-37 and placebo.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

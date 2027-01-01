@@ -1,7 +1,7 @@
 {
   "title": {
-    "en": "BPC-157",
-    "de": "BPC-157"
+    "en": "BPC-157, TB-500 and KPV",
+    "de": "BPC-157, TB-500 und KPV"
   },
   "facts": [
     {
@@ -15,17 +15,415 @@
         "de": "Halbwertszeit von BPC-157"
       },
       "text": {
-        "en": "A review of 36 studies, 35 of them not in humans, gives a half-life of less than 30 minutes for BPC-157. Its summary does not say in whom this was measured.",
-        "de": "Eine Übersicht von 36 Studien, davon 35 nicht am Menschen, nennt eine Halbwertszeit von weniger als 30 Minuten für BPC-157. Ihre Zusammenfassung sagt nicht, bei wem das gemessen wurde."
+        "en": "FDA staff found half-lives of BPC-157 only from animals: 5.3 minutes in dogs and 15.2 minutes in rats, after a dose into a vein. On how the human body takes it up and breaks it down there is no information, they wrote in May 2026.",
+        "de": "Fachleute der FDA fanden Halbwertszeiten von BPC-157 nur von Tieren: 5,3 Minuten bei Hunden und 15,2 Minuten bei Ratten, nach einer Dosis in eine Vene. Dazu, wie der Mensch es aufnimmt und abbaut, gebe es keine Daten, schrieben sie im Mai 2026."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193343/download",
+          "quote": "5/11/2026 […] treated with a single IV dose of BPC-157 (free base; dogs: 6 μg/kg; rats: 20 μg/kg) revealed that the half-life (t1/2) of BPC-157 ranges from 5.3 minutes in dogs to 15.2 minutes in rats […] There is no information to assess the pharmacokinetics of BPC-157 in humans",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bpc_157_fda_vote",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In May 2026, FDA staff proposed not to let US pharmacies make medicines from BPC-157. On 23 July 2026, the advisory committee voted 8 to 6 for allowing it, with 1 abstention. Supporters named access through regulated pharmacies, opponents too little evidence of benefit. The vote is advice, the FDA decides.",
+        "de": "Im Mai 2026 schlugen Fachleute der FDA vor, US-Apotheken keine Arzneien aus BPC-157 herstellen zu lassen. Am 23. Juli 2026 stimmte der beratende Ausschuss mit 8 zu 6 dafür (1 Enthaltung). Befürworter nannten den Zugang über geprüfte Apotheken, Gegner zu schwache Belege für einen Nutzen. Das ist ein Rat, die FDA entscheidet."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193343/download",
+          "quote": "We are bringing certain compounding issues to this advisory committee to obtain the advisory committee’s advice. […] The FDA will not issue a final determination on the issues at hand until input from the advisory committee process has been considered and all reviews have been finalized. […] 5/11/2026 […] Accordingly, we propose not adding BPC-157 (free base) or BPC-157 acetate to the 503A Bulks List.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, minutes of the committee (2026)",
+          "url": "https://www.fda.gov/media/197541/download",
+          "quote": "On July 23, 2026 the Committee discussed the following bulk drug substances being considered for inclusion on the 503A Bulks List […] Vote Result: Yes: 8 No: 6 Abstain: 1 Committee Discussion: A majority of the Committee voted in favor of placing BPC-157 (free base) on the 503A Bulks List. Several members supporting inclusion cited the absence of reports of adverse events, the importance of preserving patient access through regulated compounding, and the need for ongoing safety monitoring. […] Several members opposing inclusion cited insufficient evidence of efficacy, limited clinical trial data, and concerns about long-term safety.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tb_500_fda_vote",
+      "compounds": [
+        "tb-500"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In May 2026, FDA staff proposed not to let US pharmacies make medicines from TB-500. On 23 July 2026, the advisory committee voted 8 to 6 for allowing it, with 1 abstention. Supporters named a regulated alternative, opponents too little evidence and possible risks. The vote is advice, the FDA decides.",
+        "de": "Im Mai 2026 schlugen Fachleute der FDA vor, US-Apotheken keine Arzneien aus TB-500 herstellen zu lassen. Am 23. Juli 2026 stimmte der beratende Ausschuss mit 8 zu 6 dafür (1 Enthaltung). Befürworter nannten eine geregelte Alternative, Gegner zu schwache Belege und mögliche Risiken. Das ist ein Rat, die FDA entscheidet."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193349/download",
+          "quote": "We are bringing certain compounding issues to this advisory committee to obtain the advisory committee’s advice. […] The FDA will not issue a final determination on the issues at hand until input from the advisory committee process has been considered and all reviews have been finalized. […] 5/15/2026 […] Accordingly, we propose not adding TB-500 (free base) or TB-500 acetate to the 503A Bulks List.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, minutes of the committee (2026)",
+          "url": "https://www.fda.gov/media/197541/download",
+          "quote": "On July 23, 2026 the Committee discussed the following bulk drug substances being considered for inclusion on the 503A Bulks List […] Vote Result: Yes: 8 No: 6 Abstain: 1 Committee Discussion: A majority of the Committee voted in favor of placing TB-500 (free base) on the 503A Bulks List. Several members supporting inclusion cited the value of allowing prescriber-directed compounding through licensed pharmacies, and the potential to provide a more regulated alternative to unregulated use. Several members opposing inclusion cited insufficient evidence of efficacy, limited characterization of the substance, concerns regarding potential safety risks, and inadequate data to support safe clinical use, particularly as an injectable.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kpv_fda_vote",
+      "compounds": [
+        "kpv"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In May 2026, FDA staff proposed not to let US pharmacies make medicines from KPV. On 23 July 2026, the advisory committee voted 8 to 6 for allowing it, with 1 abstention. Supporters named another option under supervision, opponents too little evidence and approved medicines. The vote is advice, the FDA decides.",
+        "de": "Im Mai 2026 schlugen Fachleute der FDA vor, US-Apotheken keine Arzneien aus KPV herstellen zu lassen. Am 23. Juli 2026 stimmte der beratende Ausschuss mit 8 zu 6 dafür (1 Enthaltung). Befürworter nannten eine weitere Option unter Aufsicht, Gegner zu schwache Belege und zugelassene Mittel. Das ist ein Rat, die FDA entscheidet."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193346/download",
+          "quote": "We are bringing certain compounding issues to this advisory committee to obtain the advisory committee’s advice. […] The FDA will not issue a final determination on the issues at hand until input from the advisory committee process has been considered and all reviews have been finalized. […] 5/12/2026 […] Accordingly, we propose not adding KPV (free base) or KPV acetate to the 503A Bulks List.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, minutes of the committee (2026)",
+          "url": "https://www.fda.gov/media/197541/download",
+          "quote": "On July 23, 2026 the Committee discussed the following bulk drug substances being considered for inclusion on the 503A Bulks List […] Vote Result: Yes: 8 No: 6 Abstain: 1 Committee Discussion: A majority of the Committee voted in favor of placing KPV (free base) on the 503A Bulks List. Several members supporting inclusion cited the absence of reports of adverse events, the potential to provide an additional treatment option through regulated compounding, and the opportunity to further characterize and study the peptide. […] Several members opposing inclusion cited insufficient evidence of efficacy, limited information on formulation, dosing, absorption, immunogenicity, and long-term safety, as well as the availability of existing FDA- approved treatments.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bpc_157_doping",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code prohibits BPC-157 at all times, in and out of competition. It names it among the substances that are not approved.",
+        "de": "Im Sport verbietet die Verbotsliste 2027 des Welt-Anti-Doping-Codes BPC-157 zu allen Zeiten, innerhalb und außerhalb des Wettkampfs. Sie nennt es bei den nicht zugelassenen Substanzen."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S0. NICHT ZUGELASSENE SUBSTANZEN ZU ALLEN ZEITEN VERBOTEN (INNERHALB UND AUSSERHALB DES WETTKAMPFS) […] Diese Klasse umfasst viele verschiedene Substanzen, unter anderem BPC-157",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bpc_157_knee",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "At a US clinic, 11 of 12 people with knee pain said by phone that the pain had clearly eased after BPC-157 was injected into the knee joint. A later review sees serious flaws in the study's method and no comparison group.",
+        "de": "In einer US-Praxis sagten 11 von 12 Menschen mit Knieschmerzen am Telefon, dass der Schmerz deutlich nachließ, nachdem BPC-157 ins Kniegelenk gespritzt worden war. Eine spätere Übersicht sieht schwere Mängel in der Methode und keine Vergleichsgruppe."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "12 people with knee pain",
+            "de": "12 Menschen mit Knieschmerzen"
+          },
+          "pmid": "34324435",
+          "quote": "A retrospective study was done at the Institute for Hormonal Balance in Orlando, Florida, USA to see whether intra-articular injection of the peptide BPC 157, alone or combined with TB4, helped relieve knee pain. […] 16 were contacted by phone to follow up on the status of their knee pain. […] Of the 16 patients, 12 had received only BPC 157 as an intra-articular injection. In this group, 11 of the 12 patients (91.6%) had significant improvement in knee pain, whereas 1 patient (8.3 %) had no improvement.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "41476424",
+          "doi": "10.1177/03635465251357593",
+          "quote": "A single human case series reported improvements in pain after intra-articular knee injections of BPC-157, although significant methodological flaws and a lack of controls limit its applicability and reliability.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bpc_157_colitis",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In 53 people with ulcerative colitis, a disease score fell by 3.2 points after an enema with 80 mg of BPC-157 a day for 2 weeks, and by 1.6 with placebo. The difference was not clear. FDA staff know the study only from a meeting summary.",
+        "de": "Bei 53 Menschen mit Colitis ulcerosa sank ein Krankheitswert um 3,2 Punkte nach täglich einem Einlauf mit 80 mg BPC-157 über 2 Wochen, und um 1,6 mit Placebo. Der Unterschied war nicht klar. Die Fachleute der FDA kennen die Studie nur aus einer Kongress-Zusammenfassung."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193343/download",
+          "quote": "We identified a single meeting abstract reporting on the results of a multicenter, randomized, double blind, placebo-controlled study in subjects with UC (Ruenzi et al., 2005). A total of 53 subjects with mild to moderate (definition/inclusion criteria unclear) UC (definition and inclusion criteria unknown) were randomized in a 1:1 ratio to receive BPC-157 (PL 14736) enema 80 mg or placebo once daily for two weeks. […] the mean change of the DAI was -3.2 points (95% confidence interval [CI] -5.58, -0.82) in the BPC-157 group and -1.6 (95% CI -3.86, 0.67) in the placebo group with an estimated difference of 1.6 points (95% CI -4.84, 1.62) between groups.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bpc_157_human_safety",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A review of 36 studies writes that side effects of BPC-157 are possible because of uncontrolled manufacturing or contamination, or because its safety in people is unknown.",
+        "de": "Eine Übersicht von 36 Studien schreibt, dass Nebenwirkungen von BPC-157 möglich sind: durch unkontrollierte Herstellung oder Verunreinigung, oder weil seine Sicherheit beim Menschen unbekannt ist."
       },
       "sources": [
         {
           "kind": "review",
           "pmid": "40756949",
           "doi": "10.1177/15563316251355551",
-          "quote": "36 studies were included (35 preclinical studies, 1 clinical study). […] BPC-157 is metabolized in the liver, with a half-life of less than 30 minutes, and is cleared by the kidneys.",
+          "quote": "36 studies were included (35 preclinical studies, 1 clinical study). […] This systematic review of level IV and level V studies suggests that BPC-157 shows promise for promoting recovery from musculoskeletal injuries. Adverse effects are possible due to unregulated manufacturing, contamination, or unknown clinical safety.",
           "checkedBy": "pubMed",
-          "checkedOn": "2026-12-31"
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bpc_157_fda_reports",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "The FDA had received 3 reports after injections of BPC-157 by 4 December 2025: redness and swelling where it was injected, shortness of breath, and dark skin and gums after a product that also held TB-500. Whether BPC-157 was the cause is unclear.",
+        "de": "Die FDA hatte 3 Meldungen nach Spritzen mit BPC-157, Stand 4. Dezember 2025: Rötung und Schwellung an der Einstichstelle, Atemnot, und dunkle Haut und dunkles Zahnfleisch nach einem Mittel, das auch TB-500 enthielt. Ob BPC-157 die Ursache war, ist unklar."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193343/download",
+          "quote": "reports of adverse events (AEs) for BPC-157 through December 4, 2025. 65, 66 The search retrieved three reports. 67 All reports were associated with injectable BPC-157. […] She reported 9 days of redness and swelling around the injection site […] The patient developed shortness of breath […] a product containing BPC- 157 and TB500 SC twice daily […] The patient developed diffuse hyperpigmentation and gingival darkening […] it is unclear whether these AEs were attributable to BPC-157.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "bpc_157_routes_people",
+      "compounds": [
+        "bpc-157"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In May 2026, FDA staff wrote that they had found no studies in which people got BPC-157 by mouth, under the skin, through the nose or through the skin. Injected or through the nose, it may pose a significant risk of immune reactions.",
+        "de": "Im Mai 2026 schrieben Fachleute der FDA, sie hätten keine Studien gefunden, in denen Menschen BPC-157 über den Mund, unter die Haut, über die Nase oder durch die Haut bekamen. Gespritzt oder über die Nase könne es ein erhebliches Risiko für Immunreaktionen haben."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193343/download",
+          "quote": "5/11/2026 […] As a peptide with 15 amino acids that is administered through a parenteral or nasal ROA, BPC-157 may pose a significant risk for immunogenicity […] We found no studies that administered BPC-157 to humans via the proposed oral, SC, nasal, or transdermal ROA.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tb_500_name",
+      "compounds": [
+        "tb-500",
+        "thymosin beta-4"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "TB-500 is not thymosin beta-4 but a piece of it: 7 amino acids made in a laboratory, numbers 17 to 23. FDA staff found different substances sold under the name TB-500, so people may get something other than what was ordered.",
+        "de": "TB-500 ist nicht Thymosin beta-4, sondern ein Stück davon: 7 Aminosäuren aus dem Labor, Nummer 17 bis 23. Fachleute der FDA fanden verschiedene Stoffe unter dem Namen TB-500, man kann also etwas anderes bekommen als verordnet."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193349/download",
+          "quote": "TB-500 (free base) is understood today to be a seven amino acid synthetic fragment of thymosin beta-4 (β4) from amino acids 17 to 23 […] FDA has encountered multiple salts, and derivatives, including different active moieties, sold commercially under the same common name. Inconsistent naming conventions […] represent a safety risk for patients as they may be dosed with a different BDS than the physician ordered.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tb_500_people",
+      "compounds": [
+        "tb-500"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In May 2026, FDA staff wrote that they had found no studies in which people got TB-500, by any route. The possible risks for people are therefore unknown, they wrote.",
+        "de": "Im Mai 2026 schrieben Fachleute der FDA, sie hätten keine Studien gefunden, in denen Menschen TB-500 bekamen, egal auf welchem Weg. Die möglichen Risiken für Menschen seien daher unbekannt."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193349/download",
+          "quote": "5/15/2026 […] The nomination did not include, and FDA has not identified, any clinical studies or human exposure data using TB-500 via any ROA. Therefore, potential safety risks associated with the use of TB-500 in humans are unknown.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "thymosin_beta_4_eyes",
+      "compounds": [
+        "tb-500",
+        "thymosin beta-4"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Thymosin beta-4 is the longer molecule that TB-500 is a piece of. In people with dry eyes, drops with 0.1% thymosin beta-4 for 28 days did not clearly differ from placebo in either main measure, discomfort and damage to the cornea. Some other measures improved more.",
+        "de": "Thymosin beta-4 ist das längere Molekül, von dem TB-500 ein Stück ist. Bei Menschen mit trockenen Augen unterschieden sich Tropfen mit 0,1 % Thymosin beta-4 über 28 Tage bei beiden Hauptmaßen, Beschwerden und Schäden der Hornhaut, nicht klar von Placebo. Einige andere Werte besserten sich stärker."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "72 people with dry eyes",
+            "de": "72 Menschen mit trockenen Augen"
+          },
+          "pmid": "26056426",
+          "doi": "10.2147/OPTH.S80954",
+          "quote": "randomized 72 qualifying subjects 1:1 to receive either 0.1% Tβ4 or placebo treatment for a total of 28 days. […] Neither of the primary endpoints, ie, ocular discomfort or inferior corneal staining, showed a significant difference between treatment and control groups at visit 5. Despite this, significant differences between treatment groups were observed for a number of secondary endpoints.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "41966639",
+          "doi": "10.1007/s40279-026-02437-0",
+          "quote": "Tβ4 (thymosin beta-4), and TB-500 (thymosin beta-4 fragment)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "thymosin_beta_4_ulcers",
+      "compounds": [
+        "tb-500",
+        "thymosin beta-4"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Thymosin beta-4, a chain of 43 amino acids and not TB-500, was put on leg ulcers from weak veins in a study. Its safety was comparable to placebo. The authors write that a strength of 0.03% may have the potential to speed up healing.",
+        "de": "Thymosin beta-4, eine Kette aus 43 Aminosäuren und nicht TB-500, wurde in einer Studie auf offene Beine durch Venenschwäche aufgetragen. Die Sicherheit war mit Placebo vergleichbar. Die Autoren schreiben, dass eine Stärke von 0,03 % die Heilung beschleunigen könnte."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "73 people with venous ulcers",
+            "de": "73 Menschen mit venösen Geschwüren"
+          },
+          "pmid": "20536470",
+          "doi": "10.1111/j.1749-6632.2010.05490.x",
+          "quote": "Thymosin beta 4 (Tbeta4), a synthetic copy of the naturally occurring 43 amino-acid peptide […] enrolled and randomized 73 patients. The safety profile of all doses of administered Tbeta4 was deemed acceptable and comparable to placebo. Efficacy findings from this Phase 2 study suggest that a Tbeta4 dose of 0.03% may have the potential to accelerate wound healing",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193349/download",
+          "quote": "TB-500 (free base) is understood today to be a seven amino acid synthetic fragment of thymosin beta-4",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tb_500_doping",
+      "compounds": [
+        "tb-500"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code prohibits thymosin beta-4 and its derivatives such as TB-500 at all times, in and out of competition.",
+        "de": "Im Sport verbietet die Verbotsliste 2027 des Welt-Anti-Doping-Codes Thymosin beta-4 und seine Derivate wie TB-500 zu allen Zeiten, innerhalb und außerhalb des Wettkampfs."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S2. PEPTIDHORMONE, WACHSTUMSFAKTOREN, VERWANDTE SUBSTANZEN UND MIMETIKA ZU ALLEN ZEITEN VERBOTEN (INNERHALB UND AUSSERHALB DES WETTKAMPFS) […] S2.3. Wachstumsfaktoren und Wachstumsfaktor-Modulatoren […] Thymosin beta-4 und seine Derivate, zum Beispiel TB-500",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kpv_mechanism",
+      "compounds": [
+        "kpv"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "KPV is a chain of the amino acids lysine, proline and valine. The body makes it itself, as a piece of the messenger α-MSH from the pituitary gland.",
+        "de": "KPV ist eine Kette aus den Aminosäuren Lysin, Prolin und Valin. Der Körper bildet es selbst, als Stück des Botenstoffs α-MSH aus der Hirnanhangdrüse."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193346/download",
+          "quote": "KPV is reported to be a tripeptide composed of the amino acids lysine (K), proline (P), and valine (V). It is naturally produced in the body and is a fragment derived from the neuropeptide produced in the pituitary gland called α-melanocyte-stimulating hormone (α-MSH)",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kpv_people",
+      "compounds": [
+        "kpv"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In May 2026, FDA staff wrote that they had found no studies in which people got KPV, by any route. The possible risks for people are therefore unknown, they wrote.",
+        "de": "Im Mai 2026 schrieben Fachleute der FDA, sie hätten keine Studien gefunden, in denen Menschen KPV bekamen, egal auf welchem Weg. Die möglichen Risiken für Menschen seien daher unbekannt."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193346/download",
+          "quote": "5/12/2026 […] The nomination did not include, and FDA has not identified, any clinical studies or human exposure data for KPV via any route of administration. Therefore, potential safety risks associated with the use of KPV in humans are unknown.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
         }
       ]
     }
