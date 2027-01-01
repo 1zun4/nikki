@@ -1,0 +1,985 @@
+{
+  "modules": [
+    {
+      "id": "substances",
+      "title": {
+        "en": "Peptides and hormones",
+        "de": "Peptide und Hormone"
+      },
+      "lessons": [
+        {
+          "id": "peptides",
+          "title": {
+            "en": "What is a peptide?",
+            "de": "Was ist ein Peptid?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What are they made of?",
+                "de": "Woraus bestehen sie?"
+              },
+              "facts": [
+                "ghk_cu_mechanism",
+                "kpv_mechanism",
+                "ara_290_mechanism"
+              ]
+            },
+            {
+              "question": {
+                "en": "Is it always a single peptide?",
+                "de": "Ist es immer ein einzelnes Peptid?"
+              },
+              "facts": [
+                "cerebrolysin_origin",
+                "ghrelin_receptor_mechanism"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hormones",
+          "title": {
+            "en": "What does a hormone do?",
+            "de": "Was macht ein Hormon?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Which ones does the body make itself?",
+                "de": "Welche bildet der Körper selbst?"
+              },
+              "facts": [
+                "gonadorelin_mechanism",
+                "cagrilintide_mechanism"
+              ]
+            },
+            {
+              "question": {
+                "en": "Which medicines act like them?",
+                "de": "Welche Medikamente wirken wie sie?"
+              },
+              "facts": [
+                "semaglutide_mechanism",
+                "tirzepatide_mechanism",
+                "ghrh_analogs_mechanism"
+              ],
+              "compound": "semaglutide"
+            }
+          ]
+        },
+        {
+          "id": "routes",
+          "title": {
+            "en": "Swallowed or injected?",
+            "de": "Schlucken oder spritzen?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "How much reaches the blood?",
+                "de": "Wie viel kommt im Blut an?"
+              },
+              "facts": [
+                "semaglutide_absorption"
+              ]
+            },
+            {
+              "question": {
+                "en": "How high is the peak?",
+                "de": "Wie hoch ist die Spitze?"
+              },
+              "facts": [
+                "estradiol_sublingual_peak",
+                "testosterone_under_skin"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "approval",
+          "title": {
+            "en": "Approved or not?",
+            "de": "Zugelassen oder nicht?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What is approved for what?",
+                "de": "Was ist wofür zugelassen?"
+              },
+              "facts": [
+                "semaglutide_status_weight",
+                "tesamorelin_status"
+              ]
+            },
+            {
+              "question": {
+                "en": "What do the authorities say about others?",
+                "de": "Was sagen Behörden zu anderen?"
+              },
+              "facts": [
+                "bpc_157_fda_vote",
+                "growth_hormone_releasers_fda_proposal"
+              ]
+            },
+            {
+              "question": {
+                "en": "What counts in sport?",
+                "de": "Was gilt im Sport?"
+              },
+              "facts": [
+                "bpc_157_doping"
+              ],
+              "place": "facts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": {
+        "en": "Words and units",
+        "de": "Wörter und Einheiten"
+      },
+      "lessons": [
+        {
+          "id": "half_life",
+          "title": {
+            "en": "What is a half-life?",
+            "de": "Was ist eine Halbwertszeit?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What is left after each one?",
+                "de": "Was bleibt nach jeder übrig?"
+              },
+              "example": "halfLives"
+            },
+            {
+              "question": {
+                "en": "How long is it?",
+                "de": "Wie lang ist sie?"
+              },
+              "facts": [
+                "tesamorelin_half_life",
+                "liraglutide_half_life",
+                "semaglutide_half_life"
+              ]
+            },
+            {
+              "question": {
+                "en": "Does every study find the same?",
+                "de": "Findet jede Studie dasselbe?"
+              },
+              "facts": [
+                "levonorgestrel_half_life"
+              ],
+              "place": "halfLifeCalculator"
+            }
+          ]
+        },
+        {
+          "id": "steady_state",
+          "title": {
+            "en": "What does steady state mean?",
+            "de": "Was heißt Steady State?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What happens with the same dose again and again?",
+                "de": "Was passiert bei immer gleicher Dosis?"
+              },
+              "example": "steadyState",
+              "place": "halfLifeCalculator"
+            },
+            {
+              "question": {
+                "en": "How does this look in a label?",
+                "de": "Wie steht das in einer Fachinformation?"
+              },
+              "facts": [
+                "dutasteride_half_life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iu",
+          "title": {
+            "en": "IU, mg and µg",
+            "de": "IE, mg und µg"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "How much is 1 IU?",
+                "de": "Wie viel ist 1 IE?"
+              },
+              "facts": [
+                "vitamin_d3_units",
+                "vitamin_a_units",
+                "vitamin_e_units"
+              ]
+            },
+            {
+              "question": {
+                "en": "How do I convert it?",
+                "de": "Wie rechne ich um?"
+              },
+              "example": "units",
+              "place": "mixingCalculator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studies",
+      "title": {
+        "en": "Reading a study",
+        "de": "Eine Studie lesen"
+      },
+      "lessons": [
+        {
+          "id": "who",
+          "title": {
+            "en": "Who was studied?",
+            "de": "Wer wurde untersucht?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "People or animals?",
+                "de": "Menschen oder Tiere?"
+              },
+              "facts": [
+                "bpc_157_half_life",
+                "tb_500_people"
+              ]
+            },
+            {
+              "question": {
+                "en": "How many people?",
+                "de": "Wie viele Menschen?"
+              },
+              "facts": [
+                "bpc_157_knee",
+                "semaglutide_heart"
+              ]
+            },
+            {
+              "question": {
+                "en": "Were they like me?",
+                "de": "Waren sie wie ich?"
+              },
+              "facts": [
+                "ghrp_2_half_life",
+                "semaglutide_weight"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "title": {
+            "en": "Compared with what?",
+            "de": "Womit verglichen?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "With placebo?",
+                "de": "Mit Placebo?"
+              },
+              "facts": [
+                "tirzepatide_weight"
+              ]
+            },
+            {
+              "question": {
+                "en": "With another medicine?",
+                "de": "Mit einem anderen Medikament?"
+              },
+              "facts": [
+                "liraglutide_semaglutide"
+              ]
+            },
+            {
+              "question": {
+                "en": "With nothing?",
+                "de": "Mit nichts?"
+              },
+              "facts": [
+                "semax_pain",
+                "dsip_withdrawal"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chance",
+          "title": {
+            "en": "How sure is the result?",
+            "de": "Wie sicher ist das Ergebnis?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Is the difference clear?",
+                "de": "Ist der Unterschied deutlich?"
+              },
+              "facts": [
+                "bpc_157_colitis",
+                "ipamorelin_bowel_surgery"
+              ]
+            },
+            {
+              "question": {
+                "en": "What can't be ruled out?",
+                "de": "Was lässt sich nicht ausschließen?"
+              },
+              "facts": [
+                "estradiol_clots_form"
+              ]
+            },
+            {
+              "question": {
+                "en": "What do the authors say themselves?",
+                "de": "Was sagen die Autoren selbst?"
+              },
+              "facts": [
+                "liraglutide_review"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "money",
+          "title": {
+            "en": "Who paid?",
+            "de": "Wer hat bezahlt?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "The maker?",
+                "de": "Der Hersteller?"
+              },
+              "facts": [
+                "semaglutide_tirzepatide",
+                "dulaglutide_semaglutide_weight",
+                "cerebrolysin_stroke"
+              ]
+            },
+            {
+              "question": {
+                "en": "Somebody else?",
+                "de": "Jemand anderes?"
+              },
+              "facts": [
+                "tesamorelin_liver_fat",
+                "liraglutide_after_stopping"
+              ]
+            },
+            {
+              "question": {
+                "en": "Do the authors earn from it?",
+                "de": "Verdienen die Autoren daran?"
+              },
+              "facts": [
+                "rapamycin_healthy_year"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "disagreement",
+          "title": {
+            "en": "When studies disagree",
+            "de": "Wenn Studien sich widersprechen"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Two findings, which one holds?",
+                "de": "Zwei Ergebnisse, welches gilt?"
+              },
+              "facts": [
+                "glp_1_pancreas_studies",
+                "estradiol_stroke_form",
+                "vitamin_d3_fat_25_oh_d"
+              ],
+              "place": "facts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "title": {
+        "en": "Labels and doses",
+        "de": "Packungsangaben und Dosen"
+      },
+      "lessons": [
+        {
+          "id": "label_dose",
+          "title": {
+            "en": "What does a label say about the dose?",
+            "de": "Was sagt die Fachinformation zur Dosis?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "For whom?",
+                "de": "Für wen?"
+              },
+              "facts": [
+                "tesamorelin_dose",
+                "estradiol_tablet_dose"
+              ]
+            },
+            {
+              "question": {
+                "en": "In which steps?",
+                "de": "In welchen Schritten?"
+              },
+              "facts": [
+                "semaglutide_dose_ozempic",
+                "tirzepatide_dose_adults"
+              ],
+              "place": "newSchedule"
+            }
+          ]
+        },
+        {
+          "id": "products",
+          "title": {
+            "en": "Same substance, other product",
+            "de": "Gleicher Stoff, anderes Präparat"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Can one replace the other?",
+                "de": "Kann eins das andere ersetzen?"
+              },
+              "facts": [
+                "semaglutide_tablets_not_interchangeable",
+                "tesamorelin_dose_wr",
+                "testosterone_gel_dose"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taking",
+          "title": {
+            "en": "When and how?",
+            "de": "Wann und wie?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "With or without food?",
+                "de": "Mit oder ohne Essen?"
+              },
+              "facts": [
+                "semaglutide_taking_tablets_us",
+                "testosterone_capsule_food",
+                "vitamin_d3_fat_peak"
+              ]
+            },
+            {
+              "question": {
+                "en": "At what time?",
+                "de": "Zu welcher Zeit?"
+              },
+              "facts": [
+                "liraglutide_taking"
+              ],
+              "place": "newSchedule"
+            }
+          ]
+        },
+        {
+          "id": "missed",
+          "title": {
+            "en": "After a missed dose",
+            "de": "Nach einer vergessenen Dosis"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What do the labels say?",
+                "de": "Was sagen die Fachinformationen?"
+              },
+              "facts": [
+                "semaglutide_missed_dose_ozempic",
+                "semaglutide_missed_dose_wegovy",
+                "tirzepatide_missed_dose",
+                "liraglutide_missed_dose",
+                "estradiol_patch_fell_off"
+              ],
+              "place": "doseCalendar"
+            }
+          ]
+        },
+        {
+          "id": "label_warnings",
+          "title": {
+            "en": "Which warnings are there?",
+            "de": "Welche Warnhinweise gibt es?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Who must not take it?",
+                "de": "Wer darf es nicht nehmen?"
+              },
+              "facts": [
+                "glp_1_thyroid_warning",
+                "estradiol_contraindications"
+              ]
+            },
+            {
+              "question": {
+                "en": "What about other medicines?",
+                "de": "Was ist mit anderen Medikamenten?"
+              },
+              "facts": [
+                "glp_1_hypoglycemia",
+                "tirzepatide_contraception",
+                "estradiol_interactions"
+              ]
+            },
+            {
+              "question": {
+                "en": "What stands in a box?",
+                "de": "Was steht in einem Kasten?"
+              },
+              "facts": [
+                "estradiol_uterus",
+                "testosterone_skin_transfer"
+              ],
+              "place": "facts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handling",
+      "title": {
+        "en": "Handling",
+        "de": "Umgang"
+      },
+      "lessons": [
+        {
+          "id": "contents",
+          "title": {
+            "en": "What is in the vial?",
+            "de": "Was ist im Vial?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Is it what it says?",
+                "de": "Ist drin, was draufsteht?"
+              },
+              "facts": [
+                "melanotan_ii_purity",
+                "tb_500_name",
+                "cjc_1295_names"
+              ]
+            },
+            {
+              "question": {
+                "en": "What can impurities do?",
+                "de": "Was können Verunreinigungen tun?"
+              },
+              "facts": [
+                "kisspeptin_10_immune_reactions"
+              ],
+              "place": "newVial"
+            }
+          ]
+        },
+        {
+          "id": "mixing",
+          "title": {
+            "en": "Mixing a powder",
+            "de": "Ein Pulver anmischen"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What does a label say?",
+                "de": "Was sagt eine Fachinformation?"
+              },
+              "facts": [
+                "tesamorelin_mixing",
+                "tesamorelin_mixing_wr"
+              ]
+            },
+            {
+              "question": {
+                "en": "How strong does it get?",
+                "de": "Wie stark wird es?"
+              },
+              "example": "mixing",
+              "place": "mixingCalculator"
+            }
+          ]
+        },
+        {
+          "id": "drawing",
+          "title": {
+            "en": "Drawing a dose",
+            "de": "Eine Dosis aufziehen"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What are the units on a syringe?",
+                "de": "Was sind die Einheiten auf der Spritze?"
+              },
+              "facts": [
+                "u100_units"
+              ]
+            },
+            {
+              "question": {
+                "en": "How much liquid is a dose?",
+                "de": "Wie viel Flüssigkeit ist eine Dosis?"
+              },
+              "example": "drawing",
+              "place": "mixingCalculator"
+            }
+          ]
+        },
+        {
+          "id": "sites",
+          "title": {
+            "en": "Where on the body?",
+            "de": "Wohin am Körper?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Where to inject?",
+                "de": "Wohin spritzen?"
+              },
+              "facts": [
+                "semaglutide_taking_injection",
+                "tirzepatide_taking",
+                "tesamorelin_site"
+              ]
+            },
+            {
+              "question": {
+                "en": "Where to put a patch or gel?",
+                "de": "Wohin mit Pflaster oder Gel?"
+              },
+              "facts": [
+                "estradiol_patch_place",
+                "estradiol_gel_apply",
+                "testosterone_gel_apply"
+              ],
+              "place": "sites"
+            },
+            {
+              "question": {
+                "en": "What about other people?",
+                "de": "Was ist mit anderen Menschen?"
+              },
+              "facts": [
+                "glp_1_never_share_pen",
+                "testosterone_gel_transfer"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "storage",
+          "title": {
+            "en": "Where to keep it?",
+            "de": "Wo aufbewahren?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "Before the first use?",
+                "de": "Vor dem ersten Gebrauch?"
+              },
+              "facts": [
+                "semaglutide_storage_pens_eu",
+                "tirzepatide_storage_single",
+                "tesamorelin_storage"
+              ]
+            },
+            {
+              "question": {
+                "en": "After opening or mixing?",
+                "de": "Nach dem Öffnen oder Anmischen?"
+              },
+              "facts": [
+                "tirzepatide_storage_multi",
+                "tesamorelin_use_at_once",
+                "tesamorelin_wr_after_mixing"
+              ],
+              "place": "newVial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "title": {
+        "en": "Keeping records",
+        "de": "Aufschreiben"
+      },
+      "lessons": [
+        {
+          "id": "complaints",
+          "title": {
+            "en": "Was it the medicine?",
+            "de": "Lag es am Medikament?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "How often does it happen with placebo?",
+                "de": "Wie oft passiert es mit Placebo?"
+              },
+              "facts": [
+                "ipamorelin_bowel_surgery_complaints",
+                "semaglutide_side_effects_wegovy"
+              ]
+            },
+            {
+              "question": {
+                "en": "What if there is no comparison?",
+                "de": "Was, wenn der Vergleich fehlt?"
+              },
+              "facts": [
+                "pentosan_side_effects"
+              ],
+              "place": "symptoms"
+            }
+          ]
+        },
+        {
+          "id": "blood_tests",
+          "title": {
+            "en": "Blood tests",
+            "de": "Bluttests"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "When was the last dose?",
+                "de": "Wann war die letzte Dosis?"
+              },
+              "facts": [
+                "estradiol_levels_us_injection"
+              ]
+            },
+            {
+              "question": {
+                "en": "What can distort a value?",
+                "de": "Was kann einen Wert verfälschen?"
+              },
+              "facts": [
+                "biotin_lab_tests",
+                "biotin_estradiol_testosterone"
+              ],
+              "place": "newBloodTest"
+            },
+            {
+              "question": {
+                "en": "How often does a label have it checked?",
+                "de": "Wie oft lässt eine Fachinformation prüfen?"
+              },
+              "facts": [
+                "testosterone_hematocrit_label"
+              ]
+            },
+            {
+              "question": {
+                "en": "Which unit does my lab use?",
+                "de": "Welche Einheit nutzt mein Labor?"
+              },
+              "place": "units"
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "title": {
+            "en": "Weight from day to day",
+            "de": "Gewicht von Tag zu Tag"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "How much does it vary?",
+                "de": "Wie stark schwankt es?"
+              },
+              "facts": [
+                "weight_day_to_day",
+                "weight_weekly_rhythm"
+              ]
+            },
+            {
+              "question": {
+                "en": "Is it fat?",
+                "de": "Ist es Fett?"
+              },
+              "facts": [
+                "weight_short_term_fat_free",
+                "bia_single_person"
+              ],
+              "place": "measurements"
+            }
+          ]
+        },
+        {
+          "id": "curves",
+          "title": {
+            "en": "How sure is a curve?",
+            "de": "Wie sicher ist eine Kurve?"
+          },
+          "text": {
+            "en": "",
+            "de": ""
+          },
+          "sections": [
+            {
+              "question": {
+                "en": "What do the people behind the model say?",
+                "de": "Was sagen die Leute hinter dem Modell?"
+              },
+              "facts": [
+                "estradiol_curve_uncertainty",
+                "estradiol_curve_values"
+              ]
+            },
+            {
+              "question": {
+                "en": "What did I enter?",
+                "de": "Was habe ich eingetragen?"
+              },
+              "place": "overview"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

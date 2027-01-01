@@ -4,17 +4,21 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
+import 'package:mona/data/model/course.dart';
+import 'package:mona/data/providers/course_provider.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/compound_facts_l10n.dart';
+import 'package:mona/i18n/helpers/fact_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/narrow_screen.dart';
+import 'package:mona/ui/views/course/course_page.dart';
 import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/views/library/compound_group_page.dart';
 import 'package:mona/ui/views/library/compound_tile.dart';
@@ -110,6 +114,9 @@ class _LibraryPageState extends State<LibraryPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (context.watchOrNull<CourseProvider>()?.course
+                  case final course?)
+                _courseCard(course, preferences),
               TitledCard(
                 title: t.libraryTopics,
                 children: [
@@ -156,6 +163,29 @@ class _LibraryPageState extends State<LibraryPage> {
         ),
       ),
     ];
+  }
+
+  Widget _courseCard(Course course, PreferencesService preferences) {
+    final last = preferences.lastLesson;
+    final next = last == null
+        ? null
+        : course.whereToContinue(done: preferences.doneLessons, last: last);
+    return TitledCard(
+      children: [
+        TappableListTile(
+          key: const ValueKey('libraryCourse'),
+          leading: const Icon(Symbols.school_rounded),
+          title: t.course,
+          subtitle: next == null
+              ? t.courseDescription
+              : '${t.courseContinue}: ${next.title.localized}',
+          trailing: context.isNarrow
+              ? null
+              : const Icon(Symbols.chevron_right_rounded),
+          onTap: () => _open(const CoursePage()),
+        ),
+      ],
+    );
   }
 
   List<Widget> _found(BuildContext context, String query) {

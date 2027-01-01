@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/course_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
@@ -90,6 +91,7 @@ void main() async {
                       context.read<MealProvider>().fetchMeals(),
                     ]))),
         ChangeNotifierProvider(create: (_) => FactProvider()),
+        ChangeNotifierProvider(create: (_) => CourseProvider()),
         ChangeNotifierProvider(
             create: (_) => TodayProvider(dayStart: preferencesService)),
         ChangeNotifierProvider.value(value: preferencesService),

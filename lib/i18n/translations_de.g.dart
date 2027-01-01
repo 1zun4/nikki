@@ -3285,6 +3285,60 @@ class TranslationsDe extends Translations
   String namesJoined({required Object names, required Object last}) =>
       '${names} und ${last}';
   @override
+  String get course => 'Kurs';
+  @override
+  String get courseDescription =>
+      'Kurze Lektionen aus Fakten mit ihren Quellen';
+  @override
+  String get courseStart => 'Mit der ersten Lektion anfangen';
+  @override
+  String get courseContinue => 'Weitermachen';
+  @override
+  String get lessonDone => 'Erledigt';
+  @override
+  String get lessonMarkDone => 'Als erledigt markieren';
+  @override
+  String get lessonMarkOpen => 'Als nicht erledigt markieren';
+  @override
+  String get lessonNext => 'Nächste Lektion';
+  @override
+  String get courseExample => 'Beispiel mit erfundenen Zahlen';
+  @override
+  String get examplePowder => 'Pulver';
+  @override
+  String get exampleLiquid => 'Dazugegebene Flüssigkeit';
+  @override
+  String get exampleDose => 'Dosis';
+  @override
+  String exampleDraw({required Object liquid}) =>
+      'Aufziehen mit ${liquid} Flüssigkeit';
+  @override
+  String exampleVitaminD({required Object amount}) => '${amount} Vitamin D';
+  @override
+  String get placeMixingCalculator => 'Mischrechner ausprobieren';
+  @override
+  String get placeHalfLifeCalculator => 'Halbwertszeit-Rechner ausprobieren';
+  @override
+  String get placeNewVial => 'Ein Vial eintragen';
+  @override
+  String get placeNewSchedule => 'Einen Zeitplan anlegen';
+  @override
+  String get placeDoseCalendar => 'Kalender öffnen';
+  @override
+  String get placeSites => 'Deine Anwendungsstellen verwalten';
+  @override
+  String get placeSymptoms => 'Symptome aufschreiben';
+  @override
+  String get placeNewBloodTest => 'Einen Bluttest eintragen';
+  @override
+  String get placeUnits => 'Deine Einheiten wählen';
+  @override
+  String get placeMeasurements => 'Deine Messwerte öffnen';
+  @override
+  String get placeOverview => 'Alles in einem Diagramm ansehen';
+  @override
+  String get placeFacts => 'Alle Fakten durchsuchen';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3787,6 +3841,13 @@ class TranslationsDe extends Translations
         count,
         one: '${count} Warnhinweis',
         other: '${count} Warnhinweise',
+      );
+  @override
+  String exampleAfterHalfLives({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Nach ${count} Halbwertszeit',
+        other: 'Nach ${count} Halbwertszeiten',
       );
 }
 
@@ -5618,6 +5679,34 @@ extension on TranslationsDe {
           'swallowedMedicines' => 'Medikamenten zum Schlucken',
           'namesJoined' => ({required Object names, required Object last}) =>
               '${names} und ${last}',
+          'course' => 'Kurs',
+          'courseDescription' => 'Kurze Lektionen aus Fakten mit ihren Quellen',
+          'courseStart' => 'Mit der ersten Lektion anfangen',
+          'courseContinue' => 'Weitermachen',
+          'lessonDone' => 'Erledigt',
+          'lessonMarkDone' => 'Als erledigt markieren',
+          'lessonMarkOpen' => 'Als nicht erledigt markieren',
+          'lessonNext' => 'Nächste Lektion',
+          'courseExample' => 'Beispiel mit erfundenen Zahlen',
+          'examplePowder' => 'Pulver',
+          'exampleLiquid' => 'Dazugegebene Flüssigkeit',
+          'exampleDose' => 'Dosis',
+          'exampleDraw' => ({required Object liquid}) =>
+              'Aufziehen mit ${liquid} Flüssigkeit',
+          'exampleVitaminD' => ({required Object amount}) =>
+              '${amount} Vitamin D',
+          'placeMixingCalculator' => 'Mischrechner ausprobieren',
+          'placeHalfLifeCalculator' => 'Halbwertszeit-Rechner ausprobieren',
+          'placeNewVial' => 'Ein Vial eintragen',
+          'placeNewSchedule' => 'Einen Zeitplan anlegen',
+          'placeDoseCalendar' => 'Kalender öffnen',
+          'placeSites' => 'Deine Anwendungsstellen verwalten',
+          'placeSymptoms' => 'Symptome aufschreiben',
+          'placeNewBloodTest' => 'Einen Bluttest eintragen',
+          'placeUnits' => 'Deine Einheiten wählen',
+          'placeMeasurements' => 'Deine Messwerte öffnen',
+          'placeOverview' => 'Alles in einem Diagramm ansehen',
+          'placeFacts' => 'Alle Fakten durchsuchen',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5997,6 +6086,9 @@ extension on TranslationsDe {
                 one: '${month}, ${count} Stern',
                 other: '${month}, ${count} Sterne',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'deleteProgressPhotosQuestion' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -6054,6 +6146,12 @@ extension on TranslationsDe {
                 count,
                 one: '${count} Warnhinweis',
                 other: '${count} Warnhinweise',
+              ),
+          'exampleAfterHalfLives' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Nach ${count} Halbwertszeit',
+                other: 'Nach ${count} Halbwertszeiten',
               ),
           _ => null,
         };

@@ -4755,6 +4755,85 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String namesJoined({required Object names, required Object last}) =>
       '${names} and ${last}';
 
+  /// en: 'Course'
+  String get course => 'Course';
+
+  /// en: 'Short lessons made of facts with their sources'
+  String get courseDescription =>
+      'Short lessons made of facts with their sources';
+
+  /// en: 'Start with the first lesson'
+  String get courseStart => 'Start with the first lesson';
+
+  /// en: 'Continue'
+  String get courseContinue => 'Continue';
+
+  /// en: 'Done'
+  String get lessonDone => 'Done';
+
+  /// en: 'Mark as done'
+  String get lessonMarkDone => 'Mark as done';
+
+  /// en: 'Mark as not done'
+  String get lessonMarkOpen => 'Mark as not done';
+
+  /// en: 'Next lesson'
+  String get lessonNext => 'Next lesson';
+
+  /// en: 'Example with made-up numbers'
+  String get courseExample => 'Example with made-up numbers';
+
+  /// en: 'Powder'
+  String get examplePowder => 'Powder';
+
+  /// en: 'Liquid added'
+  String get exampleLiquid => 'Liquid added';
+
+  /// en: 'Dose'
+  String get exampleDose => 'Dose';
+
+  /// en: 'Draw with {liquid} added'
+  String exampleDraw({required Object liquid}) => 'Draw with ${liquid} added';
+
+  /// en: '{amount} of vitamin D'
+  String exampleVitaminD({required Object amount}) => '${amount} of vitamin D';
+
+  /// en: 'Try the mixing calculator'
+  String get placeMixingCalculator => 'Try the mixing calculator';
+
+  /// en: 'Try the half-life calculator'
+  String get placeHalfLifeCalculator => 'Try the half-life calculator';
+
+  /// en: 'Enter a vial'
+  String get placeNewVial => 'Enter a vial';
+
+  /// en: 'Create a schedule'
+  String get placeNewSchedule => 'Create a schedule';
+
+  /// en: 'Open the dose calendar'
+  String get placeDoseCalendar => 'Open the dose calendar';
+
+  /// en: 'Manage your application sites'
+  String get placeSites => 'Manage your application sites';
+
+  /// en: 'Write down symptoms'
+  String get placeSymptoms => 'Write down symptoms';
+
+  /// en: 'Enter a blood test'
+  String get placeNewBloodTest => 'Enter a blood test';
+
+  /// en: 'Choose your units'
+  String get placeUnits => 'Choose your units';
+
+  /// en: 'Open your measurements'
+  String get placeMeasurements => 'Open your measurements';
+
+  /// en: 'See everything on one chart'
+  String get placeOverview => 'See everything on one chart';
+
+  /// en: 'Search all facts'
+  String get placeFacts => 'Search all facts';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -5327,6 +5406,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} warning',
         other: '${count} warnings',
+      );
+
+  /// en: '(one) {After {count} half-life} (other) {After {count} half-lives}'
+  String exampleAfterHalfLives({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'After ${count} half-life',
+        other: 'After ${count} half-lives',
       );
 }
 
@@ -7136,6 +7223,35 @@ extension on Translations {
           'swallowedMedicines' => 'medicines you swallow',
           'namesJoined' => ({required Object names, required Object last}) =>
               '${names} and ${last}',
+          'course' => 'Course',
+          'courseDescription' =>
+            'Short lessons made of facts with their sources',
+          'courseStart' => 'Start with the first lesson',
+          'courseContinue' => 'Continue',
+          'lessonDone' => 'Done',
+          'lessonMarkDone' => 'Mark as done',
+          'lessonMarkOpen' => 'Mark as not done',
+          'lessonNext' => 'Next lesson',
+          'courseExample' => 'Example with made-up numbers',
+          'examplePowder' => 'Powder',
+          'exampleLiquid' => 'Liquid added',
+          'exampleDose' => 'Dose',
+          'exampleDraw' => ({required Object liquid}) =>
+              'Draw with ${liquid} added',
+          'exampleVitaminD' => ({required Object amount}) =>
+              '${amount} of vitamin D',
+          'placeMixingCalculator' => 'Try the mixing calculator',
+          'placeHalfLifeCalculator' => 'Try the half-life calculator',
+          'placeNewVial' => 'Enter a vial',
+          'placeNewSchedule' => 'Create a schedule',
+          'placeDoseCalendar' => 'Open the dose calendar',
+          'placeSites' => 'Manage your application sites',
+          'placeSymptoms' => 'Write down symptoms',
+          'placeNewBloodTest' => 'Enter a blood test',
+          'placeUnits' => 'Choose your units',
+          'placeMeasurements' => 'Open your measurements',
+          'placeOverview' => 'See everything on one chart',
+          'placeFacts' => 'Search all facts',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7387,6 +7503,9 @@ extension on Translations {
                 one: '${count} value made no sense and was left out',
                 other: '${count} values made no sense and were left out',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'appSkippedDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7546,9 +7665,6 @@ extension on Translations {
                 one: 'click',
                 other: 'clicks',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'unitSprays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7572,6 +7688,12 @@ extension on Translations {
                 count,
                 one: '${count} warning',
                 other: '${count} warnings',
+              ),
+          'exampleAfterHalfLives' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'After ${count} half-life',
+                other: 'After ${count} half-lives',
               ),
           _ => null,
         };
