@@ -17,8 +17,8 @@
       "sources": [
         {
           "kind": "review",
-          "pmid": "32662068",
-          "doi": "10.1002/14651858.CD007026.pub6",
+          "pmid": "37818733",
+          "doi": "10.1002/14651858.CD007026.pub7",
           "quote": "Cerebrolysin is a mixture of low-molecular-weight peptides and amino acids derived from porcine brain",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
@@ -35,15 +35,15 @@
         "injection"
       ],
       "text": {
-        "en": "A Cochrane review of strokes, with studies up to October 2019, saw hardly any difference in deaths with cerebrolysin (6 studies, 1,517 people) or in all serious events together. Non-fatal ones were more common with it (4 studies, 1,435 people). The maker supported 4 of 7 studies.",
-        "de": "Eine Cochrane-Übersicht zu Schlaganfällen mit Studien bis Oktober 2019 sah mit Cerebrolysin kaum einen Unterschied bei Todesfällen (6 Studien, 1.517 Menschen) und allen ernsten Ereignissen zusammen. Nicht tödliche waren häufiger (4 Studien, 1.435 Menschen). Der Hersteller unterstützte 4 von 7 Studien."
+        "en": "A Cochrane review of strokes, with studies up to June 2022, saw hardly any difference in deaths with cerebrolysin or the similar Cortexin (6 studies, 1,689 people). Serious events that were not fatal were more common with cerebrolysin (3 studies, 1,335 people). The maker supported 3 of 7 studies.",
+        "de": "Eine Cochrane-Übersicht zu Schlaganfällen mit Studien bis Juni 2022 sah mit Cerebrolysin oder dem ähnlichen Cortexin kaum einen Unterschied bei Todesfällen (6 Studien, 1.689 Menschen). Nicht tödliche ernste Ereignisse waren mit Cerebrolysin häufiger (3 Studien, 1.335 Menschen). Der Hersteller unterstützte 3 von 7 Studien."
       },
       "sources": [
         {
           "kind": "review",
-          "pmid": "32662068",
-          "doi": "10.1002/14651858.CD007026.pub6",
-          "quote": "in October 2019. […] Seven RCTs (1601 participants) met the inclusion criteria of the review. […] The manufacturer of Cerebrolysin supported four multicentre studies […] Cerebrolysin probably results in little to no difference in all-cause death: risk ratio (RR) 0.90, 95% confidence interval (CI) 0.61 to 1.32 (6 trials, 1517 participants, moderate-quality evidence). […] Cerebrolysin probably results in little to no difference in the total number of people with SAEs […] an increase in the total number of people with non-fatal SAEs (RR 2.15, 95% CI 1.01 to 4.55, P = 0.047, 4 trials, 1435 participants, moderate-quality evidence).",
+          "pmid": "37818733",
+          "doi": "10.1002/14651858.CD007026.pub7",
+          "quote": "in May 2022 and a number of Russian databases in June 2022. […] Seven RCTs (1773 participants) met the inclusion criteria of the review. In this update we added one RCT of Cerebrolysin-like agent Cortexin, which contributed 272 participants. […] The manufacturer of Cerebrolysin supported three multicentre studies […] Cerebrolysin or Cortexin probably result in little to no difference in all-cause death (risk ratio (RR) 0.96, 95% confidence interval (CI) 0.65 to 1.41; 6 trials, 1689 participants; moderate-certainty evidence). […] an increase in the total number of people with non-fatal SAEs (RR 2.39, 95% CI 1.10 to 5.23; 3 trials, 1335 participants; moderate-certainty evidence).",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
