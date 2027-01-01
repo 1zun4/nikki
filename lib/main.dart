@@ -22,9 +22,11 @@ import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
 import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
+import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/services/backup_service.dart';
 import 'package:mona/services/daily_backup.dart';
+import 'package:mona/services/file_store.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/theme/app_theme_controller.dart';
@@ -42,6 +44,7 @@ void main() async {
   logicalDayStartMinutes = preferencesService.logicalDayStartMinutesRaw;
 
   if (Platform.isAndroid) {
+    await FileStore.deleteCopies();
     SystemChrome.setEnabledSystemUIMode(
       SystemUiMode.edgeToEdge,
       overlays: [SystemUiOverlay.top],
@@ -62,6 +65,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => ReminderNotesState()),
         ChangeNotifierProvider(create: (_) => MeasurementProvider()),
         ChangeNotifierProvider(create: (_) => MealProvider()),
+        ChangeNotifierProvider(create: (_) => PhotoProvider()),
         ChangeNotifierProvider(
             lazy: false,
             create: (context) => LinkedAppProvider(

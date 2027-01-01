@@ -60,6 +60,7 @@ import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
 import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
+import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/mix_page.dart';
 import 'package:mona/ui/views/supplies/mixing_calculator_page.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
@@ -88,9 +89,10 @@ final _png = base64Decode(
 
 /// @agent claude-opus-5-6
 class _Picker extends FileSelectorPlatform {
-  _Picker(this.path);
+  _Picker(this.path, {this.deniesCamera = false});
 
   String path;
+  final bool deniesCamera;
   int asked = 0;
 
   @override
@@ -100,6 +102,7 @@ class _Picker extends FileSelectorPlatform {
     String? confirmButtonText,
   }) async {
     asked++;
+    if (deniesCamera) throw PlatformException(code: 'camera_access_denied');
     return XFile(path);
   }
 }
@@ -332,6 +335,19 @@ void main() {
     await tester.tap(find.text('open'));
     await flush(tester);
   }
+
+  testWidgets('a camera Nikki may not use is said in words', (tester) async {
+    FileSelectorPlatform.instance = _Picker('', deniesCamera: true);
+    await tester.pumpWidget(wrap(const Scaffold(
+        body: SingleChildScrollView(
+            child: FilesCard(holder: FileHolder.vial, id: 1)))));
+    await tester.tap(find.byKey(const ValueKey('chooseFile')));
+    await tester.pumpAndSettle();
+
+    expect(
+        find.textContaining('Nikki may not use the camera.'), findsOneWidget);
+    expect(find.textContaining('PlatformException'), findsNothing);
+  });
 
   testWidgets('a vial shows what holds for its route', (tester) async {
     topics = [

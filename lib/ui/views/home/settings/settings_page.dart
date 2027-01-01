@@ -388,6 +388,13 @@ class _SettingsPageState extends State<SettingsPage>
                   );
                 },
               ),
+              SwitchTile(
+                key: const ValueKey('settingsNightSkySwitch'),
+                title: t.showsNightSky,
+                subtitle: t.showsNightSkyHint,
+                value: preferencesService.showsNightSky,
+                onChanged: preferencesService.setShowsNightSky,
+              ),
             ],
           ),
           if (isSelfUpdating) ...[

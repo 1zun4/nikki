@@ -91,6 +91,13 @@ class Regimen {
       statusOn(date) == RegimenStatus.active &&
       !(ruleOn(date).endDate?.isBefore(date) ?? false);
 
+  bool runsOn(Date date) =>
+      isPlannedOn(date) &&
+      !date.isBefore(ruleOn(date).startDate) &&
+      ruleOn(date).scheduling is! AsNeededSchedule &&
+      !phasesOn(date).any((phase) =>
+          phase.kind == PhaseKind.daysOff || phase.kind == PhaseKind.weeksOff);
+
   List<DueDose> dosesOn(Date date) =>
       isPlannedOn(date) ? _dosesBy(ruleOn(date), date) : const [];
 

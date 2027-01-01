@@ -43,6 +43,11 @@ extension on PatrolIntegrationTester {
 
   Future<void> openLevels() => this(const ValueKey('navTabLevels')).tap();
 
+  Future<void> openMarker(String marker) => this(ValueKey('labMarker_$marker'))
+      .$(Symbols.chevron_right_rounded)
+      .scrollTo()
+      .tap();
+
   Future<void> saveValue() async {
     await this(const ValueKey('saveLabResult')).tap();
     await waitUntilGone(this(const ValueKey('saveLabResult')));
@@ -93,7 +98,7 @@ void main() {
     final file = (await db.query('nikki_files')).single;
     expect(file['bloodTestId'], test['id']);
 
-    await $.tapKey('labMarker_crp');
+    await $.openMarker('crp');
     await $(const ValueKey('labLegend_below')).waitUntilVisible();
     await $(_belowLimit).tap();
     await $('Delete').tap();
@@ -132,7 +137,7 @@ void main() {
     }
 
     await $.openLevels();
-    await $.tapKey('labMarker_crp');
+    await $.openMarker('crp');
     await $(find.textContaining('Each unit has its own chart.',
             findRichText: true))
         .waitUntilVisible();

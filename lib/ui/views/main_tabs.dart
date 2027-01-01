@@ -22,6 +22,7 @@ import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
 import 'package:mona/ui/views/levels/half_life_calculator_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
+import 'package:mona/ui/views/photos/photos_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
@@ -150,6 +151,16 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
         navKey: const ValueKey('navTabBody'),
         backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
         buildActions: (context) => [
+          IconButton(
+            key: const ValueKey('progressPhotosButton'),
+            tooltip: t.progressPhotos,
+            icon: const Icon(Symbols.photo_library_rounded),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const PhotosPage()),
+              );
+            },
+          ),
           IconButton(
             key: const ValueKey('bodyHistoryButton'),
             tooltip: t.bodyHistory,

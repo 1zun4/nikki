@@ -33,12 +33,19 @@ extension DoseDateL10n on BuildContext {
         if (time != null) time.format(this),
       ].join(', ');
 
-  String doseDay(Date date, List<DoseRecord> doses) {
-    final counts = doses.groupFoldBy<DoseState, int>(
-        (it) => it.state, (count, _) => (count ?? 0) + 1);
+  String doseDay(Date date, List<DoseRecord> doses) => [
+        doseDate(date),
+        [for (final dose in doses) dose.state].localizedCounts,
+      ].join(', ');
+}
+
+/// @agent claude-opus-5-6
+extension DoseStatesL10n on List<DoseState> {
+  String get localizedCounts {
+    final counts =
+        groupFoldBy<DoseState, int>((it) => it, (count, _) => (count ?? 0) + 1);
     return [
-      doseDate(date),
-      if (doses.isEmpty) t.noDoses,
+      if (isEmpty) t.noDoses,
       for (final state in DoseState.values)
         if (counts[state] case final count?) '${state.localizedName}: $count',
     ].join(', ');
