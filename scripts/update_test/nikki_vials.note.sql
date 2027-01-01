@@ -1,0 +1,1 @@
+INSERT INTO nikki_vials (id, stage, name, molecule, administrationRoute, amount, parts, note) VALUES (990011, 'powder', 'Example powder with a note', '{"name":"tirzepatide","massUnit":"mg"}', 'injection', '10', '[]', 'Example note');

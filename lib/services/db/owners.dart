@@ -37,6 +37,13 @@ String visibleRows(String table, {required int person}) => 'COALESCE('
     ') = $person';
 
 /// @agent claude-opus-5-6
+bool hasOwner(String table) =>
+    ownedTables.contains(table) && !_shared.contains(table);
+
+/// @agent claude-opus-5-6
+bool canBeKept(String table) => _shared.contains(table);
+
+/// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 Future<void> setOwner(
   DatabaseExecutor db,
@@ -91,13 +98,25 @@ Future<void> keepFor(
   int rowId, {
   required int? person,
 }) async {
-  await db.delete(
+  final batch = db.batch();
+  batchKeepFor(batch, table, rowId, person: person);
+  await batch.commit(noResult: true);
+}
+
+/// @agent claude-opus-5-6
+void batchKeepFor(
+  Batch batch,
+  String table,
+  int rowId, {
+  required int? person,
+}) {
+  batch.delete(
     'nikki_owners',
     where: 'tableName = ? AND rowId = ?',
     whereArgs: [table, rowId],
   );
   if (person == null) return;
-  await db.insert('nikki_owners', {
+  batch.insert('nikki_owners', {
     'id': idFor('nikki_owners', '$table/$rowId'),
     'tableName': table,
     'rowId': rowId,

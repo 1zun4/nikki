@@ -26,6 +26,7 @@ class ScheduleState {
   final bool reminderOnly;
   final String? draw;
   final int? siteGroup;
+  final String? note;
 
   const ScheduleState({
     required this.scheduleId,
@@ -34,6 +35,7 @@ class ScheduleState {
     this.reminderOnly = false,
     this.draw,
     this.siteGroup,
+    this.note,
   });
 
   bool get isEmpty =>
@@ -41,7 +43,8 @@ class ScheduleState {
       endDate == null &&
       !reminderOnly &&
       draw == null &&
-      siteGroup == null;
+      siteGroup == null &&
+      note == null;
 
   ScheduleState copyWith({
     ValueGetter<MealTiming?>? mealTiming,
@@ -49,6 +52,7 @@ class ScheduleState {
     bool? reminderOnly,
     ValueGetter<String?>? draw,
     ValueGetter<int?>? siteGroup,
+    ValueGetter<String?>? note,
   }) =>
       ScheduleState(
         scheduleId: scheduleId,
@@ -57,6 +61,7 @@ class ScheduleState {
         reminderOnly: reminderOnly ?? this.reminderOnly,
         draw: draw == null ? this.draw : draw(),
         siteGroup: siteGroup == null ? this.siteGroup : siteGroup(),
+        note: note == null ? this.note : note(),
       );
 
   Map<String, Object?> toMap() => {
@@ -66,6 +71,7 @@ class ScheduleState {
         'reminderOnly': reminderOnly ? 1 : 0,
         'draw': draw,
         'siteGroup': siteGroup,
+        'note': note,
       };
 
   factory ScheduleState.fromMap(Map<String, Object?> map) => ScheduleState(
@@ -75,6 +81,7 @@ class ScheduleState {
         reminderOnly: map['reminderOnly'] == 1,
         draw: map['draw'] as String?,
         siteGroup: map['siteGroup'] as int?,
+        note: map['note'] as String?,
       );
 
   @override
@@ -86,9 +93,10 @@ class ScheduleState {
           other.endDate == endDate &&
           other.reminderOnly == reminderOnly &&
           other.draw == draw &&
-          other.siteGroup == siteGroup;
+          other.siteGroup == siteGroup &&
+          other.note == note;
 
   @override
   int get hashCode => Object.hash(
-      scheduleId, mealTiming, endDate, reminderOnly, draw, siteGroup);
+      scheduleId, mealTiming, endDate, reminderOnly, draw, siteGroup, note);
 }

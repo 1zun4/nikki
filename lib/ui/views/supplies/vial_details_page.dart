@@ -15,6 +15,7 @@ class VialDetails {
   final TextEditingController brand;
   final TextEditingController lot;
   final TextEditingController pharmacy;
+  final TextEditingController note;
   Date? openedOn;
   Date? expiresOn;
   Date? discardOn;
@@ -24,6 +25,7 @@ class VialDetails {
       : brand = TextEditingController(text: vial?.brand),
         lot = TextEditingController(text: vial?.lot),
         pharmacy = TextEditingController(text: vial?.pharmacy),
+        note = TextEditingController(text: vial?.note),
         openedOn = vial?.openedOn,
         expiresOn = vial?.expiresOn,
         discardOn = vial?.discardOn,
@@ -33,12 +35,14 @@ class VialDetails {
     brand.dispose();
     lot.dispose();
     pharmacy.dispose();
+    note.dispose();
   }
 
   Map<String, Object?> toColumns() => {
         'brand': _text(brand),
         'lot': _text(lot),
         'pharmacy': _text(pharmacy),
+        'note': _text(note),
         'openedOn': openedOn?.toString(),
         'expiresOn': expiresOn?.toString(),
         'discardOn': discardOn?.toString(),
@@ -115,6 +119,14 @@ class VialDetails {
             inputType: TextInputType.text,
             onChanged: onChanged,
           ),
+        FormTextField(
+          controller: note,
+          label: t.notes,
+          fieldKey: const ValueKey('vialNote'),
+          inputType: TextInputType.multiline,
+          multiline: true,
+          onChanged: onChanged,
+        ),
       ];
 }
 

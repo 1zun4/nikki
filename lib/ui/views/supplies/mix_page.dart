@@ -219,6 +219,14 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
               title: due,
             ),
           ]),
+        if (powder.note case final note?)
+          TitledCard(children: [
+            TappableListTile(
+              leading: const Icon(Symbols.notes_rounded),
+              title: note,
+              subtitle: t.notes,
+            ),
+          ]),
         if (powder.batchId case final batchId?)
           TitledCard(children: [BatchTile(id: batchId)]),
         TitledCard(

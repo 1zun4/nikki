@@ -61,13 +61,6 @@ extension on PatrolIntegrationTester {
     await leavePage();
   }
 
-  Future<void> showDiaryOf(String name) async {
-    await this(PersonBar).$(Symbols.unfold_more_rounded).tap();
-    await this(SimpleDialog).$(name).tap();
-    await waitUntilGone(this(SimpleDialog));
-    await this(PersonBar).$(name).waitUntilVisible();
-  }
-
   Future<void> showHome() => this(const ValueKey('navTabHome')).tap();
 
   Future<void> openDose(String name) async {

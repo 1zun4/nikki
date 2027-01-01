@@ -34,6 +34,9 @@ class PersonSettings {
     }
   }
 
+  static int idOf(String key, {required int person}) =>
+      idFor('nikki_settings', '$person/$key');
+
   bool containsKey(String key) => _values.containsKey((person, key));
 
   String? getString(String key) => _values[(person, key)];
@@ -65,7 +68,7 @@ class PersonSettings {
     batch.delete('nikki_settings', where: 'id = ?', whereArgs: [_id(key)]);
   }
 
-  int _id(String key) => idFor('nikki_settings', '$person/$key');
+  int _id(String key) => idOf(key, person: person);
 
   Future<void> _set(String key, String value) async {
     _values[(person, key)] = value;
