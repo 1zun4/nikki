@@ -148,7 +148,8 @@ class _AspectCard extends StatefulWidget {
 
 /// @agent claude-opus-5-6
 class _AspectCardState extends State<_AspectCard> {
-  late bool _showsAll = widget.aspect == FactAspect.warnings;
+  late bool _showsAll =
+      const {FactAspect.warnings, FactAspect.taking}.contains(widget.aspect);
 
   @override
   Widget build(BuildContext context) {

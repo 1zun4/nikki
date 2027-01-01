@@ -214,7 +214,7 @@ void main() {
         expect(tile.fact.sources, isNotEmpty);
       }
 
-      for (final more in ['studied', 'dose', 'taking']) {
+      for (final more in ['studied', 'dose']) {
         await tester.tapShown(key('more_$more'));
       }
       expect(
@@ -242,6 +242,17 @@ void main() {
       await tester.tap(key('jumpToWarnings'));
       await tester.pumpAndSettle();
       expect(find.text('Warnings').hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('shows at once what has to be known for taking it',
+        (tester) async {
+      tester.sized(const Size(412, 30000));
+      await show(tester, CompoundPage(molecule: _known('tirzepatide')));
+      expect(
+        facts(tester),
+        containsAll(['tirzepatide_contraception', 'glp_1_never_share_pen']),
+      );
+      expect(key('more_taking'), findsNothing);
     });
 
     testWidgets('says which facts are about several compounds', (tester) async {
@@ -280,7 +291,6 @@ void main() {
       await tester.runAsync(() => diary.preferences.saveCompound(tablet));
       await show(tester, CompoundPage(molecule: tablet.toMolecule()));
       expect(find.text('14 mg Iron, 10 mg Zinc'), findsOneWidget);
-      await tester.tapShown(key('more_taking'));
       expect(find.textContaining('On a part of it: Iron'), findsWidgets);
       expect(find.textContaining('On a part of it: Zinc'), findsWidgets);
     });
