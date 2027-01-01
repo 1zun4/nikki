@@ -6,11 +6,22 @@ import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/i18n/helpers/course_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/views/body/measurements_page.dart';
 import 'package:mona/ui/views/course/course_page.dart';
-import 'package:mona/ui/views/course/course_place_page.dart';
 import 'package:mona/ui/views/course/lesson_page.dart';
+import 'package:mona/ui/views/home/dose_calendar_page.dart';
+import 'package:mona/ui/views/home/settings/application_sites_page.dart';
+import 'package:mona/ui/views/home/settings/facts_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/new_schedule_main_info_page.dart';
+import 'package:mona/ui/views/home/settings/units_page.dart';
+import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
+import 'package:mona/ui/views/levels/half_life_calculator_page.dart';
+import 'package:mona/ui/views/levels/overview_page/overview_page.dart';
 import 'package:mona/ui/views/library/compound_page.dart';
 import 'package:mona/ui/views/library/library_page.dart';
+import 'package:mona/ui/views/supplies/mixing_calculator_page.dart';
+import 'package:mona/ui/views/supplies/new_vial_page.dart';
+import 'package:mona/ui/views/symptoms/symptoms_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:provider/provider.dart';
@@ -228,16 +239,43 @@ void main() {
         'semaglutide');
   });
 
-  for (final place in CoursePlace.values) {
+  final places = [
+    (
+      CoursePlace.mixingCalculator,
+      'Try the mixing calculator',
+      MixingCalculatorPage
+    ),
+    (
+      CoursePlace.halfLifeCalculator,
+      'Try the half-life calculator',
+      HalfLifeCalculatorPage
+    ),
+    (CoursePlace.newVial, 'Enter a vial', NewVialPage),
+    (CoursePlace.newSchedule, 'Create a schedule', NewScheduleMainInfoPage),
+    (CoursePlace.doseCalendar, 'Open the dose calendar', DoseCalendarPage),
+    (CoursePlace.sites, 'Manage your application sites', ApplicationSitesPage),
+    (CoursePlace.symptoms, 'Write down symptoms', SymptomsPage),
+    (CoursePlace.newBloodTest, 'Enter a blood test', NewBloodTestPage),
+    (CoursePlace.units, 'Choose your units', UnitsPage),
+    (CoursePlace.measurements, 'Open your measurements', MeasurementsPage),
+    (CoursePlace.overview, 'See everything on one chart', OverviewPage),
+    (CoursePlace.facts, 'Search all facts', FactsPage),
+  ];
+
+  test('every place is known', () {
+    expect([for (final (place, _, _) in places) place], CoursePlace.values);
+  });
+
+  for (final (place, title, page) in places) {
     testWidgets('${place.name} opens', (tester) async {
       tester.sized(const Size(412, 4000));
       final lesson = course.lessons.firstWhere(
           (it) => it.sections.any((section) => section.place == place));
       await show(tester, LessonPage(lesson));
-      expect(find.text(place.localizedName), findsOneWidget);
+      expect(find.text(title), findsOneWidget);
       await tester.tapShown(key('place_${place.name}'));
       expect(tester.takeException(), isNull);
-      expect(find.byType(place.page.runtimeType), findsOneWidget);
+      expect(find.byType(page), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
     });

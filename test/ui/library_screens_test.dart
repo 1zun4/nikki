@@ -1,6 +1,7 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/date.dart';
@@ -9,6 +10,7 @@ import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
@@ -350,6 +352,40 @@ void main() {
       await tester.runAsync(() => diary.schedule(1, _cagriSema));
       await show(tester, const CompoundPage(molecule: _semaglutide));
       expect(key('librarySchedule_1'), findsOneWidget);
+    });
+
+    testWidgets('a part is found in a blend, by its typed parts',
+        (tester) async {
+      tester.sized(const Size(412, 4000));
+      await tester.runAsync(() => diary.supplies.changeVials((store) async {
+            await store.saveVial(Vial(
+              id: 5,
+              stage: VialStage.powder,
+              molecule: _moonDust,
+              administrationRoute: AdministrationRoute.injection,
+              amount: Decimal.ten,
+              parts: [
+                CompoundPart(compound: 'Adipotide', amount: Decimal.ten),
+              ],
+            ));
+            return null;
+          }));
+      await show(tester, const CompoundPage(molecule: _adipotide));
+      expect(key('librarySupply_5'), findsOneWidget);
+      await show(tester, const CompoundPage(molecule: _semaglutide));
+      expect(key('librarySupply_5'), findsNothing);
+    });
+
+    testWidgets('a curve stands only at its own compound', (tester) async {
+      tester.sized(const Size(412, 4000));
+      await tester.runAsync(() async {
+        await diary.intake(1, _semaglutide);
+        await diary.intake(2, KnownMolecules.estradiol, ester: Ester.enanthate);
+      });
+      await show(tester, const CompoundPage(molecule: _semaglutide));
+      expect(key('libraryCurve'), findsOneWidget);
+      await show(tester, const CompoundPage(molecule: _adipotide));
+      expect(key('libraryCurve'), findsNothing);
     });
 
     testWidgets('estradiol leads to its own chart', (tester) async {

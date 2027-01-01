@@ -64,6 +64,13 @@ void main() {
     });
   }
 
+  test('one letter finds only names that start with it', () {
+    final compound = CompoundCatalogue.byName('semaglutide')!;
+    expect(compound.matchOf('s'), NameMatch.start);
+    expect(compound.matchOf('u'), isNull);
+    expect(compound.matchOf('ut'), NameMatch.inside);
+  });
+
   test('a name that starts with it comes before one that holds it', () {
     final compound = CompoundCatalogue.byName('semaglutide')!;
     expect(compound.matchOf('sema'), NameMatch.start);

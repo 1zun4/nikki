@@ -49,6 +49,11 @@ void main() {
             for (final fact in group.facts) fact.id,
       ];
 
+  test('shows a fact once that is given twice', () {
+    final fact = _fact('itself', ['a']);
+    expect(idsOf(CompoundFacts([fact, fact], compound: 'a')), ['itself']);
+  });
+
   test('sorts the own facts before those of a group, of others and of parts',
       () {
     final sorted = CompoundFacts(
