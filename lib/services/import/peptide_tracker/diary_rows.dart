@@ -963,6 +963,7 @@ class DiaryRows {
     }
     final drawUnit = entry.text('draw_unit');
     String? unit;
+    (Decimal, String?)? first;
     (Decimal?, String?) doseIn(ExportEntry? dose) {
       if (dose == null) return (null, null);
       final amount = _amount(dose, compound);
@@ -973,10 +974,12 @@ class DiaryRows {
         return (null, null);
       }
       unit = amount.$2;
-      return (
+      final read = (
         amount.$1,
         draw == null ? null : [draw, drawUnit].nonNulls.join(' '),
       );
+      first ??= read;
+      return read;
     }
 
     final hasUnknownParts = entry.has('washouts');
@@ -1011,10 +1014,8 @@ class DiaryRows {
     final start = periods.isEmpty
         ? starts.firstOrNull ?? _exportedOn
         : periods.map((it) => it.starts).sortedBy((it) => it.value).first;
-    final firstDose = periods.map((it) => it.dose).nonNulls.firstOrNull;
-    final firstDraw = periods.firstWhereOrNull((it) => it.dose != null)?.draw;
     final needed = asNeededRule(start,
-        dose: neededDose ?? firstDose, draw: neededDraw ?? firstDraw);
+        dose: neededDose ?? first?.$1, draw: neededDraw ?? first?.$2);
 
     var rules = [(from: start, rule: needed)];
     if (periods.isNotEmpty || !isReadable) {
