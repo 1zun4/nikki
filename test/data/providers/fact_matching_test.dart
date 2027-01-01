@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:decimal/decimal.dart';
-import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:flutter/material.dart' show Builder, SizedBox, TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
@@ -17,6 +17,7 @@ import 'package:mona/data/providers/fact_provider.dart';
 import '../../fixtures.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 void main() {
   late List<Fact> allFacts;
 
@@ -28,6 +29,21 @@ void main() {
           .where((f) => f.path.endsWith('.json')))
         ...FactTopicMapper.fromJson(file.readAsStringSync()).facts,
     ];
+  });
+
+  testWidgets('every topic comes out of the assets', (tester) async {
+    late FactProvider provider;
+    await tester.pumpWidget(Builder(builder: (context) {
+      provider = FactProvider();
+      return const SizedBox();
+    }));
+    await tester.pumpAndSettle();
+
+    expect(provider.isLoading, isFalse);
+    expect(
+      [for (final fact in provider.allFacts) fact.id],
+      unorderedEquals([for (final fact in allFacts) fact.id]),
+    );
   });
 
   group('factsForSchedule', () {
