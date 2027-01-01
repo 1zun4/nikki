@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
@@ -59,6 +61,14 @@ class ScheduleFactsCard extends StatelessWidget {
       countsAsMultivitamin: countsAsMultivitamin,
       compoundKey: molecule.normalizedName,
       route: route,
+      isIntravenous: isGivenIntravenously(
+        excludeScheduleId == null
+            ? const []
+            : context
+                    .watchOrNull<MedicationIntakeProvider>()
+                    ?.getTakenIntakesDescForSchedule(excludeScheduleId!) ??
+                const [],
+      ),
     );
 
     final filterCompounds = {

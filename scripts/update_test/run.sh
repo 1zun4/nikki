@@ -27,6 +27,13 @@ for table in $(tables before.db); do
     sqlite3 before.db ".bail on" ".read $(dirname "$0")/$table.sql"
   fi
 done
+for table in $(tables before.db); do
+  for column in $(sqlite3 before.db "SELECT name FROM pragma_table_info('$table')"); do
+    if [ -f "$(dirname "$0")/$table.$column.sql" ]; then
+      sqlite3 before.db ".bail on" ".read $(dirname "$0")/$table.$column.sql"
+    fi
+  done
+done
 owner=$(adb shell stat -c %U:%G "$database" | tr -d '\r')
 adb shell rm -f "$database*"
 adb push before.db "$database"

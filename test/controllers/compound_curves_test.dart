@@ -13,6 +13,7 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/half_life.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -79,6 +80,7 @@ void main() {
     int? scheduleId,
     Date? scheduledDate,
     TimeOfDay? scheduledTime,
+    InjectionType? injectionType,
   }) =>
       MedicationIntake(
         id: id,
@@ -91,6 +93,7 @@ void main() {
         scheduleId: scheduleId,
         scheduledDate: scheduledDate,
         scheduledTime: scheduledTime,
+        injectionType: injectionType,
       );
 
   MedicationSchedule schedule(
@@ -202,6 +205,42 @@ void main() {
           ),
         ],
       );
+
+  test('a half-life under the skin holds for no other way', () {
+    final daily = schedule(const DailySchedule(intakeTimes: [_eight]));
+    CompoundCurve only(List<MedicationIntake> intakes) => curvesOf(
+          intakes,
+          regimens: [Regimen(daily)],
+          facts: [
+            fact(['semaglutide'])
+          ],
+        ).first;
+    for (final route in AdministrationRoute.values) {
+      if (route == AdministrationRoute.patch) continue;
+      expect(only([intake(1, june(11), '1', route: route)]).halfLife,
+          route == _injection ? isNotNull : isNull,
+          reason: route.name);
+    }
+
+    final skin = intake(1, june(10), '1',
+        scheduleId: 1, injectionType: InjectionType.subcutaneous);
+    final vein = intake(2, june(11), '1',
+        scheduleId: 1, injectionType: InjectionType.intravenous);
+    final [last, first] = curvesOf(
+      [skin, vein],
+      regimens: [Regimen(daily)],
+      facts: [
+        fact(['semaglutide'])
+      ],
+    );
+    expect((last.isIntravenous, last.halfLife), (true, null));
+    expect(last.source, isNull);
+    expect(last.planned, isNotEmpty);
+    expect(first.isIntravenous, isFalse);
+    expect(first.halfLife, isNotNull);
+    expect(first.planned, isEmpty);
+    expect(only([skin]).planned, isNotEmpty);
+  });
 
   test('the dose that was taken counts, not the one of the schedule', () {
     final planned = schedule(const DailySchedule(intakeTimes: [_eight]));

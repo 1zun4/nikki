@@ -28,6 +28,23 @@ enum SyringeSize {
 }
 
 /// @agent claude-opus-5-6
+enum Measure {
+  milliliters,
+  doses,
+  clicks,
+  sprays,
+  pieces;
+
+  bool get isWhole => switch (this) {
+        doses || clicks || sprays => true,
+        milliliters || pieces => false,
+      };
+}
+
+/// @agent claude-opus-5-6
+enum PenKind { volume, doses, clicks }
+
+/// @agent claude-opus-5-6
 class Vial {
   final int id;
   final int? supplyItemId;
@@ -49,6 +66,8 @@ class Vial {
   final SyringeSize? syringe;
   final int? batchId;
   final Date? discardOn;
+  final PenKind? pen;
+  final Rational? sprayVolume;
 
   const Vial({
     required this.id,
@@ -71,6 +90,8 @@ class Vial {
     this.syringe,
     this.batchId,
     this.discardOn,
+    this.pen,
+    this.sprayVolume,
   });
 
   factory Vial.fromMap(Map<String, Object?> map) => Vial(
@@ -112,6 +133,11 @@ class Vial {
         },
         batchId: map['batchId'] as int?,
         discardOn: (map['discardOn'] as String?)?.toDate,
+        pen: switch (map['pen']) {
+          final String raw => PenKind.values.byName(raw),
+          _ => null,
+        },
+        sprayVolume: (map['sprayVolume'] as String?)?.toFraction,
       );
 
   Map<String, Object?> toMap() => {
@@ -138,6 +164,8 @@ class Vial {
         'syringe': syringe?.name,
         'batchId': batchId,
         'discardOn': discardOn?.toString(),
+        'pen': pen?.name,
+        'sprayVolume': sprayVolume?.toString(),
       };
 
   Vial withColumns(Map<String, Object?> columns) =>
@@ -297,6 +325,7 @@ class IntakeSupply {
   final int? supplyItemId;
   final Decimal amount;
   final Decimal? strength;
+  final Measure measure;
 
   const IntakeSupply({
     required this.id,
@@ -304,6 +333,7 @@ class IntakeSupply {
     required this.supplyItemId,
     required this.amount,
     this.strength,
+    this.measure = Measure.milliliters,
   });
 
   factory IntakeSupply.fromMap(Map<String, Object?> map) => IntakeSupply(
@@ -314,6 +344,10 @@ class IntakeSupply {
         strength: switch (map['strength']) {
           final String raw => Decimal.parse(raw),
           _ => null,
+        },
+        measure: switch (map['measure']) {
+          final String raw => Measure.values.byName(raw),
+          _ => Measure.milliliters,
         },
       );
 
@@ -331,6 +365,7 @@ class IntakeSupply {
         'supplyItemId': supplyItemId,
         'amount': '$amount',
         'strength': strength?.toString(),
+        'measure': measure == Measure.milliliters ? null : measure.name,
       };
 }
 

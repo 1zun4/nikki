@@ -31,6 +31,8 @@ class InjectionTypeMapper extends EnumMapper<InjectionType> {
         return InjectionType.intramuscular;
       case r'subcutaneous':
         return InjectionType.subcutaneous;
+      case r'intravenous':
+        return InjectionType.intravenous;
       default:
         throw MapperException.unknownEnumValue(value);
     }
@@ -43,6 +45,8 @@ class InjectionTypeMapper extends EnumMapper<InjectionType> {
         return r'intramuscular';
       case InjectionType.subcutaneous:
         return r'subcutaneous';
+      case InjectionType.intravenous:
+        return r'intravenous';
     }
   }
 }

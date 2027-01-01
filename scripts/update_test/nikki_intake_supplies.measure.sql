@@ -1,0 +1,2 @@
+INSERT INTO medication_intakes (id, takenDateTime, takenTimeZone, takenDose, molecule, administrationRoute, medicationSupplyItemId, consumableSupplyItemIds, placements, dosingBasis, injectionType) VALUES (990001, '2026-12-20T08:00:00.000Z', 'Etc/UTC', '2.4', '{"name":"tirzepatide","massUnit":"mg"}', 'injection', 990001, '[]', '[]', 'mass', 'intravenous');
+INSERT INTO nikki_intake_supplies (id, intakeId, supplyItemId, amount, strength, measure) VALUES (990001, 990001, 990001, '2.4', '0.05', 'clicks');

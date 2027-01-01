@@ -45,6 +45,10 @@ class AdministrationRouteMapper extends EnumMapper<AdministrationRoute> {
         return AdministrationRoute.transdermalSpray;
       case r'transdermalDrops':
         return AdministrationRoute.transdermalDrops;
+      case r'intranasal':
+        return AdministrationRoute.intranasal;
+      case r'other':
+        return AdministrationRoute.other;
       default:
         throw MapperException.unknownEnumValue(value);
     }
@@ -71,6 +75,10 @@ class AdministrationRouteMapper extends EnumMapper<AdministrationRoute> {
         return r'transdermalSpray';
       case AdministrationRoute.transdermalDrops:
         return r'transdermalDrops';
+      case AdministrationRoute.intranasal:
+        return r'intranasal';
+      case AdministrationRoute.other:
+        return r'other';
     }
   }
 }

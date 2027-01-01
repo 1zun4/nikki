@@ -5,6 +5,7 @@
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/i18n/translations.g.dart';
 
+/// @agent claude-opus-5-6
 extension AdministrationRouteL10n on AdministrationRoute {
   String get localizedName => switch (this) {
         AdministrationRoute.injection => t.injection,
@@ -16,6 +17,8 @@ extension AdministrationRouteL10n on AdministrationRoute {
         AdministrationRoute.suppository => t.suppository,
         AdministrationRoute.transdermalSpray => t.transdermalSpray,
         AdministrationRoute.transdermalDrops => t.transdermalDrops,
+        AdministrationRoute.intranasal => t.intranasal,
+        AdministrationRoute.other => t.otherRoute,
       };
 
   String localizedUnit(num count) => switch (this) {
@@ -35,5 +38,8 @@ extension AdministrationRouteL10n on AdministrationRoute {
           t.administrationRouteUnitSpray(count: count),
         AdministrationRoute.transdermalDrops =>
           t.administrationRouteUnitMl(count: count),
+        AdministrationRoute.intranasal =>
+          t.administrationRouteUnitSpray(count: count),
+        AdministrationRoute.other => t.unitPieces(count: count),
       };
 }

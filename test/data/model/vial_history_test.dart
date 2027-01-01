@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
@@ -44,6 +45,7 @@ void main() {
     }) =>
         VialHistory(
           aMedicationSupplyItem(
+            administrationRoute: AdministrationRoute.injection,
             id: 1,
             totalDose: amount(total),
             usedDose: Decimal.zero,
@@ -325,6 +327,7 @@ void main() {
 
   group('order of time', () {
     final item = aMedicationSupplyItem(
+      administrationRoute: AdministrationRoute.injection,
       id: 1,
       totalDose: _d('10'),
       usedDose: Decimal.zero,
@@ -456,6 +459,7 @@ void main() {
           amount: _d(amount),
         );
     final item = aMedicationSupplyItem(
+      administrationRoute: AdministrationRoute.injection,
       totalDose: _d('10'),
       usedDose: _d('0'),
       dosePerUnit: _d('5'),
