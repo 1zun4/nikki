@@ -609,6 +609,23 @@ void main() {
       }
     });
 
+    test('in mg is not what a dose in IU came from', () async {
+      final incoming = await read(_file({
+        'dose_history': [
+          _entry(_dose, {
+            'dose.amount': '3',
+            'dose.unit': 'IU',
+            'dose.draw_volume_ml': null,
+          }),
+        ],
+        'inventory': [_entry(_vial)],
+      }));
+      final dose =
+          incoming.rows.singleWhere((it) => it.table == 'medication_intakes');
+      expect(dose.values['medicationSupplyItemId'], isNull);
+      expect('${dose.values['takenDose']}', '3');
+    });
+
     test('is never fuller than full or emptier than empty', () async {
       for (final (left, remaining) in [('3.4', '9'), ('0', '0')]) {
         await bring(
