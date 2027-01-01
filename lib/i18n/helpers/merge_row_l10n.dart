@@ -8,6 +8,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/body_units.dart';
+import 'package:mona/data/model/custom_mappers.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dose_history.dart';
@@ -420,7 +421,7 @@ String _dayTitle(Map<String, Object?> values, DateFormat format) =>
 /// @agent claude-opus-5-6
 String _skippedTitle(Map<String, Object?> values, DateFormat format) => [
       _dayTitle(values, format),
-      if (values['time'] case final String time) time,
+      if (values['time'] case final String time) _clockTime(time, format),
       _nikkiPlain('state', values, format),
     ].join(', ');
 
@@ -525,9 +526,9 @@ String? _nikkiPlain(
     'lot' ||
     'pharmacy' ||
     'note' ||
-    'notes' ||
-    'time' =>
+    'notes' =>
       '$value',
+    'time' => _clockTime('$value', format),
     _ => null,
   };
 }
@@ -711,6 +712,13 @@ String _formatMeasurementValue(Object value, String? unit, String localeTag) {
       : '$value';
   if (unit == null || unit.isEmpty) return numText;
   return '$numText $unit';
+}
+
+/// @agent claude-opus-5-6
+String _clockTime(String stored, DateFormat format) {
+  final time = const TimeOfDayMapper().decode(stored);
+  return DateFormat.Hm(format.locale)
+      .format(DateTime(2000, 1, 1, time.hour, time.minute));
 }
 
 /// @agent gemini-4-neon
