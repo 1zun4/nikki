@@ -1,0 +1,143 @@
+{
+  "title": {
+    "en": "Tesofensine",
+    "de": "Tesofensin"
+  },
+  "facts": [
+    {
+      "id": "tesofensine_mechanism",
+      "compounds": [
+        "tesofensine"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Tesofensine slows the reuptake of three of the body's messengers: norepinephrine, dopamine and serotonin.",
+        "de": "Tesofensin hemmt die Wiederaufnahme von drei Botenstoffen des Körpers: Noradrenalin, Dopamin und Serotonin."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "18356831",
+          "doi": "10.1038/oby.2008.56",
+          "quote": "Tesofensine (TE) is a norepinephrine, dopamine, and serotonin reuptake inhibitor.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesofensine_half_life",
+      "compounds": [
+        "tesofensine"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 234,
+        "to": 234,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of tesofensine",
+        "de": "Halbwertszeit von Tesofensin"
+      },
+      "text": {
+        "en": "In people with Alzheimer's who swallowed tesofensine repeatedly, a half-life of 234 hours was calculated from blood samples. For its main breakdown product it was 374 hours.",
+        "de": "Bei Menschen mit Alzheimer, die Tesofensin wiederholt schluckten, wurde aus Blutproben eine Halbwertszeit von 234 Stunden berechnet. Bei seinem wichtigsten Abbauprodukt waren es 374 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "320 people with Alzheimer's",
+            "de": "320 Menschen mit Alzheimer"
+          },
+          "pmid": "17324246",
+          "doi": "10.1111/j.1365-2125.2007.02855.x",
+          "quote": "a 14 week proof of concept study in patients with Alzheimer's disease […] Plasma data from 320 subjects undergoing multiple oral dosing […] long half-lives of 234 h (NS2330) and 374 h (M1).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesofensine_weight_heart",
+      "compounds": [
+        "tesofensine"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In 4 trials in Parkinson's or Alzheimer's disease, weight changed by -2.8% in 14 weeks with 1 mg of tesofensine a day and by +0.5% with placebo. The pulse rose by 6.8 beats per minute, with placebo it fell by 0.4.",
+        "de": "In 4 Studien bei Parkinson oder Alzheimer änderte sich das Gewicht um -2,8 % in 14 Wochen mit 1 mg Tesofensin am Tag und um +0,5 % mit Placebo. Der Puls stieg um 6,8 Schläge pro Minute, mit Placebo sank er um 0,4."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "740 people on tesofensine in different doses, 228 on placebo",
+            "de": "740 Menschen mit Tesofensin in verschiedenen Dosen, 228 mit Placebo"
+          },
+          "pmid": "18356831",
+          "doi": "10.1038/oby.2008.56",
+          "quote": "Four randomized, double-blind, multicenter trials compared TE (n = 740) and placebo (n = 228), two in each disease. Patients received oral TE or placebo once daily for 14 weeks without any weight loss program. […] In the total cohort, weight change after 14 weeks was +0.5, -0.5, -0.9, -1.8, -2.8% in the placebo, 0.125, 0.25, 0.5 and 1.0 mg in the TE groups, respectively (P = 0.015 for dose effect). […] Changes in heart rate were -0.4, 2.1, 4.2, 6.0, and 6.8 bpm after 14 weeks",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesofensine_side_effects",
+      "compounds": [
+        "tesofensine"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In advanced Parkinson's disease, side effects on the gut, nerves and mind were more frequent with 0.125 to 1 mg of tesofensine a day than with placebo, especially at the higher doses.",
+        "de": "Bei fortgeschrittenem Parkinson waren Nebenwirkungen an Magen und Darm, Nerven und Psyche mit 0,125 bis 1 mg Tesofensin am Tag häufiger als mit Placebo, vor allem bei den höheren Dosen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "people with advanced Parkinson's, treated for 14 weeks",
+            "de": "Menschen mit fortgeschrittenem Parkinson, 14 Wochen behandelt"
+          },
+          "pmid": "18474731",
+          "doi": "10.1001/archneur.65.5.577",
+          "quote": "patients with advanced Parkinson disease (PD). […] Tesofensine (0.125, 0.25, 0.5, or 1 mg) or placebo tablets were administered once daily for 14 weeks. […] Gastrointestinal tract and neuropsychiatric adverse events were more frequent with tesofensine than with placebo, especially at the higher dosages.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesofensine_doping",
+      "compounds": [
+        "tesofensine"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code names tesofensine among the stimulants. These are prohibited in competition.",
+        "de": "Im Sport nennt die Verbotsliste 2027 des Welt-Anti-Doping-Codes Tesofensin bei den Stimulanzien. Diese sind im Wettkampf verboten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S6. STIMULANZIEN INNERHALB DES WETTKAMPFS VERBOTEN […] S6.B. Spezifische Stimulanzien Dazu gehören unter anderem: […] Tesofensin […] Tuaminoheptan […] und andere Substanzen mit ähnlicher chemischer Struktur",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

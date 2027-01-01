@@ -1,0 +1,75 @@
+{
+  "title": {
+    "en": "GHK-Cu (copper peptide)",
+    "de": "GHK-Cu (Kupferpeptid)"
+  },
+  "facts": [
+    {
+      "id": "ghk_cu_mechanism",
+      "compounds": [
+        "ghk-cu"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "GHK-Cu is copper bound to GHK, a chain of the amino acids glycine, histidine and lysine that also occurs in the human body.",
+        "de": "GHK-Cu ist Kupfer, gebunden an GHK, eine Kette aus den Aminosäuren Glycin, Histidin und Lysin, die auch im menschlichen Körper vorkommt."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "42787770",
+          "doi": "10.26502/aimr.0255",
+          "quote": "GHK-Cu, the copper-bound form of the human tripeptide glycyl-L-histidyl-L-lysine",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ghk_cu_laser_skin",
+      "compounds": [
+        "ghk-cu"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After laser treatment of the skin around the mouth, people used skin care with or without GHK-Cu. Redness did not clearly fade sooner with it, and after 12 weeks wrinkles and skin quality did not clearly differ. Those with GHK-Cu were more satisfied with their skin.",
+        "de": "Nach einer Laserbehandlung der Haut um den Mund nutzten Menschen Hautpflege mit oder ohne GHK-Cu. Die Rötung ging damit nicht klar früher zurück, und nach 12 Wochen unterschieden sich Falten und Hautqualität nicht klar. Die mit GHK-Cu waren zufriedener mit ihrer Haut."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "13 people after laser treatment",
+            "de": "13 Menschen nach einer Laserbehandlung"
+          },
+          "pmid": "16847171",
+          "doi": "10.1001/archfaci.8.4.252",
+          "quote": "Patients meeting the inclusion criteria underwent circumoral skin resurfacing using a CO(2) laser at standard settings. Patients were then randomized to receive posttreatment skin regimens with or without GHK-Cu. […] overall improvement in wrinkles and overall improvement in skin appearance 12 weeks after treatment were assessed. […] Thirteen patients completed the study. […] no differences were found between groups. […] Objective evaluation found no significant improvement in wrinkles or overall skin quality. However, patient satisfaction was significantly higher for those who used GHK-Cu skin care products",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ghk_cu_evidence",
+      "compounds": [
+        "ghk-cu"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review of studies of GHK-Cu from 2005 to 2026 writes that most controlled studies in people are small and tested cosmetic creams for the face.",
+        "de": "Eine Übersicht zu Studien mit GHK-Cu von 2005 bis 2026 schreibt, dass die meisten kontrollierten Studien mit Menschen klein sind und Kosmetikcremes für das Gesicht prüften."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "42787770",
+          "doi": "10.26502/aimr.0255",
+          "quote": "most randomized trials are small, conducted on facial cosmetic creams […] This systematic review synthesizes the body of GHK-Cu literature published between 2005 and 2026",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

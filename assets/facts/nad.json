@@ -1,0 +1,140 @@
+{
+  "title": {
+    "en": "NAD+, NR and NMN",
+    "de": "NAD+, NR und NMN"
+  },
+  "facts": [
+    {
+      "id": "nad_precursors_people",
+      "compounds": [
+        "nad+"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "NR and NMN are precursors of NAD+. In a review of studies up to October 2025, 33 of them in people, swallowed NR and NMN raised NAD and related substances in blood or cells. Effects on body functions, metabolism and blood vessels were mixed and often absent.",
+        "de": "NR und NMN sind Vorstufen von NAD+. In einer Übersicht von Studien bis Oktober 2025, 33 davon am Menschen, erhöhten geschlucktes NR und NMN NAD und verwandte Stoffe in Blut oder Zellen. Wirkungen auf Körperfunktionen, Stoffwechsel und Gefäße waren gemischt und blieben oft aus."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "41655607",
+          "doi": "10.1016/j.arr.2026.103057",
+          "quote": "supplementation with NAD⁺ precursors (e.g., nicotinamide riboside [NR], nicotinamide mononucleotide [NMN]) […] (January 2010-October 2025) evaluating NAD-related compounds administered orally or parenterally. We identified 113 eligible studies: 33 human intervention studies (28 randomized; 5 nonrandomized) and 80 rodent studies. […] In humans, oral NR and NMN consistently demonstrated biochemical target engagement (circulating (plasma/whole blood) or cellular (e.g., PBMC) NAD-related metabolites) and were generally well tolerated over weeks to months; however, effects on functional, metabolic, vascular, and other healthspan-relevant outcomes were heterogeneous and often null or endpoint-specific.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "nmn_blood_walking",
+      "compounds": [
+        "nad+"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "With 300, 600 or 900 mg of NMN by mouth a day, NAD in the blood was higher after 60 days than with placebo. The distance in a walking test also grew more. Insulin resistance did not differ. Three authors work for the companies Abinopharm and Aba Chemicals.",
+        "de": "Mit 300, 600 oder 900 mg NMN am Tag zum Schlucken war NAD im Blut nach 60 Tagen höher als mit Placebo. Auch die Strecke in einem Gehtest wuchs stärker. Die Insulinresistenz unterschied sich nicht. Drei Autoren arbeiten für die Firmen Abinopharm und Aba Chemicals."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "80 healthy middle-aged adults",
+            "de": "80 gesunde Erwachsene mittleren Alters"
+          },
+          "pmid": "36482258",
+          "doi": "10.1007/s11357-022-00705-1",
+          "quote": "included 80 middle-aged healthy adults being randomized for a 60-day clinical trial with once daily oral dosing of placebo, 300 mg, 600 mg, or 900 mg NMN. […] Blood NAD concentrations were statistically significantly increased among all NMN-treated groups at day 30 and day 60 when compared to both placebo and baseline […] Walking distance increase during the six-minute walking test was statistically significantly higher in the 300 mg, 600 mg, and 900 mg groups compared to placebo at both days 30 and 60 […] The HOMA-IR showed no statistically significant differences for all NMN-treated groups as compared to placebo at day 60. […] LY is an employee of Abinopharm, Inc., RT and ZL are employees of Aba Chemicals, Co.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "nr_parkinson_brain_nad",
+      "compounds": [
+        "nad+"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "In a trial in Parkinson's disease, 1,000 mg of NR by mouth or a placebo was taken for 30 days. With NR, NAD in the brain rose, by differing amounts. Two authors have filed a patent for NR in Parkinson's.",
+        "de": "In einer Studie bei Parkinson wurden 1.000 mg NR oder ein Placebo 30 Tage lang geschluckt. Mit NR stieg NAD im Gehirn, unterschiedlich stark. Zwei der Autoren haben ein Patent für NR bei Parkinson beantragt."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "30 people with Parkinson's, not yet treated",
+            "de": "30 Menschen mit Parkinson, noch unbehandelt"
+          },
+          "pmid": "35235774",
+          "doi": "10.1016/j.cmet.2022.02.001",
+          "quote": "via oral intake of nicotinamide riboside (NR) […] Thirty newly diagnosed, treatment-naive patients received 1,000 mg NR or placebo for 30 days. NR treatment was well tolerated and led to a significant, but variable, increase in cerebral NAD levels […] C.T. and C.D. have filed a patent application relating to the use of NR in PD.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "nr_parkinson_year",
+      "compounds": [
+        "nad+"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "With 500 mg of NR twice a day, the symptom score in early Parkinson's got worse in 52 weeks by 2.45 of 236 points, with placebo it got better by 0.27. Serious events happened to 17 of 205 people with NR and 29 of 205 with placebo. Two authors have patents on NR in Parkinson's, licensed to Niagen Bioscience.",
+        "de": "Mit 500 mg NR zweimal am Tag wurde der Wert für die Beschwerden bei frühem Parkinson in 52 Wochen um 2,45 von 236 Punkten schlechter, mit Placebo um 0,27 besser. Ernste Ereignisse hatten 17 von 205 Menschen mit NR und 29 von 205 mit Placebo. Zwei Autoren haben Patente auf NR bei Parkinson, lizenziert an Niagen Bioscience."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "410 people with early Parkinson's in Norway",
+            "de": "410 Menschen mit frühem Parkinson in Norwegen"
+          },
+          "pmid": "42848371",
+          "doi": "10.1001/jama.2026.18828",
+          "quote": "clinical trial conducted at 11 centers in Norway. […] 410 were randomized […] Patients were randomized to receive oral nicotinamide riboside, 500 mg twice daily (n = 206), or matching placebo (n = 204) for 52 weeks. […] range, 0-236, with higher scores indicating more severe disease […] the total MDS-UPDRS score increased by 2.45 (95% CI, 0.80-4.10) points with nicotinamide riboside and decreased by 0.27 (95% CI, -1.95 to 1.40) points with placebo […] Serious adverse events occurred in 17 (8.3%) of 205 participants receiving nicotinamide riboside and 29 (14.1%) of 205 receiving placebo in the safety population. […] Among patients with early Parkinson disease, nicotinamide riboside treatment for 52 weeks did not improve clinical outcomes and was associated with worse clinical outcomes than placebo. […] Dr Dölle reported having a patent for use of nicotinamide riboside as a method for treatment of Parkinson disease (EP4284387A1; patented and licensed) in Europe, licensed to Niagen Bioscience […] Dr Tzoulis reported a patent for use of nicotinamide riboside as a method for treatment of Parkinson disease (EP4284387A1; granted and licensed) in Europe, licensed to Niagen Bioscience",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "nad_vein_review",
+      "compounds": [
+        "nad+"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "A review with studies from January 2010 to October 2025 writes that no suitable trial had tested NAD+ itself, into a vein or a muscle, for ageing or wellness. It calls the benefit of NAD+ and its precursors against ageing inconclusive.",
+        "de": "Eine Übersicht mit Studien von Januar 2010 bis Oktober 2025 schreibt, dass keine passende Studie NAD+ selbst, in die Vene oder in den Muskel, für das Altern oder das Wohlbefinden geprüft hatte. Den Nutzen von NAD+ und seinen Vorstufen gegen das Altern nennt sie nicht schlüssig belegt."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "41655607",
+          "doi": "10.1016/j.arr.2026.103057",
+          "quote": "peer-reviewed human and rodent intervention studies (January 2010-October 2025) evaluating NAD-related compounds administered orally or parenterally. […] No eligible outcomes trials evaluated intravenous or intramuscular NAD⁺ itself for anti-aging or wellness indications. […] clinical effectiveness for anti-aging or wellness outcomes remains inconclusive.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

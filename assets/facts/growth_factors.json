@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Growth factors",
+    "de": "Wachstumsfaktoren"
+  },
+  "facts": [
+    {
+      "id": "growth_factors_doping",
+      "compounds": [
+        "igf-1 lr3",
+        "igf-1 des",
+        "mgf",
+        "peg-mgf"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code prohibits IGF-1 and its analogs as well as mechano growth factors (MGF) at all times, in and out of competition.",
+        "de": "Im Sport verbietet die Verbotsliste 2027 des Welt-Anti-Doping-Codes IGF-1 und seine Analoga sowie mechanisch induzierte Wachstumsfaktoren (MGF) zu allen Zeiten, innerhalb und außerhalb des Wettkampfs."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S2. PEPTIDHORMONE, WACHSTUMSFAKTOREN, VERWANDTE SUBSTANZEN UND MIMETIKA ZU ALLEN ZEITEN VERBOTEN (INNERHALB UND AUSSERHALB DES WETTKAMPFS) […] insulinähnlicher Wachstumsfaktor 1 (IGF-1, Mecasermin) und seine Analoga • mechanisch induzierte Wachstumsfaktoren (MGFs)",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

@@ -139,6 +139,29 @@ void main() {
     ]);
   });
 
+  test('a short part counts when it is a whole section', () async {
+    answers['eutils.ncbi.nlm.nih.gov'] = (_) => http.Response('''
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>111</PMID>
+      <Article><ArticleTitle>T</ArticleTitle><Abstract><AbstractText>Alpha beta gamma delta.</AbstractText><AbstractText Label="FUNDING">Example Pharma.</AbstractText></Abstract></Article>
+    </MedlineCitation>
+  </PubmedArticle>
+</PubmedArticleSet>
+''', 200);
+
+    final result = await check([
+      paper('111', 'Alpha beta gamma […] Example Pharma.'),
+      paper('111', 'Alpha beta gamma […] Example'),
+    ]);
+
+    expect(result.found, ['fact']);
+    expect(result.problems, [
+      'fact: PubMed 111 has a quote part shorter than 3 words: "Example"',
+    ]);
+  });
+
   test('a retracted paper is a problem, whoever checked the quote', () async {
     const quote = 'Elevated serum 25(OH)D levels are associated with a '
         'reduced likelihood of death in gout patients.';

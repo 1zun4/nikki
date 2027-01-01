@@ -1,0 +1,105 @@
+{
+  "title": {
+    "en": "VIP (aviptadil)",
+    "de": "VIP (Aviptadil)"
+  },
+  "facts": [
+    {
+      "id": "vip_covid",
+      "compounds": [
+        "vip"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Of people with lung failure from COVID-19, 38% had died by day 90 after VIP (aviptadil), given into a vein for 12 hours on each of 3 days, and 36% after placebo. The trial was stopped early because no benefit was to be expected.",
+        "de": "Von Menschen mit Lungenversagen durch COVID-19 waren 38 % bis Tag 90 gestorben, nachdem sie VIP (Aviptadil) je 12 Stunden an 3 Tagen in eine Vene bekommen hatten, und 36 % nach Placebo. Die Studie wurde vorzeitig beendet, weil kein Nutzen zu erwarten war."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "461 adults with lung failure from COVID-19",
+            "de": "461 Erwachsene mit Lungenversagen durch COVID-19"
+          },
+          "pmid": "37348524",
+          "doi": "10.1016/S2213-2600(23)00147-9",
+          "quote": "Aviptadil was administered as a daily 12-h infusion for 3 days, targeting 600 pmol/kg on infusion day 1, 1200 pmol/kg on day 2, and 1800 pmol/kg on day 3. […] The independent data and safety monitoring board recommended stopping the aviptadil trial on May 25, 2022, for futility. […] The modified intention-to-treat population comprised 461 participants who received at least a partial infusion of aviptadil (231 participants) or aviptadil matched placebo (230 participants). […] The cumulative percentage who died up to day 90 was 38% in the aviptadil group and 36% in the placebo group (hazard ratio 1·04, 95% CI 0·77-1·41; p=0·78). […] Among patients with COVID-19-associated acute hypoxaemic respiratory failure, aviptadil did not significantly improve clinical outcomes up to day 90 when compared with placebo.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In another study with 196 people with lung failure from COVID-19, survival at 60 days was more likely with VIP (aviptadil) than with placebo. In the main measure, alive and free of lung failure, there was no clear difference.",
+            "de": "In einer anderen Studie mit 196 Menschen mit Lungenversagen durch COVID-19 war das Überleben nach 60 Tagen mit VIP (Aviptadil) wahrscheinlicher als mit Placebo. Beim Hauptmaß, am Leben und ohne Lungenversagen, gab es keinen klaren Unterschied."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "196 people with lung failure from COVID-19",
+                "de": "196 Menschen mit Lungenversagen durch COVID-19"
+              },
+              "pmid": "36044317",
+              "doi": "10.1097/CCM.0000000000005660",
+              "quote": "A total of 196 patients with COVID-19 respiratory failure. […] Participants were randomized 2:1 to receive 3 days of IV Aviptadil or placebo. […] The primary end point (alive and free from respiratory failure at day 60) did not reach statistical significance […] There was, however, a statistically significant two-fold odds of improved survival (OR, 2.0; 95% CI, 1.1-3.9) at 60 days ( p = 0.035).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vip_covid_safety",
+      "compounds": [
+        "vip"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In people with lung failure from COVID-19, 63% died or had a serious problem such as organ failure or infection within 5 days of VIP (aviptadil) into a vein, and 56% after placebo. The difference was not clear enough to rule out chance.",
+        "de": "Von Menschen mit Lungenversagen durch COVID-19 starben 63 % oder hatten ein ernstes Problem wie Organversagen oder Infektion innerhalb von 5 Tagen nach VIP (Aviptadil) in eine Vene, nach Placebo 56 %. Der Unterschied war nicht klar genug, um Zufall auszuschließen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "461 adults with lung failure from COVID-19",
+            "de": "461 Erwachsene mit Lungenversagen durch COVID-19"
+          },
+          "pmid": "37348524",
+          "doi": "10.1016/S2213-2600(23)00147-9",
+          "quote": "The modified intention-to-treat population comprised 461 participants who received at least a partial infusion of aviptadil (231 participants) or aviptadil matched placebo (230 participants). […] The primary safety outcome of death, serious adverse events, organ failure, serious infection, or grade 3 or 4 adverse events up to day 5 occurred in 146 (63%) of 231 patients in the aviptadil group compared with 129 (56%) of 230 participants in the placebo group (OR 1·40, 95% CI 0·94-2·08; p=0·10). […] Among patients with COVID-19-associated acute hypoxaemic respiratory failure, aviptadil did not significantly improve clinical outcomes up to day 90 when compared with placebo.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "vip_inhaled",
+      "compounds": [
+        "vip"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In people with high pressure in the lung arteries, a single inhaled dose of 100 µg of VIP (aviptadil) widened the vessels of the lungs a little and for a short time.",
+        "de": "Bei Menschen mit zu hohem Druck in den Lungenarterien weitete eine einzelne eingeatmete Dosis von 100 µg VIP (Aviptadil) die Gefäße der Lunge ein wenig und für kurze Zeit."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "20 people with pulmonary hypertension",
+            "de": "20 Menschen mit Lungenhochdruck"
+          },
+          "pmid": "18978135",
+          "doi": "10.1183/09031936.00050008",
+          "quote": "A total of 20 patients with PH (PAH in nine, PH in lung disease in eight and chronic thromboembolic PH in three) inhaled a single 100-microg dose of aviptadil during right-heart catheterisation. […] Aviptadil aerosol caused a small and temporary but significant selective pulmonary vasodilation",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

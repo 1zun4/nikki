@@ -1,0 +1,260 @@
+{
+  "title": {
+    "en": "Gonadorelin and kisspeptin-10",
+    "de": "Gonadorelin und Kisspeptin-10"
+  },
+  "facts": [
+    {
+      "id": "gonadorelin_kisspeptin_doping",
+      "compounds": [
+        "gonadorelin",
+        "kisspeptin-10"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code prohibits gonadorelin and kisspeptin in men at all times, in and out of competition.",
+        "de": "Im Sport verbietet die Verbotsliste 2027 des Welt-Anti-Doping-Codes Gonadorelin und Kisspeptin bei Männern zu allen Zeiten, innerhalb und außerhalb des Wettkampfs."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S2. PEPTIDHORMONE, WACHSTUMSFAKTOREN, VERWANDTE SUBSTANZEN UND MIMETIKA ZU ALLEN ZEITEN VERBOTEN (INNERHALB UND AUSSERHALB DES WETTKAMPFS) […] Testosteron-stimulierende Peptide bei Männern, dazu gehören unter anderem: […] Gonadotropin-Releasing-Hormon (GnRH, Gonadorelin) und seine Agonistenanaloga […] Kisspeptin und seine Agonistenanaloga",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "gonadorelin_mechanism",
+      "compounds": [
+        "gonadorelin"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Gonadorelin is the hormone GnRH. The brain releases it in pulses, which make the pituitary gland release LH and FSH. Fast pulses, more than one an hour, favor LH and slower ones FSH.",
+        "de": "Gonadorelin ist das Hormon GnRH. Das Gehirn gibt es in Schüben ab, und diese lassen die Hirnanhangdrüse LH und FSH ausschütten. Schnelle Schübe, mehr als einer pro Stunde, begünstigen LH und langsamere FSH."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "30698671",
+          "doi": "10.1210/er.2018-00116",
+          "quote": "The initiation and maintenance of reproductive capacity in humans is dependent on pulsatile secretion of the hypothalamic hormone GnRH.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "11604221",
+          "doi": "10.1016/s0303-7207(01)00611-6",
+          "quote": "A pulsatile GnRH stimulus is required to maintain gonadotropin synthesis and secretion. The frequency and amplitude of GnRH pulses determine gonadotropin subunit gene expression and secretion of pituitary LH and FSH. Rapid frequency (more than 1 pulse per h) GnRH pulses favor LH while slower frequencies favor FSH secretion.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] Gonadotropin-Releasing-Hormon (GnRH, Gonadorelin)",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "gonadorelin_fertility",
+      "compounds": [
+        "gonadorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Some people are born without the normal pulses of the hormone GnRH (gonadorelin), so puberty comes late and they are infertile. According to a review, GnRH given in pulses or other hormones can make most of them fertile.",
+        "de": "Manchen Menschen fehlen von Geburt an die normalen Schübe des Hormons GnRH (Gonadorelin), daher kommt die Pubertät spät und sie sind unfruchtbar. Laut einer Übersicht können GnRH in Schüben oder andere Hormone die meisten von ihnen fruchtbar machen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "30698671",
+          "doi": "10.1210/er.2018-00116",
+          "quote": "Congenital hypogonadotropic hypogonadism (CHH) is a rare disorder that results from the failure of the normal episodic GnRH secretion, leading to delayed puberty and infertility. […] fertility can be induced with pulsatile GnRH treatment or gonadotropin regimens in most patients.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "gonadorelin_men",
+      "compounds": [
+        "gonadorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Men born without enough of the hormone GnRH got 7 to 15 µg of gonadorelin in a pulse every 90 minutes, for 19.1 months on average. Sperm were then found in 73.3%. 8 men fathered a child naturally, 3 with medical help. Before and after were compared.",
+        "de": "Männer, denen von Geburt an das Hormon GnRH fehlte, bekamen 7 bis 15 µg Gonadorelin in einem Schub alle 90 Minuten, im Schnitt 19,1 Monate lang. Danach fanden sich bei 73,3 % Spermien. 8 Männer zeugten auf natürlichem Weg ein Kind, 3 mit medizinischer Hilfe. Verglichen wurde vorher und nachher."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "45 men with congenital hypogonadotropic hypogonadism",
+            "de": "45 Männer mit angeborenem hypogonadotropem Hypogonadismus"
+          },
+          "pmid": "39210488",
+          "quote": "We retrospectively analyzed the clinical data on 45 CHH males treated by pulsatile GnRH therapy […] We treated the patients with gonadorelin at 7－15 μg, one pulse/90 min, and followed them up every month in the first 3 months and then every 3 to 6 months after treatment, for an average of 19.1±4.3 months […] followed by comparison of the data obtained with the baseline. […] spermatogenesis was observed in the semen in 33 cases (73.3%) […] Eight of the cases achieved natural fertility, and another 3 achieved childbirth by assisted reproductive technology.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "30698671",
+          "quote": "Congenital hypogonadotropic hypogonadism (CHH) is a rare disorder that results from the failure of the normal episodic GnRH secretion",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "gonadorelin_women",
+      "compounds": [
+        "gonadorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Women without periods, because the brain sends too weak a signal to the ovaries, got the hormone GnRH (gonadorelin) in pulses. Of the treatment cycles, 21.5% led to an ongoing pregnancy in women with a functional disorder and 22% in those with an inborn one.",
+        "de": "Frauen ohne Periode, weil das Gehirn den Eierstöcken ein zu schwaches Signal gibt, bekamen das Hormon GnRH (Gonadorelin) in Schüben. Von den Behandlungszyklen führten 21,5 % zu einer fortlaufenden Schwangerschaft bei Frauen mit einer funktionellen Störung und 22 % bei denen mit einer angeborenen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "141 women without periods who wanted a child",
+            "de": "141 Frauen ohne Periode mit Kinderwunsch"
+          },
+          "pmid": "39233038",
+          "doi": "10.1016/j.fertnstert.2024.08.354",
+          "quote": "A total of 141 patients diagnosed with central suprapituitary amenorrhea during infertility evaluation and subsequently treated with pulsatile GnRH therapy. 111 and 30 patients were diagnosed with FHA or CHH, respectively. […] Ongoing pregnancy rates per initiated cycle were comparable between groups: 21.5% in the FHA group vs. 22% in the CHH group.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "gonadorelin_men_side_effects",
+      "compounds": [
+        "gonadorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Of 45 men who got gonadorelin in pulses for 19.1 months on average, 8 grew breast tissue, 6 had hard lumps under the skin and 3 an allergic reaction.",
+        "de": "Von 45 Männern, die im Schnitt 19,1 Monate lang Gonadorelin in Schüben bekamen, wuchs bei 8 die Brust, 6 hatten harte Stellen unter der Haut und 3 eine allergische Reaktion."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "45 men with congenital hypogonadotropic hypogonadism",
+            "de": "45 Männer mit angeborenem hypogonadotropem Hypogonadismus"
+          },
+          "pmid": "39210488",
+          "quote": "We retrospectively analyzed the clinical data on 45 CHH males treated by pulsatile GnRH therapy […] We treated the patients with gonadorelin […] for an average of 19.1±4.3 months […] gynecomastia was observed in 8, subcutaneous induration in 6, and allergic reaction to therapeutic agent in 3 cases.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kisspeptin_10_fda_proposal",
+      "compounds": [
+        "kisspeptin-10"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The FDA proposed on 15 December 2026 not to put kisspeptin-10 on the list of substances that US pharmacies can make medicines from. It looked at injections for men whose testicles get too weak a signal from the brain. Its advisory committee had unanimously advised the same in October 2024.",
+        "de": "Die FDA schlug am 15. Dezember 2026 vor, Kisspeptin-10 nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Sie betrachtete Spritzen für Männer, deren Hoden vom Gehirn ein zu schwaches Signal bekommen. Ihr beratender Ausschuss hatte das im Oktober 2024 einstimmig geraten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] FDA proposes that 17 other substances that we have evaluated not be included on the list: […] ipamorelin-related bulk drug substances (ipamorelin (free base) and ipamorelin acetate), kisspeptin-10 […] FDA evaluated kisspeptin-10, administered via SC and intramuscular (IM) injection, for the treatment of secondary hypogonadism in men. […] At its meeting on October 29, 2024, the PCAC voted unanimously to recommend against inclusion of kisspeptin-10 on the 503A Bulks List",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kisspeptin_10_men",
+      "compounds": [
+        "kisspeptin-10"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In healthy men, kisspeptin-10 infused under the skin for 8 hours a day for 12 days kept raising LH, the hormone that drives the testicles to make testosterone. Infused without a break for 5 days, LH was no higher than without kisspeptin, testosterone stayed raised.",
+        "de": "Bei gesunden Männern erhöhte Kisspeptin-10, 8 Stunden am Tag unter die Haut geleitet, 12 Tage lang anhaltend LH, das Hormon, das die Hoden zur Bildung von Testosteron anregt. Ohne Pause über 5 Tage gegeben, war LH nicht höher als ohne Kisspeptin, Testosteron blieb erhöht."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "15 healthy men and 12 men for comparison",
+            "de": "15 gesunde Männer und 12 Männer zum Vergleich"
+          },
+          "pmid": "42549827",
+          "doi": "10.1093/ejendo/lvag134",
+          "quote": "Overall, 15 healthy men were recruited (study 1: n = 7, study 2: n = 4; study 3: n = 7); 12 men served as controls. […] continuous kisspeptin-10 infusion at 180 nmol/h for 5 days, and daily 8 h infusions at 150 nmol/h for 12 days. […] Although testosterone concentrations remained elevated after 5 days of continuous kisspeptin-10, gonadotropin concentrations were similar to vehicle. (3) Daily 8 h subcutaneous infusions over 12 days sustained increases in gonadotropins (mean LH increase: vehicle -0.16 ± 0.19; day 1: +1.68 ± 0.25; day 12: +1.14 ± 0.33, P = .003 vs vehicle).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kisspeptin_10_men_vein",
+      "compounds": [
+        "kisspeptin-10"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In healthy men, one dose of 1 µg of kisspeptin-10 per kg of body weight into a vein raised the hormone LH within 30 minutes from 4.1 to 12.4 IU/L.",
+        "de": "Bei gesunden Männern erhöhte eine Dosis von 1 µg Kisspeptin-10 pro kg Körpergewicht in eine Vene das Hormon LH innerhalb von 30 Minuten von 4,1 auf 12,4 IE/L."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "6 healthy men",
+            "de": "6 gesunde Männer"
+          },
+          "pmid": "21632807",
+          "doi": "10.1210/jc.2011-0089",
+          "quote": "administering iv bolus doses (0.01-3.0 μg/kg) and vehicle to healthy men. […] Intravenous bolus kisspeptin-10 resulted in a rapid and dose-dependent rise in serum LH concentration, with maximal stimulation at 1 μg/kg (4.1 ± 0.4 to 12.4 ± 1.7 IU/liter at 30 min, P < 0.001, n = 6).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kisspeptin_10_immune_reactions",
+      "compounds": [
+        "kisspeptin-10"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In its proposal of 15 December 2026, the FDA writes that kisspeptin-10 injected under the skin or into a muscle may pose a significant risk of immune reactions, which clumping and impurities could increase.",
+        "de": "In ihrem Vorschlag vom 15. Dezember 2026 schreibt die FDA, dass Kisspeptin-10, unter die Haut oder in einen Muskel gespritzt, ein erhebliches Risiko für Immunreaktionen haben kann, das Verklumpen und Verunreinigungen erhöhen könnten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] As a peptide with 10 amino acids that is administered through a parenteral ROA (SC and IM), kisspeptin-10 may pose a significant risk for immunogenicity, potentially amplified by aggregation as well as potential peptide-related impurities.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
