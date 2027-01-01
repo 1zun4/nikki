@@ -18,7 +18,8 @@ A text by Nikki that says something about a body, a medicine, a nutrient or a la
 - `halfLife` is the number a curve is drawn with and stands in the quote; an entry of `disagreeing` can carry its own. `routes` are the routes a fact holds for, none means every route. A fact with a `halfLife` names the routes it was measured for; by any other route the compound has no sourced half-life.
 - `compounds` and `alongside` decide at which schedule a fact stands (`fact_provider.dart`); `"alongside": ["swallowed"]` means every oral medicine. A fact that can stand at a schedule or a blood test needs a `label` of at most 40 characters. The aspects `units` and `labs` stand only beside the unit toggle and at a blood test. `markers` binds a `labs` fact to the lab values it is about.
 - `CompoundPage` (`ui/views/library/`) is the page of a compound: all its facts by `CompoundFacts`, and its schedules, supplies and curve. Other screens lead there with `AboutCompoundTile` instead of listing facts again.
-- The course is `assets/course/course.json`: lessons out of fact ids, `CoursePlace`s and `CourseExample`s. Titles and questions say nothing about a body or a medicine. `text` is for sentences the owner writes and is empty until then. An example is calculated by the code of the app and has made-up numbers.
+- Pages that lead to each other in a circle are opened with `goTo` or `bringToTop` (`ui/extensions/single_page.dart`), so none lies in the stack twice.
+- The course is `assets/course/course.json`: lessons out of fact ids, `CoursePlace`s and `CourseExample`s. Titles and questions say nothing about a body or a medicine. A place that shows something only yours says so in `CoursePlace.isFor`. `text` is for sentences the owner writes and is empty until then. An example is calculated by the code of the app and has made-up numbers.
 
 ## Look
 
