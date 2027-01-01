@@ -89,7 +89,9 @@ void main() {
     await $.pumpAndSettle();
 
     await $.goBack();
-    await $(const ValueKey('settingsSchedulesTile')).scrollTo().tap();
+    await $(const ValueKey('settingsSchedulesTile'))
+        .scrollTo(scrollDirection: AxisDirection.up)
+        .tap();
 
     await $(Symbols.add_rounded).tap();
     await $.pickCompound('Daily A-Z');
