@@ -351,6 +351,57 @@ void main() {
       expect(household.yours.supplies.items.single.id, 11);
     });
 
+    test('a dose from a supply kept meanwhile shares it again', () async {
+      final item =
+          diaryOf(alex).supplies.getItemById(11)! as MedicationSupplyItem;
+      Future<MedicationIntake> takeFrom(MedicationSupplyItem? item) =>
+          diaryOf(alex).manager.takeMedication(
+                takenDose: Decimal.one,
+                takenDateTime: _at(1),
+                schedule: diaryOf(alex).schedules.schedules.single,
+                medicationItem: item,
+              );
+      await household.keep(part(11), person: yourself);
+      final dose = await takeFrom(item);
+      await household.settled();
+      expect(part(11).owner, isNull);
+
+      await diaryOf(alex).manager.deleteIntake(dose);
+      await household.settled();
+      await household.keep(part(11), person: yourself);
+      final without = await takeFrom(null);
+      expect(part(11).owner, yourself);
+      await diaryOf(alex).manager.editIntake(
+            without,
+            takenDose: Decimal.one,
+            takenDateTime: _at(1),
+            takenTimeZone: 'Etc/UTC',
+            medicationItem: item,
+          );
+      await household.settled();
+      expect(part(11).owner, isNull);
+      expect(left(11), Decimal.fromInt(99));
+    });
+
+    test('a powder goes along with its schedule', () async {
+      await household.yours.supplies.changeVials((store) => store.addVials(
+            Vial(
+              id: 0,
+              stage: VialStage.powder,
+              name: 'Powder',
+              molecule: aMolecule(),
+              administrationRoute: AdministrationRoute.injection,
+              amount: Decimal.ten,
+            ),
+          ));
+      final powder = household.yours.supplies.powders.single;
+
+      await household.handOver({1}, {powder.id}, to: alex);
+
+      expect(household.yours.supplies.powders, isEmpty);
+      expect(part(powder.id, person: alex).owner, alex);
+    });
+
     test('a supply somebody else took from stays shared', () async {
       final asked = part(11);
       await take(diaryOf(alex), 2, 1, supply: 11);
