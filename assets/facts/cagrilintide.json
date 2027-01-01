@@ -144,7 +144,7 @@
           },
           "pmid": "41328546",
           "doi": "10.1161/HYPERTENSIONAHA.125.26055",
-          "quote": "The phase 3a, 68-week REDEFINE 1 trial randomized adults without diabetes […] to once-weekly CagriSema 2.4 mg/2.4 mg",
+          "quote": "The phase 3a, 68-week REDEFINE 1 trial randomized adults without diabetes […] to once-weekly CagriSema 2.4 mg/2.4 mg, semaglutide 2.4 mg, cagrilintide 2.4 mg, or placebo, plus lifestyle intervention. […] Overall, 3417 participants underwent randomization",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -182,8 +182,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "Of adults with type 2 diabetes whose long-term blood sugar was 7% to 10% at the start, 73.5% reached 6.5% or less over 68 weeks with CagriSema (2.4 mg each of cagrilintide and semaglutide a week), with placebo 15.9%. The maker paid for the study.",
-        "de": "Von Erwachsenen mit Typ-2-Diabetes und einem Langzeitblutzucker von anfangs 7 % bis 10 % erreichten 73,5 % in 68 Wochen 6,5 % oder weniger mit CagriSema (je 2,4 mg Cagrilintid und Semaglutid pro Woche), mit Placebo 15,9 %. Der Hersteller bezahlte die Studie."
+        "en": "Of adults with type 2 diabetes whose long-term blood sugar was 7% to 10% at the start, 73.5% reached 6.5% or less in 68 weeks with CagriSema (2.4 mg each of cagrilintide and semaglutide a week), with placebo 15.9%. The maker paid for the study.",
+        "de": "Von Erwachsenen mit Typ-2-Diabetes und einem Langzeitblutzucker von anfangs 7 % bis 10 % erreichten 73,5 % einen Wert von 6,5 % oder weniger in 68 Wochen mit CagriSema (je 2,4 mg Cagrilintid und Semaglutid pro Woche), mit Placebo 15,9 %. Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
