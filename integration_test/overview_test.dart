@@ -53,8 +53,8 @@ extension on PatrolIntegrationTester {
 
   Future<void> openOverview() async {
     await this(const ValueKey('navTabLevels')).tap();
-    await tapKey('openOverview');
-    await this(const ValueKey('overviewList')).waitUntilVisible();
+    await this('Everything on one chart').scrollTo().tap();
+    await this(const ValueKey('overviewList')).waitUntilExists();
   }
 
   TimeWindow get window =>
@@ -126,8 +126,8 @@ void main() {
       containsAll(<String>['doses:semaglutide', 'weight', 'symptoms']),
     );
 
-    await $.tapKey('shadeDays');
-    await $(const ValueKey('shade_semaglutide')).tap();
+    await $('Shade days').scrollTo().tap();
+    await $(const ValueKey('shade_semaglutide')).$('Semaglutide').tap();
     await $('Shaded: Semaglutide').waitUntilVisible();
 
     await $.tapDay('weight', ago(6));
@@ -164,11 +164,11 @@ void main() {
 
     await $(const ValueKey('overviewRows')).tap();
     await $.tapKey('row_steps');
-    await $(const ValueKey('shown_steps')).waitUntilVisible();
+    await $(const ValueKey('shown_steps')).waitUntilExists();
     await $.tapKey('row_weight');
     await $.waitUntilGone($(const ValueKey('shown_weight')));
     await $.goBack();
-    await $(const ValueKey('plot_steps')).waitUntilVisible();
+    await $(const ValueKey('plot_steps')).waitUntilExists();
     expect($.rows, {'steps'});
 
     final before = $.window;
@@ -184,12 +184,12 @@ void main() {
     expect($(DayPage), findsNothing);
 
     await $.goBack();
-    await $.tapKey('openOverview');
-    await $(const ValueKey('plot_steps')).waitUntilVisible();
+    await $('Everything on one chart').scrollTo().tap();
+    await $(const ValueKey('plot_steps')).waitUntilExists();
     expect($.rows, {'steps'});
 
     await $(const ValueKey('overviewRows')).tap();
-    await $.tapKey('overviewSuggestion');
-    await $(const ValueKey('shown_weight')).waitUntilVisible();
+    await $('Back to the suggestion').scrollTo().tap();
+    await $(const ValueKey('shown_weight')).waitUntilExists();
   });
 }

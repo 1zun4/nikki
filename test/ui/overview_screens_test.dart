@@ -1,8 +1,11 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' show ImageByteFormat, SemanticsAction, SemanticsActionEvent;
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -11,11 +14,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/lab_result.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/time_window.dart';
@@ -42,8 +48,10 @@ import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/curve_note.dart';
+import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/lab_values/lab_chart.dart';
 import 'package:mona/ui/views/levels/lab_values/lab_marker_page.dart';
+import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_page.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_range_selector.dart';
@@ -350,7 +358,7 @@ void main() {
 
     testDiary('are added, removed, moved and suggested again', (tester) async {
       await fill(tester);
-      await show(tester, const OverviewRowsPage(), size: const Size(412, 2400));
+      await show(tester, const _RowsPage(), size: const Size(412, 2400));
       Future<void> tap(String key) async {
         await tester.tap(find.byKey(ValueKey(key)));
         await tester.pumpAndSettle();
@@ -408,6 +416,64 @@ void main() {
 
       await tap('overviewSuggestion');
       expect(preferences.overviewRows, isNull);
+    });
+
+    testDiary('without values keep their place while others move',
+        (tester) async {
+      await fill(tester);
+      await tester.runAsync(() => preferences
+          .setOverviewRows(['weight', 'lab:gone:x', 'estradiol', 'steps']));
+      await show(tester, const _RowsPage(), size: const Size(412, 2400));
+      await tester.tap(find.byKey(const ValueKey('row_steps')));
+      await tester.pumpAndSettle();
+      expect(preferences.overviewRows, ['weight', 'lab:gone:x', 'estradiol']);
+    });
+
+    testDiary('can be dragged past the edge of the screen', (tester) async {
+      await tester.runAsync(() async {
+        final test = BloodTest(
+          id: 9,
+          dateTime: now.toUtc(),
+          timeZone: 'Europe/Paris',
+        );
+        await db.insert('blood_tests', test.toMap());
+        for (var i = 0; i < 40; i++) {
+          await db.insert('nikki_lab_results', {
+            ...LabResult(
+              id: 100 + i,
+              marker: 'Value $i',
+              bound: LabBound.exact,
+              value: '$i',
+              unit: 'x',
+            ).toMap(),
+            'bloodTestId': 9,
+            'position': i,
+          });
+        }
+        await load();
+      });
+      final keys = [for (final it in await tracksOf(tester)) it.key];
+      expect(keys, hasLength(40));
+      await tester.runAsync(() => preferences.setOverviewRows(keys));
+      await show(tester, const _RowsPage(), size: const Size(412, 800));
+      Future<void> drag(String key, double y) async {
+        final row = find.byKey(ValueKey('row_$key'));
+        final finger =
+            await tester.startGesture(tester.getCenter(row).translate(-200, 0));
+        await tester.pump(const Duration(milliseconds: 700));
+        for (var i = 0; i < 260; i++) {
+          await finger.moveTo(Offset(150, y + i % 2));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 40));
+        }
+        await finger.up();
+        await tester.pumpAndSettle();
+      }
+
+      await drag(keys.first, 780);
+      expect(preferences.overviewRows, [...keys.skip(1), keys.first]);
+      await drag(keys.first, 70);
+      expect(preferences.overviewRows, keys);
     });
 
     testDiary('can all be gone', (tester) async {
@@ -669,7 +735,7 @@ void main() {
       semantics.dispose();
     });
 
-    testDiary('before 04:00 a dose is of yesterday, a weight of today',
+    testDiary('before 04:00 doses and blood tests are of yesterday',
         (tester) async {
       final night = DateTime(2026, 12, 10, 2, 30);
       await tester.runAsync(() async {
@@ -710,18 +776,46 @@ void main() {
       expect(keyed<MarkTrack>(tracks, 'doses:estradiol').running,
           [(first: ago(3), last: ago(3))]);
       expect(keyed(tracks, 'weight').days, [ago(2)]);
-      expect(keyed(tracks, 'testosterone').days, [ago(2)]);
+      final testosterone = keyed<LineTrack>(tracks, 'testosterone');
+      expect(testosterone.days, [ago(3)]);
+      expect(
+        testosterone.lines.single.line
+            .between(0, 99999, daysPerPoint: 0.1)
+            .single
+            .single
+            .x,
+        closeTo(dayX(ago(2)) + 2.5 / 24, 1e-9),
+      );
       await show(tester, DayPage(ago(3)));
       expect(
           find.byType(TakenTile).evaluate().length +
               find.byType(DoseTile).evaluate().length,
           1);
-      expect(find.byKey(const ValueKey('bloodTestOfDay_9')), findsNothing);
+      expect(find.byKey(const ValueKey('bloodTestOfDay_9')), findsOneWidget);
       await show(tester, DayPage(ago(2)));
       expect(find.byType(TakenTile), findsNothing);
       expect(find.byType(DoseTile), findsNothing);
-      expect(find.byKey(const ValueKey('bloodTestOfDay_9')), findsOneWidget);
+      expect(find.byKey(const ValueKey('bloodTestOfDay_9')), findsNothing);
       expect(find.text('70.0 kg'), findsWidgets);
+
+      await tester
+          .runAsync(() => preferences.setOverviewRows(['testosterone']));
+      await show(tester, const OverviewPage());
+      for (final range in [LevelDuration.month, LevelDuration.twoWeeks]) {
+        await tester.tap(find.text(range.label).first);
+        await tester.pumpAndSettle();
+        final box = tester.getRect(plot('testosterone'));
+        final shown = windowOf(tester);
+        final x = dayX(ago(2)) + 2.5 / 24;
+        await tester.tapAt(Offset(
+          box.left + (x - shown.from) / shown.days * box.width,
+          box.center.dy,
+        ));
+        await tester.pumpAndSettle();
+        expect(dayOf(tester), ago(3), reason: range.label);
+        Navigator.of(tester.element(find.byType(DayPage))).pop();
+        await tester.pumpAndSettle();
+      }
     });
 
     testDiary('leads from every value to its page', (tester) async {
@@ -773,6 +867,144 @@ void main() {
   });
 
   group('the values', () {
+    testDiary('stand where they were measured, in the chosen units',
+        (tester) async {
+      await tester.runAsync(() async {
+        for (final (days, kg) in const [(18, 70.0), (17, 71.0), (9, 69.0)]) {
+          await db.insert(
+            'nikki_measurements',
+            _weight(ago(days).toDateTime(), kg).toMap(),
+          );
+        }
+        await db.insert(
+          'blood_tests',
+          BloodTest(
+            dateTime: DateTime(2026, 12, 6, 18).toUtc(),
+            timeZone: 'Europe/Paris',
+            estradiolLevels: UnitValue(
+                Decimal.fromInt(300), EstradiolUnit.pmol_L,
+                comparison: ValueComparison.below),
+          ).toMap(),
+        );
+        await preferences.setWeightUnit(WeightUnit.lb);
+        await preferences.setEstradiolUnit(EstradiolUnit.pg_mL);
+        await load();
+      });
+      await show(tester, const OverviewPage());
+      LineChartData chart(String key) => tester
+          .widget<LineChart>(
+              find.descendant(of: plot(key), matching: find.byType(LineChart)))
+          .data;
+      const today = 20799.0;
+      expect(dayX(Date(year: 2026, month: 12, day: 12)), today);
+      final weight = chart('weight');
+      expect((weight.minX, weight.maxX), (today + 4 - 30, today + 4));
+      final spots = [
+        for (final spot in weight.lineBarsData.single.spots)
+          spot.isNull() ? null : (spot.x, spot.y.toStringAsFixed(1)),
+      ];
+      expect(spots, [
+        (today - 17.5, '154.3'),
+        (today - 16.5, '156.5'),
+        null,
+        (today - 8.5, '152.1'),
+        null,
+      ]);
+      expect((weight.minY, weight.maxY), (150, 158));
+      for (final label in ['150', '158']) {
+        expect(find.text(label), findsOneWidget);
+      }
+      final estradiol = chart('estradiol').lineBarsData.single;
+      expect(estradiol.spots.first.x, today - 6 + 0.75);
+      expect(estradiol.spots.first.y, closeTo(300 / 3.671, 0.1));
+      expect(
+        estradiol.dotData.getDotPainter(estradiol.spots.first, 0, estradiol, 0),
+        isA<LabBoundPainter>(),
+      );
+    });
+
+    for (final ester in Ester.values) {
+      testDiary('of ${ester.name} follow the curve on Levels', (tester) async {
+        final doses = [
+          for (var i = 0; i < 9; i++)
+            anInjection(
+              id: i + 1,
+              ester: ester,
+              dose: Decimal.fromInt(4),
+              takenDateTime: DateTime.utc(2026, 11, 2, 7, 13)
+                  .add(Duration(hours: 109 * i, minutes: 17 * i)),
+            ),
+        ];
+        final test = BloodTest(
+          dateTime: DateTime.utc(2026, 11, 20, 8),
+          timeZone: 'Europe/Paris',
+          estradiolLevels:
+              UnitValue(Decimal.fromInt(1700), EstradiolUnit.pmol_L),
+        );
+        await tester.runAsync(() async {
+          for (final dose in doses) {
+            await db.insert('medication_intakes', dose.toMap());
+          }
+          await db.insert('blood_tests', test.toMap());
+          await preferences.setCalibrationEnabled(true);
+          await preferences.setEstradiolUnit(EstradiolUnit.pmol_L);
+          await load();
+        });
+        final factor = calculateFactor([test], doses, true);
+        expect(factor, isNot(closeTo(1, 0.01)));
+        final line = keyed<LineTrack>(await tracksOf(tester), 'estradiol')
+            .lines
+            .first
+            .line
+            .between(0, 99999, daysPerPoint: 0.001)
+            .single;
+        expect(line.first.x, wallClockX(doses.first.takenDateTime!.toLocal()));
+        expect(line.last.x, wallClockX(now));
+        final peak = line.map((it) => it.y).max;
+        var next = 1;
+        for (var time = doses.first.takenDateTime!;
+            time.isBefore(now);
+            time = time.add(const Duration(minutes: 23))) {
+          final x = wallClockX(time.toLocal());
+          while (line[next].x < x) {
+            next++;
+          }
+          final (before, after) = (line[next - 1], line[next]);
+          final share =
+              after.x == before.x ? 0 : (x - before.x) / (after.x - before.x);
+          final drawn = before.y + (after.y - before.y) * share;
+          final level = GraphCalculator().totalConcentrationAtTime(
+              time, doses, EstradiolUnit.pmol_L,
+              factor: factor);
+          expect(drawn, closeTo(level, peak * 0.02), reason: '$time');
+        }
+      });
+    }
+
+    testDiary('of a typed half-life halve in that time and end now',
+        (tester) async {
+      await fill(tester);
+      await tester.runAsync(() => preferences.saveCompound(preferences
+          .compoundFor(const Molecule(name: 'Semaglutide', massUnit: 'mg'))!
+          .copyWith(halfLifeHours: Decimal.fromInt(48))));
+      final curve = keyed<LineTrack>(
+          await tracksOf(tester), 'curve:semaglutide:mg:injection');
+      final points =
+          curve.lines.first.line.between(0, 99999, daysPerPoint: 0.001).single;
+      final peak = List.generate(points.length, (index) => index).lastWhere(
+          (index) =>
+              index > 0 &&
+              points[index].x < dayX(ago(7)) &&
+              points[index].y > points[index - 1].y + 1);
+      final later = points.firstWhere((it) => it.x >= points[peak].x + 2);
+      final share = math.pow(0.5, (later.x - points[peak].x) / 2);
+      expect(later.y, closeTo(points[peak].y * share, 0.01));
+      expect(points.last.x, wallClockX(now));
+      expect(curve.valueOn(today), isNotNull);
+      expect(curve.valueOn(today.add(const Duration(days: 1))), isNull);
+      expect(curve.valueOn(ago(121)), isNull);
+    });
+
     testDiary('of two units are two rows, a bound is a mark of its own',
         (tester) async {
       await fill(tester);
@@ -840,6 +1072,53 @@ void main() {
     });
   });
 
+  testDiary('computes the rows once the page stands', (tester) async {
+    await fill(tester);
+    await show(tester, const Scaffold(body: LevelsPage()));
+    await tester.tap(find.text(t.overviewTitle));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text(t.overviewTitle), findsWidgets);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(TimeAxis), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.byType(TimeAxis), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testDiary('waits for every list', (tester) async {
+    await fill(tester);
+    providers = [
+      ...providers,
+      ChangeNotifierProvider<FactProvider>(create: (_) => _LoadingFacts()),
+    ];
+    sized(tester, const Size(412, 900));
+    await tester.pumpWidget(wrap(const OverviewPage()));
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(TimeAxis), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testDiary('fits a phone on its side', (tester) async {
+    await fill(tester);
+    await tester.runAsync(() => preferences.setShadedCompound('biotin'));
+    for (final language in ['en', 'de']) {
+      LocaleSettings.setLocaleRawSync(language);
+      for (final textScale in [1.0, 2.0]) {
+        sized(tester, const Size(740, 360));
+        for (final page in const [OverviewPage(), _RowsPage()]) {
+          await tester.pumpWidget(
+              wrap(page, textScale: textScale, locale: Locale(language)));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull,
+              reason: '$page $language $textScale');
+          expect(cutTexts(tester), isEmpty);
+        }
+      }
+    }
+  });
+
   testDiary('stays readable at every size', (tester) async {
     await fill(tester);
     await tester.runAsync(() => preferences.setShadedCompound('biotin'));
@@ -854,7 +1133,7 @@ void main() {
         sized(tester, Size(width, 3000));
         for (final (name, page) in <(String, Widget)>[
           ('overview', const OverviewPage()),
-          ('rows', const OverviewRowsPage()),
+          ('rows', const _RowsPage()),
           ('day', DayPage(ago(6))),
         ]) {
           final reason = '$name $language $width $textScale';
@@ -892,7 +1171,7 @@ void main() {
         sized(tester, size);
         for (final (screen, page) in <(String, Widget)>[
           ('overview', const OverviewPage()),
-          ('rows', const OverviewRowsPage()),
+          ('rows', const _RowsPage()),
           ('day', DayPage(Date(year: 2026, month: 12, day: 6))),
           ('levels', const Scaffold(body: LevelsPage())),
         ]) {
@@ -931,6 +1210,28 @@ Measurement _weight(DateTime time, double value) => Measurement(
       unit: 'kg',
       source: 'scale',
     );
+
+/// @agent claude-opus-5-6
+class _LoadingFacts extends FactProvider {
+  _LoadingFacts() : super(topics: const []);
+
+  @override
+  bool get isLoading => true;
+}
+
+/// @agent claude-opus-5-6
+class _RowsPage extends StatefulWidget {
+  const _RowsPage();
+
+  @override
+  State<_RowsPage> createState() => _RowsPageState();
+}
+
+/// @agent claude-opus-5-6
+class _RowsPageState extends State<_RowsPage> with DiaryTracks {
+  @override
+  Widget build(BuildContext context) => OverviewRowsPage(watchTracks());
+}
 
 /// @agent claude-opus-5-6
 class _Tracks extends StatefulWidget {
