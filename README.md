@@ -4,7 +4,7 @@
 
 # Nikki
 
-A diary for hormones, on your phone. Peptides, vitamins and weight are being added.
+A diary for hormones, peptides, vitamins and weight, on your phone.
 
 [![License: AGPLv3](https://img.shields.io/badge/License-AGPLv3-794B9B.svg)](LICENSE)
 [![CI](https://github.com/1zun4/nikki/actions/workflows/ci.yml/badge.svg)](https://github.com/1zun4/nikki/actions/workflows/ci.yml)
@@ -15,7 +15,7 @@ Nikki (日記, Japanese for diary) is a modified version of [Mona](https://githu
 
 ## Install
 
-Add the [F-Droid repository](https://1zun4.github.io/fdroid/repo?fingerprint=3AD69AA868E44CCF9D03EA23B9A2DA8060ECC0F523DEBC885442297A22D4470F) or take the APK from the [latest release](https://github.com/1zun4/nikki/releases/latest). Android only. A backup from Mona can be imported.
+Add the [F-Droid repository](https://1zun4.github.io/fdroid/repo?fingerprint=3AD69AA868E44CCF9D03EA23B9A2DA8060ECC0F523DEBC885442297A22D4470F) or take the APK from the [latest release](https://github.com/1zun4/nikki/releases/latest). Android only. A backup from Mona, an export from Peptide Tracker, a CSV file with measurements and the files of mifit-exporter and yazio-exporter can be imported.
 
 ## Agent usage
 
