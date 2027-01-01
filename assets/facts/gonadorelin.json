@@ -1,0 +1,151 @@
+{
+  "title": {
+    "en": "Gonadorelin and kisspeptin-10",
+    "de": "Gonadorelin und Kisspeptin-10"
+  },
+  "facts": [
+    {
+      "id": "gonadorelin_kisspeptin_doping",
+      "compounds": [
+        "gonadorelin",
+        "kisspeptin-10"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "In sport, the 2027 Prohibited List of the World Anti-Doping Code prohibits gonadorelin and kisspeptin in men at all times, in and out of competition.",
+        "de": "Im Sport verbietet die Verbotsliste 2027 des Welt-Anti-Doping-Codes Gonadorelin und Kisspeptin bei Männern zu allen Zeiten, innerhalb und außerhalb des Wettkampfs."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S2. PEPTIDHORMONE, WACHSTUMSFAKTOREN, VERWANDTE SUBSTANZEN UND MIMETIKA ZU ALLEN ZEITEN VERBOTEN (INNERHALB UND AUSSERHALB DES WETTKAMPFS) […] Testosteron-stimulierende Peptide bei Männern, dazu gehören unter anderem: […] Gonadotropin-Releasing-Hormon (GnRH, Gonadorelin) und seine Agonistenanaloga […] Kisspeptin und seine Agonistenanaloga",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "gonadorelin_mechanism",
+      "compounds": [
+        "gonadorelin"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Gonadorelin is the hormone GnRH. The brain releases it in pulses, which make the pituitary gland release LH and FSH. Fast pulses, more than one an hour, favor LH and slower ones FSH.",
+        "de": "Gonadorelin ist das Hormon GnRH. Das Gehirn gibt es in Schüben ab, und diese lassen die Hirnanhangdrüse LH und FSH ausschütten. Schnelle Schübe, mehr als einer pro Stunde, begünstigen LH und langsamere FSH."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "30698671",
+          "doi": "10.1210/er.2018-00116",
+          "quote": "The initiation and maintenance of reproductive capacity in humans is dependent on pulsatile secretion of the hypothalamic hormone GnRH.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "11604221",
+          "doi": "10.1016/s0303-7207(01)00611-6",
+          "quote": "A pulsatile GnRH stimulus is required to maintain gonadotropin synthesis and secretion. The frequency and amplitude of GnRH pulses determine gonadotropin subunit gene expression and secretion of pituitary LH and FSH. Rapid frequency (more than 1 pulse per h) GnRH pulses favor LH while slower frequencies favor FSH secretion.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "WADA, NADA (2027)",
+          "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] Gonadotropin-Releasing-Hormon (GnRH, Gonadorelin)",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "gonadorelin_fertility",
+      "compounds": [
+        "gonadorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Some people are born without the normal pulses of the hormone GnRH (gonadorelin), so puberty comes late and they are infertile. According to a review, GnRH given in pulses or other hormones can make most of them fertile.",
+        "de": "Manchen Menschen fehlen von Geburt an die normalen Schübe des Hormons GnRH (Gonadorelin), daher kommt die Pubertät spät und sie sind unfruchtbar. Laut einer Übersicht können GnRH in Schüben oder andere Hormone die meisten von ihnen fruchtbar machen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "30698671",
+          "doi": "10.1210/er.2018-00116",
+          "quote": "Congenital hypogonadotropic hypogonadism (CHH) is a rare disorder that results from the failure of the normal episodic GnRH secretion, leading to delayed puberty and infertility. […] fertility can be induced with pulsatile GnRH treatment or gonadotropin regimens in most patients.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kisspeptin_10_fda_proposal",
+      "compounds": [
+        "kisspeptin-10"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The FDA proposed on 15 December 2026 not to put kisspeptin-10 on the list of substances that US pharmacies can make medicines from. It looked at injections for men whose testicles get too weak a signal from the brain. Its advisory committee had unanimously advised the same in October 2024.",
+        "de": "Die FDA schlug am 15. Dezember 2026 vor, Kisspeptin-10 nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Sie betrachtete Spritzen für Männer, deren Hoden vom Gehirn ein zu schwaches Signal bekommen. Ihr beratender Ausschuss hatte das im Oktober 2024 einstimmig geraten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] FDA proposes that 17 other substances that we have evaluated not be included on the list: […] ipamorelin-related bulk drug substances (ipamorelin (free base) and ipamorelin acetate), kisspeptin-10 […] FDA evaluated kisspeptin-10, administered via SC and intramuscular (IM) injection, for the treatment of secondary hypogonadism in men. […] At its meeting on October 29, 2024, the PCAC voted unanimously to recommend against inclusion of kisspeptin-10 on the 503A Bulks List",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kisspeptin_10_people",
+      "compounds": [
+        "kisspeptin-10"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In its proposal of 15 December 2026, the FDA names a single study in which people got kisspeptin-10 under the skin: about 35 healthy women, one injection each.",
+        "de": "In ihrem Vorschlag vom 15. Dezember 2026 nennt die FDA eine einzige Studie, in der Menschen Kisspeptin-10 unter die Haut bekamen: etwa 35 gesunde Frauen, je eine Spritze."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] FDA identified a single clinical study that administered a single SC bolus of kisspeptin-10 to approximately 35 healthy women.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "kisspeptin_10_immune_reactions",
+      "compounds": [
+        "kisspeptin-10"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In its proposal of 15 December 2026, the FDA writes that kisspeptin-10 injected under the skin or into a muscle may pose a significant risk of immune reactions, which clumping and impurities could increase.",
+        "de": "In ihrem Vorschlag vom 15. Dezember 2026 schreibt die FDA, dass Kisspeptin-10, unter die Haut oder in einen Muskel gespritzt, ein erhebliches Risiko für Immunreaktionen haben kann, das Verklumpen und Verunreinigungen erhöhen könnten."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] As a peptide with 10 amino acids that is administered through a parenteral ROA (SC and IM), kisspeptin-10 may pose a significant risk for immunogenicity, potentially amplified by aggregation as well as potential peptide-related impurities.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

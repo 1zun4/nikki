@@ -458,6 +458,7 @@ const _words = {
   'twenty-one': 21,
   'eight-hour': 8,
   'sixty-two': 62,
+  'sixty-one': 61,
   'fourteen': 14,
   'thirteen': 13,
   'one year': 1,

@@ -32,6 +32,140 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "oxytocin_status",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of oxytocin from Fresenius Kabi names the injection for starting or strengthening labor for a medical reason, for certain miscarriages and for controlling bleeding after birth.",
+        "de": "Die US-Fachinformation von Oxytocin von Fresenius Kabi nennt die Spritze zum Auslösen oder Verstärken von Wehen aus medizinischem Grund, bei bestimmten Fehlgeburten und gegen Blutungen nach der Geburt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Oxytocin Fresenius Kabi (USA)",
+          "setId": "18fe8365-86e3-414e-84dc-c98e097a2f36",
+          "quote": "It is indicated for (1) induction of labor in patients with a medical indication for the initiation of labor […] (2) stimulation or reinforcement of labor, as in selected cases of uterine inertia; (3) adjunctive therapy in the management of incomplete or inevitable abortion. […] is indicated to produce uterine contractions during the third stage of labor and to control postpartum bleeding or hemorrhage.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "oxytocin_labor_hospital",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "To start or strengthen labor, oxytocin may only be given into a vein and under medical supervision in a hospital, says the US label of oxytocin from Fresenius Kabi.",
+        "de": "Zum Auslösen oder Verstärken von Wehen darf Oxytocin nur in eine Vene und unter ärztlicher Aufsicht im Krankenhaus gegeben werden, sagt die US-Fachinformation von Oxytocin von Fresenius Kabi."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Oxytocin Fresenius Kabi (USA)",
+          "setId": "18fe8365-86e3-414e-84dc-c98e097a2f36",
+          "quote": "when given for induction or stimulation of labor, must be administered only by the intravenous route and with adequate medical supervision in a hospital.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "oxytocin_water",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "Given slowly into a vein over 24 hours, oxytocin has led to severe water intoxication with seizures and coma. Mothers have died of it, says the US label of oxytocin from Fresenius Kabi.",
+        "de": "Langsam über 24 Stunden in eine Vene gegeben, hat Oxytocin zu schweren Wasservergiftungen mit Krämpfen und Koma geführt. Mütter sind daran gestorben, sagt die US-Fachinformation von Oxytocin von Fresenius Kabi."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Oxytocin Fresenius Kabi (USA)",
+          "setId": "18fe8365-86e3-414e-84dc-c98e097a2f36",
+          "quote": "Severe water intoxication with convulsions and coma has occurred and is associated with a slow oxytocin infusion over a 24-hour period. Maternal death due to oxytocin-induced water intoxication has been reported.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "oxytocin_side_effects",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "For mothers who got oxytocin as an injection or into a vein, the US label of oxytocin from Fresenius Kabi lists severe allergic reactions, irregular heartbeat, nausea, vomiting and bleeding after birth, among others.",
+        "de": "Bei Müttern, die Oxytocin als Spritze oder in eine Vene bekamen, nennt die US-Fachinformation von Oxytocin von Fresenius Kabi unter anderem schwere allergische Reaktionen, Herzrhythmusstörungen, Übelkeit, Erbrechen und Blutungen nach der Geburt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Oxytocin Fresenius Kabi (USA)",
+          "setId": "18fe8365-86e3-414e-84dc-c98e097a2f36",
+          "quote": "The following adverse reactions have been reported in the mother: • Anaphylactic reaction • Postpartum hemorrhage • Cardiac arrhythmia • Fatal afibrinogenemia • Nausea • Vomiting",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "oxytocin_nasal_autism",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In children and teenagers with autism, social withdrawal fell by 3.7 points on a scale from 0 to 39 after 24 weeks with oxytocin as a nasal spray, and by 3.5 points with placebo. The difference was not clear.",
+        "de": "Bei Kindern und Jugendlichen mit Autismus sank der soziale Rückzug um 3,7 Punkte auf einer Skala von 0 bis 39 nach 24 Wochen mit Oxytocin als Nasenspray, und um 3,5 Punkte mit Placebo. Der Unterschied war nicht klar."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "290 children and teenagers with autism from 3 to 17 years",
+            "de": "290 Kinder und Jugendliche mit Autismus von 3 bis 17 Jahren"
+          },
+          "pmid": "34644471",
+          "doi": "10.1056/NEJMoa2103583",
+          "quote": "We conducted a 24-week, placebo-controlled phase 2 trial of intranasal oxytocin therapy in children and adolescents 3 to 17 years of age with autism spectrum disorder. […] (scores range from 0 to 39, with higher scores indicating less social interaction). […] 290 were enrolled. […] The least-squares mean change from baseline in the ABC-mSW score (primary outcome) was -3.7 in the oxytocin group and -3.5 in the placebo group (least-squares mean difference, -0.2; 95% confidence interval, -1.5 to 1.0; P = 0.61).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "oxytocin_nasal_weight",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In adults with obesity, 24 IU of oxytocin as a nasal spray 4 times a day for 8 weeks did not lower weight: it changed by 0.20 kg on average, with placebo by 0.26 kg.",
+        "de": "Bei Erwachsenen mit Adipositas senkten 24 IE Oxytocin als Nasenspray 4-mal am Tag über 8 Wochen das Gewicht nicht: Es änderte sich im Schnitt um 0,20 kg, mit Placebo um 0,26 kg."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "61 adults with obesity",
+            "de": "61 Erwachsene mit Adipositas"
+          },
+          "pmid": "38815173",
+          "doi": "10.1056/EVIDoa2300349",
+          "quote": "we randomly assigned adults with obesity 1:1 (stratified by sex and obesity class) to receive intranasal oxytocin (24 IU) or placebo four times daily for 8 weeks. […] Sixty-one participants (54% women; mean age ± standard deviation, 33.6 ± 6.2 years […] There was no difference in body weight change from baseline to week 8 between oxytocin and placebo groups (0.20 vs. 0.26 kg; P=0.934). […] intranasal oxytocin administered four times daily for 8 weeks did not reduce body weight.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }
