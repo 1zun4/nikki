@@ -398,7 +398,7 @@ void main() {
     testWidgets('two buttons tapped at once share the last dose',
         (tester) async {
       final alex =
-          await launch(tester, supplyDelay: const Duration(milliseconds: 60));
+          await launch(tester, supplyDelay: const Duration(milliseconds: 300));
       await tester.runAsync(() async {
         await household.yours.supplies.add(aMedicationSupplyItem(
           id: 12,
@@ -413,6 +413,8 @@ void main() {
         await recordReminderAction(reminderOf(2, action: justTakenActionId));
       });
       await comeBack(tester);
+      await flush(tester);
+      await flush(tester);
 
       expect(schedulesOfDoses(yourself), {1});
       expect(household.yours.intakes.intakes.single.medicationSupplyItemId, 12);
