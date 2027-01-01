@@ -42,8 +42,8 @@
         "oral"
       ],
       "text": {
-        "en": "With 500 mg of glutathione by mouth a day, skin became lighter than with placebo at 2 of 6 measured places within 4 weeks: on the right side of the face and the left forearm.",
-        "de": "Mit 500 mg Glutathion am Tag zum Schlucken wurde die Haut an 2 von 6 gemessenen Stellen innerhalb von 4 Wochen heller als mit Placebo: an der rechten Gesichtshälfte und am linken Unterarm."
+        "en": "With 500 mg of glutathione by mouth a day, skin became lighter than with placebo at 2 of 6 measured places within 4 weeks: on the right side of the face and the left forearm. A review of 5 controlled studies also saw lighter skin, but not for good.",
+        "de": "Mit 500 mg Glutathion am Tag zum Schlucken wurde die Haut an 2 von 6 gemessenen Stellen innerhalb von 4 Wochen heller als mit Placebo: an der rechten Gesichtshälfte und am linken Unterarm. Eine Übersicht von 5 Vergleichsstudien sah ebenfalls hellere Haut, aber nicht auf Dauer."
       },
       "sources": [
         {
@@ -57,20 +57,28 @@
           "quote": "King Chulalongkorn Memorial Hospital, Bangkok, Thailand […] Sixty otherwise healthy medical students were randomized to receive either glutathione capsules, 500 mg/day in two divided doses, or placebo for 4 weeks. […] At 4 weeks, the melanin indices decreased consistently at all six sites in subjects who received glutathione. The reductions were statistically significantly greater than those receiving placebo at two sites, namely the right side of the face and the sun-exposed left forearm",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "39444151",
+          "doi": "10.1111/ijd.17535",
+          "quote": "Five randomized controlled trials and a single open-arm clinical study on oral glutathione at doses of 250 mg once a day, 250 mg twice a day, and 500 mg once a day showed a significant reduction in the melanin index compared to placebo. […] Topical versus oral glutathione both provide moderately efficacious skin-lightening outcomes that are localized versus generalized and have minimal versus substantial adverse effects, but they are unsustainable",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
         }
       ],
       "disagreeing": [
         {
           "text": {
-            "en": "A review of 4 studies calls the evidence for lighter skin inconclusive, because of the quality of the studies and findings that don't agree.",
-            "de": "Eine Übersicht von 4 Studien nennt die Belege für hellere Haut nicht schlüssig, wegen der Qualität der Studien und uneinheitlicher Ergebnisse."
+            "en": "A review with studies up to March 2026 calls the evidence limited: the improvements were small and varied, the studies mostly small and short. It says this is too little for routine cosmetic use.",
+            "de": "Eine Übersicht mit Studien bis März 2026 nennt die Belege begrenzt: Die Verbesserungen waren klein und unterschiedlich, die Studien meist klein und kurz. Für eine übliche kosmetische Anwendung sei das zu wenig."
           },
           "sources": [
             {
               "kind": "review",
-              "pmid": "30895708",
-              "doi": "10.1111/jocd.12910",
-              "quote": "A total of four studies were included. […] Current evidence of the skin whitening effect of glutathione is still inconclusive due to the quality of included studies and inconsistent findings.",
+              "pmid": "42751591",
+              "doi": "10.25122/jml-2026-0054",
+              "quote": "from inception through March 2026. […] Available literature provides limited evidence of modest, varied skin pigmentation improvements and is generally limited by small sample sizes, methodological differences, the absence of standardized outcomes, and limited follow-up. […] Current evidence is too limited to justify routine use for cosmetic skin lightening",
               "checkedBy": "pubMed",
               "checkedOn": "2027-01-01"
             }
