@@ -1502,7 +1502,7 @@ void main() {
       await show(tester, const Scaffold(body: PharmacyPage()));
       expect(
           find.text(
-              'tirzepatide • 3.8095\u00A0mg/\u2060mL\n0.026\u00A0mL left'),
+              'Tirzepatide • 3.8095\u00A0mg/\u2060mL\n0.026\u00A0mL left'),
           findsOneWidget);
     });
   });

@@ -3866,7 +3866,7 @@ class TranslationsDe extends Translations
   String halfLifeRatioAbove({required Object number}) => 'über ${number} zu 1';
   @override
   String energyCountedFrom({required Object days}) =>
-      'Gerechnet mit Wiegungen an ${days} Tagen.';
+      'Berechnet aus Wiegungen an ${days} Tagen.';
   @override
   String get curveOnlyArithmetic =>
       'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.';
@@ -6590,7 +6590,7 @@ extension on TranslationsDe {
           'halfLifeRatioAbove' => ({required Object number}) =>
               'über ${number} zu 1',
           'energyCountedFrom' => ({required Object days}) =>
-              'Gerechnet mit Wiegungen an ${days} Tagen.',
+              'Berechnet aus Wiegungen an ${days} Tagen.',
           'curveOnlyArithmetic' =>
             'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.',
           'daysAgoCount' => ({required num count}) =>

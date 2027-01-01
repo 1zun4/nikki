@@ -433,7 +433,8 @@ void main() {
     expect(find.textContaining('not measured'), findsOneWidget);
     expect(find.textContaining('how much you should eat'), findsOneWidget);
     expect(find.textContaining('Food that is not logged'), findsOneWidget);
-    expect(find.textContaining('With few weigh-ins'), findsOneWidget);
+    expect(find.textContaining('Counted from weigh-ins on 28 days'),
+        findsOneWidget);
   });
 
   testWidgets('too short a span of weigh-ins is told', (tester) async {

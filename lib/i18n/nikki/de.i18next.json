@@ -1551,6 +1551,6 @@
   "halfLifeRatio": "{{number}} zu 1",
   "halfLifeRatioAbove": "über {{number}} zu 1",
   "medicationTestosteroneUndecylate": "Testosteronundecanoat",
-  "energyCountedFrom": "Gerechnet mit Wiegungen an {{days}} Tagen.",
+  "energyCountedFrom": "Berechnet aus Wiegungen an {{days}} Tagen.",
   "curveOnlyArithmetic": "Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert."
 }
