@@ -37,7 +37,7 @@ Set<String> cutTexts(WidgetTester tester) => {
 Set<String> brokenWords(WidgetTester tester) => {
       for (final text in tester.allRenderObjects.whereType<RenderParagraph>())
         for (final word
-            in RegExp(r'[^\s/-]+').allMatches(text.text.toPlainText()))
+            in RegExp(r'[^\s\uFFFC/-]+').allMatches(text.text.toPlainText()))
           if (text
                   .getBoxesForSelection(TextSelection(
                     baseOffset: word.start,

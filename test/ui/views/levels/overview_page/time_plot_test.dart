@@ -1,10 +1,10 @@
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/time_window.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/overview_page/time_plot.dart';
 import 'package:mona/ui/views/levels/overview_page/track_tile.dart';
-import 'package:flutter/painting.dart';
 
 Date _date(int year, int month, int day) =>
     Date(year: year, month: month, day: day);

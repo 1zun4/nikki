@@ -158,7 +158,10 @@ Future<void> fillDiary(
           food: 'Lentil soup',
           amount: 1,
           unit: 'portion',
-          nutrients: {'energy_kcal': 500, 'fiber_g': 8.0 + index % 5},
+          nutrients: {
+            'energy_kcal': 500.0 + index * 37 % 90,
+            'fiber_g': 8.0 + index % 5
+          },
           source: 'yazio',
           key: '$index/$meal',
         ).toMap(),

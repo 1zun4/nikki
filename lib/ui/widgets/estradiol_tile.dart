@@ -13,7 +13,9 @@ import 'package:provider/provider.dart';
 class EstradiolTile extends StatelessWidget {
   final ({double low, double high}) range;
 
-  const EstradiolTile(this.range, {super.key});
+  final VoidCallback? onTap;
+
+  const EstradiolTile(this.range, {super.key, this.onTap});
 
   static String textOf(({double low, double high}) range, EstradiolUnit unit) {
     final low = range.low.toStringAsFixed(unit.decimalsToDisplay);
@@ -30,6 +32,6 @@ class EstradiolTile extends StatelessWidget {
         title: '${t.estradiol}: '
             '${textOf(range, context.watch<PreferencesService>().estradiolUnit)}',
         subtitle: t.curveEstimate,
-        onTap: () => CurveNote.show(context),
+        onTap: onTap ?? () => CurveNote.show(context),
       );
 }

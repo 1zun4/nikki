@@ -175,7 +175,7 @@ class _RowTile extends StatelessWidget {
           type: MaterialType.transparency,
           child: ListTile(
             leading: leading,
-            title: Text(track.name),
+            title: FittingText(track.name),
             subtitle: track.unit.isEmpty ? null : Text(track.unit),
             trailing: IconButton(
               key: ValueKey('row_${track.key}'),

@@ -46,6 +46,7 @@ import 'package:mona/ui/views/levels/blood_tests_page/edit_blood_test_page.dart'
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/lab_values/lab_marker_page.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
+import 'package:mona/ui/views/levels/main_graph_page/chart_page.dart';
 import 'package:mona/ui/views/symptoms/symptom_page.dart';
 import 'package:mona/ui/widgets/dose_tile.dart';
 import 'package:mona/ui/widgets/estradiol_tile.dart';
@@ -335,7 +336,14 @@ class _EstradiolOfDay extends StatelessWidget {
         ? const SizedBox.shrink()
         : Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: _Card([EstradiolTile(range)]),
+            child: _Card([
+              EstradiolTile(
+                range,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => ChartPage()),
+                ),
+              ),
+            ]),
           );
   }
 }
