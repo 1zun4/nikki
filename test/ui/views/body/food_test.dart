@@ -276,6 +276,10 @@ void main() {
     expect(find.text('Average of 27 logged days'), findsOneWidget);
     expect(find.text('Goal 1,900 kcal'), findsOneWidget);
     expect(find.text('27 of 27 days'), findsOneWidget);
+    expect(find.text('Longest run up to the goal'), findsOneWidget);
+    expect(find.text('Run up to now'), findsOneWidget);
+    expect(
+        find.textContaining(RegExp(r'^\d+ entered days$')), findsNWidgets(2));
     expect(find.text('44 %'), findsWidgets);
     expect(find.text('Pasta'), findsOneWidget);
     expect(find.textContaining('kcal a day'), findsOneWidget);

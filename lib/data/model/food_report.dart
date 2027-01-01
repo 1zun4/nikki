@@ -169,6 +169,7 @@ class FoodReport {
   final List<FoodDay> patternWindow;
   final FoodAverages averages;
   final ({int within, int days})? goalDays;
+  final ({int longest, int current}) goalRuns;
   final List<MealShare> mealShares;
   final List<FoodAverages> weekdays;
   final List<EatenFood> topFoods;
@@ -185,6 +186,7 @@ class FoodReport {
     required this.patternWindow,
     required this.averages,
     required this.goalDays,
+    required this.goalRuns,
     required this.mealShares,
     required this.weekdays,
     required this.topFoods,

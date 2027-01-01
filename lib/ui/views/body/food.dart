@@ -156,6 +156,10 @@ class _AverageCard extends StatelessWidget {
             (t.energyGoal, formatKcal(goal, locale)),
           if (report.goalDays case (:final within, :final days))
             (t.upToGoal, t.upToGoalDays(within: within, days: days)),
+          if (report.goalRuns case (:final longest, :final current)) ...[
+            if (longest > 0) (t.longestGoalRun, t.enteredDays(count: longest)),
+            if (current > 0) (t.currentGoalRun, t.enteredDays(count: current)),
+          ],
           for (final kind in const [
             MeasurementKind.water,
             MeasurementKind.steps,

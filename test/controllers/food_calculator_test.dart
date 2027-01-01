@@ -277,6 +277,37 @@ void main() {
       expect(week.averages[MeasurementKind.protein], isNull);
     });
 
+    test('runs up to the goal skip days without an entry or a goal', () {
+      ({int longest, int current}) runsOf(
+        Map<int, double> energy, {
+        Set<int> withoutGoal = const {},
+        int today = 30,
+      }) =>
+          _report(totals: [
+            for (final MapEntry(key: day, value: kcal) in energy.entries) ...[
+              _total(day, MeasurementKind.energy, kcal),
+              if (!withoutGoal.contains(day))
+                _total(day, MeasurementKind.energyGoal, 2000),
+            ],
+          ], today: today)
+              .goalRuns;
+
+      expect(runsOf({}), (longest: 0, current: 0));
+      expect(
+        runsOf({1: 1900, 2: 2000, 4: 1800, 5: 2100, 6: 1500, 9: 1700}),
+        (longest: 3, current: 2),
+      );
+      expect(runsOf({1: 1900, 2: 2500}), (longest: 1, current: 0));
+      expect(
+        runsOf({1: 1900, 2: 9000, 3: 1900}, withoutGoal: {2}),
+        (longest: 2, current: 2),
+      );
+      expect(
+        runsOf({1: 1900, 2: 1900, 3: 2500}, today: 3),
+        (longest: 2, current: 2),
+      );
+    });
+
     test('today and planned days are in no average', () {
       final report = _report(totals: [
         _total(8, MeasurementKind.energy, 2000),

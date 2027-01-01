@@ -3818,6 +3818,10 @@ class TranslationsDe extends Translations
   String get importHeightOnlyYours =>
       'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.';
   @override
+  String get longestGoalRun => 'Längste Serie bis zum Ziel';
+  @override
+  String get currentGoalRun => 'Serie bis jetzt';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4376,6 +4380,13 @@ class TranslationsDe extends Translations
         count,
         one: 'Nach ${count} Halbwertszeit',
         other: 'Nach ${count} Halbwertszeiten',
+      );
+  @override
+  String enteredDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} eingetragener Tag',
+        other: '${count} eingetragene Tage',
       );
 }
 
@@ -6505,6 +6516,8 @@ extension on TranslationsDe {
               '${what} in der Datei: ${value}. Welche Einheit?',
           'importHeightOnlyYours' =>
             'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.',
+          'longestGoalRun' => 'Längste Serie bis zum Ziel',
+          'currentGoalRun' => 'Serie bis jetzt',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -6990,6 +7003,12 @@ extension on TranslationsDe {
                 count,
                 one: 'Nach ${count} Halbwertszeit',
                 other: 'Nach ${count} Halbwertszeiten',
+              ),
+          'enteredDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} eingetragener Tag',
+                other: '${count} eingetragene Tage',
               ),
           _ => null,
         };

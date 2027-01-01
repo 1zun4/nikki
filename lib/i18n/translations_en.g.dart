@@ -5525,6 +5525,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importHeightOnlyYours =>
       'Nikki keeps height and goal weight only for you. They are left out here.';
 
+  /// en: 'Longest run up to the goal'
+  String get longestGoalRun => 'Longest run up to the goal';
+
+  /// en: 'Run up to now'
+  String get currentGoalRun => 'Run up to now';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -6161,6 +6167,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'After ${count} half-life',
         other: 'After ${count} half-lives',
+      );
+
+  /// en: '(one) {{count} entered day} (other) {{count} entered days}'
+  String enteredDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} entered day',
+        other: '${count} entered days',
       );
 }
 
@@ -8260,6 +8274,8 @@ extension on Translations {
               '${what} in the file: ${value}. Which unit?',
           'importHeightOnlyYours' =>
             'Nikki keeps height and goal weight only for you. They are left out here.',
+          'longestGoalRun' => 'Longest run up to the goal',
+          'currentGoalRun' => 'Run up to now',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -8742,6 +8758,12 @@ extension on Translations {
                 count,
                 one: 'After ${count} half-life',
                 other: 'After ${count} half-lives',
+              ),
+          'enteredDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} entered day',
+                other: '${count} entered days',
               ),
           _ => null,
         };

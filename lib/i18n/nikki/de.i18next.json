@@ -1523,5 +1523,9 @@
   "dueForOthers": "Dosis fällig: {{names}}",
   "showEverybody": "Alle zeigen",
   "importWhichUnit": "{{what}} in der Datei: {{value}}. Welche Einheit?",
-  "importHeightOnlyYours": "Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie."
+  "importHeightOnlyYours": "Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.",
+  "longestGoalRun": "Längste Serie bis zum Ziel",
+  "currentGoalRun": "Serie bis jetzt",
+  "enteredDays_one": "{{count}} eingetragener Tag",
+  "enteredDays_other": "{{count}} eingetragene Tage"
 }
