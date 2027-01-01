@@ -19,10 +19,6 @@ class AboutCompoundTile extends StatelessWidget {
         title: t.aboutCompound(name: molecule.localizedName),
         trailing:
             context.isNarrow ? null : const Icon(Symbols.chevron_right_rounded),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => CompoundPage(molecule: molecule),
-          ),
-        ),
+        onTap: () => openCompound(context, molecule),
       );
 }

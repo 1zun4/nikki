@@ -73,13 +73,7 @@ class _CollapsibleFactsCardState extends State<CollapsibleFactsCard> {
                 t.allFactsOn(name: allFactsOn.localizedName),
             leading: const Icon(Symbols.menu_book_rounded),
             trailing: const Icon(Symbols.chevron_right_rounded),
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => CompoundPage(molecule: allFactsOn),
-                ),
-              );
-            },
+            onTap: () => openCompound(context, allFactsOn),
           ),
       ],
     );

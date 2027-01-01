@@ -292,10 +292,7 @@ void main() {
         (_moonDust, 'Moon dust'),
       ]) {
         await show(tester, CompoundPage(molecule: molecule));
-        expect(
-            find.text("Nikki has no facts on $name. That doesn't mean that "
-                'nothing is known about it.'),
-            findsOneWidget);
+        expect(find.text('Nikki has no facts on $name.'), findsOneWidget);
         expect(find.byType(FactTile), findsNothing);
         expect(key('jumpToWarnings'), findsNothing);
       }
@@ -426,6 +423,47 @@ void main() {
       );
       await tester.tapShown(find.text('All facts on Semaglutide'));
       expect(find.byType(CompoundPage), findsOneWidget);
+    });
+  });
+
+  group('going in circles', () {
+    int openPages(WidgetTester tester) =>
+        tester.widgetList(find.byType(Scaffold, skipOffstage: false)).length;
+
+    testWidgets('opens no page twice', (tester) async {
+      tester.sized(const Size(412, 6000));
+      await tester.runAsync(() async {
+        await diary.schedule(1, _semaglutide);
+        await diary.supply(3, _semaglutide);
+      });
+      await show(tester, const LibraryPage());
+      await tester.tapShown(key('compound_semaglutide'));
+      for (var round = 0; round < 3; round++) {
+        await tester.tapShown(key('librarySchedule_1'));
+        expect(find.byType(SchedulePage), findsOneWidget);
+        await tester.tapShown(find.byType(AboutCompoundTile));
+        expect(find.byType(CompoundPage), findsOneWidget);
+        await tester.tapShown(key('librarySupply_3'));
+        expect(find.byType(EditItemPage), findsOneWidget);
+        await tester.tapShown(find.byType(AboutCompoundTile));
+        expect(find.byType(CompoundPage), findsOneWidget);
+        expect(openPages(tester), lessThanOrEqualTo(4));
+      }
+    });
+
+    testWidgets('keeps what was typed in a form', (tester) async {
+      tester.sized(const Size(412, 6000));
+      await tester.runAsync(() => diary.supply(3, _semaglutide));
+      await show(tester, const LibraryPage());
+      await tester.tapShown(key('compound_semaglutide'));
+      await tester.tapShown(key('librarySupply_3'));
+      await tester.enterText(
+          find.byWidgetPredicate(
+              (it) => it is EditableText && it.controller.text == 'Box 3'),
+          'New name');
+      await tester.tapShown(find.byType(AboutCompoundTile));
+      await tester.tapShown(key('librarySupply_3'));
+      expect(find.text('New name'), findsOneWidget);
     });
   });
 

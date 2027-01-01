@@ -17,6 +17,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/narrow_screen.dart';
+import 'package:mona/ui/extensions/single_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/levels/compound_curve_page/compound_curve_page.dart';
 import 'package:mona/ui/views/levels/compound_curve_page/diary_curves.dart';
@@ -68,6 +69,7 @@ class _CompoundDiaryCardState extends State<CompoundDiaryCard>
           key: const ValueKey('libraryCurve'),
           icon: Symbols.show_chart_rounded,
           title: t.estradiolLevelsTitle,
+          name: ChartPage,
           page: (_) => ChartPage(),
         ),
       for (final curve in curves)
@@ -77,6 +79,7 @@ class _CompoundDiaryCardState extends State<CompoundDiaryCard>
             icon: Symbols.show_chart_rounded,
             title: t.curvesTitle,
             subtitle: titleOf(curve),
+            name: curve.key,
             page: (_) => CompoundCurvePage(curveKey: curve.key),
           ),
     ];
@@ -92,6 +95,7 @@ class _CompoundDiaryCardState extends State<CompoundDiaryCard>
       icon: schedule.administrationRoute.icon,
       title: schedule.name,
       subtitle: '${regimen.localizedSummary}\n${regimen.localizedFrequency}',
+      name: (SchedulePage, schedule.id),
       page: (_) => SchedulePage(scheduleId: schedule.id),
     );
   }
@@ -106,6 +110,7 @@ class _CompoundDiaryCardState extends State<CompoundDiaryCard>
           StockedPowder(:final vial) => vial.localizedPowder,
           StockedBottle() => null,
         },
+        name: (Stocked, part.holder, part.id),
         page: part.page,
       );
 
@@ -114,6 +119,7 @@ class _CompoundDiaryCardState extends State<CompoundDiaryCard>
     required IconData icon,
     required String title,
     String? subtitle,
+    required Object name,
     required WidgetBuilder? page,
   }) =>
       TappableListTile(
@@ -123,9 +129,7 @@ class _CompoundDiaryCardState extends State<CompoundDiaryCard>
         subtitle: subtitle,
         trailing:
             context.isNarrow ? null : const Icon(Symbols.chevron_right_rounded),
-        onTap: page == null
-            ? null
-            : () => Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: page)),
+        onTap:
+            page == null ? null : () => Navigator.of(context).goTo(name, page),
       );
 }

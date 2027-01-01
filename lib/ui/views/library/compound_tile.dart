@@ -29,11 +29,7 @@ class CompoundTile extends StatelessWidget {
         else
           t.noFacts,
       ].join(' • '),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => CompoundPage(molecule: compound.toMolecule()),
-        ),
-      ),
+      onTap: () => openCompound(context, compound.toMolecule()),
     );
   }
 }

@@ -11,12 +11,20 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/single_page.dart';
 import 'package:mona/ui/views/library/compound_diary_card.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:provider/provider.dart';
+
+/// @agent claude-opus-5-6
+Future<void> openCompound(BuildContext context, Molecule molecule) =>
+    Navigator.of(context).bringToTop(
+      (CompoundPage, molecule.normalizedName),
+      (_) => CompoundPage(molecule: molecule),
+    );
 
 /// @agent claude-opus-5-6
 class CompoundPage extends StatefulWidget {
