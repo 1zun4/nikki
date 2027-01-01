@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show ImageByteFormat;
 
@@ -53,6 +54,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../fixtures.dart';
 import '../household.dart';
+import '../services/import/mona_backups.dart';
 import '../services/notification_service_test.dart'
     show FakeFlutterLocalNotificationsPlugin;
 import 'legible_texts.dart';
@@ -607,6 +609,31 @@ void main() {
       expect(find.textContaining('Switch to your own diary'), findsOneWidget);
       expect(
           await tester.runAsync(() => db.query('nikki_measurements')), isEmpty);
+    });
+
+    testWidgets('an import stays with who began it', (tester) async {
+      final alex = await launch(tester);
+      await show(tester, alex);
+      await open(
+        tester,
+        ImportPage(utf8.encode(jsonEncode(monaBackup(27)))),
+      );
+      await tester.ensureVisible(key('importConfirm'));
+      await tester.tap(key('importConfirm'));
+      household.show(yourself);
+      await flush(tester);
+      await flush(tester);
+
+      expect(household.yours.schedules.schedules.map((it) => it.id), [1]);
+      expect(household.yours.intakes.intakes, isEmpty);
+      expect(
+        household.diaryOf(alex)!.schedules.schedules.length,
+        greaterThan(1),
+      );
+      expect(household.diaryOf(alex)!.intakes.intakes, isNotEmpty);
+      expect(inBar('You'), findsOneWidget);
+      await show(tester, alex);
+      expect(find.byType(ImportPage), findsNothing);
     });
 
     testWidgets('the home screen widget is yours', (tester) async {
