@@ -130,6 +130,8 @@ void main() {
         HalfLife(from: 6),
         HalfLife(from: 8.2),
         HalfLife(from: 19.6, to: 28.05, unit: TimeUnit.days),
+        HalfLife(from: 19.6, to: 30),
+        HalfLife(from: 19, to: 28.05),
       ],
     ),
   ]) {

@@ -16,6 +16,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -1432,6 +1433,32 @@ void main() {
       expect(find.text('40\u00A0units'), findsOneWidget);
       expect(fullDoses(tester), '5');
       expect(find.text('Full doses left'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a supply from a schedule keeps its ester', (tester) async {
+    await run(tester, () async {
+      await schedules.add(MedicationSchedule(
+        id: 2,
+        name: 'Oil',
+        dose: mg('50'),
+        scheduling: const DailySchedule(intakeTimes: [_eight]),
+        startDate: Date(year: 2026, month: 6, day: 10),
+        molecule: KnownMolecules.testosterone,
+        ester: Ester.cypionate,
+        administrationRoute: AdministrationRoute.injection,
+        dosingBasis: DosingBasis.mass,
+      ));
+    }, () async {
+      await show(tester, const MixingCalculatorPage());
+      await tapKey(tester, 'calculatorFromSchedule');
+      await tester.tap(key('calculatorSchedule_2'));
+      await flush(tester);
+      await type(tester, 'calculatorAmount', '2000');
+      await type(tester, 'calculatorVolume', '10');
+      await tapKey(tester, 'calculatorSave');
+      await tapKey(tester, 'newVialAdd');
+      expect(supplies.medicationItems.single.ester, Ester.cypionate);
     });
   });
 

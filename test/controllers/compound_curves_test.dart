@@ -293,6 +293,19 @@ void main() {
       expect(sourceOf(progesterone), 'progesterone_injection_half_life');
     });
 
+    test('needs to know that it was a muscle', () {
+      Fact? half(InjectionType? type) => sourcedHalfLife(
+            testosterone,
+            _injection,
+            shipped,
+            injectionType: type,
+            ester: Ester.cypionate,
+          );
+      expect(half(InjectionType.intramuscular), isNotNull);
+      expect(half(InjectionType.subcutaneous), isNull);
+      expect(half(null), isNull);
+    });
+
     test('counts neither under the skin, nor in a vein, nor swallowed', () {
       for (final (molecule, ester) in [
         (testosterone, Ester.cypionate),

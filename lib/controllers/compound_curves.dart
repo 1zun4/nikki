@@ -230,8 +230,8 @@ Fact? sourcedHalfLife(
       _isHalfLifeOf(fact, molecule, ester) &&
       (fact.holdsFor(name) ||
           route == AdministrationRoute.injection &&
-              injectionType == InjectionType.intramuscular &&
-              fact.holdsFor(injectionType?.name)));
+              injectionType != null &&
+              fact.holdsFor(injectionType.name)));
 }
 
 bool _isHalfLifeOf(Fact fact, Molecule molecule, Ester? ester) =>

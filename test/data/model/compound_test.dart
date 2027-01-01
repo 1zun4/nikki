@@ -392,6 +392,39 @@ void main() {
       expect(store.byKey('repair mix'), isNull);
     });
 
+    test('an imported blend comes whole or not at all', () async {
+      final db = await AppDatabase.getInstance().database;
+      final store = CompoundStore(db);
+      await store.load();
+      Future<List<String>> after(List<CompoundPart> parts) async {
+        final batch = db.batch();
+        store.batchSaveBlends(batch, [
+          (
+            molecule: const Molecule(name: 'Repair Mix', massUnit: 'mg'),
+            parts: parts,
+          ),
+        ]);
+        await batch.commit();
+        await store.load();
+        return [
+          for (final part in store.byKey('repair mix')?.parts ?? const [])
+            part.normalizedCompound,
+        ];
+      }
+
+      for (final wrong in [
+        [blendPart('kpv', '1')],
+        [blendPart('kpv', '1'), blendPart('bpc-157', '0')],
+        [blendPart('kpv', '1'), blendPart('hcg', '1', unit: 'IU')],
+        [blendPart('kpv', '1'), blendPart('repair mix', '1')],
+        [blendPart('kpv', '1'), blendPart('klow', '1')],
+      ]) {
+        expect(await after(wrong), isEmpty, reason: wrong.last.compound);
+      }
+      expect(await after([blendPart('kpv', '1'), blendPart('bpc-157', '2')]),
+          ['kpv', 'bpc-157']);
+    });
+
     test('blends of the catalogue bring their parts, the amounts are typed',
         () async {
       final db = await AppDatabase.getInstance().database;
