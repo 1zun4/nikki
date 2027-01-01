@@ -89,8 +89,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "For 13 weeks, people trained at home 3 times a week and took 6 mg of sirolimus or a placebo once a week. In both groups they then stood up from a chair more often in 30 seconds. With sirolimus they gained 2.13 repetitions less on average, which may be chance.",
-        "de": "Menschen trainierten 13 Wochen lang 3-mal pro Woche zu Hause und nahmen einmal pro Woche 6 mg Sirolimus oder ein Placebo. In beiden Gruppen standen sie danach in 30 Sekunden öfter von einem Stuhl auf. Mit Sirolimus gewannen sie im Schnitt 2,13 Wiederholungen weniger, was Zufall sein kann."
+        "en": "For 13 weeks, people trained at home 3 times a week and took 6 mg of sirolimus or a placebo once a week. In both groups they then stood up from a chair more often in 30 seconds. With sirolimus they gained 2.13 repetitions less on average. In the main analysis this may be chance, in two others hardly.",
+        "de": "Menschen trainierten 13 Wochen lang 3-mal pro Woche zu Hause und nahmen einmal pro Woche 6 mg Sirolimus oder ein Placebo. In beiden Gruppen standen sie danach in 30 Sekunden öfter von einem Stuhl auf. Mit Sirolimus gewannen sie im Schnitt 2,13 Wiederholungen weniger. In der Hauptauswertung kann das Zufall sein, in zwei anderen kaum."
       },
       "sources": [
         {
@@ -101,7 +101,7 @@
           },
           "pmid": "41985884",
           "doi": "10.1002/jcsm.70274",
-          "quote": "40 sedentary adults aged 65-85 years (mean 72.2 years; 47.5% female) were assigned (1:1) to sirolimus (rapamycin) 6 mg or matched placebo once weekly for 13 weeks. Both groups performed a standardised home-based resistance (chair-stands) and endurance (exercycle) programme three times/week. The primary outcome was the change in 30-s chair-stand repetitions at 13 weeks […] Both groups improved chair-stand performance. The primary intention-to-treat analysis showed an adjusted mean difference (sirolimus-placebo) of -2.13 repetitions (95% CI -4.61 to 0.34; p = 0.089).",
+          "quote": "40 sedentary adults aged 65-85 years (mean 72.2 years; 47.5% female) were assigned (1:1) to sirolimus (rapamycin) 6 mg or matched placebo once weekly for 13 weeks. Both groups performed a standardised home-based resistance (chair-stands) and endurance (exercycle) programme three times/week. The primary outcome was the change in 30-s chair-stand repetitions at 13 weeks […] Both groups improved chair-stand performance. The primary intention-to-treat analysis showed an adjusted mean difference (sirolimus-placebo) of -2.13 repetitions (95% CI -4.61 to 0.34; p = 0.089). Sensitivity analyses favoured placebo and reached statistical significance: complete-case analysis (16 sirolimus, 19 placebo) showed a difference of -2.46 repetitions (95% CI -4.87 to -0.06; p = 0.045) and per-protocol analysis (15 sirolimus, 16 placebo) showed -3.44 repetitions",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -133,7 +133,7 @@
       "disagreeing": [
         {
           "text": {
-            "en": "In a later trial over 13 weeks, 99 side effects were reported with 6 mg of sirolimus a week and 63 with placebo. One of them was a pneumonia that sirolimus may have caused.",
+            "en": "In a later trial over 13 weeks, people who took 6 mg of sirolimus a week reported 99 side effects, and with placebo 63. One of them was a pneumonia that sirolimus may have caused.",
             "de": "In einer späteren Studie über 13 Wochen wurden mit 6 mg Sirolimus pro Woche 99 Nebenwirkungen gemeldet und mit Placebo 63. Eine davon war eine Lungenentzündung, die Sirolimus ausgelöst haben könnte."
           },
           "sources": [
