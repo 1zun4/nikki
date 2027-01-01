@@ -28,6 +28,7 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
   CameraController? _controller;
   String? _problem;
   bool _isBusy = false;
+  bool _isVisible = true;
   bool _showsGuide = true;
   double _strength = 0.4;
 
@@ -36,6 +37,20 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _start();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isVisible = Visibility.of(context);
+    if (isVisible == _isVisible) return;
+    _isVisible = isVisible;
+    if (_isBusy) return;
+    if (!isVisible) {
+      _stop();
+    } else if (_controller == null) {
+      _start();
+    }
   }
 
   @override
@@ -52,6 +67,7 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
       await _stop();
     } else if (state == AppLifecycleState.resumed &&
         _controller == null &&
+        _isVisible &&
         await Permission.camera.isGranted) {
       await _start();
     }
@@ -91,8 +107,10 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
       _controller = controller;
       _problem = problem;
     });
-    if (WidgetsBinding.instance.lifecycleState
-        case AppLifecycleState.hidden || AppLifecycleState.paused) {
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (!_isVisible ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
       await _stop();
     }
   }
