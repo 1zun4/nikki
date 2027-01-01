@@ -801,6 +801,62 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "estradiol_enanthate_peak",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After 10 mg of estradiol enanthate in a monthly injection that also held a progestogen, estradiol peaked at 314 pg/mL after 4.2 days in women who had used it for years, and at 283 pg/mL after 6.3 days in women who had not.",
+        "de": "Nach 10 mg Estradiolenantat in einer Monatsspritze, die auch ein Gestagen enthielt, war Estradiol am höchsten mit 314 pg/mL nach 4,2 Tagen bei Frauen, die sie seit Jahren nutzten, und mit 283 pg/mL nach 6,3 Tagen bei Frauen, die sie nicht genutzt hatten."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "7 women who had used it for 6.7 years on average, and 7 who hadn't",
+            "de": "7 Frauen, die sie seit im Schnitt 6,7 Jahren nutzten, und 7 andere"
+          },
+          "pmid": "3396358",
+          "doi": "10.1016/0010-7824(88)90005-4",
+          "quote": "150 mg of dihydroxy-progesterone acetophenide and 10 mg of estradiol enanthate on the serum estrogens profile and ovulation return were investigated in 7 women who had been taking this form of fertility control for an average of 6.7 years and 7 previous nonuser controls. […] serum levels of estradiol increased rapidly to attain a maximum value of 314 in longterm users and 283 pg/ml in controls. The time required to reach maximum estradiol levels was significantly less in longterm users (4.2 days) compared with controls (6.3 days).",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "estradiol_valerate_men",
+      "compounds": [
+        "estradiol"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "About 96 hours after a single injection of 10 mg of estradiol valerate into a muscle, estradiol in the blood of young men had risen 9.97-fold on average (± 7.54). That is the range of women before menopause shortly before ovulation.",
+        "de": "Etwa 96 Stunden nach einer einzelnen Spritze mit 10 mg Estradiolvalerat in einen Muskel war Estradiol im Blut junger Männer im Schnitt auf das 9,97-Fache gestiegen (± 7,54). Das ist der Bereich von Frauen vor der Menopause kurz vor dem Eisprung."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "23 healthy young men",
+            "de": "23 gesunde junge Männer"
+          },
+          "pmid": "7523775",
+          "doi": "10.1097/00005344-199406000-00001",
+          "quote": "in 23 male volunteers; 96 +/- 2 h after a single intramuscular (i.m.) injection of 10 mg estradiol valerate or placebo […] After administration of estradiol, E2 serum levels increased 9.97 +/- 7.54-fold (mean +/- 1 SD, p < 0.001) to within the range of premenopausal preovulatory women.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }

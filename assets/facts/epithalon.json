@@ -1,0 +1,69 @@
+{
+  "title": {
+    "en": "Epithalon",
+    "de": "Epithalon"
+  },
+  "facts": [
+    {
+      "id": "epithalon_fda_committee",
+      "compounds": [
+        "epithalon"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "On 12 May 2026, FDA staff proposed not to put epithalon on the list of substances US pharmacies can make medicines from. They looked at its use in insomnia. On 24 July 2026, the advisory committee voted 7 for the list, 4 against, 1 abstaining. The vote is advice.",
+        "de": "Am 12. Mai 2026 schlugen FDA-Fachleute vor, Epithalon nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Sie prüften es bei Schlaflosigkeit. Am 24. Juli 2026 stimmte der beratende Ausschuss ab: 7 für die Liste, 4 dagegen, 1 Enthaltung. Das ist ein Rat."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193345/download",
+          "quote": "DATE: 5/12/2026 FROM: […] we propose not adding epitalon (free base) or epitalon acetate to the 503A Bulks List.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, summary minutes (2026)",
+          "url": "https://www.fda.gov/media/197541/download",
+          "quote": "Summary Minutes of the Pharmacy Compounding Advisory Committee Meeting July 23-24, 2026 […] On July 24, 2026, the Committee discussed the following bulk drug substances being considered for inclusion on the 503A Bulks List […] Epitalon (free base) Insomnia […] VOTE: Should Epitalon (free base) be placed on the list? Vote Result: Yes: 7 No: 4 Abstain: 1 […] VOTE: Should Epitalon acetate be placed on the list? Vote Result: Yes: 7 No: 4 Abstain: 1",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, meeting notice (2026)",
+          "url": "https://www.federalregister.gov/documents/2026/04/16/2026-07361/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request",
+          "quote": "The general function of the Committee is to provide advice and recommendations to FDA on regulatory issues.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "epithalon_melatonin",
+      "compounds": [
+        "epithalon"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "sublingual"
+      ],
+      "text": {
+        "en": "Of 40 women who made little melatonin and mostly worked night shifts, some got epithalon as a spray under the tongue. In 20 days, a breakdown product of melatonin in their urine rose 1.7-fold, with placebo it didn't change. Sleep was not examined. The FDA calls the study short and small.",
+        "de": "Von 40 Frauen, die wenig Melatonin bildeten und meist nachts arbeiteten, bekamen einige Epithalon als Spray unter die Zunge. In 20 Tagen stieg ein Abbauprodukt von Melatonin in ihrem Urin auf das 1,7-Fache, mit Placebo blieb es gleich. Schlaf wurde nicht untersucht. Die FDA nennt die Studie kurz und klein."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193345/download",
+          "quote": "Ivko et al. 2021 is a randomized, placebo-controlled study that evaluated the effect of sublingual (SL) Ala-Glu-Asp-Gly (“AEDG peptide”) on the urinary excretion of the melatonin metabolite 6-SMT […] and the expression of clock genes in blood cells in healthy women ages 40-50 years (n = 75) primarily working night shifts. […] The 40 subjects with low 6-SMT levels were divided in two groups and for 20 days, received either: […] AEDG 3 SL sprays (Epitalon Solution-Spray Nanopep, France) twice a day […] levels did not change with placebo treatment. In Group 2 (AEDG), 6-SMT levels were similar to Group 1 at baseline and increased 1.7-fold after treatment […] additional limitations include short duration and small […] The study did not evaluate sleep outcomes",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

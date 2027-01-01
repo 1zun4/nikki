@@ -594,6 +594,7 @@ abstract final class CompoundCatalogue {
         const ['Elmiron', 'Pentosan', 'Pentosanpolysulfat', 'PPS']),
     _lib('Pinealon', const ['EDR']),
     _lib('PNC-27', const []),
+    _lib('Rapamycin', const ['Sirolimus']),
     _lib('Retatrutide', const ['LY3437943']),
     _lib('Selank', const []),
     _lib('Semaglutide', const ['Ozempic', 'Wegovy', 'Rybelsus', 'Semaglutid']),

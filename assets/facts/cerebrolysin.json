@@ -1,0 +1,77 @@
+{
+  "title": {
+    "en": "Cerebrolysin",
+    "de": "Cerebrolysin"
+  },
+  "facts": [
+    {
+      "id": "cerebrolysin_origin",
+      "compounds": [
+        "cerebrolysin"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Cerebrolysin is not a single peptide but a mixture of small peptides and amino acids made from pig brain.",
+        "de": "Cerebrolysin ist kein einzelnes Peptid, sondern ein Gemisch aus kleinen Peptiden und Aminosäuren, das aus Schweinehirn gewonnen wird."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "32662068",
+          "doi": "10.1002/14651858.CD007026.pub6",
+          "quote": "Cerebrolysin is a mixture of low-molecular-weight peptides and amino acids derived from porcine brain",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "cerebrolysin_stroke",
+      "compounds": [
+        "cerebrolysin"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "A Cochrane review of strokes, with studies up to October 2019, saw hardly any difference in deaths with cerebrolysin (6 studies, 1,517 people) or in all serious events together. Non-fatal ones were more common with it (4 studies, 1,435 people). The maker supported 4 of 7 studies.",
+        "de": "Eine Cochrane-Übersicht zu Schlaganfällen mit Studien bis Oktober 2019 sah mit Cerebrolysin kaum einen Unterschied bei Todesfällen (6 Studien, 1.517 Menschen) und allen ernsten Ereignissen zusammen. Nicht tödliche waren häufiger (4 Studien, 1.435 Menschen). Der Hersteller unterstützte 4 von 7 Studien."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "32662068",
+          "doi": "10.1002/14651858.CD007026.pub6",
+          "quote": "in October 2019. […] Seven RCTs (1601 participants) met the inclusion criteria of the review. […] The manufacturer of Cerebrolysin supported four multicentre studies […] Cerebrolysin probably results in little to no difference in all-cause death: risk ratio (RR) 0.90, 95% confidence interval (CI) 0.61 to 1.32 (6 trials, 1517 participants, moderate-quality evidence). […] Cerebrolysin probably results in little to no difference in the total number of people with SAEs […] an increase in the total number of people with non-fatal SAEs (RR 2.15, 95% CI 1.01 to 4.55, P = 0.047, 4 trials, 1435 participants, moderate-quality evidence).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "cerebrolysin_vascular_dementia",
+      "compounds": [
+        "cerebrolysin"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "In dementia from poor blood flow to the brain, courses of cerebrolysin into a vein improved thinking in 3 studies with 420 people. The Cochrane review calls the evidence weak and the effect possibly too small to matter to patients. The pharmaceutical industry supported at least 3 of its 6 studies.",
+        "de": "Bei Demenz durch schlechte Durchblutung des Gehirns verbesserten Kuren mit Cerebrolysin in die Vene das Denken in 3 Studien mit 420 Menschen. Die Cochrane-Übersicht nennt die Belege schwach und die Wirkung womöglich zu klein, um wichtig zu sein. Mindestens 3 ihrer 6 Studien unterstützte die Pharmaindustrie."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "31710397",
+          "doi": "10.1002/14651858.CD008900.pub3",
+          "quote": "We identified six randomised controlled trials with a total of 597 participants that were eligible for inclusion in the 2013 review. […] Where details of funding were available, all studies were supported by the pharmaceutical industry (three studies). […] Combining the MMSE and ADAS-cog+ data (three studies, 420 people), there was a beneficial effect of Cerebrolysin (SMD 0.36, 95% CI 0.13 to 0.58; very low-quality evidence). […] Courses of intravenous Cerebrolysin improved cognition and general function in people living with vascular dementia, with no suggestion of adverse effects. However, these data are not definitive. […] If there are benefits of Cerebrolysin, the effects may be too small to be clinically meaningful. […] the supporting evidence base is weak.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

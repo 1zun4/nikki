@@ -1,0 +1,147 @@
+{
+  "title": {
+    "en": "DSIP (emideltide)",
+    "de": "DSIP (Emideltid)"
+  },
+  "facts": [
+    {
+      "id": "dsip_fda_committee",
+      "compounds": [
+        "dsip"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "On 11 May 2026, FDA staff proposed not to put DSIP on the list of substances US pharmacies can make medicines from. They looked at its use in opioid withdrawal, chronic insomnia and narcolepsy. On 24 July 2026, the advisory committee voted 6 for the list, 7 against, 1 abstaining. The vote is advice.",
+        "de": "Am 11. Mai 2026 schlugen FDA-Fachleute vor, DSIP nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Geprüft wurden Opioidentzug, chronische Schlaflosigkeit und Narkolepsie. Am 24. Juli 2026 stimmte der beratende Ausschuss ab: 6 für die Liste, 7 dagegen, 1 Enthaltung. Das ist ein Rat."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193344/download",
+          "quote": "DATE: 5/11/2026 FROM: […] we propose not adding emideltide (free base) or emideltide acetate to the 503A Bulks List.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, summary minutes (2026)",
+          "url": "https://www.fda.gov/media/197541/download",
+          "quote": "Summary Minutes of the Pharmacy Compounding Advisory Committee Meeting July 23-24, 2026 […] On July 24, 2026, the Committee discussed the following bulk drug substances being considered for inclusion on the 503A Bulks List: Emideltide (also referred to as delta sleep inducing peptide (DSIP)) […] Emideltide (free base) Opioid withdrawal, chronic insomnia, and narcolepsy […] VOTE: Should Emideltide (free base) be placed on the list? Vote Result: Yes: 6 No: 7 Abstain: 1 […] VOTE: Should Emideltide acetate be placed on the list? Vote Result: Yes: 6 No: 7 Abstain: 1",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, meeting notice (2026)",
+          "url": "https://www.federalregister.gov/documents/2026/04/16/2026-07361/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request",
+          "quote": "The general function of the Committee is to provide advice and recommendations to FDA on regulatory issues.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "dsip_sleep",
+      "compounds": [
+        "dsip"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "The FDA describes two small placebo-controlled studies of DSIP into a vein in chronic insomnia, with 16 and 6 people. Neither measured sleep nor how people rated it differed significantly from placebo.",
+        "de": "Die FDA beschreibt zwei kleine Studien mit Placebo zu DSIP in die Vene bei chronischer Schlaflosigkeit, mit 16 und 6 Menschen. Weder der gemessene Schlaf noch seine Bewertung durch die Menschen unterschied sich signifikant von Placebo."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193344/download",
+          "quote": "This DB, PC study investigated sleep-inducing, sleep-maintaining or sleep modulating effects of emideltide in 16 subjects with chronic insomnia in the sleep laboratory over five consecutive nights […] There was no significant difference in objective sleep measures or subjective sleep quality between emideltide group and placebo group. […] This R, DB, PC, CO study evaluated the effects of IV emideltide in six subjects with severe chronic insomnia over nine nights. […] there were no significant differences compared to baseline measures or placebo phase in this intra-subject study. Subjective ratings of QOS were also not significantly different compared to placebo.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "Studies by one researcher reported better sleep. In one, 14 people with chronic insomnia fell asleep after 27.6 instead of 58.4 minutes, after 7 injections of DSIP. They were compared with their own first night, on which they got a placebo.",
+            "de": "Studien eines Forschenden berichteten von besserem Schlaf. In einer schliefen 14 Menschen mit chronischer Schlaflosigkeit nach 27,6 statt 58,4 Minuten ein, nach 7 Spritzen DSIP. Verglichen wurden sie mit ihrer eigenen ersten Nacht, in der sie ein Placebo bekamen."
+          },
+          "sources": [
+            {
+              "kind": "report",
+              "name": "FDA, staff evaluation (2026)",
+              "url": "https://www.fda.gov/media/193344/download",
+              "quote": "investigated the effects of IV emideltide on sleep and daytime performance in 14 middle-aged subjects with chronic insomnia. Subjects received seven successive emideltide IV injections 30 nmol/kg on nights 3 (treatment 1) through 9 (treatment 7). Placebo (IV glucose) was administered during the first night of adaptation period (also considered baseline) […] Mean SOL of 58.4 minutes at baseline was reduced to 38.9 minutes after first emideltide injection and 27.6 minutes after final injection […] Clinical studies authored by Schneider-Helmert reported improved sleep outcomes following short-term IV emideltide in subjects with chronic insomnia",
+              "checkedBy": "hand",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dsip_withdrawal",
+      "compounds": [
+        "dsip"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Hospital patients in withdrawal got DSIP into a vein, without a comparison group. Doctors and nurses judged that symptoms disappeared or improved markedly in 97% of those on opiates and 87% on alcohol. About 22 and 13% did not meet the requirements for the evaluation.",
+        "de": "Krankenhauspatienten im Entzug bekamen DSIP in die Vene, ohne Vergleichsgruppe. Nach dem Urteil von Ärzten und Pflegekräften verschwanden oder besserten sich die Beschwerden deutlich bei 97 % im Opiat- und 87 % im Alkoholentzug. Etwa 22 und 13 % erfüllten die Voraussetzungen für die Auswertung nicht."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "107 inpatients, 47 with alcohol and 60 with opiate withdrawal",
+            "de": "107 Patienten im Krankenhaus, 47 im Alkohol- und 60 im Opiatentzug"
+          },
+          "pmid": "6548969",
+          "doi": "10.1159/000115715",
+          "quote": "DSIP was administered intravenously to 107 inpatients presenting with symptoms of alcohol (n = 47) or opiate (n = 60) withdrawal. The assessment of effect was based on the clinical evaluation by the physician and the nursing staff. Approximately 13% of the patients from the first and 22% from the second group did not fulfil the requirements for the evaluation of treatment. In, respectively, 97 and 87% of opiate and alcohol addicts, the clinical symptoms and signs disappeared after DSIP administration or improved markedly and rapidly.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193344/download",
+          "quote": "The uncontrolled, open-label study evaluated emideltide in the treatment of withdrawal in individuals who use alcohol (n=47) or opioid (n=60; 40 males and 20 females) […] absence of a comparison group",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "dsip_side_effects",
+      "compounds": [
+        "dsip"
+      ],
+      "aspect": "sideEffects",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "Of 107 people in withdrawal who got DSIP into a vein, 9 had passing side effects such as sweating, headache, nausea and dizziness. 3 had serious ones, 2 of them low blood pressure at the start of the first injection, writes the FDA.",
+        "de": "Von 107 Menschen im Entzug, die DSIP in die Vene bekamen, hatten 9 vorübergehende Nebenwirkungen wie Schwitzen, Kopfschmerzen, Übelkeit und Schwindel. 3 hatten ernste, 2 davon niedrigen Blutdruck zu Beginn der ersten Spritze, schreibt die FDA."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193344/download",
+          "quote": "IV emideltide for the treatment of withdrawal syndrome in alcohol and opiate addicts […] Although no significant AEs were reported in 95 of the 107 subjects with withdrawal syndrome, nine subjects experienced minor transient side effects such as perspiration, headaches, nausea, and vertigo. Three subjects presented with serious adverse effects: two subjects experienced hypotension at the beginning of the first injection",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "title": {
+    "en": "Semax and Selank",
+    "de": "Semax und Selank"
+  },
+  "facts": [
+    {
+      "id": "semax_russia",
+      "compounds": [
+        "semax"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "Semax is a registered medicine in Russia and comes as nasal drops with 0.1% and 1% there, according to an evaluation by the FDA from May 2026.",
+        "de": "Semax ist in Russland als Arzneimittel registriert und dort als Nasentropfen mit 0,1 % und 1 % erhältlich, laut einer Bewertung der FDA vom Mai 2026."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193348/download",
+          "quote": "DATE: 5/11/2026 FROM: […] Semax is a registered drug in Russia and is available as 0.1% and 1% nasal drops.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "semax_fda_committee",
+      "compounds": [
+        "semax"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "On 11 May 2026, FDA staff proposed not to put semax on the list of substances US pharmacies can make medicines from. They looked at its use in reduced blood flow to the brain, migraine and trigeminal neuralgia. On 24 July 2026, the advisory committee voted 8 for the list, 5 against, 1 abstaining. The vote is advice.",
+        "de": "Am 11. Mai 2026 schlugen FDA-Fachleute vor, Semax nicht auf die Liste der Stoffe zu setzen, aus denen US-Apotheken Arzneien herstellen können. Geprüft wurden Hirndurchblutungsstörungen, Migräne und Trigeminusneuralgie. Am 24. Juli 2026 stimmte der beratende Ausschuss ab: 8 für die Liste, 5 dagegen, 1 Enthaltung. Das ist ein Rat."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193348/download",
+          "quote": "DATE: 5/11/2026 FROM: […] we propose not adding semax (free base) or semax acetate to the 503A Bulks List.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, summary minutes (2026)",
+          "url": "https://www.fda.gov/media/197541/download",
+          "quote": "Summary Minutes of the Pharmacy Compounding Advisory Committee Meeting July 23-24, 2026 […] On July 24, 2026, the Committee discussed the following bulk drug substances being considered for inclusion on the 503A Bulks List […] Semax (free base) Cerebral ischemia, migraine, and trigeminal neuralgia […] VOTE: Should Semax (free base) be placed on the list? Vote Result: Yes: 8 No: 5 Abstain: 1 […] VOTE: Should Semax acetate be placed on the list? Vote Result: Yes: 8 No: 5 Abstain: 1",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "report",
+          "name": "FDA, meeting notice (2026)",
+          "url": "https://www.federalregister.gov/documents/2026/04/16/2026-07361/pharmacy-compounding-advisory-committee-notice-of-meeting-establishment-of-a-public-docket-request",
+          "quote": "The general function of the Committee is to provide advice and recommendations to FDA on regulatory issues.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "semax_stroke",
+      "compounds": [
+        "semax"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a study published in Russian, some people got semax after a stroke: 6,000 µg a day in 2 courses of 10 days. Their independence in daily life improved faster than in those without semax.",
+        "de": "In einer auf Russisch erschienenen Studie bekamen einige Menschen nach einem Schlaganfall Semax: 6.000 µg am Tag in 2 Kuren von 10 Tagen. Ihre Selbstständigkeit im Alltag besserte sich schneller als bei denen ohne Semax."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "43 men and 67 women after an ischemic stroke",
+            "de": "43 Männer und 67 Frauen nach einem Hirninfarkt"
+          },
+          "pmid": "29798983",
+          "doi": "10.17116/jnevro20181183261-68",
+          "quote": "One hundred and ten patients after IS (43 men, 67 women, mean age 58.0±9.7, Ме 63 years) were examined. […] Each group was subdivided into semax+ and semax- subgroups. Standard regimen of semax included 2 courses (6000 mcg/day) for 10 days with 20 day interval. […] Administration of semax and high BDNF levels accelerated the improvement and ameliorated the final outcome of Barthel score index.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "semax_pain",
+      "compounds": [
+        "semax"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "The FDA describes a study of a single dose of semax into the nose, without a comparison group: of 12 people with migraine, 4 reported that the headache stopped after 90 to 120 minutes. In 16 people with typical trigeminal neuralgia, the pain didn't change.",
+        "de": "Die FDA beschreibt eine Studie mit einer einzelnen Dosis Semax in die Nase, ohne Vergleichsgruppe: Von 12 Menschen mit Migräne berichteten 4, dass der Kopfschmerz nach 90 bis 120 Minuten aufhörte. Bei 16 mit typischer Trigeminusneuralgie änderte sich der Schmerz nicht."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA, staff evaluation (2026)",
+          "url": "https://www.fda.gov/media/193348/download",
+          "quote": "12 subjects (10 women and 2 men aged 19-56 years) received one dose (0.5 mg/kg) of intranasal semax. […] Four subjects out of twelve (33%) reported cessation of headache pain 90-120 minutes after semax administration […] the small sample size, no blinding, no control group […] The typical trigeminal neuralgia group consisted of 16 subjects […] The authors report that in the subjects with typical trigeminal neuralgia, there were no changes in the characteristics of pain in the MPST nor changes in sensation or pain thresholds and TSEP after administration of semax.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "selank_anxiety",
+      "compounds": [
+        "selank"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a study of anxiety disorders published in Russian, 40 people got selank together with the sedative phenazepam and 30 phenazepam alone. With selank, the effect came earlier, and side effects of phenazepam such as sedation and poor memory were weaker.",
+        "de": "In einer auf Russisch erschienenen Studie zu Angststörungen bekamen 40 Menschen Selank zusammen mit dem Beruhigungsmittel Phenazepam und 30 nur Phenazepam. Mit Selank trat die Wirkung früher ein, und Nebenwirkungen von Phenazepam wie Benommenheit und schlechtes Gedächtnis waren schwächer."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "40 people with selank and 30 without, all with anxiety or related disorders",
+            "de": "40 Menschen mit und 30 ohne Selank, alle mit Angst- oder verwandten Störungen"
+          },
+          "pmid": "26356395",
+          "doi": "10.17116/jnevro20151156133-40",
+          "quote": "Authors explored the anxiolytic effect and tolerability of monotherapy with phenazepam (30 patients) and complex treatment with selank and phenazepam (40 patients) in anxiety-phobic, hypochondriac and somatoform disorders […] The positive effect of phenazepam was achieved earlier in the optimization of treatment with selank on HDRS. The combined treatment decreased the level of undesirable side-effects of phenazepam (attention and memory impairment, asthenia, sedation",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
