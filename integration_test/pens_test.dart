@@ -89,7 +89,9 @@ void main() {
     await $.type('countedAmount', '15');
     await $('0.05\u00A0mg/\u200Bclick').scrollTo();
     await $.tapKey('countedStartSave');
-    await $.waitUntilGone($(find.textContaining('It counts clicks only')));
+    await $.waitUntilGone($(const ValueKey('countedStartSave')));
+    await $('48 clicks').scrollTo();
+    expect($(find.textContaining('It counts clicks only')), findsNothing);
     await $.leavePage();
 
     await $.openDose('Weekly shot');

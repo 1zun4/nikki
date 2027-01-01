@@ -70,14 +70,22 @@ class IntakeSupplyPicker extends StatelessWidget {
               unit: unit,
             ),
       trailing: const Icon(Symbols.chevron_right_rounded),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          fullscreenDialog: true,
-          builder: (_) => history.isCounted
-              ? CountedStartPage(itemId: item.id, wanted: molecule)
-              : EditItemPage(item: item),
-        ),
-      ),
+      onTap: () async {
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            fullscreenDialog: true,
+            builder: (_) => history.isCounted
+                ? CountedStartPage(itemId: item.id, wanted: molecule)
+                : EditItemPage(item: item),
+          ),
+        );
+        if (!context.mounted || medicationItem != null) return;
+        final repaired =
+            context.read<SupplyItemProvider>().getItemById(item.id);
+        if (repaired is MedicationSupplyItem && repaired.molecule == molecule) {
+          onAddMedication(repaired);
+        }
+      },
     );
   }
 
