@@ -5325,9 +5325,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'No facts in Nikki'
   String get noFacts => 'No facts in Nikki';
 
-  /// en: 'Nikki has no facts on {name}. That doesn't mean that nothing is known about it.'
-  String noFactsOn({required Object name}) =>
-      'Nikki has no facts on ${name}. That doesn\'t mean that nothing is known about it.';
+  /// en: 'Nikki has no facts on {name}.'
+  String noFactsOn({required Object name}) => 'Nikki has no facts on ${name}.';
 
   /// en: 'Nikki has no facts on {name} as a combination. Below are the facts on its parts.'
   String onlyFactsOnParts({required Object name}) =>
@@ -8121,7 +8120,7 @@ extension on Translations {
           'topicOtherMedicines' => 'Other medicines',
           'noFacts' => 'No facts in Nikki',
           'noFactsOn' => ({required Object name}) =>
-              'Nikki has no facts on ${name}. That doesn\'t mean that nothing is known about it.',
+              'Nikki has no facts on ${name}.',
           'onlyFactsOnParts' => ({required Object name}) =>
               'Nikki has no facts on ${name} as a combination. Below are the facts on its parts.',
           'aboutCompound' => ({required Object name}) => 'About ${name}',

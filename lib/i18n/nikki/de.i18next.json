@@ -1456,7 +1456,7 @@
   "factCountOfParts_one": "{{count}} Fakt zu den Bestandteilen",
   "factCountOfParts_other": "{{count}} Fakten zu den Bestandteilen",
   "noFacts": "Keine Fakten in Nikki",
-  "noFactsOn": "Nikki hat keine Fakten zu {{name}}. Das heißt nicht, dass nichts darüber bekannt ist.",
+  "noFactsOn": "Nikki hat keine Fakten zu {{name}}.",
   "onlyFactsOnParts": "Nikki hat keine Fakten zu {{name}} als Kombination. Unten stehen die Fakten zu den Bestandteilen.",
   "aboutCompound": "Über {{name}}",
   "jumpToWarnings_one": "{{count}} Warnhinweis",

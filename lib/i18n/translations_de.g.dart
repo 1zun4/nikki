@@ -3677,7 +3677,7 @@ class TranslationsDe extends Translations
   String get noFacts => 'Keine Fakten in Nikki';
   @override
   String noFactsOn({required Object name}) =>
-      'Nikki hat keine Fakten zu ${name}. Das heißt nicht, dass nichts darüber bekannt ist.';
+      'Nikki hat keine Fakten zu ${name}.';
   @override
   String onlyFactsOnParts({required Object name}) =>
       'Nikki hat keine Fakten zu ${name} als Kombination. Unten stehen die Fakten zu den Bestandteilen.';
@@ -6375,7 +6375,7 @@ extension on TranslationsDe {
           'topicOtherMedicines' => 'Andere Medikamente',
           'noFacts' => 'Keine Fakten in Nikki',
           'noFactsOn' => ({required Object name}) =>
-              'Nikki hat keine Fakten zu ${name}. Das heißt nicht, dass nichts darüber bekannt ist.',
+              'Nikki hat keine Fakten zu ${name}.',
           'onlyFactsOnParts' => ({required Object name}) =>
               'Nikki hat keine Fakten zu ${name} als Kombination. Unten stehen die Fakten zu den Bestandteilen.',
           'aboutCompound' => ({required Object name}) => 'Über ${name}',
