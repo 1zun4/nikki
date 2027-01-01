@@ -1030,9 +1030,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String dailyBackupFailedHint({required Object folder}) =>
       'Nikki can\'t save into “${folder}”. Tap to choose a folder again.';
 
-  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Anybody who gets one of these files can read your whole diary.'
+  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once. Anybody who gets these files can read your whole diary.'
   String get dailyBackupHint =>
-      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.';
+      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once.\n\nAnybody who gets these files can read your whole diary.';
 
   /// en: 'Into a folder you choose, when you open Nikki'
   String get dailyBackupOff => 'Into a folder you choose, when you open Nikki';
@@ -2183,11 +2183,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Strength'
   String get vialByStrength => 'Strength';
 
-  /// en: 'Amount in the whole vial'
-  String get vialAmount => 'Amount in the whole vial';
+  /// en: 'Amount in total'
+  String get vialAmount => 'Amount in total';
 
-  /// en: 'Liquid in the whole vial'
-  String get vialVolume => 'Liquid in the whole vial';
+  /// en: 'Liquid in total'
+  String get vialVolume => 'Liquid in total';
 
   /// en: 'Strength'
   String get vialStrength => 'Strength';
@@ -2247,8 +2247,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'No bottle'
   String get bottleNone => 'No bottle';
 
-  /// en: 'Used for vials'
-  String get bottleUsed => 'Used for vials';
+  /// en: 'Used so far'
+  String get bottleUsed => 'Used so far';
 
   /// en: 'Brand'
   String get brand => 'Brand';
@@ -2301,14 +2301,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Remove this liquid'
   String get removeBottle => 'Remove this liquid';
 
-  /// en: 'In the vial afterwards'
-  String get mixedResult => 'In the vial afterwards';
+  /// en: 'In it afterwards'
+  String get mixedResult => 'In it afterwards';
 
   /// en: 'Add liquid'
   String get addLiquid => 'Add liquid';
 
-  /// en: 'The vial gets weaker, the draw bigger.'
-  String get addLiquidHint => 'The vial gets weaker, the draw bigger.';
+  /// en: 'It gets weaker, the draw bigger.'
+  String get addLiquidHint => 'It gets weaker, the draw bigger.';
 
   /// en: 'Change liquid'
   String get changeLiquid => 'Change liquid';
@@ -2328,8 +2328,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'What changes'
   String get strengthChanges => 'What changes';
 
-  /// en: 'Left in the vial'
-  String get amountStays => 'Left in the vial';
+  /// en: 'What is left'
+  String get amountStays => 'What is left';
 
   /// en: 'Check this one yourself'
   String get checkYourself => 'Check this one yourself';
@@ -2348,12 +2348,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Which one is right?'
   String get doseQuestions => 'Which one is right?';
 
-  /// en: '{date}: entered with {typed}, but the vial had {real}.'
+  /// en: '{date}: entered with {typed}, but it was {real}.'
   String doseQuestion(
           {required Object date,
           required Object typed,
           required Object real}) =>
-      '${date}: entered with ${typed}, but the vial had ${real}.';
+      '${date}: entered with ${typed}, but it was ${real}.';
 
   /// en: '{draw} drawn, that was {dose}'
   String keepDrawnAnswer({required Object draw, required Object dose}) =>
@@ -2366,9 +2366,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Which strength did it have?'
   String get doseHasQuestion => 'Which strength did it have?';
 
-  /// en: 'The vial had another strength at that time. Answer it on the vial's page.'
+  /// en: 'The strength was another one at that time. Answer it on the supply's page.'
   String get doseHasQuestionHint =>
-      'The vial had another strength at that time. Answer it on the vial\'s page.';
+      'The strength was another one at that time. Answer it on the supply\'s page.';
 
   /// en: 'Adjust what is left'
   String get adjustVial => 'Adjust what is left';
@@ -2376,8 +2376,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Something was spilled, or you counted'
   String get adjustVialHint => 'Something was spilled, or you counted';
 
-  /// en: 'Left in the vial now'
-  String get leftInVialNow => 'Left in the vial now';
+  /// en: 'Left in it now'
+  String get leftInVialNow => 'Left in it now';
 
   /// en: 'Reason'
   String get adjustmentReason => 'Reason';
@@ -2464,11 +2464,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'In this draw'
   String get inThisDraw => 'In this draw';
 
-  /// en: 'Take the rest from another vial'
-  String get takeRestFrom => 'Take the rest from another vial';
+  /// en: 'Take the rest from another one'
+  String get takeRestFrom => 'Take the rest from another one';
 
-  /// en: 'Only from one vial'
-  String get onlyOneVial => 'Only from one vial';
+  /// en: 'Only from one'
+  String get onlyOneVial => 'Only from one';
 
   /// en: '1. {name}'
   String firstVial({required Object name}) => '1. ${name}';
@@ -2476,14 +2476,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: '2. {name}'
   String secondVial({required Object name}) => '2. ${name}';
 
-  /// en: 'Taken from two vials'
-  String get splitVials => 'Taken from two vials';
+  /// en: 'Taken from two'
+  String get splitVials => 'Taken from two';
 
-  /// en: 'Deleted vial'
-  String get deletedVial => 'Deleted vial';
+  /// en: 'Deleted supply'
+  String get deletedVial => 'Deleted supply';
 
-  /// en: 'Smaller than what came from the other vial'
-  String get splitTooSmall => 'Smaller than what came from the other vial';
+  /// en: 'Smaller than what came from the other one'
+  String get splitTooSmall => 'Smaller than what came from the other one';
 
   /// en: 'What happened to the strength?'
   String get strengthWrongTitle => 'What happened to the strength?';
@@ -2498,13 +2498,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'I added liquid'
   String get strengthLiquidAdded => 'I added liquid';
 
-  /// en: 'The amount stays, the vial gets weaker.'
-  String get strengthLiquidAddedHint =>
-      'The amount stays, the vial gets weaker.';
+  /// en: 'The amount stays, it gets weaker.'
+  String get strengthLiquidAddedHint => 'The amount stays, it gets weaker.';
 
-  /// en: 'Liquid went into this vial. Correct volume and strength in the entries on its page.'
+  /// en: 'Liquid was added to this. Correct volume and strength in the entries on its page.'
   String get strengthInEntries =>
-      'Liquid went into this vial. Correct volume and strength in the entries on its page.';
+      'Liquid was added to this. Correct volume and strength in the entries on its page.';
 
   /// en: 'Mixing calculator'
   String get mixingCalculator => 'Mixing calculator';
@@ -2537,12 +2536,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'The amount is missing'
   String get problemNoDose => 'The amount is missing';
 
-  /// en: 'The vial was empty when the liquid came in'
+  /// en: 'It was empty when the liquid came in'
   String get problemEmptyWhenLiquidCame =>
-      'The vial was empty when the liquid came in';
+      'It was empty when the liquid came in';
 
-  /// en: 'Nothing is left in the vial'
-  String get problemEmpty => 'Nothing is left in the vial';
+  /// en: 'Nothing is left in it'
+  String get problemEmpty => 'Nothing is left in it';
 
   /// en: 'Enter a number above 0'
   String get problemNotPositive => 'Enter a number above 0';
@@ -2551,17 +2550,17 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get problemTakesLiquidAway =>
       'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.';
 
-  /// en: 'This is not after the vial was mixed'
-  String get problemBeforeMixing => 'This is not after the vial was mixed';
+  /// en: 'This is not after the mixing'
+  String get problemBeforeMixing => 'This is not after the mixing';
 
   /// en: 'The bottle does not hold that much'
   String get problemBottleTooEmpty => 'The bottle does not hold that much';
 
-  /// en: 'The vial does not hold that much'
-  String get problemVialTooEmpty => 'The vial does not hold that much';
+  /// en: 'It does not hold that much'
+  String get problemVialTooEmpty => 'It does not hold that much';
 
-  /// en: 'More than the vial ever held'
-  String get problemMoreThanItHeld => 'More than the vial ever held';
+  /// en: 'More than it ever held'
+  String get problemMoreThanItHeld => 'More than it ever held';
 
   /// en: 'Does not fit into this syringe'
   String get problemSyringeTooSmall => 'Does not fit into this syringe';
@@ -2586,8 +2585,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Syringe'
   String get syringeSize => 'Syringe';
 
-  /// en: 'In the vial afterwards'
-  String get volumeAfterwards => 'In the vial afterwards';
+  /// en: 'In it afterwards'
+  String get volumeAfterwards => 'In it afterwards';
 
   /// en: 'Strength afterwards'
   String get strengthAfterwards => 'Strength afterwards';
@@ -2863,8 +2862,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'An empty field switches it off.'
   String get stockLimitsHint => 'An empty field switches it off.';
 
-  /// en: 'Vials'
-  String get limitVials => 'Vials';
+  /// en: 'Vials, pens and the like'
+  String get limitVials => 'Vials, pens and the like';
 
   /// en: 'Mixing liquids'
   String get limitBottles => 'Mixing liquids';
@@ -4017,6 +4016,554 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Both stand on the Intakes page.'
   String get showsNightSkyHint => 'Both stand on the Intakes page.';
 
+  /// en: 'Progress photos'
+  String get progressPhotos => 'Progress photos';
+
+  /// en: 'Add a photo'
+  String get addProgressPhoto => 'Add a photo';
+
+  /// en: 'Change the photo'
+  String get editProgressPhoto => 'Change the photo';
+
+  /// en: 'Delete this photo?'
+  String get deleteProgressPhoto => 'Delete this photo?';
+
+  /// en: 'Delete all photos'
+  String get deleteProgressPhotos => 'Delete all photos';
+
+  /// en: 'You can't undo this. Backups you already made keep what is in them.'
+  String get deleteProgressPhotoHint =>
+      'You can\'t undo this. Backups you already made keep what is in them.';
+
+  /// en: 'No photos yet. They stay in Nikki on this phone and never show up in your gallery.'
+  String get noProgressPhotos =>
+      'No photos yet. They stay in Nikki on this phone and never show up in your gallery.';
+
+  /// en: 'Pose'
+  String get pose => 'Pose';
+
+  /// en: 'Front'
+  String get poseFront => 'Front';
+
+  /// en: 'Side'
+  String get poseSide => 'Side';
+
+  /// en: 'Back'
+  String get poseBack => 'Back';
+
+  /// en: 'Face'
+  String get poseFace => 'Face';
+
+  /// en: 'Another pose'
+  String get poseOther => 'Another pose';
+
+  /// en: 'All poses'
+  String get allPoses => 'All poses';
+
+  /// en: 'Date'
+  String get photoDate => 'Date';
+
+  /// en: 'Choose a photo'
+  String get choosePhoto => 'Choose a photo';
+
+  /// en: 'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.'
+  String get photoStrippedHint =>
+      'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.';
+
+  /// en: 'Nikki can't read this file as a photo.'
+  String get notAPhoto => 'Nikki can\'t read this file as a photo.';
+
+  /// en: 'This photo is not on this phone.'
+  String get photoMissing => 'This photo is not on this phone.';
+
+  /// en: 'Compare'
+  String get comparePhotos => 'Compare';
+
+  /// en: 'You need two photos to compare.'
+  String get compareNeedsTwo => 'You need two photos to compare.';
+
+  /// en: 'Choose another photo'
+  String get changePhoto => 'Choose another photo';
+
+  /// en: 'No weight that day'
+  String get noWeightThatDay => 'No weight that day';
+
+  /// en: '{pose}, {date}'
+  String photoOf({required Object pose, required Object date}) =>
+      '${pose}, ${date}';
+
+  /// en: 'Photo settings'
+  String get photoSettings => 'Photo settings';
+
+  /// en: 'Progress photos in backups'
+  String get photosInBackups => 'Progress photos in backups';
+
+  /// en: 'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.'
+  String get photosInBackupsHint =>
+      'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.';
+
+  /// en: 'Allow screenshots'
+  String get allowPhotoScreenshots => 'Allow screenshots';
+
+  /// en: 'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.'
+  String get allowPhotoScreenshotsHint =>
+      'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.';
+
+  /// en: 'Camera'
+  String get camera => 'Camera';
+
+  /// en: 'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android's settings.'
+  String get cameraDenied =>
+      'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android\'s settings.';
+
+  /// en: 'The camera did not start. You can choose a photo instead.'
+  String get cameraFailed =>
+      'The camera did not start. You can choose a photo instead.';
+
+  /// en: 'Open settings'
+  String get openAppSettings => 'Open settings';
+
+  /// en: 'Switch camera'
+  String get switchCamera => 'Switch camera';
+
+  /// en: 'Show the last photo'
+  String get showGuide => 'Show the last photo';
+
+  /// en: 'Hide the last photo'
+  String get hideGuide => 'Hide the last photo';
+
+  /// en: 'How strong the last photo shows'
+  String get guideStrength => 'How strong the last photo shows';
+
+  /// en: 'Your progress photos are not in this backup. They stay on this phone.'
+  String get restoreKeepsPhotos =>
+      'Your progress photos are not in this backup. They stay on this phone.';
+
+  /// en: 'Where are the photos?'
+  String get besidesQuestion => 'Where are the photos?';
+
+  /// en: 'Without them'
+  String get restoreWithoutFiles => 'Without them';
+
+  /// en: 'LH (luteinizing hormone)'
+  String get labMarkerLh => 'LH (luteinizing hormone)';
+
+  /// en: 'FSH (follicle-stimulating hormone)'
+  String get labMarkerFsh => 'FSH (follicle-stimulating hormone)';
+
+  /// en: 'Prolactin'
+  String get labMarkerProlactin => 'Prolactin';
+
+  /// en: 'Progesterone'
+  String get labMarkerProgesterone => 'Progesterone';
+
+  /// en: 'Estrone (E1)'
+  String get labMarkerEstrone => 'Estrone (E1)';
+
+  /// en: 'SHBG (sex hormone-binding globulin)'
+  String get labMarkerShbg => 'SHBG (sex hormone-binding globulin)';
+
+  /// en: 'Free testosterone'
+  String get labMarkerFreeTestosterone => 'Free testosterone';
+
+  /// en: 'Dihydrotestosterone (DHT)'
+  String get labMarkerDihydrotestosterone => 'Dihydrotestosterone (DHT)';
+
+  /// en: 'DHEA sulfate (DHEA-S)'
+  String get labMarkerDheaSulfate => 'DHEA sulfate (DHEA-S)';
+
+  /// en: 'IGF-I (insulin-like growth factor 1, IGF-1)'
+  String get labMarkerIgf1 => 'IGF-I (insulin-like growth factor 1, IGF-1)';
+
+  /// en: 'Cortisol'
+  String get labMarkerCortisol => 'Cortisol';
+
+  /// en: 'Insulin'
+  String get labMarkerInsulin => 'Insulin';
+
+  /// en: 'TSH (thyroid-stimulating hormone)'
+  String get labMarkerTsh => 'TSH (thyroid-stimulating hormone)';
+
+  /// en: 'Free T3 (fT3)'
+  String get labMarkerFreeT3 => 'Free T3 (fT3)';
+
+  /// en: 'Free T4 (fT4)'
+  String get labMarkerFreeT4 => 'Free T4 (fT4)';
+
+  /// en: 'HbA1c (glycated haemoglobin)'
+  String get labMarkerHba1c => 'HbA1c (glycated haemoglobin)';
+
+  /// en: 'Glucose'
+  String get labMarkerGlucose => 'Glucose';
+
+  /// en: 'Total cholesterol'
+  String get labMarkerTotalCholesterol => 'Total cholesterol';
+
+  /// en: 'LDL cholesterol (LDL)'
+  String get labMarkerLdlCholesterol => 'LDL cholesterol (LDL)';
+
+  /// en: 'HDL cholesterol (HDL)'
+  String get labMarkerHdlCholesterol => 'HDL cholesterol (HDL)';
+
+  /// en: 'Triglycerides'
+  String get labMarkerTriglycerides => 'Triglycerides';
+
+  /// en: 'Lipoprotein(a)'
+  String get labMarkerLipoproteinA => 'Lipoprotein(a)';
+
+  /// en: 'Apolipoprotein B (ApoB)'
+  String get labMarkerApolipoproteinB => 'Apolipoprotein B (ApoB)';
+
+  /// en: 'ALT (alanine aminotransferase, GPT)'
+  String get labMarkerAlt => 'ALT (alanine aminotransferase, GPT)';
+
+  /// en: 'AST (aspartate aminotransferase, GOT)'
+  String get labMarkerAst => 'AST (aspartate aminotransferase, GOT)';
+
+  /// en: 'GGT (gamma-glutamyl transferase, γ-GT)'
+  String get labMarkerGgt => 'GGT (gamma-glutamyl transferase, γ-GT)';
+
+  /// en: 'Alkaline phosphatase (ALP)'
+  String get labMarkerAlkalinePhosphatase => 'Alkaline phosphatase (ALP)';
+
+  /// en: 'Lipase'
+  String get labMarkerLipase => 'Lipase';
+
+  /// en: 'Creatine kinase (CK)'
+  String get labMarkerCreatineKinase => 'Creatine kinase (CK)';
+
+  /// en: 'Bilirubin'
+  String get labMarkerBilirubin => 'Bilirubin';
+
+  /// en: 'Albumin'
+  String get labMarkerAlbumin => 'Albumin';
+
+  /// en: 'Creatinine'
+  String get labMarkerCreatinine => 'Creatinine';
+
+  /// en: 'Cystatin C'
+  String get labMarkerCystatinC => 'Cystatin C';
+
+  /// en: 'eGFR (estimated glomerular filtration rate)'
+  String get labMarkerEgfr => 'eGFR (estimated glomerular filtration rate)';
+
+  /// en: 'Urea'
+  String get labMarkerUrea => 'Urea';
+
+  /// en: 'Uric acid'
+  String get labMarkerUricAcid => 'Uric acid';
+
+  /// en: 'Sodium'
+  String get labMarkerSodium => 'Sodium';
+
+  /// en: 'Potassium'
+  String get labMarkerPotassium => 'Potassium';
+
+  /// en: 'Calcium'
+  String get labMarkerCalcium => 'Calcium';
+
+  /// en: 'Magnesium'
+  String get labMarkerMagnesium => 'Magnesium';
+
+  /// en: 'Phosphate'
+  String get labMarkerPhosphate => 'Phosphate';
+
+  /// en: 'Haemoglobin (Hb)'
+  String get labMarkerHaemoglobin => 'Haemoglobin (Hb)';
+
+  /// en: 'Haematocrit (Hct)'
+  String get labMarkerHaematocrit => 'Haematocrit (Hct)';
+
+  /// en: 'Red blood cells (RBC)'
+  String get labMarkerRedCells => 'Red blood cells (RBC)';
+
+  /// en: 'MCV (mean corpuscular volume)'
+  String get labMarkerMcv => 'MCV (mean corpuscular volume)';
+
+  /// en: 'White blood cells (WBC)'
+  String get labMarkerWhiteCells => 'White blood cells (WBC)';
+
+  /// en: 'Platelets (PLT)'
+  String get labMarkerPlatelets => 'Platelets (PLT)';
+
+  /// en: 'Ferritin'
+  String get labMarkerFerritin => 'Ferritin';
+
+  /// en: 'Iron'
+  String get labMarkerIron => 'Iron';
+
+  /// en: 'Transferrin saturation'
+  String get labMarkerTransferrinSaturation => 'Transferrin saturation';
+
+  /// en: 'Vitamin D (25-OH)'
+  String get labMarkerVitaminD => 'Vitamin D (25-OH)';
+
+  /// en: 'Parathyroid hormone (PTH)'
+  String get labMarkerParathyroidHormone => 'Parathyroid hormone (PTH)';
+
+  /// en: 'Vitamin B12'
+  String get labMarkerVitaminB12 => 'Vitamin B12';
+
+  /// en: 'Holotranscobalamin (Holo-TC)'
+  String get labMarkerHolotranscobalamin => 'Holotranscobalamin (Holo-TC)';
+
+  /// en: 'Folate'
+  String get labMarkerFolate => 'Folate';
+
+  /// en: 'Zinc'
+  String get labMarkerZinc => 'Zinc';
+
+  /// en: 'CRP (C-reactive protein)'
+  String get labMarkerCrp => 'CRP (C-reactive protein)';
+
+  /// en: 'PSA (prostate-specific antigen)'
+  String get labMarkerPsa => 'PSA (prostate-specific antigen)';
+
+  /// en: 'Other lab values'
+  String get labOtherValues => 'Other lab values';
+
+  /// en: 'Add a lab value'
+  String get labAddValue => 'Add a lab value';
+
+  /// en: 'Choose a lab value'
+  String get labChooseMarker => 'Choose a lab value';
+
+  /// en: 'Name'
+  String get labSearch => 'Name';
+
+  /// en: 'Already in your diary'
+  String get labInDiary => 'Already in your diary';
+
+  /// en: 'All'
+  String get labAllMarkers => 'All';
+
+  /// en: 'Estradiol and testosterone have fields of their own in the blood test.'
+  String get labOwnField =>
+      'Estradiol and testosterone have fields of their own in the blood test.';
+
+  /// en: 'Value'
+  String get labValue => 'Value';
+
+  /// en: 'Write the number without a thousands separator, and “{separator}” before the decimals.'
+  String labThousands({required Object separator}) =>
+      'Write the number without a thousands separator, and “${separator}” before the decimals.';
+
+  /// en: 'Only the number, with at most 15 digits. The unit has its own field.'
+  String get labOnlyNumber =>
+      'Only the number, with at most 15 digits. The unit has its own field.';
+
+  /// en: 'Unit'
+  String get labUnit => 'Unit';
+
+  /// en: 'Another unit'
+  String get labOtherUnit => 'Another unit';
+
+  /// en: 'As on the report. Nikki does not convert it.'
+  String get labUnitHint => 'As on the report. Nikki does not convert it.';
+
+  /// en: 'Reference range'
+  String get labReferenceRange => 'Reference range';
+
+  /// en: 'As printed there. Nikki knows no ranges of its own.'
+  String get labReferenceRangeHint =>
+      'As printed there. Nikki knows no ranges of its own.';
+
+  /// en: 'Reference range on this report: {range}'
+  String labReferenceOf({required Object range}) =>
+      'Reference range on this report: ${range}';
+
+  /// en: 'The value itself'
+  String get labExact => 'The value itself';
+
+  /// en: 'Below this number'
+  String get labBelow => 'Below this number';
+
+  /// en: 'Above this number'
+  String get labAbove => 'Above this number';
+
+  /// en: 'Report says “<”: below the number shown'
+  String get labBelowLegend => 'Report says “<”: below the number shown';
+
+  /// en: 'Report says “>”: above the number shown'
+  String get labAboveLegend => 'Report says “>”: above the number shown';
+
+  /// en: 'Done'
+  String get labDone => 'Done';
+
+  /// en: 'Values in different units are not joined. Each unit has its own chart.'
+  String get labUnitsApart =>
+      'Values in different units are not joined. Each unit has its own chart.';
+
+  /// en: 'Without a unit'
+  String get labWithoutUnit => 'Without a unit';
+
+  /// en: 'Report'
+  String get labReport => 'Report';
+
+  /// en: 'Save and add the report'
+  String get labAddReport => 'Save and add the report';
+
+  /// en: 'As a photo or PDF'
+  String get labAddReportHint => 'As a photo or PDF';
+
+  /// en: 'Nasal'
+  String get intranasal => 'Nasal';
+
+  /// en: 'Other'
+  String get otherRoute => 'Other';
+
+  /// en: 'Intravenous'
+  String get intravenous => 'Intravenous';
+
+  /// en: 'that is {count}'
+  String thatIs({required Object count}) => 'that is ${count}';
+
+  /// en: 'To take'
+  String get takeTitle => 'To take';
+
+  /// en: 'Pen'
+  String get pen => 'Pen';
+
+  /// en: 'By volume, set doses or clicks'
+  String get penHint => 'By volume, set doses or clicks';
+
+  /// en: 'New pen'
+  String get newPen => 'New pen';
+
+  /// en: 'How the pen counts'
+  String get penKind => 'How the pen counts';
+
+  /// en: 'By volume'
+  String get penByVolume => 'By volume';
+
+  /// en: 'Set doses'
+  String get penByDoses => 'Set doses';
+
+  /// en: 'Clicks'
+  String get penByClicks => 'Clicks';
+
+  /// en: 'You know the amount and the liquid in the whole pen.'
+  String get penByVolumeHint =>
+      'You know the amount and the liquid in the whole pen.';
+
+  /// en: 'It gives the same dose a fixed number of times.'
+  String get penByDosesHint =>
+      'It gives the same dose a fixed number of times.';
+
+  /// en: 'You dial the dose in clicks.'
+  String get penByClicksHint => 'You dial the dose in clicks.';
+
+  /// en: 'Doses in the full pen'
+  String get penDoses => 'Doses in the full pen';
+
+  /// en: 'Clicks in the full pen'
+  String get penClicks => 'Clicks in the full pen';
+
+  /// en: 'Amount in the pen'
+  String get penAmount => 'Amount in the pen';
+
+  /// en: 'Liquid in the pen'
+  String get penVolume => 'Liquid in the pen';
+
+  /// en: 'Amount per dose'
+  String get amountPerDose => 'Amount per dose';
+
+  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
+  String penAmountOptional({required Object unit}) =>
+      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
+
+  /// en: 'Nasal spray'
+  String get nasalSpray => 'Nasal spray';
+
+  /// en: 'Counts the sprays in the bottle'
+  String get nasalSprayHint => 'Counts the sprays in the bottle';
+
+  /// en: 'New nasal spray'
+  String get newNasalSpray => 'New nasal spray';
+
+  /// en: 'Sprays in the full bottle'
+  String get spraysPerBottle => 'Sprays in the full bottle';
+
+  /// en: 'Amount per spray'
+  String get amountPerSpray => 'Amount per spray';
+
+  /// en: 'Liquid per spray'
+  String get sprayVolume => 'Liquid per spray';
+
+  /// en: 'Only needed if you add liquid later.'
+  String get sprayVolumeHint => 'Only needed if you add liquid later.';
+
+  /// en: 'Capsules or tablets'
+  String get tablets => 'Capsules or tablets';
+
+  /// en: 'By piece, with batch and expiry'
+  String get tabletsHint => 'By piece, with batch and expiry';
+
+  /// en: 'New capsules or tablets'
+  String get newTablets => 'New capsules or tablets';
+
+  /// en: 'Pieces in the full pack'
+  String get piecesPerPack => 'Pieces in the full pack';
+
+  /// en: 'Amount per piece'
+  String get amountPerPiece => 'Amount per piece';
+
+  /// en: 'Full it holds'
+  String get wholeHolds => 'Full it holds';
+
+  /// en: 'Enter in {unit}'
+  String enterInstead({required Object unit}) => 'Enter in ${unit}';
+
+  /// en: 'units'
+  String get enterInsteadUnits => 'units';
+
+  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
+  String penNeedsAmount({required Object unit}) =>
+      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
+
+  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
+
+  /// en: 'Correct the contents at "{start}" on its page.'
+  String contentsInStart({required Object start}) =>
+      'Correct the contents at "${start}" on its page.';
+
+  /// en: 'Each spray then holds less.'
+  String get addSprayLiquidHint => 'Each spray then holds less.';
+
+  /// en: 'Stage, batch and expiry'
+  String get trackDetails => 'Stage, batch and expiry';
+
+  /// en: 'Opens a page with the history of this supply'
+  String get trackDetailsHint => 'Opens a page with the history of this supply';
+
+  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
+  String get problemNoSprayVolume =>
+      'The liquid per spray is missing. Enter it at the start of this bottle.';
+
+  /// en: 'No liquid can be added to this'
+  String get problemTakesNoLiquid => 'No liquid can be added to this';
+
+  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
+  String get problemNotWhole =>
+      'This is not a whole number. Exactly this much is taken off what is left.';
+
+  /// en: 'The two count differently. See each below.'
+  String get problemDifferentMeasures =>
+      'The two count differently. See each below.';
+
+  /// en: 'Counts {unit} only'
+  String countsOnly({required Object unit}) => 'Counts ${unit} only';
+
+  /// en: '{count} taken, that was {dose}'
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} taken, that was ${dose}';
+
+  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
+  String get unitStaysAfterDoses =>
+      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4507,6 +5054,65 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: '${month}, ${count} star',
         other: '${month}, ${count} stars',
       );
+
+  /// en: '(one) {Delete your photo?} (other) {Delete all {count} photos?}'
+  String deleteProgressPhotosQuestion({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Delete your photo?',
+        other: 'Delete all ${count} photos?',
+      );
+
+  /// en: '(one) {A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.} (other) {{count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.}'
+  String besidesHint({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one:
+            'A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+        other:
+            '${count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+      );
+
+  /// en: '(one) {Backup restored. One photo or certificate was not found.} (other) {Backup restored. {count} photos and certificates were not found.}'
+  String filesNotRestored({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Backup restored. One photo or certificate was not found.',
+        other:
+            'Backup restored. ${count} photos and certificates were not found.',
+      );
+
+  /// en: '(one) {{count} more value} (other) {{count} more values}'
+  String labMoreValues({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} more value',
+        other: '${count} more values',
+      );
+
+  /// en: '(one) {dose} (other) {doses}'
+  String unitDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'dose',
+        other: 'doses',
+      );
+
+  /// en: '(one) {click} (other) {clicks}'
+  String unitClicks({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'click',
+        other: 'clicks',
+      );
+
+  /// en: '(one) {spray} (other) {sprays}'
+  String unitSprays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'spray',
+        other: 'sprays',
+      );
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -4872,7 +5478,7 @@ extension on Translations {
           'dailyBackupFailedHint' => ({required Object folder}) =>
               'Nikki can\'t save into “${folder}”. Tap to choose a folder again.',
           'dailyBackupHint' =>
-            'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.',
+            'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once.\n\nAnybody who gets these files can read your whole diary.',
           'dailyBackupOff' => 'Into a folder you choose, when you open Nikki',
           'dailyBackupOn' => ({required Object folder, required Object date}) =>
               'In “${folder}”, last on ${date}',
@@ -5308,8 +5914,8 @@ extension on Translations {
           'vialPowder' => 'Powder',
           'vialByTotal' => 'Total amount',
           'vialByStrength' => 'Strength',
-          'vialAmount' => 'Amount in the whole vial',
-          'vialVolume' => 'Liquid in the whole vial',
+          'vialAmount' => 'Amount in total',
+          'vialVolume' => 'Liquid in total',
           'vialStrength' => 'Strength',
           'vialCount' => 'How many of these',
           'vialReserveSwitch' => 'Keep in reserve',
@@ -5329,7 +5935,7 @@ extension on Translations {
           'bottleVolume' => 'Liquid in the full bottle',
           'bottle' => 'Bottle',
           'bottleNone' => 'No bottle',
-          'bottleUsed' => 'Used for vials',
+          'bottleUsed' => 'Used so far',
           'brand' => 'Brand',
           'lotNumber' => 'Lot number',
           'pharmacy' => 'Pharmacy',
@@ -5347,16 +5953,16 @@ extension on Translations {
           'mixingLiquidAdded' => 'Liquid added',
           'anotherBottle' => 'From another bottle too',
           'removeBottle' => 'Remove this liquid',
-          'mixedResult' => 'In the vial afterwards',
+          'mixedResult' => 'In it afterwards',
           'addLiquid' => 'Add liquid',
-          'addLiquidHint' => 'The vial gets weaker, the draw bigger.',
+          'addLiquidHint' => 'It gets weaker, the draw bigger.',
           'changeLiquid' => 'Change liquid',
           'liquidExplanation' => 'Fill in one. Nikki works out the other two.',
           'liquidAdded' => 'Liquid added',
           'before' => 'Before',
           'after' => 'After',
           'strengthChanges' => 'What changes',
-          'amountStays' => 'Left in the vial',
+          'amountStays' => 'What is left',
           'checkYourself' => 'Check this one yourself',
           'checkYourselfHint' => ({required Object draw}) =>
               'You typed its draw: ${draw}',
@@ -5368,17 +5974,17 @@ extension on Translations {
                   {required Object date,
                   required Object typed,
                   required Object real}) =>
-              '${date}: entered with ${typed}, but the vial had ${real}.',
+              '${date}: entered with ${typed}, but it was ${real}.',
           'keepDrawnAnswer' => ({required Object draw, required Object dose}) =>
               '${draw} drawn, that was ${dose}',
           'keepDoseAnswer' => ({required Object dose, required Object draw}) =>
               '${dose} taken, that was ${draw}',
           'doseHasQuestion' => 'Which strength did it have?',
           'doseHasQuestionHint' =>
-            'The vial had another strength at that time. Answer it on the vial\'s page.',
+            'The strength was another one at that time. Answer it on the supply\'s page.',
           'adjustVial' => 'Adjust what is left',
           'adjustVialHint' => 'Something was spilled, or you counted',
-          'leftInVialNow' => 'Left in the vial now',
+          'leftInVialNow' => 'Left in it now',
           'adjustmentReason' => 'Reason',
           'reasonSpilled' => 'Spilled',
           'reasonCounted' => 'Measured again',
@@ -5410,22 +6016,21 @@ extension on Translations {
           'drawOnSyringe' => ({required Object draw, required Object size}) =>
               '${draw} on a syringe with ${size}',
           'inThisDraw' => 'In this draw',
-          'takeRestFrom' => 'Take the rest from another vial',
-          'onlyOneVial' => 'Only from one vial',
+          'takeRestFrom' => 'Take the rest from another one',
+          'onlyOneVial' => 'Only from one',
           'firstVial' => ({required Object name}) => '1. ${name}',
           'secondVial' => ({required Object name}) => '2. ${name}',
-          'splitVials' => 'Taken from two vials',
-          'deletedVial' => 'Deleted vial',
-          'splitTooSmall' => 'Smaller than what came from the other vial',
+          'splitVials' => 'Taken from two',
+          'deletedVial' => 'Deleted supply',
+          'splitTooSmall' => 'Smaller than what came from the other one',
           'strengthWrongTitle' => 'What happened to the strength?',
           'strengthWrongFromStart' => 'It was wrong from the start',
           'strengthWrongFromStartHint' =>
             'The liquid stays, the amount is worked out anew.',
           'strengthLiquidAdded' => 'I added liquid',
-          'strengthLiquidAddedHint' =>
-            'The amount stays, the vial gets weaker.',
+          'strengthLiquidAddedHint' => 'The amount stays, it gets weaker.',
           'strengthInEntries' =>
-            'Liquid went into this vial. Correct volume and strength in the entries on its page.',
+            'Liquid was added to this. Correct volume and strength in the entries on its page.',
           'mixingCalculator' => 'Mixing calculator',
           'calculatorNewVial' => 'New vial',
           'calculatorInUse' => 'Vial in use',
@@ -5438,15 +6043,15 @@ extension on Translations {
           'problemNoStrength' => 'The strength is missing',
           'problemNoDose' => 'The amount is missing',
           'problemEmptyWhenLiquidCame' =>
-            'The vial was empty when the liquid came in',
-          'problemEmpty' => 'Nothing is left in the vial',
+            'It was empty when the liquid came in',
+          'problemEmpty' => 'Nothing is left in it',
           'problemNotPositive' => 'Enter a number above 0',
           'problemTakesLiquidAway' =>
             'This takes liquid away. If some is missing, adjust what is left. If the strength was wrong from the start, correct it there.',
-          'problemBeforeMixing' => 'This is not after the vial was mixed',
+          'problemBeforeMixing' => 'This is not after the mixing',
           'problemBottleTooEmpty' => 'The bottle does not hold that much',
-          'problemVialTooEmpty' => 'The vial does not hold that much',
-          'problemMoreThanItHeld' => 'More than the vial ever held',
+          'problemVialTooEmpty' => 'It does not hold that much',
+          'problemMoreThanItHeld' => 'More than it ever held',
           'problemSyringeTooSmall' => 'Does not fit into this syringe',
           'problemDifferentUnits' => 'The compounds have different units',
           'problemDosesToAnswer' =>
@@ -5456,7 +6061,7 @@ extension on Translations {
             'The liquid goes back into its bottle. If you used the vial, mark it as discarded instead: then its history stays.',
           'time' => 'Time',
           'syringeSize' => 'Syringe',
-          'volumeAfterwards' => 'In the vial afterwards',
+          'volumeAfterwards' => 'In it afterwards',
           'strengthAfterwards' => 'Strength afterwards',
           'compoundOptional' => 'Compound (optional)',
           'signIn' => 'Sign in',
@@ -5564,7 +6169,7 @@ extension on Translations {
           'stockLimits' => 'Low stock',
           'stockLimitsDescription' => 'From when Nikki points it out',
           'stockLimitsHint' => 'An empty field switches it off.',
-          'limitVials' => 'Vials',
+          'limitVials' => 'Vials, pens and the like',
           'limitBottles' => 'Mixing liquids',
           'limitPieces' => 'Tablets, patches, needles and the like',
           'limitDays' => 'Before it runs out, expires or is to be discarded',
@@ -6043,6 +6648,207 @@ extension on Translations {
           'mostUsedSites' => 'Most used sites',
           'showsNightSky' => 'Night sky and recap',
           'showsNightSkyHint' => 'Both stand on the Intakes page.',
+          'progressPhotos' => 'Progress photos',
+          'addProgressPhoto' => 'Add a photo',
+          'editProgressPhoto' => 'Change the photo',
+          'deleteProgressPhoto' => 'Delete this photo?',
+          'deleteProgressPhotos' => 'Delete all photos',
+          'deleteProgressPhotoHint' =>
+            'You can\'t undo this. Backups you already made keep what is in them.',
+          'noProgressPhotos' =>
+            'No photos yet. They stay in Nikki on this phone and never show up in your gallery.',
+          'pose' => 'Pose',
+          'poseFront' => 'Front',
+          'poseSide' => 'Side',
+          'poseBack' => 'Back',
+          'poseFace' => 'Face',
+          'poseOther' => 'Another pose',
+          'allPoses' => 'All poses',
+          'photoDate' => 'Date',
+          'choosePhoto' => 'Choose a photo',
+          'photoStrippedHint' =>
+            'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.',
+          'notAPhoto' => 'Nikki can\'t read this file as a photo.',
+          'photoMissing' => 'This photo is not on this phone.',
+          'comparePhotos' => 'Compare',
+          'compareNeedsTwo' => 'You need two photos to compare.',
+          'changePhoto' => 'Choose another photo',
+          'noWeightThatDay' => 'No weight that day',
+          'photoOf' => ({required Object pose, required Object date}) =>
+              '${pose}, ${date}',
+          'photoSettings' => 'Photo settings',
+          'photosInBackups' => 'Progress photos in backups',
+          'photosInBackupsHint' =>
+            'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.',
+          'allowPhotoScreenshots' => 'Allow screenshots',
+          'allowPhotoScreenshotsHint' =>
+            'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.',
+          'camera' => 'Camera',
+          'cameraDenied' =>
+            'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android\'s settings.',
+          'cameraFailed' =>
+            'The camera did not start. You can choose a photo instead.',
+          'openAppSettings' => 'Open settings',
+          'switchCamera' => 'Switch camera',
+          'showGuide' => 'Show the last photo',
+          'hideGuide' => 'Hide the last photo',
+          'guideStrength' => 'How strong the last photo shows',
+          'restoreKeepsPhotos' =>
+            'Your progress photos are not in this backup. They stay on this phone.',
+          'besidesQuestion' => 'Where are the photos?',
+          'restoreWithoutFiles' => 'Without them',
+          'labMarkerLh' => 'LH (luteinizing hormone)',
+          'labMarkerFsh' => 'FSH (follicle-stimulating hormone)',
+          'labMarkerProlactin' => 'Prolactin',
+          'labMarkerProgesterone' => 'Progesterone',
+          'labMarkerEstrone' => 'Estrone (E1)',
+          'labMarkerShbg' => 'SHBG (sex hormone-binding globulin)',
+          'labMarkerFreeTestosterone' => 'Free testosterone',
+          'labMarkerDihydrotestosterone' => 'Dihydrotestosterone (DHT)',
+          'labMarkerDheaSulfate' => 'DHEA sulfate (DHEA-S)',
+          'labMarkerIgf1' => 'IGF-I (insulin-like growth factor 1, IGF-1)',
+          'labMarkerCortisol' => 'Cortisol',
+          'labMarkerInsulin' => 'Insulin',
+          'labMarkerTsh' => 'TSH (thyroid-stimulating hormone)',
+          'labMarkerFreeT3' => 'Free T3 (fT3)',
+          'labMarkerFreeT4' => 'Free T4 (fT4)',
+          'labMarkerHba1c' => 'HbA1c (glycated haemoglobin)',
+          'labMarkerGlucose' => 'Glucose',
+          'labMarkerTotalCholesterol' => 'Total cholesterol',
+          'labMarkerLdlCholesterol' => 'LDL cholesterol (LDL)',
+          'labMarkerHdlCholesterol' => 'HDL cholesterol (HDL)',
+          'labMarkerTriglycerides' => 'Triglycerides',
+          'labMarkerLipoproteinA' => 'Lipoprotein(a)',
+          'labMarkerApolipoproteinB' => 'Apolipoprotein B (ApoB)',
+          'labMarkerAlt' => 'ALT (alanine aminotransferase, GPT)',
+          'labMarkerAst' => 'AST (aspartate aminotransferase, GOT)',
+          'labMarkerGgt' => 'GGT (gamma-glutamyl transferase, γ-GT)',
+          'labMarkerAlkalinePhosphatase' => 'Alkaline phosphatase (ALP)',
+          'labMarkerLipase' => 'Lipase',
+          'labMarkerCreatineKinase' => 'Creatine kinase (CK)',
+          'labMarkerBilirubin' => 'Bilirubin',
+          'labMarkerAlbumin' => 'Albumin',
+          'labMarkerCreatinine' => 'Creatinine',
+          'labMarkerCystatinC' => 'Cystatin C',
+          'labMarkerEgfr' => 'eGFR (estimated glomerular filtration rate)',
+          'labMarkerUrea' => 'Urea',
+          'labMarkerUricAcid' => 'Uric acid',
+          'labMarkerSodium' => 'Sodium',
+          'labMarkerPotassium' => 'Potassium',
+          'labMarkerCalcium' => 'Calcium',
+          'labMarkerMagnesium' => 'Magnesium',
+          'labMarkerPhosphate' => 'Phosphate',
+          'labMarkerHaemoglobin' => 'Haemoglobin (Hb)',
+          'labMarkerHaematocrit' => 'Haematocrit (Hct)',
+          'labMarkerRedCells' => 'Red blood cells (RBC)',
+          'labMarkerMcv' => 'MCV (mean corpuscular volume)',
+          'labMarkerWhiteCells' => 'White blood cells (WBC)',
+          'labMarkerPlatelets' => 'Platelets (PLT)',
+          'labMarkerFerritin' => 'Ferritin',
+          'labMarkerIron' => 'Iron',
+          'labMarkerTransferrinSaturation' => 'Transferrin saturation',
+          'labMarkerVitaminD' => 'Vitamin D (25-OH)',
+          'labMarkerParathyroidHormone' => 'Parathyroid hormone (PTH)',
+          'labMarkerVitaminB12' => 'Vitamin B12',
+          'labMarkerHolotranscobalamin' => 'Holotranscobalamin (Holo-TC)',
+          'labMarkerFolate' => 'Folate',
+          'labMarkerZinc' => 'Zinc',
+          'labMarkerCrp' => 'CRP (C-reactive protein)',
+          'labMarkerPsa' => 'PSA (prostate-specific antigen)',
+          'labOtherValues' => 'Other lab values',
+          'labAddValue' => 'Add a lab value',
+          'labChooseMarker' => 'Choose a lab value',
+          'labSearch' => 'Name',
+          'labInDiary' => 'Already in your diary',
+          'labAllMarkers' => 'All',
+          'labOwnField' =>
+            'Estradiol and testosterone have fields of their own in the blood test.',
+          'labValue' => 'Value',
+          'labThousands' => ({required Object separator}) =>
+              'Write the number without a thousands separator, and “${separator}” before the decimals.',
+          'labOnlyNumber' =>
+            'Only the number, with at most 15 digits. The unit has its own field.',
+          'labUnit' => 'Unit',
+          'labOtherUnit' => 'Another unit',
+          'labUnitHint' => 'As on the report. Nikki does not convert it.',
+          'labReferenceRange' => 'Reference range',
+          'labReferenceRangeHint' =>
+            'As printed there. Nikki knows no ranges of its own.',
+          'labReferenceOf' => ({required Object range}) =>
+              'Reference range on this report: ${range}',
+          'labExact' => 'The value itself',
+          'labBelow' => 'Below this number',
+          'labAbove' => 'Above this number',
+          'labBelowLegend' => 'Report says “<”: below the number shown',
+          'labAboveLegend' => 'Report says “>”: above the number shown',
+          'labDone' => 'Done',
+          'labUnitsApart' =>
+            'Values in different units are not joined. Each unit has its own chart.',
+          'labWithoutUnit' => 'Without a unit',
+          'labReport' => 'Report',
+          'labAddReport' => 'Save and add the report',
+          'labAddReportHint' => 'As a photo or PDF',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Other',
+          'intravenous' => 'Intravenous',
+          'thatIs' => ({required Object count}) => 'that is ${count}',
+          'takeTitle' => 'To take',
+          'pen' => 'Pen',
+          'penHint' => 'By volume, set doses or clicks',
+          'newPen' => 'New pen',
+          'penKind' => 'How the pen counts',
+          'penByVolume' => 'By volume',
+          'penByDoses' => 'Set doses',
+          'penByClicks' => 'Clicks',
+          'penByVolumeHint' =>
+            'You know the amount and the liquid in the whole pen.',
+          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
+          'penByClicksHint' => 'You dial the dose in clicks.',
+          'penDoses' => 'Doses in the full pen',
+          'penClicks' => 'Clicks in the full pen',
+          'penAmount' => 'Amount in the pen',
+          'penVolume' => 'Liquid in the pen',
+          'amountPerDose' => 'Amount per dose',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
+          'nasalSpray' => 'Nasal spray',
+          'nasalSprayHint' => 'Counts the sprays in the bottle',
+          'newNasalSpray' => 'New nasal spray',
+          'spraysPerBottle' => 'Sprays in the full bottle',
+          'amountPerSpray' => 'Amount per spray',
+          'sprayVolume' => 'Liquid per spray',
+          'sprayVolumeHint' => 'Only needed if you add liquid later.',
+          'tablets' => 'Capsules or tablets',
+          'tabletsHint' => 'By piece, with batch and expiry',
+          'newTablets' => 'New capsules or tablets',
+          'piecesPerPack' => 'Pieces in the full pack',
+          'amountPerPiece' => 'Amount per piece',
+          'wholeHolds' => 'Full it holds',
+          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
+          'enterInsteadUnits' => 'units',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
+          'contentsInStart' => ({required Object start}) =>
+              'Correct the contents at "${start}" on its page.',
+          'addSprayLiquidHint' => 'Each spray then holds less.',
+          'trackDetails' => 'Stage, batch and expiry',
+          'trackDetailsHint' => 'Opens a page with the history of this supply',
+          'problemNoSprayVolume' =>
+            'The liquid per spray is missing. Enter it at the start of this bottle.',
+          'problemTakesNoLiquid' => 'No liquid can be added to this',
+          'problemNotWhole' =>
+            'This is not a whole number. Exactly this much is taken off what is left.',
+          'problemDifferentMeasures' =>
+            'The two count differently. See each below.',
+          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} taken, that was ${dose}',
+          'unitStaysAfterDoses' =>
+            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6413,6 +7219,51 @@ extension on Translations {
                 count,
                 one: '${month}, ${count} star',
                 other: '${month}, ${count} stars',
+              ),
+          'deleteProgressPhotosQuestion' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Delete your photo?',
+                other: 'Delete all ${count} photos?',
+              ),
+          'besidesHint' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one:
+                    'A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+                other:
+                    '${count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+              ),
+          'filesNotRestored' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Backup restored. One photo or certificate was not found.',
+                other:
+                    'Backup restored. ${count} photos and certificates were not found.',
+              ),
+          'labMoreValues' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} more value',
+                other: '${count} more values',
+              ),
+          'unitDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'dose',
+                other: 'doses',
+              ),
+          'unitClicks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'click',
+                other: 'clicks',
+              ),
+          'unitSprays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'spray',
+                other: 'sprays',
               ),
           _ => null,
         };

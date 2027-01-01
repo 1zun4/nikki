@@ -22,6 +22,8 @@ import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -480,16 +482,31 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
     for (final row in supplyRows)
       SupplyItemMapper.fromMap(Map<String, dynamic>.from(row)),
   ];
-  final options = (isMeasured ? supplies : const <SupplyItem>[])
+  final stages = {
+    for (final row in await db.query(
+      'nikki_vials',
+      where: 'supplyItemId IS NOT NULL',
+    ))
+      row['supplyItemId']: Vial.fromMap(row).stage,
+  };
+  final suitable = (isMeasured ? supplies : const <SupplyItem>[])
       .whereType<MedicationSupplyItem>()
       .where(
         (item) =>
             item.molecule == schedule.molecule &&
             item.administrationRoute == schedule.administrationRoute &&
-            item.ester == schedule.ester,
+            item.ester == schedule.ester &&
+            stages[item.id] != VialStage.discarded,
       )
       .toList()
     ..sort((a, b) => a.getRatio().compareTo(b.getRatio()));
+  final options = [
+    for (final item in suitable)
+      if (stages[item.id] != VialStage.reserve) item,
+  ];
+  if (options.isEmpty && suitable.isNotEmpty) {
+    return _OtherOwnerOutcome.keepForOwner;
+  }
 
   final lastIntake = taken.firstOrNull;
   MedicationSupplyItem? suggested;
@@ -504,6 +521,12 @@ Future<_OtherOwnerOutcome> _logForOtherOwner({
   }
   suggested ??= options.firstOrNull;
   if (suggested != null && !suggested.canUseDose(dose)) {
+    return _OtherOwnerOutcome.keepForOwner;
+  }
+  if (suggested != null &&
+      (suggested.administrationRoute.usesContainers ||
+          stages.containsKey(suggested.id)) &&
+      suggested.contents.draw(dose).doesNotFit.contains(VialProblem.notWhole)) {
     return _OtherOwnerOutcome.keepForOwner;
   }
 

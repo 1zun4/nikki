@@ -279,6 +279,20 @@ class MockPreferencesService extends _i1.Mock
       ) as _i12.NavyFormulaChoice);
 
   @override
+  bool get photosInBackups => (super.noSuchMethod(
+        Invocation.getter(#photosInBackups),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
+  bool get allowsPhotoScreenshots => (super.noSuchMethod(
+        Invocation.getter(#allowsPhotoScreenshots),
+        returnValue: false,
+        returnValueForMissingStub: false,
+      ) as bool);
+
+  @override
   _i4.StockLimits get stockLimits => (super.noSuchMethod(
         Invocation.getter(#stockLimits),
         returnValue: _FakeStockLimits_2(
@@ -719,6 +733,27 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setNavyFormula,
           [choice],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  _i13.Future<void> setPhotosInBackups(bool? isOn) => (super.noSuchMethod(
+        Invocation.method(
+          #setPhotosInBackups,
+          [isOn],
+        ),
+        returnValue: _i13.Future<void>.value(),
+        returnValueForMissingStub: _i13.Future<void>.value(),
+      ) as _i13.Future<void>);
+
+  @override
+  _i13.Future<void> setAllowsPhotoScreenshots(bool? isOn) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #setAllowsPhotoScreenshots,
+          [isOn],
         ),
         returnValue: _i13.Future<void>.value(),
         returnValueForMissingStub: _i13.Future<void>.value(),

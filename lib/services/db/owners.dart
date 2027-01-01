@@ -15,6 +15,7 @@ const _tables = [
   'nikki_symptom_checks',
   'nikki_symptoms',
   'nikki_meals',
+  'nikki_photos',
 ];
 
 const _shared = {

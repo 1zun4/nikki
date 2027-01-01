@@ -74,7 +74,7 @@ class IntakesPage extends StatelessWidget {
                 },
               ),
               SliverToBoxAdapter(
-                child: SizedBox(height: borderPadding),
+                child: SizedBox(height: 88),
               ),
             ],
           ),

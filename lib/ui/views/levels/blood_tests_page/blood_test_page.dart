@@ -11,6 +11,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/helpers/lab_l10n.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
@@ -70,6 +71,7 @@ class BloodTestPage extends StatelessWidget {
       BloodTestProvider bloodTestProvider) {
     final dateText = DateFormat.yMMMd(context.intlLanguageTag)
         .format(bloodtest.localDateTime);
+    final results = bloodTestProvider.labResultsOf(bloodtest);
     return TappableListTile(
       title: dateText,
       trailing: Icon(Symbols.chevron_right_rounded),
@@ -78,6 +80,9 @@ class BloodTestPage extends StatelessWidget {
           '${t.estradiol} : ${e.displayValue} ${e.unit.localizedName}',
         if (bloodtest.testosteroneLevels case final l?)
           '${t.testosterone} : ${l.displayValue} ${l.unit.localizedName}',
+        for (final result in results.take(3))
+          '${result.shortMarker} : ${result.localizedValue}',
+        if (results.length > 3) t.labMoreValues(count: results.length - 3),
       ].join('\n'),
       onTap: () {
         Navigator.of(context).push(MaterialPageRoute<void>(

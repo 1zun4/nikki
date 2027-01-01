@@ -8,9 +8,14 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart' show Locale, TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/measurement.dart';
+import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/schedule_state.dart';
@@ -193,6 +198,85 @@ void main() {
     expect(preferences.placementsList, hasLength(2));
   });
 
+  test('pens, sprays and the new ways to take a dose come back', () async {
+    final store = VialStore(db);
+    for (final (id, pen, strength, route) in [
+      (0, PenKind.clicks, '0.05', AdministrationRoute.injection),
+      (0, PenKind.doses, '2.5', AdministrationRoute.injection),
+      (0, PenKind.volume, '5', AdministrationRoute.injection),
+      (0, null, '0.1', AdministrationRoute.intranasal),
+      (0, null, '1', AdministrationRoute.other),
+    ]) {
+      expect(
+        await store.addVials(Vial(
+          id: id,
+          stage: VialStage.inUse,
+          name: pen?.name ?? route.name,
+          molecule: const Molecule(name: 'tirzepatide', massUnit: 'mg'),
+          administrationRoute: route,
+          amount: Decimal.fromInt(15),
+          startStrength: Rational.parse(strength),
+          pen: pen,
+          sprayVolume: route == AdministrationRoute.intranasal
+              ? Rational.parse('0.1')
+              : null,
+        )),
+        isNull,
+      );
+    }
+    final [supply] = await db.query('supply_items', where: "name = 'clicks'");
+    await db.insert('nikki_intake_supplies', {
+      'id': 83,
+      'intakeId': firstDose,
+      'supplyItemId': supply['id'],
+      'amount': '2.4',
+      'strength': '0.05',
+      'measure': Measure.clicks.name,
+    });
+    await db.update('medication_intakes', {'injectionType': 'intravenous'},
+        where: 'id = ?', whereArgs: [firstDose]);
+    for (final (id, route) in [(81, 'intranasal'), (82, 'other')]) {
+      await db.insert(
+        'medication_schedules',
+        MedicationScheduleMapper.fromMap({
+          ...rowOf(monaBackup(27), 'medication_schedules', pills),
+          'id': id,
+          'administrationRoute': route,
+        }).toMap(),
+      );
+    }
+    final diary = await db.dump();
+    final content = await backup();
+    await writeSomethingElse();
+    await db.delete('nikki_vials');
+    await db.delete('nikki_intake_supplies');
+
+    await restore(content);
+
+    expect(await db.dump(), diary);
+    expect(
+      [
+        for (final row in await db.query('nikki_vials',
+            where: 'supplyItemId != ?', whereArgs: [vial], orderBy: 'id'))
+          (row['pen'], row['sprayVolume']),
+      ],
+      unorderedEquals([
+        ('clicks', null),
+        ('doses', null),
+        ('volume', null),
+        (null, '1/10'),
+        (null, null),
+      ]),
+    );
+    final intake = MedicationIntakeMapper.fromMap((await db.query(
+      'medication_intakes',
+      where: 'id = ?',
+      whereArgs: [firstDose],
+    ))
+        .single);
+    expect(intake.injectionType, InjectionType.intravenous);
+  });
+
   test('restoring shows your own diary', () async {
     final content = await backup();
     await db.insert('nikki_people', {'id': 9, 'name': 'Kim'});
@@ -240,8 +324,14 @@ void main() {
   test('a backup from before the vials gets the strength of its doses',
       () async {
     final content = await backup();
-    (content['metadata']['nikki_schema'] as List)
-        .removeWhere({'vials', 'batches', 'files'}.contains);
+    (content['metadata']['nikki_schema'] as List).removeWhere({
+      'vials',
+      'batches',
+      'files',
+      'lab results',
+      'pens',
+      'photos'
+    }.contains);
     (content['data'] as Map).removeWhere((table, _) => const {
           'nikki_vials',
           'nikki_mixing_liquids',
@@ -249,6 +339,8 @@ void main() {
           'nikki_intake_supplies',
           'nikki_batches',
           'nikki_files',
+          'nikki_lab_results',
+          'nikki_photos',
         }.contains(table));
 
     await restore(content);
@@ -365,10 +457,12 @@ void main() {
 
     test('a backup without the new tables is restored', () async {
       final old = await backup();
-      (old['metadata']['nikki_schema'] as List)
-          .removeWhere({'batches', 'files'}.contains);
+      (old['metadata']['nikki_schema'] as List).removeWhere(
+          {'batches', 'files', 'lab results', 'pens', 'photos'}.contains);
       final data = old['data'] as Map
         ..remove('nikki_files')
+        ..remove('nikki_lab_results')
+        ..remove('nikki_photos')
         ..remove('nikki_batches');
       for (final (table, columns) in [
         ('nikki_vials', ['batchId', 'discardOn']),

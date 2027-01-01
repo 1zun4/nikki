@@ -98,6 +98,8 @@ void main() {
         'nikki_files',
         'nikki_symptom_checks',
         'nikki_symptoms',
+        'nikki_lab_results',
+        'nikki_photos',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -225,6 +227,20 @@ void main() {
         'days': '["2026-01-19T00:00:00.000Z"]',
         'checkId': 8,
         'enteredAt': '2026-01-20T18:30:00.000Z',
+      });
+      await db.insert('nikki_photos', {
+        'id': 12,
+        'pose': 'front',
+        'takenOn': '2026-01-21T00:00:00.000Z',
+        'enteredAt': '2026-01-21T18:30:00.000Z',
+      });
+      await db.insert('nikki_files', {
+        'id': 13,
+        'photoId': 12,
+        'name': '',
+        'type': 'jpg',
+        'addedOn': '2026-01-21T00:00:00.000Z',
+        'hash': 'ab',
       });
       Future<Map<String, Object?>> own() async => (await db.dump())
         ..removeWhere((table, _) => !table.startsWith('nikki_'));
@@ -462,6 +478,7 @@ void main() {
               'supplyItemId': supply.id,
               'amount': '${intake.takenDose}',
               'strength': '${supply.dosePerUnit}',
+              'measure': null,
             },
       ]..sort((a, b) => (a['id']! as int).compareTo(b['id']! as int));
       expect(doses, isNotEmpty);
@@ -501,25 +518,54 @@ void main() {
     });
   });
 
-  test('update_test SQL files fit the tables of 0.4.0', () async {
-    final db = await emptyDatabase();
-    await applyNikkiSteps(db,
-        only: nikkiSteps.keys.takeWhile((step) => step != 'batches').toList());
-    final tables = await db.query('sqlite_master',
-        columns: ['name'], where: "type = 'table'");
+  for (final (release, missing) in [
+    (
+      '0.4.0',
+      {'batches', 'files', 'symptoms', 'lab results', 'pens', 'photos'}
+    ),
+    ('0.5.0', {'batches', 'files', 'lab results', 'pens', 'photos'}),
+  ]) {
+    test('update_test SQL files fit the tables of $release', () async {
+      final db = await emptyDatabase();
+      await applyNikkiSteps(db,
+          only: nikkiSteps.keys.toSet().difference(missing));
+      final tables = await db.query('sqlite_master',
+          columns: ['name'], where: "type = 'table'");
 
-    var read = 0;
-    for (final {'name': table} in tables) {
-      final file = File('scripts/update_test/$table.sql');
-      if (!file.existsSync()) continue;
-      read++;
-      for (final line in file.readAsLinesSync()) {
-        if (line.trim().isNotEmpty) await db.execute(line);
+      var read = 0;
+      for (final {'name': table} in tables) {
+        final file = File('scripts/update_test/$table.sql');
+        if (!file.existsSync()) continue;
+        read++;
+        for (final line in file.readAsLinesSync()) {
+          if (line.trim().isNotEmpty) await db.execute(line);
+        }
       }
-    }
 
-    expect(read, greaterThan(15));
-  });
+      expect(read, greaterThan(15));
+
+      final before = await db.query('blood_tests');
+      expect(before, isNotEmpty);
+      await applyNikkiSteps(db);
+      await db.execute('PRAGMA foreign_keys = ON');
+      expect(await db.query('blood_tests'), before);
+      expect(await db.query('nikki_lab_results'), isEmpty);
+      for (final line in File('scripts/update_test/nikki_lab_results.sql')
+          .readAsLinesSync()) {
+        await db.execute(line);
+      }
+      await db.delete('blood_tests', where: 'id = 880');
+      expect(
+        [
+          for (final row in await db.query('nikki_lab_results'))
+            row['bloodTestId'],
+        ],
+        [881, 881],
+      );
+      expect(
+          await db.query('nikki_files', where: 'bloodTestId = 880'), isEmpty);
+    });
+  }
 
   test('update_test SQL files seed every column and parse cleanly', () async {
     final db = await emptyDatabase();
@@ -540,10 +586,15 @@ void main() {
       'scripts/update_test/nikki_mixing_liquids.sql',
       'scripts/update_test/nikki_vial_liquids.sql',
       'scripts/update_test/nikki_intake_supplies.sql',
+      'scripts/update_test/nikki_vials.pen.sql',
+      'scripts/update_test/nikki_intake_supplies.measure.sql',
       'scripts/update_test/nikki_batches.sql',
+      'scripts/update_test/blood_tests.sql',
+      'scripts/update_test/nikki_lab_results.sql',
       'scripts/update_test/nikki_files.sql',
       'scripts/update_test/nikki_symptom_checks.sql',
       'scripts/update_test/nikki_symptoms.sql',
+      'scripts/update_test/nikki_photos.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);
@@ -565,6 +616,8 @@ void main() {
       'nikki_files',
       'nikki_symptom_checks',
       'nikki_symptoms',
+      'nikki_lab_results',
+      'nikki_photos',
     ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);

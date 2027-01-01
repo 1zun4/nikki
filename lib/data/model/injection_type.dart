@@ -6,8 +6,10 @@ import 'package:dart_mappable/dart_mappable.dart';
 
 part 'injection_type.mapper.dart';
 
+/// @agent claude-opus-5-6
 @MappableEnum()
 enum InjectionType {
   intramuscular,
   subcutaneous,
+  intravenous,
 }

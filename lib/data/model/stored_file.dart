@@ -39,7 +39,9 @@ enum FileHolder {
   supplyItem('supplyItemId'),
   vial('vialId'),
   bottle('bottleId'),
-  batch('batchId');
+  batch('batchId'),
+  bloodTest('bloodTestId'),
+  photo('photoId');
 
   const FileHolder(this.column);
 
@@ -54,6 +56,7 @@ class StoredFile {
   final String name;
   final StoredFileType type;
   final Date addedOn;
+  final String? hash;
 
   const StoredFile({
     required this.id,
@@ -62,6 +65,7 @@ class StoredFile {
     required this.name,
     required this.type,
     required this.addedOn,
+    this.hash,
   });
 
   factory StoredFile.fromMap(Map<String, Object?> map) {
@@ -73,6 +77,7 @@ class StoredFile {
       name: map['name'] as String,
       type: StoredFileType.values.byName(map['type'] as String),
       addedOn: (map['addedOn'] as String).toDate,
+      hash: map['hash'] as String?,
     );
   }
 
@@ -85,5 +90,6 @@ class StoredFile {
         'name': name,
         'type': type.name,
         'addedOn': addedOn.toString(),
+        'hash': hash,
       };
 }

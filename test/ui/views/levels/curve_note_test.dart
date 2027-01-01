@@ -55,6 +55,14 @@ void main() {
       }
       return provider;
     }))!;
+    final bloodTests = (await tester.runAsync(() async {
+      final provider =
+          BloodTestProvider(repository: GenericRepositoryMock<BloodTest>());
+      while (provider.isLoading) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      return provider;
+    }))!;
     final home = pushed
         ? Builder(
             builder: (context) => TextButton(
@@ -69,9 +77,7 @@ void main() {
         ChangeNotifierProvider(create: (_) => FactProvider()),
         ChangeNotifierProvider(
             create: (_) => MedicationIntakeProvider(repository: intakes)),
-        ChangeNotifierProvider(
-            create: (_) => BloodTestProvider(
-                repository: GenericRepositoryMock<BloodTest>())),
+        ChangeNotifierProvider.value(value: bloodTests),
         ChangeNotifierProvider(
             create: (_) => MedicationScheduleProvider(
                 preferences: preferences,

@@ -2,7 +2,6 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
-import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
@@ -51,22 +50,19 @@ class StrengthChange extends StatelessWidget {
       children: [
         _row(
           t.vialStrength,
-          (contents) => contents.strength
-              .localizedBy((value) => _molecule.localizedStrength(value)),
+          (contents) => contents.localizedStrength(_molecule),
         ),
         _row(
-          t.vialVolume,
-          (contents) =>
-              contents.volume.localizedBy((value) => value.localizedVolume),
+          before.isCounted ? t.left : t.vialVolume,
+          (contents) => contents.localizedVolume,
         ),
         _row(
           t.amountStays,
           (contents) => _molecule.localizedMass(contents.amount),
         ),
         for (final (schedule, doses) in schedules)
-          if (schedule.administrationRoute == AdministrationRoute.injection &&
-              manager.suggestMedicationItem(schedule: schedule)?.id ==
-                  before.item.id)
+          if (manager.suggestMedicationItem(schedule: schedule)?.id ==
+              before.item.id)
             for (final due in doses)
               if (due.dose > Decimal.zero)
                 _row(

@@ -30,6 +30,7 @@ bool isSimulated(MedicationIntake intake) {
 
 bool _isEsterInjection(MedicationIntake intake) =>
     intake.administrationRoute == AdministrationRoute.injection &&
+    !intake.isIntravenous &&
     intake.ester != null;
 
 bool _isReleaseRatePatch(MedicationIntake intake) =>

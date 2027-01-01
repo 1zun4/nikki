@@ -15,6 +15,7 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/historical_schemas.dart';
 import 'package:mona/services/db/mona_rows.dart';
 import 'package:mona/services/db/nikki_schema.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:sqflite/sqflite.dart';
 
 const _diaryEntry = 'nikki.json';
@@ -26,7 +27,15 @@ const _knownMetadata = {
   'database_version',
   'nikki_schema',
   'export_date',
+  'files',
 };
+final _besideName = RegExp(r'^nikki_[0-9a-f]+_([0-9a-f]{64})$');
+
+/// @agent claude-opus-5-6
+String besideName(String folderId, String hash) => 'nikki_${folderId}_$hash';
+
+/// @agent claude-opus-5-6
+String? hashInName(String name) => _besideName.firstMatch(name)?.group(1);
 
 /// @agent gemini-4-neon
 Object? _decodeJson(Uint8List bytes) {
@@ -42,6 +51,15 @@ Archive? _unzip(Uint8List bytes) {
   if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4B) return null;
   try {
     return ZipDecoder().decodeBytes(bytes);
+  } catch (_) {
+    throw FormatException(t.backupDamaged(error: 'zip'));
+  }
+}
+
+/// @agent claude-opus-5-6
+Archive _unzipFile(InputFileStream file) {
+  try {
+    return ZipDecoder().decodeStream(file);
   } catch (_) {
     throw FormatException(t.backupDamaged(error: 'zip'));
   }
@@ -116,6 +134,7 @@ class BackupFile {
   final Map<String, Object?> _metadata;
   final Map<String, Object?> _data;
   Archive? _zip;
+  InputFileStream? _source;
 
   final int version;
 
@@ -140,6 +159,30 @@ class BackupFile {
     return json == null ? null : (_fromDecoded(_decodeJson(json))?.._zip = zip);
   }
 
+  static BackupFile? open(File file) {
+    final start = file.openSync();
+    final isZip = start.lengthSync() > 4 &&
+        start.readByteSync() == 0x50 &&
+        start.readByteSync() == 0x4B;
+    start.closeSync();
+    if (!isZip) return parse(file.readAsBytesSync());
+    final source = InputFileStream(file.path);
+    BackupFile? backup;
+    try {
+      final zip = _unzipFile(source);
+      final json = _contentOf(zip, _diaryEntry);
+      return backup = json == null
+          ? null
+          : (_fromDecoded(_decodeJson(json))
+            ?.._zip = zip
+            .._source = source);
+    } finally {
+      if (backup == null) source.closeSync();
+    }
+  }
+
+  void close() => _source?.closeSync();
+
   static Future<BackupFile?> parseAsync(Uint8List bytes) async {
     final zip = _unzip(bytes);
     final json = zip == null ? bytes : _contentOf(zip, _diaryEntry);
@@ -151,6 +194,22 @@ class BackupFile {
   Uint8List? contentOf(StoredFile file) => switch (_zip) {
         final zip? => _contentOf(zip, '$_filesFolder/${file.fileName}'),
         null => null,
+      };
+
+  Map<String, String> get besides => switch (_metadata['files']) {
+        final Map<String, Object?> files => {
+            for (final MapEntry(key: file, value: name) in files.entries)
+              if (name is String && hashInName(name) != null) file: name,
+          },
+        _ => const {},
+      };
+
+  bool hasPhotosOf(int person) => switch (_data['nikki_settings']) {
+        final List<Object?> settings =>
+          PreferencesService.peopleWithPhotosInBackups(
+                  settings.whereType<Map<String, Object?>>())
+              .contains(person),
+        _ => false,
       };
 
   bool get isNikkis => _metadata['app'] == 'nikki';

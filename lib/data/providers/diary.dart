@@ -10,6 +10,7 @@ import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
@@ -31,6 +32,7 @@ extension Diary on BuildContext {
     final meals = read<MealProvider>();
     final intakes = read<MedicationIntakeProvider>();
     final symptoms = readOrNull<SymptomProvider>();
+    final photos = readOrNull<PhotoProvider>();
     notes?.hold();
     try {
       await after?.call();
@@ -43,6 +45,7 @@ extension Diary on BuildContext {
         measurements.fetchMeasurements(),
         if (symptoms != null) symptoms.fetchSymptoms(),
         meals.fetchMeals(),
+        if (photos != null) photos.fetchPhotos(),
       ]);
     } finally {
       await notes?.release();
