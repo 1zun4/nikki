@@ -7,8 +7,8 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
-import 'package:mona/util/regex_patterns.dart';
 
+/// @agent claude-opus-5-6
 class FormLevelField extends StatelessWidget {
   final TextEditingController controller;
   final ValueComparison comparison;
@@ -29,6 +29,20 @@ class FormLevelField extends StatelessWidget {
     this.errorText,
   });
 
+  void _takeComparisonFromValue() {
+    if (RegExp(r'^\s*([<>≤≥])').firstMatch(controller.text) case final sign?) {
+      final number = controller.text.substring(sign.end).trimLeft();
+      controller.value = TextEditingValue(
+        text: number,
+        selection: TextSelection.collapsed(offset: number.length),
+      );
+      onComparisonChanged('<≤'.contains(sign[1]!)
+          ? ValueComparison.below
+          : ValueComparison.above);
+    }
+    onChanged();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -47,9 +61,8 @@ class FormLevelField extends StatelessWidget {
           child: FormTextField(
             controller: controller,
             label: label,
-            onChanged: onChanged,
+            onChanged: _takeComparisonFromValue,
             inputType: const TextInputType.numberWithOptions(decimal: true),
-            regexFormatter: RegexPatterns.floatNumber,
             errorText: errorText,
             suffixText: suffixText,
           ),

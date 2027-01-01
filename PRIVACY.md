@@ -10,8 +10,8 @@ Mi Fit and YAZIO are optional. For Mi Fit, your address, phone number or Xiaomi 
 
 Health Connect is optional too. Nikki reads from it only the values you tick, only on your phone and only while Nikki is open. Values from before the last 30 days are read only if you allow that as well. Nikki writes nothing into Health Connect and sends what it reads to nobody. What it read is part of your diary and of its backups. Disconnecting in Nikki takes the permissions back. Newer Android versions do that only once Nikki was closed.
 
-A backup is a file you save or share yourself. With the daily backup, Nikki saves one in the folder you chose, which can also belong to a cloud app. It holds your photos and certificates too. Whoever has the file can read it.
+A backup is a file you save or share yourself. With the daily backup, Nikki saves one in the folder you chose, which can also belong to a cloud app. It holds your photos, certificates and lab reports too. Whoever has the file can read it.
 
-When backups are switched on in Android's settings, Android encrypts the diary with your screen lock and copies it to your Google account or to a new phone. Nikki doesn't see these copies. Photos and certificates only go along to a new phone, not to your Google account.
+When backups are switched on in Android's settings, Android encrypts the diary with your screen lock and copies it to your Google account or to a new phone. Nikki doesn't see these copies. Photos, certificates and lab reports only go along to a new phone, not to your Google account.
 
 Deleting the app deletes its data, but not your backups.
