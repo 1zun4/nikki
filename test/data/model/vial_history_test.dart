@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
@@ -223,6 +224,13 @@ void main() {
       (value: null, problem: VialProblem.differentUnits),
     );
     expect(blendTotal(const []).problem, VialProblem.noDose);
+    expect(
+      blendTotal([
+        ...parts,
+        CompoundPart(compound: 'open', amount: Decimal.zero),
+      ]),
+      (value: null, problem: VialProblem.noDose),
+    );
   });
 
   group('the calculator', () {
@@ -566,6 +574,30 @@ void main() {
     final read = Vial.fromMap(vial.toMap());
     expect((read.startStrength, read.syringe, read.mixedOn),
         (_f('10/3'), SyringeSize.units30, _day(1)));
+  });
+
+  test('another vial like this was neither mixed nor opened yet', () {
+    final vial = Vial(
+      id: 1,
+      stage: VialStage.inUse,
+      amount: _d('10'),
+      mixedOn: _day(1),
+      openedOn: Date(year: 2027, day: 2),
+      expiresOn: Date(year: 2027, month: 1, day: 20),
+      discardOn: Date(year: 2027, month: 1, day: 28),
+      lot: 'L-1',
+    ).another;
+    expect(vial.amount, _d('10'));
+    expect(
+      [
+        vial.mixedOn,
+        vial.openedOn,
+        vial.expiresOn,
+        vial.discardOn,
+        vial.lot,
+      ],
+      everyElement(isNull),
+    );
   });
 
   test('another blend like this has what was corrected', () {

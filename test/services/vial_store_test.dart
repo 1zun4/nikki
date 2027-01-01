@@ -8,8 +8,10 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
+import 'package:mona/services/db/owners.dart';
 import 'package:mona/services/import/merge.dart';
 import 'package:mona/services/import/source.dart';
+import 'package:mona/services/people_store.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:rational/rational.dart';
@@ -42,6 +44,51 @@ void main() {
 
   Future<String> strengthOf(MedicationIntake intake) async =>
       '${(await diary.store.vialsOfDose(intake.id)).single.strength}';
+
+  test('powders kept for one person stay theirs when they are mixed', () async {
+    final sam = await PeopleStore(diary.db).add('Sam');
+    Future<void> add(String name, {int? keptFor}) async => expect(
+          await diary.store.addVials(
+            Vial(
+              id: 0,
+              name: name,
+              stage: VialStage.powder,
+              amount: _d('10'),
+              molecule: const Molecule(name: 'bpc-157', massUnit: 'mg'),
+              administrationRoute: AdministrationRoute.injection,
+            ),
+            count: 2,
+            keptFor: keptFor,
+          ),
+          isNull,
+        );
+    await add('Theirs', keptFor: sam);
+    await add('Shared');
+
+    final powders = [
+      for (final row
+          in await diary.db.query('nikki_vials', where: 'supplyItemId IS NULL'))
+        Vial.fromMap(row),
+    ];
+    final theirs = [
+      for (final it in powders)
+        if (it.name == 'Theirs') it.id,
+    ];
+    expect(theirs, hasLength(2));
+    expect(await ownersIn(diary.db, 'nikki_vials'),
+        {for (final id in theirs) id: sam});
+
+    for (final powder in powders) {
+      expect(
+        await diary.store.mix(powder, [diary.liquid(powder.id, 1, '2')],
+            mixedOn: DateTime(2027)),
+        isNull,
+      );
+    }
+    expect(await ownersIn(diary.db, 'nikki_vials'), isEmpty);
+    expect(await ownersIn(diary.db, 'supply_items'),
+        {for (final id in theirs) id: sam});
+  });
 
   group('10 mg in 2 mL, 2 mg taken', () {
     late MedicationIntake first;

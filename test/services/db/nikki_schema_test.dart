@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/controllers/draws.dart';
@@ -616,6 +617,7 @@ void main() {
         'injection types',
         'colors',
         'adjustment notes',
+        'half-lives of esters',
       }
     ),
     (
@@ -630,6 +632,7 @@ void main() {
         'injection types',
         'colors',
         'adjustment notes',
+        'half-lives of esters',
       }
     ),
   ]) {
@@ -720,6 +723,77 @@ void main() {
           await db.query('nikki_files', where: 'bloodTestId = 880'), isEmpty);
     });
   }
+
+  test('a diary of 0.7.0 keeps every value', () async {
+    final db = await emptyDatabase();
+    final added = {
+      'injection types',
+      'colors',
+      'adjustment notes',
+      'half-lives of esters',
+    };
+    await applyNikkiSteps(db, only: nikkiSteps.keys.toSet().difference(added));
+    final tables = await diaryTables(db);
+    for (final column in [false, true]) {
+      for (final table in tables) {
+        for (final name in [
+          if (!column)
+            table
+          else
+            for (final it in await db.rawQuery('PRAGMA table_info($table)'))
+              '$table.${it['name']}',
+        ]) {
+          final file = File('scripts/update_test/$name.sql');
+          if (!file.existsSync()) continue;
+          for (final line in file.readAsLinesSync()) {
+            if (line.trim().isNotEmpty) await db.execute(line);
+          }
+        }
+      }
+    }
+    final before = await db.dump();
+    await applyNikkiSteps(db);
+    await applyNikkiSteps(db);
+    final after = await db.dump();
+
+    var compared = 0;
+    for (final MapEntry(key: table, value: rows) in before.entries) {
+      if (table == 'nikki_schema') continue;
+      final kept = {for (final row in after[table]!) row['id']: row};
+      for (final row in rows) {
+        expect(
+          {for (final column in row.keys) column: kept[row['id']]?[column]},
+          row,
+          reason: table,
+        );
+        compared++;
+      }
+    }
+    expect(compared, greaterThan(100));
+    for (final row in after['medication_schedules']!) {
+      final types = [
+        for (final dose in after['medication_intakes']!)
+          if (dose['scheduleId'] == row['id'] &&
+              dose['administrationRoute'] == 'injection' &&
+              dose['injectionType'] != null &&
+              dose['takenDateTime'] != null)
+            dose,
+      ].sortedBy((it) => it['takenDateTime'] as String);
+      final state = after['nikki_schedule_states']!
+          .firstWhereOrNull((it) => it['id'] == row['id']);
+      expect(
+        state?['injectionType'],
+        types.isEmpty || row['administrationRoute'] != 'injection'
+            ? null
+            : types.last['injectionType'],
+      );
+    }
+    expect(
+      [for (final it in after['nikki_schedule_states']!) it['injectionType']],
+      contains(isNotNull),
+    );
+    expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+  });
 
   test('update_test SQL files seed every column and parse cleanly', () async {
     final db = await emptyDatabase();

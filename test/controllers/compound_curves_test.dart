@@ -318,6 +318,21 @@ void main() {
       expect(half(null), isNull);
     });
 
+    test('says which doses lack the kind of injection', () {
+      bool lacks(InjectionType? type, {Ester ester = Ester.cypionate}) =>
+          curvesOf([
+            intake(1, june(8), '50',
+                molecule: testosterone, ester: ester, injectionType: type),
+          ], facts: shipped)
+              .single
+              .lacksInjectionType;
+      expect(lacks(null), isTrue);
+      expect(lacks(null, ester: Ester.enanthate), isFalse);
+      for (final type in InjectionType.values) {
+        expect(lacks(type), isFalse, reason: type.name);
+      }
+    });
+
     test('asks the schedule when a dose does not say how it was injected', () {
       final weekly = schedule(
         const DailySchedule(intakeTimes: [_eight]),
