@@ -36,9 +36,9 @@
         },
         {
           "kind": "review",
-          "pmid": "34572131",
-          "doi": "10.3390/cells10092483",
-          "quote": "Celecoxib, and SS-31/Elamipretide.",
+          "pmid": "39940712",
+          "doi": "10.3390/ijms26030944",
+          "quote": "such as Elamipretide (SS-31, MTP-131, Bendavia), have consequently emerged",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -54,8 +54,8 @@
         "injection"
       ],
       "text": {
-        "en": "In the trial behind the US approval, 12 people with Barth syndrome got elamipretide and a placebo for 12 weeks each. elamipretide was not better for walking distance or fatigue. Muscle strength increased only in the extension after it, in which all got elamipretide.",
-        "de": "In der Studie hinter der US-Zulassung bekamen 12 Menschen mit Barth-Syndrom Elamipretid und ein Placebo, jeweils 12 Wochen lang. Elamipretid war bei Gehstrecke und Erschöpfung nicht besser. Die Muskelkraft nahm erst in der Verlängerung danach zu, in der alle Elamipretid bekamen."
+        "en": "In the trial behind the US approval, 12 people with Barth syndrome got elamipretide and a placebo for 12 weeks each. Elamipretide was not better for walking distance or fatigue. Muscle strength increased only in the extension after it, in which all got elamipretide and nobody a placebo.",
+        "de": "In der Studie hinter der US-Zulassung bekamen 12 Menschen mit Barth-Syndrom Elamipretid und ein Placebo, jeweils 12 Wochen lang. Elamipretid war bei Gehstrecke und Erschöpfung nicht besser. Die Muskelkraft nahm erst in der Verlängerung danach zu, in der alle Elamipretid bekamen und niemand ein Placebo."
       },
       "sources": [
         {
@@ -93,6 +93,28 @@
           "quote": "24 weeks of elamipretide at a dose of 40 mg/d or placebo subcutaneously. […] Participants (N = 218) were randomized (n = 109 elamipretide; n = 109 placebo). […] Subcutaneous elamipretide treatment did not improve outcomes in the 6MWT and PMMSA TFS in patients with PMM. […] This study provides Class I evidence that elamipretide does not improve the 6MWT or fatigue at 24 weeks compared with placebo in patients with primary mitochondrial myopathy. […] D. A. Brown is an employee of Stealth BioTherapeutics",
           "checkedBy": "hand",
           "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In the same trial, people whose disease came from changed DNA in the cell nucleus walked farther with elamipretide. With changed DNA in the mitochondria, there was no difference from placebo.",
+            "de": "In derselben Studie gingen Menschen, deren Krankheit von veränderter DNA im Zellkern kam, mit Elamipretid weiter. Bei veränderter DNA in den Mitochondrien gab es keinen Unterschied zum Placebo."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "people from the same trial, 74% with changed DNA in the mitochondria",
+                "de": "Menschen aus derselben Studie, 74 % mit veränderter DNA in den Mitochondrien"
+              },
+              "pmid": "39574155",
+              "doi": "10.1186/s13023-024-03421-5",
+              "quote": "the prespecified subgroup of subjects with disease-causing nuclear DNA (nDNA) pathogenic variants receiving elamipretide experienced an improvement in the six-minute walk test (6MWT), while the cohort of subjects with mitochondrial DNA (mtDNA) pathogenic variants showed no difference versus placebo. […] Subjects with mtDNA pathogenic variants or single large-scale mtDNA deletions represented 74% of the MMPOWER-3 population",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
         }
       ]
     },
