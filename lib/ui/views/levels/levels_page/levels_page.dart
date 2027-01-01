@@ -12,7 +12,11 @@ import 'package:mona/controllers/compound_curves.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/level_entry.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/meal_provider.dart';
+import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -30,6 +34,7 @@ import 'package:mona/ui/views/levels/level_entry_spots.dart';
 import 'package:mona/ui/views/levels/levels_page/baby_bar_chart_graph.dart';
 import 'package:mona/ui/views/levels/levels_page/baby_main_chart_graph.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_page.dart';
+import 'package:mona/ui/views/levels/overview_page/overview_card.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
@@ -73,13 +78,24 @@ class LevelsPage extends StatelessWidget {
             ),
         ];
 
+        final hasLevels =
+            medicationIntakeProvider.plottableIntakes.isNotEmpty ||
+                levelRows.isNotEmpty ||
+                bloodTestProvider.labEntriesSortedDesc.isNotEmpty ||
+                medicationIntakeProvider.intakes.any(hasCompoundCurve);
+        final measurements = context.watchOrNull<MeasurementProvider>();
+        final hasOverview = hasLevels ||
+            medicationIntakeProvider.takenIntakesSortedDesc.isNotEmpty ||
+            (measurements?.measurements.isNotEmpty ?? false) ||
+            (measurements?.dayTotals.isNotEmpty ?? false) ||
+            (context.watchOrNull<MealProvider>()?.meals.isNotEmpty ?? false) ||
+            (context.watchOrNull<SymptomProvider>()?.symptoms.isNotEmpty ??
+                false);
+
         return MainPageWrapper(
           isLoading:
               medicationIntakeProvider.isLoading || bloodTestProvider.isLoading,
-          isEmpty: medicationIntakeProvider.plottableIntakes.isEmpty &&
-              levelRows.isEmpty &&
-              bloodTestProvider.labEntriesSortedDesc.isEmpty &&
-              !medicationIntakeProvider.intakes.any(hasCompoundCurve),
+          isEmpty: !hasOverview,
           emptyMessage: t.empty_levels,
           child: SingleChildScrollView(
             padding: pagePadding.copyWith(bottom: 88),
@@ -101,6 +117,12 @@ class LevelsPage extends StatelessWidget {
                   ),
                   const CurveLabel(),
                 ],
+                const OverviewCard(),
+                if (!hasLevels)
+                  Padding(
+                    padding: const EdgeInsets.all(contentInset),
+                    child: Text(t.empty_levels, textAlign: TextAlign.center),
+                  ),
                 const CompoundCurvesCard(),
                 if (levelRows.isNotEmpty)
                   M3ESegmentedColumn(

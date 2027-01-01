@@ -776,6 +776,20 @@ void main() {
     expect((await db.dump())['medication_intakes'], isEmpty);
   });
 
+  test('the chosen rows and the shaded compound round-trip through backup',
+      () async {
+    await preferences.setOverviewRows(['weight', 'lab:gone:x', 'doses']);
+    await preferences.setShadedCompound('biotin');
+    final content = await backup();
+    await preferences.setOverviewRows(null);
+    await preferences.setShadedCompound(null);
+
+    await restore(content);
+
+    expect(preferences.overviewRows, ['weight', 'lab:gone:x', 'doses']);
+    expect(preferences.shadedCompound, 'biotin');
+  });
+
   test('measurements and per-person body settings round-trip through backup',
       () async {
     await db.measurementRepository.insert(Measurement(

@@ -55,7 +55,8 @@ Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focu
 - Whatever replaces rows under the providers runs inside `reloadDiary(after: …)`, so no note is taken in while the lists are old.
 - Only `DoseHistory` (`data/model/dose_history.dart`) says what happened to a dose: taken, skipped, missed, open, planned or extra. An unanswered dose is open for seven days and until the next one is due, then missed without a row.
 - `NightSky` (`data/model/night_sky.dart`) is the only place that gives a day its star, from `DoseHistory`. A skipped dose or a day without one leaves the run whole, a missed or unanswered one ends it. A taken dose of a deleted schedule keeps its star.
-- `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
+- `logicalDayStartMinutes`: a dose or a blood test before 04:00 belongs to the day before. Measurements and food use the calendar day.
+- Everything with a date can be a row of the page "Everything on one chart": a `Track` in `overview_page/diary_tracks.dart`. Its time axis counts the days of the wall clock (`dayX`, `wallClockX`), so a clock change shifts nothing. The chosen rows are kept as keys; a key without a track is not shown, but stays (`rowsWith`).
 - Real health data never enters the repository, screenshots or logs. Fixtures are invented.
 
 ## Texts

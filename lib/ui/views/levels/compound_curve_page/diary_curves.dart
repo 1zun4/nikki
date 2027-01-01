@@ -45,9 +45,14 @@ mixin DiaryCurves<T extends StatefulWidget> on State<T> {
   CompoundCurve? curveOf(CurveKey key) =>
       curves.firstWhereOrNull((curve) => curve.key == key);
 
+  String titleOf(CompoundCurve curve) => curves.titleOf(curve);
+}
+
+/// @agent claude-opus-5-6
+extension CurveTitles on List<CompoundCurve> {
   String titleOf(CompoundCurve curve) {
     final name = curve.molecule.localizedName;
-    final same = curves.where((it) => it.key.compound == curve.key.compound);
+    final same = where((it) => it.key.compound == curve.key.compound);
     final details = [
       if (same.any((it) =>
           it.route != curve.route || it.isIntravenous != curve.isIntravenous))

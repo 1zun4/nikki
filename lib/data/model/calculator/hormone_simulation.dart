@@ -45,13 +45,16 @@ double singleIntakeConcentration(
     IntakeParams params, double dose, double elapsed) {
   final IntakeParams(:f, :auc, :k1, :k2, :k3) = params;
 
-  // e^(−k_min × t) = 1e-6 <=> t = ln(1e6) / k_min
-  final inactiveWindow = _inactiveDecay / math.min(k1, math.min(k2, k3));
-  if (elapsed <= 0 || elapsed >= inactiveWindow) return 0.0;
+  if (elapsed <= 0 || elapsed >= _inactiveWindow(params)) return 0.0;
 
   final sum = _batemanSum(k1, k2, k3, elapsed);
   return dose * f * auc * k1 * k2 * k3 * sum;
 }
+
+/// @agent claude-opus-5-6
+// e^(−k_min × t) = 1e-6 <=> t = ln(1e6) / k_min
+double _inactiveWindow(IntakeParams params) =>
+    _inactiveDecay / math.min(params.k1, math.min(params.k2, params.k3));
 
 /// Level in pg/mL, [elapsed] days after applying a patch releasing [rate]
 /// µg/day, removed after [daysWorn] days.
@@ -161,12 +164,30 @@ class HormoneSimulation {
           ],
         };
 
-  double levelAt(Hormone hormone, DateTime t) =>
-      (_intakes[hormone] ?? const []).map((intake) {
-        final elapsed = t.difference(intake.time).inFractionalDays;
-        final daysWorn = intake.daysWorn;
-        return daysWorn == null
-            ? singleIntakeConcentration(intake.params, intake.dose, elapsed)
-            : patchConcentration(intake.params, intake.dose, daysWorn, elapsed);
-      }).fold(0.0, (sum, val) => sum + val);
+  double levelAt(Hormone hormone, DateTime t) => (_intakes[hormone] ?? const [])
+      .map((intake) =>
+          _levelOf(intake, t.difference(intake.time).inFractionalDays))
+      .fold(0.0, (sum, val) => sum + val);
+
+  /// @agent claude-opus-5-6
+  List<double> levelsAt(Hormone hormone, List<DateTime> times) {
+    final levels = List.filled(times.length, 0.0);
+    for (final intake in _intakes[hormone] ?? const <_SimulationIntake>[]) {
+      final activeDays =
+          _inactiveWindow(intake.params) + (intake.daysWorn ?? 0);
+      for (var i = lowerBound(times, intake.time); i < times.length; i++) {
+        final elapsed = times[i].difference(intake.time).inFractionalDays;
+        if (elapsed >= activeDays) break;
+        levels[i] += _levelOf(intake, elapsed);
+      }
+    }
+    return levels;
+  }
+
+  double _levelOf(_SimulationIntake intake, double elapsed) =>
+      switch (intake.daysWorn) {
+        null => singleIntakeConcentration(intake.params, intake.dose, elapsed),
+        final daysWorn =>
+          patchConcentration(intake.params, intake.dose, daysWorn, elapsed),
+      };
 }

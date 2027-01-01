@@ -1569,6 +1569,26 @@ class MockPreferencesService extends _i1.Mock
       ) as _i10.Future<void>);
 
   @override
+  _i10.Future<void> setOverviewRows(List<String>? rows) => (super.noSuchMethod(
+        Invocation.method(
+          #setOverviewRows,
+          [rows],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setShadedCompound(String? compound) => (super.noSuchMethod(
+        Invocation.method(
+          #setShadedCompound,
+          [compound],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
   _i10.Future<void> setAsksForSymptoms(bool? isEnabled) => (super.noSuchMethod(
         Invocation.method(
           #setAsksForSymptoms,

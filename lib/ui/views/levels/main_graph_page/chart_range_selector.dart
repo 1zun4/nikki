@@ -8,8 +8,9 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/i18n/translations.g.dart';
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class ChartRangeSelector extends StatelessWidget {
-  final int index;
+  final int? index;
   final ValueChanged<int> onIndexChanged;
   final List<String>? labels;
 
@@ -57,7 +58,8 @@ enum LevelDuration {
   final Duration days;
 }
 
-extension _DurationLabel on LevelDuration {
+/// @agent claude-opus-5-6
+extension DurationLabel on LevelDuration {
   String get label => switch (this) {
         LevelDuration.week => t.week,
         LevelDuration.twoWeeks => t.twoWeeks,

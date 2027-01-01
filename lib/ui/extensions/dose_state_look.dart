@@ -29,6 +29,14 @@ extension DoseStateLook on DoseState {
             scheme.onSurfaceVariant
           ),
       };
+
+  Color markColor(ColorScheme scheme) => switch (this) {
+        DoseState.taken => scheme.tertiary,
+        DoseState.skipped => scheme.secondary,
+        DoseState.missed => scheme.error,
+        DoseState.open => scheme.primary,
+        DoseState.planned => scheme.outline,
+      };
 }
 
 /// @agent claude-opus-5-6
@@ -58,18 +66,11 @@ class DoseStateMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Icon(
       state.icon,
       size: 16,
       weight: 700,
-      color: switch (state) {
-        DoseState.taken => scheme.tertiary,
-        DoseState.skipped => scheme.secondary,
-        DoseState.missed => scheme.error,
-        DoseState.open => scheme.primary,
-        DoseState.planned => scheme.outline,
-      },
+      color: state.markColor(Theme.of(context).colorScheme),
     );
   }
 }

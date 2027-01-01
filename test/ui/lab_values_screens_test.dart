@@ -490,6 +490,28 @@ void main() {
     });
   });
 
+  testWidgets('a test before four stands at its hour', (tester) async {
+    sized(tester);
+    await run(() async {
+      for (final (index, time) in [
+        DateTime(2026, 6, 1, 22),
+        DateTime(2026, 6, 2, 2),
+        DateTime(2026, 6, 2, 9),
+      ].indexed) {
+        await addTest(tester, index, time,
+            [_result(index + 1, 'crp', '${index + 1}', 'mg/L')]);
+      }
+      await show(tester, const LabMarkerPage('crp'));
+      final x = [
+        for (final spot in chartOf(tester).lineBarsData.single.spots)
+          spot.x * 24,
+      ];
+      expect(x[1] - x[0], closeTo(4, 1e-6));
+      expect(x[2] - x[1], closeTo(7, 1e-6));
+      expect(chartOf(tester).maxX * 24, greaterThan(x[2]));
+    });
+  });
+
   testWidgets('the list finds names and never makes a second one',
       (tester) async {
     sized(tester, const Size(412, 900));
