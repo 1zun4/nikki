@@ -17,6 +17,7 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
@@ -42,6 +43,7 @@ import 'package:mona/ui/views/household/new_person_page.dart';
 import 'package:mona/ui/views/household/people_stack.dart';
 import 'package:mona/ui/views/household/person_bar.dart';
 import 'package:mona/ui/views/household/person_page.dart';
+import 'package:mona/ui/views/main_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/widgets/photos_in_backups_tile.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -694,6 +696,39 @@ void main() {
       expect(find.byType(EditItemPage), findsNothing);
       expect(household.yours.supplies.items, isEmpty);
       expect(household.diaryOf(alex)!.supplies.items.single.id, 11);
+    });
+
+    testWidgets('a dose keeps its name when its person is archived',
+        (tester) async {
+      final alex = await launch(tester);
+      late final int dose;
+      await tester.runAsync(() async {
+        final diary = household.diaryOf(alex)!;
+        dose = (await diary.manager.takeMedication(
+          takenDose: Decimal.one,
+          takenDateTime: DateTime.now().toUtc(),
+          schedule: diary.schedules.schedules.single,
+          medicationItem:
+              diary.supplies.getItemById(11)! as MedicationSupplyItem,
+        ))
+            .id;
+        await household.settled();
+      });
+      String? nameFor(int person) => tester
+          .element(find
+              .byType(MainPage, skipOffstage: false)
+              .at(household.diaries.indexOf(household.diaryOf(person)!)))
+          .nameOfOtherTaking(dose);
+      expect(nameFor(yourself), 'Alex');
+
+      await tester.runAsync(() => household.archive(alex));
+      await flush(tester);
+      expect(nameFor(yourself), 'Alex');
+
+      await tester.runAsync(() => household.restore(alex));
+      await flush(tester);
+      await show(tester, alex);
+      expect(nameFor(alex), isNull);
     });
 
     testWidgets('archive, bring back and delete', (tester) async {

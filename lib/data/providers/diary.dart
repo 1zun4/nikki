@@ -11,7 +11,6 @@ import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
-import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -106,15 +105,11 @@ extension Diary on BuildContext {
   }
 
   String? nameOfOtherTaking(int intakeId) {
-    final person = readOrNull<SupplyItemProvider>()?.repository.person;
-    final household = readOrNull<Household>();
-    for (final diary in household?.diaries ?? const <PersonalDiary>[]) {
-      if (diary.person != person &&
-          diary.intakes.intakes.any((it) => it.id == intakeId)) {
-        return household!.personOf(diary.person)!.localizedName;
-      }
-    }
-    return null;
+    final supplies = readOrNull<SupplyItemProvider>();
+    if (supplies == null) return null;
+    final person = supplies.personTaking(intakeId);
+    if (person == supplies.repository.person) return null;
+    return readOrNull<Household>()?.personOf(person)?.localizedName;
   }
 
   NightSky watchNightSky() {

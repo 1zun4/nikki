@@ -36,6 +36,7 @@ class SupplyItemProvider extends ChangeNotifier {
   List<Stocked> _stock = [];
   List<StoredFile> _files = [];
   Set<int> _missingFiles = {};
+  Map<int, int> _takers = const {};
   FileStore? _fileStore;
   Map<int, VialHistory> _histories = {};
   List<IntakeSupply> _partsOfDeletedVials = [];
@@ -112,6 +113,8 @@ class SupplyItemProvider extends ChangeNotifier {
 
   Stocked? partOf(FileHolder holder, int id) =>
       _stock.firstWhereOrNull((part) => part.holder == holder && part.id == id);
+
+  int personTaking(int intakeId) => _takers[intakeId] ?? yourself;
 
   List<StoredFile> filesOf(FileHolder holder, int id) => [
         for (final file in _files)
@@ -215,6 +218,7 @@ class SupplyItemProvider extends ChangeNotifier {
     final itemOwners = await ownersIn(db, 'supply_items');
     final powderOwners = await ownersIn(db, 'nikki_vials');
     final bottleOwners = await ownersIn(db, 'nikki_mixing_liquids');
+    final takers = await ownersIn(db, 'medication_intakes');
     final partsOfDeletedVials = await store.partsOfDeletedVials();
     final contained = {
       for (final item in items.whereType<MedicationSupplyItem>())
@@ -233,6 +237,7 @@ class SupplyItemProvider extends ChangeNotifier {
     _bottles = bottles;
     _histories = histories;
     _partsOfDeletedVials = partsOfDeletedVials;
+    _takers = takers;
     _batches = batches;
     _stock = [
       for (final item in items) _stocked(item, itemOwners[item.id]),
