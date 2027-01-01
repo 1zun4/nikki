@@ -83,6 +83,58 @@
           "checkedOn": "2027-01-01"
         }
       ]
+    },
+    {
+      "id": "nr_parkinson_year",
+      "compounds": [
+        "nad+"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "With 500 mg of NR twice a day, the symptom score in early Parkinson's got worse in 52 weeks by 2.45 of 236 points, with placebo it got better by 0.27. Serious events happened to 17 of 205 people with NR and 29 of 205 with placebo. Two authors have patents on NR in Parkinson's, licensed to Niagen Bioscience.",
+        "de": "Mit 500 mg NR zweimal am Tag wurde der Wert für die Beschwerden bei frühem Parkinson in 52 Wochen um 2,45 von 236 Punkten schlechter, mit Placebo um 0,27 besser. Ernste Ereignisse hatten 17 von 205 Menschen mit NR und 29 von 205 mit Placebo. Zwei Autoren haben Patente auf NR bei Parkinson, lizenziert an Niagen Bioscience."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "410 people with early Parkinson's in Norway",
+            "de": "410 Menschen mit frühem Parkinson in Norwegen"
+          },
+          "pmid": "42848371",
+          "doi": "10.1001/jama.2026.18828",
+          "quote": "clinical trial conducted at 11 centers in Norway. […] 410 were randomized […] Patients were randomized to receive oral nicotinamide riboside, 500 mg twice daily (n = 206), or matching placebo (n = 204) for 52 weeks. […] range, 0-236, with higher scores indicating more severe disease […] the total MDS-UPDRS score increased by 2.45 (95% CI, 0.80-4.10) points with nicotinamide riboside and decreased by 0.27 (95% CI, -1.95 to 1.40) points with placebo […] Serious adverse events occurred in 17 (8.3%) of 205 participants receiving nicotinamide riboside and 29 (14.1%) of 205 receiving placebo in the safety population. […] Among patients with early Parkinson disease, nicotinamide riboside treatment for 52 weeks did not improve clinical outcomes and was associated with worse clinical outcomes than placebo. […] Dr Dölle reported having a patent for use of nicotinamide riboside as a method for treatment of Parkinson disease (EP4284387A1; patented and licensed) in Europe, licensed to Niagen Bioscience […] Dr Tzoulis reported a patent for use of nicotinamide riboside as a method for treatment of Parkinson disease (EP4284387A1; granted and licensed) in Europe, licensed to Niagen Bioscience",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "nad_vein_review",
+      "compounds": [
+        "nad+"
+      ],
+      "aspect": "studied",
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "A review with studies from January 2010 to October 2025 writes that no suitable trial had tested NAD+ itself, into a vein or a muscle, for ageing or wellness. It calls the benefit of NAD+ and its precursors against ageing inconclusive.",
+        "de": "Eine Übersicht mit Studien von Januar 2010 bis Oktober 2025 schreibt, dass keine passende Studie NAD+ selbst, in die Vene oder in den Muskel, für das Altern oder das Wohlbefinden geprüft hatte. Den Nutzen von NAD+ und seinen Vorstufen gegen das Altern nennt sie nicht schlüssig belegt."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "41655607",
+          "doi": "10.1016/j.arr.2026.103057",
+          "quote": "peer-reviewed human and rodent intervention studies (January 2010-October 2025) evaluating NAD-related compounds administered orally or parenterally. […] No eligible outcomes trials evaluated intravenous or intramuscular NAD⁺ itself for anti-aging or wellness indications. […] clinical effectiveness for anti-aging or wellness outcomes remains inconclusive.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }
