@@ -32,11 +32,11 @@ class SymptomQuestion extends StatelessWidget {
 
   Future<void> _describe(BuildContext context) async {
     final navigator = Navigator.of(context);
+    final check = _answer(context, feltFine: false);
     final added = await navigator.push(
       MaterialPageRoute<bool>(
         fullscreenDialog: true,
-        builder: (_) =>
-            EditSymptomPage(check: _answer(context, feltFine: false)),
+        builder: (_) => EditSymptomPage(check: check),
       ),
     );
     if (added != true || !navigator.mounted) return;
