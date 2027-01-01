@@ -4278,9 +4278,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Shade days'
   String get shadeDays => 'Shade days';
 
-  /// en: 'Shades the days on which a compound ran, without pauses and weeks off.'
+  /// en: 'Shades the days on which a compound ran, without pauses and without days or weeks off.'
   String get shadeDaysHint =>
-      'Shades the days on which a compound ran, without pauses and weeks off.';
+      'Shades the days on which a compound ran, without pauses and without days or weeks off.';
 
   /// en: 'Nothing'
   String get shadeNothing => 'Nothing';
@@ -6407,7 +6407,7 @@ extension on Translations {
           'moveDown' => 'Move down',
           'shadeDays' => 'Shade days',
           'shadeDaysHint' =>
-            'Shades the days on which a compound ran, without pauses and weeks off.',
+            'Shades the days on which a compound ran, without pauses and without days or weeks off.',
           'shadeNothing' => 'Nothing',
           'shadedCompound' => ({required Object compound}) =>
               'Shaded: ${compound}',

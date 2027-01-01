@@ -1086,7 +1086,7 @@
   "moveUp": "Move up",
   "moveDown": "Move down",
   "shadeDays": "Shade days",
-  "shadeDaysHint": "Shades the days on which a compound ran, without pauses and weeks off.",
+  "shadeDaysHint": "Shades the days on which a compound ran, without pauses and without days or weeks off.",
   "shadeNothing": "Nothing",
   "shadedCompound": "Shaded: {{compound}}",
   "compoundRan": "{{compound}} ran",

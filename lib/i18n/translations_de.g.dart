@@ -2956,7 +2956,7 @@ class TranslationsDe extends Translations
   String get shadeDays => 'Tage hinterlegen';
   @override
   String get shadeDaysHint =>
-      'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und freie Wochen.';
+      'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und ohne freie Tage oder Wochen.';
   @override
   String get shadeNothing => 'Nichts';
   @override
@@ -5042,7 +5042,7 @@ extension on TranslationsDe {
           'moveDown' => 'Nach unten',
           'shadeDays' => 'Tage hinterlegen',
           'shadeDaysHint' =>
-            'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und freie Wochen.',
+            'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und ohne freie Tage oder Wochen.',
           'shadeNothing' => 'Nichts',
           'shadedCompound' => ({required Object compound}) =>
               'Hinterlegt: ${compound}',

@@ -1089,7 +1089,7 @@
   "moveUp": "Nach oben",
   "moveDown": "Nach unten",
   "shadeDays": "Tage hinterlegen",
-  "shadeDaysHint": "Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und freie Wochen.",
+  "shadeDaysHint": "Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und ohne freie Tage oder Wochen.",
   "shadeNothing": "Nichts",
   "shadedCompound": "Hinterlegt: {{compound}}",
   "compoundRan": "{{compound}} lief",
