@@ -116,19 +116,22 @@ class PeopleStackState extends State<PeopleStack> {
           child: MediaQuery.removePadding(
             context: context,
             removeTop: _household.hasOthers,
-            child: IndexedStack(
-              sizing: StackFit.expand,
-              index: people.indexOf(_household.shown),
-              children: [
-                for (final diary in people)
-                  if (_pages[diary.person] case final pages?)
-                    KeyedSubtree(
-                      key: ValueKey(diary.person),
-                      child: _pagesOf(diary, pages),
-                    )
-                  else
-                    SizedBox.shrink(key: ValueKey(diary.person)),
-              ],
+            child: Semantics(
+              container: true,
+              child: IndexedStack(
+                sizing: StackFit.expand,
+                index: people.indexOf(_household.shown),
+                children: [
+                  for (final diary in people)
+                    if (_pages[diary.person] case final pages?)
+                      KeyedSubtree(
+                        key: ValueKey(diary.person),
+                        child: _pagesOf(diary, pages),
+                      )
+                    else
+                      SizedBox.shrink(key: ValueKey(diary.person)),
+                ],
+              ),
             ),
           ),
         ),
