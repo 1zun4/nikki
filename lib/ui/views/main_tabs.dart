@@ -8,7 +8,9 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/body/body_page.dart';
 import 'package:mona/ui/views/body/body_settings_page.dart';
@@ -22,6 +24,7 @@ import 'package:mona/ui/views/levels/half_life_calculator_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:provider/provider.dart';
 import 'home/home_page.dart';
 import 'home/settings/settings_page.dart';
 import 'intakes/choose_schedule_page.dart';
@@ -139,45 +142,46 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
         child: const Icon(Symbols.add_rounded),
       ),
     ),
-    MainTabConfig(
-      title: t.nav_body,
-      page: const BodyPage(),
-      icon: Symbols.monitor_weight_rounded,
-      navKey: const ValueKey('navTabBody'),
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
-      buildActions: (context) => [
-        IconButton(
-          key: const ValueKey('bodyHistoryButton'),
-          tooltip: t.bodyHistory,
-          icon: const Icon(Symbols.list_alt_rounded),
-          onPressed: () {
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (context) => const MeasurementsPage(),
-              ),
-            );
-          },
+    if (context.read<PreferencesService>().person == yourself)
+      MainTabConfig(
+        title: t.nav_body,
+        page: const BodyPage(),
+        icon: Symbols.monitor_weight_rounded,
+        navKey: const ValueKey('navTabBody'),
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+        buildActions: (context) => [
+          IconButton(
+            key: const ValueKey('bodyHistoryButton'),
+            tooltip: t.bodyHistory,
+            icon: const Icon(Symbols.list_alt_rounded),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (context) => const MeasurementsPage(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            key: const ValueKey('bodySettingsButton'),
+            tooltip: t.bodySettings,
+            icon: const Icon(Symbols.tune_rounded),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (context) => const BodySettingsPage(),
+                ),
+              );
+            },
+          ),
+        ],
+        buildFab: (context) => FloatingActionButton(
+          key: const ValueKey('bodyAddFab'),
+          tooltip: t.bodyAddTitle,
+          onPressed: () => _showAddBodySheet(context),
+          child: const Icon(Symbols.add_rounded),
         ),
-        IconButton(
-          key: const ValueKey('bodySettingsButton'),
-          tooltip: t.bodySettings,
-          icon: const Icon(Symbols.tune_rounded),
-          onPressed: () {
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (context) => const BodySettingsPage(),
-              ),
-            );
-          },
-        ),
-      ],
-      buildFab: (context) => FloatingActionButton(
-        key: const ValueKey('bodyAddFab'),
-        tooltip: t.bodyAddTitle,
-        onPressed: () => _showAddBodySheet(context),
-        child: const Icon(Symbols.add_rounded),
       ),
-    ),
   ];
 }
 

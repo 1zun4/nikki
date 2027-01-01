@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:flutter/material.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/distribution.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/update_service.dart';
@@ -20,6 +21,7 @@ class MainPage extends StatefulWidget {
   State<MainPage> createState() => _MainPageState();
 }
 
+/// @agent claude-opus-5-6
 class _MainPageState extends State<MainPage> {
   int _selectedIndex = 0;
 
@@ -44,7 +46,7 @@ class _MainPageState extends State<MainPage> {
   Future<void> _runAutomaticUpdateCheck() async {
     if (isStoreDistribution) return;
     final prefs = context.read<PreferencesService>();
-    if (!prefs.autoCheckUpdatesEnabled) return;
+    if (prefs.person != yourself || !prefs.autoCheckUpdatesEnabled) return;
 
     final isAvailable = await UpdateService().isUpdateAvailable();
 

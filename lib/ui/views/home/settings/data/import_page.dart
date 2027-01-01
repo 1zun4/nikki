@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/merge_row_l10n.dart';
@@ -21,6 +22,8 @@ import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
+
+const _bodyTables = {'nikki_measurements', 'nikki_meals'};
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -74,12 +77,17 @@ class _ImportPageState extends State<ImportPage> {
       final incoming = await source.read(widget.file,
           dayStart: _dayStart.hour * 60 + _dayStart.minute);
       if (incoming == null) continue;
+      if (_preferences.person != yourself &&
+          incoming.rows.any((it) => _bodyTables.contains(it.table))) {
+        throw FormatException(t.importBodyOnlyYours);
+      }
       final db = await AppDatabase.getInstance().database;
       return (
         source: source,
         incoming: incoming,
         merge: await Merge.prepare(db, source.id, incoming.rows,
-            onlyMissingDays: incoming.onlyMissingDays),
+            onlyMissingDays: incoming.onlyMissingDays,
+            person: _preferences.person),
       );
     }
     throw FormatException(t.importUnreadable);

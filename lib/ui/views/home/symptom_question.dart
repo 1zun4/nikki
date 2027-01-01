@@ -22,7 +22,9 @@ class SymptomQuestion extends StatelessWidget {
     required this.lastDay,
   });
 
-  SymptomCheck _answer({required bool feltFine}) => SymptomCheck(
+  SymptomCheck _answer(BuildContext context, {required bool feltFine}) =>
+      SymptomCheck(
+        person: context.read<SymptomProvider>().person,
         firstDay: firstDay,
         lastDay: lastDay,
         feltFine: feltFine,
@@ -33,7 +35,8 @@ class SymptomQuestion extends StatelessWidget {
     final added = await navigator.push(
       MaterialPageRoute<bool>(
         fullscreenDialog: true,
-        builder: (_) => EditSymptomPage(check: _answer(feltFine: false)),
+        builder: (_) =>
+            EditSymptomPage(check: _answer(context, feltFine: false)),
       ),
     );
     if (added != true || !navigator.mounted) return;
@@ -67,7 +70,7 @@ class SymptomQuestion extends StatelessWidget {
                     label: Text(t.feltFine),
                     onPressed: () => context
                         .read<SymptomProvider>()
-                        .answerFeltFine(_answer(feltFine: true)),
+                        .answerFeltFine(_answer(context, feltFine: true)),
                   ),
                   FilledButton.tonalIcon(
                     key: const ValueKey('noticedSomething'),

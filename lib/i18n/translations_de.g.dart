@@ -3032,6 +3032,90 @@ class TranslationsDe extends Translations
   @override
   String get labAddReportHint => 'Als Foto oder PDF';
   @override
+  String get you => 'Du';
+  @override
+  String get household => 'Haushalt';
+  @override
+  String get householdDescription =>
+      'Führe ein Tagebuch für mehr als eine Person';
+  @override
+  String get householdHint =>
+      'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Die Körperwerte bleiben deine.';
+  @override
+  String diaryOf({required Object name}) => 'Tagebuch von ${name}';
+  @override
+  String get switchPerson => 'Person wechseln';
+  @override
+  String get whoseDiary => 'Wessen Tagebuch?';
+  @override
+  String get addPerson => 'Person hinzufügen';
+  @override
+  String get archivedPeople => 'Archiviert';
+  @override
+  String get nameTaken => 'Diesen Namen hat hier schon jemand';
+  @override
+  String get newPersonHint =>
+      'Hake an, was dieser Person gehört. Es zieht mit allen Dosen zu ihr um.';
+  @override
+  String get theirSchedules => 'Welche Pläne gehören dieser Person?';
+  @override
+  String schedulesOf({required Object name}) => 'Pläne von ${name}';
+  @override
+  String get goesAlong => 'Zieht mit um';
+  @override
+  String get goesAlongHint => 'Mit Verlauf, ausgelassenen Tagen und Stellen';
+  @override
+  String get keepSuppliesForThem => 'Vorrat nur für diese Person';
+  @override
+  String get onlyForThese => 'Nur hierfür benutzt';
+  @override
+  String get notUsedYet => 'Noch nicht benutzt';
+  @override
+  String get handOver => 'Übergeben';
+  @override
+  String get handOverDescription =>
+      'Gib diesen Plan jemand anderem im Haushalt';
+  @override
+  String handOverTo({required Object name}) => 'Wer bekommt ${name}?';
+  @override
+  String handedOver({required Object name, required Object person}) =>
+      '${name} gehört jetzt ${person}';
+  @override
+  String get yourselfHint => 'Das bist du. Ohne Namen schreibt Nikki „Du“.';
+  @override
+  String get theirDiary => 'In diesem Tagebuch';
+  @override
+  String get archivePerson => 'Archivieren';
+  @override
+  String get archivePersonHint =>
+      'Nikki blendet dieses Tagebuch aus und erinnert nicht mehr daran. Nichts wird gelöscht.';
+  @override
+  String get restorePerson => 'Zurückholen';
+  @override
+  String get restorePersonHint =>
+      'Das Tagebuch und seine Erinnerungen kommen zurück.';
+  @override
+  String deletePersonQuestion({required Object name}) => '${name} löschen?';
+  @override
+  String get deletePersonHint =>
+      'Das Tagebuch und die Einstellungen dieser Person werden gelöscht. Das lässt sich nicht rückgängig machen.';
+  @override
+  String get deletePersonSupplies =>
+      'Gemeinsame Vorräte bleiben, mit dem, was noch drin ist.';
+  @override
+  String get everybody => 'Alle';
+  @override
+  String keptFor({required Object name}) => 'Nur für ${name}';
+  @override
+  String get keptForEverybody => 'Für alle';
+  @override
+  String get keptForHint => 'Wer daraus Dosen nehmen kann';
+  @override
+  String usedBy({required Object name}) => 'Schon benutzt von ${name}';
+  @override
+  String get importBodyOnlyYours =>
+      'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3474,6 +3558,48 @@ class TranslationsDe extends Translations
         count,
         one: '${count} weiterer Wert',
         other: '${count} weitere Werte',
+      );
+  @override
+  String countedDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Dosis',
+        other: '${count} Dosen',
+      );
+  @override
+  String countedSchedules({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Plan',
+        other: '${count} Pläne',
+      );
+  @override
+  String countedSupplies({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Vorrat nur für diese Person',
+        other: '${count} Vorräte nur für diese Person',
+      );
+  @override
+  String countedSiteGroups({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Gruppe von Stellen',
+        other: '${count} Gruppen von Stellen',
+      );
+  @override
+  String countedBloodTests({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Bluttest',
+        other: '${count} Bluttests',
+      );
+  @override
+  String countedSymptoms({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Symptomeintrag',
+        other: '${count} Symptomeinträge',
       );
 }
 
@@ -5167,6 +5293,53 @@ extension on TranslationsDe {
           'labReport' => 'Befund',
           'labAddReport' => 'Speichern und Befund hinzufügen',
           'labAddReportHint' => 'Als Foto oder PDF',
+          'you' => 'Du',
+          'household' => 'Haushalt',
+          'householdDescription' =>
+            'Führe ein Tagebuch für mehr als eine Person',
+          'householdHint' =>
+            'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Die Körperwerte bleiben deine.',
+          'diaryOf' => ({required Object name}) => 'Tagebuch von ${name}',
+          'switchPerson' => 'Person wechseln',
+          'whoseDiary' => 'Wessen Tagebuch?',
+          'addPerson' => 'Person hinzufügen',
+          'archivedPeople' => 'Archiviert',
+          'nameTaken' => 'Diesen Namen hat hier schon jemand',
+          'newPersonHint' =>
+            'Hake an, was dieser Person gehört. Es zieht mit allen Dosen zu ihr um.',
+          'theirSchedules' => 'Welche Pläne gehören dieser Person?',
+          'schedulesOf' => ({required Object name}) => 'Pläne von ${name}',
+          'goesAlong' => 'Zieht mit um',
+          'goesAlongHint' => 'Mit Verlauf, ausgelassenen Tagen und Stellen',
+          'keepSuppliesForThem' => 'Vorrat nur für diese Person',
+          'onlyForThese' => 'Nur hierfür benutzt',
+          'notUsedYet' => 'Noch nicht benutzt',
+          'handOver' => 'Übergeben',
+          'handOverDescription' => 'Gib diesen Plan jemand anderem im Haushalt',
+          'handOverTo' => ({required Object name}) => 'Wer bekommt ${name}?',
+          'handedOver' => ({required Object name, required Object person}) =>
+              '${name} gehört jetzt ${person}',
+          'yourselfHint' => 'Das bist du. Ohne Namen schreibt Nikki „Du“.',
+          'theirDiary' => 'In diesem Tagebuch',
+          'archivePerson' => 'Archivieren',
+          'archivePersonHint' =>
+            'Nikki blendet dieses Tagebuch aus und erinnert nicht mehr daran. Nichts wird gelöscht.',
+          'restorePerson' => 'Zurückholen',
+          'restorePersonHint' =>
+            'Das Tagebuch und seine Erinnerungen kommen zurück.',
+          'deletePersonQuestion' => ({required Object name}) =>
+              '${name} löschen?',
+          'deletePersonHint' =>
+            'Das Tagebuch und die Einstellungen dieser Person werden gelöscht. Das lässt sich nicht rückgängig machen.',
+          'deletePersonSupplies' =>
+            'Gemeinsame Vorräte bleiben, mit dem, was noch drin ist.',
+          'everybody' => 'Alle',
+          'keptFor' => ({required Object name}) => 'Nur für ${name}',
+          'keptForEverybody' => 'Für alle',
+          'keptForHint' => 'Wer daraus Dosen nehmen kann',
+          'usedBy' => ({required Object name}) => 'Schon benutzt von ${name}',
+          'importBodyOnlyYours' =>
+            'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5551,6 +5724,42 @@ extension on TranslationsDe {
                 count,
                 one: '${count} weiterer Wert',
                 other: '${count} weitere Werte',
+              ),
+          'countedDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Dosis',
+                other: '${count} Dosen',
+              ),
+          'countedSchedules' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Plan',
+                other: '${count} Pläne',
+              ),
+          'countedSupplies' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Vorrat nur für diese Person',
+                other: '${count} Vorräte nur für diese Person',
+              ),
+          'countedSiteGroups' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Gruppe von Stellen',
+                other: '${count} Gruppen von Stellen',
+              ),
+          'countedBloodTests' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Bluttest',
+                other: '${count} Bluttests',
+              ),
+          'countedSymptoms' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Symptomeintrag',
+                other: '${count} Symptomeinträge',
               ),
           _ => null,
         };

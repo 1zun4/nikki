@@ -7,9 +7,11 @@ import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
+import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/dropdowns/needle_type_dropdown.dart';
@@ -139,6 +141,12 @@ class _EditItemPageState extends State<EditItemPage> {
             inputType: TextInputType.numberWithOptions(decimal: true),
             errorText: _amountError,
             regexFormatter: RegexPatterns.floatNumber),
+        if (context.watchOrNull<SupplyItemProvider>()?.partOf(
+                  FileHolder.supplyItem,
+                  widget.item.id,
+                )
+            case final part?)
+          KeptForTile(part),
         FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
       ],
     );

@@ -4389,6 +4389,125 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'As a photo or PDF'
   String get labAddReportHint => 'As a photo or PDF';
 
+  /// en: 'You'
+  String get you => 'You';
+
+  /// en: 'Household'
+  String get household => 'Household';
+
+  /// en: 'Keep a diary for more than one person'
+  String get householdDescription => 'Keep a diary for more than one person';
+
+  /// en: 'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.'
+  String get householdHint =>
+      'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.';
+
+  /// en: 'Diary of {name}'
+  String diaryOf({required Object name}) => 'Diary of ${name}';
+
+  /// en: 'Switch person'
+  String get switchPerson => 'Switch person';
+
+  /// en: 'Whose diary?'
+  String get whoseDiary => 'Whose diary?';
+
+  /// en: 'Add a person'
+  String get addPerson => 'Add a person';
+
+  /// en: 'Archived'
+  String get archivedPeople => 'Archived';
+
+  /// en: 'Somebody here already has this name'
+  String get nameTaken => 'Somebody here already has this name';
+
+  /// en: 'Tick what is theirs. It moves to them with all its doses.'
+  String get newPersonHint =>
+      'Tick what is theirs. It moves to them with all its doses.';
+
+  /// en: 'Which schedules are theirs?'
+  String get theirSchedules => 'Which schedules are theirs?';
+
+  /// en: 'Schedules of {name}'
+  String schedulesOf({required Object name}) => 'Schedules of ${name}';
+
+  /// en: 'Goes along'
+  String get goesAlong => 'Goes along';
+
+  /// en: 'With their history, skipped days and sites'
+  String get goesAlongHint => 'With their history, skipped days and sites';
+
+  /// en: 'Supplies only for them'
+  String get keepSuppliesForThem => 'Supplies only for them';
+
+  /// en: 'Only used for this'
+  String get onlyForThese => 'Only used for this';
+
+  /// en: 'Not used yet'
+  String get notUsedYet => 'Not used yet';
+
+  /// en: 'Hand over'
+  String get handOver => 'Hand over';
+
+  /// en: 'Give this schedule to somebody else in the household'
+  String get handOverDescription =>
+      'Give this schedule to somebody else in the household';
+
+  /// en: 'Who gets {name}?'
+  String handOverTo({required Object name}) => 'Who gets ${name}?';
+
+  /// en: '{name} belongs to {person} now'
+  String handedOver({required Object name, required Object person}) =>
+      '${name} belongs to ${person} now';
+
+  /// en: 'This is you. Without a name, Nikki writes “You”.'
+  String get yourselfHint => 'This is you. Without a name, Nikki writes “You”.';
+
+  /// en: 'In this diary'
+  String get theirDiary => 'In this diary';
+
+  /// en: 'Archive'
+  String get archivePerson => 'Archive';
+
+  /// en: 'Nikki hides this diary and sends no reminders for it. Nothing is deleted.'
+  String get archivePersonHint =>
+      'Nikki hides this diary and sends no reminders for it. Nothing is deleted.';
+
+  /// en: 'Bring back'
+  String get restorePerson => 'Bring back';
+
+  /// en: 'The diary and its reminders come back.'
+  String get restorePersonHint => 'The diary and its reminders come back.';
+
+  /// en: 'Delete {name}?'
+  String deletePersonQuestion({required Object name}) => 'Delete ${name}?';
+
+  /// en: 'The diary and the settings of this person are deleted. You can't undo this.'
+  String get deletePersonHint =>
+      'The diary and the settings of this person are deleted. You can\'t undo this.';
+
+  /// en: 'Shared supplies stay, with what is left in them.'
+  String get deletePersonSupplies =>
+      'Shared supplies stay, with what is left in them.';
+
+  /// en: 'Everybody'
+  String get everybody => 'Everybody';
+
+  /// en: 'Only for {name}'
+  String keptFor({required Object name}) => 'Only for ${name}';
+
+  /// en: 'For everybody'
+  String get keptForEverybody => 'For everybody';
+
+  /// en: 'Who can take doses from it'
+  String get keptForHint => 'Who can take doses from it';
+
+  /// en: 'Already used by {name}'
+  String usedBy({required Object name}) => 'Already used by ${name}';
+
+  /// en: 'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.'
+  String get importBodyOnlyYours =>
+      'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4894,6 +5013,54 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} more value',
         other: '${count} more values',
+      );
+
+  /// en: '(one) {{count} dose} (other) {{count} doses}'
+  String countedDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose',
+        other: '${count} doses',
+      );
+
+  /// en: '(one) {{count} schedule} (other) {{count} schedules}'
+  String countedSchedules({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} schedule',
+        other: '${count} schedules',
+      );
+
+  /// en: '(one) {{count} supply kept only for them} (other) {{count} supplies kept only for them}'
+  String countedSupplies({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} supply kept only for them',
+        other: '${count} supplies kept only for them',
+      );
+
+  /// en: '(one) {{count} group of sites} (other) {{count} groups of sites}'
+  String countedSiteGroups({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} group of sites',
+        other: '${count} groups of sites',
+      );
+
+  /// en: '(one) {{count} blood test} (other) {{count} blood tests}'
+  String countedBloodTests({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} blood test',
+        other: '${count} blood tests',
+      );
+
+  /// en: '(one) {{count} symptom entry} (other) {{count} symptom entries}'
+  String countedSymptoms({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} symptom entry',
+        other: '${count} symptom entries',
       );
 }
 
@@ -6566,6 +6733,52 @@ extension on Translations {
           'labReport' => 'Report',
           'labAddReport' => 'Save and add the report',
           'labAddReportHint' => 'As a photo or PDF',
+          'you' => 'You',
+          'household' => 'Household',
+          'householdDescription' => 'Keep a diary for more than one person',
+          'householdHint' =>
+            'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.',
+          'diaryOf' => ({required Object name}) => 'Diary of ${name}',
+          'switchPerson' => 'Switch person',
+          'whoseDiary' => 'Whose diary?',
+          'addPerson' => 'Add a person',
+          'archivedPeople' => 'Archived',
+          'nameTaken' => 'Somebody here already has this name',
+          'newPersonHint' =>
+            'Tick what is theirs. It moves to them with all its doses.',
+          'theirSchedules' => 'Which schedules are theirs?',
+          'schedulesOf' => ({required Object name}) => 'Schedules of ${name}',
+          'goesAlong' => 'Goes along',
+          'goesAlongHint' => 'With their history, skipped days and sites',
+          'keepSuppliesForThem' => 'Supplies only for them',
+          'onlyForThese' => 'Only used for this',
+          'notUsedYet' => 'Not used yet',
+          'handOver' => 'Hand over',
+          'handOverDescription' =>
+            'Give this schedule to somebody else in the household',
+          'handOverTo' => ({required Object name}) => 'Who gets ${name}?',
+          'handedOver' => ({required Object name, required Object person}) =>
+              '${name} belongs to ${person} now',
+          'yourselfHint' => 'This is you. Without a name, Nikki writes “You”.',
+          'theirDiary' => 'In this diary',
+          'archivePerson' => 'Archive',
+          'archivePersonHint' =>
+            'Nikki hides this diary and sends no reminders for it. Nothing is deleted.',
+          'restorePerson' => 'Bring back',
+          'restorePersonHint' => 'The diary and its reminders come back.',
+          'deletePersonQuestion' => ({required Object name}) =>
+              'Delete ${name}?',
+          'deletePersonHint' =>
+            'The diary and the settings of this person are deleted. You can\'t undo this.',
+          'deletePersonSupplies' =>
+            'Shared supplies stay, with what is left in them.',
+          'everybody' => 'Everybody',
+          'keptFor' => ({required Object name}) => 'Only for ${name}',
+          'keptForEverybody' => 'For everybody',
+          'keptForHint' => 'Who can take doses from it',
+          'usedBy' => ({required Object name}) => 'Already used by ${name}',
+          'importBodyOnlyYours' =>
+            'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6948,6 +7161,42 @@ extension on Translations {
                 count,
                 one: '${count} more value',
                 other: '${count} more values',
+              ),
+          'countedDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose',
+                other: '${count} doses',
+              ),
+          'countedSchedules' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} schedule',
+                other: '${count} schedules',
+              ),
+          'countedSupplies' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} supply kept only for them',
+                other: '${count} supplies kept only for them',
+              ),
+          'countedSiteGroups' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} group of sites',
+                other: '${count} groups of sites',
+              ),
+          'countedBloodTests' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} blood test',
+                other: '${count} blood tests',
+              ),
+          'countedSymptoms' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} symptom entry',
+                other: '${count} symptom entries',
               ),
           _ => null,
         };
