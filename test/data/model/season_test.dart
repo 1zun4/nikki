@@ -93,6 +93,14 @@ void main() {
     );
   });
 
+  test('a compound written in two ways is counted once', () {
+    final recap = inAugust(() => _seasons(intakes: [
+          for (final name in ['Estradiol ', 'estradiol'])
+            _dose(_date(7, 1), molecule: Molecule(name: name, massUnit: 'mg')),
+        ]).recapOf(_summer()));
+    expect([for (final (_, count) in recap.compounds) count], [2]);
+  });
+
   test('the longest run also counts the days before these three months', () {
     final recap = inAugust(() => _seasons(intakes: [
           for (var i = 0; i < 5; i++)
@@ -101,10 +109,10 @@ void main() {
     expect(recap.longestRun, Star(_date(6, 2), 5));
   });
 
-  test('a dose after midnight counts for the season it was due in', () {
+  test('a late dose counts for the season it was due in', () {
     final late = aMedicationIntake(
       scheduledDate: _date(5, 31),
-      takenDateTime: DateTime.utc(2026, 6, 1, 0, 30),
+      takenDateTime: DateTime.utc(2026, 6, 1, 10),
     );
     final loose = aMedicationIntake(
       takenDateTime: DateTime.utc(2026, 6, 1, 1),
@@ -132,16 +140,19 @@ void main() {
   test('symptoms count by entry, also with one day inside', () {
     Symptom symptom(String name, List<Date> days) =>
         Symptom(name: name, days: days, enteredAt: DateTime(2026, 7, 9, 12));
-    final recap = inAugust(() => _seasons(symptoms: [
+    final seasons = inAugust(() => _seasons(symptoms: [
           symptom('headache', [_date(6, 8)]),
           symptom('nausea', [_date(5, 31), _date(6, 1)]),
           symptom('nausea', []),
           symptom('nausea', [_date(5, 30)]),
-        ]).recapOf(_summer()));
-    expect(
-      [for (final (it, count) in recap.symptoms) (it.name, count)],
-      [('nausea', 2), ('headache', 1)],
-    );
+        ]));
+    List<(String, int)> counted(Season season) => [
+          for (final (it, count) in seasons.recapOf(season).symptoms)
+            (it.name, count),
+        ];
+    expect(counted(_summer()), [('nausea', 2), ('headache', 1)]);
+    expect(counted(_summer().previous), [('nausea', 2)]);
+    expect(seasons.recapOf(_summer()).isEmpty, isFalse);
   });
 
   test('blood tests stand in their order', () {
@@ -153,6 +164,7 @@ void main() {
       [for (final it in recap.bloodTests) it.localDate],
       [_date(6, 1), _date(8, 2)],
     );
+    expect(recap.isEmpty, isFalse);
   });
 
   test('three months without an entry are empty', () {

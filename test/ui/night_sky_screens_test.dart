@@ -44,6 +44,7 @@ import 'package:mona/ui/views/intakes/intakes_page.dart';
 import 'package:mona/ui/views/intakes/month_sky.dart';
 import 'package:mona/ui/views/intakes/night_sky_page.dart';
 import 'package:mona/ui/views/intakes/recap_page.dart';
+import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqlite_api.dart';
@@ -276,6 +277,57 @@ void main() {
     });
   });
 
+  testWidgets('an open sky follows the diary', (tester) async {
+    sized(tester);
+    await at(now, () async {
+      await fill(tester);
+      await tester.pumpWidget(wrap(const NightSkyPage()));
+      await tester.pumpAndSettle();
+      await tester.tapAt(spotOf(tester, _date(6, 8)));
+      await tester.pumpAndSettle();
+      expect(find.text('2 dose days in a row'), findsOneWidget);
+
+      await tester.runAsync(() => states.undoSkip(SkippedDose(
+            scheduleId: 1,
+            date: _date(6, 7),
+            time: _eight,
+          )));
+      await tester.pumpAndSettle();
+      expect(find.text('1 dose day'), findsOneWidget);
+    });
+  });
+
+  testWidgets('a dose outside the plan of its schedule is no star',
+      (tester) async {
+    sized(tester);
+    await at(now, () async {
+      await fill(tester);
+      await tester.runAsync(() async {
+        await schedules.add(_schedule(_date(6, 1), id: 2)
+            .copyWith(scheduling: const AsNeededSchedule()));
+        await intakes.add(_dose(200, _date(3, 9), schedule: 2));
+      });
+      await tester.pumpWidget(wrap(const NightSkyPage()));
+      await tester.pumpAndSettle();
+      await tester.drag(
+          find.byKey(const ValueKey('nightSky')), const Offset(0, -900));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('sky_2026_4')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sky_2026_3')), findsNothing);
+    });
+  });
+
+  testWidgets('the running month stands on top, also without a star',
+      (tester) async {
+    sized(tester);
+    await at(DateTime(2026, 7, 2, 12), () async {
+      await fill(tester);
+      await tester.pumpWidget(wrap(const NightSkyPage()));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('sky_2026_7')), findsOneWidget);
+    });
+  });
+
   testWidgets('a tap far from every star changes nothing', (tester) async {
     sized(tester);
     await at(DateTime(2026, 4, 20, 12), () async {
@@ -316,6 +368,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Thu, Jun 4'), findsOneWidget);
       expect(star.evaluate().single, isSemantics(isSelected: true));
+      expect(
+        find.semantics.byPredicate(
+            (it) => it.flagsCollection.isLiveRegion && it.label.isNotEmpty),
+        findsOne,
+      );
+      final read = [
+        for (final it in tester.semantics.simulatedAccessibilityTraversal())
+          if (RegExp(r'Jun (\d+), .*dose').firstMatch(it.label) case final it?)
+            int.parse(it.group(1)!),
+      ];
+      expect(read, [1, 2, 3, 4, 6, 8, 9, 10, 11]);
       expect(find.semantics.byLabel(RegExp('Jun 5|Jun 7')), findsNothing);
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     });
@@ -524,6 +587,7 @@ void main() {
       await tester.tap(toggle);
       await flushDb(tester);
       expect(preferences.showsNightSky, isFalse);
+      expect(tester.widget<SwitchTile>(toggle).value, isFalse);
 
       await tester.pumpWidget(wrap(Scaffold(body: IntakesPage())));
       await tester.pumpAndSettle();
@@ -685,6 +749,27 @@ void main() {
       );
     });
   }
+
+  test('the sky is painted again for another star, selection or theme', () {
+    MonthSkyPainter painter({int run = 1, Date? selected, bool dark = true}) {
+      final star = Star(_date(6, 1), run);
+      return MonthSkyPainter(
+        stars: [star],
+        places: [placeOf(star.date)],
+        selected: selected,
+        colors: SkyColors.of(
+            dark ? DefaultColorSchemes.dark : DefaultColorSchemes.light),
+        labelOf: (star) => '$star',
+        onSelected: (_) {},
+        textDirection: ui.TextDirection.ltr,
+      );
+    }
+
+    expect(painter().shouldRepaint(painter()), isFalse);
+    expect(painter(run: 2).shouldRepaint(painter()), isTrue);
+    expect(painter(selected: _date(6, 1)).shouldRepaint(painter()), isTrue);
+    expect(painter(dark: false).shouldRepaint(painter()), isTrue);
+  });
 
   test('exploring by touch reads the star under the finger', () {
     for (final width in [288.0, 380.0]) {
