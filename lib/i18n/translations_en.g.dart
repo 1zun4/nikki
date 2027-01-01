@@ -1030,9 +1030,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String dailyBackupFailedHint({required Object folder}) =>
       'Nikki can\'t save into “${folder}”. Tap to choose a folder again.';
 
-  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Anybody who gets one of these files can read your whole diary.'
+  /// en: 'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once. Anybody who gets these files can read your whole diary.'
   String get dailyBackupHint =>
-      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.';
+      'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once.\n\nAnybody who gets these files can read your whole diary.';
 
   /// en: 'Into a folder you choose, when you open Nikki'
   String get dailyBackupOff => 'Into a folder you choose, when you open Nikki';
@@ -3970,163 +3970,134 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
-  /// en: 'Nasal'
-  String get intranasal => 'Nasal';
+  /// en: 'Progress photos'
+  String get progressPhotos => 'Progress photos';
 
-  /// en: 'Other'
-  String get otherRoute => 'Other';
+  /// en: 'Add a photo'
+  String get addProgressPhoto => 'Add a photo';
 
-  /// en: 'Intravenous'
-  String get intravenous => 'Intravenous';
+  /// en: 'Change the photo'
+  String get editProgressPhoto => 'Change the photo';
 
-  /// en: 'that is {count}'
-  String thatIs({required Object count}) => 'that is ${count}';
+  /// en: 'Delete this photo?'
+  String get deleteProgressPhoto => 'Delete this photo?';
 
-  /// en: 'To take'
-  String get takeTitle => 'To take';
+  /// en: 'Delete all photos'
+  String get deleteProgressPhotos => 'Delete all photos';
 
-  /// en: 'Pen'
-  String get pen => 'Pen';
+  /// en: 'You can't undo this. Backups you already made keep what is in them.'
+  String get deleteProgressPhotoHint =>
+      'You can\'t undo this. Backups you already made keep what is in them.';
 
-  /// en: 'By volume, set doses or clicks'
-  String get penHint => 'By volume, set doses or clicks';
+  /// en: 'No photos yet. They stay in Nikki on this phone and never show up in your gallery.'
+  String get noProgressPhotos =>
+      'No photos yet. They stay in Nikki on this phone and never show up in your gallery.';
 
-  /// en: 'New pen'
-  String get newPen => 'New pen';
+  /// en: 'Pose'
+  String get pose => 'Pose';
 
-  /// en: 'How the pen counts'
-  String get penKind => 'How the pen counts';
+  /// en: 'Front'
+  String get poseFront => 'Front';
 
-  /// en: 'By volume'
-  String get penByVolume => 'By volume';
+  /// en: 'Side'
+  String get poseSide => 'Side';
 
-  /// en: 'Set doses'
-  String get penByDoses => 'Set doses';
+  /// en: 'Back'
+  String get poseBack => 'Back';
 
-  /// en: 'Clicks'
-  String get penByClicks => 'Clicks';
+  /// en: 'Face'
+  String get poseFace => 'Face';
 
-  /// en: 'You know the amount and the liquid in the whole pen.'
-  String get penByVolumeHint =>
-      'You know the amount and the liquid in the whole pen.';
+  /// en: 'Another pose'
+  String get poseOther => 'Another pose';
 
-  /// en: 'It gives the same dose a fixed number of times.'
-  String get penByDosesHint =>
-      'It gives the same dose a fixed number of times.';
+  /// en: 'All poses'
+  String get allPoses => 'All poses';
 
-  /// en: 'You dial the dose in clicks.'
-  String get penByClicksHint => 'You dial the dose in clicks.';
+  /// en: 'Date'
+  String get photoDate => 'Date';
 
-  /// en: 'Doses in the full pen'
-  String get penDoses => 'Doses in the full pen';
+  /// en: 'Choose a photo'
+  String get choosePhoto => 'Choose a photo';
 
-  /// en: 'Clicks in the full pen'
-  String get penClicks => 'Clicks in the full pen';
+  /// en: 'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.'
+  String get photoStrippedHint =>
+      'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.';
 
-  /// en: 'Amount in the pen'
-  String get penAmount => 'Amount in the pen';
+  /// en: 'Nikki can't read this file as a photo.'
+  String get notAPhoto => 'Nikki can\'t read this file as a photo.';
 
-  /// en: 'Liquid in the pen'
-  String get penVolume => 'Liquid in the pen';
+  /// en: 'This photo is not on this phone.'
+  String get photoMissing => 'This photo is not on this phone.';
 
-  /// en: 'Amount per dose'
-  String get amountPerDose => 'Amount per dose';
+  /// en: 'Compare'
+  String get comparePhotos => 'Compare';
 
-  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
-  String penAmountOptional({required Object unit}) =>
-      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
+  /// en: 'You need two photos to compare.'
+  String get compareNeedsTwo => 'You need two photos to compare.';
 
-  /// en: 'Nasal spray'
-  String get nasalSpray => 'Nasal spray';
+  /// en: 'Choose another photo'
+  String get changePhoto => 'Choose another photo';
 
-  /// en: 'Counts the sprays in the bottle'
-  String get nasalSprayHint => 'Counts the sprays in the bottle';
+  /// en: 'No weight that day'
+  String get noWeightThatDay => 'No weight that day';
 
-  /// en: 'New nasal spray'
-  String get newNasalSpray => 'New nasal spray';
+  /// en: '{pose}, {date}'
+  String photoOf({required Object pose, required Object date}) =>
+      '${pose}, ${date}';
 
-  /// en: 'Sprays in the full bottle'
-  String get spraysPerBottle => 'Sprays in the full bottle';
+  /// en: 'Photo settings'
+  String get photoSettings => 'Photo settings';
 
-  /// en: 'Amount per spray'
-  String get amountPerSpray => 'Amount per spray';
+  /// en: 'Progress photos in backups'
+  String get photosInBackups => 'Progress photos in backups';
 
-  /// en: 'Liquid per spray'
-  String get sprayVolume => 'Liquid per spray';
+  /// en: 'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.'
+  String get photosInBackupsHint =>
+      'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.';
 
-  /// en: 'Only needed if you add liquid later.'
-  String get sprayVolumeHint => 'Only needed if you add liquid later.';
+  /// en: 'Allow screenshots'
+  String get allowPhotoScreenshots => 'Allow screenshots';
 
-  /// en: 'Capsules or tablets'
-  String get tablets => 'Capsules or tablets';
+  /// en: 'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.'
+  String get allowPhotoScreenshotsHint =>
+      'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.';
 
-  /// en: 'By piece, with batch and expiry'
-  String get tabletsHint => 'By piece, with batch and expiry';
+  /// en: 'Camera'
+  String get camera => 'Camera';
 
-  /// en: 'New capsules or tablets'
-  String get newTablets => 'New capsules or tablets';
+  /// en: 'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android's settings.'
+  String get cameraDenied =>
+      'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android\'s settings.';
 
-  /// en: 'Pieces in the full pack'
-  String get piecesPerPack => 'Pieces in the full pack';
+  /// en: 'The camera did not start. You can choose a photo instead.'
+  String get cameraFailed =>
+      'The camera did not start. You can choose a photo instead.';
 
-  /// en: 'Amount per piece'
-  String get amountPerPiece => 'Amount per piece';
+  /// en: 'Open settings'
+  String get openAppSettings => 'Open settings';
 
-  /// en: 'Full it holds'
-  String get wholeHolds => 'Full it holds';
+  /// en: 'Switch camera'
+  String get switchCamera => 'Switch camera';
 
-  /// en: 'Enter in {unit}'
-  String enterInstead({required Object unit}) => 'Enter in ${unit}';
+  /// en: 'Show the last photo'
+  String get showGuide => 'Show the last photo';
 
-  /// en: 'units'
-  String get enterInsteadUnits => 'units';
+  /// en: 'Hide the last photo'
+  String get hideGuide => 'Hide the last photo';
 
-  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
-  String penNeedsAmount({required Object unit}) =>
-      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
+  /// en: 'How strong the last photo shows'
+  String get guideStrength => 'How strong the last photo shows';
 
-  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
-  String supplyInOtherUnit({required Object entered, required Object unit}) =>
-      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
+  /// en: 'Your progress photos are not in this backup. They stay on this phone.'
+  String get restoreKeepsPhotos =>
+      'Your progress photos are not in this backup. They stay on this phone.';
 
-  /// en: 'Correct the contents at "{start}" on its page.'
-  String contentsInStart({required Object start}) =>
-      'Correct the contents at "${start}" on its page.';
+  /// en: 'Where are the photos?'
+  String get besidesQuestion => 'Where are the photos?';
 
-  /// en: 'Each spray then holds less.'
-  String get addSprayLiquidHint => 'Each spray then holds less.';
-
-  /// en: 'Stage, batch and expiry'
-  String get trackDetails => 'Stage, batch and expiry';
-
-  /// en: 'Opens a page with the history of this supply'
-  String get trackDetailsHint => 'Opens a page with the history of this supply';
-
-  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
-  String get problemNoSprayVolume =>
-      'The liquid per spray is missing. Enter it at the start of this bottle.';
-
-  /// en: 'No liquid can be added to this'
-  String get problemTakesNoLiquid => 'No liquid can be added to this';
-
-  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
-  String get problemNotWhole =>
-      'This is not a whole number. Exactly this much is taken off what is left.';
-
-  /// en: 'The two count differently. See each below.'
-  String get problemDifferentMeasures =>
-      'The two count differently. See each below.';
-
-  /// en: 'Counts {unit} only'
-  String countsOnly({required Object unit}) => 'Counts ${unit} only';
-
-  /// en: '{count} taken, that was {dose}'
-  String keepCountAnswer({required Object count, required Object dose}) =>
-      '${count} taken, that was ${dose}';
-
-  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
-  String get unitStaysAfterDoses =>
-      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
+  /// en: 'Without them'
+  String get restoreWithoutFiles => 'Without them';
 
   /// en: 'LH (luteinizing hormone)'
   String get labMarkerLh => 'LH (luteinizing hormone)';
@@ -4388,6 +4359,164 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'As a photo or PDF'
   String get labAddReportHint => 'As a photo or PDF';
+
+  /// en: 'Nasal'
+  String get intranasal => 'Nasal';
+
+  /// en: 'Other'
+  String get otherRoute => 'Other';
+
+  /// en: 'Intravenous'
+  String get intravenous => 'Intravenous';
+
+  /// en: 'that is {count}'
+  String thatIs({required Object count}) => 'that is ${count}';
+
+  /// en: 'To take'
+  String get takeTitle => 'To take';
+
+  /// en: 'Pen'
+  String get pen => 'Pen';
+
+  /// en: 'By volume, set doses or clicks'
+  String get penHint => 'By volume, set doses or clicks';
+
+  /// en: 'New pen'
+  String get newPen => 'New pen';
+
+  /// en: 'How the pen counts'
+  String get penKind => 'How the pen counts';
+
+  /// en: 'By volume'
+  String get penByVolume => 'By volume';
+
+  /// en: 'Set doses'
+  String get penByDoses => 'Set doses';
+
+  /// en: 'Clicks'
+  String get penByClicks => 'Clicks';
+
+  /// en: 'You know the amount and the liquid in the whole pen.'
+  String get penByVolumeHint =>
+      'You know the amount and the liquid in the whole pen.';
+
+  /// en: 'It gives the same dose a fixed number of times.'
+  String get penByDosesHint =>
+      'It gives the same dose a fixed number of times.';
+
+  /// en: 'You dial the dose in clicks.'
+  String get penByClicksHint => 'You dial the dose in clicks.';
+
+  /// en: 'Doses in the full pen'
+  String get penDoses => 'Doses in the full pen';
+
+  /// en: 'Clicks in the full pen'
+  String get penClicks => 'Clicks in the full pen';
+
+  /// en: 'Amount in the pen'
+  String get penAmount => 'Amount in the pen';
+
+  /// en: 'Liquid in the pen'
+  String get penVolume => 'Liquid in the pen';
+
+  /// en: 'Amount per dose'
+  String get amountPerDose => 'Amount per dose';
+
+  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
+  String penAmountOptional({required Object unit}) =>
+      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
+
+  /// en: 'Nasal spray'
+  String get nasalSpray => 'Nasal spray';
+
+  /// en: 'Counts the sprays in the bottle'
+  String get nasalSprayHint => 'Counts the sprays in the bottle';
+
+  /// en: 'New nasal spray'
+  String get newNasalSpray => 'New nasal spray';
+
+  /// en: 'Sprays in the full bottle'
+  String get spraysPerBottle => 'Sprays in the full bottle';
+
+  /// en: 'Amount per spray'
+  String get amountPerSpray => 'Amount per spray';
+
+  /// en: 'Liquid per spray'
+  String get sprayVolume => 'Liquid per spray';
+
+  /// en: 'Only needed if you add liquid later.'
+  String get sprayVolumeHint => 'Only needed if you add liquid later.';
+
+  /// en: 'Capsules or tablets'
+  String get tablets => 'Capsules or tablets';
+
+  /// en: 'By piece, with batch and expiry'
+  String get tabletsHint => 'By piece, with batch and expiry';
+
+  /// en: 'New capsules or tablets'
+  String get newTablets => 'New capsules or tablets';
+
+  /// en: 'Pieces in the full pack'
+  String get piecesPerPack => 'Pieces in the full pack';
+
+  /// en: 'Amount per piece'
+  String get amountPerPiece => 'Amount per piece';
+
+  /// en: 'Full it holds'
+  String get wholeHolds => 'Full it holds';
+
+  /// en: 'Enter in {unit}'
+  String enterInstead({required Object unit}) => 'Enter in ${unit}';
+
+  /// en: 'units'
+  String get enterInsteadUnits => 'units';
+
+  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
+  String penNeedsAmount({required Object unit}) =>
+      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
+
+  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
+
+  /// en: 'Correct the contents at "{start}" on its page.'
+  String contentsInStart({required Object start}) =>
+      'Correct the contents at "${start}" on its page.';
+
+  /// en: 'Each spray then holds less.'
+  String get addSprayLiquidHint => 'Each spray then holds less.';
+
+  /// en: 'Stage, batch and expiry'
+  String get trackDetails => 'Stage, batch and expiry';
+
+  /// en: 'Opens a page with the history of this supply'
+  String get trackDetailsHint => 'Opens a page with the history of this supply';
+
+  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
+  String get problemNoSprayVolume =>
+      'The liquid per spray is missing. Enter it at the start of this bottle.';
+
+  /// en: 'No liquid can be added to this'
+  String get problemTakesNoLiquid => 'No liquid can be added to this';
+
+  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
+  String get problemNotWhole =>
+      'This is not a whole number. Exactly this much is taken off what is left.';
+
+  /// en: 'The two count differently. See each below.'
+  String get problemDifferentMeasures =>
+      'The two count differently. See each below.';
+
+  /// en: 'Counts {unit} only'
+  String countsOnly({required Object unit}) => 'Counts ${unit} only';
+
+  /// en: '{count} taken, that was {dose}'
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} taken, that was ${dose}';
+
+  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
+  String get unitStaysAfterDoses =>
+      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
 
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
@@ -4864,6 +4993,41 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: 'weeks',
       );
 
+  /// en: '(one) {Delete your photo?} (other) {Delete all {count} photos?}'
+  String deleteProgressPhotosQuestion({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Delete your photo?',
+        other: 'Delete all ${count} photos?',
+      );
+
+  /// en: '(one) {A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.} (other) {{count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.}'
+  String besidesHint({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one:
+            'A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+        other:
+            '${count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+      );
+
+  /// en: '(one) {Backup restored. One photo or certificate was not found.} (other) {Backup restored. {count} photos and certificates were not found.}'
+  String filesNotRestored({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Backup restored. One photo or certificate was not found.',
+        other:
+            'Backup restored. ${count} photos and certificates were not found.',
+      );
+
+  /// en: '(one) {{count} more value} (other) {{count} more values}'
+  String labMoreValues({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} more value',
+        other: '${count} more values',
+      );
+
   /// en: '(one) {dose} (other) {doses}'
   String unitDoses({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -4886,14 +5050,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: 'spray',
         other: 'sprays',
-      );
-
-  /// en: '(one) {{count} more value} (other) {{count} more values}'
-  String labMoreValues({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: '${count} more value',
-        other: '${count} more values',
       );
 }
 
@@ -5260,7 +5416,7 @@ extension on Translations {
           'dailyBackupFailedHint' => ({required Object folder}) =>
               'Nikki can\'t save into “${folder}”. Tap to choose a folder again.',
           'dailyBackupHint' =>
-            'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay.\n\nAnybody who gets one of these files can read your whole diary.',
+            'Once a day, when you open Nikki, it saves your diary in a folder you choose. The last seven backups stay. Photos and certificates lie beside them in “nikki_files”, each only once.\n\nAnybody who gets these files can read your whole diary.',
           'dailyBackupOff' => 'Into a folder you choose, when you open Nikki',
           'dailyBackupOn' => ({required Object folder, required Object date}) =>
               'In “${folder}”, last on ${date}',
@@ -6414,67 +6570,55 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
-          'intranasal' => 'Nasal',
-          'otherRoute' => 'Other',
-          'intravenous' => 'Intravenous',
-          'thatIs' => ({required Object count}) => 'that is ${count}',
-          'takeTitle' => 'To take',
-          'pen' => 'Pen',
-          'penHint' => 'By volume, set doses or clicks',
-          'newPen' => 'New pen',
-          'penKind' => 'How the pen counts',
-          'penByVolume' => 'By volume',
-          'penByDoses' => 'Set doses',
-          'penByClicks' => 'Clicks',
-          'penByVolumeHint' =>
-            'You know the amount and the liquid in the whole pen.',
-          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
-          'penByClicksHint' => 'You dial the dose in clicks.',
-          'penDoses' => 'Doses in the full pen',
-          'penClicks' => 'Clicks in the full pen',
-          'penAmount' => 'Amount in the pen',
-          'penVolume' => 'Liquid in the pen',
-          'amountPerDose' => 'Amount per dose',
-          'penAmountOptional' => ({required Object unit}) =>
-              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
-          'nasalSpray' => 'Nasal spray',
-          'nasalSprayHint' => 'Counts the sprays in the bottle',
-          'newNasalSpray' => 'New nasal spray',
-          'spraysPerBottle' => 'Sprays in the full bottle',
-          'amountPerSpray' => 'Amount per spray',
-          'sprayVolume' => 'Liquid per spray',
-          'sprayVolumeHint' => 'Only needed if you add liquid later.',
-          'tablets' => 'Capsules or tablets',
-          'tabletsHint' => 'By piece, with batch and expiry',
-          'newTablets' => 'New capsules or tablets',
-          'piecesPerPack' => 'Pieces in the full pack',
-          'amountPerPiece' => 'Amount per piece',
-          'wholeHolds' => 'Full it holds',
-          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
-          'enterInsteadUnits' => 'units',
-          'penNeedsAmount' => ({required Object unit}) =>
-              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
-          'supplyInOtherUnit' => (
-                  {required Object entered, required Object unit}) =>
-              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
-          'contentsInStart' => ({required Object start}) =>
-              'Correct the contents at "${start}" on its page.',
-          'addSprayLiquidHint' => 'Each spray then holds less.',
-          'trackDetails' => 'Stage, batch and expiry',
-          'trackDetailsHint' => 'Opens a page with the history of this supply',
-          'problemNoSprayVolume' =>
-            'The liquid per spray is missing. Enter it at the start of this bottle.',
-          'problemTakesNoLiquid' => 'No liquid can be added to this',
-          'problemNotWhole' =>
-            'This is not a whole number. Exactly this much is taken off what is left.',
-          'problemDifferentMeasures' =>
-            'The two count differently. See each below.',
-          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
-          'keepCountAnswer' => (
-                  {required Object count, required Object dose}) =>
-              '${count} taken, that was ${dose}',
-          'unitStaysAfterDoses' =>
-            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
+          'progressPhotos' => 'Progress photos',
+          'addProgressPhoto' => 'Add a photo',
+          'editProgressPhoto' => 'Change the photo',
+          'deleteProgressPhoto' => 'Delete this photo?',
+          'deleteProgressPhotos' => 'Delete all photos',
+          'deleteProgressPhotoHint' =>
+            'You can\'t undo this. Backups you already made keep what is in them.',
+          'noProgressPhotos' =>
+            'No photos yet. They stay in Nikki on this phone and never show up in your gallery.',
+          'pose' => 'Pose',
+          'poseFront' => 'Front',
+          'poseSide' => 'Side',
+          'poseBack' => 'Back',
+          'poseFace' => 'Face',
+          'poseOther' => 'Another pose',
+          'allPoses' => 'All poses',
+          'photoDate' => 'Date',
+          'choosePhoto' => 'Choose a photo',
+          'photoStrippedHint' =>
+            'Nikki keeps its own copy without the place, the device and names. The photo you choose stays where it is.',
+          'notAPhoto' => 'Nikki can\'t read this file as a photo.',
+          'photoMissing' => 'This photo is not on this phone.',
+          'comparePhotos' => 'Compare',
+          'compareNeedsTwo' => 'You need two photos to compare.',
+          'changePhoto' => 'Choose another photo',
+          'noWeightThatDay' => 'No weight that day',
+          'photoOf' => ({required Object pose, required Object date}) =>
+              '${pose}, ${date}',
+          'photoSettings' => 'Photo settings',
+          'photosInBackups' => 'Progress photos in backups',
+          'photosInBackupsHint' =>
+            'Whoever gets a backup can look at them. When this is off, new backups leave them out, and they are gone when you lose this phone. Backups you already made keep them.',
+          'allowPhotoScreenshots' => 'Allow screenshots',
+          'allowPhotoScreenshotsHint' =>
+            'When this is off, Android blocks screenshots of the pages with photos, yours too. The list of recent apps hides them. Before Android 13 it only does that while this is off.',
+          'camera' => 'Camera',
+          'cameraDenied' =>
+            'Nikki may not use the camera. You can choose a photo instead, or allow the camera in Android\'s settings.',
+          'cameraFailed' =>
+            'The camera did not start. You can choose a photo instead.',
+          'openAppSettings' => 'Open settings',
+          'switchCamera' => 'Switch camera',
+          'showGuide' => 'Show the last photo',
+          'hideGuide' => 'Hide the last photo',
+          'guideStrength' => 'How strong the last photo shows',
+          'restoreKeepsPhotos' =>
+            'Your progress photos are not in this backup. They stay on this phone.',
+          'besidesQuestion' => 'Where are the photos?',
+          'restoreWithoutFiles' => 'Without them',
           'labMarkerLh' => 'LH (luteinizing hormone)',
           'labMarkerFsh' => 'FSH (follicle-stimulating hormone)',
           'labMarkerProlactin' => 'Prolactin',
@@ -6566,6 +6710,67 @@ extension on Translations {
           'labReport' => 'Report',
           'labAddReport' => 'Save and add the report',
           'labAddReportHint' => 'As a photo or PDF',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Other',
+          'intravenous' => 'Intravenous',
+          'thatIs' => ({required Object count}) => 'that is ${count}',
+          'takeTitle' => 'To take',
+          'pen' => 'Pen',
+          'penHint' => 'By volume, set doses or clicks',
+          'newPen' => 'New pen',
+          'penKind' => 'How the pen counts',
+          'penByVolume' => 'By volume',
+          'penByDoses' => 'Set doses',
+          'penByClicks' => 'Clicks',
+          'penByVolumeHint' =>
+            'You know the amount and the liquid in the whole pen.',
+          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
+          'penByClicksHint' => 'You dial the dose in clicks.',
+          'penDoses' => 'Doses in the full pen',
+          'penClicks' => 'Clicks in the full pen',
+          'penAmount' => 'Amount in the pen',
+          'penVolume' => 'Liquid in the pen',
+          'amountPerDose' => 'Amount per dose',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
+          'nasalSpray' => 'Nasal spray',
+          'nasalSprayHint' => 'Counts the sprays in the bottle',
+          'newNasalSpray' => 'New nasal spray',
+          'spraysPerBottle' => 'Sprays in the full bottle',
+          'amountPerSpray' => 'Amount per spray',
+          'sprayVolume' => 'Liquid per spray',
+          'sprayVolumeHint' => 'Only needed if you add liquid later.',
+          'tablets' => 'Capsules or tablets',
+          'tabletsHint' => 'By piece, with batch and expiry',
+          'newTablets' => 'New capsules or tablets',
+          'piecesPerPack' => 'Pieces in the full pack',
+          'amountPerPiece' => 'Amount per piece',
+          'wholeHolds' => 'Full it holds',
+          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
+          'enterInsteadUnits' => 'units',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
+          'contentsInStart' => ({required Object start}) =>
+              'Correct the contents at "${start}" on its page.',
+          'addSprayLiquidHint' => 'Each spray then holds less.',
+          'trackDetails' => 'Stage, batch and expiry',
+          'trackDetailsHint' => 'Opens a page with the history of this supply',
+          'problemNoSprayVolume' =>
+            'The liquid per spray is missing. Enter it at the start of this bottle.',
+          'problemTakesNoLiquid' => 'No liquid can be added to this',
+          'problemNotWhole' =>
+            'This is not a whole number. Exactly this much is taken off what is left.',
+          'problemDifferentMeasures' =>
+            'The two count differently. See each below.',
+          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} taken, that was ${dose}',
+          'unitStaysAfterDoses' =>
+            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6925,6 +7130,33 @@ extension on Translations {
                 one: 'week',
                 other: 'weeks',
               ),
+          'deleteProgressPhotosQuestion' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Delete your photo?',
+                other: 'Delete all ${count} photos?',
+              ),
+          'besidesHint' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one:
+                    'A photo or certificate lies beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+                other:
+                    '${count} photos and certificates lie beside this backup, in the folder “nikki_files”. Choose the folder the backup is in.',
+              ),
+          'filesNotRestored' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'Backup restored. One photo or certificate was not found.',
+                other:
+                    'Backup restored. ${count} photos and certificates were not found.',
+              ),
+          'labMoreValues' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} more value',
+                other: '${count} more values',
+              ),
           'unitDoses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -6942,12 +7174,6 @@ extension on Translations {
                 count,
                 one: 'spray',
                 other: 'sprays',
-              ),
-          'labMoreValues' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: '${count} more value',
-                other: '${count} more values',
               ),
           _ => null,
         };

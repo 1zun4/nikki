@@ -99,6 +99,7 @@ void main() {
         'nikki_symptom_checks',
         'nikki_symptoms',
         'nikki_lab_results',
+        'nikki_photos',
       ]),
     );
     expect(await db.rawQuery('PRAGMA foreign_keys'), [
@@ -226,6 +227,20 @@ void main() {
         'days': '["2026-01-19T00:00:00.000Z"]',
         'checkId': 8,
         'enteredAt': '2026-01-20T18:30:00.000Z',
+      });
+      await db.insert('nikki_photos', {
+        'id': 12,
+        'pose': 'front',
+        'takenOn': '2026-01-21T00:00:00.000Z',
+        'enteredAt': '2026-01-21T18:30:00.000Z',
+      });
+      await db.insert('nikki_files', {
+        'id': 13,
+        'photoId': 12,
+        'name': '',
+        'type': 'jpg',
+        'addedOn': '2026-01-21T00:00:00.000Z',
+        'hash': 'ab',
       });
       Future<Map<String, Object?>> own() async => (await db.dump())
         ..removeWhere((table, _) => !table.startsWith('nikki_'));
@@ -504,8 +519,11 @@ void main() {
   });
 
   for (final (release, missing) in [
-    ('0.4.0', {'batches', 'files', 'symptoms', 'lab results'}),
-    ('0.5.0', {'batches', 'files', 'lab results'}),
+    (
+      '0.4.0',
+      {'batches', 'files', 'symptoms', 'lab results', 'pens', 'photos'}
+    ),
+    ('0.5.0', {'batches', 'files', 'lab results', 'pens', 'photos'}),
   ]) {
     test('update_test SQL files fit the tables of $release', () async {
       final db = await emptyDatabase();
@@ -576,6 +594,7 @@ void main() {
       'scripts/update_test/nikki_files.sql',
       'scripts/update_test/nikki_symptom_checks.sql',
       'scripts/update_test/nikki_symptoms.sql',
+      'scripts/update_test/nikki_photos.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);
@@ -598,6 +617,7 @@ void main() {
       'nikki_symptom_checks',
       'nikki_symptoms',
       'nikki_lab_results',
+      'nikki_photos',
     ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);

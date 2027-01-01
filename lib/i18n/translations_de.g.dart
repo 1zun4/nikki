@@ -686,7 +686,7 @@ class TranslationsDe extends Translations
       'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.';
   @override
   String get dailyBackupHint =>
-      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
+      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben. Fotos und Zertifikate liegen daneben in „nikki_files“, jedes nur einmal.\n\nWer diese Dateien bekommt, kann dein ganzes Tagebuch lesen.';
   @override
   String get dailyBackupOff =>
       'In einen Ordner deiner Wahl, wenn du Nikki öffnest';
@@ -2744,116 +2744,94 @@ class TranslationsDe extends Translations
   @override
   String lessThan({required Object value}) => 'weniger als ${value}';
   @override
-  String get intranasal => 'Nasal';
+  String get progressPhotos => 'Verlaufsfotos';
   @override
-  String get otherRoute => 'Andere';
+  String get addProgressPhoto => 'Foto hinzufügen';
   @override
-  String get intravenous => 'Intravenös';
+  String get editProgressPhoto => 'Foto ändern';
   @override
-  String thatIs({required Object count}) => 'das sind ${count}';
+  String get deleteProgressPhoto => 'Dieses Foto löschen?';
   @override
-  String get takeTitle => 'Zu nehmen';
+  String get deleteProgressPhotos => 'Alle Fotos löschen';
   @override
-  String get pen => 'Pen';
+  String get deleteProgressPhotoHint =>
+      'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.';
   @override
-  String get penHint => 'Nach Volumen, festen Dosen oder Klicks';
+  String get noProgressPhotos =>
+      'Noch keine Fotos. Sie bleiben in Nikki auf diesem Handy und tauchen nie in deiner Galerie auf.';
   @override
-  String get newPen => 'Neuer Pen';
+  String get pose => 'Pose';
   @override
-  String get penKind => 'Wie der Pen zählt';
+  String get poseFront => 'Vorne';
   @override
-  String get penByVolume => 'Nach Volumen';
+  String get poseSide => 'Seite';
   @override
-  String get penByDoses => 'Feste Dosen';
+  String get poseBack => 'Hinten';
   @override
-  String get penByClicks => 'Klicks';
+  String get poseFace => 'Gesicht';
   @override
-  String get penByVolumeHint =>
-      'Du kennst Menge und Flüssigkeit im ganzen Pen.';
+  String get poseOther => 'Andere Pose';
   @override
-  String get penByDosesHint => 'Er gibt eine feste Zahl gleicher Dosen ab.';
+  String get allPoses => 'Alle Posen';
   @override
-  String get penByClicksHint => 'Du stellst die Dosis in Klicks ein.';
+  String get photoDate => 'Datum';
   @override
-  String get penDoses => 'Dosen im vollen Pen';
+  String get choosePhoto => 'Foto wählen';
   @override
-  String get penClicks => 'Klicks im vollen Pen';
+  String get photoStrippedHint =>
+      'Nikki behält eine eigene Kopie ohne Ort, Gerät und Namen. Das Foto, das du wählst, bleibt, wo es ist.';
   @override
-  String get penAmount => 'Menge im Pen';
+  String get notAPhoto => 'Nikki kann diese Datei nicht als Foto lesen.';
   @override
-  String get penVolume => 'Flüssigkeit im Pen';
+  String get photoMissing => 'Dieses Foto ist nicht auf diesem Handy.';
   @override
-  String get amountPerDose => 'Menge pro Dosis';
+  String get comparePhotos => 'Vergleichen';
   @override
-  String penAmountOptional({required Object unit}) =>
-      'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.';
+  String get compareNeedsTwo => 'Zum Vergleichen brauchst du zwei Fotos.';
   @override
-  String get nasalSpray => 'Nasen­spray';
+  String get changePhoto => 'Anderes Foto wählen';
   @override
-  String get nasalSprayHint => 'Zählt die Sprühstöße in der Flasche';
+  String get noWeightThatDay => 'Kein Gewicht an dem Tag';
   @override
-  String get newNasalSpray => 'Neues Nasenspray';
+  String photoOf({required Object pose, required Object date}) =>
+      '${pose}, ${date}';
   @override
-  String get spraysPerBottle => 'Sprühstöße in der vollen Flasche';
+  String get photoSettings => 'Foto-Einstellungen';
   @override
-  String get amountPerSpray => 'Menge pro Sprühstoß';
+  String get photosInBackups => 'Verlaufsfotos in Backups';
   @override
-  String get sprayVolume => 'Flüssigkeit pro Sprühstoß';
+  String get photosInBackupsHint =>
+      'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, fehlen sie in neuen Backups und sind weg, wenn du dieses Handy verlierst. Backups, die es schon gibt, behalten sie.';
   @override
-  String get sprayVolumeHint =>
-      'Nur nötig, wenn du später Flüssigkeit zugibst.';
+  String get allowPhotoScreenshots => 'Screenshots erlauben';
   @override
-  String get tablets => 'Kapseln oder Tabletten';
+  String get allowPhotoScreenshotsHint =>
+      'Ist das aus, sperrt Android Screenshots der Seiten mit Fotos, auch deine. Die Liste der letzten Apps verbirgt sie. Vor Android 13 tut sie das nur, solange das hier aus ist.';
   @override
-  String get tabletsHint => 'Stückweise, mit Charge und Ablaufdatum';
+  String get camera => 'Kamera';
   @override
-  String get newTablets => 'Neue Kapseln oder Tabletten';
+  String get cameraDenied =>
+      'Nikki darf die Kamera nicht benutzen. Du kannst stattdessen ein Foto wählen oder die Kamera in den Einstellungen von Android erlauben.';
   @override
-  String get piecesPerPack => 'Stück in der vollen Packung';
+  String get cameraFailed =>
+      'Die Kamera ist nicht gestartet. Du kannst stattdessen ein Foto wählen.';
   @override
-  String get amountPerPiece => 'Menge pro Stück';
+  String get openAppSettings => 'Einstellungen öffnen';
   @override
-  String get wholeHolds => 'Voll darin';
+  String get switchCamera => 'Kamera wechseln';
   @override
-  String enterInstead({required Object unit}) => '${unit} eingeben';
+  String get showGuide => 'Letztes Foto zeigen';
   @override
-  String get enterInsteadUnits => 'Einheiten';
+  String get hideGuide => 'Letztes Foto ausblenden';
   @override
-  String penNeedsAmount({required Object unit}) =>
-      'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.';
+  String get guideStrength => 'Wie stark das letzte Foto zu sehen ist';
   @override
-  String supplyInOtherUnit({required Object entered, required Object unit}) =>
-      'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.';
+  String get restoreKeepsPhotos =>
+      'Deine Verlaufsfotos sind nicht in diesem Backup. Sie bleiben auf diesem Handy.';
   @override
-  String contentsInStart({required Object start}) =>
-      'Berichtige den Inhalt unter „${start}“ auf seiner Seite.';
+  String get besidesQuestion => 'Wo sind die Fotos?';
   @override
-  String get addSprayLiquidHint => 'Jeder Sprühstoß enthält dann weniger.';
-  @override
-  String get trackDetails => 'Status, Charge und Ablaufdatum';
-  @override
-  String get trackDetailsHint =>
-      'Öffnet eine Seite mit dem Verlauf dieses Vorrats';
-  @override
-  String get problemNoSprayVolume =>
-      'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.';
-  @override
-  String get problemTakesNoLiquid =>
-      'Hier lässt sich keine Flüssigkeit zugeben';
-  @override
-  String get problemNotWhole =>
-      'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.';
-  @override
-  String get problemDifferentMeasures =>
-      'Die beiden zählen verschieden. Sieh unten bei jedem nach.';
-  @override
-  String countsOnly({required Object unit}) => 'Zählt nur ${unit}';
-  @override
-  String keepCountAnswer({required Object count, required Object dose}) =>
-      '${count} genommen, das waren ${dose}';
-  @override
-  String get unitStaysAfterDoses =>
-      'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.';
+  String get restoreWithoutFiles => 'Ohne sie';
   @override
   String get labMarkerLh => 'LH (luteinisierendes Hormon)';
   @override
@@ -3031,6 +3009,117 @@ class TranslationsDe extends Translations
   String get labAddReport => 'Speichern und Befund hinzufügen';
   @override
   String get labAddReportHint => 'Als Foto oder PDF';
+  @override
+  String get intranasal => 'Nasal';
+  @override
+  String get otherRoute => 'Andere';
+  @override
+  String get intravenous => 'Intravenös';
+  @override
+  String thatIs({required Object count}) => 'das sind ${count}';
+  @override
+  String get takeTitle => 'Zu nehmen';
+  @override
+  String get pen => 'Pen';
+  @override
+  String get penHint => 'Nach Volumen, festen Dosen oder Klicks';
+  @override
+  String get newPen => 'Neuer Pen';
+  @override
+  String get penKind => 'Wie der Pen zählt';
+  @override
+  String get penByVolume => 'Nach Volumen';
+  @override
+  String get penByDoses => 'Feste Dosen';
+  @override
+  String get penByClicks => 'Klicks';
+  @override
+  String get penByVolumeHint =>
+      'Du kennst Menge und Flüssigkeit im ganzen Pen.';
+  @override
+  String get penByDosesHint => 'Er gibt eine feste Zahl gleicher Dosen ab.';
+  @override
+  String get penByClicksHint => 'Du stellst die Dosis in Klicks ein.';
+  @override
+  String get penDoses => 'Dosen im vollen Pen';
+  @override
+  String get penClicks => 'Klicks im vollen Pen';
+  @override
+  String get penAmount => 'Menge im Pen';
+  @override
+  String get penVolume => 'Flüssigkeit im Pen';
+  @override
+  String get amountPerDose => 'Menge pro Dosis';
+  @override
+  String penAmountOptional({required Object unit}) =>
+      'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.';
+  @override
+  String get nasalSpray => 'Nasen­spray';
+  @override
+  String get nasalSprayHint => 'Zählt die Sprühstöße in der Flasche';
+  @override
+  String get newNasalSpray => 'Neues Nasenspray';
+  @override
+  String get spraysPerBottle => 'Sprühstöße in der vollen Flasche';
+  @override
+  String get amountPerSpray => 'Menge pro Sprühstoß';
+  @override
+  String get sprayVolume => 'Flüssigkeit pro Sprühstoß';
+  @override
+  String get sprayVolumeHint =>
+      'Nur nötig, wenn du später Flüssigkeit zugibst.';
+  @override
+  String get tablets => 'Kapseln oder Tabletten';
+  @override
+  String get tabletsHint => 'Stückweise, mit Charge und Ablaufdatum';
+  @override
+  String get newTablets => 'Neue Kapseln oder Tabletten';
+  @override
+  String get piecesPerPack => 'Stück in der vollen Packung';
+  @override
+  String get amountPerPiece => 'Menge pro Stück';
+  @override
+  String get wholeHolds => 'Voll darin';
+  @override
+  String enterInstead({required Object unit}) => '${unit} eingeben';
+  @override
+  String get enterInsteadUnits => 'Einheiten';
+  @override
+  String penNeedsAmount({required Object unit}) =>
+      'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.';
+  @override
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.';
+  @override
+  String contentsInStart({required Object start}) =>
+      'Berichtige den Inhalt unter „${start}“ auf seiner Seite.';
+  @override
+  String get addSprayLiquidHint => 'Jeder Sprühstoß enthält dann weniger.';
+  @override
+  String get trackDetails => 'Status, Charge und Ablaufdatum';
+  @override
+  String get trackDetailsHint =>
+      'Öffnet eine Seite mit dem Verlauf dieses Vorrats';
+  @override
+  String get problemNoSprayVolume =>
+      'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.';
+  @override
+  String get problemTakesNoLiquid =>
+      'Hier lässt sich keine Flüssigkeit zugeben';
+  @override
+  String get problemNotWhole =>
+      'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.';
+  @override
+  String get problemDifferentMeasures =>
+      'Die beiden zählen verschieden. Sieh unten bei jedem nach.';
+  @override
+  String countsOnly({required Object unit}) => 'Zählt nur ${unit}';
+  @override
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} genommen, das waren ${dose}';
+  @override
+  String get unitStaysAfterDoses =>
+      'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -3448,6 +3537,38 @@ class TranslationsDe extends Translations
         other: 'Wochen',
       );
   @override
+  String deleteProgressPhotosQuestion({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Dein Foto löschen?',
+        other: 'Alle ${count} Fotos löschen?',
+      );
+  @override
+  String besidesHint({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            'Ein Foto oder Zertifikat liegt neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+        other:
+            '${count} Fotos und Zertifikate liegen neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+      );
+  @override
+  String filesNotRestored({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
+        other:
+            'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
+      );
+  @override
+  String labMoreValues({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} weiterer Wert',
+        other: '${count} weitere Werte',
+      );
+  @override
   String unitDoses({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3467,13 +3588,6 @@ class TranslationsDe extends Translations
         count,
         one: 'Sprühstoß',
         other: 'Sprühstöße',
-      );
-  @override
-  String labMoreValues({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: '${count} weiterer Wert',
-        other: '${count} weitere Werte',
       );
 }
 
@@ -3830,7 +3944,7 @@ extension on TranslationsDe {
           'dailyBackupFailedHint' => ({required Object folder}) =>
               'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.',
           'dailyBackupHint' =>
-            'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
+            'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben. Fotos und Zertifikate liegen daneben in „nikki_files“, jedes nur einmal.\n\nWer diese Dateien bekommt, kann dein ganzes Tagebuch lesen.',
           'dailyBackupOff' =>
             'In einen Ordner deiner Wahl, wenn du Nikki öffnest',
           'dailyBackupOn' => ({required Object folder, required Object date}) =>
@@ -5014,67 +5128,55 @@ extension on TranslationsDe {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} bis ${to}',
           'lessThan' => ({required Object value}) => 'weniger als ${value}',
-          'intranasal' => 'Nasal',
-          'otherRoute' => 'Andere',
-          'intravenous' => 'Intravenös',
-          'thatIs' => ({required Object count}) => 'das sind ${count}',
-          'takeTitle' => 'Zu nehmen',
-          'pen' => 'Pen',
-          'penHint' => 'Nach Volumen, festen Dosen oder Klicks',
-          'newPen' => 'Neuer Pen',
-          'penKind' => 'Wie der Pen zählt',
-          'penByVolume' => 'Nach Volumen',
-          'penByDoses' => 'Feste Dosen',
-          'penByClicks' => 'Klicks',
-          'penByVolumeHint' => 'Du kennst Menge und Flüssigkeit im ganzen Pen.',
-          'penByDosesHint' => 'Er gibt eine feste Zahl gleicher Dosen ab.',
-          'penByClicksHint' => 'Du stellst die Dosis in Klicks ein.',
-          'penDoses' => 'Dosen im vollen Pen',
-          'penClicks' => 'Klicks im vollen Pen',
-          'penAmount' => 'Menge im Pen',
-          'penVolume' => 'Flüssigkeit im Pen',
-          'amountPerDose' => 'Menge pro Dosis',
-          'penAmountOptional' => ({required Object unit}) =>
-              'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.',
-          'nasalSpray' => 'Nasen­spray',
-          'nasalSprayHint' => 'Zählt die Sprühstöße in der Flasche',
-          'newNasalSpray' => 'Neues Nasenspray',
-          'spraysPerBottle' => 'Sprühstöße in der vollen Flasche',
-          'amountPerSpray' => 'Menge pro Sprühstoß',
-          'sprayVolume' => 'Flüssigkeit pro Sprühstoß',
-          'sprayVolumeHint' => 'Nur nötig, wenn du später Flüssigkeit zugibst.',
-          'tablets' => 'Kapseln oder Tabletten',
-          'tabletsHint' => 'Stückweise, mit Charge und Ablaufdatum',
-          'newTablets' => 'Neue Kapseln oder Tabletten',
-          'piecesPerPack' => 'Stück in der vollen Packung',
-          'amountPerPiece' => 'Menge pro Stück',
-          'wholeHolds' => 'Voll darin',
-          'enterInstead' => ({required Object unit}) => '${unit} eingeben',
-          'enterInsteadUnits' => 'Einheiten',
-          'penNeedsAmount' => ({required Object unit}) =>
-              'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.',
-          'supplyInOtherUnit' => (
-                  {required Object entered, required Object unit}) =>
-              'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.',
-          'contentsInStart' => ({required Object start}) =>
-              'Berichtige den Inhalt unter „${start}“ auf seiner Seite.',
-          'addSprayLiquidHint' => 'Jeder Sprühstoß enthält dann weniger.',
-          'trackDetails' => 'Status, Charge und Ablaufdatum',
-          'trackDetailsHint' =>
-            'Öffnet eine Seite mit dem Verlauf dieses Vorrats',
-          'problemNoSprayVolume' =>
-            'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.',
-          'problemTakesNoLiquid' => 'Hier lässt sich keine Flüssigkeit zugeben',
-          'problemNotWhole' =>
-            'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.',
-          'problemDifferentMeasures' =>
-            'Die beiden zählen verschieden. Sieh unten bei jedem nach.',
-          'countsOnly' => ({required Object unit}) => 'Zählt nur ${unit}',
-          'keepCountAnswer' => (
-                  {required Object count, required Object dose}) =>
-              '${count} genommen, das waren ${dose}',
-          'unitStaysAfterDoses' =>
-            'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.',
+          'progressPhotos' => 'Verlaufsfotos',
+          'addProgressPhoto' => 'Foto hinzufügen',
+          'editProgressPhoto' => 'Foto ändern',
+          'deleteProgressPhoto' => 'Dieses Foto löschen?',
+          'deleteProgressPhotos' => 'Alle Fotos löschen',
+          'deleteProgressPhotoHint' =>
+            'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.',
+          'noProgressPhotos' =>
+            'Noch keine Fotos. Sie bleiben in Nikki auf diesem Handy und tauchen nie in deiner Galerie auf.',
+          'pose' => 'Pose',
+          'poseFront' => 'Vorne',
+          'poseSide' => 'Seite',
+          'poseBack' => 'Hinten',
+          'poseFace' => 'Gesicht',
+          'poseOther' => 'Andere Pose',
+          'allPoses' => 'Alle Posen',
+          'photoDate' => 'Datum',
+          'choosePhoto' => 'Foto wählen',
+          'photoStrippedHint' =>
+            'Nikki behält eine eigene Kopie ohne Ort, Gerät und Namen. Das Foto, das du wählst, bleibt, wo es ist.',
+          'notAPhoto' => 'Nikki kann diese Datei nicht als Foto lesen.',
+          'photoMissing' => 'Dieses Foto ist nicht auf diesem Handy.',
+          'comparePhotos' => 'Vergleichen',
+          'compareNeedsTwo' => 'Zum Vergleichen brauchst du zwei Fotos.',
+          'changePhoto' => 'Anderes Foto wählen',
+          'noWeightThatDay' => 'Kein Gewicht an dem Tag',
+          'photoOf' => ({required Object pose, required Object date}) =>
+              '${pose}, ${date}',
+          'photoSettings' => 'Foto-Einstellungen',
+          'photosInBackups' => 'Verlaufsfotos in Backups',
+          'photosInBackupsHint' =>
+            'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, fehlen sie in neuen Backups und sind weg, wenn du dieses Handy verlierst. Backups, die es schon gibt, behalten sie.',
+          'allowPhotoScreenshots' => 'Screenshots erlauben',
+          'allowPhotoScreenshotsHint' =>
+            'Ist das aus, sperrt Android Screenshots der Seiten mit Fotos, auch deine. Die Liste der letzten Apps verbirgt sie. Vor Android 13 tut sie das nur, solange das hier aus ist.',
+          'camera' => 'Kamera',
+          'cameraDenied' =>
+            'Nikki darf die Kamera nicht benutzen. Du kannst stattdessen ein Foto wählen oder die Kamera in den Einstellungen von Android erlauben.',
+          'cameraFailed' =>
+            'Die Kamera ist nicht gestartet. Du kannst stattdessen ein Foto wählen.',
+          'openAppSettings' => 'Einstellungen öffnen',
+          'switchCamera' => 'Kamera wechseln',
+          'showGuide' => 'Letztes Foto zeigen',
+          'hideGuide' => 'Letztes Foto ausblenden',
+          'guideStrength' => 'Wie stark das letzte Foto zu sehen ist',
+          'restoreKeepsPhotos' =>
+            'Deine Verlaufsfotos sind nicht in diesem Backup. Sie bleiben auf diesem Handy.',
+          'besidesQuestion' => 'Wo sind die Fotos?',
+          'restoreWithoutFiles' => 'Ohne sie',
           'labMarkerLh' => 'LH (luteinisierendes Hormon)',
           'labMarkerFsh' => 'FSH (follikelstimulierendes Hormon)',
           'labMarkerProlactin' => 'Prolaktin',
@@ -5167,6 +5269,67 @@ extension on TranslationsDe {
           'labReport' => 'Befund',
           'labAddReport' => 'Speichern und Befund hinzufügen',
           'labAddReportHint' => 'Als Foto oder PDF',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Andere',
+          'intravenous' => 'Intravenös',
+          'thatIs' => ({required Object count}) => 'das sind ${count}',
+          'takeTitle' => 'Zu nehmen',
+          'pen' => 'Pen',
+          'penHint' => 'Nach Volumen, festen Dosen oder Klicks',
+          'newPen' => 'Neuer Pen',
+          'penKind' => 'Wie der Pen zählt',
+          'penByVolume' => 'Nach Volumen',
+          'penByDoses' => 'Feste Dosen',
+          'penByClicks' => 'Klicks',
+          'penByVolumeHint' => 'Du kennst Menge und Flüssigkeit im ganzen Pen.',
+          'penByDosesHint' => 'Er gibt eine feste Zahl gleicher Dosen ab.',
+          'penByClicksHint' => 'Du stellst die Dosis in Klicks ein.',
+          'penDoses' => 'Dosen im vollen Pen',
+          'penClicks' => 'Klicks im vollen Pen',
+          'penAmount' => 'Menge im Pen',
+          'penVolume' => 'Flüssigkeit im Pen',
+          'amountPerDose' => 'Menge pro Dosis',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Ohne Angabe zählt Nikki nur Klicks. Dann passt der Pen zu keiner Dosis in ${unit}.',
+          'nasalSpray' => 'Nasen­spray',
+          'nasalSprayHint' => 'Zählt die Sprühstöße in der Flasche',
+          'newNasalSpray' => 'Neues Nasenspray',
+          'spraysPerBottle' => 'Sprühstöße in der vollen Flasche',
+          'amountPerSpray' => 'Menge pro Sprühstoß',
+          'sprayVolume' => 'Flüssigkeit pro Sprühstoß',
+          'sprayVolumeHint' => 'Nur nötig, wenn du später Flüssigkeit zugibst.',
+          'tablets' => 'Kapseln oder Tabletten',
+          'tabletsHint' => 'Stückweise, mit Charge und Ablaufdatum',
+          'newTablets' => 'Neue Kapseln oder Tabletten',
+          'piecesPerPack' => 'Stück in der vollen Packung',
+          'amountPerPiece' => 'Menge pro Stück',
+          'wholeHolds' => 'Voll darin',
+          'enterInstead' => ({required Object unit}) => '${unit} eingeben',
+          'enterInsteadUnits' => 'Einheiten',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'Er zählt nur Klicks, deine Dosis ist in ${unit}. Ergänze die Menge im Pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'Es ist in ${entered} eingetragen, deine Dosis ist in ${unit}. Berichtige den Eintrag.',
+          'contentsInStart' => ({required Object start}) =>
+              'Berichtige den Inhalt unter „${start}“ auf seiner Seite.',
+          'addSprayLiquidHint' => 'Jeder Sprühstoß enthält dann weniger.',
+          'trackDetails' => 'Status, Charge und Ablaufdatum',
+          'trackDetailsHint' =>
+            'Öffnet eine Seite mit dem Verlauf dieses Vorrats',
+          'problemNoSprayVolume' =>
+            'Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.',
+          'problemTakesNoLiquid' => 'Hier lässt sich keine Flüssigkeit zugeben',
+          'problemNotWhole' =>
+            'Das ist keine ganze Zahl. Genau so viel wird vom Rest abgezogen.',
+          'problemDifferentMeasures' =>
+            'Die beiden zählen verschieden. Sieh unten bei jedem nach.',
+          'countsOnly' => ({required Object unit}) => 'Zählt nur ${unit}',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} genommen, das waren ${dose}',
+          'unitStaysAfterDoses' =>
+            'Daraus wurden schon Dosen genommen, darum bleibt die Einheit. Trage es mit dem Rest neu ein und markiere dieses als entsorgt.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5528,6 +5691,34 @@ extension on TranslationsDe {
                 one: 'Woche',
                 other: 'Wochen',
               ),
+          'deleteProgressPhotosQuestion' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Dein Foto löschen?',
+                other: 'Alle ${count} Fotos löschen?',
+              ),
+          'besidesHint' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    'Ein Foto oder Zertifikat liegt neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+                other:
+                    '${count} Fotos und Zertifikate liegen neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+              ),
+          'filesNotRestored' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
+                other:
+                    'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
+              ),
+          'labMoreValues' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} weiterer Wert',
+                other: '${count} weitere Werte',
+              ),
           'unitDoses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5545,12 +5736,6 @@ extension on TranslationsDe {
                 count,
                 one: 'Sprühstoß',
                 other: 'Sprühstöße',
-              ),
-          'labMoreValues' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-                count,
-                one: '${count} weiterer Wert',
-                other: '${count} weitere Werte',
               ),
           _ => null,
         };

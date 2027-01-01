@@ -50,6 +50,8 @@ class PreferencesService extends ChangeNotifier {
   static const _stockLimitsKey = 'stock_limits';
   static const _forecastPlanKey = 'forecast_plan';
   static const _symptomQuestionKey = 'symptom_question';
+  static const _photosInBackupsKey = 'photos_in_backups';
+  static const _photoScreenshotsKey = 'photo_screenshots';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -89,6 +91,8 @@ class PreferencesService extends ChangeNotifier {
     _stockLimitsKey,
     _forecastPlanKey,
     _symptomQuestionKey,
+    _photosInBackupsKey,
+    _photoScreenshotsKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -562,6 +566,40 @@ class PreferencesService extends ChangeNotifier {
     final write = _settings.setInt(_navyFormulaKey, choice.index);
     notifyListeners();
     await write;
+  }
+
+  /// @agent claude-opus-5-6
+  bool get photosInBackups => _settings.getBool(_photosInBackupsKey) ?? false;
+
+  /// @agent claude-opus-5-6
+  Future<void> setPhotosInBackups(bool isOn) async {
+    await _settings.setBool(_photosInBackupsKey, isOn);
+    notifyListeners();
+  }
+
+  /// @agent claude-opus-5-6
+  static Set<int> peopleWithPhotosInBackups(
+    Iterable<Map<String, Object?>> settings,
+  ) =>
+      {
+        for (final row in settings)
+          if (row
+              case {
+                'key': _photosInBackupsKey,
+                'value': 'true',
+                'person': final int person,
+              })
+            person,
+      };
+
+  /// @agent claude-opus-5-6
+  bool get allowsPhotoScreenshots =>
+      _settings.getBool(_photoScreenshotsKey) ?? false;
+
+  /// @agent claude-opus-5-6
+  Future<void> setAllowsPhotoScreenshots(bool isOn) async {
+    await _settings.setBool(_photoScreenshotsKey, isOn);
+    notifyListeners();
   }
 
   /// @agent claude-opus-5-6
