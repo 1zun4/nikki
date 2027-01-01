@@ -3,11 +3,13 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/household.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/person_l10n.dart';
 import 'package:mona/i18n/helpers/stock_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
+import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 typedef _Answer = ({int? person});
@@ -32,7 +34,7 @@ class KeptForTile extends StatelessWidget {
       return;
     }
     final navigator = Navigator.of(context);
-    final person = household.shown.person;
+    final person = context.read<SupplyItemProvider>().repository.person;
     await household.keep(part, person: answer.person);
     final isGone = answer.person != null && answer.person != person;
     if (isGone && !closesItself && context.mounted) navigator.pop();

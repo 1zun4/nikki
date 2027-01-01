@@ -120,16 +120,20 @@ class PeopleStore {
   }) =>
       _db.transaction((txn) => _handOver(txn, schedules, supplies, to: to));
 
-  Future<void> keep(Stocked part, {required int? person}) => keepFor(
-        _db,
-        switch (part) {
-          StockedItem() => 'supply_items',
-          StockedPowder() => 'nikki_vials',
-          StockedBottle() => 'nikki_mixing_liquids',
-        },
-        part.id,
-        person: person,
-      );
+  Future<void> keep(Stocked part, {required int? person}) =>
+      _db.transaction((txn) async {
+        await keepFor(
+          txn,
+          switch (part) {
+            StockedItem() => 'supply_items',
+            StockedPowder() => 'nikki_vials',
+            StockedBottle() => 'nikki_mixing_liquids',
+          },
+          part.id,
+          person: person,
+        );
+        await shareCommonSupplies(txn);
+      });
 
   Future<void> _handOver(
     Transaction txn,

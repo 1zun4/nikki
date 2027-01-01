@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -82,8 +83,7 @@ class _HandedOverCardState extends State<HandedOverCard> {
   void didUpdateWidget(HandedOverCard oldWidget) {
     super.didUpdateWidget(oldWidget);
     final before = {for (final it in oldWidget.schedules) it.id};
-    if (before.length != widget.schedules.length ||
-        !before.containsAll(_idsOfSchedules)) {
+    if (!setEquals(before, _idsOfSchedules)) {
       _read();
     }
   }
@@ -92,7 +92,7 @@ class _HandedOverCardState extends State<HandedOverCard> {
     final ids = _idsOfSchedules;
     final handed =
         await readHandedOver(context.read<Household>(), widget.schedules);
-    if (!mounted || !ids.containsAll(_idsOfSchedules)) return;
+    if (!mounted || !setEquals(ids, _idsOfSchedules)) return;
     setState(() => _handed = handed);
     _tell();
   }
