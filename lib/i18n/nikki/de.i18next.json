@@ -1033,7 +1033,7 @@
   "supplyInOtherUnit": "Es ist in {{entered}} eingetragen, deine Dosis ist in {{unit}}. Berichtige den Eintrag.",
   "contentsInStart": "Berichtige den Inhalt unter „{{start}}“ auf seiner Seite.",
   "addSprayLiquidHint": "Jeder Sprühstoß enthält dann weniger.",
-  "trackDetails": "Status, Charge und Ablaufdatum",
+  "trackDetails": "Status, Charge und Ablauf",
   "trackDetailsHint": "Öffnet eine Seite mit dem Verlauf dieses Vorrats",
   "problemNoSprayVolume": "Die Flüssigkeit pro Sprühstoß fehlt. Trage sie beim Anfang dieser Flasche ein.",
   "problemTakesNoLiquid": "Hier lässt sich keine Flüssigkeit zugeben",
@@ -1465,5 +1465,7 @@
   "everyDay": "Jeden Tag",
   "takenInLastDays": "{{percent}} % in den letzten {{count}} Tagen genommen",
   "deleteScheduleHint": "Die eingetragenen Dosen bleiben.",
-  "countsFromDate": "Zählt ab {{date}}"
+  "countsFromDate": "Zählt ab {{date}}",
+  "clearDays": "Leeren",
+  "everythingFor": "Alles für {{time}}"
 }

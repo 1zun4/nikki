@@ -7,21 +7,21 @@ import 'package:mona/data/providers/schedule_state_provider.dart';
 /// @agent claude-opus-5-6
 extension ScheduleColorLook on ScheduleColor {
   Color on(Brightness brightness) => switch ((this, brightness)) {
-        (ScheduleColor.red, Brightness.light) => const Color(0xFFB3261E),
+        (ScheduleColor.red, Brightness.light) => const Color(0xFFC62828),
         (ScheduleColor.red, Brightness.dark) => const Color(0xFFFFB4AB),
-        (ScheduleColor.orange, Brightness.light) => const Color(0xFF944A00),
+        (ScheduleColor.orange, Brightness.light) => const Color(0xFFC75300),
         (ScheduleColor.orange, Brightness.dark) => const Color(0xFFFFB068),
-        (ScheduleColor.yellow, Brightness.light) => const Color(0xFF6D5E00),
+        (ScheduleColor.yellow, Brightness.light) => const Color(0xFF927400),
         (ScheduleColor.yellow, Brightness.dark) => const Color(0xFFE6D04A),
-        (ScheduleColor.green, Brightness.light) => const Color(0xFF1B6C1F),
+        (ScheduleColor.green, Brightness.light) => const Color(0xFF2E7D32),
         (ScheduleColor.green, Brightness.dark) => const Color(0xFF88D97F),
-        (ScheduleColor.teal, Brightness.light) => const Color(0xFF006A6A),
+        (ScheduleColor.teal, Brightness.light) => const Color(0xFF00767A),
         (ScheduleColor.teal, Brightness.dark) => const Color(0xFF4CDADA),
-        (ScheduleColor.blue, Brightness.light) => const Color(0xFF0B57D0),
+        (ScheduleColor.blue, Brightness.light) => const Color(0xFF1A66D6),
         (ScheduleColor.blue, Brightness.dark) => const Color(0xFFA8C7FA),
-        (ScheduleColor.purple, Brightness.light) => const Color(0xFF6F43C0),
+        (ScheduleColor.purple, Brightness.light) => const Color(0xFF7B4BC9),
         (ScheduleColor.purple, Brightness.dark) => const Color(0xFFD3BBFF),
-        (ScheduleColor.pink, Brightness.light) => const Color(0xFFA8216F),
+        (ScheduleColor.pink, Brightness.light) => const Color(0xFFBE2A7F),
         (ScheduleColor.pink, Brightness.dark) => const Color(0xFFFFAFD3),
       };
 }

@@ -300,6 +300,40 @@ void main() {
         }),
         {1: 7, 2: 3},
       );
+      expect(
+        doses([
+          vial(1, '2', owner: yourself),
+          vial(2, '4', owner: 7),
+        ], [
+          Regimen(schedule(dose: '3'))
+        ], others: {
+          7: [Regimen(schedule()), big]
+        }),
+        {1: 0, 2: 3},
+      );
+    });
+
+    test('from a supply that a paused schedule uses, but no ended one', () {
+      final daily = schedule();
+      Regimen marked(RegimenStatus status) => Regimen(daily, changes: [
+            ScheduleChange(
+              before: daily,
+              dateTime: DateTime(2026, 3, 1, 7),
+              status: status,
+            ),
+          ]);
+      final reminder = Regimen(
+        daily,
+        state: ScheduleState(scheduleId: daily.id, reminderOnly: true),
+      );
+      final part = vial(1, '5');
+
+      today(() {
+        expect(Regimen(daily).uses(part), isTrue);
+        expect(marked(RegimenStatus.paused).uses(part), isTrue);
+        expect(marked(RegimenStatus.ended).uses(part), isFalse);
+        expect(reminder.uses(part), isFalse);
+      });
     });
 
     test('as needed only when every amount is the same', () {

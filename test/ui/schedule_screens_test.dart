@@ -19,6 +19,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/schedule_state.dart';
@@ -540,6 +541,23 @@ void main() {
       expect(regimen.changes, isEmpty);
       expect(regimen.state.endDate, Date(year: 2026, month: 5, day: 30));
       expect(regimen.state.note, 'Mornings');
+    });
+
+    testWidgets('that takes nothing when the day was the same', (tester) async {
+      await store(
+        tester,
+        schedule(CycleSchedule(daysOn: 2, daysOff: 5, doses: [at(8)])),
+      );
+      final manager = ScheduleManager(schedules, states);
+      Regimen regimen() => states.regimenOf(schedules.schedules.single);
+      await tester.runAsync(() async {
+        await manager.change(regimen(), status: RegimenStatus.paused);
+        await manager.change(regimen(), status: RegimenStatus.active);
+        final before = regimen();
+        await manager.undoRealigning(before, before.schedule.startDate);
+      });
+      expect([for (final it in regimen().changes) it.status],
+          [RegimenStatus.paused, RegimenStatus.active]);
     });
 
     testWidgets('but not past a later change', (tester) async {

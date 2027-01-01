@@ -12,12 +12,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/app.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/schedule_color.dart';
+import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/providers/diary.dart';
@@ -37,8 +41,10 @@ import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/ui/views/body/day_page.dart';
 import 'package:mona/ui/views/home/settings/data/data_management.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/weekday_block_page.dart';
 import 'package:mona/ui/views/home/settings/settings_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/home/take_together.dart';
@@ -52,10 +58,12 @@ import 'package:mona/ui/views/main_page.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/views/supplies/new_consumable_item_specifics_page.dart';
+import 'package:mona/ui/views/supplies/new_counted_item_page.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
 import 'package:mona/ui/widgets/dropdowns/consumable_type_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/photos_in_backups_tile.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -239,7 +247,10 @@ void main() {
       .navigatorOf(household.shown.person)!;
 
   Future<void> open(WidgetTester tester, Widget page) async {
-    navigator(tester).push(MaterialPageRoute<void>(builder: (_) => page));
+    navigator(tester).push(page is TakeTogetherDialog
+        ? DialogRoute<void>(
+            context: navigator(tester).context, builder: (_) => page)
+        : MaterialPageRoute<void>(builder: (_) => page));
     await flush(tester);
   }
 
@@ -945,8 +956,14 @@ void main() {
       await tester.runAsync(() => household.archive(alex));
       await flush(tester);
       await open(tester, PersonPage(id: alex));
-      await tap(tester, find.text('1 schedule'));
-      expect(find.byType(SchedulesPage), findsNothing);
+      expect(
+        tester
+            .widget<TappableListTile>(find.ancestor(
+                of: find.text('1 schedule'),
+                matching: find.byType(TappableListTile)))
+            .onTap,
+        isNull,
+      );
     });
 
     testWidgets('a new supply asks for whom', (tester) async {
@@ -1194,12 +1211,20 @@ void main() {
               final robin = await household.add('Robin');
               await household.archive(robin);
               final diary = household.diaryOf(other)!;
+              for (final (id, name, color) in [
+                (4, 'Vitamin D3', ScheduleColor.orange),
+                (5, 'Multivitamin', ScheduleColor.blue),
+              ]) {
+                await diary.schedules.add(_pill(id, name));
+                await diary.states
+                    .setState(ScheduleState(scheduleId: id, color: color));
+              }
               await diary.supplies
                   .add(Needle(id: 15, name: 'Needles', amount: 9));
               await diary.manager.takeMedication(
                 takenDose: Decimal.one,
                 takenDateTime: DateTime.now().toUtc(),
-                schedule: diary.schedules.schedules.single,
+                schedule: diary.schedules.schedules.first,
                 medicationItem:
                     diary.supplies.getItemById(11)! as MedicationSupplyItem,
               );
@@ -1234,11 +1259,53 @@ void main() {
               ('household', const HouseholdPage()),
               ('new', const NewPersonPage()),
               ('person', PersonPage(id: other)),
+              ('schedules', SchedulesPage()),
+              ('schedule', const SchedulePage(scheduleId: 4)),
+              (
+                'edit_schedule',
+                EditScheduleMainInfoPage(
+                  schedule:
+                      household.diaryOf(other)!.schedules.getScheduleById(4)!,
+                )
+              ),
+              (
+                'supply',
+                EditItemPage(
+                  item: household.diaryOf(other)!.supplies.getItemById(11)!
+                      as MedicationSupplyItem,
+                )
+              ),
+              (
+                'new_tablets',
+                const NewCountedItemPage(route: AdministrationRoute.oral)
+              ),
+              (
+                'weekdays',
+                WeekdayBlockPage(
+                  number: 1,
+                  schedule:
+                      household.diaryOf(other)!.schedules.getScheduleById(4)!,
+                  unit: null,
+                  hasAmounts: false,
+                )
+              ),
+              (
+                'together',
+                TakeTogetherDialog([
+                  for (final schedule
+                      in household.diaryOf(other)!.schedules.schedules)
+                    IntakeSlot(
+                      schedule: schedule,
+                      status: ScheduleStatus.today,
+                      date: Date.today(),
+                      time: _evening,
+                    ),
+                ])
+              ),
               (
                 'hand_over',
                 HandOverPage(
-                  schedule:
-                      household.diaryOf(other)!.schedules.schedules.single,
+                  schedule: household.diaryOf(other)!.schedules.schedules.first,
                   from: other,
                 )
               ),
@@ -1251,6 +1318,23 @@ void main() {
                 await flush(tester);
               }
               await check(name);
+              if (Platform.environment.containsKey('PICTURES')) {
+                for (final (index, list)
+                    in find.byType(Scrollable).evaluate().indexed.toList()) {
+                  final position =
+                      ((list as StatefulElement).state as ScrollableState)
+                          .position;
+                  if (position.axis != Axis.vertical ||
+                      position.maxScrollExtent < 50) {
+                    continue;
+                  }
+                  position.jumpTo(position.maxScrollExtent);
+                  await flush(tester);
+                  await check('${name}_end$index');
+                  position.jumpTo(0);
+                  await flush(tester);
+                }
+              }
               expect(
                 brokenWords(tester).where(
                     (it) => !_longName.contains(it) && !onHome.contains(it)),

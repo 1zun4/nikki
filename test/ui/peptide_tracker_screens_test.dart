@@ -35,7 +35,7 @@ Map<String, Object?> _export({String notes = 'a bit sore'}) => anExport(
         'calendar_week_starts_on': 'Monday',
       },
       plans: [
-        aPlan(notes: 'evenings', color: 'teal'),
+        aPlan(notes: 'evenings', color: 'plaid'),
         aPlan(compound: 'Semaglutide', person: 'Kim', dosing: [
           aDosing(weekdays: ['Sunday'], amount: '0.5'),
         ]),

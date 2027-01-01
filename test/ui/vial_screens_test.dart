@@ -716,8 +716,11 @@ void main() {
       expect(textOf(tester, 'vialPharmacy'), 'Corner');
       expect(textOf(tester, 'vialLot'), isEmpty);
       expect(textOf(tester, 'vialNote'), isEmpty);
+      await type(tester, 'vialLot', 'L-7');
+      await type(tester, 'vialNote', 'Spare');
       await tapKey(tester, 'newVialAdd');
       final powder = supplies.powders.single;
+      expect([powder.lot, powder.note], ['L-7', 'Spare']);
       expect(powder.amount, mg('10'));
       expect(powder.syringe, SyringeSize.units50);
       expect(powder.expiresOn, isNull);
@@ -728,6 +731,8 @@ void main() {
       await tapKey(tester, 'anotherLikeThis');
       await tapKey(tester, 'newVialAdd');
       expect(supplies.powders, hasLength(2));
+      final copy = supplies.powders.singleWhere((it) => it.id != powder.id);
+      expect([copy.lot, copy.note, copy.brand], [null, null, powder.brand]);
 
       final ready = vialNamed('Ready');
       await show(tester, VialPage(id: ready.id));
@@ -775,8 +780,8 @@ void main() {
     await run(tester, () async {
       await supplies.add(aMedicationSupplyItem(
         name: 'Tablets',
-        totalDose: mg('3'),
-        usedDose: mg('0'),
+        totalDose: mg('4'),
+        usedDose: mg('1'),
         dosePerUnit: mg('2'),
       ));
       await schedules.add(aMedicationSchedule(id: 2, dose: mg('3')));

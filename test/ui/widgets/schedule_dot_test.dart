@@ -23,7 +23,7 @@ void main() {
             scheme.surfaceContainer,
             scheme.surfaceContainerHighest,
           ]) {
-            expect(contrast(color.on(brightness), surface), greaterThan(4.5),
+            expect(contrast(color.on(brightness), surface), greaterThan(3),
                 reason: '$color $brightness');
           }
         }

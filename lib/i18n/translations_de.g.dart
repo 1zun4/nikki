@@ -2830,7 +2830,7 @@ class TranslationsDe extends Translations
   @override
   String get addSprayLiquidHint => 'Jeder Sprühstoß enthält dann weniger.';
   @override
-  String get trackDetails => 'Status, Charge und Ablaufdatum';
+  String get trackDetails => 'Status, Charge und Ablauf';
   @override
   String get trackDetailsHint =>
       'Öffnet eine Seite mit dem Verlauf dieses Vorrats';
@@ -3697,6 +3697,10 @@ class TranslationsDe extends Translations
   String get deleteScheduleHint => 'Die eingetragenen Dosen bleiben.';
   @override
   String countsFromDate({required Object date}) => 'Zählt ab ${date}';
+  @override
+  String get clearDays => 'Leeren';
+  @override
+  String everythingFor({required Object time}) => 'Alles für ${time}';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -5827,7 +5831,7 @@ extension on TranslationsDe {
           'contentsInStart' => ({required Object start}) =>
               'Berichtige den Inhalt unter „${start}“ auf seiner Seite.',
           'addSprayLiquidHint' => 'Jeder Sprühstoß enthält dann weniger.',
-          'trackDetails' => 'Status, Charge und Ablaufdatum',
+          'trackDetails' => 'Status, Charge und Ablauf',
           'trackDetailsHint' =>
             'Öffnet eine Seite mit dem Verlauf dieses Vorrats',
           'problemNoSprayVolume' =>
@@ -6299,6 +6303,8 @@ extension on TranslationsDe {
               '${percent} % in den letzten ${count} Tagen genommen',
           'deleteScheduleHint' => 'Die eingetragenen Dosen bleiben.',
           'countsFromDate' => ({required Object date}) => 'Zählt ab ${date}',
+          'clearDays' => 'Leeren',
+          'everythingFor' => ({required Object time}) => 'Alles für ${time}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,

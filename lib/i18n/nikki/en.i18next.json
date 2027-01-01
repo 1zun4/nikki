@@ -1462,5 +1462,7 @@
   "everyDay": "Every day",
   "takenInLastDays": "{{percent}} % taken in the last {{count}} days",
   "deleteScheduleHint": "The doses you have entered stay.",
-  "countsFromDate": "Counts from {{date}}"
+  "countsFromDate": "Counts from {{date}}",
+  "clearDays": "Clear",
+  "everythingFor": "Everything for {{time}}"
 }

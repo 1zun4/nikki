@@ -252,7 +252,7 @@ class SchedulePage extends StatelessWidget {
     ];
     if (parts.isEmpty && regimen.state.reminderOnly) return const [];
     return [
-      _title(context, t.whatIsLeft),
+      _title(context, parts.isEmpty ? t.nav_supplies : t.whatIsLeft),
       _card([
         for (final part in parts)
           TappableListTile(

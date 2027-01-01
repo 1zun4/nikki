@@ -56,6 +56,7 @@ class UsedByCard extends StatelessWidget {
                 key: ValueKey('usedBy_${regimen.schedule.id}'),
                 leading: Icon(regimen.schedule.administrationRoute.icon),
                 title: regimen.schedule.name,
+                fitsTitle: true,
                 colors: [if (regimen.state.color case final color?) color],
                 subtitle: [
                   if (household != null && household.hasOthers)

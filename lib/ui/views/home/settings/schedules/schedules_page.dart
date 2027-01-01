@@ -69,6 +69,7 @@ class SchedulesPage extends StatelessWidget {
                 for (final schedule in medicationScheduleProvider.schedules)
                   TappableListTile(
                     title: schedule.name,
+                    fitsTitle: true,
                     colors: context.colorsOf(schedule.id),
                     subtitle: switch (context.regimenOf(schedule)) {
                       final regimen => [

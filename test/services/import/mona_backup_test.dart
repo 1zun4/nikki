@@ -201,6 +201,10 @@ void main() {
         state.describes, const RowLink('medication_schedules', '$injections'));
     expect(state.values, {'injectionType': 'subcutaneous'});
 
+    rowOf(backup, 'medication_intakes', lateDose)['injectionType'] = null;
+    rowOf(backup, 'medication_intakes', firstDose)['scheduleId'] = injections;
+    expect((await states()).single.values, {'injectionType': 'intramuscular'});
+
     for (final row in rowsOf(backup, 'medication_intakes')) {
       row['injectionType'] = null;
     }

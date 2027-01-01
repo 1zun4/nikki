@@ -70,7 +70,7 @@ class TakeTogetherDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       scrollable: true,
-      title: Text(t.enterAllAsTaken(
+      title: Text(t.everythingFor(
         time: (slots.first.remindedAt ?? TimeOfDay.fromDateTime(clock.now()))
             .format(context),
       )),

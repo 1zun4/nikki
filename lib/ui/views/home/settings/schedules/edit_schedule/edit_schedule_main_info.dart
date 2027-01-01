@@ -475,6 +475,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             TappableListTile(
               key: const ValueKey('editScheduleSchedulingTile'),
               title: t.scheduling,
+              fitsTitle: true,
               subtitle: regimen.localizedFrequency,
               leading: Icon(Symbols.event_repeat_rounded),
               trailing: Icon(Symbols.chevron_right_rounded),

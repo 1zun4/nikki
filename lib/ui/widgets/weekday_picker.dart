@@ -82,7 +82,7 @@ class WeekdayPicker extends StatelessWidget {
                 onPressed: selectedDays.isEmpty
                     ? null
                     : () => _toggle(selectedDays.toList(), false),
-                child: Text(t.clear),
+                child: Text(t.clearDays),
               ),
             ],
           ),

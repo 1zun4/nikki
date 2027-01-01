@@ -351,7 +351,7 @@ class SupplyItemProvider extends ChangeNotifier {
     final db = await repository.database;
     final id = await db.transaction((txn) async {
       final id = await repository.insert(supplyItem, txn: txn);
-      await keepFor(txn, repository.tableName, id, person: keptFor);
+      await keepFor(txn, 'supply_items', id, person: keptFor);
       return id;
     });
     await fetchItems();

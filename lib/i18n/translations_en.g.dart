@@ -5357,6 +5357,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Counts from {date}'
   String countsFromDate({required Object date}) => 'Counts from ${date}';
 
+  /// en: 'Clear'
+  String get clearDays => 'Clear';
+
+  /// en: 'Everything for {time}'
+  String everythingFor({required Object time}) => 'Everything for ${time}';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -8010,6 +8016,9 @@ extension on Translations {
               '${percent} % taken in the last ${count} days',
           'deleteScheduleHint' => 'The doses you have entered stay.',
           'countsFromDate' => ({required Object date}) => 'Counts from ${date}',
+          'clearDays' => 'Clear',
+          'everythingFor' => ({required Object time}) =>
+              'Everything for ${time}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
