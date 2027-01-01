@@ -663,6 +663,7 @@
         "semaglutide"
       ],
       "aspect": "storage",
+      "routes": ["injection"],
       "text": {
         "en": "In the EU, unopened pens belong in the refrigerator at 2°C to 8°C and must not freeze. An opened 4-dose Ozempic pen or Wegovy FlexTouch pen keeps for 6 weeks, below 30°C or in the refrigerator.",
         "de": "In der EU gehören ungeöffnete Pens bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Ein geöffneter Ozempic-Pen mit 4 Dosen oder Wegovy-FlexTouch-Pen hält 6 Wochen, unter 30 °C oder im Kühlschrank."
@@ -694,6 +695,7 @@
         "semaglutide"
       ],
       "aspect": "storage",
+      "routes": ["injection"],
       "text": {
         "en": "In the US, unopened pens belong in the refrigerator at 2°C to 8°C and must not freeze. An opened Ozempic or Wegovy FlexTouch pen keeps for 56 days, at 15°C to 30°C or in the refrigerator.",
         "de": "In den USA gehören ungeöffnete Pens bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Ein geöffneter Ozempic- oder Wegovy-FlexTouch-Pen hält 56 Tage, bei 15 °C bis 30 °C oder im Kühlschrank."
@@ -723,6 +725,7 @@
         "semaglutide"
       ],
       "aspect": "storage",
+      "routes": ["injection"],
       "text": {
         "en": "Before removing the cap, unopened single-dose Wegovy pens can stay unrefrigerated for up to 28 days (8°C to 30°C in the US, up to 30°C in the EU).",
         "de": "Vor dem Abnehmen der Kappe dürfen ungeöffnete Wegovy-Einzeldosis-Pens bis zu 28 Tage ungekühlt bleiben (8 °C bis 30 °C in den USA, bis 30 °C in der EU)."

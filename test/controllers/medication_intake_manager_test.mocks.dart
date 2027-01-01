@@ -656,6 +656,15 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i16.IntakeSupply>);
 
   @override
+  _i16.Measure? measureOfDeletedVial(int? intakeId) => (super.noSuchMethod(
+        Invocation.method(
+          #measureOfDeletedVial,
+          [intakeId],
+        ),
+        returnValueForMissingStub: null,
+      ) as _i16.Measure?);
+
+  @override
   _i16.VialStage stageOf(_i14.MedicationSupplyItem? item) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -768,6 +777,25 @@ class MockSupplyItemProvider extends _i1.Mock
       (super.noSuchMethod(
         Invocation.method(
           #getItemsForMedication,
+          [
+            molecule,
+            administrationRoute,
+            ester,
+          ],
+        ),
+        returnValue: <_i14.MedicationSupplyItem>[],
+        returnValueForMissingStub: <_i14.MedicationSupplyItem>[],
+      ) as List<_i14.MedicationSupplyItem>);
+
+  @override
+  List<_i14.MedicationSupplyItem> getItemsInOtherUnit(
+    _i25.Molecule? molecule,
+    _i26.AdministrationRoute? administrationRoute,
+    _i27.Ester? ester,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #getItemsInOtherUnit,
           [
             molecule,
             administrationRoute,

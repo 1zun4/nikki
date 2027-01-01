@@ -51,21 +51,22 @@ class VialDetails {
         final text => text,
       };
 
-  List<Widget> fields(VoidCallback onChanged) => [
-        FormDropdownField<SyringeSize?>(
-          key: const ValueKey('vialSyringe'),
-          value: syringe,
-          label: t.syringeSize,
-          items: [
-            DropdownMenuItem(child: Text(t.syringeNone)),
-            for (final size in SyringeSize.values)
-              DropdownMenuItem(value: size, child: Text(size.localizedName)),
-          ],
-          onChanged: (size) {
-            syringe = size;
-            onChanged();
-          },
-        ),
+  List<Widget> fields(VoidCallback onChanged, {bool hasSyringe = true}) => [
+        if (hasSyringe)
+          FormDropdownField<SyringeSize?>(
+            key: const ValueKey('vialSyringe'),
+            value: syringe,
+            label: t.syringeSize,
+            items: [
+              DropdownMenuItem(child: Text(t.syringeNone)),
+              for (final size in SyringeSize.values)
+                DropdownMenuItem(value: size, child: Text(size.localizedName)),
+            ],
+            onChanged: (size) {
+              syringe = size;
+              onChanged();
+            },
+          ),
         FormDateField(
           date: openedOn,
           label: t.openedOn,
@@ -121,8 +122,14 @@ class VialDetails {
 class VialDetailsPage extends StatefulWidget {
   final Vial vial;
   final String name;
+  final bool hasSyringe;
 
-  const VialDetailsPage({super.key, required this.vial, required this.name});
+  const VialDetailsPage({
+    super.key,
+    required this.vial,
+    required this.name,
+    this.hasSyringe = true,
+  });
 
   @override
   State<VialDetailsPage> createState() => _VialDetailsPageState();
@@ -156,6 +163,9 @@ class _VialDetailsPageState extends State<VialDetailsPage>
         submitButtonKey: const ValueKey('vialDetailsSave'),
         isFormValid: !isSaving,
         saveChanges: _save,
-        fields: _details.fields(() => setState(() {})),
+        fields: _details.fields(
+          () => setState(() {}),
+          hasSyringe: widget.hasSyringe,
+        ),
       );
 }

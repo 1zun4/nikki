@@ -226,6 +226,7 @@ class MedicationIntakeManager {
           amount: fromMain,
           strength:
               supplyId == null ? deletedMain!.strength : strengths[supplyId],
+          measure: deletedMain?.measure ?? Measure.milliliters,
         ),
       for (final part in others)
         IntakeSupply(
@@ -236,6 +237,7 @@ class MedicationIntakeManager {
           strength: part.supplyItemId == null
               ? part.strength
               : strengths[part.supplyItemId],
+          measure: part.measure,
         ),
     ]) {
       batch.insert('nikki_intake_supplies', part.toMap());
@@ -254,6 +256,10 @@ class MedicationIntakeManager {
       schedule.administrationRoute,
       schedule.ester,
     );
+    if (options.isNotEmpty && options.every(_supplyItemProvider.isSetAside)) {
+      return false;
+    }
+    options.removeWhere(_supplyItemProvider.isSetAside);
     if (options.length > 1) {
       final lastIntake =
           _medicationIntakeProvider.getLastTakenIntakeForSchedule(schedule.id);
@@ -265,6 +271,12 @@ class MedicationIntakeManager {
     }
     final suggested = suggestMedicationItem(schedule: schedule);
     if (suggested != null && !suggested.canUseDose(dose ?? schedule.dose)) {
+      return false;
+    }
+    if (drawOf(schedule, dose ?? schedule.dose)
+            ?.doesNotFit
+            .contains(VialProblem.notWhole) ??
+        false) {
       return false;
     }
     final consumables = suggestConsumableItems(schedule: schedule);
@@ -663,14 +675,15 @@ class MedicationIntakeManager {
   }
 
   Draw? drawOf(MedicationSchedule schedule, Decimal dose) {
-    if (schedule.administrationRoute != AdministrationRoute.injection ||
-        dose <= Decimal.zero) {
+    if (dose <= Decimal.zero) return null;
+    final item = suggestMedicationItem(schedule: schedule);
+    if (item == null ||
+        !item.administrationRoute.usesContainers &&
+            _supplyItemProvider.historyOf(item.id) == null) {
       return null;
     }
-    final vial = suggestMedicationItem(schedule: schedule);
-    return vial == null
-        ? null
-        : _supplyItemProvider.contentsOf(vial).draw(dose);
+    final contents = _supplyItemProvider.contentsOf(item);
+    return contents.countsOnly(item.molecule) ? null : contents.draw(dose);
   }
 
   Set<DueDose> comingDosesOf(MedicationSchedule schedule) {

@@ -45,6 +45,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/dose_state_look.dart';
 import 'package:mona/ui/views/home/dose_answers.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
+import 'package:mona/ui/widgets/count_entry_tile.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/draw_card.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
@@ -93,7 +94,8 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   late DueDose _due;
   late Decimal _takenDose;
   bool _doseEdited = false;
-  late Decimal _wastedAmount;
+  Decimal _wastedAmount = Decimal.zero;
+  Measure _wastedIn = Measure.milliliters;
   List<Placement> _selectedPlacements = [];
   List<Placement> _orderedPlacements = [];
   List<Placement> _otherPlacements = [];
@@ -195,9 +197,9 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       consumableItems: _isMeasured ? _selectedConsumables : const [],
       schedule: widget.schedule,
       placements: _selectedPlacements,
-      deadSpace: isInjection ? _deadSpace : null,
+      deadSpace: _hasSyringe ? _deadSpace : null,
       notes: notes,
-      wastedAmount: isInjection ? _wastedAmount : null,
+      wastedAmount: isInjection || _main != null ? _wasted : null,
       injectionType: _injectionType,
     );
     if (isExtraDose || syringe != null) {
@@ -218,11 +220,31 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     Navigator.of(context).pop();
   }
 
+  VialHistory? get _main {
+    final supplies = context.read<SupplyItemProvider>();
+    final first = _selectedSupplyItem;
+    if (first is! MedicationSupplyItem) return null;
+    final second = supplies.getItemById(_secondVialId);
+    final takesRest = second is MedicationSupplyItem &&
+        _takenDose > supplies.contentsAt(first, _takenDate).amount;
+    return supplies.historyOf(takesRest ? second.id : first.id);
+  }
+
+  bool get _hasSyringe =>
+      widget.schedule.administrationRoute == AdministrationRoute.injection &&
+      !(_main?.isCounted ?? false);
+
+  Measure get _measure => _main?.measure ?? Measure.milliliters;
+
+  Decimal get _wasted => _wastedIn == _measure ? _wastedAmount : Decimal.zero;
+
   Decimal get _lost =>
-      _wastedAmount +
-      (_deadSpace?.value ?? Decimal.zero) * microlitersToMilliliters;
+      _wasted +
+      (_hasSyringe ? _deadSpace?.value ?? Decimal.zero : Decimal.zero) *
+          microlitersToMilliliters;
 
   SyringeSize? _syringeOf(MedicationSupplyItem vial) {
+    if (!_hasSyringe) return null;
     if (_hasChosenSyringe) return _syringe;
     final last = context
         .read<MedicationIntakeProvider>()
@@ -305,6 +327,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       draw: split?.amounts.draw ??
           contents.draw(_takenDose, lost: _lost, syringe: syringe),
       syringe: syringe,
+      hasSyringe: _hasSyringe,
       onSyringeChanged: (size) => setState(() {
         _syringe = size;
         _hasChosenSyringe = true;
@@ -347,6 +370,10 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             title: t.takeRestFrom,
             onTap: () => _chooseSecondVial(supplies, others),
           ),
+        if (split == null &&
+            contents.strength.value != null &&
+            !contents.countsOnly(vial.molecule))
+          CountEntryTile(contents: contents, onEntered: _onCountEntered),
       ],
     );
   }
@@ -414,9 +441,16 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     }
   }
 
+  void _onCountEntered(Decimal dose) => setState(() {
+        _doseEdited = true;
+        _takenDose = dose;
+        _takenDoseController.text = _amountText(dose);
+      });
+
   void _onWastedAmountChanged(Decimal wastedAmount) {
     setState(() {
       _wastedAmount = wastedAmount;
+      _wastedIn = _measure;
     });
   }
 
@@ -534,7 +568,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     _regimen = context.regimenOf(widget.schedule);
     _due = _dueDose();
     _takenDose = _due.dose;
-    _wastedAmount = Decimal.zero;
     _takenDoseController = TextEditingController(
       text: _amountText(_takenDose),
     );
@@ -685,7 +718,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                   errorText: _takenDoseError,
                   regexFormatter: RegexPatterns.floatNumber),
             if (_selectedSupplyItem case final MedicationSupplyItem supplyItem
-                when isInjection)
+                when isInjection || _main != null)
               _drawCard(supplyItemProvider, supplyItem, supplyItemOptions)
             else if (_selectedSupplyItem
                 case final MedicationSupplyItem supplyItem)
@@ -742,6 +775,12 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 consumables: _selectedConsumables,
                 medicationOptions: supplyItemOptions,
                 consumableOptions: supplyItemProvider.consumableItems,
+                molecule: widget.schedule.molecule,
+                inOtherUnit: supplyItemProvider.getItemsInOtherUnit(
+                  widget.schedule.molecule,
+                  widget.schedule.administrationRoute,
+                  widget.schedule.ester,
+                ),
                 onRemoveMedication: () =>
                     setState(() => _selectedSupplyItem = null),
                 onRemoveConsumableAt: (index) => _onConsumablesChanged(
@@ -754,18 +793,20 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                     [..._selectedConsumables, consumable]),
               ),
             FormSpacer(),
-            if (isInjection && _isMeasured) ...[
+            if ((isInjection || _main != null) && _isMeasured) ...[
               M3ESegmentedColumn(
                 padding: EdgeInsets.zero,
                 margin: EdgeInsets.symmetric(vertical: 8),
                 children: [
-                  DeadSpacePicker(
-                    deadSpace: _deadSpace,
-                    consumables: _selectedConsumables,
-                    onChanged: _onDeadSpaceChanged,
-                  ),
+                  if (_hasSyringe)
+                    DeadSpacePicker(
+                      deadSpace: _deadSpace,
+                      consumables: _selectedConsumables,
+                      onChanged: _onDeadSpaceChanged,
+                    ),
                   WastedAmountTile(
-                    value: _wastedAmount,
+                    value: _wasted,
+                    measure: _measure,
                     onChanged: _onWastedAmountChanged,
                   ),
                 ],

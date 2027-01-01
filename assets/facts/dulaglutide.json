@@ -331,6 +331,7 @@
         "dulaglutide"
       ],
       "aspect": "storage",
+      "routes": ["injection"],
       "text": {
         "en": "Trulicity single-dose pens belong in the original carton in the refrigerator at 2°C to 8°C and must not freeze. If needed, a pen can stay at room temperature up to 30°C for 14 days in total.",
         "de": "Trulicity-Einzeldosis-Pens gehören im Originalkarton bei 2 °C bis 8 °C in den Kühlschrank und dürfen nicht einfrieren. Bei Bedarf darf ein Pen bis 30 °C insgesamt 14 Tage bei Raumtemperatur bleiben."

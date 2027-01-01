@@ -24,6 +24,7 @@ import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
@@ -37,6 +38,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/services/repository.dart';
 import 'package:mona/util/ids.dart';
+import 'package:rational/rational.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/types.dart';
@@ -790,6 +792,67 @@ void main() {
       expect(intakeProvider.takenIntakes.single.scheduleId, 35);
       expect(intakeProvider.takenIntakes.single.medicationSupplyItemId, isNull);
     });
+
+    for (final (stage, dose, isLogged, used) in [
+      (VialStage.reserve, '0.05', false, '0'),
+      (VialStage.inUse, '0.05', true, '0.05'),
+      (VialStage.discarded, '0.05', true, '0'),
+      (VialStage.inUse, '0.075', false, '0'),
+    ]) {
+      test('a reminder of another person: $dose from a spray ${stage.name}',
+          () async {
+        await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+        addTearDown(() => selectedPerson = yourself);
+        selectedPerson = 7;
+        const molecule = Molecule(name: 'vitamin d3', massUnit: 'mg');
+        await scheduleProvider.repository.insert(MedicationSchedule(
+          id: 36,
+          name: 'Sam D3',
+          dose: Decimal.parse(dose),
+          molecule: molecule,
+          administrationRoute: AdministrationRoute.intranasal,
+          dosingBasis: DosingBasis.mass,
+          scheduling:
+              DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
+        ));
+        selectedPerson = yourself;
+        await scheduleProvider.fetchSchedules();
+        expect(
+          await supplyProvider.changeVials((store) => store.addVials(Vial(
+                id: 0,
+                stage: stage,
+                name: 'Spray',
+                molecule: molecule,
+                administrationRoute: AdministrationRoute.intranasal,
+                amount: Decimal.parse('0.5'),
+                startStrength: Rational.parse('0.05'),
+              ))),
+          isNull,
+        );
+        final store = _MemoryNoteStore();
+        final note = ReminderNote(
+          kind: ReminderNoteKind.taken,
+          scheduleId: 36,
+          scheduledTime: DateTime(2026, 6, 1, 8),
+          scheduledDate: Date(year: 2026, month: 6, day: 1),
+          slotTime: const TimeOfDay(hour: 8, minute: 0),
+          tappedAtUtc: DateTime.utc(2026, 6, 1, 8, 5),
+        );
+        await store.write(note.storageKey, note.toJson());
+
+        await drainReminderNotes(
+          scheduleProvider: scheduleProvider,
+          intakeManager: manager,
+          supplyItemProvider: supplyProvider,
+          store: store,
+        );
+        await supplyProvider.fetchItems();
+
+        expect(store.entries, hasLength(isLogged ? 0 : 1));
+        expect(supplyProvider.medicationItems.single.usedDose,
+            Decimal.parse(used));
+      });
+    }
 
     test(
         'NotificationScheduler caps at 200, puts Just taken only on quick-take routes, diffs subsequent runs, and keeps Just taken on past reminders',

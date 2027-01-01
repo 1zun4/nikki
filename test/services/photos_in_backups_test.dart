@@ -236,8 +236,11 @@ void main() {
     });
 
     for (final (version, missing) in [
-      ('0.4.0', ['batches', 'files', 'symptoms', 'lab results', 'photos']),
-      ('0.5.0', ['batches', 'files', 'lab results', 'photos']),
+      (
+        '0.4.0',
+        ['batches', 'files', 'symptoms', 'lab results', 'pens', 'photos']
+      ),
+      ('0.5.0', ['batches', 'files', 'lab results', 'pens', 'photos']),
       ('before the photos', ['photos']),
     ]) {
       test('one of $version comes back beside the photos', () async {

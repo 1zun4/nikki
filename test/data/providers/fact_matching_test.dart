@@ -56,6 +56,28 @@ void main() {
       expect(estradiolFacts, isNot(contains('igf1_oral_estrogen')));
     });
 
+    test('says nothing about a nose, a vein or another way unread', () {
+      List<Fact> at(AdministrationRoute route, {bool isIntravenous = false}) =>
+          factsForSchedule(
+            allFacts: allFacts,
+            scheduleCompounds: const {'semaglutide', 'tirzepatide'},
+            otherActiveCompounds: const {},
+            route: route,
+            isIntravenous: isIntravenous,
+          );
+      expect(at(AdministrationRoute.injection).map((it) => it.id),
+          contains('glp_1_never_share_pen'));
+      for (final facts in [
+        at(AdministrationRoute.intranasal),
+        at(AdministrationRoute.other),
+        at(AdministrationRoute.injection, isIntravenous: true),
+      ]) {
+        expect(facts.where((it) => it.routes.isNotEmpty), isEmpty);
+        expect(
+            facts.map((it) => it.id), isNot(contains('glp_1_never_share_pen')));
+      }
+    });
+
     test('keeps what is about swallowing away from an injection', () {
       Iterable<String> at(String compound, AdministrationRoute route) =>
           factsForSchedule(

@@ -238,7 +238,7 @@ class IntakeTileViewModel {
         schedule.molecule.localizedAmount(dose, schedule.dosingBasis),
       schedule.molecule.localizedNameWithEster(schedule.ester),
       if (_drawFromVial case final draw?)
-        t.drawAmount(draw: draw.localized())
+        draw.localizedHint
       else if (draw != null && !_hasLinkedSupply)
         t.drawAmount(draw: draw!),
       if (mealTiming != null) mealTiming!.localizedName,

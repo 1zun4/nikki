@@ -478,6 +478,7 @@ void main() {
               'supplyItemId': supply.id,
               'amount': '${intake.takenDose}',
               'strength': '${supply.dosePerUnit}',
+              'measure': null,
             },
       ]..sort((a, b) => (a['id']! as int).compareTo(b['id']! as int));
       expect(doses, isNotEmpty);
@@ -518,8 +519,11 @@ void main() {
   });
 
   for (final (release, missing) in [
-    ('0.4.0', {'batches', 'files', 'symptoms', 'lab results', 'photos'}),
-    ('0.5.0', {'batches', 'files', 'lab results', 'photos'}),
+    (
+      '0.4.0',
+      {'batches', 'files', 'symptoms', 'lab results', 'pens', 'photos'}
+    ),
+    ('0.5.0', {'batches', 'files', 'lab results', 'pens', 'photos'}),
   ]) {
     test('update_test SQL files fit the tables of $release', () async {
       final db = await emptyDatabase();
@@ -582,6 +586,8 @@ void main() {
       'scripts/update_test/nikki_mixing_liquids.sql',
       'scripts/update_test/nikki_vial_liquids.sql',
       'scripts/update_test/nikki_intake_supplies.sql',
+      'scripts/update_test/nikki_vials.pen.sql',
+      'scripts/update_test/nikki_intake_supplies.measure.sql',
       'scripts/update_test/nikki_batches.sql',
       'scripts/update_test/blood_tests.sql',
       'scripts/update_test/nikki_lab_results.sql',

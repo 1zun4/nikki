@@ -79,7 +79,7 @@ class ComingDosesCard extends StatelessWidget {
                       case final amount?)
                     amount,
                   if (drawOf?.call(due.dose) case final draw?)
-                    t.drawAmount(draw: draw.localized()),
+                    draw.localizedHint,
                   if (due.draw case final draw?) t.drawAmount(draw: draw),
                 ].join(' • '),
               ),

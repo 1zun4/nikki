@@ -12,6 +12,7 @@ import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/intake_params.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/hormone.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/molecule.dart';
 
 import '../../../fixtures.dart';
@@ -142,6 +143,11 @@ void main() {
       (
         intake: 'a testosterone injection',
         value: injection.copyWith(molecule: KnownMolecules.testosterone),
+        expected: false,
+      ),
+      (
+        intake: 'an injection into a vein',
+        value: injection.copyWith(injectionType: InjectionType.intravenous),
         expected: false,
       ),
       (
