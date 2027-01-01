@@ -585,6 +585,251 @@ void main() {
     }
   });
 
+  group('a damaged file', () {
+    Map<String, Object?> whole() => jsonDecode(utf8.decode(_file({
+          'treatment_plans': [
+            _entry(_plan),
+            _entry(_plan, {
+              'name': 'Nights',
+              'dosing_schedules': [
+                {
+                  'dosing_pattern': 'Cycle',
+                  'days_on': 5,
+                  'days_off': 2,
+                  'dose_times': ['8:00 AM'],
+                  'starts': 'Jan 5, 2026',
+                  'counting_from': 'Jan 7, 2026',
+                  'ends': 'Mar 5, 2026',
+                  'dose': {'amount': '0.3', 'unit': 'mg', 'draw_amount': '10'},
+                },
+              ],
+            }),
+            _entry(_plan, {
+              'name': 'When needed',
+              'dosing_schedules': <Object?>[],
+              'dose_when_needed': {'amount': '1', 'unit': 'mg'},
+            }),
+          ],
+          'treatment_plan_changes': [
+            {
+              'treatment_plan': 'Sermorelin - evenings',
+              'for': 'Sam',
+              'compound': 'Sermorelin',
+              'from': 'Active',
+              'to': 'Paused',
+              'reason': 'Break',
+              'symptoms_named': ['Headache'],
+              'changed': 'Feb 2, 2026 11:00 PM CET',
+            },
+          ],
+          'planned_dose_history': [
+            _entry(_planned),
+            _entry(_planned, {
+              'scheduled_for': 'Feb 1, 2026 10:00 PM CET',
+              'status': 'Skipped',
+              'skip_reason': 'Travel',
+            }),
+          ],
+          'dose_history': [
+            _entry(_dose),
+            _entry(_dose, {
+              'for': 'Alex',
+              'inventory_label': 'a',
+              'dose.second_vial_label': 'b',
+              'dose.second_vial_draw_volume_ml': '0.05',
+            }),
+          ],
+          'inventory': [
+            _entry(_vial, {'label': 'a'}),
+            _entry(_vial, {'label': 'b'}),
+            _entry(_vial, {
+              'status': 'Powder only',
+              'mixing_liquid_volume_ml': null,
+              'remaining_volume_ml': null,
+              'mixed': null,
+            }),
+          ],
+          'low_inventory_thresholds': [
+            {
+              'container': 'Vial',
+              'amount': '20',
+              'unit': '%',
+              'customized': true,
+            },
+          ],
+          'mixing_liquids': [
+            {
+              'kind': 'BAC water',
+              'status': 'Active',
+              'label': 'Kitchen',
+              'used_for': 'Sam',
+              'volume_ml': '30',
+              'added': 'Feb 1, 2026 6:00 PM CET',
+            },
+          ],
+          'batches': [
+            {
+              'kind': 'BAC water',
+              'brand': 'Clearwell',
+              'containers': 2,
+              'added': 'Feb 1, 2026 6:00 PM CET',
+            },
+          ],
+          'injection_locations': [
+            {'name': 'Left Abdomen', 'for': 'Sam'},
+          ],
+          'symptom_checks': [
+            {
+              'kind': 'Baseline',
+              'week_from': 'Jan 26, 2026',
+              'week_to': 'Feb 1, 2026',
+              'answered': 'Feb 2, 2026 8:00 AM CET',
+              'answer': 'Felt fine',
+            },
+          ],
+          'reminders': [
+            {'type': 'dose', 'enabled': true},
+          ],
+        }))) as Map<String, Object?>;
+
+    Future<void> comesInOrSaysWhy(Uint8List bytes, String what) async {
+      final before = await db.dump();
+      try {
+        final incoming =
+            await const PeptideTracker().read(bytes, dayStart: 240);
+        if (incoming == null) return;
+        final merge = await Merge.prepare(db, 'peptide_tracker', incoming.rows);
+        await merge.apply({...merge.rows}, preferences);
+        expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty,
+            reason: what);
+        for (final schedule in (await db.schedules()).values) {
+          DoseHistory(await readRegimen(db, schedule), const [])
+              .between(feb(1), feb(20));
+        }
+        await intakes();
+        await db.supplies();
+        final again =
+            (await const PeptideTracker().read(bytes, dayStart: 240))!;
+        expect(news(await Merge.prepare(db, 'peptide_tracker', again.rows)),
+            isEmpty,
+            reason: what);
+      } on FormatException catch (error) {
+        expect(error.message, isNotEmpty);
+        expect(await db.dump(), before, reason: what);
+      } catch (error, stack) {
+        fail('$what: $error\n$stack');
+      }
+    }
+
+    Future<void> clear() async {
+      await db.execute('PRAGMA foreign_keys = OFF');
+      for (final table in await db.dump().then((it) => it.keys.toList())) {
+        await db.delete(table,
+            where: table == 'nikki_people' ? 'id != 0' : null);
+      }
+      await db.execute('PRAGMA foreign_keys = ON');
+      await preferences.reload(person: 0);
+    }
+
+    for (var seed = 0; seed < 12; seed++) {
+      test('in one field or more, $seed', () async {
+        final random = Random(seed);
+        for (var i = 0; i < 25; i++) {
+          final file = whole();
+          final said = <String>[];
+          for (var n = 0; n <= random.nextInt(3); n++) {
+            final places = <(Object, Object, String)>[];
+            void walk(Object? node, String path) {
+              if (node is Map) {
+                for (final key in node.keys) {
+                  places.add((node, key as Object, '$path/$key'));
+                  walk(node[key], '$path/$key');
+                }
+              } else if (node is List) {
+                for (var at = 0; at < node.length; at++) {
+                  places.add((node, at, '$path/$at'));
+                  walk(node[at], '$path/$at');
+                }
+              }
+            }
+
+            walk(file, '');
+            final (parent, key, path) = places[random.nextInt(places.length)];
+            final old = (parent as dynamic)[key];
+            final value = [
+              null,
+              '',
+              ' ',
+              true,
+              -1,
+              0,
+              1e308,
+              123456789012345,
+              'NaN',
+              '-5',
+              '1e99',
+              '0',
+              'Feb 30, 2026 9:00 PM CET',
+              'Jan 1, 0000 9:00 PM CET',
+              'Dec 31, 9999 9:00 PM CET',
+              'Feb 2, 2026 99:99 PM CET',
+              '💉\u0000|#1/part',
+              <Object?>[],
+              <String, Object?>{},
+              [null],
+              [old],
+              {'x': old},
+              '$old$old',
+              if (old is List) [...old, ...old],
+              'x' * 5000,
+            ];
+            final chosen = value[random.nextInt(value.length)];
+            if (random.nextInt(6) == 0 && parent is Map) {
+              parent.remove(key);
+              said.add('$path gone');
+            } else {
+              (parent as dynamic)[key] = chosen;
+              said.add('$path = '
+                  '${jsonEncode(chosen).split('').take(60).join()}');
+            }
+          }
+          await comesInOrSaysWhy(
+              utf8.encode(jsonEncode(file)), 'seed $seed.$i: $said');
+          await clear();
+        }
+      });
+    }
+
+    test('in its bytes', () async {
+      final random = Random(1);
+      final bytes = utf8.encode(jsonEncode(whole()));
+      for (var i = 0; i < 120; i++) {
+        final damaged = Uint8List.fromList(random.nextBool()
+            ? bytes.sublist(0, random.nextInt(bytes.length))
+            : bytes);
+        for (var n = 0; n < random.nextInt(4) && damaged.isNotEmpty; n++) {
+          damaged[random.nextInt(damaged.length)] = random.nextInt(256);
+        }
+        await comesInOrSaysWhy(damaged, 'bytes $i');
+        await clear();
+      }
+    });
+
+    test('nested without end', () async {
+      const depth = 200000;
+      final nested = '${'[' * depth}${']' * depth}';
+      for (final json in [
+        '{"metadata": {"app": "peptidetracker.ai"}, "x": $nested}',
+        '{"metadata": {"app": "peptidetracker.ai"}, "account": '
+            '{"timezone": "Europe/Berlin", "x": $nested}}',
+      ]) {
+        await expectLater(
+            const PeptideTracker().read(utf8.encode(json), dayStart: 240),
+            throwsFormatException);
+      }
+    });
+  });
+
   group('the calendar on the day of the export', () {
     for (var seed = 0; seed < 60; seed++) {
       test('shows what the file says, $seed', () async {

@@ -29,6 +29,9 @@ class PeptideTracker implements Source {
   }) async {
     final text = utf8.decode(file, allowMalformed: true);
     if (!text.contains(_app)) return null;
+    if (_isNestedDeeply(text)) {
+      throw FormatException(t.backupDamaged(error: 'JSON'));
+    }
     final Object? json;
     try {
       json = jsonDecode(text.startsWith('\uFEFF') ? text.substring(1) : text);
@@ -45,4 +48,23 @@ class PeptideTracker implements Source {
     return DiaryRows(json, metadata!, dayStart: dayStart, answers: answers)
         .read();
   }
+}
+
+/// @agent claude-opus-5-6
+bool _isNestedDeeply(String json) {
+  var depth = 0;
+  var isText = false;
+  for (var i = 0; i < json.length; i++) {
+    switch (json[i]) {
+      case r'\' when isText:
+        i++;
+      case '"':
+        isText = !isText;
+      case '[' || '{' when !isText:
+        if (++depth > 100) return true;
+      case ']' || '}' when !isText:
+        depth--;
+    }
+  }
+  return false;
 }
