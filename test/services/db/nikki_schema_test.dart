@@ -621,6 +621,8 @@ void main() {
     await db.execute('PRAGMA foreign_keys = ON');
 
     for (final file in [
+      'scripts/update_test/nikki_people.sql',
+      'scripts/update_test/nikki_owners.sql',
       'scripts/update_test/medication_schedules.sql',
       'scripts/update_test/nikki_compounds.sql',
       'scripts/update_test/nikki_schedule_states.sql',
@@ -650,6 +652,8 @@ void main() {
     }
 
     for (final table in [
+      'nikki_people',
+      'nikki_owners',
       'nikki_compounds',
       'nikki_schedule_states',
       'nikki_schedule_changes',
