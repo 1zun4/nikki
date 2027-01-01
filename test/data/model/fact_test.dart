@@ -296,6 +296,7 @@ void main() {
         'spironolactone': (1.4, 1.4, 'oral'),
         'ta-1': (2, 2, 'injection'),
         'tamoxifen': (120, 168, 'oral'),
+        'tesofensine': (234, 234, 'oral'),
         'tirzepatide': (120, 144, 'injection'),
       });
     });

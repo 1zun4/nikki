@@ -26,6 +26,43 @@
       ]
     },
     {
+      "id": "tesofensine_half_life",
+      "compounds": [
+        "tesofensine"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 234,
+        "to": 234,
+        "unit": "hours"
+      },
+      "routes": [
+        "oral"
+      ],
+      "label": {
+        "en": "Half-life of tesofensine",
+        "de": "Halbwertszeit von Tesofensin"
+      },
+      "text": {
+        "en": "In people with Alzheimer's who swallowed tesofensine repeatedly, a half-life of 234 hours was calculated from blood samples. For its main breakdown product it was 374 hours.",
+        "de": "Bei Menschen mit Alzheimer, die Tesofensin wiederholt schluckten, wurde aus Blutproben eine Halbwertszeit von 234 Stunden berechnet. Bei seinem wichtigsten Abbauprodukt waren es 374 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "320 people with Alzheimer's",
+            "de": "320 Menschen mit Alzheimer"
+          },
+          "pmid": "17324246",
+          "doi": "10.1111/j.1365-2125.2007.02855.x",
+          "quote": "a 14 week proof of concept study in patients with Alzheimer's disease […] Plasma data from 320 subjects undergoing multiple oral dosing […] long half-lives of 234 h (NS2330) and 374 h (M1).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "tesofensine_weight_heart",
       "compounds": [
         "tesofensine"
@@ -96,7 +133,7 @@
           "kind": "report",
           "name": "WADA, NADA (2027)",
           "url": "https://www.nada.de/fileadmin/nada/SERVICE/Downloads/Verbotslisten/2027_Informatorische_Uebersetzung_Verbotsliste.pdf",
-          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S6. STIMULANZIEN INNERHALB DES WETTKAMPFS VERBOTEN […] S6.B. Spezifische Stimulanzien Dazu gehören unter anderem: […] Tesofensin Tuaminoheptan und andere Substanzen mit ähnlicher chemischer Struktur",
+          "quote": "Welt Anti-Doping Code INTERNATIONALER STANDARD VERBOTSLISTE 2027 Diese Liste tritt am 1. Januar 2027 in Kraft. […] S6. STIMULANZIEN INNERHALB DES WETTKAMPFS VERBOTEN […] S6.B. Spezifische Stimulanzien Dazu gehören unter anderem: […] Tesofensin […] Tuaminoheptan […] und andere Substanzen mit ähnlicher chemischer Struktur",
           "checkedBy": "hand",
           "checkedOn": "2027-01-01"
         }
