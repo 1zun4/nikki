@@ -869,6 +869,8 @@ abstract final class CompoundCatalogue {
 
   static Set<String> partsOf(Compound compound) => {
         ...?_blends[compound.key],
+        for (final name in compound.key.split('/'))
+          if (byName(name) case final part?) part.key,
         ...compound.containedCompounds,
       }..remove(compound.key);
 

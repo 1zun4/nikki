@@ -6,6 +6,7 @@ import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/compound_facts_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -54,9 +55,11 @@ class _CompoundPageState extends State<CompoundPage> {
         context.watch<PreferencesService>().compoundOf(widget.molecule);
     final provider = context.watchOrNull<FactProvider>();
     final name = compound.localizedName;
-    final parts = CompoundCatalogue.partsOf(compound);
+    final blended =
+        context.watchOrNull<SupplyItemProvider>()?.blendedIn(compound.key);
+    final parts = {...CompoundCatalogue.partsOf(compound), ...?blended};
     final facts = CompoundFacts(
-      provider?.factsOn(compound) ?? const [],
+      provider?.factsOn(compound, parts: parts) ?? const [],
       compound: compound.key,
       parts: parts,
     );

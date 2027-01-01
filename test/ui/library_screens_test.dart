@@ -284,6 +284,41 @@ void main() {
       expect(find.textContaining('On a part of it: Semaglutide'), findsWidgets);
     });
 
+    testWidgets('a blend of your own shows the facts of its parts',
+        (tester) async {
+      tester.sized(const Size(412, 30000));
+      await tester.runAsync(() => diary.supplies.changeVials((store) async {
+            await store.saveVial(Vial(
+              id: 6,
+              stage: VialStage.powder,
+              molecule: _moonDust,
+              administrationRoute: AdministrationRoute.injection,
+              amount: Decimal.ten,
+              parts: [
+                CompoundPart(compound: 'BPC-157', amount: Decimal.fromInt(5)),
+                CompoundPart(compound: 'Adipotide', amount: Decimal.fromInt(5)),
+              ],
+            ));
+            return null;
+          }));
+      await show(tester, const CompoundPage(molecule: _moonDust));
+      expect(find.text('On a part of it: BPC-157'), findsWidgets);
+      expect(
+          find.text('Nikki has no facts on Moon dust as a combination. '
+              'Below are the facts on its parts.'),
+          findsOneWidget);
+      await show(tester, const LibraryPage());
+      expect(find.textContaining('facts on its parts'), findsWidgets);
+
+      await show(
+        tester,
+        const CompoundPage(
+            molecule: Molecule(name: 'BPC-157/Semaglutide', massUnit: 'mg')),
+      );
+      expect(find.text('On a part of it: BPC-157'), findsWidgets);
+      expect(find.textContaining('On a part of it: Semaglutide'), findsWidgets);
+    });
+
     testWidgets('a tablet shows the facts on its ingredients', (tester) async {
       tester.sized(const Size(412, 30000));
       final tablet = Compound(name: 'My tablet', rawUnit: 'pieces', parts: [

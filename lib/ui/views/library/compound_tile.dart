@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/library/compound_page.dart';
@@ -17,7 +19,9 @@ class CompoundTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final facts = context.watch<FactProvider>();
     final own = facts.factsNaming(compound.key).length;
-    final all = facts.factsOn(compound).length;
+    final blended =
+        context.watchOrNull<SupplyItemProvider>()?.blendedIn(compound.key);
+    final all = facts.factsOn(compound, parts: blended ?? const {}).length;
     return TappableListTile(
       title: compound.localizedName,
       subtitle: [

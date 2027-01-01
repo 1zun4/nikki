@@ -40,10 +40,11 @@ class FactProvider extends ChangeNotifier {
 
   List<Fact> factsNaming(String compound) => _byName[compound] ?? const [];
 
-  List<Fact> factsOn(Compound compound) => {
+  List<Fact> factsOn(Compound compound, {Set<String> parts = const {}}) => {
         for (final name in {
           compound.key,
           ...CompoundCatalogue.partsOf(compound),
+          ...parts,
         })
           ...factsNaming(name),
       }.toList();
