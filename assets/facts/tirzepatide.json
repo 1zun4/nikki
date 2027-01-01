@@ -370,6 +370,7 @@
         "tirzepatide"
       ],
       "aspect": "storage",
+      "routes": ["injection"],
       "text": {
         "en": "Unopened pens and vials belong in the carton in the refrigerator at 2°C to 8°C and must not be used if frozen. Single-dose pens and vials can stay unrefrigerated up to 30°C for 21 days in total.",
         "de": "Ungeöffnete Pens und Fläschchen gehören im Karton bei 2 °C bis 8 °C in den Kühlschrank und dürfen gefroren nicht verwendet werden. Einzeldosis-Pens und -Fläschchen dürfen bis 30 °C insgesamt 21 Tage ungekühlt bleiben."
@@ -391,6 +392,7 @@
         "tirzepatide"
       ],
       "aspect": "storage",
+      "routes": ["injection"],
       "text": {
         "en": "In the US label, opened KwikPens and multi-dose vials stay at 2°C to 8°C or up to 30°C and are thrown away 30 days after opening or after 4 weekly doses, whichever comes first, even if medicine is left.",
         "de": "Laut US-Fachinformation bleiben geöffnete KwikPens und Mehrdosis-Fläschchen bei 2 °C bis 8 °C oder bis 30 °C und werden 30 Tage nach dem Öffnen oder nach 4 Wochendosen entsorgt, je nachdem was zuerst eintritt, auch mit Rest."

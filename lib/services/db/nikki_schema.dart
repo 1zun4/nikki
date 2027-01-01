@@ -49,6 +49,11 @@ const Map<String, List<String>> nikkiSteps = {
     'ALTER TABLE nikki_files ADD COLUMN bloodTestId INTEGER '
         'REFERENCES blood_tests(id) ON DELETE CASCADE',
   ],
+  'pens': [
+    'ALTER TABLE nikki_vials ADD COLUMN pen TEXT',
+    'ALTER TABLE nikki_vials ADD COLUMN sprayVolume TEXT',
+    'ALTER TABLE nikki_intake_supplies ADD COLUMN measure TEXT',
+  ],
 };
 
 const _createPeople = '''

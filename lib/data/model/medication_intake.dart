@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
@@ -43,6 +44,10 @@ class MedicationIntake with MedicationIntakeMappable {
   @MappableField(hook: JsonStringHook())
   final DeadSpace? deadSpace;
   final int? scheduleId;
+  bool get isIntravenous =>
+      administrationRoute == AdministrationRoute.injection &&
+      injectionType == InjectionType.intravenous;
+
   bool get isTaken => takenDateTime != null;
   @MappableField(hook: JsonStringHook())
   final Molecule molecule;
@@ -122,3 +127,11 @@ extension SiteHistory on List<MedicationIntake> {
     return last;
   }
 }
+
+/// @agent claude-opus-5-6
+bool isGivenIntravenously(Iterable<MedicationIntake> intakes) =>
+    maxBy(
+      intakes.where((it) => it.isTaken),
+      (it) => it.takenDateTime!,
+    )?.isIntravenous ??
+    false;

@@ -463,6 +463,7 @@ void main() {
               'supplyItemId': supply.id,
               'amount': '${intake.takenDose}',
               'strength': '${supply.dosePerUnit}',
+              'measure': null,
             },
       ]..sort((a, b) => (a['id']! as int).compareTo(b['id']! as int));
       expect(doses, isNotEmpty);
@@ -567,6 +568,8 @@ void main() {
       'scripts/update_test/nikki_mixing_liquids.sql',
       'scripts/update_test/nikki_vial_liquids.sql',
       'scripts/update_test/nikki_intake_supplies.sql',
+      'scripts/update_test/nikki_vials.pen.sql',
+      'scripts/update_test/nikki_intake_supplies.measure.sql',
       'scripts/update_test/nikki_batches.sql',
       'scripts/update_test/blood_tests.sql',
       'scripts/update_test/nikki_lab_results.sql',

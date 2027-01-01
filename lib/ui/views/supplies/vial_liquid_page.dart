@@ -13,6 +13,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
+import 'package:mona/ui/views/supplies/counted_start_page.dart';
 import 'package:mona/ui/views/supplies/mix_page.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
@@ -106,13 +107,15 @@ class _VialLiquidPageState extends State<VialLiquidPage>
         : history.withLiquids(before == null
             ? [...others, liquid]
             : [for (final it in history.liquids) it.id == _id ? liquid : it]);
+    final needsSprayVolume =
+        history.now.liquid.problem == VialProblem.noSprayVolume;
     return ModelForm(
       title: before == null ? t.addLiquid : t.changeLiquid,
       avatar: Symbols.water_drop_rounded,
       submitButtonLabel: before == null ? t.add : t.save,
       submitButtonKey: const ValueKey('vialLiquidSave'),
       deleteButtonKey: const ValueKey('vialLiquidDelete'),
-      isFormValid: !isSaving && liquid != null,
+      isFormValid: !isSaving && liquid != null && !needsSprayVolume,
       saveChanges: () => save(
         (store) => before == null
             ? store.addLiquid(liquid!)
@@ -120,14 +123,31 @@ class _VialLiquidPageState extends State<VialLiquidPage>
       ),
       onDelete: before == null || isAtMixing ? null : () => _delete(history),
       fields: [
-        LiquidFields(
-          molecule: history.item.molecule,
-          contents: (before == null ? history : history.withLiquids(others))
-              .contentsBefore(_time, _id),
-          added: _added,
-          isAtMixing: isAtMixing,
-          onChanged: (added) => setState(() => _added = added),
-        ),
+        if (needsSprayVolume) ...[
+          Padding(
+            padding: const EdgeInsets.all(contentInset),
+            child: ProblemText(VialProblem.noSprayVolume.localizedText),
+          ),
+          TitledCard(
+            children: [
+              TappableListTile(
+                key: const ValueKey('enterSprayVolume'),
+                leading: const Icon(Symbols.edit_rounded),
+                title: t.correctStart,
+                onTap: () =>
+                    _replaceWith(CountedStartPage(itemId: widget.vialId)),
+              ),
+            ],
+          ),
+        ] else
+          LiquidFields(
+            molecule: history.item.molecule,
+            contents: (before == null ? history : history.withLiquids(others))
+                .contentsBefore(_time, _id),
+            added: _added,
+            isAtMixing: isAtMixing,
+            onChanged: (added) => setState(() => _added = added),
+          ),
         if (_added?.problem case final problem?)
           Padding(
             padding: const EdgeInsets.all(contentInset),
@@ -151,6 +171,8 @@ class _VialLiquidPageState extends State<VialLiquidPage>
                       history.liquids.where(history.isAtMixing).firstOrNull) {
                     final mixing? =>
                       VialLiquidPage(vialId: widget.vialId, liquid: mixing),
+                    null when history.isCounted =>
+                      CountedStartPage(itemId: widget.vialId),
                     null => VialStartPage(vialId: widget.vialId),
                   },
                 ),
@@ -275,7 +297,7 @@ class _LiquidFieldsState extends State<LiquidFields> {
       if (known == _known) continue;
       controller.text = switch (known) {
             _Known.added => added?.value?.localized(digits: 3),
-            _Known.volume => after?.volume.value?.localized(digits: 3),
+            _Known.volume => after?.liquid.value?.localized(digits: 3),
             _Known.strength => switch (after?.strength.value) {
                 final strength? => widget.molecule
                     .localizedNumberOf(strength.stored, unit: _unit, digits: 4),
@@ -310,7 +332,10 @@ class _LiquidFieldsState extends State<LiquidFields> {
               (
                 _Known.strength,
                 t.strengthAfterwards,
-                widget.molecule.strengthUnit(unit: _unit)
+                widget.molecule.strengthUnit(
+                  unit: _unit,
+                  measure: widget.contents.measure,
+                )
               ),
             ],
           ])
