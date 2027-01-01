@@ -143,8 +143,14 @@ void main() {
 
   Future<void> flush(WidgetTester tester) async {
     for (var i = 0; i < 50; i++) {
-      await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 6)));
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 6));
+        if (db.isOpen) {
+          await db
+              .rawQuery('SELECT 1')
+              .timeout(const Duration(milliseconds: 100), onTimeout: () => []);
+        }
+      });
       await tester.pump(const Duration(milliseconds: 40));
     }
     await tester.pumpAndSettle();
@@ -786,6 +792,24 @@ void main() {
       await tap(tester, key('confirmHandOver'));
       expect(household.diaryOf(alex)!.schedules.getScheduleById(1), isNotNull);
     });
+
+    for (final brightness in Brightness.values) {
+      testWidgets('the bar leaves Android its see-through bars, $brightness',
+          (tester) async {
+        await launch(tester, brightness: brightness);
+        final style = tester
+            .widget<AnnotatedRegion<SystemUiOverlayStyle>>(find
+                .ancestor(
+                  of: key('personBar'),
+                  matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+                )
+                .first)
+            .value;
+        expect(style.statusBarColor, Colors.transparent);
+        expect(style.systemNavigationBarColor, isNull);
+        expect(style.statusBarIconBrightness, isNot(brightness));
+      });
+    }
 
     testWidgets('a supply is kept for who nobody else shares it with',
         (tester) async {
