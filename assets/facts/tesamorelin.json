@@ -1,0 +1,487 @@
+{
+  "title": {
+    "en": "Tesamorelin",
+    "de": "Tesamorelin"
+  },
+  "facts": [
+    {
+      "id": "tesamorelin_status",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "Approved in the USA since November 2010. The label of Egrifta SV names it for adults with HIV and lipodystrophy, a disorder of body fat, to reduce excess belly fat.",
+        "de": "In den USA seit November 2010 zugelassen. Die US-Fachinformation von Egrifta SV nennt es für Erwachsene mit HIV und Lipodystrophie, einer Störung des Körperfetts, um überschüssiges Bauchfett zu verringern."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "EGRIFTA SV is indicated for the reduction of excess abdominal fat in HIV-infected adult patients with lipodystrophy.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "review",
+          "pmid": "22298602",
+          "doi": "10.1345/aph.1Q629",
+          "quote": "tesamorelin, a growth hormone releasing factor analogue approved by the Food and Drug Administration in November 2010 for the treatment of lipodystrophy associated with HIV infection.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_not_weight_loss",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "status",
+      "text": {
+        "en": "The US label of Egrifta SV says that it is not meant for losing weight, as it leaves weight unchanged.",
+        "de": "Die US-Fachinformation von Egrifta SV sagt, dass es nicht zum Abnehmen gedacht ist, da es das Gewicht unverändert lässt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "EGRIFTA SV is not indicated for weight loss management as it has a weight neutral effect.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_dose",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "For adults with HIV, lipodystrophy and excess belly fat, the US label of Egrifta SV names 1.4 mg (0.35 mL of the mixed solution) once a day, injected under the skin.",
+        "de": "Für Erwachsene mit HIV, Lipodystrophie und überschüssigem Bauchfett nennt die US-Fachinformation von Egrifta SV 1,4 mg (0,35 mL der gemischten Lösung) einmal am Tag, unter die Haut gespritzt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "The dose of EGRIFTA SV is 1.4 mg (0.35 mL of the reconstituted solution) injected subcutaneously once daily.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "EGRIFTA SV is indicated for the reduction of excess abdominal fat in HIV-infected adult patients with lipodystrophy.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_belly_fat",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In 26 weeks with 2 mg of the older Egrifta a day, the deep belly fat of adults with HIV and excess belly fat fell by 18% on average in one study (placebo +2%) and by 14% in another (placebo -2%).",
+        "de": "In 26 Wochen mit 2 mg des älteren Egrifta am Tag sank das tiefe Bauchfett von Erwachsenen mit HIV und überschüssigem Bauchfett im Schnitt um 18 % in einer Studie (Placebo +2 %) und um 14 % in einer anderen (Placebo -2 %)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Two multicenter, randomized, double-blind, placebo-controlled studies were conducted in HIV-infected patients with lipodystrophy and excess abdominal fat […] to receive a 2 mg dose of EGRIFTA (1 mg/vial formulation) or placebo subcutaneously daily for 26 weeks. […] Table 2: Changes from Baseline to Week 26 in Visceral Adipose Tissue […] Mean change (%) 1 -18 2 -14 -2",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_lean_mass",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In 26 weeks with 2 mg of the older Egrifta a day, adults with HIV and excess belly fat gained 1.3 kg and 1.2 kg of lean mass on average in two studies. With placebo they lost 0.2 kg and 0.03 kg.",
+        "de": "In 26 Wochen mit 2 mg des älteren Egrifta am Tag nahmen Erwachsene mit HIV und überschüssigem Bauchfett in zwei Studien im Schnitt 1,3 kg und 1,2 kg fettfreie Masse zu. Mit Placebo verloren sie 0,2 kg und 0,03 kg."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "studies were conducted in HIV-infected patients with lipodystrophy and excess abdominal fat […] to receive a 2 mg dose of EGRIFTA (1 mg/vial formulation) or placebo subcutaneously daily for 26 weeks. […] Treatment with EGRIFTA resulted in an increase from baseline in mean lean body mass of 1.3 kg in Study 1 and of 1.2 kg in Study 2, respectively (compared with a decrease of 0.2 kg in Study 1 and of 0.03 kg in Study 2, respectively, in patients receiving placebo).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_after_stopping",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In two studies in people with HIV, the loss of deep belly fat lasted until week 52 in those who went on with tesamorelin. In those who stopped, it built up again.",
+        "de": "In zwei Studien bei Menschen mit HIV blieb der Verlust an tiefem Bauchfett bis Woche 52 bestehen, wenn sie Tesamorelin weiter bekamen. Setzten sie es ab, sammelte es sich wieder an."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "21668043",
+          "doi": "10.2165/11202240-000000000-00000",
+          "quote": "clinical trials in patients with HIV-associated central fat accumulation. This reduction in VAT was maintained in the longer term in patients who continued to receive tesamorelin until week 52 in the extension phases of the two trials. However, discontinuation of therapy during this period resulted in the reaccumulation of VAT.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_mixing",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "taking",
+      "label": {
+        "en": "Mixing Egrifta SV",
+        "de": "Egrifta SV mischen"
+      },
+      "text": {
+        "en": "The US label of Egrifta SV says to mix a 2 mg vial with 0.5 mL of the sterile water supplied with it, to roll it gently in the hands for 30 seconds and not to shake it.",
+        "de": "Laut US-Fachinformation von Egrifta SV wird ein 2-mg-Fläschchen mit 0,5 mL des beiliegenden sterilen Wassers gemischt, 30 Sekunden sanft in den Händen gerollt und nicht geschüttelt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Use only the diluent provided, Sterile Water for Injection, to reconstitute EGRIFTA SV. […] Reconstitute 1 vial of EGRIFTA SV lyophilized powder with 0.5 mL of diluent (2 mg per 0.5 mL). Mix by rolling the vial gently in your hands for 30 seconds. Do not shake.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_use_at_once",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "taking",
+      "label": {
+        "en": "Egrifta SV after mixing",
+        "de": "Egrifta SV nach dem Mischen"
+      },
+      "text": {
+        "en": "The US label of Egrifta SV says to inject the solution right after mixing and to throw away the rest. The mixed solution must not be frozen or put in the fridge.",
+        "de": "Laut US-Fachinformation von Egrifta SV wird die Lösung gleich nach dem Mischen gespritzt und der Rest weggeworfen. Die gemischte Lösung darf nicht eingefroren oder in den Kühlschrank gestellt werden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Administer 0.35 mL of EGRIFTA SV immediately following reconstitution and throw away any unused solution and diluent. If not used immediately, discard the reconstituted solution. Do not freeze or refrigerate the reconstituted solution.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_site",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "taking",
+      "label": {
+        "en": "Where Egrifta SV is injected",
+        "de": "Wohin Egrifta SV gespritzt wird"
+      },
+      "text": {
+        "en": "The US label of Egrifta SV says to inject it into the belly and to change the spot, and not to inject into scars, bruises or the navel.",
+        "de": "Laut US-Fachinformation wird Egrifta SV in den Bauch gespritzt, an wechselnden Stellen und nicht in Narben, blaue Flecken oder den Nabel."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Inject EGRIFTA SV into the abdomen. Rotate injection sites to different areas of the abdomen […] Do not inject into scar tissue, bruises or the navel.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_storage",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "storage",
+      "text": {
+        "en": "The US label of Egrifta SV says to store the unmixed 2 mg vials at 20 to 25 °C, for short times at 15 to 30 °C, and in the original box to protect them from light.",
+        "de": "Laut US-Fachinformation von Egrifta SV werden die ungemischten 2-mg-Fläschchen bei 20 bis 25 °C gelagert, kurzzeitig bei 15 bis 30 °C, und zum Schutz vor Licht in der Originalschachtel."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Store EGRIFTA SV 2 mg vial at room temperature at 20°C to 25°C (68°F to 77°F); excursions permitted to 15°C to 30°C (59°F to 86°F) [See USP Controlled Room Temperature]. Protect EGRIFTA SV from light by keeping in the original box until time of use.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_who_must_not",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Egrifta SV says it must not be used in pregnancy, with active cancer, with an allergy to its ingredients, or when the pituitary gland or its control is disrupted, for example by surgery, a tumor, radiation or a head injury.",
+        "de": "Laut US-Fachinformation darf Egrifta SV nicht angewendet werden in der Schwangerschaft, bei aktivem Krebs, bei Allergie gegen die Bestandteile oder bei gestörter Hirnanhangdrüse oder Steuerung, etwa durch Operation, Tumor, Bestrahlung oder Kopfverletzung."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "EGRIFTA SV is contraindicated in: Patients with disruption of the hypothalamic-pituitary axis due to hypophysectomy, hypopituitarism, pituitary tumor/surgery, head irradiation or head trauma. Patients with active malignancy. […] Patients with known hypersensitivity to tesamorelin or the excipients in EGRIFTA SV […] Pregnant women because modifying visceral adipose tissue offers no benefit in a pregnant woman and could result in fetal harm",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_pregnancy",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Egrifta SV says to stop it if pregnancy occurs, as it has no known benefit for pregnant women and could harm the unborn child.",
+        "de": "Laut US-Fachinformation wird Egrifta SV abgesetzt, wenn eine Schwangerschaft eintritt, da es Schwangeren keinen bekannten Nutzen bringt und dem ungeborenen Kind schaden könnte."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Advise women to discontinue EGRIFTA SV if pregnancy occurs, as the drug offers no known benefit to pregnant women and could result in fetal harm",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_breastfeeding",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Egrifta SV says that mothers who get it should not breastfeed. It names passing on HIV, resistant HIV and possible side effects of tesamorelin as reasons.",
+        "de": "Laut US-Fachinformation sollen Mütter, die Egrifta SV bekommen, nicht stillen. Als Gründe nennt sie die Übertragung von HIV, resistentes HIV und mögliche Nebenwirkungen von Tesamorelin."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Because of both the potential for (1) HIV-1 infection transmission (in HIV-negative infants), (2) developing viral resistance (in HIV-positive patients), and (3) any possible adverse effects of tesamorelin, mothers should not breastfeed if they receive EGRIFTA SV.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_blood_sugar",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "After 26 weeks, long-term blood sugar was 6.5% or more in 5% of people with HIV on the older Egrifta (placebo 1%). The US label says to check blood sugar before and during treatment with Egrifta SV.",
+        "de": "Nach 26 Wochen mit dem älteren Egrifta war der Langzeitblutzucker 6,5 % oder höher bei 5 % der Menschen mit HIV (Placebo 1 %). Laut US-Fachinformation wird der Blutzucker vor und während der Behandlung mit Egrifta SV geprüft."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "EGRIFTA SV treatment can result in glucose intolerance. During clinical trials, the percentages of patients with elevated HbA 1c (≥ 6.5%) from baseline to Week 26 were 5% and 1% in the EGRIFTA and placebo groups, respectively. […] Evaluate glucose status prior to initiating EGRIFTA SV. Monitor all patients treated with EGRIFTA SV periodically to diagnose those who develop impaired glucose tolerance or diabetes.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_igf1",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "After 26 weeks on the older Egrifta, 47% of people had an IGF-1 value more than 2 standard deviations above the average, 36% more than 3. The US label says to monitor IGF-1 during treatment with Egrifta SV.",
+        "de": "Nach 26 Wochen mit dem älteren Egrifta hatten 47 % einen IGF-1-Wert von mehr als 2 Standardabweichungen über dem Durchschnitt, 36 % mehr als 3. Laut US-Fachinformation wird IGF-1 während der Behandlung mit Egrifta SV überwacht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Monitor IGF-1 levels during EGRIFTA SV therapy. Consider discontinuing EGRIFTA SV in patients with persistent elevations of IGF-1 levels (e.g., >3 SDS), particularly if the efficacy response is not robust. Among patients who received EGRIFTA for 26 weeks, 47% had IGF-1 levels greater than 2 standard deviation scores (SDS), and 36% had SDS >3",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_allergy",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "In the studies, 4% had allergic reactions such as itching, redness, hives or a rash on the older Egrifta. The US label says to stop Egrifta SV at once if this is suspected and to get medical help quickly.",
+        "de": "In den Studien hatten 4 % mit dem älteren Egrifta allergische Reaktionen wie Juckreiz, Rötung, Nesselsucht oder Ausschlag. Laut US-Fachinformation wird Egrifta SV bei Verdacht sofort abgesetzt und schnell ärztliche Hilfe geholt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Hypersensitivity reactions occurred in 4% of patients treated with EGRIFTA in clinical trials. Reactions included pruritus, erythema, flushing, urticaria, and rash. In cases of suspected hypersensitivity reactions, advise patients to seek prompt medical attention and immediately discontinue treatment with EGRIFTA SV.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_injection_site",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In the first 26 weeks, 25% had reactions at the injection site with the older Egrifta, such as redness, itching, pain or bruising. With placebo it was 14%.",
+        "de": "In den ersten 26 Wochen hatten 25 % mit dem älteren Egrifta Reaktionen an der Einstichstelle, etwa Rötung, Juckreiz, Schmerz oder blaue Flecken. Mit Placebo waren es 14 %."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "injection site erythema, pruritus, pain, irritation, and bruising. The incidence of injection site reactions was 25% in EGRIFTA treated patients and 14% in placebo-treated patients during the first 26 weeks of treatment in clinical trials.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_fluid",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "The US label of Egrifta SV says the body can hold back water, with swelling, joint pain or carpal tunnel syndrome. This passes during treatment or after stopping.",
+        "de": "Laut US-Fachinformation von Egrifta SV kann der Körper Wasser einlagern, mit Schwellungen, Gelenkschmerzen oder Karpaltunnelsyndrom. Das vergeht während der Behandlung oder nach dem Absetzen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Fluid retention may occur during EGRIFTA SV therapy and is thought to be related to the induction of GH secretion. This manifests as increased tissue turgor and musculoskeletal discomfort resulting in adverse reactions (e.g. edema, arthralgia, and carpal tunnel syndrome) which are either transient or resolve with discontinuation of treatment.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_sex_hormones",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "alongside": [
+        "estradiol",
+        "ethinyl estradiol",
+        "progesterone",
+        "testosterone"
+      ],
+      "aspect": "warnings",
+      "label": {
+        "en": "Tesamorelin and sex hormones",
+        "de": "Tesamorelin und Sexualhormone"
+      },
+      "text": {
+        "en": "The US label of Egrifta SV says that growth hormone, which it raises, may change how fast the liver clears medicines such as sex hormones, and advises watching for such effects.",
+        "de": "Laut US-Fachinformation von Egrifta SV kann Wachstumshormon, das es erhöht, verändern, wie schnell die Leber etwa Sexualhormone abbaut. Sie rät, auf solche Wirkungen zu achten."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "EGRIFTA SV stimulates GH production. […] These data suggest that GH may alter the clearance of compounds known to be metabolized by CYP450 liver enzymes (e.g., corticosteroids, sex steroids, anticonvulsants, and cyclosporine). Monitor patients for potential interactions when administering EGRIFTA SV in combination with other drugs known to be metabolized by CYP450 liver enzymes.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_cortisone",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Egrifta SV says that people who take cortisone medicines because their adrenal glands make too little may need more of them, above all with cortisone acetate and prednisone.",
+        "de": "Laut US-Fachinformation von Egrifta SV brauchen Menschen, die wegen einer Unterfunktion der Nebennieren Kortisonmittel nehmen, davon eventuell mehr, vor allem bei Cortisonacetat und Prednison."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "patients receiving glucocorticoid replacement for previously diagnosed hypoadrenalism may require an increase in maintenance or stress doses following initiation of EGRIFTA SV. Patients treated with cortisone acetate and prednisone may be affected more than others",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_critical_illness",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "The US label of Egrifta SV says to consider stopping it in critically ill people. After large surgery, severe injuries or lung failure, more people died on high amounts of growth hormone, which Egrifta SV makes the body release.",
+        "de": "Laut US-Fachinformation von Egrifta SV ist bei lebensbedrohlich Kranken ein Absetzen zu erwägen. Nach großen Operationen, schweren Verletzungen oder Lungenversagen starben mehr Menschen mit viel Wachstumshormon, das Egrifta SV den Körper ausschütten lässt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Increased mortality in patients with acute critical illness due to complications following open heart surgery, abdominal surgery or multiple accidental trauma, or those with acute respiratory failure has been reported after treatment with pharmacologic amounts of growth hormone. EGRIFTA SV is a growth hormone-releasing hormone (GHRH) and since it stimulates growth hormone production, consider discontinuing EGRIFTA SV in critically ill patients.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
