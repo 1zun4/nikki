@@ -22,6 +22,7 @@ class Household extends ChangeNotifier {
   int _shown = yourself;
   bool _showsEverybody = false;
   Future<void> _sharing = Future.value();
+  Future<void> _lastTurn = Future.value();
 
   Household._(this._db, this._diaryWith) : _store = PeopleStore(_db);
 
@@ -170,6 +171,12 @@ class Household extends ChangeNotifier {
       await diary.whenLoaded();
     }
     await _sharing;
+  }
+
+  Future<T> inTurn<T>(Future<T> Function() change) {
+    final result = _lastTurn.then((_) => settled()).then((_) => change());
+    _lastTurn = result.then((_) {}, onError: (_) {});
+    return result;
   }
 
   Future<void> _readPeople() async {

@@ -22,6 +22,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -388,7 +389,8 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       [
         for (final (:scheduleId, :date, :time) in doses)
           if (diary.schedules.getScheduleById(scheduleId) case final schedule?
-              when !diary.manager.isSlotLogged(schedule, date!, time))
+              when !diary.manager.isSlotLogged(schedule, date!, time) &&
+                  !_isSkipped(diary, schedule, date, time))
             IntakeSlot(
               schedule: schedule,
               status: ScheduleStatus.today,
@@ -400,6 +402,19 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
                   .dose,
             ),
       ];
+
+  bool _isSkipped(
+    PersonalDiary diary,
+    MedicationSchedule schedule,
+    Date date,
+    TimeOfDay? time,
+  ) {
+    final answer = SkippedDose(scheduleId: schedule.id, date: date, time: time);
+    return diary.states
+        .regimenOf(schedule)
+        .skippedDoses
+        .any((it) => it.id == answer.id && it.state == answer.state);
+  }
 
   void _openDose(
     PersonalDiary diary,

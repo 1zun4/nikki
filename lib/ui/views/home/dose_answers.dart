@@ -100,13 +100,14 @@ extension DoseAnswers on BuildContext {
     final logged = <(IntakeSlot, MedicationIntake)>[];
     final unanswered = <(IntakeSlot, MedicationIntake?)>[];
     for (final slot in slots) {
-      final result = await manager.quickTake(
-        schedule: slot.schedule,
-        dose: slot.dose,
-        scheduledDate: slot.date,
-        scheduledTime: slot.time,
-        takenDateTime: now.toUtc(),
-      );
+      Future<QuickTakeResult> quickTake() => manager.quickTake(
+            schedule: slot.schedule,
+            dose: slot.dose,
+            scheduledDate: slot.date,
+            scheduledTime: slot.time,
+            takenDateTime: now.toUtc(),
+          );
+      final result = await (household?.inTurn(quickTake) ?? quickTake());
       switch (result) {
         case QuickTakeNeedsForm():
           unanswered.add((slot, null));

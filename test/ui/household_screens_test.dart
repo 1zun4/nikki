@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show ImageByteFormat;
 
+import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
@@ -1224,6 +1225,147 @@ void main() {
       expect(household.showsEverybody, isTrue);
     });
 
+    testWidgets('everybody: one tap takes what one person has together',
+        (tester) async {
+      final alex = await launch(tester);
+      await showEverybody(tester);
+      expect(key('takeTogether_23_59'), findsNothing);
+
+      await tester.runAsync(() async {
+        await household.yours.schedules.add(_pill(3, 'Vitamin D3'));
+        await household.diaryOf(alex)!.schedules.add(_pill(4, 'Tablet'));
+      });
+      await flush(tester);
+      expect(key('takeTogether_23_59'), findsNWidgets(2));
+      expect(find.text('You, Your pill, Vitamin D3'), findsOneWidget);
+
+      await tap(tester, find.text('Alex, Their pill, Tablet'));
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(takenBy(yourself), isEmpty);
+      expect(key('takeTogether_23_59'), findsOneWidget);
+      expect(find.textContaining('Alex, Their pill, Tablet taken'),
+          findsOneWidget);
+      await tap(tester, find.text('Undo'));
+      expect(takenBy(alex), isEmpty);
+
+      await tap(tester, find.text('You, Your pill, Vitamin D3'));
+      expect(takenBy(yourself), unorderedEquals([1, 3]));
+      expect(takenBy(alex), isEmpty);
+      expect(household.showsEverybody, isTrue);
+    });
+
+    testWidgets('everybody: two quick taps share the last dose',
+        (tester) async {
+      final alex =
+          await launch(tester, supplyDelay: const Duration(milliseconds: 300));
+      await showEverybody(tester);
+      await tester.runAsync(() async {
+        await household.yours.supplies.add(aMedicationSupplyItem(
+          id: 12,
+          name: 'Last one',
+          totalDose: Decimal.one,
+          usedDose: Decimal.zero,
+        ));
+        await household.yours.supplies
+            .deleteItem(household.yours.supplies.getItemById(11)!);
+        await household.settled();
+      });
+      await flush(tester);
+      await flush(tester);
+
+      await tester.tap(key('quickTake_1_23_59'));
+      for (var i = 0; takenBy(yourself).isEmpty && i < 50; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 5)));
+      }
+      await tester.tap(key('quickTake_2_23_59'));
+      await flush(tester);
+      await flush(tester);
+
+      expect(takenBy(yourself), [1]);
+      expect(takenBy(alex), isEmpty);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(inBar('Alex'), findsOneWidget);
+    });
+
+    testWidgets('everybody: a dose of a tap that needs a form gets one',
+        (tester) async {
+      final alex = await launch(tester);
+      final theirs = household.diaryOf(alex)!;
+      await tester.runAsync(() async {
+        await theirs.schedules.add(_pill(4, 'Tablet'));
+        await theirs.manager.takeMedication(
+          takenDose: Decimal.one,
+          takenDateTime: clock.now().toUtc(),
+          schedule: theirs.schedules.getScheduleById(4)!,
+        );
+      });
+      await showEverybody(tester);
+      await tap(tester, find.text('Alex, Their pill, Tablet'));
+
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(inBar('Alex'), findsOneWidget);
+      await tap(tester, key('takeIntakeSubmit'));
+      expect(takenBy(alex), unorderedEquals([2, 4, 4]));
+      expect(takenBy(yourself), isEmpty);
+      expect(inBar('Everybody'), findsOneWidget);
+    });
+
+    testWidgets('a shared reminder of somebody else is confirmed where you are',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(
+          () => household.diaryOf(alex)!.schedules.add(_pill(4, 'Tablet')));
+      await comeBack(tester);
+      final both = NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotification,
+        id: 98,
+        payload: plugin.scheduled.firstWhere(
+            (it) => '${it['title']}'.contains('Tablet'))['payload'] as String,
+      );
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      expect(
+          find.descendant(
+              of: find.byType(TakeTogetherDialog), matching: find.text('Alex')),
+          findsOneWidget);
+      await tap(tester, key('allTaken'));
+
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(inBar('You'), findsOneWidget);
+      expect(
+          find.textContaining('Alex, Their pill, Tablet taken').hitTestable(),
+          findsOneWidget);
+      await tap(tester, find.text('Undo').hitTestable());
+      expect(takenBy(alex), isEmpty);
+      expect(takenBy(yourself), isEmpty);
+
+      final states = household.diaryOf(alex)!.states;
+      final skipped = SkippedDose(
+        scheduleId: 4,
+        date: Date.today(),
+        time: const TimeOfDay(hour: 23, minute: 59),
+      );
+      await tester.runAsync(() => states.skip(skipped));
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      expect(find.byType(TakeTogetherDialog), findsNothing);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(find.text('Tablet').hitTestable(), findsNothing);
+      await tap(tester, find.byType(CloseButton).hitTestable());
+      await tester.runAsync(() => states.undoSkip(skipped));
+
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      await tester.runAsync(() => household.archive(alex));
+      await flush(tester);
+      expect(find.byType(TakeTogetherDialog), findsNothing);
+      expect(inBar('You'), findsNothing);
+      final rows = await tester.runAsync(() => db.query('medication_intakes'));
+      expect(rows, isEmpty);
+    });
+
     testWidgets('everybody: a skipped dose goes to its person', (tester) async {
       final alex = await launch(tester);
       await showEverybody(tester);
@@ -1477,7 +1619,7 @@ void main() {
                       date: Date.today(),
                       time: _evening,
                     ),
-                ])
+                ], person: _longName)
               ),
               (
                 'hand_over',
