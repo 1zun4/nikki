@@ -580,6 +580,38 @@ void main() {
     });
   });
 
+  testDiary('a flick downwards never moves the time', (tester) async {
+    await fill(tester);
+    await show(tester, const OverviewPage(), size: const Size(412, 600));
+    final before = windowOf(tester);
+    final finger =
+        await tester.startGesture(tester.getCenter(plot('estradiol')));
+    await finger.moveBy(const Offset(40, -90));
+    await finger.moveBy(const Offset(40, -90));
+    await tester.pump();
+    expect(windowOf(tester), before);
+    await finger.up();
+    await tester.pumpAndSettle();
+  });
+
+  testDiary('a rebuild keeps the rows, a new value makes them anew',
+      (tester) async {
+    await fill(tester);
+    final tracks = await tracksOf(tester);
+    final state = tester.state<_TracksState>(find.byType(_Tracks));
+    state.rebuild();
+    await tester.pump();
+    expect(state.tracks, same(tracks));
+    await tester.runAsync(() => state.context
+        .read<MeasurementProvider>()
+        .add(_weight(DateTime(2026, 8, 1, 7), 90)));
+    await tester.pumpAndSettle();
+    expect(
+      keyed(state.tracks, 'weight').days.first,
+      Date(year: 2026, month: 8, day: 1),
+    );
+  });
+
   group('a day', () {
     testDiary('opens with a tap, and a near value wins', (tester) async {
       await fill(tester);
@@ -910,6 +942,8 @@ class _Tracks extends StatefulWidget {
 /// @agent claude-opus-5-6
 class _TracksState extends State<_Tracks> with DiaryTracks {
   late List<Track> tracks;
+
+  void rebuild() => setState(() {});
 
   @override
   Widget build(BuildContext context) {
