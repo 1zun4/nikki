@@ -94,15 +94,15 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "The FDA describes a study of a single dose of semax into the nose, without a comparison group: of 12 people with migraine, 4 reported that the headache stopped after 90 to 120 minutes. In 16 people with typical trigeminal neuralgia, the pain didn't change.",
-        "de": "Die FDA beschreibt eine Studie mit einer einzelnen Dosis Semax in die Nase, ohne Vergleichsgruppe: Von 12 Menschen mit Migräne berichteten 4, dass der Kopfschmerz nach 90 bis 120 Minuten aufhörte. Bei 16 mit typischer Trigeminusneuralgie änderte sich der Schmerz nicht."
+        "en": "The FDA describes a study of one dose of semax into the nose, without a comparison group, in which everybody knew what was given. Of 12 people with migraine, 4 reported that the headache stopped after 90 to 120 minutes, 8 that it got weaker. In 16 with typical trigeminal neuralgia, the pain didn't change.",
+        "de": "Die FDA beschreibt eine Studie mit einer Dosis Semax in die Nase, ohne Vergleichsgruppe, in der alle wussten, was sie bekamen. Von 12 Menschen mit Migräne berichteten 4, dass der Kopfschmerz nach 90 bis 120 Minuten aufhörte, 8, dass er schwächer wurde. Bei 16 mit typischer Trigeminusneuralgie änderte sich der Schmerz nicht."
       },
       "sources": [
         {
           "kind": "report",
           "name": "FDA, staff evaluation (2026)",
           "url": "https://www.fda.gov/media/193348/download",
-          "quote": "12 subjects (10 women and 2 men aged 19-56 years) received one dose (0.5 mg/kg) of intranasal semax. […] Four subjects out of twelve (33%) reported cessation of headache pain 90-120 minutes after semax administration […] the small sample size, no blinding, no control group […] The typical trigeminal neuralgia group consisted of 16 subjects […] The authors report that in the subjects with typical trigeminal neuralgia, there were no changes in the characteristics of pain in the MPST nor changes in sensation or pain thresholds and TSEP after administration of semax.",
+          "quote": "12 subjects (10 women and 2 men aged 19-56 years) received one dose (0.5 mg/kg) of intranasal semax. […] Four subjects out of twelve (33%) reported cessation of headache pain 90-120 minutes after semax administration, whereas in 8 subjects the authors reported that “the effect of semax was weaker; “pain was not eliminated but became less severe.” […] the small sample size, no blinding, no control group […] The typical trigeminal neuralgia group consisted of 16 subjects […] The authors report that in the subjects with typical trigeminal neuralgia, there were no changes in the characteristics of pain in the MPST nor changes in sensation or pain thresholds and TSEP after administration of semax.",
           "checkedBy": "hand",
           "checkedOn": "2027-01-01"
         }
@@ -128,6 +128,30 @@
           "pmid": "26356395",
           "doi": "10.17116/jnevro20151156133-40",
           "quote": "Authors explored the anxiolytic effect and tolerability of monotherapy with phenazepam (30 patients) and complex treatment with selank and phenazepam (40 patients) in anxiety-phobic, hypochondriac and somatoform disorders […] The positive effect of phenazepam was achieved earlier in the optimization of treatment with selank on HDRS. The combined treatment decreased the level of undesirable side-effects of phenazepam (attention and memory impairment, asthenia, sedation",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "selank_medazepam",
+      "compounds": [
+        "selank"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In a study published in Russian, 30 people got selank and 32 the sedative medazepam. Both eased the anxiety to a similar degree. Selank also worked against weakness and was stimulating.",
+        "de": "In einer auf Russisch erschienenen Studie bekamen 30 Menschen Selank und 32 das Beruhigungsmittel Medazepam. Beide linderten die Angst ähnlich stark. Selank wirkte auch gegen Schwäche und anregend."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "62 people with an anxiety disorder or nervous exhaustion",
+            "de": "62 Menschen mit Angststörung oder nervöser Erschöpfung"
+          },
+          "pmid": "18454096",
+          "quote": "Sixty-two patients with generalized anxiety disorder (GAD) and neurasthenia were studied. The effect of selank (30 patients) was compared to that of medazepam (32 patients). […] The anxiolytic effects of both drugs were similar but selank had also antiasthenic and psychostimulant effects.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
