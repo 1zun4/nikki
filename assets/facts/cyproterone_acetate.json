@@ -75,15 +75,15 @@
         "oral"
       ],
       "text": {
-        "en": "After one tablet with 100 mg of cyproterone acetate, the highest level in the blood was measured between 2 and 3 hours in seven young healthy women.",
-        "de": "Nach einer Tablette mit 100 mg Cyproteronacetat wurde der höchste Stand im Blut bei sieben jungen gesunden Frauen zwischen 2 und 3 Stunden gemessen."
+        "en": "After one tablet with 100 mg of cyproterone acetate, the highest level in the blood was measured between 2 and 3 hours in seven young women.",
+        "de": "Nach einer Tablette mit 100 mg Cyproteronacetat wurde der höchste Stand im Blut bei sieben jungen Frauen zwischen 2 und 3 Stunden gemessen."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "8 young healthy women",
-            "de": "8 junge gesunde Frauen"
+            "en": "8 young women",
+            "de": "8 junge Frauen"
           },
           "pmid": "2977383",
           "quote": "Cyproterone acetate (CPA) and 15 beta-hydroxy-cyproterone acetate (15 beta-OH-CPA) have been quantitated in human plasma by a selective, automated HPLC assay in 8 young female subjects. Subjects received a single oral dose of 100 mg CPA and four weeks later, a single intramuscular dose of 300 mg CPA. Plasma levels in seven subjects could be evaluated pharmacokinetically. […] After oral administration maximal serum levels of 255 +/- 110 ng/ml were measured between 2 and 3 h.",
