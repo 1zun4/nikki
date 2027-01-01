@@ -283,7 +283,7 @@ void main() {
       await tester.ensureVisible(key('savePhoto'));
       await tester.tap(key('savePhoto'));
       await tester.tap(key('savePhoto'));
-      await flush(tester);
+      await until(tester, () => photos.photos.isNotEmpty);
 
       expect(picker.asked, 1);
       final photo = photos.photos.single;

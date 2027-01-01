@@ -40,6 +40,7 @@ enum FileHolder {
   vial('vialId'),
   bottle('bottleId'),
   batch('batchId'),
+  bloodTest('bloodTestId'),
   photo('photoId');
 
   const FileHolder(this.column);
