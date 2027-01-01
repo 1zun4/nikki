@@ -12,29 +12,10 @@ import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
-class OverviewRowsPage extends StatefulWidget {
-  const OverviewRowsPage({super.key});
-
-  @override
-  State<OverviewRowsPage> createState() => _OverviewRowsPageState();
-}
-
-/// @agent claude-opus-5-6
-class _OverviewRowsPageState extends State<OverviewRowsPage> with DiaryTracks {
-  @override
-  Widget build(BuildContext context) => LiquidGlassBottomClamp(
-        child: Scaffold(
-          appBar: AppBar(title: FittedTitle(t.overviewRows)),
-          body: SafeArea(child: _Rows(watchTracks())),
-        ),
-      );
-}
-
-/// @agent claude-opus-5-6
-class _Rows extends StatelessWidget {
+class OverviewRowsPage extends StatelessWidget {
   final List<Track> tracks;
 
-  const _Rows(this.tracks);
+  const OverviewRowsPage(this.tracks, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +23,8 @@ class _Rows extends StatelessWidget {
     final rows = context.select((PreferencesService p) => p.overviewRows);
     final shown = shownTracks(tracks, rows);
 
-    void write(List<Track> tracks) =>
-        preferences.setOverviewRows([for (final track in tracks) track.key]);
+    void write(List<Track> shown) => preferences
+        .setOverviewRows(rowsWith(shown, tracks: tracks, before: rows));
 
     void move(int from, int to) {
       final moved = [...shown];
@@ -51,69 +32,110 @@ class _Rows extends StatelessWidget {
       write(moved);
     }
 
-    return SingleChildScrollView(
-      padding: pagePadding.copyWith(bottom: 24),
-      child: Column(
+    final hidden = _Hidden(
+      tracks: [
+        for (final track in tracks)
+          if (!shown.contains(track)) track,
+      ],
+      onSuggest: rows == null ? null : () => preferences.setOverviewRows(null),
+      onShow: (track) => write([...shown, track]),
+    );
+
+    return LiquidGlassBottomClamp(
+      child: Scaffold(
+        appBar: AppBar(title: FittedTitle(t.overviewRows)),
+        body: SafeArea(
+          child: shown.isEmpty
+              ? ListView(
+                  padding: pagePadding.copyWith(bottom: 24),
+                  children: [
+                    _Heading(t.overviewShown),
+                    Padding(
+                      padding: const EdgeInsets.all(contentInset),
+                      child: Text(t.overviewNoRows),
+                    ),
+                    hidden,
+                  ],
+                )
+              : M3EReorderableSegmentedList(
+                  margin: EdgeInsets.zero,
+                  padding: EdgeInsets.zero,
+                  listPadding: pagePadding.copyWith(bottom: 24),
+                  keyBuilder: (index) => ValueKey('shown_${shown[index].key}'),
+                  onReorder: (from, to) => move(from, to > from ? to - 1 : to),
+                  header: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Heading(t.overviewShown),
+                      if (shown.length > 1)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                              contentInset, 0, contentInset, 8),
+                          child: Text(
+                            t.overviewOrderHint,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
+                    ],
+                  ),
+                  footer: hidden,
+                  children: [
+                    for (final (index, track) in shown.indexed)
+                      _KeptAlive(
+                        child: _RowTile(
+                          track: track,
+                          icon: Symbols.remove_rounded,
+                          tooltip: t.hideRow(name: track.title),
+                          onPressed: () => write([...shown]..removeAt(index)),
+                          leading: const Icon(Symbols.drag_handle_rounded),
+                          actions: {
+                            if (index > 0)
+                              CustomSemanticsAction(label: t.moveUp): () =>
+                                  move(index, index - 1),
+                            if (index < shown.length - 1)
+                              CustomSemanticsAction(label: t.moveDown): () =>
+                                  move(index, index + 1),
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+/// @agent claude-opus-5-6
+class _Hidden extends StatelessWidget {
+  final List<Track> tracks;
+  final VoidCallback? onSuggest;
+  final ValueChanged<Track> onShow;
+
+  const _Hidden({
+    required this.tracks,
+    required this.onSuggest,
+    required this.onShow,
+  });
+
+  @override
+  Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Heading(t.overviewShown),
-          if (shown.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(contentInset),
-              child: Text(t.overviewNoRows),
-            )
-          else ...[
-            if (shown.length > 1)
-              Padding(
-                padding:
-                    const EdgeInsets.fromLTRB(contentInset, 0, contentInset, 8),
-                child: Text(
-                  t.overviewOrderHint,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-            M3EReorderableSegmentedList(
-              margin: EdgeInsets.zero,
-              padding: EdgeInsets.zero,
-              listPadding: EdgeInsets.zero,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              keyBuilder: (index) => ValueKey('shown_${shown[index].key}'),
-              onReorder: (from, to) => move(from, to > from ? to - 1 : to),
-              children: [
-                for (final (index, track) in shown.indexed)
-                  _RowTile(
-                    track: track,
-                    icon: Symbols.remove_rounded,
-                    tooltip: t.hideRow(name: track.title),
-                    onPressed: () => write([...shown]..removeAt(index)),
-                    leading: const Icon(Symbols.drag_handle_rounded),
-                    actions: {
-                      if (index > 0)
-                        CustomSemanticsAction(label: t.moveUp): () =>
-                            move(index, index - 1),
-                      if (index < shown.length - 1)
-                        CustomSemanticsAction(label: t.moveDown): () =>
-                            move(index, index + 1),
-                    },
-                  ),
-              ],
-            ),
-          ],
-          if (rows != null)
+          if (onSuggest != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: TextButton.icon(
                 key: const ValueKey('overviewSuggestion'),
                 icon: const Icon(Symbols.undo_rounded),
                 label: Text(t.overviewSuggestion),
-                onPressed: () => preferences.setOverviewRows(null),
+                onPressed: onSuggest,
               ),
             ),
           for (final group in TrackGroup.values)
             if ([
               for (final track in tracks)
-                if (track.group == group && !shown.contains(track)) track,
+                if (track.group == group) track,
             ]
                 case final hidden when hidden.isNotEmpty)
               TitledCard(
@@ -124,14 +146,12 @@ class _Rows extends StatelessWidget {
                       track: track,
                       icon: Symbols.add_rounded,
                       tooltip: t.showRow(name: track.title),
-                      onPressed: () => write([...shown, track]),
+                      onPressed: () => onShow(track),
                     ),
                 ],
               ),
         ],
-      ),
-    );
-  }
+      );
 }
 
 /// @agent claude-opus-5-6
@@ -148,6 +168,29 @@ class _Heading extends StatelessWidget {
           child: Text(text, style: Theme.of(context).textTheme.titleSmall),
         ),
       );
+}
+
+/// @agent claude-opus-5-6
+class _KeptAlive extends StatefulWidget {
+  final Widget child;
+
+  const _KeptAlive({required this.child});
+
+  @override
+  State<_KeptAlive> createState() => _KeptAliveState();
+}
+
+/// @agent claude-opus-5-6
+class _KeptAliveState extends State<_KeptAlive>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
+  }
 }
 
 /// @agent claude-opus-5-6

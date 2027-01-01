@@ -19,6 +19,7 @@ import 'package:mona/ui/views/levels/overview_page/time_gestures.dart';
 import 'package:mona/ui/views/levels/overview_page/time_plot.dart';
 import 'package:mona/ui/views/levels/overview_page/track.dart';
 import 'package:mona/ui/views/levels/overview_page/track_tile.dart';
+import 'package:mona/ui/widgets/after_transition.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
@@ -28,18 +29,34 @@ import 'package:provider/provider.dart';
 const _daysAhead = 3;
 
 /// @agent claude-opus-5-6
-class OverviewPage extends StatefulWidget {
+class OverviewPage extends StatelessWidget {
   const OverviewPage({super.key});
 
   @override
-  State<OverviewPage> createState() => _OverviewPageState();
+  Widget build(BuildContext context) => AfterTransition(
+        placeholder: LiquidGlassBottomClamp(
+          child: Scaffold(
+            appBar: AppBar(title: FittedTitle(t.overviewTitle)),
+            body: const Center(child: CircularProgressIndicator()),
+          ),
+        ),
+        builder: (_) => const _Overview(),
+      );
 }
 
 /// @agent claude-opus-5-6
-class _OverviewPageState extends State<OverviewPage> with DiaryTracks {
+class _Overview extends StatefulWidget {
+  const _Overview();
+
+  @override
+  State<_Overview> createState() => _OverviewState();
+}
+
+/// @agent claude-opus-5-6
+class _OverviewState extends State<_Overview> with DiaryTracks {
   @override
   Widget build(BuildContext context) {
-    final tracks = watchTracks();
+    final tracks = isLoading ? const <Track>[] : watchTracks();
     return LiquidGlassBottomClamp(
       child: Scaffold(
         appBar: AppBar(
@@ -50,7 +67,7 @@ class _OverviewPageState extends State<OverviewPage> with DiaryTracks {
                 key: const ValueKey('overviewRows'),
                 tooltip: t.overviewRows,
                 icon: const Icon(Symbols.tune_rounded),
-                onPressed: () => openOverviewRows(context),
+                onPressed: () => _openRows(context, tracks),
               ),
           ],
         ),
@@ -68,8 +85,9 @@ class _OverviewPageState extends State<OverviewPage> with DiaryTracks {
 }
 
 /// @agent claude-opus-5-6
-void openOverviewRows(BuildContext context) => Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const OverviewRowsPage()),
+void _openRows(BuildContext context, List<Track> tracks) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => OverviewRowsPage(tracks)),
     );
 
 /// @agent claude-opus-5-6
@@ -247,7 +265,7 @@ class _TimelineState extends State<_Timeline> {
                           const SizedBox(height: 8),
                           FilledButton.tonal(
                             key: const ValueKey('chooseRows'),
-                            onPressed: () => openOverviewRows(context),
+                            onPressed: () => _openRows(context, widget.tracks),
                             child: Text(t.overviewRows),
                           ),
                         ],

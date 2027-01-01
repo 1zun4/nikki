@@ -101,6 +101,8 @@ mixin DiaryTracks<T extends StatefulWidget> on State<T> {
       context.read<MeasurementProvider>().isLoading ||
       context.read<MealProvider>().isLoading ||
       (context.readOrNull<SymptomProvider>()?.isLoading ?? false) ||
+      (context.readOrNull<SupplyItemProvider>()?.isLoading ?? false) ||
+      (context.readOrNull<FactProvider>()?.isLoading ?? false) ||
       (context.readOrNull<ScheduleStateProvider>()?.isLoading ?? false);
 
   List<Track> watchTracks() {
@@ -156,6 +158,22 @@ List<Track> shownTracks(List<Track> tracks, List<String>? rows) => rows == null
     : [
         for (final key in rows) ...tracks.where((track) => track.key == key),
       ];
+
+/// @agent claude-opus-5-6
+List<String> rowsWith(
+  List<Track> shown, {
+  required List<Track> tracks,
+  List<String>? before,
+}) {
+  final known = {for (final track in tracks) track.key};
+  final rows = [for (final track in shown) track.key];
+  for (final (index, key) in (before ?? const <String>[]).indexed) {
+    if (known.contains(key) || rows.contains(key)) continue;
+    final neighbour = before!.take(index).lastWhereOrNull(rows.contains);
+    rows.insert(neighbour == null ? 0 : rows.indexOf(neighbour) + 1, key);
+  }
+  return rows;
+}
 
 /// @agent claude-opus-5-6
 List<Track> suggestedTracks(List<Track> tracks) {
@@ -259,6 +277,7 @@ List<Track> hormoneTracks(
             ? (_) => const BloodTestsChartPage(hormone: Hormone.estradiol)
             : (_) => ChartPage(),
         isEstradiol: doses.isNotEmpty,
+        spots: _spotsOf(estradiol),
         lines: () => [
           if (doses.isNotEmpty)
             (
@@ -277,7 +296,6 @@ List<Track> hormoneTracks(
             (test) => test.estradiolLevels!.convertTo(estradiolUnit),
           ),
         ],
-        spots: _spotsOf(estradiol),
       ),
     if (testosterone.isNotEmpty)
       LineTrack(
@@ -314,6 +332,12 @@ Map<Date, String> _valuesOfTests(
     );
 
 /// @agent claude-opus-5-6
+List<DaySpot> _spotsOf(Iterable<BloodTest> tests) => [
+      for (final test in tests)
+        (x: wallClockX(test.localDateTime), day: test.localDate),
+    ].sortedBy<num>((it) => it.x);
+
+/// @agent claude-opus-5-6
 DrawnLine _tests(
   List<BloodTest> tests,
   UnitValue Function(BloodTest test) valueOf,
@@ -331,12 +355,6 @@ DrawnLine _tests(
                 ValueComparison.above => LabBound.above,
               },
             ),
-/// @agent claude-opus-5-6
-List<DaySpot> _spotsOf(Iterable<BloodTest> tests) => [
-      for (final test in tests)
-        (x: wallClockX(test.localDateTime), day: test.localDate),
-    ].sortedBy<num>((it) => it.x);
-
         ].sortedBy<num>((it) => it.x),
         longestGap: -1,
       ),
@@ -413,6 +431,7 @@ List<Track> curveTracks(List<CompoundCurve> curves) {
           valueOn: (day) => _leftOn(curve, halfLife, day, now),
           page: (_) => CompoundCurvePage(curveKey: curve.key),
           note: estimateOf(curve, halfLife),
+          spots: const [],
           isBand: halfLife.isRange,
           lines: () => [
             for (final hours in {halfLife.shortestHours, halfLife.longestHours})
@@ -434,6 +453,7 @@ String? _leftOn(
   DateTime now,
 ) {
   final evening = day.toDateTimeAt(const TimeOfDay(hour: 23, minute: 59));
+  if (day.isAfterToday || curve.taken.first.time.isAfter(evening)) return null;
   final (low, high) =
       curve.leftAt(halfLife, evening.isAfter(now) ? now : evening);
   return curve.molecule.localizedLeft(low, high);
@@ -453,7 +473,6 @@ List<TrackPoint> _leftBetween(CompoundCurve curve, double hours, DateTime now) {
       now,
       samples: math.max(1, now.difference(from).inHours ~/ 3),
     ))
-  if (day.isAfterToday || curve.taken.first.time.isAfter(evening)) return null;
       (
         x: wallClockX(point.time.toLocal()),
         y: point.amount * curve.molecule.shownPerStored,
