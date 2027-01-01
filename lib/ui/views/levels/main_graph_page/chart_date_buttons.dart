@@ -10,6 +10,7 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 
+/// @agent claude-opus-5-6
 class ChartDateButtons extends StatelessWidget {
   final int index;
   final DateTime startDate;
@@ -26,9 +27,9 @@ class ChartDateButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(children: [
         M3EButton(
           style: M3EButtonStyle.tonal,
           size: M3EButtonSize.md,
@@ -48,7 +49,7 @@ class ChartDateButtons extends StatelessWidget {
           onPressed: _resetToToday,
           child: const Icon(Symbols.today_rounded),
         ),
-      ],
+      ]),
     );
   }
 

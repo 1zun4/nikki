@@ -334,4 +334,31 @@ void main() {
       expect(level, 0.0);
     });
   });
+
+  test('levels of a stretch are the levels of its moments', () {
+    final simulation = HormoneSimulation([
+      for (var day = 0.0; day < 400; day += 6.5) aSimulatedInjection(day: day),
+      aSimulatedPatch(day: 40),
+      aSimulatedPatch(day: 43.5),
+    ], defaultInjectionParams);
+    for (final first in [-3.0, 39.9, 200.0]) {
+      const step = Duration(hours: 5);
+      final start = simulationDay(first);
+      final levels = simulation.levelsAt(
+        Hormone.estradiol,
+        [for (var i = 0; i < 300; i++) start.add(step * i)],
+      );
+      expect(levels, hasLength(300));
+      for (var i = 0; i < levels.length; i++) {
+        expect(
+          levels[i],
+          closeTo(
+            simulation.levelAt(Hormone.estradiol, start.add(step * i)),
+            1e-6,
+          ),
+          reason: '$first $i',
+        );
+      }
+    }
+  });
 }

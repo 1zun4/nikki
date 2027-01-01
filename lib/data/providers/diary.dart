@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/night_sky.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
@@ -9,6 +10,7 @@ import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/photo_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
@@ -30,6 +32,7 @@ extension Diary on BuildContext {
     final meals = read<MealProvider>();
     final intakes = read<MedicationIntakeProvider>();
     final symptoms = readOrNull<SymptomProvider>();
+    final photos = readOrNull<PhotoProvider>();
     notes?.hold();
     try {
       await after?.call();
@@ -42,6 +45,7 @@ extension Diary on BuildContext {
         measurements.fetchMeasurements(),
         if (symptoms != null) symptoms.fetchSymptoms(),
         meals.fetchMeals(),
+        if (photos != null) photos.fetchPhotos(),
       ]);
     } finally {
       await notes?.release();
@@ -83,6 +87,20 @@ extension Diary on BuildContext {
     return watchOrNull<SupplyItemProvider>() == null
         ? const []
         : supplyNotices();
+  }
+
+  NightSky watchNightSky() {
+    watch<TodayProvider>();
+    watch<PreferencesService>();
+    watchOrNull<ScheduleStateProvider>();
+    final schedules = watch<MedicationScheduleProvider>().schedules;
+    final ids = {for (final schedule in schedules) schedule.id};
+    return NightSky.of(
+      schedules.map(historyOf),
+      withoutSchedule: watch<MedicationIntakeProvider>()
+          .takenIntakesSortedDesc
+          .where((it) => !ids.contains(it.scheduleId)),
+    );
   }
 
   T? watchOrNull<T>() {

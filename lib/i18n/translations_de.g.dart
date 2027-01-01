@@ -686,7 +686,7 @@ class TranslationsDe extends Translations
       'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.';
   @override
   String get dailyBackupHint =>
-      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.';
+      'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben. Fotos und Zertifikate liegen daneben in „nikki_files“, jedes nur einmal.\n\nWer diese Dateien bekommt, kann dein ganzes Tagebuch lesen.';
   @override
   String get dailyBackupOff =>
       'In einen Ordner deiner Wahl, wenn du Nikki öffnest';
@@ -3367,6 +3367,173 @@ class TranslationsDe extends Translations
   @override
   String get importSectionInjectionLocations => 'Stellen';
   @override
+  String get allDoses => 'Alle Dosen';
+  @override
+  String get overviewTitle => 'Alles in einem Diagramm';
+  @override
+  String get overviewSubtitle =>
+      'Dosen, Werte und Symptome auf einer Zeitachse';
+  @override
+  String get overviewRows => 'Zeilen wählen';
+  @override
+  String get overviewShown => 'Angezeigt';
+  @override
+  String get overviewOrderHint =>
+      'Halte eine Zeile gedrückt und zieh sie an ihren Platz.';
+  @override
+  String get overviewSuggestion => 'Zurück zum Vorschlag';
+  @override
+  String get overviewNoRows => 'Keine Zeile ist ausgewählt.';
+  @override
+  String get overviewEmpty =>
+      'Noch ist nichts eingetragen, das in ein Diagramm passt.';
+  @override
+  String get overviewAllTime => 'Alles';
+  @override
+  String showRow({required Object name}) => '${name} anzeigen';
+  @override
+  String hideRow({required Object name}) => '${name} ausblenden';
+  @override
+  String get moveUp => 'Nach oben';
+  @override
+  String get moveDown => 'Nach unten';
+  @override
+  String get shadeDays => 'Tage hinterlegen';
+  @override
+  String get shadeDaysHint =>
+      'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und ohne freie Tage oder Wochen.';
+  @override
+  String get shadeNothing => 'Nichts';
+  @override
+  String shadedCompound({required Object compound}) =>
+      'Hinterlegt: ${compound}';
+  @override
+  String compoundRan({required Object compound}) => '${compound} lief';
+  @override
+  String get curvesAndHormones => 'Hormone und Kurven';
+  @override
+  String get bloodTest => 'Bluttest';
+  @override
+  String get nightSky => 'Nachthimmel';
+  @override
+  String get nightSkyHint => 'Ein Stern für jeden Tag mit allen Einnahmen';
+  @override
+  String get nightSkyEmpty =>
+      'Hier erscheint ein Stern für jeden Tag, an dem du alles Fällige genommen hast.';
+  @override
+  String get nightSkyTap => 'Tippe auf einen Stern, um seinen Tag zu sehen';
+  @override
+  String get recap => 'Rückblick';
+  @override
+  String get recapHint => 'Drei Monate in Zahlen';
+  @override
+  String get recapEmpty => 'In diesen drei Monaten wurde nichts eingetragen.';
+  @override
+  String get recapRunning => 'Diese drei Monate laufen noch.';
+  @override
+  String get previousSeason => 'Vorige drei Monate';
+  @override
+  String get nextSeason => 'Nächste drei Monate';
+  @override
+  String get dosesTaken => 'Einnahmen';
+  @override
+  String get longestRun => 'Längste Serie';
+  @override
+  String get mostUsedSites => 'Meistgenutzte Stellen';
+  @override
+  String get showsNightSky => 'Nachthimmel und Rückblick';
+  @override
+  String get showsNightSkyHint => 'Beide stehen auf der Seite „Einnahmen“.';
+  @override
+  String get progressPhotos => 'Verlaufsfotos';
+  @override
+  String get addProgressPhoto => 'Foto hinzufügen';
+  @override
+  String get editProgressPhoto => 'Foto ändern';
+  @override
+  String get deleteProgressPhoto => 'Dieses Foto löschen?';
+  @override
+  String get deleteProgressPhotos => 'Alle Fotos löschen';
+  @override
+  String get deleteProgressPhotoHint =>
+      'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.';
+  @override
+  String get noProgressPhotos =>
+      'Noch keine Fotos. Sie bleiben in Nikki auf diesem Handy und tauchen nie in deiner Galerie auf.';
+  @override
+  String get pose => 'Pose';
+  @override
+  String get poseFront => 'Vorne';
+  @override
+  String get poseSide => 'Seite';
+  @override
+  String get poseBack => 'Hinten';
+  @override
+  String get poseFace => 'Gesicht';
+  @override
+  String get poseOther => 'Andere Pose';
+  @override
+  String get allPoses => 'Alle Posen';
+  @override
+  String get photoDate => 'Datum';
+  @override
+  String get choosePhoto => 'Foto wählen';
+  @override
+  String get photoStrippedHint =>
+      'Nikki behält eine eigene Kopie ohne Ort, Gerät und Namen. Das Foto, das du wählst, bleibt, wo es ist.';
+  @override
+  String get notAPhoto => 'Nikki kann diese Datei nicht als Foto lesen.';
+  @override
+  String get photoMissing => 'Dieses Foto ist nicht auf diesem Handy.';
+  @override
+  String get comparePhotos => 'Vergleichen';
+  @override
+  String get compareNeedsTwo => 'Zum Vergleichen brauchst du zwei Fotos.';
+  @override
+  String get changePhoto => 'Anderes Foto wählen';
+  @override
+  String get noWeightThatDay => 'Kein Gewicht an dem Tag';
+  @override
+  String photoOf({required Object pose, required Object date}) =>
+      '${pose}, ${date}';
+  @override
+  String get photoSettings => 'Foto-Einstellungen';
+  @override
+  String get photosInBackups => 'Verlaufsfotos in Backups';
+  @override
+  String get photosInBackupsHint =>
+      'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, fehlen sie in neuen Backups und sind weg, wenn du dieses Handy verlierst. Backups, die es schon gibt, behalten sie.';
+  @override
+  String get allowPhotoScreenshots => 'Screenshots erlauben';
+  @override
+  String get allowPhotoScreenshotsHint =>
+      'Ist das aus, sperrt Android Screenshots der Seiten mit Fotos, auch deine. Die Liste der letzten Apps verbirgt sie. Vor Android 13 tut sie das nur, solange das hier aus ist.';
+  @override
+  String get camera => 'Kamera';
+  @override
+  String get cameraDenied =>
+      'Nikki darf die Kamera nicht benutzen. Du kannst stattdessen ein Foto wählen oder die Kamera in den Einstellungen von Android erlauben.';
+  @override
+  String get cameraFailed =>
+      'Die Kamera ist nicht gestartet. Du kannst stattdessen ein Foto wählen.';
+  @override
+  String get openAppSettings => 'Einstellungen öffnen';
+  @override
+  String get switchCamera => 'Kamera wechseln';
+  @override
+  String get showGuide => 'Letztes Foto zeigen';
+  @override
+  String get hideGuide => 'Letztes Foto ausblenden';
+  @override
+  String get guideStrength => 'Wie stark das letzte Foto zu sehen ist';
+  @override
+  String get restoreKeepsPhotos =>
+      'Deine Verlaufsfotos sind nicht in diesem Backup. Sie bleiben auf diesem Handy.';
+  @override
+  String get besidesQuestion => 'Wo sind die Fotos?';
+  @override
+  String get restoreWithoutFiles => 'Ohne sie';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -3817,6 +3984,45 @@ class TranslationsDe extends Translations
         one: '${count} Dosis, ${days}',
         other: '${count} Dosen, ${days}',
       );
+  @override
+  String runOfDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Einnahmetag',
+        other: '${count} Einnahmetage in Folge',
+      );
+  @override
+  String starsInMonth({required num count, required Object month}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${month}, ${count} Stern',
+        other: '${month}, ${count} Sterne',
+      );
+  @override
+  String deleteProgressPhotosQuestion({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Dein Foto löschen?',
+        other: 'Alle ${count} Fotos löschen?',
+      );
+  @override
+  String besidesHint({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            'Ein Foto oder Zertifikat liegt neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+        other:
+            '${count} Fotos und Zertifikate liegen neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+      );
+  @override
+  String filesNotRestored({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one:
+            'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
+        other:
+            'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
+      );
 }
 
 /// The flat map containing all translations for locale <de>.
@@ -4172,7 +4378,7 @@ extension on TranslationsDe {
           'dailyBackupFailedHint' => ({required Object folder}) =>
               'Nikki kann nicht in „${folder}“ speichern. Tippe hier, um den Ordner neu auszuwählen.',
           'dailyBackupHint' =>
-            'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben.\n\nWer eine dieser Dateien bekommt, kann dein ganzes Tagebuch lesen.',
+            'Einmal am Tag, wenn du Nikki öffnest, speichert die App dein Tagebuch in einem Ordner deiner Wahl. Die letzten sieben Backups bleiben. Fotos und Zertifikate liegen daneben in „nikki_files“, jedes nur einmal.\n\nWer diese Dateien bekommt, kann dein ganzes Tagebuch lesen.',
           'dailyBackupOff' =>
             'In einen Ordner deiner Wahl, wenn du Nikki öffnest',
           'dailyBackupOn' => ({required Object folder, required Object date}) =>
@@ -5685,6 +5891,99 @@ extension on TranslationsDe {
           'importFieldSkipReasonText' => 'Grund',
           'importLiquids' => 'Flüssigkeiten',
           'importSectionInjectionLocations' => 'Stellen',
+          'allDoses' => 'Alle Dosen',
+          'overviewTitle' => 'Alles in einem Diagramm',
+          'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
+          'overviewRows' => 'Zeilen wählen',
+          'overviewShown' => 'Angezeigt',
+          'overviewOrderHint' =>
+            'Halte eine Zeile gedrückt und zieh sie an ihren Platz.',
+          'overviewSuggestion' => 'Zurück zum Vorschlag',
+          'overviewNoRows' => 'Keine Zeile ist ausgewählt.',
+          'overviewEmpty' =>
+            'Noch ist nichts eingetragen, das in ein Diagramm passt.',
+          'overviewAllTime' => 'Alles',
+          'showRow' => ({required Object name}) => '${name} anzeigen',
+          'hideRow' => ({required Object name}) => '${name} ausblenden',
+          'moveUp' => 'Nach oben',
+          'moveDown' => 'Nach unten',
+          'shadeDays' => 'Tage hinterlegen',
+          'shadeDaysHint' =>
+            'Hinterlegt die Tage, an denen ein Wirkstoff lief, ohne Pausen und ohne freie Tage oder Wochen.',
+          'shadeNothing' => 'Nichts',
+          'shadedCompound' => ({required Object compound}) =>
+              'Hinterlegt: ${compound}',
+          'compoundRan' => ({required Object compound}) => '${compound} lief',
+          'curvesAndHormones' => 'Hormone und Kurven',
+          'bloodTest' => 'Bluttest',
+          'nightSky' => 'Nachthimmel',
+          'nightSkyHint' => 'Ein Stern für jeden Tag mit allen Einnahmen',
+          'nightSkyEmpty' =>
+            'Hier erscheint ein Stern für jeden Tag, an dem du alles Fällige genommen hast.',
+          'nightSkyTap' => 'Tippe auf einen Stern, um seinen Tag zu sehen',
+          'recap' => 'Rückblick',
+          'recapHint' => 'Drei Monate in Zahlen',
+          'recapEmpty' => 'In diesen drei Monaten wurde nichts eingetragen.',
+          'recapRunning' => 'Diese drei Monate laufen noch.',
+          'previousSeason' => 'Vorige drei Monate',
+          'nextSeason' => 'Nächste drei Monate',
+          'dosesTaken' => 'Einnahmen',
+          'longestRun' => 'Längste Serie',
+          'mostUsedSites' => 'Meistgenutzte Stellen',
+          'showsNightSky' => 'Nachthimmel und Rückblick',
+          'showsNightSkyHint' => 'Beide stehen auf der Seite „Einnahmen“.',
+          'progressPhotos' => 'Verlaufsfotos',
+          'addProgressPhoto' => 'Foto hinzufügen',
+          'editProgressPhoto' => 'Foto ändern',
+          'deleteProgressPhoto' => 'Dieses Foto löschen?',
+          'deleteProgressPhotos' => 'Alle Fotos löschen',
+          'deleteProgressPhotoHint' =>
+            'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.',
+          'noProgressPhotos' =>
+            'Noch keine Fotos. Sie bleiben in Nikki auf diesem Handy und tauchen nie in deiner Galerie auf.',
+          'pose' => 'Pose',
+          _ => null,
+        } ??
+        switch (path) {
+          'poseFront' => 'Vorne',
+          'poseSide' => 'Seite',
+          'poseBack' => 'Hinten',
+          'poseFace' => 'Gesicht',
+          'poseOther' => 'Andere Pose',
+          'allPoses' => 'Alle Posen',
+          'photoDate' => 'Datum',
+          'choosePhoto' => 'Foto wählen',
+          'photoStrippedHint' =>
+            'Nikki behält eine eigene Kopie ohne Ort, Gerät und Namen. Das Foto, das du wählst, bleibt, wo es ist.',
+          'notAPhoto' => 'Nikki kann diese Datei nicht als Foto lesen.',
+          'photoMissing' => 'Dieses Foto ist nicht auf diesem Handy.',
+          'comparePhotos' => 'Vergleichen',
+          'compareNeedsTwo' => 'Zum Vergleichen brauchst du zwei Fotos.',
+          'changePhoto' => 'Anderes Foto wählen',
+          'noWeightThatDay' => 'Kein Gewicht an dem Tag',
+          'photoOf' => ({required Object pose, required Object date}) =>
+              '${pose}, ${date}',
+          'photoSettings' => 'Foto-Einstellungen',
+          'photosInBackups' => 'Verlaufsfotos in Backups',
+          'photosInBackupsHint' =>
+            'Wer ein Backup bekommt, kann sie ansehen. Ist das aus, fehlen sie in neuen Backups und sind weg, wenn du dieses Handy verlierst. Backups, die es schon gibt, behalten sie.',
+          'allowPhotoScreenshots' => 'Screenshots erlauben',
+          'allowPhotoScreenshotsHint' =>
+            'Ist das aus, sperrt Android Screenshots der Seiten mit Fotos, auch deine. Die Liste der letzten Apps verbirgt sie. Vor Android 13 tut sie das nur, solange das hier aus ist.',
+          'camera' => 'Kamera',
+          'cameraDenied' =>
+            'Nikki darf die Kamera nicht benutzen. Du kannst stattdessen ein Foto wählen oder die Kamera in den Einstellungen von Android erlauben.',
+          'cameraFailed' =>
+            'Die Kamera ist nicht gestartet. Du kannst stattdessen ein Foto wählen.',
+          'openAppSettings' => 'Einstellungen öffnen',
+          'switchCamera' => 'Kamera wechseln',
+          'showGuide' => 'Letztes Foto zeigen',
+          'hideGuide' => 'Letztes Foto ausblenden',
+          'guideStrength' => 'Wie stark das letzte Foto zu sehen ist',
+          'restoreKeepsPhotos' =>
+            'Deine Verlaufsfotos sind nicht in diesem Backup. Sie bleiben auf diesem Handy.',
+          'besidesQuestion' => 'Wo sind die Fotos?',
+          'restoreWithoutFiles' => 'Ohne sie',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5956,9 +6255,6 @@ extension on TranslationsDe {
                 one: '${count} Tag vorher, auf Home und als Erinnerung',
                 other: '${count} Tage vorher, auf Home und als Erinnerung',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'siteUses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -6079,6 +6375,40 @@ extension on TranslationsDe {
                 count,
                 one: '${count} Dosis, ${days}',
                 other: '${count} Dosen, ${days}',
+              ),
+          'runOfDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Einnahmetag',
+                other: '${count} Einnahmetage in Folge',
+              ),
+          'starsInMonth' => ({required num count, required Object month}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${month}, ${count} Stern',
+                other: '${month}, ${count} Sterne',
+              ),
+          'deleteProgressPhotosQuestion' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Dein Foto löschen?',
+                other: 'Alle ${count} Fotos löschen?',
+              ),
+          'besidesHint' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    'Ein Foto oder Zertifikat liegt neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+                other:
+                    '${count} Fotos und Zertifikate liegen neben diesem Backup, im Ordner „nikki_files“. Wähle den Ordner, in dem das Backup liegt.',
+              ),
+          'filesNotRestored' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one:
+                    'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
+                other:
+                    'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
               ),
           _ => null,
         };

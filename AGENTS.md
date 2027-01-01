@@ -44,7 +44,8 @@ Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focu
 - Everything that can lie in a cupboard is a `Stocked` (`SupplyItemProvider.stock`): a supply, a powder or a bottle, with its stage. `stockNotices` (`controllers/stock.dart`) is the only place that says what is low and when it runs out, for the cards, Home and the reminders. It counts the schedules of everybody.
 - Photos, certificates and lab reports are rows in `nikki_files`, their content is `files/<id>.<type>` in the app's own folder. Only `FileStore` touches it: a file without a row is deleted by `sweep`, a row without a file says so on the screen. A photo loses the place where it was taken (`eraseLocation`).
 - Lab values beside Mona's two are `LabResult`s in `nikki_lab_results`. They belong to a blood test and with it to its person, and change only through `BloodTestProvider`. The value and the reference range stay as typed. A value with `<` or `>` is never drawn or joined as a number. Two units are the same only when they differ in spelling (`unitKey`); no value is converted and each unit has its own chart.
-- A backup is a zip with `nikki.json` and `files/`. A bare JSON is an older backup and is still restored.
+- A backup is a zip with `nikki.json` and `files/`. A bare JSON is an older backup and is still restored. The daily backup keeps the files once, beside its zips, as `nikki_files/nikki_<install>_<sha256>`; `metadata.files` names them.
+- Progress photos (`nikki_photos`) lose all metadata but the orientation (`util/photo_location.dart`) and are in a backup only for the people who switched it on. Every page that shows one is wrapped in `PrivateScreen`. Copies that the camera, a picker or the share sheet left in the cache go in `FileStore.deleteCopies` when Nikki starts.
 - An app to import from is a `Source` in `services/import/sources.dart`. It returns null for a file of another app, lists a row after the rows it links to, and its id never changes. `Merge` compares and writes; it knows no source.
 - Equal rows of a file share a `key` and get a `twin`, never a place in the file. `owner` says whose a row is, `part` names a row that belongs to another. Settings are rows of `nikki_settings`. What a source cannot decide is a `SourceQuestion`, what it cannot use an `UnusedPart`; nothing is left out without one.
 - What is left of an imported supply is what the file says, its doses are never subtracted again.
@@ -55,7 +56,9 @@ Never put a text field into an `M3ESegmentedColumn`: its item is rebuilt on focu
 - The button in a reminder runs in a second Flutter engine that must never open the database: sqflite would roll back what the app is writing. It leaves a note (`services/reminder_notes.dart`), and the app takes it in.
 - Whatever replaces rows under the providers runs inside `reloadDiary(after: …)`, so no note is taken in while the lists are old.
 - Only `DoseHistory` (`data/model/dose_history.dart`) says what happened to a dose: taken, skipped, missed, open, planned or extra. An unanswered dose is open for seven days and until the next one is due, then missed without a row.
-- `logicalDayStartMinutes`: a dose before 04:00 belongs to the day before. Measurements and food use the calendar day.
+- `NightSky` (`data/model/night_sky.dart`) is the only place that gives a day its star, from `DoseHistory`. A skipped dose or a day without one leaves the run whole, a missed or unanswered one ends it. A taken dose of a deleted schedule keeps its star.
+- `logicalDayStartMinutes`: a dose or a blood test before 04:00 belongs to the day before. Measurements and food use the calendar day.
+- Everything with a date can be a row of the page "Everything on one chart": a `Track` in `overview_page/diary_tracks.dart`. Its time axis counts the days of the wall clock (`dayX`, `wallClockX`), so a clock change shifts nothing. The chosen rows are kept as keys; a key without a track is not shown, but stays (`rowsWith`).
 - Real health data never enters the repository, screenshots or logs. Fixtures are invented.
 
 ## Texts

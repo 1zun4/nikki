@@ -3,7 +3,6 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/diary_day.dart';
-import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/diary.dart';
@@ -14,22 +13,19 @@ import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/dose_history_l10n.dart';
-import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
 import 'package:mona/i18n/helpers/symptom_l10n.dart';
-import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/extensions/symptom_impact_icon.dart';
-import 'package:mona/ui/views/intakes/edit_intake_page.dart';
-import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/symptoms/edit_symptom_page.dart';
 import 'package:mona/ui/widgets/dose_tile.dart';
+import 'package:mona/ui/widgets/estradiol_tile.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/symptom_note_tile.dart';
+import 'package:mona/ui/widgets/taken_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
@@ -182,62 +178,16 @@ class _Day extends StatelessWidget {
           padding: EdgeInsets.zero,
           margin: const EdgeInsets.symmetric(vertical: 4),
           children: [
-            for (final intake in day.taken) _TakenTile(intake),
+            for (final intake in day.taken) TakenTile(intake),
             for (final dose in day.notTaken) DoseTile(dose),
             for (final (regimen, change) in day.notedChanges)
               SymptomNoteTile(regimen, change),
-            if (estradiol case final range?) _EstradiolTile(range),
+            if (estradiol case final range?) EstradiolTile(range),
             if (day.isEmpty && estradiol == null)
               TappableListTile(title: t.nothingOnDay),
           ],
         ),
       ],
-    );
-  }
-}
-
-/// @agent claude-opus-5-6
-class _TakenTile extends StatelessWidget {
-  final MedicationIntake intake;
-
-  const _TakenTile(this.intake);
-
-  @override
-  Widget build(BuildContext context) => TappableListTile(
-        key: ValueKey('taken_${intake.id}'),
-        leading: Icon(intake.administrationRoute.icon),
-        title:
-            TimeOfDay.fromDateTime(intake.takenLocalDateTime!).format(context),
-        subtitle: intake.localizedSummary,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            fullscreenDialog: true,
-            builder: (_) => EditIntakePage(intake),
-          ),
-        ),
-      );
-}
-
-/// @agent claude-opus-5-6
-class _EstradiolTile extends StatelessWidget {
-  final ({double low, double high}) range;
-
-  const _EstradiolTile(this.range);
-
-  @override
-  Widget build(BuildContext context) {
-    final unit = context.watch<PreferencesService>().estradiolUnit;
-    final low = range.low.toStringAsFixed(unit.decimalsToDisplay);
-    final high = range.high.toStringAsFixed(unit.decimalsToDisplay);
-    final value = low == high
-        ? '$low ${unit.localizedName}'
-        : t.estradiolRange(low: low, high: high, unit: unit.localizedName);
-    return TappableListTile(
-      key: const ValueKey('estradiolOfDay'),
-      leading: const Icon(Symbols.labs_rounded),
-      title: '${t.estradiol}: $value',
-      subtitle: t.curveEstimate,
-      onTap: () => CurveNote.show(context),
     );
   }
 }
