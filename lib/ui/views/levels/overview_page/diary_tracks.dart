@@ -277,6 +277,7 @@ List<Track> hormoneTracks(
             (test) => test.estradiolLevels!.convertTo(estradiolUnit),
           ),
         ],
+        spots: _spotsOf(estradiol),
       ),
     if (testosterone.isNotEmpty)
       LineTrack(
@@ -284,7 +285,8 @@ List<Track> hormoneTracks(
         group: TrackGroup.curves,
         name: t.testosterone,
         unit: testosteroneUnit.localizedName,
-        days: [...testosteroneValues.keys],
+        days: testosteroneValues.keys.sortedBy((it) => it.value),
+        spots: _spotsOf(testosterone),
         valueOn: (day) => testosteroneValues[day],
         page: (_) => const BloodTestsChartPage(hormone: Hormone.testosterone),
         lines: () => [
@@ -303,7 +305,7 @@ Map<Date, String> _valuesOfTests(
   UnitValue Function(BloodTest test) valueOf,
   String unit,
 ) =>
-    groupBy(tests, (test) => test.calendarDay).map(
+    groupBy(tests, (test) => test.localDate).map(
       (day, tests) => MapEntry(
         day,
         [for (final test in tests) '${valueOf(test).displayValue} $unit']
@@ -329,6 +331,12 @@ DrawnLine _tests(
                 ValueComparison.above => LabBound.above,
               },
             ),
+/// @agent claude-opus-5-6
+List<DaySpot> _spotsOf(Iterable<BloodTest> tests) => [
+      for (final test in tests)
+        (x: wallClockX(test.localDateTime), day: test.localDate),
+    ].sortedBy<num>((it) => it.x);
+
         ].sortedBy<num>((it) => it.x),
         longestGap: -1,
       ),
@@ -423,6 +431,7 @@ String _leftOn(
   CompoundCurve curve,
   HalfLife halfLife,
   Date day,
+          spots: const [],
   DateTime now,
 ) {
   final evening = day.toDateTimeAt(const TimeOfDay(hour: 23, minute: 59));
@@ -837,13 +846,14 @@ List<Track> labTracks(Map<String, List<LabEntry>> entriesSortedDesc) => [
 
 /// @agent claude-opus-5-6
 LineTrack _labTrack(String marker, String unit, List<LabEntry> entries) {
-  final byDay = groupBy(entries, (entry) => entry.test.calendarDay);
+  final byDay = groupBy(entries, (entry) => entry.test.localDate);
   return LineTrack(
     key: 'lab:$marker:$unit',
     group: TrackGroup.labValues,
     name: entries.first.result.shortMarker,
     unit: entries.first.result.unit.trim(),
-    days: [...byDay.keys],
+    days: byDay.keys.sortedBy((it) => it.value),
+    spots: _spotsOf(entries.map((it) => it.test)),
     valueOn: (day) =>
         byDay[day]?.map((it) => it.result.localizedValue).join(', '),
     page: (_) => LabMarkerPage(marker),

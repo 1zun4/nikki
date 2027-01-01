@@ -66,6 +66,12 @@ Color _symptomColor(ColorScheme scheme) => scheme.primary;
 typedef DayRange = ({Date first, Date last});
 
 /// @agent claude-opus-5-6
+typedef DaySpot = ({double x, Date day});
+
+/// @agent claude-opus-5-6
+typedef MarkGroup = ({double x, List<Date> days, List<TrackMark> marks});
+
+/// @agent claude-opus-5-6
 sealed class Track {
   final String key;
   final TrackGroup group;
@@ -99,18 +105,16 @@ sealed class Track {
         final index => days[index - 1],
       };
 
-  Date? dayNear(double x, {required double reach}) {
-    final day = dayAt(x);
-    if (days.isEmpty) return null;
-    final index = lowerBound(days, day, compare: _byDate);
-    final nearest = minBy(
-      [
-        if (index > 0) days[index - 1],
-        if (index < days.length) days[index],
-      ],
-      (it) => it.differenceInDays(day),
-    )!;
-    return nearest.differenceInDays(day) <= reach ? nearest : null;
+  Iterable<DaySpot> spotsPer(int days);
+
+  Date? dayNear(double x, {required double reach, required int daysPerMark}) {
+    final near = spotsPer(daysPerMark).where((it) => (it.x - x).abs() <= reach);
+    return minBy(
+      near,
+      (it) => ((it.x - x).abs(), (dayX(it.day) + 0.5 - x).abs()),
+      compare: (a, b) =>
+          a.$1 == b.$1 ? a.$2.compareTo(b.$2) : a.$1.compareTo(b.$1),
+    )?.day;
   }
 
   static int _byDate(Date a, Date b) => a.value.compareTo(b.value);
@@ -121,6 +125,7 @@ sealed class Track {
 /// @agent claude-opus-5-6
 class LineTrack extends Track {
   final List<DrawnLine> Function() _draw;
+  final List<DaySpot>? _spots;
   final bool isBand;
   final bool isEstradiol;
   final String? note;
@@ -137,11 +142,17 @@ class LineTrack extends Track {
     this.isBand = false,
     this.isEstradiol = false,
     this.note,
-  }) : _draw = lines;
+    List<DaySpot>? spots,
+  })  : _draw = lines,
+        _spots = spots;
 
   late final List<DrawnLine> lines = _draw();
 
   late final bool hasBounds = lines.any((it) => it.line.hasBounds);
+
+  @override
+  Iterable<DaySpot> spotsPer(int days) =>
+      _spots ?? [for (final day in this.days) (x: dayX(day) + 0.5, day: day)];
 
   bool get startsAtZero => isBand || isEstradiol || note != null;
 }
@@ -151,7 +162,7 @@ class MarkTrack extends Track {
   final Map<Date, Set<TrackMark>> marks;
   final List<DayRange> running;
   final String? compound;
-  final Map<int, List<(int, List<TrackMark>)>> _binned = {};
+  final Map<int, List<MarkGroup>> _grouped = {};
 
   MarkTrack({
     required super.key,
@@ -165,15 +176,27 @@ class MarkTrack extends Track {
     this.compound,
   }) : super(days: marks.keys.sorted(Track._byDate));
 
-  List<(int, List<TrackMark>)> marksPer(int days) => _binned[days] ??= [
-        for (final MapEntry(:key, :value) in groupBy(
-          this.days,
-          (day) => dayX(day).floor() ~/ days * days,
-        ).entries)
-          (
-            key,
-            {for (final day in value) ...marks[day]!}
-                .sortedBy<num>((it) => it.rank),
-          ),
+  List<MarkGroup> marksPer(int days) => _grouped[days] ??= _groupsOf(days);
+
+  List<MarkGroup> _groupsOf(int length) {
+    final groups = groupBy(days, (day) => dayX(day).floor() ~/ length * length);
+    return [
+      for (final MapEntry(key: start, value: days) in groups.entries)
+        (
+          x: groups.containsKey(start - length) ||
+                  groups.containsKey(start + length)
+              ? start + length / 2
+              : (dayX(days.first) + dayX(days.last) + 1) / 2,
+          days: days,
+          marks: {for (final day in days) ...marks[day]!}
+              .sortedBy<num>((it) => it.rank),
+        ),
+    ];
+  }
+
+  @override
+  Iterable<DaySpot> spotsPer(int days) => [
+        for (final group in marksPer(days))
+          for (final day in group.days) (x: group.x, day: day),
       ];
 }

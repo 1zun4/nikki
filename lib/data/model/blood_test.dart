@@ -49,12 +49,6 @@ class BloodTest with BloodTestMappable {
 
   Date get localDate => localDateTime.toDate;
 
-  /// @agent claude-opus-5-6
-  Date get calendarDay {
-    final DateTime(:year, :month, :day) = localDateTime;
-    return Date(year: year, month: month, day: day);
-  }
-
   // coverage:ignore-start
   static String? validateDate(DateTime? value) => requiredDateTime(value);
 

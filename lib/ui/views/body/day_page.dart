@@ -114,7 +114,7 @@ class _DayPageState extends State<DayPage> {
     final dates = {
       for (final day in days) day.date,
       for (final symptom in symptoms) ...symptom.days,
-      for (final test in bloodTests) test.calendarDay,
+      for (final test in bloodTests) test.localDate,
     };
     final later =
         minBy(dates.where((date) => date.isAfter(_date)), (date) => date.value);
@@ -130,7 +130,7 @@ class _DayPageState extends State<DayPage> {
     final notes = _symptomNotes(context);
     final tested = [
       for (final test in bloodTests.reversed)
-        if (test.calendarDay == _date) test,
+        if (test.localDate == _date) test,
     ];
 
     IconButton step(String key, String tooltip, IconData icon, Date? date) =>

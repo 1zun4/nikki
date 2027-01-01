@@ -82,7 +82,7 @@ class TrackTile extends StatelessWidget {
                           track: track,
                           window: window,
                           scheme: theme.colorScheme,
-                          size: 16 * plotTextScaleOf(context),
+                          size: _markSizeOf(context),
                         ),
                       ),
                     ],
@@ -127,6 +127,9 @@ class TrackTile extends StatelessWidget {
   Widget get _backdrop =>
       TimeBackdrop(window: window, nowX: nowX, shading: shading);
 }
+
+/// @agent claude-opus-5-6
+double _markSizeOf(BuildContext context) => 16 * plotTextScaleOf(context);
 
 /// @agent claude-opus-5-6
 Color _colorOf(int index, ColorScheme scheme) =>
@@ -264,7 +267,16 @@ class _Tappable extends StatelessWidget {
             final shown = window.value;
             final daysPerPixel = shown.days / constraints.maxWidth;
             final x = shown.from + details.localPosition.dx * daysPerPixel;
-            onTap(track.dayNear(x, reach: 16 * daysPerPixel) ?? dayAt(x));
+            final day = track.dayNear(
+              x,
+              reach: 16 * daysPerPixel,
+              daysPerMark: daysPerMark(
+                shown.days,
+                constraints.maxWidth,
+                _markSizeOf(context),
+              ),
+            );
+            onTap(day ?? dayAt(x));
           },
           child: ClipRect(child: child),
         ),
@@ -547,10 +559,10 @@ class _MarksPainter extends CustomPainter {
     }
 
     final bin = daysPerMark(shown.days, plot.width, size);
-    for (final (day, marks) in track.marksPer(bin)) {
-      if (day + bin <= shown.from) continue;
-      if (day >= shown.to) break;
-      final center = shown.positionOf(day + bin / 2, plot.width);
+    for (final (:x, days: _, :marks) in track.marksPer(bin)) {
+      if (x + bin / 2 <= shown.from) continue;
+      if (x - bin / 2 >= shown.to) break;
+      final center = shown.positionOf(x, plot.width);
       var top = (plot.height - math.min(marks.length, 3) * size) / 2;
       for (final mark in marks.take(3)) {
         _glyphOf(mark).paint(canvas, Offset(center - size / 2, top));
