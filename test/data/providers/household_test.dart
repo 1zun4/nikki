@@ -395,6 +395,24 @@ void main() {
       });
     });
 
+    test('the supply that runs out is one the person can use', () async {
+      await withClock(Clock.fixed(DateTime(2026, 6, 1, 7)), () async {
+        await household.yours.supplies.updateItem(_vial(11, total: '30'));
+        await household.yours.supplies.add(_vial(12, total: '4'));
+        await household.settled();
+        await household.keep(part(11), person: yourself);
+        await household.keep(part(12), person: alex);
+
+        final runsOut = {
+          for (final it in household.supplyNotices())
+            if (it.runsOutOn case final date?) it.part.id: date,
+        };
+
+        expect(runsOut,
+            {11: _june(1).add(const Duration(days: 30)), 12: _june(5)});
+      });
+    });
+
     test('archived people disappear with their reminders and come back',
         () async {
       await take(diaryOf(alex), 2, 1, supply: 11);

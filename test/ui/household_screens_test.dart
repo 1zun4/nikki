@@ -122,7 +122,7 @@ void main() {
   Future<void> flush(WidgetTester tester) async {
     for (var i = 0; i < 50; i++) {
       await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 3)));
+          () => Future<void>.delayed(const Duration(milliseconds: 6)));
       await tester.pump(const Duration(milliseconds: 40));
     }
     await tester.pumpAndSettle();
@@ -299,6 +299,8 @@ void main() {
       await tester.enterText(key('personName'), ' alex ');
       await flush(tester);
       expect(find.text('Somebody here already has this name'), findsOneWidget);
+      await tap(tester, key('savePerson'));
+      expect(household.people, hasLength(2));
     });
   });
 
@@ -314,6 +316,13 @@ void main() {
       await show(tester, alex);
       expect(inBar('Alex'), findsOneWidget);
       expect(find.byType(TakeMedicationPage), findsNothing);
+      expect(
+        tester
+            .element(find.byType(TakeMedicationPage, skipOffstage: false))
+            .read<PreferencesService>()
+            .person,
+        yourself,
+      );
       await open(
         tester,
         TakeMedicationPage(
