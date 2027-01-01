@@ -39,7 +39,6 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../../diary.dart';
 import '../../fixtures.dart';
-import '../../household.dart';
 
 const _left = PresetPlacement(PlacementPreset.left);
 const _belly = CustomPlacement('Belly');
@@ -94,7 +93,7 @@ void main() {
     );
     SharedPreferences.setMockInitialValues({});
     db = await AppDatabase.getInstance().database;
-    household = await openHousehold(db, await PreferencesService.init());
+    household = await Household.open(await PreferencesService.init());
     await household.settled();
   });
 

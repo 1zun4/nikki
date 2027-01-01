@@ -20,7 +20,6 @@ import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
-import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -137,6 +136,7 @@ void main() {
     Brightness brightness = Brightness.light,
     GlobalKey? picture,
     String yourName = '',
+    Duration supplyDelay = Duration.zero,
   }) async {
     tester.platformDispatcher.platformBrightnessTestValue = brightness;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
@@ -144,7 +144,9 @@ void main() {
       db = await AppDatabase.getInstance().database;
       preferences = await PreferencesService.init();
       await preferences.setNotificationsEnabled(true);
-      household = await openHousehold(db, preferences);
+      household = supplyDelay == Duration.zero
+          ? await Household.open(preferences)
+          : await openHousehold(db, preferences, supplyDelay: supplyDelay);
       await household.yours.schedules.add(_pill(1, 'Your pill'));
       await household.yours.supplies.add(_box(11, 'Box'));
       await household.settled();
@@ -393,7 +395,8 @@ void main() {
 
     testWidgets('two buttons tapped at once share the last dose',
         (tester) async {
-      final alex = await launch(tester);
+      final alex =
+          await launch(tester, supplyDelay: const Duration(milliseconds: 60));
       await tester.runAsync(() async {
         await household.yours.supplies.add(aMedicationSupplyItem(
           id: 12,
@@ -521,26 +524,6 @@ void main() {
       expect(key('backUpTile'), findsOneWidget);
       expect(key('exportMeasurementsCsvTile'), findsNothing);
       expect(find.byType(PhotosInBackupsTile), findsNothing);
-    });
-
-    testWidgets('a page left open follows the start of day of its person',
-        (tester) async {
-      final alex = await launch(tester);
-      var days = <int>[];
-      await open(tester, Builder(builder: (context) {
-        context.watch<TodayProvider>();
-        days.add(logicalDayStartMinutes);
-        return const SizedBox();
-      }));
-      await tester.runAsync(() => household
-          .diaryOf(alex)!
-          .preferences
-          .setLogicalDayStart(const TimeOfDay(hour: 9, minute: 0)));
-      await show(tester, alex);
-      days = [];
-      await show(tester, yourself);
-      expect(days, isNotEmpty);
-      expect(days.last, 240);
     });
 
     testWidgets('two taps on the bar ask once', (tester) async {

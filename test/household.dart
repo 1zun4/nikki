@@ -1,4 +1,5 @@
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/meal_provider.dart';
@@ -11,12 +12,37 @@ import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/repository.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 import 'diary.dart';
 
 /// @agent claude-opus-5-6
-PersonalDiary diaryIn(Database db, PreferencesService preferences) {
+class _SlowRepository extends Repository<SupplyItem> {
+  final Duration _delay;
+
+  _SlowRepository(Repository<SupplyItem> of, Database db, this._delay)
+      : super(
+          db: db,
+          tableName: of.tableName,
+          toMap: of.toMap,
+          fromMap: of.fromMap,
+          person: of.person,
+        );
+
+  @override
+  Future<List<SupplyItem>> getAll() async {
+    if (_delay > Duration.zero) await Future<void>.delayed(_delay);
+    return super.getAll();
+  }
+}
+
+/// @agent claude-opus-5-6
+PersonalDiary diaryIn(
+  Database db,
+  PreferencesService preferences, {
+  Duration supplyDelay = Duration.zero,
+}) {
   final before = selectedPerson;
   selectedPerson = preferences.person;
   try {
@@ -28,7 +54,9 @@ PersonalDiary diaryIn(Database db, PreferencesService preferences) {
       ),
       states: ScheduleStateProvider(db: db, person: preferences.person),
       intakes: MedicationIntakeProvider(repository: db.intakeRepository),
-      supplies: SupplyItemProvider(repository: db.supplyRepository),
+      supplies: SupplyItemProvider(
+        repository: _SlowRepository(db.supplyRepository, db, supplyDelay),
+      ),
       bloodTests: BloodTestProvider(repository: db.bloodTestRepository),
       symptoms: SymptomProvider(db: db, person: preferences.person),
       measurements: MeasurementProvider(repository: db.measurementRepository),
@@ -45,6 +73,7 @@ Future<Household> openHousehold(
   Database db,
   PreferencesService yours, {
   PersonalDiary? diary,
+  Duration supplyDelay = Duration.zero,
 }) =>
     Household.open(
       yours,
@@ -52,5 +81,5 @@ Future<Household> openHousehold(
       diaryWith: (preferences) =>
           diary != null && preferences.person == yourself
               ? diary
-              : diaryIn(db, preferences),
+              : diaryIn(db, preferences, supplyDelay: supplyDelay),
     );

@@ -55,6 +55,20 @@ void main() {
     }
   });
 
+  test('pages are built anew for another start of day on the same day', () {
+    final dayStart = ValueNotifier(240);
+    addTearDown(dayStart.dispose);
+    withClock(Clock.fixed(DateTime(2026, 6, 1, 12)), () {
+      final provider = TodayProvider(dayStart: dayStart);
+      var builds = 0;
+      provider.addListener(() => builds++);
+      dayStart.value = 540;
+      expect(provider.today, Date(year: 2026, month: 6, day: 1));
+      expect(builds, 1);
+      provider.dispose();
+    });
+  });
+
   test('notifies listeners when the day changes on resume', () {
     // Arrange
     var now = DateTime(2026, 6, 1, 12, 0);
