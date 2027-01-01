@@ -181,6 +181,28 @@
       ]
     },
     {
+      "id": "bremelanotide_men",
+      "compounds": [
+        "bremelanotide",
+        "melanotan ii"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In men with erection problems, bremelanotide and melanotan II caused erections shortly after a dose, says a review of 2026. On repeated use of bremelanotide at home, it points to incomplete reports and to a trial that the journal itself has raised concerns about.",
+        "de": "Bei Männern mit Erektionsproblemen lösten Bremelanotid und Melanotan II kurz nach einer Dosis Erektionen aus, sagt eine Übersicht von 2026. Zur wiederholten Anwendung von Bremelanotid zu Hause verweist sie auf lückenhafte Berichte und auf eine Studie, zu der die Zeitschrift selbst Bedenken äußerte."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "43142949",
+          "doi": "10.1016/j.npep.2026.102669",
+          "quote": "searches updated on 26 October 2026. […] Melanotan II and bremelanotide produced acute erectile responses in distinct erectile-dysfunction populations. […] Appraisal of repeated home-use bremelanotide is constrained by incomplete historical reporting and an Expression of Concern affecting one trial.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "bremelanotide_dose",
       "compounds": [
         "bremelanotide"

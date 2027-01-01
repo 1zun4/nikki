@@ -27,6 +27,28 @@
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In another study with 196 people with lung failure from COVID-19, survival at 60 days was more likely with VIP (aviptadil) than with placebo. In the main measure, alive and free of lung failure, there was no clear difference.",
+            "de": "In einer anderen Studie mit 196 Menschen mit Lungenversagen durch COVID-19 war das Überleben nach 60 Tagen mit VIP (Aviptadil) wahrscheinlicher als mit Placebo. Beim Hauptmaß, am Leben und ohne Lungenversagen, gab es keinen klaren Unterschied."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "196 people with lung failure from COVID-19",
+                "de": "196 Menschen mit Lungenversagen durch COVID-19"
+              },
+              "pmid": "36044317",
+              "doi": "10.1097/CCM.0000000000005660",
+              "quote": "A total of 196 patients with COVID-19 respiratory failure. […] Participants were randomized 2:1 to receive 3 days of IV Aviptadil or placebo. […] The primary end point (alive and free from respiratory failure at day 60) did not reach statistical significance […] There was, however, a statistically significant two-fold odds of improved survival (OR, 2.0; 95% CI, 1.1-3.9) at 60 days ( p = 0.035).",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
       ]
     },
     {

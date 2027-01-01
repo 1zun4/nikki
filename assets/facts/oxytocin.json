@@ -118,6 +118,27 @@
       ]
     },
     {
+      "id": "oxytocin_nasal_side_effects",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "A review of December 2026 covers 77 studies of oxytocin as a nasal spray in people with mental, developmental or cognitive disorders. Side effects and stopping early were not clearly more common than in the comparison groups; 6 people had serious events. The authors call the certainty low or very low.",
+        "de": "Eine Übersicht vom Dezember 2026 umfasst 77 Studien zu Oxytocin als Nasenspray bei psychischen, Entwicklungs- oder kognitiven Störungen. Nebenwirkungen und Abbrüche waren nicht klar häufiger als in den Vergleichsgruppen; 6 Menschen hatten ernste Ereignisse. Die Autoren nennen die Belege wenig oder sehr wenig sicher."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "43243956",
+          "doi": "10.1111/acps.70162",
+          "quote": "Acta Psychiatr Scand. 2026 Dec 27. […] Efficacy and Safety of Intranasal Oxytocin Across Psychiatric, Neurodevelopmental, and Neurocognitive Disorders […] Seventy-seven trials were included (Total N = 3319) […] Any adverse event (19 eligible studies; RR = 0.97, 95% CI 0.88 to 1.07) and all-cause discontinuation (42 eligible studies; RR = 1.07, 95% CI 0.87 to 1.31) did not differ clearly between groups. Six participants experienced serious adverse events. Certainty of evidence was low or very low.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "oxytocin_nasal_autism",
       "compounds": [
         "oxytocin"
@@ -139,6 +160,45 @@
           "quote": "We conducted a 24-week, placebo-controlled phase 2 trial of intranasal oxytocin therapy in children and adolescents 3 to 17 years of age with autism spectrum disorder. […] (scores range from 0 to 39, with higher scores indicating less social interaction). […] 290 were enrolled. […] The least-squares mean change from baseline in the ABC-mSW score (primary outcome) was -3.7 in the oxytocin group and -3.5 in the placebo group (least-squares mean difference, -0.2; 95% confidence interval, -1.5 to 1.0; P = 0.61).",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "oxytocin_nasal_autism_trials",
+      "compounds": [
+        "oxytocin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review of 12 studies with 733 autistic adults and children found no clear effect of oxytocin as a nasal spray on how they get along with others, compared with the comparison groups.",
+        "de": "Eine Übersicht von 12 Studien mit 733 autistischen Erwachsenen und Kindern fand keine klare Wirkung von Oxytocin als Nasenspray auf den Umgang mit anderen, verglichen mit den Vergleichsgruppen."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "42694606",
+          "doi": "10.31083/AP45322",
+          "quote": "The Effect of Intranasal Oxytocin on Social Interaction in Adults and Children With Autism Spectrum Disorders […] Twelve randomized controlled trials encompassing a total of 733 participants met the inclusion criteria. Pooled results from the random-effects model indicated no statistically significant effect of oxytocin on social functioning outcomes",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "An older review of 28 studies with 726 autistic people, some without a comparison group, found a benefit for getting along with others.",
+            "de": "Eine ältere Übersicht von 28 Studien mit 726 autistischen Menschen, einige ohne Vergleichsgruppe, fand einen Nutzen für den Umgang mit anderen."
+          },
+          "sources": [
+            {
+              "kind": "review",
+              "pmid": "33400920",
+              "doi": "10.1016/j.neubiorev.2020.12.028",
+              "quote": "randomized, single- or double-blind/open-label and placebo-controlled clinical trials as well as single-arm, non-randomized and uncontrolled studies investigating exogenous oxytocin effect on ASD. A total of 28 studies (N = 726 ASD patients) met our predefined inclusion criteria. We used a multilevel meta-analytic model and found that oxytocin had beneficial effects on social functioning",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
         }
       ]
     },

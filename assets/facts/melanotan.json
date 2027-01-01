@@ -210,21 +210,22 @@
       ]
     },
     {
-      "id": "melanotan_i_atypical_moles",
+      "id": "melanotan_moles_melanoma",
       "compounds": [
-        "melanotan i"
+        "melanotan i",
+        "melanotan ii"
       ],
       "aspect": "warnings",
       "text": {
-        "en": "A review of skin color changes points to case reports in which melanotan I activated atypical moles, and calls melanotan I dangerous. Related substances are sold on the internet, it writes.",
-        "de": "Eine Übersicht zu Verfärbungen der Haut verweist auf Fallberichte, in denen Melanotan I auffällige Muttermale aktivierte, und nennt Melanotan I gefährlich. Verwandte Stoffe gebe es im Internet."
+        "en": "A review of uncontrolled use of melanotan I and II describes changes in moles and new, also atypical ones. In 4 case reports, melanoma arose from a mole during or shortly after use. There is no conclusive proof of a link, the authors write.",
+        "de": "Eine Übersicht zur unkontrollierten Anwendung von Melanotan I und II beschreibt Veränderungen von Muttermalen und neue, auch auffällige. In 4 Fallberichten entstand während oder kurz nach der Anwendung schwarzer Hautkrebs aus einem Muttermal. Einen schlüssigen Beweis für einen Zusammenhang gebe es nicht."
       },
       "sources": [
         {
           "kind": "review",
-          "pmid": "26315100",
-          "doi": "10.1007/s00105-015-3671-4",
-          "quote": "structurally related α-MSH derivatives are available via the internet. […] Case reports address activation of dysplastic naevi by melanotan I. […] Melanotan I and bleaching creams, which may possibly contain mercury, are dangerous.",
+          "pmid": "28266027",
+          "doi": "10.1111/ijd.13585",
+          "quote": "unregulated use of both melanotan I and II is associated with cutaneous complications, particularly melanocytic changes in existing moles and newly emerging (dysplastic) nevi. Four case reports have described melanomas emerging from existing moles either during or shortly after the use of melanotan. Although conclusive evidence linking these phenomena is lacking, publications have stressed the importance of awareness",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -283,10 +284,22 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "One patient came to an emergency department with an erection that would not go away after injecting melanotan under the skin of the belly. 4 weeks after treatment, erections had not returned. The summary does not say whether it was melanotan I or II.",
-        "de": "Ein Patient kam mit einer Dauererektion in die Notaufnahme, nachdem er Melanotan unter die Bauchhaut gespritzt hatte. 4 Wochen nach der Behandlung waren Erektionen noch nicht wieder möglich. Die Zusammenfassung sagt nicht, ob es Melanotan I oder II war."
+        "en": "After injecting melanotan II under the skin, one patient had an erection that would not go away and needed surgery. Another patient, after an injection of melanotan, could not yet have erections again 4 weeks later.",
+        "de": "Nachdem ein Patient Melanotan II unter die Haut gespritzt hatte, bekam er eine Dauererektion und musste operiert werden. Ein anderer konnte nach einer Spritze Melanotan 4 Wochen später noch keine Erektionen haben."
       },
       "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "One patient, described in 2021",
+            "de": "Ein Patient, 2021 beschrieben"
+          },
+          "pmid": "33460908",
+          "doi": "10.1016/j.esxm.2020.100298",
+          "quote": "We describe in this case report a patient presenting with acute ischemic priapism after subcutaneous injection of melanotan II. […] After failing initial management, the patient underwent operative management with penoscrotal decompression […] Melanotan Tanning Injection: A Rare Cause of Priapism. Sex Med 2021",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
         {
           "kind": "study",
           "who": {
@@ -296,6 +309,53 @@
           "pmid": "30796078",
           "doi": "10.1136/bcr-2018-227644",
           "quote": "This case study presents a patient attending the accident and emergency department, in a tertiary urology centre, with acute priapism after abdominal subcutaneous injection of melanotan. […] The patient avoided requiring surgical shunting but had not yet recovered erectile function at 4-week follow-up.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_ii_poisoning",
+      "compounds": [
+        "melanotan ii"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A man injected 6 mg of melanotan II under the skin, 6 times the starting dose he knew of. He sweated, trembled, his heart beat up to 146 times a minute, muscle broke down and his kidneys worked poorly. After 3 days he left intensive care.",
+        "de": "Ein Mann spritzte sich 6 mg Melanotan II unter die Haut, das 6-Fache der ihm bekannten Startdosis. Er schwitzte und zitterte, sein Herz schlug bis zu 146-mal in der Minute, Muskeln zerfielen und die Nieren arbeiteten schlecht. Nach 3 Tagen verließ er die Intensivstation."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "One man, 39 years old",
+            "de": "Ein Mann, 39 Jahre alt"
+          },
+          "pmid": "23121206",
+          "doi": "10.3109/15563650.2012.740637",
+          "quote": "A 39 year-old Caucasian male injected subcutaneously 6 mg of Melanotan II purchased over the Internet […] This dose was six times the recommended starting dose per the patient. […] HR 130 bpm that peaked at 146 bpm […] diaphoresis, tachycardia, and diffuse muscle tremors. […] upon discharge from the ICU after 3 days. The substance, which he injected, was analyzed via mass spectrometry and was confirmed to be Melanotan II […] Melanotan II use resulted in systemic toxicity including apparent sympathomimetic symptoms, rhabdomyolysis, and renal dysfunction.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "melanotan_ii_purity",
+      "compounds": [
+        "melanotan ii"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A forensic laboratory examined the powder from vials labelled melanotan II. It was melanotan II, with a purity of 30%. It is not approved because of safety concerns, the authors write.",
+        "de": "Ein forensisches Labor untersuchte das Pulver aus Fläschchen mit der Aufschrift Melanotan II. Es war Melanotan II, mit einer Reinheit von 30 %. Wegen Sicherheitsbedenken sei es nicht zugelassen, schreiben die Autoren."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "J Forensic Sci (2024)",
+          "pmid": "39302005",
+          "doi": "10.1111/1556-4029.15633",
+          "quote": "the vials were labeled as \"Melanotan II\" […] the reference standard allowed us to confirm the identification with both instruments, and determine the purity of 30%. Melanotan II is not approved on the market due to safety concerns.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }

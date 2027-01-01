@@ -450,10 +450,12 @@ void _expectOnlyKeys(
 }
 
 const _words = {
+  'seventy-seven': 77,
   'seventy-three': 73,
   'thirty-seven': 37,
   'twenty-nine': 29,
   'twenty-eight': 28,
+  'twenty-four': 24,
   'twenty-two': 22,
   'twenty-one': 21,
   'eight-hour': 8,
