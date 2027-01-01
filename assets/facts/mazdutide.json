@@ -61,7 +61,7 @@
           "kind": "review",
           "pmid": "41028652",
           "doi": "10.1007/s40265-025-02249-y",
-          "quote": "is a dual glucagon receptor (GcgR) and glucagon-like peptide-1 receptor (GLP-1R) agonist",
+          "quote": "Mazdutide (Xinermei®) is a dual glucagon receptor (GcgR) and glucagon-like peptide-1 receptor (GLP-1R) agonist",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -176,8 +176,8 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "In a 20-week study in type 2 diabetes, 36% had diarrhea with 3 to 6 mg of mazdutide a week, 29% less appetite, 23% nausea and 14% vomiting. Some of the authors worked for the maker.",
-        "de": "In einer 20-Wochen-Studie bei Typ-2-Diabetes hatten 36 % Durchfall mit 3 bis 6 mg Mazdutid pro Woche, 29 % weniger Appetit, 23 % Übelkeit und 14 % Erbrechen. Einige der Autoren arbeiteten beim Hersteller."
+        "en": "In a 20-week study in type 2 diabetes, 36% had diarrhea with 3 to 6 mg of mazdutide a week, 29% less appetite, 23% nausea and 14% vomiting. 10% had low blood sugar, with placebo 8%. Some of the authors worked for the maker.",
+        "de": "In einer 20-Wochen-Studie bei Typ-2-Diabetes hatten 36 % Durchfall mit 3 bis 6 mg Mazdutid pro Woche, 29 % weniger Appetit, 23 % Übelkeit und 14 % Erbrechen. 10 % hatten Unterzuckerungen, mit Placebo 8 %. Einige der Autoren arbeiteten beim Hersteller."
       },
       "sources": [
         {
@@ -188,8 +188,33 @@
           },
           "pmid": "37943529",
           "doi": "10.2337/dc23-1287",
-          "quote": "mazdutide, a once-weekly glucagon-like peptide 1 and glucagon receptor dual agonist, in Chinese patients with type 2 diabetes. […] were randomly assigned to receive 3 mg mazdutide (n = 51), 4.5 mg mazdutide (n = 49), 6 mg mazdutide (n = 49), 1.5 mg open-label dulaglutide (n = 50), or placebo (n = 51) subcutaneously for 20 weeks. […] The most common adverse events with mazdutide included diarrhea (36%), decreased appetite (29%), nausea (23%), vomiting (14%) […] were employees of Innovent Biologics, Inc.",
+          "quote": "mazdutide, a once-weekly glucagon-like peptide 1 and glucagon receptor dual agonist, in Chinese patients with type 2 diabetes. […] were randomly assigned to receive 3 mg mazdutide (n = 51), 4.5 mg mazdutide (n = 49), 6 mg mazdutide (n = 49), 1.5 mg open-label dulaglutide (n = 50), or placebo (n = 51) subcutaneously for 20 weeks. […] The most common adverse events with mazdutide included diarrhea (36%), decreased appetite (29%), nausea (23%), vomiting (14%), and hypoglycemia (10% [8% with placebo]). […] were employees of Innovent Biologics, Inc.",
           "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mazdutide_stopping",
+      "compounds": [
+        "mazdutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Over 48 weeks, 1.5% of adults in China with obesity or overweight stopped because of side effects with 4 mg a week and 0.5% with 6 mg, with placebo 1.0%. The most frequent ones were stomach and bowel trouble, mostly mild to moderate. The maker paid for the study.",
+        "de": "In 48 Wochen brachen 1,5 % der Erwachsenen in China mit Adipositas oder Übergewicht wegen Nebenwirkungen ab mit 4 mg pro Woche und 0,5 % mit 6 mg, mit Placebo 1,0 %. Am häufigsten waren Magen-Darm-Beschwerden, meist leicht bis mittelschwer. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "610 adults in China with obesity or overweight",
+            "de": "610 Erwachsene in China mit Adipositas oder Übergewicht"
+          },
+          "pmid": "40421736",
+          "doi": "10.1056/NEJMoa2411528",
+          "quote": "to receive 4 mg of mazdutide, 6 mg of mazdutide, or placebo for 48 weeks. […] Among 610 participants […] The most frequently reported adverse events were gastrointestinal and mostly mild to moderate in severity. The incidence of adverse events leading to discontinuation of the trial regimen was 1.5% with the 4-mg mazdutide dose, 0.5% with the 6-mg mazdutide dose, and 1.0% with placebo. […] In Chinese adults with overweight or obesity, once-weekly mazdutide […] Funded by Innovent Biologics",
+          "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
       ]

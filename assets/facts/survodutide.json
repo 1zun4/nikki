@@ -16,10 +16,14 @@
       },
       "sources": [
         {
-          "kind": "review",
-          "pmid": "39735270",
-          "doi": "10.3748/wjg.v30.i48.5205",
-          "quote": "GLP-1 receptor agonists (RA) have also emerged as a potential treatment option. […] Glucagon/GLP-1 RA (survodutide)",
+          "kind": "study",
+          "who": {
+            "en": "725 adults with obesity or overweight without diabetes",
+            "de": "725 Erwachsene mit Adipositas oder Übergewicht ohne Diabetes"
+          },
+          "pmid": "42253238",
+          "doi": "10.1056/NEJMoa2600751",
+          "quote": "Survodutide, an investigational glucagon receptor-GLP-1 receptor dual agonist",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -45,6 +49,31 @@
           "pmid": "42253238",
           "doi": "10.1056/NEJMoa2600751",
           "quote": "we randomly assigned adults with a body-mass index (BMI; the weight in kilograms divided by the square of the height in meters) of 30 or higher, or 27 or higher with at least one obesity-related complication (excluding diabetes), in a 1:1:1 ratio to receive once-weekly survodutide administered subcutaneously at a dose adjusted up to 3.6 mg or 6.0 mg or placebo […] Among 725 participants […] At week 76, the mean change in body weight from baseline according to the treatment-regimen estimand was -12.2% (95% confidence interval [CI], -13.6 to -10.8) in the 3.6-mg group, -13.0% (95% CI, -14.4 to -11.6) in the 6.0-mg group, and -5.4% (95% CI, -6.9 to -4.0) in the placebo group […] adults with obesity without diabetes. (Funded by Boehringer Ingelheim",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "survodutide_weight_diabetes",
+      "compounds": [
+        "survodutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 76 weeks, adults with type 2 diabetes and a BMI of 27 or more lost 8.2% of their weight on average with 3.6 mg a week and 9.8% with 6.0 mg. With placebo it was 3.9%. The maker paid for the study.",
+        "de": "In 76 Wochen verloren Erwachsene mit Typ-2-Diabetes und einem BMI ab 27 im Schnitt 8,2 % ihres Gewichts mit 3,6 mg pro Woche und 9,8 % mit 6,0 mg. Mit Placebo waren es 3,9 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "752 adults with type 2 diabetes and a BMI of 27 or more",
+            "de": "752 Erwachsene mit Typ-2-Diabetes und einem BMI ab 27"
+          },
+          "pmid": "42820639",
+          "doi": "10.1056/NEJMoa2607219",
+          "quote": "phase 3 trial involving adults with type 2 diabetes and a body-mass index (BMI; the weight in kilograms divided by the square of the height in meters) of 27 or more, we randomly assigned participants in a 1:1:1 ratio to receive once-weekly subcutaneous survodutide (3.6 mg or 6.0 mg) or placebo. […] Among 752 participants […] The mean weight change at week 76 according to the treatment-regimen estimand (which assessed effects regardless of whether the trial regimen was discontinued or interrupted or whether other antiobesity therapies were used) was -8.2% (95% confidence interval [CI], -9.2 to -7.2) in the 3.6-mg group, -9.8% (95% CI, -10.8 to -8.8) in the 6.0-mg group, and -3.9% (95% CI, -4.9 to -2.9) in the placebo group […] Funded by Boehringer Ingelheim",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -82,8 +111,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In adults with an inflamed fatty liver and scarring, the inflammation improved over 48 weeks without more scarring in 47% with 2.4 mg a week, 62% with 4.8 mg and 43% with 6.0 mg. With placebo it was 14%. The maker paid for the study.",
-        "de": "Bei Erwachsenen mit entzündeter Fettleber und Vernarbung besserte sich die Entzündung in 48 Wochen ohne mehr Vernarbung bei 47 % mit 2,4 mg pro Woche, 62 % mit 4,8 mg und 43 % mit 6,0 mg. Mit Placebo waren es 14 %. Der Hersteller bezahlte die Studie."
+        "en": "In adults with an inflamed fatty liver and scarring, the illness improved over 48 weeks without more scarring in 47% with 2.4 mg a week, 62% with 4.8 mg and 43% with 6.0 mg. With placebo it was 14%. The maker paid for the study.",
+        "de": "Bei Erwachsenen mit entzündeter Fettleber und Vernarbung besserte sich die Krankheit in 48 Wochen ohne mehr Vernarbung bei 47 % mit 2,4 mg pro Woche, 62 % mit 4,8 mg und 43 % mit 6,0 mg. Mit Placebo waren es 14 %. Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
@@ -107,8 +136,8 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "In a 48-week study in people with an inflamed fatty liver, 66% felt sick with survodutide (placebo 23%), 49% had diarrhea (23%) and 41% vomited (4%). The maker paid for the study.",
-        "de": "In einer 48-Wochen-Studie bei Menschen mit entzündeter Fettleber war 66 % mit Survodutid übel (Placebo 23 %), 49 % hatten Durchfall (23 %) und 41 % erbrachen (4 %). Der Hersteller bezahlte die Studie."
+        "en": "In a 48-week study in people with an inflamed fatty liver, 66% felt sick with 2.4 to 6.0 mg of survodutide a week (placebo 23%), 49% had diarrhea (23%) and 41% vomited (4%). The maker paid for the study.",
+        "de": "In einer 48-Wochen-Studie bei Menschen mit entzündeter Fettleber war 66 % mit 2,4 bis 6,0 mg Survodutid pro Woche übel (Placebo 23 %), 49 % hatten Durchfall (23 %) und 41 % erbrachen (4 %). Der Hersteller bezahlte die Studie."
       },
       "sources": [
         {
@@ -119,7 +148,7 @@
           },
           "pmid": "38847460",
           "doi": "10.1056/NEJMoa2401755",
-          "quote": "In this 48-week, phase 2 trial, we randomly assigned adults with biopsy-confirmed MASH and fibrosis […] A total of 293 randomly assigned participants received at least one dose of survodutide or placebo. […] Adverse events that were more frequent with survodutide than with placebo included nausea (66% vs. 23%), diarrhea (49% vs. 23%), and vomiting (41% vs. 4%) […] Funded by Boehringer Ingelheim",
+          "quote": "In this 48-week, phase 2 trial, we randomly assigned adults with biopsy-confirmed MASH and fibrosis stage F1 through F3 in a 1:1:1:1 ratio to receive once-weekly subcutaneous injections of survodutide at a dose of 2.4, 4.8, or 6.0 mg or placebo. […] A total of 293 randomly assigned participants received at least one dose of survodutide or placebo. […] Adverse events that were more frequent with survodutide than with placebo included nausea (66% vs. 23%), diarrhea (49% vs. 23%), and vomiting (41% vs. 4%) […] Funded by Boehringer Ingelheim",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
