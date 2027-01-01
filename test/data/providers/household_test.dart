@@ -22,6 +22,7 @@ import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/site_group.dart';
 import 'package:mona/data/model/skipped_dose.dart';
+import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/symptom.dart';
@@ -495,6 +496,15 @@ void main() {
       expect(diaryOf(alex).schedules.getScheduleById(1)!.name, 'Renamed');
       expect(dosesOf(yourself), isEmpty);
       expect(dosesOf(alex), {dose.id});
+    });
+
+    test('the limits of the stock are the same for everybody', () async {
+      await diaryOf(alex)
+          .preferences
+          .setStockLimits(const StockLimits(daysBefore: 3));
+      for (final person in [yourself, alex]) {
+        expect(diaryOf(person).preferences.stockLimits.daysBefore, 3);
+      }
     });
 
     test('a shared supply runs out sooner with the doses of both', () async {

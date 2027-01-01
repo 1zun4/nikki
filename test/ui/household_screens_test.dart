@@ -575,6 +575,36 @@ void main() {
       expect(planned(), before);
     });
 
+    testWidgets('a hidden page that closes leaves the back gesture alone',
+        (tester) async {
+      final alex = await launch(tester);
+      await comeBack(tester);
+      await open(tester, const SettingsPage());
+      final yours = navigator(tester);
+      await show(tester, alex);
+      await open(tester, const SettingsPage());
+      var handlesBack = true;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+            handlesBack = call.arguments as bool;
+          }
+          return null;
+        },
+      );
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+
+      yours.pop();
+      await flush(tester);
+      expect(handlesBack, isTrue);
+
+      navigator(tester).pop();
+      await flush(tester);
+      expect(handlesBack, isFalse);
+    });
+
     testWidgets('back closes a page of the person who is shown',
         (tester) async {
       final alex = await launch(tester);
