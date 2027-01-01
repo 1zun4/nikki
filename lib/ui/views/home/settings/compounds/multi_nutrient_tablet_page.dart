@@ -215,7 +215,7 @@ class _MultiNutrientTabletPageState extends State<MultiNutrientTabletPage> {
       MaterialPageRoute<Molecule>(
         fullscreenDialog: true,
         builder: (_) => CompoundPickerPage(
-          excludeTablets: true,
+          singleOnly: true,
           excludeKeys: exclude,
         ),
       ),

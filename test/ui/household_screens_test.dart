@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show ImageByteFormat;
 
+import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
@@ -12,17 +13,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/app.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/schedule_color.dart';
+import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
+import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -34,11 +42,17 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/ui/views/body/day_page.dart';
+import 'package:mona/ui/views/home/intake_tile.dart';
+import 'package:mona/ui/views/home/overdue_doses_page.dart';
 import 'package:mona/ui/views/home/settings/data/data_management.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/weekday_block_page.dart';
 import 'package:mona/ui/views/home/settings/settings_page.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/views/home/take_together.dart';
 import 'package:mona/ui/views/household/hand_over_page.dart';
 import 'package:mona/ui/views/household/household_page.dart';
 import 'package:mona/ui/views/household/new_person_page.dart';
@@ -46,8 +60,15 @@ import 'package:mona/ui/views/household/people_stack.dart';
 import 'package:mona/ui/views/household/person_bar.dart';
 import 'package:mona/ui/views/household/person_page.dart';
 import 'package:mona/ui/views/main_page.dart';
+import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
+import 'package:mona/ui/views/supplies/new_consumable_item_specifics_page.dart';
+import 'package:mona/ui/views/supplies/new_counted_item_page.dart';
+import 'package:mona/ui/views/supplies/new_item_page.dart';
+import 'package:mona/ui/widgets/dropdowns/consumable_type_dropdown.dart';
+import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/photos_in_backups_tile.dart';
+import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -231,7 +252,10 @@ void main() {
       .navigatorOf(household.shown.person)!;
 
   Future<void> open(WidgetTester tester, Widget page) async {
-    navigator(tester).push(MaterialPageRoute<void>(builder: (_) => page));
+    navigator(tester).push(page is TakeTogetherDialog
+        ? DialogRoute<void>(
+            context: navigator(tester).context, builder: (_) => page)
+        : MaterialPageRoute<void>(builder: (_) => page));
     await flush(tester);
   }
 
@@ -286,6 +310,11 @@ void main() {
               item: household.yours.supplies.getItemById(11)!
                   as MedicationSupplyItem));
       expect(key('keptFor'), findsNothing);
+      await tap(tester, key('anotherLikeThis'));
+      expect(key('newMedicationItemAdd'), findsOneWidget);
+      expect(key('keptForField'), findsNothing);
+      navigator(tester).pop();
+      await flush(tester);
       navigator(tester).pop();
       await flush(tester);
       await open(tester, const SettingsPage());
@@ -408,6 +437,75 @@ void main() {
       expect(schedulesOfDoses(alex), {2});
       expect(schedulesOfDoses(yourself), isEmpty);
       expect(inBar('You'), findsOneWidget);
+    });
+
+    testWidgets('what is due together is one reminder and one tap',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        await household.yours.schedules.add(_pill(3, 'Vitamin D3'));
+        await household.diaryOf(alex)!.schedules.add(_pill(4, 'Tablet'));
+      });
+      await comeBack(tester);
+
+      expect(
+        titles().where((it) => it.contains(',')),
+        hasLength(2),
+      );
+      final both = NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotification,
+        id: 98,
+        payload: plugin.scheduled.firstWhere(
+            (it) => '${it['title']}'.contains('Tablet'))['payload'] as String,
+      );
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      expect(inBar('Alex'), findsOneWidget);
+      expect(find.byType(TakeMedicationPage), findsNothing);
+      await tap(tester, find.text('Cancel'));
+      expect(schedulesOfDoses(alex), isEmpty);
+
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      await tap(tester, key('allTaken'));
+      expect(schedulesOfDoses(alex), {2, 4});
+      expect(schedulesOfDoses(yourself), isEmpty);
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      expect(find.byType(TakeTogetherDialog), findsNothing);
+
+      await show(tester, yourself);
+      await tap(tester, key('takeTogether_23_59'));
+      expect(schedulesOfDoses(yourself), {1, 3});
+      expect(key('takeTogether_23_59'), findsNothing);
+      expect(
+          find.textContaining('Your pill, Vitamin D3 taken'), findsOneWidget);
+      await tap(tester, find.text('Undo'));
+      expect(schedulesOfDoses(yourself), isEmpty);
+
+      await tap(tester, key('quickTake_3_23_59'));
+      expect(schedulesOfDoses(yourself), {3});
+      expect(key('takeTogether_23_59'), findsNothing);
+    });
+
+    testWidgets('doses without a time are no doses of one time',
+        (tester) async {
+      await launch(tester);
+      await tester.runAsync(() async {
+        for (final (id, name) in [(3, 'Vitamin D3'), (4, 'Tablet')]) {
+          await household.yours.schedules.add(_pill(id, name).copyWith(
+            scheduling: const IntervalDaysSchedule(
+              intervalDays: 1,
+              notificationTimes: [],
+            ),
+          ));
+        }
+      });
+      await flush(tester);
+      expect(tester.takeException(), isNull);
+      expect(find.text('Vitamin D3'), findsOneWidget);
+      expect(find.text('Tablet'), findsOneWidget);
+      expect(find.byType(TakeTogetherTile), findsNothing);
     });
 
     testWidgets('the button in a reminder writes for its person',
@@ -838,6 +936,138 @@ void main() {
       expect(navigator(tester).canPop(), isFalse);
     });
 
+    testWidgets('a supply leads to the schedules of everybody', (tester) async {
+      final alex = await launch(tester);
+      EditItemPage page() => EditItemPage(
+          item: household.shown.supplies.getItemById(11)!
+              as MedicationSupplyItem);
+
+      await open(tester, page());
+      expect(find.textContaining('You • '), findsOneWidget);
+      expect(find.textContaining('Alex • '), findsOneWidget);
+      await tap(tester, key('usedBy_2'));
+      expect(household.shown.person, alex);
+      expect(
+        tester.widget<SchedulePage>(find.byType(SchedulePage)).scheduleId,
+        2,
+      );
+      expect(find.text('Their pill'), findsWidgets);
+
+      await tester.runAsync(() async {
+        await household.keep(
+            household.yours.supplies.partOf(FileHolder.supplyItem, 11)!,
+            person: alex);
+      });
+      await flush(tester);
+      await open(tester, page());
+      expect(key('usedBy_1'), findsNothing);
+      await tap(tester, key('usedBy_2'));
+      expect(household.shown.person, alex);
+      expect(find.byType(SchedulePage), findsOneWidget);
+    });
+
+    testWidgets('the counts of a person lead to what they count',
+        (tester) async {
+      final alex = await launch(tester);
+      await open(tester, PersonPage(id: alex));
+      await tap(tester, find.text('1 schedule'));
+      expect(household.shown.person, alex);
+      expect(find.byType(SchedulesPage), findsOneWidget);
+      expect(find.text('Their pill'), findsWidgets);
+      expect(find.text('Your pill'), findsNothing);
+
+      navigator(tester).pop();
+      await flush(tester);
+      await tester.runAsync(() => household.archive(alex));
+      await flush(tester);
+      await open(tester, PersonPage(id: alex));
+      expect(
+        tester
+            .widget<TappableListTile>(find.ancestor(
+                of: find.text('1 schedule'),
+                matching: find.byType(TappableListTile)))
+            .onTap,
+        isNull,
+      );
+    });
+
+    testWidgets('a new supply asks for whom', (tester) async {
+      final alex = await launch(tester);
+      Map<String, int?> owners() => {
+            for (final diary in household.diaries)
+              for (final part in diary.supplies.stock) part.name!: part.owner,
+          };
+      Future<void> choose(String name) async {
+        await tap(tester, key('keptForField'));
+        await tap(tester, find.text(name).last);
+      }
+
+      await open(tester, const NewItemPage());
+      await tester.enterText(key('newItemName'), 'Shared pens');
+      await tap(tester, key('newItemTypeConsumable'));
+      await tap(tester, key('newItemNext'));
+      expect(
+          find.descendant(
+              of: key('keptForField'), matching: find.text('Everybody')),
+          findsWidgets);
+      await tap(tester, find.byType(FormDropdownField<ConsumableType>));
+      await tap(tester, find.text('Needles').last);
+      await tester.enterText(key('newConsumableItemAmount'), '5');
+      await tap(tester, key('newConsumableItemAdd'));
+      expect(owners()['Shared pens'], isNull);
+
+      await open(tester, const NewConsumableItemSpecificsPage(name: 'Theirs'));
+      await tap(tester, find.byType(FormDropdownField<ConsumableType>));
+      await tap(tester, find.text('Needles').last);
+      await tester.enterText(key('newConsumableItemAmount'), '5');
+      await choose('Alex');
+      await tap(tester, key('newConsumableItemAdd'));
+      expect(owners()['Theirs'], alex);
+      expect(household.yours.supplies.stock.map((it) => it.name),
+          isNot(contains('Theirs')));
+
+      await open(tester, const BottlePage(brand: 'Water'));
+      await tester.enterText(key('bottleVolume'), '30');
+      await tester.enterText(key('bottleCount'), '2');
+      await flush(tester);
+      await choose('Alex');
+      await tap(tester, key('bottleSave'));
+      expect(owners()['Water'], alex);
+      expect(household.yours.supplies.batches, isEmpty);
+      expect(household.diaryOf(alex)!.supplies.batches, hasLength(1));
+      await tester.runAsync(() async {
+        final theirs = household.diaryOf(alex)!.supplies;
+        await household.keep(
+            theirs.stock.firstWhere((it) => it.name == 'Water'),
+            person: null);
+      });
+      await flush(tester);
+      expect(household.yours.supplies.batches, hasLength(1));
+
+      await show(tester, alex);
+      final theirs = household.shown.schedules.getScheduleById(2)!;
+      await open(tester, NewItemPage(schedule: theirs));
+      expect(key('newItemVial'), findsNothing);
+      expect(key('newItemMixingLiquid'), findsNothing);
+      await tap(tester, key('newItemTablets'));
+      await tester.enterText(key('newCountedName'), 'From schedule');
+      await tester.enterText(key('countedCount'), '30');
+      await tester.enterText(key('countedAmount'), '2');
+      await tap(tester, key('newCountedAdd'));
+      expect(owners()['From schedule'], alex);
+      final made = household.shown.supplies.medicationItems
+          .singleWhere((it) => it.name == 'From schedule');
+      expect([made.molecule, made.administrationRoute],
+          [theirs.molecule, theirs.administrationRoute]);
+
+      await open(tester, NewItemPage(schedule: theirs));
+      await tap(tester, key('newItemNext'));
+      await tester.enterText(key('newMedicationItemTotalAmount'), '10');
+      await tester.enterText(key('newMedicationItemConcentration'), '1');
+      await tap(tester, key('newMedicationItemAdd'));
+      expect(owners()['Estradiol'], alex);
+    });
+
     testWidgets('a supply is kept for who nobody else shares it with',
         (tester) async {
       final alex = await launch(tester);
@@ -951,6 +1181,376 @@ void main() {
       );
     });
 
+    Future<int> launchOverdue(WidgetTester tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        await household.diaryOf(alex)!.schedules.add(aMedicationSchedule(
+              id: 4,
+              name: 'Late pill',
+              startDate: Date.today().subtract(const Duration(days: 2)),
+              scheduling: const DailySchedule(intakeTimes: [_evening]),
+            ));
+        await household.settled();
+      });
+      await flush(tester);
+      return alex;
+    }
+
+    List<SkippedDose> skippedIn(PersonalDiary diary) => [
+          for (final it in diary.schedules.schedules)
+            ...diary.states.regimenOf(it).skippedDoses,
+        ];
+
+    Future<void> showEverybody(WidgetTester tester) async {
+      await tap(tester, key('personBar'));
+      await tap(tester, key('showEverybody'));
+    }
+
+    List<int?> takenBy(int person) => [
+          for (final it in household.diaryOf(person)!.intakes.takenIntakes)
+            it.scheduleId,
+        ];
+
+    testWidgets('everybody: each dose has a name and goes to its person',
+        (tester) async {
+      final alex = await launch(tester);
+      expect(find.text('Their pill'), findsNothing);
+      await showEverybody(tester);
+
+      expect(inBar('Everybody'), findsOneWidget);
+      expect(inBar('Other pages: You'), findsOneWidget);
+      for (final (pill, name) in [
+        ('Your pill', 'You'),
+        ('Their pill', 'Alex')
+      ]) {
+        final tile = find.widgetWithText(IntakeTile, pill);
+        expect(tile, findsOneWidget);
+        expect(find.descendant(of: tile, matching: find.text(name)),
+            findsOneWidget);
+      }
+
+      await tap(tester, key('quickTake_2_23_59'));
+      expect(takenBy(alex), [2]);
+      expect(takenBy(yourself), isEmpty);
+      expect(find.textContaining('Alex, Their pill'), findsOneWidget);
+      final row = await tester.runAsync(() => db.query('medication_intakes'));
+      expect(row!.single['scheduleId'], 2);
+
+      await tap(tester, find.text('Undo'));
+      expect(takenBy(alex), isEmpty);
+
+      await tap(tester, key('quickTake_1_23_59'));
+      expect(takenBy(yourself), [1]);
+      expect(takenBy(alex), isEmpty);
+      expect(household.showsEverybody, isTrue);
+    });
+
+    testWidgets('everybody: one tap takes what one person has together',
+        (tester) async {
+      final alex = await launch(tester);
+      await showEverybody(tester);
+      expect(key('takeTogether_23_59'), findsNothing);
+
+      await tester.runAsync(() async {
+        await household.yours.schedules.add(_pill(3, 'Vitamin D3'));
+        await household.diaryOf(alex)!.schedules.add(_pill(4, 'Tablet'));
+      });
+      await flush(tester);
+      expect(key('takeTogether_23_59'), findsNWidgets(2));
+      expect(find.text('You, Your pill, Vitamin D3'), findsOneWidget);
+
+      await tap(tester, find.text('Alex, Their pill, Tablet'));
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(takenBy(yourself), isEmpty);
+      expect(key('takeTogether_23_59'), findsOneWidget);
+      expect(find.textContaining('Alex, Their pill, Tablet taken'),
+          findsOneWidget);
+      await tap(tester, find.text('Undo'));
+      expect(takenBy(alex), isEmpty);
+
+      await tap(tester, find.text('You, Your pill, Vitamin D3'));
+      expect(takenBy(yourself), unorderedEquals([1, 3]));
+      expect(takenBy(alex), isEmpty);
+      expect(household.showsEverybody, isTrue);
+    });
+
+    testWidgets('everybody: a dose at night counts in the day of its person',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(() async {
+        final diary = household.diaryOf(alex)!;
+        await diary.preferences
+            .setLogicalDayStart(const TimeOfDay(hour: 0, minute: 0));
+        final now = DateTime.now();
+        await diary.intakes.add(aMedicationIntake(
+          id: 70,
+          scheduleId: 2,
+          takenDateTime: DateTime(now.year, now.month, now.day, 2).toUtc(),
+        ).copyWith(takenTimeZone: 'Europe/Paris'));
+      });
+      await flush(tester);
+      await showEverybody(tester);
+      await tap(tester, key('quickTake_2_23_59'));
+      expect(takenBy(alex), [2]);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(find.textContaining('2:00'), findsWidgets);
+    });
+
+    testWidgets('everybody: two quick taps share the last dose',
+        (tester) async {
+      final alex =
+          await launch(tester, supplyDelay: const Duration(milliseconds: 300));
+      await showEverybody(tester);
+      await tester.runAsync(() async {
+        await household.yours.supplies.add(aMedicationSupplyItem(
+          id: 12,
+          name: 'Last one',
+          totalDose: Decimal.one,
+          usedDose: Decimal.zero,
+        ));
+        await household.yours.supplies
+            .deleteItem(household.yours.supplies.getItemById(11)!);
+        await household.settled();
+      });
+      await flush(tester);
+      await flush(tester);
+
+      await tester.tap(key('quickTake_1_23_59'));
+      for (var i = 0; takenBy(yourself).isEmpty && i < 50; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 5)));
+      }
+      await tester.tap(key('quickTake_2_23_59'));
+      await flush(tester);
+      await flush(tester);
+
+      expect(takenBy(yourself), [1]);
+      expect(takenBy(alex), isEmpty);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(inBar('Alex'), findsOneWidget);
+    });
+
+    testWidgets('everybody: a dose of a tap that needs a form gets one',
+        (tester) async {
+      final alex = await launch(tester);
+      final theirs = household.diaryOf(alex)!;
+      await tester.runAsync(() async {
+        await theirs.schedules.add(_pill(4, 'Tablet'));
+        await theirs.manager.takeMedication(
+          takenDose: Decimal.one,
+          takenDateTime: clock.now().toUtc(),
+          schedule: theirs.schedules.getScheduleById(4)!,
+        );
+      });
+      await showEverybody(tester);
+      await tap(tester, find.text('Alex, Their pill, Tablet'));
+
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(inBar('Alex'), findsOneWidget);
+      await tap(tester, key('takeIntakeSubmit'));
+      expect(takenBy(alex), unorderedEquals([2, 4, 4]));
+      expect(takenBy(yourself), isEmpty);
+      expect(inBar('Everybody'), findsOneWidget);
+    });
+
+    testWidgets('a shared reminder of somebody else is confirmed where you are',
+        (tester) async {
+      final alex = await launch(tester);
+      await tester.runAsync(
+          () => household.diaryOf(alex)!.schedules.add(_pill(4, 'Tablet')));
+      await comeBack(tester);
+      final both = NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotification,
+        id: 98,
+        payload: plugin.scheduled.firstWhere(
+            (it) => '${it['title']}'.contains('Tablet'))['payload'] as String,
+      );
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      expect(
+          find.descendant(
+              of: find.byType(TakeTogetherDialog), matching: find.text('Alex')),
+          findsOneWidget);
+      await tap(tester, key('allTaken'));
+
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(inBar('You'), findsOneWidget);
+      expect(
+          find.textContaining('Alex, Their pill, Tablet taken').hitTestable(),
+          findsOneWidget);
+      await tap(tester, find.text('Undo').hitTestable());
+      expect(takenBy(alex), isEmpty);
+      expect(takenBy(yourself), isEmpty);
+
+      final states = household.diaryOf(alex)!.states;
+      final skipped = SkippedDose(
+        scheduleId: 4,
+        date: Date.today(),
+        time: const TimeOfDay(hour: 23, minute: 59),
+      );
+      await tester.runAsync(() => states.skip(skipped));
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      expect(find.byType(TakeTogetherDialog), findsNothing);
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(find.text('Tablet').hitTestable(), findsNothing);
+      await tap(tester, find.byType(CloseButton).hitTestable());
+      await tester.runAsync(() => states.undoSkip(skipped));
+
+      plugin.capturedOnTap!(both);
+      await flush(tester);
+      await tester.runAsync(() => household.archive(alex));
+      await flush(tester);
+      expect(find.byType(TakeTogetherDialog), findsNothing);
+      expect(inBar('You'), findsNothing);
+      final rows = await tester.runAsync(() => db.query('medication_intakes'));
+      expect(rows, isEmpty);
+    });
+
+    testWidgets('a form out of a shared reminder is that of its person',
+        (tester) async {
+      final alex = await launch(tester);
+      final theirs = household.diaryOf(alex)!;
+      await tester.runAsync(() => theirs.schedules.add(_pill(4, 'Tablet')));
+      await comeBack(tester);
+      final payload = plugin.scheduled.firstWhere(
+          (it) => '${it['title']}'.contains('Tablet'))['payload'] as String;
+      await tester.runAsync(() => theirs.manager.takeMedication(
+            takenDose: Decimal.one,
+            takenDateTime: clock.now().toUtc(),
+            schedule: theirs.schedules.getScheduleById(4)!,
+          ));
+      await flush(tester);
+
+      plugin.capturedOnTap!(NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotification,
+        id: 98,
+        payload: payload,
+      ));
+      await flush(tester);
+      expect(find.byType(TakeTogetherDialog), findsOneWidget);
+      await tap(tester, key('allTaken'));
+
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(inBar('Alex'), findsOneWidget);
+      expect(
+        tester
+            .element(find.byType(TakeMedicationPage).hitTestable())
+            .read<PreferencesService>()
+            .person,
+        alex,
+      );
+      await tap(tester, key('takeIntakeSubmit'));
+      expect(takenBy(alex), unorderedEquals([2, 4, 4]));
+      expect(takenBy(yourself), isEmpty);
+      expect(inBar('You'), findsOneWidget);
+    });
+
+    testWidgets('everybody: a skipped dose goes to its person', (tester) async {
+      final alex = await launch(tester);
+      await showEverybody(tester);
+      await tap(tester, key('skip_2_23_59'));
+      expect(
+          find.descendant(
+              of: find.byType(AlertDialog),
+              matching: find.textContaining('Alex, Their pill')),
+          findsOneWidget);
+      await tap(tester, key('confirmSkip'));
+
+      final theirs = household.diaryOf(alex)!;
+      expect(skippedIn(theirs), hasLength(1));
+      expect(skippedIn(household.yours), isEmpty);
+      await tap(tester, find.text('Undo'));
+      expect(skippedIn(theirs), isEmpty);
+    });
+
+    testWidgets('everybody: the form is that of the person of the dose',
+        (tester) async {
+      final alex = await launch(tester);
+      await showEverybody(tester);
+      await tap(tester, find.text('Their pill'));
+
+      expect(find.byType(TakeMedicationPage), findsOneWidget);
+      expect(inBar('Alex'), findsOneWidget);
+      await tap(tester, key('takeIntakeSubmit'));
+      expect(takenBy(alex), [2]);
+      expect(takenBy(yourself), isEmpty);
+      expect(inBar('Everybody'), findsOneWidget);
+      expect(household.shown.person, yourself);
+    });
+
+    testWidgets('everybody: overdue doses are answered by their person',
+        (tester) async {
+      final alex = await launchOverdue(tester);
+      await showEverybody(tester);
+      expect(find.widgetWithText(IntakeTile, 'Late pill'), findsNWidgets(3));
+      await tap(
+          tester,
+          find.descendant(
+              of: key('overdueReviewOf_$alex'),
+              matching: find.textContaining('Alex: ')));
+      expect(find.byType(OverdueDosesPage), findsOneWidget);
+      expect(inBar('Alex'), findsOneWidget);
+      await tap(tester, key('overdueTaken'));
+      expect(takenBy(alex), [4]);
+      expect(takenBy(yourself), isEmpty);
+      await tester.pump(const Duration(seconds: 1));
+      await tap(tester, find.byType(CloseButton));
+      expect(inBar('Everybody'), findsOneWidget);
+      expect(find.widgetWithText(IntakeTile, 'Late pill'), findsNWidgets(2));
+    });
+
+    testWidgets('a quiet line says that somebody else has a dose due',
+        (tester) async {
+      final alex = await launchOverdue(tester);
+      expect(find.text('Dose due: Alex'), findsOneWidget);
+      await show(tester, alex);
+      expect(key('dueForOthers'), findsNothing);
+      await show(tester, yourself);
+
+      await tap(tester, find.text('Dose due: Alex'));
+      expect(inBar('Everybody'), findsOneWidget);
+      expect(household.shown.person, yourself);
+      await show(tester, yourself);
+      expect(inBar('You'), findsOneWidget);
+
+      await tester.runAsync(() => household.archive(alex));
+      await flush(tester);
+      expect(key('dueForOthers'), findsNothing);
+    });
+
+    testWidgets('nothing due for others, no line', (tester) async {
+      await launch(tester);
+      expect(key('dueForOthers'), findsNothing);
+    });
+
+    testWidgets('the other tabs say whose they are', (tester) async {
+      final alex = await launch(tester);
+      await show(tester, alex);
+      await tap(tester, key('navTabIntakes'));
+      expect(key('onlyOnePerson'), findsNothing);
+      await showEverybody(tester);
+      expect(
+          find.text('This page: Alex. Home shows everybody.'), findsOneWidget);
+      await tap(tester, key('navTabHome'));
+      expect(key('onlyOnePerson'), findsNothing);
+      expect(find.byType(IntakeTile), findsNWidgets(2));
+    });
+
+    testWidgets('everybody ends with the second person', (tester) async {
+      final alex = await launch(tester);
+      await showEverybody(tester);
+      await tester.runAsync(() => household.archive(alex));
+      await flush(tester);
+      expect(find.byType(PersonBar), findsNothing);
+      expect(household.showsEverybody, isFalse);
+      expect(find.text('Their pill'), findsNothing);
+      await tester.runAsync(() => household.restore(alex));
+      await flush(tester);
+      expect(inBar('You'), findsOneWidget);
+    });
+
     testWidgets('the person can be changed without seeing', (tester) async {
       final semantics = tester.ensureSemantics();
       final alex = await launch(tester);
@@ -1006,12 +1606,20 @@ void main() {
               final robin = await household.add('Robin');
               await household.archive(robin);
               final diary = household.diaryOf(other)!;
+              for (final (id, name, color) in [
+                (4, 'Vitamin D3', ScheduleColor.orange),
+                (5, 'Multivitamin', ScheduleColor.blue),
+              ]) {
+                await diary.schedules.add(_pill(id, name));
+                await diary.states
+                    .setState(ScheduleState(scheduleId: id, color: color));
+              }
               await diary.supplies
                   .add(Needle(id: 15, name: 'Needles', amount: 9));
               await diary.manager.takeMedication(
                 takenDose: Decimal.one,
                 takenDateTime: DateTime.now().toUtc(),
-                schedule: diary.schedules.schedules.single,
+                schedule: diary.schedules.schedules.first,
                 medicationItem:
                     diary.supplies.getItemById(11)! as MedicationSupplyItem,
               );
@@ -1041,16 +1649,63 @@ void main() {
             final onHome = brokenWords(tester).toSet();
             await tap(tester, key('personBar'));
             await check('choose');
-            await tap(tester, key('showPerson_$other'));
+            await tap(tester, key('showEverybody'));
+            await check('everybody');
+            await tap(tester, key('navTabIntakes'));
+            await check('only_one');
+            await tap(tester, key('navTabHome'));
+            await show(tester, other);
             for (final (name, page) in [
               ('household', const HouseholdPage()),
               ('new', const NewPersonPage()),
               ('person', PersonPage(id: other)),
+              ('schedules', SchedulesPage()),
+              ('schedule', const SchedulePage(scheduleId: 4)),
+              (
+                'edit_schedule',
+                EditScheduleMainInfoPage(
+                  schedule:
+                      household.diaryOf(other)!.schedules.getScheduleById(4)!,
+                )
+              ),
+              (
+                'supply',
+                EditItemPage(
+                  item: household.diaryOf(other)!.supplies.getItemById(11)!
+                      as MedicationSupplyItem,
+                )
+              ),
+              (
+                'new_tablets',
+                const NewCountedItemPage(route: AdministrationRoute.oral)
+              ),
+              (
+                'weekdays',
+                WeekdayBlockPage(
+                  number: 1,
+                  schedule:
+                      household.diaryOf(other)!.schedules.getScheduleById(4)!,
+                  unit: null,
+                  hasAmounts: false,
+                )
+              ),
+              (
+                'together',
+                TakeTogetherDialog([
+                  for (final schedule
+                      in household.diaryOf(other)!.schedules.schedules)
+                    IntakeSlot(
+                      schedule: schedule,
+                      status: ScheduleStatus.today,
+                      date: Date.today(),
+                      time: _evening,
+                    ),
+                ], person: _longName)
+              ),
               (
                 'hand_over',
                 HandOverPage(
-                  schedule:
-                      household.diaryOf(other)!.schedules.schedules.single,
+                  schedule: household.diaryOf(other)!.schedules.schedules.first,
                   from: other,
                 )
               ),
@@ -1063,6 +1718,23 @@ void main() {
                 await flush(tester);
               }
               await check(name);
+              if (Platform.environment.containsKey('PICTURES')) {
+                for (final (index, list)
+                    in find.byType(Scrollable).evaluate().indexed.toList()) {
+                  final position =
+                      ((list as StatefulElement).state as ScrollableState)
+                          .position;
+                  if (position.axis != Axis.vertical ||
+                      position.maxScrollExtent < 50) {
+                    continue;
+                  }
+                  position.jumpTo(position.maxScrollExtent);
+                  await flush(tester);
+                  await check('${name}_end$index');
+                  position.jumpTo(0);
+                  await flush(tester);
+                }
+              }
               expect(
                 brokenWords(tester).where(
                     (it) => !_longName.contains(it) && !onHome.contains(it)),

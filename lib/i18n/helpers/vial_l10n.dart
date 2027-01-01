@@ -45,6 +45,10 @@ extension FractionL10n on Rational {
     return format.format(stored.round(scale: places).toDouble());
   }
 
+  String get localizedInput => hasFinitePrecision && stored.scale <= 9
+      ? stored.localizedInput
+      : localized(digits: 4);
+
   String get localizedVolume =>
       '${localized(digits: 3)}$_noBreak${t.milliliters}';
 
@@ -179,6 +183,19 @@ extension DrawL10n on Draw {
                   volume: volume.localizedVolume,
                 ),
         _ => volume.problem?.localizedText ?? '–',
+      };
+
+  String? localizedMissing(Molecule molecule, {DoseUnit? unit}) =>
+      switch (missing) {
+        (:final amount, :final volume) => t.missingInSupply(
+            amount: [
+              volume.localizedIn(measure),
+              if (measure == Measure.milliliters ||
+                  molecule.massUnit != DoseUnit.pieces.symbol)
+                '(${molecule.localizedMass(amount, unit: unit)})',
+            ].join(' '),
+          ),
+        null => null,
       };
 
   String get localizedHint => volume.value == null

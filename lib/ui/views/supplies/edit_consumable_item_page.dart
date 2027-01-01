@@ -13,12 +13,14 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
+import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/dropdowns/needle_type_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/syringe_type_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
@@ -145,8 +147,10 @@ class _EditItemPageState extends State<EditItemPage> {
                   FileHolder.supplyItem,
                   widget.item.id,
                 )
-            case final part?)
+            case final part?) ...[
+          TitledCard(children: [AnotherTile(part)]),
           KeptForTile(part),
+        ],
         FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
       ],
     );

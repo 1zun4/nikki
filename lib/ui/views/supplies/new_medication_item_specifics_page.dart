@@ -12,6 +12,7 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -19,6 +20,7 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/household/kept_for_field.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
 import 'package:mona/ui/widgets/dosing_basis_field.dart';
@@ -33,16 +35,27 @@ import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 class NewMedicationItemSpecificsPage extends StatefulWidget {
   final String name;
+  final MedicationSchedule? schedule;
+  final MedicationSupplyItem? like;
+  final int? keptFor;
 
-  const NewMedicationItemSpecificsPage({super.key, required this.name});
+  const NewMedicationItemSpecificsPage({
+    super.key,
+    required this.name,
+    this.schedule,
+    this.like,
+    this.keptFor,
+  });
 
   @override
   State<NewMedicationItemSpecificsPage> createState() =>
       _NewMedicationItemSpecificsPageState();
 }
 
+/// @agent claude-opus-5-6
 class _NewMedicationItemSpecificsPageState
     extends State<NewMedicationItemSpecificsPage> {
   late TextEditingController _totalAmountController;
@@ -55,6 +68,7 @@ class _NewMedicationItemSpecificsPageState
   DeliveryForm? _deliveryForm;
   DosingBasis _dosingBasis = DosingBasis.mass;
   late PreferencesService _preferencesService;
+  late int? _keptFor = widget.keptFor;
 
   String? get _totalAmountError =>
       MedicationSupplyItem.validateTotalAmount(_totalAmountController.text);
@@ -253,7 +267,8 @@ class _NewMedicationItemSpecificsPageState
       dosingBasis: _dosingBasis,
     );
     final created =
-        await Provider.of<SupplyItemProvider>(context, listen: false).add(item);
+        await Provider.of<SupplyItemProvider>(context, listen: false)
+            .add(item, keptFor: _keptFor);
 
     if (!mounted) return;
     Navigator.of(context, rootNavigator: true).pop(created);
@@ -266,6 +281,24 @@ class _NewMedicationItemSpecificsPageState
         Provider.of<PreferencesService>(context, listen: false);
     _totalAmountController = TextEditingController();
     _dosePerUnitController = TextEditingController();
+    final like = widget.like;
+    final schedule = widget.schedule;
+    final molecule = like?.molecule ?? schedule?.molecule;
+    if (molecule == null) return;
+    _onMoleculeChanged(molecule);
+    _onAdministrationRouteChanged(
+        like?.administrationRoute ?? schedule?.administrationRoute);
+    _dosingBasis = like?.dosingBasis ?? schedule!.dosingBasis;
+    _ester = like == null ? schedule!.ester : like.ester;
+    if (like == null) return;
+    _deliveryForm = like.deliveryForm;
+    _totalAmountController.text = '${like.getAmount(like.totalDose)}';
+    _storedDosePerUnit = like.dosePerUnit;
+    _dosePerUnitController.text = molecule.localizedAmountNumber(
+      like.dosePerUnit,
+      _dosingBasis,
+      unit: _displayUnit,
+    );
   }
 
   @override
@@ -352,6 +385,10 @@ class _NewMedicationItemSpecificsPageState
             value: _dosingBasis,
             onChanged: _onDosingBasisChanged,
           ),
+        KeptForField(
+          person: _keptFor,
+          onChanged: (person) => setState(() => _keptFor = person),
+        ),
       ],
     );
   }

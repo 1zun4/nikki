@@ -118,4 +118,17 @@ void main() {
       provider.dispose();
     }, initialTime: DateTime(2026, 1, 5, 5));
   });
+
+  /// @agent claude-opus-5-6
+  test('of somebody with an own start of the day it changes at that time', () {
+    fakeAsync((async) {
+      final provider = TodayProvider(
+        inOwnDay: <T>(body) => withDayStart(360, body),
+      );
+      expect(provider.today, Date(year: 2026, month: 1, day: 4));
+      async.elapse(const Duration(hours: 1, seconds: 2));
+      expect(provider.today, Date(year: 2026, month: 1, day: 5));
+      provider.dispose();
+    }, initialTime: DateTime(2026, 1, 5, 5));
+  });
 }

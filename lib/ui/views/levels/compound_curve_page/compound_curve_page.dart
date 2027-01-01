@@ -80,7 +80,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                 for (final fact in _otherFactsOf(curve)) FactTile(fact),
                 Padding(
                   padding: const EdgeInsets.all(contentInset),
-                  child: Text(t.curveLeavesOut),
+                  child: Text(t.curveOnlyArithmetic),
                 ),
               ],
             ),
@@ -109,7 +109,10 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                   if (halfLife == null)
                     Padding(
                       padding: const EdgeInsets.all(contentInset),
-                      child: Text(t.halfLifeMissingHow),
+                      child: Text([
+                        t.halfLifeMissingHow,
+                        if (curve.lacksInjectionType) t.halfLifeLacksType,
+                      ].join('\n\n')),
                     )
                   else
                     ..._chart(curve, halfLife),
@@ -122,8 +125,10 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                         key: const ValueKey('typeHalfLife'),
                         title: t.halfLifeType,
                         trailing: const Icon(Symbols.chevron_right_rounded),
-                        onTap: () =>
-                            _open(HalfLifePage(molecule: curve.molecule)),
+                        onTap: () => _open(HalfLifePage(
+                          molecule: curve.molecule,
+                          ester: curve.ester,
+                        )),
                       ),
                       TappableListTile(
                         key: const ValueKey('openHalfLifeCalculator'),
@@ -139,7 +144,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                       [
                         if (halfLife?.isRange ?? false) t.curveBand,
                         if (curve.planned.isNotEmpty) t.curveNoonDoses,
-                        t.curveLeavesOut,
+                        t.curveOnlyArithmetic,
                         t.curvePatches,
                       ].join('\n\n'),
                     ),

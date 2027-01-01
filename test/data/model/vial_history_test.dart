@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
@@ -223,6 +224,13 @@ void main() {
       (value: null, problem: VialProblem.differentUnits),
     );
     expect(blendTotal(const []).problem, VialProblem.noDose);
+    expect(
+      blendTotal([
+        ...parts,
+        CompoundPart(compound: 'open', amount: Decimal.zero),
+      ]),
+      (value: null, problem: VialProblem.noDose),
+    );
   });
 
   group('the calculator', () {
@@ -293,6 +301,26 @@ void main() {
     });
   });
 
+  test('how much is missing, with the waste', () {
+    final vial = VialContents.ofStrength(_d('4'), _f('20'));
+    final empty = VialContents.ofStrength(_d('-1'), _f('20'));
+
+    expect(vial.draw(_d('4')).missing, isNull);
+    expect(vial.draw(_d('5')).missing, (amount: _d('1'), volume: _f('0.05')));
+    expect(vial.draw(_d('4'), lost: _d('0.1')).missing,
+        (amount: _d('2'), volume: _f('0.1')));
+    expect(empty.draw(_d('2')).missing, (amount: _d('2'), volume: _f('0.1')));
+    expect(
+      SplitDraw(
+        _d('6'),
+        first: VialContents.ofStrength(_d('1'), _f('5')),
+        second: vial,
+        lost: _d('0.1'),
+      ).draw.missing,
+      (amount: _d('3'), volume: _f('0.15')),
+    );
+  });
+
   test('where a draw from two vials does not fit', () {
     Set<VialProblem> doesNotFit(String dose,
             {String lost = '0', SyringeSize? syringe}) =>
@@ -353,6 +381,27 @@ void main() {
       expect(now('import'), _f('4'));
       expect(now('edited'), _f('4'));
       expect(now(AdjustmentReason.spilled.name), _f('25/6'));
+    });
+
+    test('a correction keeps its note when the unit changes', () {
+      final kept = VialHistory(item, vial: vial, adjustments: [
+        SupplyAdjustment(
+          id: 1,
+          supplyItemId: 1,
+          change: _d('-2'),
+          reason: AdjustmentReason.spilled.name,
+          note: 'Dropped',
+          dateTime: _day(9),
+        ),
+      ])
+          .withStart(
+            totalDose: _d('20'),
+            strength: _f('10'),
+            molecule: item.molecule.copyWith(massUnit: 'pieces'),
+          )
+          .adjustments
+          .single;
+      expect((kept.note, kept.change), ('Dropped', _d('-4')));
     });
 
     test('a mixed powder starts after its liquid', () {
@@ -525,5 +574,59 @@ void main() {
     final read = Vial.fromMap(vial.toMap());
     expect((read.startStrength, read.syringe, read.mixedOn),
         (_f('10/3'), SyringeSize.units30, _day(1)));
+  });
+
+  test('another vial like this was neither mixed nor opened yet', () {
+    final vial = Vial(
+      id: 1,
+      stage: VialStage.inUse,
+      amount: _d('10'),
+      mixedOn: _day(1),
+      openedOn: Date(year: 2027, day: 2),
+      expiresOn: Date(year: 2027, month: 1, day: 20),
+      discardOn: Date(year: 2027, month: 1, day: 28),
+      lot: 'L-1',
+    ).another;
+    expect(vial.amount, _d('10'));
+    expect(
+      [
+        vial.mixedOn,
+        vial.openedOn,
+        vial.expiresOn,
+        vial.discardOn,
+        vial.lot,
+      ],
+      everyElement(isNull),
+    );
+  });
+
+  test('another blend like this has what was corrected', () {
+    CompoundPart part(String compound, String amount) =>
+        CompoundPart(compound: compound, amount: _d(amount));
+    final blend = VialHistory(
+      aMedicationSupplyItem(
+        administrationRoute: AdministrationRoute.injection,
+        id: 1,
+        totalDose: _d('15'),
+        usedDose: _d('5'),
+        dosePerUnit: _d('5'),
+      ),
+      vial: Vial(
+        id: 1,
+        supplyItemId: 1,
+        stage: VialStage.inUse,
+        startStrength: _f('5'),
+        parts: [part('bpc-157', '10'), part('kpv', '5')],
+      ),
+    );
+    expect(blend.another.parts, blend.vial!.parts);
+
+    final corrected =
+        blend.withStart(totalDose: _d('18'), strength: _f('6')).another;
+    expect(corrected.amount, _d('18'));
+    expect(
+      [for (final it in corrected.parts) (it.compound, it.amount)],
+      [('bpc-157', _d('12')), ('kpv', _d('6'))],
+    );
   });
 }

@@ -65,6 +65,18 @@ const Map<String, List<String>> nikkiSteps = {
     'ALTER TABLE nikki_vials ADD COLUMN note TEXT',
     'ALTER TABLE nikki_mixing_liquids ADD COLUMN note TEXT',
   ],
+  'injection types': [
+    'ALTER TABLE nikki_schedule_states ADD COLUMN injectionType TEXT',
+    _addInjectionTypes,
+    _fillInjectionTypes,
+  ],
+  'colors': ['ALTER TABLE nikki_schedule_states ADD COLUMN color TEXT'],
+  'adjustment notes': [
+    'ALTER TABLE nikki_supply_adjustments ADD COLUMN note TEXT',
+  ],
+  'half-lives of esters': [
+    'ALTER TABLE nikki_compounds ADD COLUMN halfLivesOfEsters TEXT',
+  ],
 };
 
 const _createPeople = '''
@@ -321,6 +333,35 @@ const _fillIntakeSupplies = '''
     JOIN supply_items AS supply ON supply.id = intake.medicationSupplyItemId
     ''';
 
+const _lastInjectionType = '''
+    SELECT injectionType
+    FROM medication_intakes
+    WHERE scheduleId = schedule.id
+      AND administrationRoute = 'injection'
+      AND takenDateTime IS NOT NULL
+      AND injectionType IS NOT NULL
+    ORDER BY takenDateTime DESC
+    LIMIT 1
+    ''';
+
+const _addInjectionTypes = '''
+    INSERT OR IGNORE INTO nikki_schedule_states(id)
+    SELECT id
+    FROM medication_schedules AS schedule
+    WHERE administrationRoute = 'injection'
+      AND EXISTS ($_lastInjectionType)
+    ''';
+
+const _fillInjectionTypes = '''
+    UPDATE nikki_schedule_states
+    SET injectionType = (
+      SELECT ($_lastInjectionType)
+      FROM medication_schedules AS schedule
+      WHERE schedule.id = nikki_schedule_states.id
+        AND administrationRoute = 'injection'
+    )
+    ''';
+
 const _createBatches = '''
     CREATE TABLE nikki_batches(
       id INTEGER PRIMARY KEY,
@@ -408,11 +449,21 @@ Future<void> applyNikkiSteps(Database db, {Iterable<Object?>? only}) =>
       final applied = {
         for (final row in await txn.query('nikki_schema')) row['name'],
       };
+      final hasInjectionTypes = [
+        for (final column
+            in await txn.rawQuery('PRAGMA table_info(medication_intakes)'))
+          column['name'],
+      ].contains('injectionType');
       for (final MapEntry(key: name, value: statements) in nikkiSteps.entries) {
         if (applied.contains(name) || !(only?.contains(name) ?? true)) continue;
         for (final statement in statements) {
           if (statement == _fillIntakeSupplies &&
               (await txn.query('medication_intakes', limit: 1)).isEmpty) {
+            continue;
+          }
+          if (!hasInjectionTypes &&
+              (statement == _addInjectionTypes ||
+                  statement == _fillInjectionTypes)) {
             continue;
           }
           await txn.execute(statement);

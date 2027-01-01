@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import 'package:mona/controllers/compound_curves.dart';
 import 'package:mona/data/model/calculator/elimination.dart';
 import 'package:mona/data/model/half_life.dart';
-import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
@@ -51,14 +50,13 @@ mixin DiaryCurves<T extends StatefulWidget> on State<T> {
 /// @agent claude-opus-5-6
 extension CurveTitles on List<CompoundCurve> {
   String titleOf(CompoundCurve curve) {
-    final name = curve.molecule.localizedName;
-    final same = where((it) => it.key.compound == curve.key.compound);
+    final name = curve.molecule.localizedNameWithEster(curve.ester);
+    final same = where((it) =>
+        it.key.compound == curve.key.compound && it.ester == curve.ester);
     final details = [
       if (same.any((it) =>
-          it.route != curve.route || it.isIntravenous != curve.isIntravenous))
-        curve.isIntravenous
-            ? InjectionType.intravenous.localizedName
-            : curve.route.localizedName,
+          it.route != curve.route || it.injectionType != curve.injectionType))
+        curve.injectionType?.localizedName ?? curve.route.localizedName,
       if (same.any((it) => it.key.unit != curve.key.unit))
         curve.molecule.localizedUnitOfLeft,
     ];

@@ -36,9 +36,18 @@ const Count _inMilliliters = (measure: Measure.milliliters, volume: null);
 
 typedef Calculated = ({Rational? value, VialProblem? problem});
 
+typedef Missing = ({Decimal amount, Rational volume});
+
 Calculated _value(Rational value) => (value: value, problem: null);
 
 Calculated _unknown(VialProblem problem) => (value: null, problem: problem);
+
+Missing? _missing(Rational taken, Decimal held, Rational strength) {
+  final missing = held > Decimal.zero ? taken - held.toRational() : taken;
+  return missing > Rational.zero
+      ? (amount: missing.stored, volume: missing / strength)
+      : null;
+}
 
 bool _isWhole(Rational count) => count.stored.round(scale: 9).isInteger;
 
@@ -147,6 +156,15 @@ class VialContents {
       : liquidForVolume(
           amount.toRational() / wanted * (_countVolume ?? Rational.one));
 
+  int? fullDoses(Decimal dose) => dose <= Decimal.zero || strength.value == null
+      ? null
+      : (amount.toRational() / dose.toRational())
+          .stored
+          .round(scale: 9)
+          .floor()
+          .toBigInt()
+          .toInt();
+
   Draw draw(Decimal dose, {Decimal? lost, SyringeSize? syringe}) {
     final strength = this.strength.value;
     if (strength == null) return Draw._(this.strength, const {}, measure);
@@ -156,15 +174,17 @@ class VialContents {
     final volume = dose.toRational() / strength;
     final taken =
         dose.toRational() + (lost ?? Decimal.zero).toRational() * strength;
+    final missing = _missing(taken, amount, strength);
     return Draw._(
         _value(volume),
         {
           if (syringe != null && volume > syringe.volume)
             VialProblem.syringeTooSmall,
           if (measure.isWhole && !_isWhole(volume)) VialProblem.notWhole,
-          if (taken > amount.toRational()) VialProblem.vialTooEmpty,
+          if (missing != null) VialProblem.vialTooEmpty,
         },
-        measure);
+        measure,
+        missing: missing);
   }
 }
 
@@ -173,8 +193,9 @@ class Draw {
   final Calculated volume;
   final Set<VialProblem> doesNotFit;
   final Measure measure;
+  final Missing? missing;
 
-  const Draw._(this.volume, this.doesNotFit, this.measure);
+  const Draw._(this.volume, this.doesNotFit, this.measure, {this.missing});
 
   Calculated get units => switch (volume.value) {
         final volume? => _value(unitsIn(volume)),
@@ -242,6 +263,7 @@ class SplitDraw {
     final volume = firstVolume + secondVolume;
     final taken = fromSecond.toRational() +
         (lost ?? Decimal.zero).toRational() * secondStrength;
+    final missing = _missing(taken, second.amount, secondStrength);
     return SplitDraw._(
       fromFirst,
       fromSecond,
@@ -253,9 +275,10 @@ class SplitDraw {
           if (first.measure.isWhole && !_isWhole(firstVolume) ||
               second.measure.isWhole && !_isWhole(secondVolume))
             VialProblem.notWhole,
-          if (taken > second.amount.toRational()) VialProblem.vialTooEmpty,
+          if (missing != null) VialProblem.vialTooEmpty,
         },
         second.measure,
+        missing: missing,
       ),
     );
   }
@@ -268,6 +291,9 @@ class SplitDraw {
   if (parts.isEmpty) return (value: null, problem: VialProblem.noDose);
   if (parts.map((part) => part.rawUnit).toSet().length > 1) {
     return (value: null, problem: VialProblem.differentUnits);
+  }
+  if (parts.any((part) => !part.hasAmount)) {
+    return (value: null, problem: VialProblem.noDose);
   }
   return (
     value: parts.fold(Decimal.zero, (sum, part) => sum! + part.amount),

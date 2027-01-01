@@ -1,3 +1,4 @@
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
@@ -58,6 +59,48 @@ class ScheduleManager {
         whereArgs: [after.schedule.id],
       );
       await writeState(txn, after.state);
+    });
+    await stateProvider.fetchStates();
+    await _scheduleProvider.fetchSchedules();
+  }
+
+  Future<void> undoRealigning(Regimen before, Date startDate) async {
+    final stateProvider = _stateProvider;
+    if (stateProvider == null) {
+      await _scheduleProvider.updateSchedule(before.schedule);
+      return;
+    }
+
+    final db = await stateProvider.database;
+    await db.transaction((txn) async {
+      final rows = await txn.query(
+        'medication_schedules',
+        where: 'id = ?',
+        whereArgs: [before.schedule.id],
+      );
+      if (rows.isEmpty) return;
+      final schedule = MedicationScheduleMapper.fromMap(rows.first);
+      final after = await readRegimen(txn, schedule);
+      if (after.changes.length != before.changes.length + 1 ||
+          schedule.startDate != startDate ||
+          after.changes.last.oldRule != before.currentRule) {
+        return;
+      }
+      await txn.delete(
+        'nikki_schedule_changes',
+        where: 'id = ?',
+        whereArgs: [after.changes.last.id],
+      );
+      await txn.update(
+        'medication_schedules',
+        schedule.copyWith(startDate: before.schedule.startDate).toMap(),
+        where: 'id = ?',
+        whereArgs: [schedule.id],
+      );
+      await writeState(
+        txn,
+        after.state.copyWith(endDate: () => before.state.endDate),
+      );
     });
     await stateProvider.fetchStates();
     await _scheduleProvider.fetchSchedules();

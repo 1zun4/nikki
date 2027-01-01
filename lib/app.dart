@@ -17,9 +17,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -34,6 +37,7 @@ import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/theme/app_theme_controller.dart';
 import 'package:mona/theme/material_ui_theme.dart';
 import 'package:mona/ui/views/home/take_medication_page.dart';
+import 'package:mona/ui/views/home/take_together.dart';
 import 'package:mona/ui/views/household/people_stack.dart';
 import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:provider/provider.dart';
@@ -307,32 +311,14 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
               ).format(context),
             );
 
-  Future<bool> _openFor(PersonalDiary diary, WidgetBuilder page) async {
-    if (!_household.diaries.contains(diary)) return false;
-    final before = _household.shown.person;
-    final navigator = await _peopleKey.currentState?.open(diary.person);
-    if (navigator == null) return false;
-    final gone = Completer<void>();
-    void check() {
-      if (!_household.diaries.contains(diary) && !gone.isCompleted) {
-        gone.complete();
-      }
-    }
-
-    _household.addListener(check);
-    try {
-      await Future.any([
-        navigator.push(
-          MaterialPageRoute<void>(fullscreenDialog: true, builder: page),
-        ),
-        gone.future,
-      ]);
-    } finally {
-      _household.removeListener(check);
-    }
-    if (mounted && _household.shown == diary) _household.show(before);
-    return !gone.isCompleted;
-  }
+  Future<bool> _openFor(
+    PersonalDiary diary,
+    WidgetBuilder page, {
+    bool isDialog = false,
+  }) async =>
+      await _peopleKey.currentState
+          ?.openFor(diary.person, page, isDialog: isDialog) ??
+      false;
 
   void _routeLaunchTap() {
     final tap = _pendingLaunchTap;
@@ -359,13 +345,83 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     }
 
     final diary = _household.diaryOfSchedule(payload.scheduleId!);
-    final schedule = diary?.schedules.getScheduleById(payload.scheduleId!);
-    if (diary == null || schedule == null) return;
+    if (diary == null) return;
+    if (payload.together.isNotEmpty) {
+      final slots = diary.preferences.inOwnDay(() => _openSlots(diary, [
+            (
+              scheduleId: payload.scheduleId!,
+              date: payload.scheduledDate,
+              time: payload.slotTime,
+            ),
+            ...payload.together,
+          ]));
+      if (slots.length > 1) {
+        final person = _household.hasOthers
+            ? _household.personOf(diary.person)?.localizedName
+            : null;
+        _openFor(
+          diary,
+          (_) => TakeTogetherDialog(slots, person: person),
+          isDialog: true,
+        );
+        return;
+      }
+      if (slots.isEmpty) return;
+      _openDose(
+        diary,
+        slots.single.schedule,
+        slots.single.date,
+        slots.single.time,
+      );
+      return;
+    }
+    final schedule = diary.schedules.getScheduleById(payload.scheduleId!);
+    if (schedule == null) return;
 
     final date = payload.scheduledDate ?? payload.scheduledTime.toDate;
     final time = schedule.scheduling.hasSlots
         ? (payload.slotTime ?? TimeOfDay.fromDateTime(payload.scheduledTime))
         : null;
+    _openDose(diary, schedule, date, time);
+  }
+
+  List<IntakeSlot> _openSlots(PersonalDiary diary, List<RemindedDose> doses) =>
+      [
+        for (final (:scheduleId, :date, :time) in doses)
+          if (diary.schedules.getScheduleById(scheduleId) case final schedule?
+              when !diary.manager.isSlotLogged(schedule, date!, time) &&
+                  !_isSkipped(diary, schedule, date, time))
+            IntakeSlot(
+              schedule: schedule,
+              status: ScheduleStatus.today,
+              date: date,
+              time: time,
+              dose: diary.states
+                  .regimenOf(schedule)
+                  .doseOn(date, time: time)
+                  .dose,
+            ),
+      ];
+
+  bool _isSkipped(
+    PersonalDiary diary,
+    MedicationSchedule schedule,
+    Date date,
+    TimeOfDay? time,
+  ) {
+    final answer = SkippedDose(scheduleId: schedule.id, date: date, time: time);
+    return diary.states
+        .regimenOf(schedule)
+        .skippedDoses
+        .any((it) => it.id == answer.id && it.state == answer.state);
+  }
+
+  void _openDose(
+    PersonalDiary diary,
+    MedicationSchedule schedule,
+    Date date,
+    TimeOfDay? time,
+  ) {
     final existing = diary.preferences.inOwnDay(
       () => diary.manager.isSlotLogged(schedule, date, time)
           ? (isLogged: true, unslotted: null)

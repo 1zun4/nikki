@@ -29,6 +29,9 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
+import 'package:mona/ui/views/supplies/stock_notice_lines.dart';
+import 'package:mona/ui/views/supplies/stocked_page.dart';
+import 'package:mona/ui/views/supplies/used_by_card.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:mona/ui/widgets/about_compound_tile.dart';
@@ -615,8 +618,12 @@ class _EditItemPageState extends State<EditItemPage> {
                     FileHolder.supplyItem,
                     widget.item.id,
                   )
-              case final part?)
+              case final part?) ...[
+            StockNoticeCard(part),
+            UsedByCard(part),
+            TitledCard(children: [AnotherTile(part)]),
             KeptForTile(part),
+          ],
           FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
           TitledCard(children: [AboutCompoundTile(widget.item.molecule)]),
         ],

@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/forecast.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
@@ -43,8 +44,8 @@ class PreferencesService extends ChangeNotifier {
   static const _calibrationEnabledKey = 'calibration_enabled';
   static const weightUnitKey = 'weight_unit';
   static const lengthUnitKey = 'length_unit';
-  static const _heightCmKey = 'height_cm';
-  static const _goalWeightKgKey = 'goal_weight_kg';
+  static const heightCmKey = 'height_cm';
+  static const goalWeightKgKey = 'goal_weight_kg';
   static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
   static const stockLimitsKey = 'stock_limits';
@@ -90,8 +91,8 @@ class PreferencesService extends ChangeNotifier {
     _calibrationEnabledKey,
     weightUnitKey,
     lengthUnitKey,
-    _heightCmKey,
-    _goalWeightKgKey,
+    heightCmKey,
+    goalWeightKgKey,
     _goalStartKgKey,
     _navyFormulaKey,
     stockLimitsKey,
@@ -203,12 +204,16 @@ class PreferencesService extends ChangeNotifier {
     WeightUnit? weightUnit,
     LengthUnit? lengthUnit,
     Map<String, int>? stockLimits,
+    double? heightCm,
+    double? goalWeightKg,
   }) =>
       {
         if (weekStart != null) weekStartKey: '$weekStart',
         if (weightUnit != null) weightUnitKey: '${weightUnit.index}',
         if (lengthUnit != null) lengthUnitKey: '${lengthUnit.index}',
         if (stockLimits != null) stockLimitsKey: jsonEncode(stockLimits),
+        if (heightCm != null) heightCmKey: '$heightCm',
+        if (goalWeightKg != null) goalWeightKgKey: '$goalWeightKg',
       };
 
   /// @agent claude-opus-5-6
@@ -232,6 +237,10 @@ class PreferencesService extends ChangeNotifier {
     required Iterable<Placement> placements,
   }) {
     final theirs = _settings.of(person);
+    if (settings[goalWeightKgKey] case final goal?
+        when goal != theirs.getString(goalWeightKgKey)) {
+      theirs.batchRemove(batch, _goalStartKgKey);
+    }
     for (final MapEntry(:key, :value) in settings.entries) {
       theirs.batchSet(batch, key, value);
     }
@@ -250,11 +259,13 @@ class PreferencesService extends ChangeNotifier {
   void batchSaveImported(
     Batch batch, {
     required Iterable<Molecule> molecules,
+    Iterable<({Molecule molecule, List<CompoundPart> parts})> blends = const [],
     Date? hrtStart,
     bool updateHrtStart = false,
     TimeOfDay? dayStart,
   }) {
     _compounds.batchSaveImported(batch, molecules);
+    _compounds.batchSaveBlends(batch, blends);
 
     if (updateHrtStart) {
       if (hrtStart == null) {
@@ -405,11 +416,36 @@ class PreferencesService extends ChangeNotifier {
   }
 
   /// @agent claude-opus-5-6
-  Future<void> setHalfLife(Molecule molecule, Decimal? hours) => saveCompound(
-        (_compounds.byKey(molecule.normalizedName) ??
-                Compound.fromMolecule(molecule))
-            .copyWith(halfLifeHours: hours, clearHalfLifeHours: hours == null),
-      );
+  Future<void> rememberShares(
+    Molecule molecule,
+    List<CompoundPart> parts,
+  ) async {
+    final blend = _compounds.byKey(molecule.normalizedName);
+    if (blend != null && blend.lacksSharesOf(parts)) {
+      await saveCompound(blend.copyWith(parts: parts));
+    }
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> setHalfLife(
+    Molecule molecule,
+    Decimal? hours, {
+    Ester? ester,
+  }) {
+    final compound = _compounds.byKey(molecule.normalizedName) ??
+        Compound.fromMolecule(molecule);
+    return saveCompound(ester == null
+        ? compound.copyWith(
+            halfLifeHours: hours,
+            clearHalfLifeHours: hours == null,
+          )
+        : compound.copyWith(halfLivesOfEsters: {
+            for (final MapEntry(:key, :value)
+                in compound.halfLivesOfEsters.entries)
+              if (key != ester) key: value,
+            if (hours != null) ester: hours,
+          }));
+  }
 
   Future<void> addCustomMolecule(Molecule molecule) async {
     if (_compounds.byKey(molecule.normalizedName) != null) {
@@ -610,7 +646,7 @@ class PreferencesService extends ChangeNotifier {
 
   /// @agent gemini-4-neon
   double? get heightCm {
-    final raw = _settings.getString(_heightCmKey);
+    final raw = _settings.getString(heightCmKey);
     if (raw == null) return null;
     final value = double.tryParse(raw);
     return value != null && value.isFinite && value > 0 ? value : null;
@@ -619,16 +655,16 @@ class PreferencesService extends ChangeNotifier {
   /// @agent gemini-4-neon
   Future<void> setHeightCm(double? cm) async {
     if (cm == null) {
-      await _settings.remove(_heightCmKey);
+      await _settings.remove(heightCmKey);
     } else {
-      await _settings.setString(_heightCmKey, cm.toString());
+      await _settings.setString(heightCmKey, cm.toString());
     }
     notifyListeners();
   }
 
   /// @agent gemini-4-neon
   double? get goalWeightKg {
-    final raw = _settings.getString(_goalWeightKgKey);
+    final raw = _settings.getString(goalWeightKgKey);
     if (raw == null) return null;
     final value = double.tryParse(raw);
     return value != null && value.isFinite && value > 0 ? value : null;
@@ -645,10 +681,10 @@ class PreferencesService extends ChangeNotifier {
   /// @agent gemini-4-neon
   Future<void> setGoalWeightKg(double? kg, {double? startKg}) async {
     if (kg == null) {
-      await _settings.remove(_goalWeightKgKey);
+      await _settings.remove(goalWeightKgKey);
       await _settings.remove(_goalStartKgKey);
     } else {
-      await _settings.setString(_goalWeightKgKey, kg.toString());
+      await _settings.setString(goalWeightKgKey, kg.toString());
       if (startKg != null && startKg.isFinite && startKg > 0) {
         await _settings.setString(_goalStartKgKey, startKg.toString());
       } else {

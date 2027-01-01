@@ -1,10 +1,13 @@
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/controllers/draws.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_state.dart';
@@ -333,7 +336,7 @@ void main() {
   test('notes come to a diary that is already full', () async {
     final db = await emptyDatabase();
     await applyNikkiSteps(db,
-        only: nikkiSteps.keys.toSet().difference({'notes'}));
+        only: nikkiSteps.keys.takeWhile((step) => step != 'notes'));
     final tables = [
       'nikki_schedule_states',
       'nikki_vials',
@@ -347,7 +350,7 @@ void main() {
     }
     final before = {for (final table in tables) table: await db.query(table)};
 
-    await applyNikkiSteps(db);
+    await applyNikkiSteps(db, only: ['notes']);
 
     for (final table in tables) {
       expect(before[table], isNotEmpty);
@@ -355,6 +358,58 @@ void main() {
         for (final row in before[table]!) {...row, 'note': null},
       ]);
     }
+  });
+
+  test('a schedule gets the kind of injection of its last dose', () async {
+    final db = await emptyDatabase();
+    await applyNikkiSteps(db,
+        only: nikkiSteps.keys.takeWhile((step) => step != 'injection types'));
+    const injection = AdministrationRoute.injection;
+    for (final (id, route) in const [
+      (1, injection),
+      (2, injection),
+      (3, injection),
+      (4, AdministrationRoute.oral),
+      (5, injection),
+    ]) {
+      await db.insert('medication_schedules',
+          aMedicationSchedule(id: id, administrationRoute: route).toMap());
+    }
+    await db.insert('nikki_schedule_states', {'id': 2, 'draw': '10 units'});
+    await db.insert('nikki_schedule_states', {'id': 3, 'draw': '20 units'});
+    for (final (id, schedule, day, type) in const [
+      (1, 1, 5, InjectionType.intramuscular),
+      (2, 1, 9, InjectionType.subcutaneous),
+      (3, 1, 11, null),
+      (4, 2, 3, InjectionType.intravenous),
+      (5, 3, 3, null),
+      (6, 4, 3, InjectionType.subcutaneous),
+      (7, null, 20, InjectionType.intramuscular),
+    ]) {
+      await db.insert(
+        'medication_intakes',
+        aMedicationIntake(
+          id: id,
+          takenDateTime: DateTime.utc(2026, 1, day),
+          administrationRoute: injection,
+          injectionType: type,
+        ).copyWith(scheduleId: schedule).toMap(),
+      );
+    }
+
+    await applyNikkiSteps(db);
+
+    expect(
+      [
+        for (final row in await db.query('nikki_schedule_states'))
+          (row['id'], row['draw'], row['injectionType']),
+      ],
+      [
+        (1, null, 'subcutaneous'),
+        (2, '10 units', 'intravenous'),
+        (3, '20 units', null),
+      ],
+    );
   });
 
   test('a deleted schedule takes its meal timing with it', () async {
@@ -489,7 +544,8 @@ void main() {
           if (line.trim().isNotEmpty) await db.execute(line);
         }
       }
-      final diary = await db.dump();
+      final diary = await db.dump()
+        ..remove('nikki_schedule_states');
 
       await applyNikkiSteps(db);
       await db.execute('PRAGMA foreign_keys = ON');
@@ -558,9 +614,27 @@ void main() {
         'pens',
         'photos',
         'notes',
+        'injection types',
+        'colors',
+        'adjustment notes',
+        'half-lives of esters',
       }
     ),
-    ('0.5.0', {'batches', 'files', 'lab results', 'pens', 'photos', 'notes'}),
+    (
+      '0.5.0',
+      {
+        'batches',
+        'files',
+        'lab results',
+        'pens',
+        'photos',
+        'notes',
+        'injection types',
+        'colors',
+        'adjustment notes',
+        'half-lives of esters',
+      }
+    ),
   ]) {
     test('a diary of $release can be shared by two people', () async {
       final db = await emptyDatabase();
@@ -650,6 +724,77 @@ void main() {
     });
   }
 
+  test('a diary of 0.7.0 keeps every value', () async {
+    final db = await emptyDatabase();
+    final added = {
+      'injection types',
+      'colors',
+      'adjustment notes',
+      'half-lives of esters',
+    };
+    await applyNikkiSteps(db, only: nikkiSteps.keys.toSet().difference(added));
+    final tables = await diaryTables(db);
+    for (final column in [false, true]) {
+      for (final table in tables) {
+        for (final name in [
+          if (!column)
+            table
+          else
+            for (final it in await db.rawQuery('PRAGMA table_info($table)'))
+              '$table.${it['name']}',
+        ]) {
+          final file = File('scripts/update_test/$name.sql');
+          if (!file.existsSync()) continue;
+          for (final line in file.readAsLinesSync()) {
+            if (line.trim().isNotEmpty) await db.execute(line);
+          }
+        }
+      }
+    }
+    final before = await db.dump();
+    await applyNikkiSteps(db);
+    await applyNikkiSteps(db);
+    final after = await db.dump();
+
+    var compared = 0;
+    for (final MapEntry(key: table, value: rows) in before.entries) {
+      if (table == 'nikki_schema') continue;
+      final kept = {for (final row in after[table]!) row['id']: row};
+      for (final row in rows) {
+        expect(
+          {for (final column in row.keys) column: kept[row['id']]?[column]},
+          row,
+          reason: table,
+        );
+        compared++;
+      }
+    }
+    expect(compared, greaterThan(100));
+    for (final row in after['medication_schedules']!) {
+      final types = [
+        for (final dose in after['medication_intakes']!)
+          if (dose['scheduleId'] == row['id'] &&
+              dose['administrationRoute'] == 'injection' &&
+              dose['injectionType'] != null &&
+              dose['takenDateTime'] != null)
+            dose,
+      ].sortedBy((it) => it['takenDateTime'] as String);
+      final state = after['nikki_schedule_states']!
+          .firstWhereOrNull((it) => it['id'] == row['id']);
+      expect(
+        state?['injectionType'],
+        types.isEmpty || row['administrationRoute'] != 'injection'
+            ? null
+            : types.last['injectionType'],
+      );
+    }
+    expect(
+      [for (final it in after['nikki_schedule_states']!) it['injectionType']],
+      contains(isNotNull),
+    );
+    expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+  });
+
   test('update_test SQL files seed every column and parse cleanly', () async {
     final db = await emptyDatabase();
     await applyNikkiSteps(db);
@@ -683,6 +828,10 @@ void main() {
       'scripts/update_test/nikki_schedule_states.note.sql',
       'scripts/update_test/nikki_vials.note.sql',
       'scripts/update_test/nikki_mixing_liquids.note.sql',
+      'scripts/update_test/nikki_schedule_states.injectionType.sql',
+      'scripts/update_test/nikki_schedule_states.color.sql',
+      'scripts/update_test/nikki_supply_adjustments.note.sql',
+      'scripts/update_test/nikki_compounds.halfLivesOfEsters.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);
@@ -708,6 +857,7 @@ void main() {
       'nikki_symptoms',
       'nikki_lab_results',
       'nikki_photos',
+      'nikki_supply_adjustments',
     ]) {
       final info = await db.rawQuery("PRAGMA table_info('$table')");
       final rows = await db.query(table);
@@ -726,6 +876,7 @@ void main() {
     await store.load();
     expect(store.byKey('daily a-z')?.parts, hasLength(2));
     expect(store.byKey('vitamin d3')?.displayUnit, DoseUnit.iu);
+    expect(store.byKey('repair mix')?.knowsShares, isTrue);
 
     final states = ScheduleStateProvider(db: db);
     await states.fetchStates();

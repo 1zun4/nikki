@@ -6,6 +6,7 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/views/home/settings/compounds/blend_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/compound_form_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/multi_nutrient_tablet_page.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -21,13 +22,14 @@ const _pickerCategoryOrder = [
 ];
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class CompoundPickerPage extends StatefulWidget {
-  final bool excludeTablets;
+  final bool singleOnly;
   final Set<String> excludeKeys;
 
   const CompoundPickerPage({
     super.key,
-    this.excludeTablets = false,
+    this.singleOnly = false,
     this.excludeKeys = const {},
   });
 
@@ -71,17 +73,29 @@ class _CompoundPickerPageState extends State<CompoundPickerPage> {
     }
   }
 
+  Future<void> _createBlend(String query) async {
+    final created = await Navigator.of(context).push<Compound>(
+      MaterialPageRoute<Compound>(
+        fullscreenDialog: true,
+        builder: (_) => BlendPage(initialName: query),
+      ),
+    );
+    if (created != null && mounted) {
+      Navigator.of(context).pop(created.toMolecule());
+    }
+  }
+
   bool _matches(Compound compound, String query) {
     if (widget.excludeKeys.contains(compound.key)) return false;
-    if (widget.excludeTablets &&
-        (compound.isTablet || compound.key == 'multivitamin')) {
+    if (widget.singleOnly &&
+        (compound.parts.isNotEmpty || compound.key == 'multivitamin')) {
       return false;
     }
     return compound.matchOf(query) != null;
   }
 
   void _onPick(Compound compound) {
-    if (!widget.excludeTablets && compound.key == 'multivitamin') {
+    if (!widget.singleOnly && compound.key == 'multivitamin') {
       _createMultiNutrientTablet();
       return;
     }
@@ -104,7 +118,8 @@ class _CompoundPickerPageState extends State<CompoundPickerPage> {
       const SliverToBoxAdapter(child: SizedBox(height: 8)),
     ];
 
-    if (query.isNotEmpty && !exactMatch) {
+    final isNew = query.isNotEmpty && !exactMatch;
+    if (isNew || !widget.singleOnly && query.isEmpty) {
       slivers.add(
         SliverPadding(
           padding: pagePadding,
@@ -112,12 +127,21 @@ class _CompoundPickerPageState extends State<CompoundPickerPage> {
             child: M3ESegmentedColumn(
               padding: EdgeInsets.zero,
               children: [
-                TappableListTile(
-                  key: const ValueKey('pickerAddByName'),
-                  leading: const Icon(Symbols.add_rounded),
-                  title: t.addByName(name: query),
-                  onTap: () => _createCompound(initialName: query),
-                ),
+                if (isNew)
+                  TappableListTile(
+                    key: const ValueKey('pickerAddByName'),
+                    leading: const Icon(Symbols.add_rounded),
+                    title: t.addByName(name: query),
+                    onTap: () => _createCompound(initialName: query),
+                  ),
+                if (!widget.singleOnly)
+                  TappableListTile(
+                    key: const ValueKey('pickerAddBlend'),
+                    leading: const Icon(Symbols.group_work_rounded),
+                    title: t.newBlend,
+                    subtitle: t.blendHint,
+                    onTap: () => _createBlend(query),
+                  ),
               ],
             ),
           ),

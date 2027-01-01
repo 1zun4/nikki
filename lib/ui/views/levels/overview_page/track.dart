@@ -2,6 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/track_line.dart';
 import 'package:mona/i18n/helpers/dose_history_l10n.dart';
@@ -80,6 +81,7 @@ sealed class Track {
   final List<Date> days;
   final String? Function(Date day) valueOn;
   final WidgetBuilder? page;
+  final List<ScheduleColor> colors;
 
   const Track({
     required this.key,
@@ -89,6 +91,7 @@ sealed class Track {
     required this.days,
     required this.valueOn,
     this.page,
+    this.colors = const [],
   });
 
   String get title => unit.isEmpty ? name : '$name, $unit';
@@ -171,6 +174,7 @@ class MarkTrack extends Track {
     super.unit,
     required super.valueOn,
     super.page,
+    super.colors,
     required this.marks,
     this.running = const [],
     this.compound,

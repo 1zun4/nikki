@@ -276,6 +276,10 @@ void main() {
     expect(find.text('Average of 27 logged days'), findsOneWidget);
     expect(find.text('Goal 1,900 kcal'), findsOneWidget);
     expect(find.text('27 of 27 days'), findsOneWidget);
+    expect(find.text('Longest run up to the goal'), findsOneWidget);
+    expect(find.text('Run up to now'), findsOneWidget);
+    expect(
+        find.textContaining(RegExp(r'^\d+ entered days$')), findsNWidgets(2));
     expect(find.text('44 %'), findsWidgets);
     expect(find.text('Pasta'), findsOneWidget);
     expect(find.textContaining('kcal a day'), findsOneWidget);
@@ -382,6 +386,8 @@ void main() {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60);
     await show(tester, const EnergyPage());
+    expect(find.textContaining('Counted from weigh-ins on 28 days.'),
+        findsOneWidget);
     for (final (id, count) in [
       ('expenditure', 2),
       ('intake', 0),
@@ -427,7 +433,8 @@ void main() {
     expect(find.textContaining('not measured'), findsOneWidget);
     expect(find.textContaining('how much you should eat'), findsOneWidget);
     expect(find.textContaining('Food that is not logged'), findsOneWidget);
-    expect(find.textContaining('With few weigh-ins'), findsOneWidget);
+    expect(find.textContaining('Counted from weigh-ins on 28 days'),
+        findsOneWidget);
   });
 
   testWidgets('too short a span of weigh-ins is told', (tester) async {

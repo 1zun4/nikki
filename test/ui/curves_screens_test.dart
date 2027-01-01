@@ -19,6 +19,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
@@ -60,7 +61,8 @@ CurveKey _keyOf(Molecule molecule) => (
       compound: molecule.normalizedName,
       unit: 'mg',
       route: AdministrationRoute.injection,
-      isIntravenous: false,
+      injectionType: null,
+      ester: null,
     );
 
 /// @agent claude-opus-5-6
@@ -88,7 +90,12 @@ void main() {
               .then(ByteData.sublistView)))
         .load();
     topics = [
-      for (final name in ['tirzepatide', 'semaglutide', 'somatropin'])
+      for (final name in [
+        'tirzepatide',
+        'semaglutide',
+        'somatropin',
+        'testosterone',
+      ])
         FactTopicMapper.fromJson(
             File('assets/facts/$name.json').readAsStringSync()),
     ];
@@ -410,6 +417,97 @@ void main() {
     });
   });
 
+  testWidgets('each ester of testosterone has a curve and a source of its own',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() => intakes.addAll([
+            for (final (id, ester) in [
+              (1, Ester.cypionate),
+              (2, Ester.undecylate),
+              (3, Ester.enanthate),
+            ])
+              MedicationIntake(
+                id: id,
+                takenDateTime: DateTime(2026, 6, 4, 12).toUtc(),
+                takenTimeZone: 'Europe/Paris',
+                takenDose: mg('100'),
+                molecule: KnownMolecules.testosterone,
+                administrationRoute: AdministrationRoute.injection,
+                dosingBasis: DosingBasis.mass,
+                ester: ester,
+                injectionType: InjectionType.intramuscular,
+              ),
+          ]));
+      await tester.pumpWidget(wrap(const LevelsPage()));
+      await flush(tester);
+      expect(find.text('Testosterone undecanoate'), findsOneWidget);
+      expect(find.textContaining('Testosterone enanthate'), findsNothing);
+      expect(key('missingHalfLives'), findsOneWidget);
+
+      await tester.tap(find.text('Testosterone cypionate'));
+      await flush(tester);
+      expect(find.text('50% of the last dose (100\u00A0mg)'), findsOneWidget);
+      await tapKey(tester, 'curveSource');
+      expect(
+          find.textContaining('a half-life of about 8 days'), findsOneWidget);
+      expect(find.textContaining('33.9 days'), findsNothing);
+    });
+  });
+
+  testWidgets('a half-life is typed for one ester, and a dose says its kind',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() => intakes.addAll([
+            for (final (id, ester, type) in [
+              (1, Ester.cypionate, InjectionType.intramuscular),
+              (2, Ester.cypionate, null),
+              (3, Ester.enanthate, InjectionType.intramuscular),
+            ])
+              MedicationIntake(
+                id: id,
+                takenDateTime: DateTime(2026, 6, 4, 12).toUtc(),
+                takenTimeZone: 'Europe/Paris',
+                takenDose: mg('100'),
+                molecule: KnownMolecules.testosterone,
+                administrationRoute: AdministrationRoute.injection,
+                dosingBasis: DosingBasis.mass,
+                ester: ester,
+                injectionType: type,
+              ),
+          ]));
+      await tester.pumpWidget(wrap(const LevelsPage()));
+      await flush(tester);
+      await tapKey(tester, 'missingHalfLives');
+      expect(
+        find.descendant(
+          of: key('missing_testosterone_cypionate'),
+          matching: find.textContaining("don't say how they were injected"),
+        ),
+        findsOneWidget,
+      );
+
+      await tapKey(tester, 'missing_testosterone_enanthate');
+      expect(find.textContaining('counts only for Testosterone enanthate'),
+          findsOneWidget);
+      await tester.enterText(key('halfLife'), '4.5');
+      await tester.pump();
+      await tapKey(tester, 'saveHalfLife');
+      expect(key('missing_testosterone_enanthate'), findsNothing);
+      expect(key('missing_testosterone_cypionate'), findsOneWidget);
+      await tester.pageBack();
+      await flush(tester);
+      expect(find.text('Testosterone enanthate'), findsOneWidget);
+
+      await tester.tap(find.text('Testosterone cypionate (Intramuscular)'));
+      await flush(tester);
+      await tapKey(tester, 'curveSource');
+      expect(
+          find.textContaining('a half-life of about 8 days'), findsOneWidget);
+    });
+  });
+
   testWidgets('swallowed semaglutide says how little is absorbed',
       (tester) async {
     sized(tester);
@@ -421,11 +519,11 @@ void main() {
         compound: 'semaglutide',
         unit: 'mg',
         route: AdministrationRoute.oral,
-        isIntravenous: false,
+        injectionType: null,
+        ester: null,
       ))));
       await flush(tester);
-      expect(find.textContaining('also what never gets into the blood'),
-          findsOneWidget);
+      expect(find.textContaining('a dose counts in full'), findsOneWidget);
       expect(find.textContaining('Patches are not counted'), findsOneWidget);
 
       await tapKey(tester, 'curveSource');
@@ -511,7 +609,8 @@ void main() {
           compound: 'somatropin',
           unit: 'IU',
           route: AdministrationRoute.injection,
-          isIntravenous: false,
+          injectionType: null,
+          ester: null,
         )),
       ]) {
         await tester.pumpWidget(const SizedBox());
@@ -589,8 +688,13 @@ void main() {
       expect(find.text('35\u00A0days'), findsOneWidget);
       expect(find.text('2 × one dose'), findsOneWidget);
       expect(find.text('1 × one dose'), findsOneWidget);
+      expect(find.text('2 to 1'), findsOneWidget);
       expect(find.textContaining('After 5 half-lives 97%'), findsOneWidget);
       expect(find.byType(AmountChart), findsOneWidget);
+
+      await tester.enterText(key('calculatorInterval'), '100');
+      await tester.pumpAndSettle();
+      expect(find.text('over 1,000 to 1'), findsOneWidget);
 
       await tester.enterText(key('calculatorInterval'), '0');
       await tester.pumpAndSettle();

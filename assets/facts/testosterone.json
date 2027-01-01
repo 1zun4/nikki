@@ -30,11 +30,61 @@
       ]
     },
     {
+      "id": "testosterone_cypionate_half_life",
+      "compounds": [
+        "testosterone"
+      ],
+      "aspect": "halfLife",
+      "halfLife": {
+        "from": 8,
+        "unit": "days"
+      },
+      "routes": [
+        "intramuscular"
+      ],
+      "ester": "cypionate",
+      "label": {
+        "en": "Half-life of testosterone cypionate",
+        "de": "Halbwertszeit von Testosteroncypionat"
+      },
+      "text": {
+        "en": "Injected into a muscle, testosterone cypionate has a half-life of about 8 days, say the US labels of Depo-Testosterone and Azmiro.",
+        "de": "In einen Muskel gespritzt hat Testosteroncypionat eine Halbwertszeit von etwa 8 Tagen. Das steht in den US-Fachinformationen von Depo-Testosterone und Azmiro."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Depo-Testosterone (USA)",
+          "setId": "2f72be32-ede6-44d9-88a0-0653b53a3e47",
+          "quote": "The half-life of testosterone cypionate when injected intramuscularly is approximately eight days.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Azmiro (USA)",
+          "setId": "235b5625-570d-3fba-e063-6394a90aa2d1",
+          "quote": "The half-life of AZMIRO when injected intramuscularly is approximately eight days.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "testosterone_undecanoate_half_life",
       "compounds": [
         "testosterone"
       ],
       "aspect": "halfLife",
+      "halfLife": {
+        "from": 20.9,
+        "to": 33.9,
+        "unit": "days"
+      },
+      "routes": [
+        "intramuscular"
+      ],
+      "ester": "undecylate",
       "label": {
         "en": "Half-life of testosterone undecanoate",
         "de": "Halbwertszeit von Testosteronundecanoat"
@@ -52,7 +102,7 @@
           },
           "pmid": "10229906",
           "doi": "10.1530/eje.0.1400414",
-          "quote": "1000 mg TU in tea seed oil (125 mg/ml) were injected in equal parts into the gluteal muscles of seven hypogonadal men. In study II, 1000 mg TU in castor oil (250 mg/ml) were injected into one gluteal muscle of 14 patients. […] The castor oil preparation had a longer half-life than TU in tea seed oil (33.9+/-4.9 vs 20.9+/-6.0 days (mean pm S.E.M.)).",
+          "quote": "In the search for long-acting testosterone preparations suited for substitution therapy of hypogonadal men, testosterone undecanoate (TU) dissolved in either tea seed oil or castor oil was investigated. […] 1000 mg TU in tea seed oil (125 mg/ml) were injected in equal parts into the gluteal muscles of seven hypogonadal men. In study II, 1000 mg TU in castor oil (250 mg/ml) were injected into one gluteal muscle of 14 patients. […] The castor oil preparation had a longer half-life than TU in tea seed oil (33.9+/-4.9 vs 20.9+/-6.0 days (mean pm S.E.M.)).",
           "checkedBy": "pubMed",
           "checkedOn": "2026-12-31"
         }

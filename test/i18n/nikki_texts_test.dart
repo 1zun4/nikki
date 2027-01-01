@@ -65,4 +65,74 @@ void main() {
       }
     }
   });
+
+  test('every text of Nikki and Mona is German in the German app', () {
+    final en = nikkiTexts(File('lib/i18n/en.i18next.json'));
+    final de = nikkiTexts(File('lib/i18n/de.i18next.json'));
+    final names = RegExp(r'^(unit|bodyUnit|compound|labMarker)[A-Z]');
+
+    expect(en.keys.where((key) => !de.containsKey(key)), isEmpty);
+    expect(
+      {
+        for (final MapEntry(:key, :value) in en.entries)
+          if (!names.hasMatch(key) && de[key] == value) key,
+      },
+      {
+        'administrationRouteUnitMl_one',
+        'administrationRouteUnitMl_other',
+        'appTitle',
+        'blockNumber',
+        'bodyArm',
+        'bodyBmi',
+        'bodyBmi25',
+        'bodyBmi25Legend',
+        'bodyGoalStart',
+        'bodyGoalTrend',
+        'bodyNavyRange',
+        'bodyTrendMode',
+        'chartBloodTestLevelTooltip',
+        'chartLevelTooltip',
+        'code',
+        'colorOrange',
+        'colorPink',
+        'deadSpaceStandard',
+        'decapeptyl',
+        'deliveryFormGram',
+        'drawPair',
+        'ester',
+        'estradiol',
+        'firstVial',
+        'gel',
+        'importPerson',
+        'importUnusedCount',
+        'intranasal',
+        'labSearch',
+        'microliters',
+        'milliliters',
+        'minoxidil',
+        'month',
+        'name',
+        'nav_home',
+        'needleTypeStandard',
+        'ok',
+        'oral',
+        'pen',
+        'photoOf',
+        'pose',
+        'reasonImport',
+        'scheduleFrequencyTitration',
+        'secondVial',
+        'sixMonths',
+        'snacks',
+        'sublingual',
+        'syringeTypeStandard',
+        'tamoxifen',
+        'themeContrastStandard',
+        'threeMonths',
+        'twoWeeks',
+        'vial',
+        'week',
+      },
+    );
+  });
 }

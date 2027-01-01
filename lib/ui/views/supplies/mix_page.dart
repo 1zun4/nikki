@@ -19,6 +19,9 @@ import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/stage_tiles.dart';
+import 'package:mona/ui/views/supplies/stock_notice_lines.dart';
+import 'package:mona/ui/views/supplies/stocked_page.dart';
+import 'package:mona/ui/views/supplies/used_by_card.dart';
 import 'package:mona/ui/views/supplies/vial_contents_card.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/widgets/about_compound_tile.dart';
@@ -220,6 +223,8 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
               title: due,
             ),
           ]),
+        StockNoticeCard(part),
+        UsedByCard(part),
         if (powder.note case final note?)
           TitledCard(children: [
             TappableListTile(
@@ -231,13 +236,16 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
         if (powder.batchId case final batchId?)
           TitledCard(children: [BatchTile(id: batchId)]),
         TitledCard(
-          children: stageTiles(
-            part,
-            (change) => save((store) async {
-              await change(store);
-              return null;
-            }, closes: false),
-          ),
+          children: [
+            AnotherTile(part),
+            ...stageTiles(
+              part,
+              (change) => save((store) async {
+                await change(store);
+                return null;
+              }, closes: false),
+            ),
+          ],
         ),
         KeptForTile(part),
         FilesCard(holder: part.holder, id: part.id),

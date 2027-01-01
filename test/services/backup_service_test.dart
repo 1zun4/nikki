@@ -336,6 +336,9 @@ void main() {
       'pens',
       'photos',
       'notes',
+      'injection types',
+      'colors',
+      'adjustment notes',
     }.contains);
     (content['data'] as Map).removeWhere((table, _) => const {
           'nikki_vials',
@@ -348,7 +351,10 @@ void main() {
           'nikki_photos',
         }.contains(table));
     for (final row in content['data']['nikki_schedule_states'] as List) {
-      (row as Map).remove('note');
+      (row as Map)
+        ..remove('note')
+        ..remove('injectionType')
+        ..remove('color');
     }
 
     await restore(content);
@@ -372,7 +378,9 @@ void main() {
     final content = await backup();
     final old = monaBackup(oldestImportableVersion);
     (content['metadata'] as Map)['database_version'] = oldestImportableVersion;
-    (content['metadata']['nikki_schema'] as List).remove('supply adjustments');
+    (content['metadata']['nikki_schema'] as List)
+      ..remove('supply adjustments')
+      ..remove('adjustment notes');
     (content['data'] as Map).addAll(old['data'] as Map);
     (content['data'] as Map).remove('nikki_supply_adjustments');
 
@@ -471,7 +479,10 @@ void main() {
         'lab results',
         'pens',
         'photos',
-        'notes'
+        'notes',
+        'injection types',
+        'colors',
+        'adjustment notes',
       }.contains);
       final data = old['data'] as Map
         ..remove('nikki_files')
@@ -479,7 +490,7 @@ void main() {
         ..remove('nikki_photos')
         ..remove('nikki_batches');
       for (final (table, columns) in [
-        ('nikki_schedule_states', ['note']),
+        ('nikki_schedule_states', ['note', 'injectionType', 'color']),
         ('nikki_vials', ['batchId', 'discardOn', 'note']),
         ('nikki_mixing_liquids', ['batchId', 'expiresOn', 'stage', 'note']),
       ]) {

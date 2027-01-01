@@ -301,6 +301,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       FactAspectMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
       HalfLifeMapper.ensureInitialized();
+      EsterMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
       StatementMapper.ensureInitialized();
     }
@@ -358,6 +359,8 @@ class FactMapper extends ClassMapperBase<Fact> {
     opt: true,
     def: const [],
   );
+  static Ester? _$ester(Fact v) => v.ester;
+  static const Field<Fact, Ester> _f$ester = Field('ester', _$ester, opt: true);
   static LocalizedText _$text(Fact v) => v.text;
   static const Field<Fact, LocalizedText> _f$text = Field('text', _$text);
   static List<FactSource> _$sources(Fact v) => v.sources;
@@ -383,6 +386,7 @@ class FactMapper extends ClassMapperBase<Fact> {
     #label: _f$label,
     #halfLife: _f$halfLife,
     #routes: _f$routes,
+    #ester: _f$ester,
     #text: _f$text,
     #sources: _f$sources,
     #disagreeing: _f$disagreeing,
@@ -398,6 +402,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       label: data.dec(_f$label),
       halfLife: data.dec(_f$halfLife),
       routes: data.dec(_f$routes),
+      ester: data.dec(_f$ester),
       text: data.dec(_f$text),
       sources: data.dec(_f$sources),
       disagreeing: data.dec(_f$disagreeing),

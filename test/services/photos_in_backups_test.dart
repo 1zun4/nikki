@@ -242,10 +242,29 @@ void main() {
           'pens',
           'photos',
           'notes',
+          'injection types',
+          'colors',
+          'adjustment notes',
         ]
       ),
-      ('0.5.0', ['batches', 'files', 'lab results', 'pens', 'photos', 'notes']),
-      ('before the photos', ['photos', 'notes']),
+      (
+        '0.5.0',
+        [
+          'batches',
+          'files',
+          'lab results',
+          'pens',
+          'photos',
+          'notes',
+          'injection types',
+          'colors',
+          'adjustment notes',
+        ]
+      ),
+      (
+        'before the photos',
+        ['photos', 'notes', 'injection types', 'colors', 'adjustment notes']
+      ),
     ]) {
       test('one of $version comes back beside the photos', () async {
         await VialStore(db).saveBottle(MixingLiquid(id: 8, volume: mg('30')));

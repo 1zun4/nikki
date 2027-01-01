@@ -86,10 +86,22 @@ class _ImportPageState extends State<ImportPage> {
 
   Future<({Source source, Incoming incoming, Merge merge})> _compare() async {
     for (final source in sources) {
-      final incoming = await source.read(widget.file,
+      final read = await source.read(widget.file,
           dayStart: _dayStart.hour * 60 + _dayStart.minute,
           answers: {..._preferences.importAnswers(source.id), ..._answers});
-      if (incoming == null) continue;
+      if (read == null) continue;
+      final incoming = _preferences.person == yourself
+          ? read
+          : read.without(
+              (it) =>
+                  it.table == 'nikki_settings' &&
+                  it.owner == null &&
+                  const {
+                    PreferencesService.heightCmKey,
+                    PreferencesService.goalWeightKgKey,
+                  }.contains(it.values['key']),
+              notice: t.importHeightOnlyYours,
+            );
       if (_preferences.person != yourself &&
           incoming.rows.any((it) => _bodyTables.contains(it.table))) {
         throw FormatException(t.importBodyOnlyYours);

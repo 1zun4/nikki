@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/half_life.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
@@ -13,8 +14,9 @@ import 'package:provider/provider.dart';
 /// @agent claude-opus-5-6
 class HalfLifePage extends StatefulWidget {
   final Molecule molecule;
+  final Ester? ester;
 
-  const HalfLifePage({super.key, required this.molecule});
+  const HalfLifePage({super.key, required this.molecule, this.ester});
 
   @override
   State<HalfLifePage> createState() => _HalfLifePageState();
@@ -28,10 +30,12 @@ class _HalfLifePageState extends State<HalfLifePage> {
   @override
   void initState() {
     super.initState();
-    _typed = context
-        .read<PreferencesService>()
-        .compoundFor(widget.molecule)
-        ?.halfLifeHours;
+    final compound =
+        context.read<PreferencesService>().compoundFor(widget.molecule);
+    _typed = switch (widget.ester) {
+      final ester? => compound?.halfLivesOfEsters[ester],
+      null => compound?.halfLifeHours,
+    };
     _controller = HoursController(
       text: _typed?.localizedInput ?? '',
       unit: _typed == null ? TimeUnit.days : TimeUnit.hours,
@@ -45,15 +49,19 @@ class _HalfLifePageState extends State<HalfLifePage> {
   }
 
   Future<void> _save({bool delete = false}) async {
-    await context
-        .read<PreferencesService>()
-        .setHalfLife(widget.molecule, delete ? null : _controller.hours);
+    await context.read<PreferencesService>().setHalfLife(
+          widget.molecule,
+          delete ? null : _controller.hours,
+          ester: widget.ester,
+        );
     if (mounted) Navigator.of(context).pop();
   }
 
+  String get _name => widget.molecule.localizedNameWithEster(widget.ester);
+
   @override
   Widget build(BuildContext context) => ModelForm(
-        title: widget.molecule.localizedName,
+        title: _name,
         submitButtonLabel: t.save,
         submitButtonKey: const ValueKey('saveHalfLife'),
         deleteButtonKey: const ValueKey('deleteHalfLife'),
@@ -67,7 +75,17 @@ class _HalfLifePageState extends State<HalfLifePage> {
             name: 'halfLife',
             onChanged: () => setState(() {}),
           ),
-          Text('${t.halfLifeHint} ${t.halfLifeForEverybody}'),
+          Text([
+            t.halfLifeHint,
+            if (widget.ester != null)
+              t.halfLifeForEster(compound: _name)
+            else if (context
+                .read<PreferencesService>()
+                .compoundOf(widget.molecule)
+                .hasEsters)
+              t.halfLifeForEsters,
+            t.halfLifeForEverybody,
+          ].join(' ')),
         ],
       );
 }

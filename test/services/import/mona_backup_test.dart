@@ -184,6 +184,33 @@ void main() {
     expect(row.values['consumableSupplyItemIds'], isEmpty);
   });
 
+  test('a schedule takes the kind of injection of its last dose', () async {
+    final backup = monaBackup(27);
+    rowOf(backup, 'medication_intakes', firstDose)['injectionType'] =
+        'intramuscular';
+    rowOf(backup, 'medication_intakes', lateDose)
+      ..['scheduleId'] = injections
+      ..['injectionType'] = 'subcutaneous';
+
+    Future<List<IncomingRow>> states() async => [
+          for (final row in (await read(asFile(backup)))!.rows)
+            if (row.table == 'nikki_schedule_states') row,
+        ];
+    final state = (await states()).single;
+    expect(
+        state.describes, const RowLink('medication_schedules', '$injections'));
+    expect(state.values, {'injectionType': 'subcutaneous'});
+
+    rowOf(backup, 'medication_intakes', lateDose)['injectionType'] = null;
+    rowOf(backup, 'medication_intakes', firstDose)['scheduleId'] = injections;
+    expect((await states()).single.values, {'injectionType': 'intramuscular'});
+
+    for (final row in rowsOf(backup, 'medication_intakes')) {
+      row['injectionType'] = null;
+    }
+    expect(await states(), isEmpty);
+  });
+
   test('lists a row after the rows it links to', () async {
     final seen = <RowLink>{};
     for (final row in (await read(asFile(monaBackup(27))))!.rows) {
@@ -194,6 +221,6 @@ void main() {
       }
       seen.add(row.link);
     }
-    expect(seen, hasLength(8));
+    expect(seen, hasLength(9));
   });
 }

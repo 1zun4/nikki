@@ -5,7 +5,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i17;
 import 'dart:io' as _i15;
-import 'dart:ui' as _i6;
+import 'dart:ui' as _i5;
 
 import 'package:decimal/decimal.dart' as _i28;
 import 'package:mockito/mockito.dart' as _i1;
@@ -21,15 +21,15 @@ import 'package:mona/data/model/molecule.dart' as _i19;
 import 'package:mona/data/model/stocked.dart' as _i13;
 import 'package:mona/data/model/stored_file.dart' as _i14;
 import 'package:mona/data/model/supply_batch.dart' as _i12;
-import 'package:mona/data/model/supply_item.dart' as _i4;
+import 'package:mona/data/model/supply_item.dart' as _i7;
 import 'package:mona/data/model/vial.dart' as _i10;
 import 'package:mona/data/model/vial_contents.dart' as _i3;
 import 'package:mona/data/model/vial_history.dart' as _i16;
 import 'package:mona/data/providers/medication_intake_provider.dart' as _i22;
 import 'package:mona/data/providers/medication_schedule_provider.dart' as _i25;
-import 'package:mona/data/providers/supply_item_provider.dart' as _i7;
+import 'package:mona/data/providers/supply_item_provider.dart' as _i6;
 import 'package:mona/i18n/locale_provider.dart' as _i29;
-import 'package:mona/services/preferences_service.dart' as _i5;
+import 'package:mona/services/preferences_service.dart' as _i4;
 import 'package:mona/services/repository.dart' as _i2;
 import 'package:mona/services/vial_store.dart' as _i18;
 import 'package:rational/rational.dart' as _i11;
@@ -69,8 +69,9 @@ class _FakeVialContents_1 extends _i1.SmartFake implements _i3.VialContents {
         );
 }
 
-class _FakeSupplyItem_2 extends _i1.SmartFake implements _i4.SupplyItem {
-  _FakeSupplyItem_2(
+class _FakePreferencesService_2 extends _i1.SmartFake
+    implements _i4.PreferencesService {
+  _FakePreferencesService_2(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -79,19 +80,8 @@ class _FakeSupplyItem_2 extends _i1.SmartFake implements _i4.SupplyItem {
         );
 }
 
-class _FakePreferencesService_3 extends _i1.SmartFake
-    implements _i5.PreferencesService {
-  _FakePreferencesService_3(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
-}
-
-class _FakeLocale_4 extends _i1.SmartFake implements _i6.Locale {
-  _FakeLocale_4(
+class _FakeLocale_3 extends _i1.SmartFake implements _i5.Locale {
+  _FakeLocale_3(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -104,19 +94,19 @@ class _FakeLocale_4 extends _i1.SmartFake implements _i6.Locale {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockSupplyItemProvider extends _i1.Mock
-    implements _i7.SupplyItemProvider {
+    implements _i6.SupplyItemProvider {
   MockSupplyItemProvider() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.Repository<_i4.SupplyItem> get repository => (super.noSuchMethod(
+  _i2.Repository<_i7.SupplyItem> get repository => (super.noSuchMethod(
         Invocation.getter(#repository),
-        returnValue: _FakeRepository_0<_i4.SupplyItem>(
+        returnValue: _FakeRepository_0<_i7.SupplyItem>(
           this,
           Invocation.getter(#repository),
         ),
-      ) as _i2.Repository<_i4.SupplyItem>);
+      ) as _i2.Repository<_i7.SupplyItem>);
 
   @override
   bool get isLoading => (super.noSuchMethod(
@@ -125,10 +115,10 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as bool);
 
   @override
-  List<_i4.SupplyItem> get items => (super.noSuchMethod(
+  List<_i7.SupplyItem> get items => (super.noSuchMethod(
         Invocation.getter(#items),
-        returnValue: <_i4.SupplyItem>[],
-      ) as List<_i4.SupplyItem>);
+        returnValue: <_i7.SupplyItem>[],
+      ) as List<_i7.SupplyItem>);
 
   @override
   List<_i8.MedicationSupplyItem> get medicationItems => (super.noSuchMethod(
@@ -150,22 +140,22 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i8.MedicationSupplyItem>);
 
   @override
-  List<_i4.SupplyItem> get allItemsOrderedByName => (super.noSuchMethod(
+  List<_i7.SupplyItem> get allItemsOrderedByName => (super.noSuchMethod(
         Invocation.getter(#allItemsOrderedByName),
-        returnValue: <_i4.SupplyItem>[],
-      ) as List<_i4.SupplyItem>);
+        returnValue: <_i7.SupplyItem>[],
+      ) as List<_i7.SupplyItem>);
 
   @override
-  List<_i4.SupplyItem> get medicationItemsOrderedByName => (super.noSuchMethod(
+  List<_i7.SupplyItem> get medicationItemsOrderedByName => (super.noSuchMethod(
         Invocation.getter(#medicationItemsOrderedByName),
-        returnValue: <_i4.SupplyItem>[],
-      ) as List<_i4.SupplyItem>);
+        returnValue: <_i7.SupplyItem>[],
+      ) as List<_i7.SupplyItem>);
 
   @override
-  List<_i4.SupplyItem> get consumableItemsOrderedByName => (super.noSuchMethod(
+  List<_i7.SupplyItem> get consumableItemsOrderedByName => (super.noSuchMethod(
         Invocation.getter(#consumableItemsOrderedByName),
-        returnValue: <_i4.SupplyItem>[],
-      ) as List<_i4.SupplyItem>);
+        returnValue: <_i7.SupplyItem>[],
+      ) as List<_i7.SupplyItem>);
 
   @override
   List<_i10.Vial> get powders => (super.noSuchMethod(
@@ -210,13 +200,13 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as bool);
 
   @override
-  List<_i4.SupplyItem> getItemsByIds(List<int>? ids) => (super.noSuchMethod(
+  List<_i7.SupplyItem> getItemsByIds(List<int>? ids) => (super.noSuchMethod(
         Invocation.method(
           #getItemsByIds,
           [ids],
         ),
-        returnValue: <_i4.SupplyItem>[],
-      ) as List<_i4.SupplyItem>);
+        returnValue: <_i7.SupplyItem>[],
+      ) as List<_i7.SupplyItem>);
 
   @override
   List<_i13.Stocked> membersOf(int? batchId) => (super.noSuchMethod(
@@ -464,6 +454,15 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i8.MedicationSupplyItem>);
 
   @override
+  Set<String> blendedIn(String? compound) => (super.noSuchMethod(
+        Invocation.method(
+          #blendedIn,
+          [compound],
+        ),
+        returnValue: <String>{},
+      ) as Set<String>);
+
+  @override
   List<_i8.MedicationSupplyItem> getItemsInOtherUnit(
     _i19.Molecule? molecule,
     _i20.AdministrationRoute? administrationRoute,
@@ -482,7 +481,7 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as List<_i8.MedicationSupplyItem>);
 
   @override
-  _i17.Future<void> deleteItem(_i4.SupplyItem? item) => (super.noSuchMethod(
+  _i17.Future<void> deleteItem(_i7.SupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #deleteItem,
           [item],
@@ -492,23 +491,21 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as _i17.Future<void>);
 
   @override
-  _i17.Future<_i4.SupplyItem> add(_i4.SupplyItem? supplyItem) =>
+  _i17.Future<_i7.SupplyItem?> add(
+    _i7.SupplyItem? supplyItem, {
+    int? keptFor,
+  }) =>
       (super.noSuchMethod(
         Invocation.method(
           #add,
           [supplyItem],
+          {#keptFor: keptFor},
         ),
-        returnValue: _i17.Future<_i4.SupplyItem>.value(_FakeSupplyItem_2(
-          this,
-          Invocation.method(
-            #add,
-            [supplyItem],
-          ),
-        )),
-      ) as _i17.Future<_i4.SupplyItem>);
+        returnValue: _i17.Future<_i7.SupplyItem?>.value(),
+      ) as _i17.Future<_i7.SupplyItem?>);
 
   @override
-  _i17.Future<void> updateItem(_i4.SupplyItem? item) => (super.noSuchMethod(
+  _i17.Future<void> updateItem(_i7.SupplyItem? item) => (super.noSuchMethod(
         Invocation.method(
           #updateItem,
           [item],
@@ -518,7 +515,7 @@ class MockSupplyItemProvider extends _i1.Mock
       ) as _i17.Future<void>);
 
   @override
-  void addListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -527,7 +524,7 @@ class MockSupplyItemProvider extends _i1.Mock
       );
 
   @override
-  void removeListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
@@ -748,7 +745,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
       )) as _i23.MedicationIntake?);
 
   @override
-  void addListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -757,7 +754,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
       );
 
   @override
-  void removeListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
@@ -803,13 +800,13 @@ class MockMedicationScheduleProvider extends _i1.Mock
       ) as _i2.Repository<_i26.MedicationSchedule>);
 
   @override
-  _i5.PreferencesService get preferences => (super.noSuchMethod(
+  _i4.PreferencesService get preferences => (super.noSuchMethod(
         Invocation.getter(#preferences),
-        returnValue: _FakePreferencesService_3(
+        returnValue: _FakePreferencesService_2(
           this,
           Invocation.getter(#preferences),
         ),
-      ) as _i5.PreferencesService);
+      ) as _i4.PreferencesService);
 
   @override
   List<_i26.MedicationSchedule> get schedules => (super.noSuchMethod(
@@ -907,7 +904,7 @@ class MockMedicationScheduleProvider extends _i1.Mock
       ) as _i17.Future<void>);
 
   @override
-  void addListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -916,7 +913,7 @@ class MockMedicationScheduleProvider extends _i1.Mock
       );
 
   @override
-  void removeListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],
@@ -1029,19 +1026,19 @@ class MockLocaleProvider extends _i1.Mock implements _i29.LocaleProvider {
   }
 
   @override
-  _i6.Locale get locale => (super.noSuchMethod(
+  _i5.Locale get locale => (super.noSuchMethod(
         Invocation.getter(#locale),
-        returnValue: _FakeLocale_4(
+        returnValue: _FakeLocale_3(
           this,
           Invocation.getter(#locale),
         ),
-      ) as _i6.Locale);
+      ) as _i5.Locale);
 
   @override
-  List<_i6.Locale> get supportedLocales => (super.noSuchMethod(
+  List<_i5.Locale> get supportedLocales => (super.noSuchMethod(
         Invocation.getter(#supportedLocales),
-        returnValue: <_i6.Locale>[],
-      ) as List<_i6.Locale>);
+        returnValue: <_i5.Locale>[],
+      ) as List<_i5.Locale>);
 
   @override
   bool get hasListeners => (super.noSuchMethod(
@@ -1050,7 +1047,7 @@ class MockLocaleProvider extends _i1.Mock implements _i29.LocaleProvider {
       ) as bool);
 
   @override
-  void setLocale(_i6.Locale? newLocale) => super.noSuchMethod(
+  void setLocale(_i5.Locale? newLocale) => super.noSuchMethod(
         Invocation.method(
           #setLocale,
           [newLocale],
@@ -1078,7 +1075,7 @@ class MockLocaleProvider extends _i1.Mock implements _i29.LocaleProvider {
       );
 
   @override
-  void addListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void addListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #addListener,
           [listener],
@@ -1087,7 +1084,7 @@ class MockLocaleProvider extends _i1.Mock implements _i29.LocaleProvider {
       );
 
   @override
-  void removeListener(_i6.VoidCallback? listener) => super.noSuchMethod(
+  void removeListener(_i5.VoidCallback? listener) => super.noSuchMethod(
         Invocation.method(
           #removeListener,
           [listener],

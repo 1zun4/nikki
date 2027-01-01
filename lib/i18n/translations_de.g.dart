@@ -419,7 +419,7 @@ class TranslationsDe extends Translations
   @override
   String get medicationTestosteroneCypionate => 'Testosteroncypionat';
   @override
-  String get medicationTestosteroneUndecylate => 'Testosteronundecylat';
+  String get medicationTestosteroneUndecylate => 'Testosteronundecanoat';
   @override
   String get medicationTestosteroneBenzoate => 'Testosteronbenzoat';
   @override
@@ -834,7 +834,8 @@ class TranslationsDe extends Translations
   @override
   String get compounds => 'Wirkstoffe';
   @override
-  String get compoundsDescription => 'Eigene Wirkstoffe und Kombi-Tabletten';
+  String get compoundsDescription =>
+      'Eigene Wirkstoffe, Mischungen und Kombi-Tabletten';
   @override
   String get chooseCompound => 'Wirkstoff wählen';
   @override
@@ -857,7 +858,7 @@ class TranslationsDe extends Translations
   String deleteCompound({required Object name}) => '${name} löschen?';
   @override
   String get compoundInUse =>
-      'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette oder einem Symptom genutzt';
+      'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette, einer Mischung oder einem Symptom genutzt';
   @override
   String get compoundDuplicate =>
       'Ein Wirkstoff mit diesem Namen existiert schon';
@@ -1504,7 +1505,7 @@ class TranslationsDe extends Translations
   @override
   String get blend => 'Mischung';
   @override
-  String get blendHint => 'Zwei bis fünf Wirkstoffe in einem Vial';
+  String get blendHint => 'Zwei bis zehn Wirkstoffe in einem Vial';
   @override
   String get blendParts => 'Wirkstoffe im Vial';
   @override
@@ -2146,9 +2147,6 @@ class TranslationsDe extends Translations
   String get energyMeaning =>
       'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.';
   @override
-  String get energySpread =>
-      'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.';
-  @override
   String get energyMissing => 'Für eine Schätzung fehlt noch';
   @override
   String energyNeedsFood(
@@ -2690,9 +2688,6 @@ class TranslationsDe extends Translations
   @override
   String get curveNoonDoses => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.';
   @override
-  String get curveLeavesOut =>
-      'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.';
-  @override
   String get curveGone => 'Von diesem Stoff gibt es keine Dosen mehr.';
   @override
   String get halfLifeMissingTitle => 'Ohne Halbwertszeit';
@@ -2711,6 +2706,15 @@ class TranslationsDe extends Translations
   @override
   String get halfLifeForEverybody =>
       'Eine Halbwertszeit gilt für alle Personen in dieser App.';
+  @override
+  String halfLifeForEster({required Object compound}) =>
+      'Deine Zahl gilt nur für ${compound}.';
+  @override
+  String get halfLifeForEsters =>
+      'Deine Zahl gilt für jeden Ester ohne eigene Zahl. Ist sie nur für einen gedacht, lösch sie hier und trag sie bei der Kurve dieses Esters ein.';
+  @override
+  String get halfLifeLacksType =>
+      'Bei diesen Dosen steht nicht, wie sie gespritzt wurden. Für Spritzen in den Muskel gibt es eine Halbwertszeit mit Quelle. Trag es im Zeitplan oder bei der Dosis ein.';
   @override
   String get halfLifeCalculator => 'Halbwertszeit-Rechner';
   @override
@@ -2830,7 +2834,7 @@ class TranslationsDe extends Translations
   @override
   String get addSprayLiquidHint => 'Jeder Sprühstoß enthält dann weniger.';
   @override
-  String get trackDetails => 'Status, Charge und Ablaufdatum';
+  String get trackDetails => 'Status, Charge und Ablauf';
   @override
   String get trackDetailsHint =>
       'Öffnet eine Seite mit dem Verlauf dieses Vorrats';
@@ -3632,6 +3636,76 @@ class TranslationsDe extends Translations
   @override
   String get restoreWithoutFiles => 'Ohne sie';
   @override
+  String get injectionTypeNotChosen => 'Nicht gewählt';
+  @override
+  String get injectionTypeQuestion => 'Unter die Haut oder in den Muskel?';
+  @override
+  String get injectionIntoMuscle => 'In den Muskel';
+  @override
+  String get injectionUnderSkin => 'Unter die Haut';
+  @override
+  String get injectionIntoVein => 'In eine Vene';
+  @override
+  String get lessThanOneDoseLeft => 'Weniger als eine Dosis übrig';
+  @override
+  String missingInSupply({required Object amount}) => 'es fehlen ${amount}';
+  @override
+  String get keptForQuestion => 'Für wen';
+  @override
+  String get leftInStarted => 'Was noch darin ist';
+  @override
+  String get leftInStartedHint =>
+      'Nur wenn schon angebrochen. Leer heißt voll.';
+  @override
+  String get anotherLikeThis => 'Noch eins davon hinzufügen';
+  @override
+  String get anotherLikeThisHint =>
+      'Alles ausgefüllt, nur ohne Charge, Daten, Notizen und Dateien';
+  @override
+  String get schedulesUsingIt => 'Gebraucht für';
+  @override
+  String get addSupply => 'Vorrat hinzufügen';
+  @override
+  String startedOn({required Object date}) => 'Begonnen am ${date}';
+  @override
+  String get color => 'Farbe';
+  @override
+  String get colorRed => 'Rot';
+  @override
+  String get colorOrange => 'Orange';
+  @override
+  String get colorYellow => 'Gelb';
+  @override
+  String get colorGreen => 'Grün';
+  @override
+  String get colorTeal => 'Türkis';
+  @override
+  String get colorBlue => 'Blau';
+  @override
+  String get colorPurple => 'Lila';
+  @override
+  String get colorPink => 'Pink';
+  @override
+  String get allTaken => 'Alles genommen';
+  @override
+  String get skipAll => 'Alles auslassen';
+  @override
+  String enterAllAsTaken({required Object time}) =>
+      'Alles für ${time} als genommen eintragen';
+  @override
+  String get everyDay => 'Jeden Tag';
+  @override
+  String takenInLastDays({required Object percent, required Object count}) =>
+      '${percent} % in den letzten ${count} Tagen genommen';
+  @override
+  String get deleteScheduleHint => 'Die eingetragenen Dosen bleiben.';
+  @override
+  String countsFromDate({required Object date}) => 'Zählt ab ${date}';
+  @override
+  String get clearDays => 'Leeren';
+  @override
+  String everythingFor({required Object time}) => 'Alles für ${time}';
+  @override
   String get library => 'Bibliothek';
   @override
   String get librarySearch => 'Name suchen';
@@ -3771,6 +3845,110 @@ class TranslationsDe extends Translations
   String get placeOverview => 'Alles in einem Diagramm ansehen';
   @override
   String get placeFacts => 'Alle Fakten durchsuchen';
+  @override
+  String get newBlend => 'Neue Mischung';
+  @override
+  String get editBlend => 'Mischung bearbeiten';
+  @override
+  String get blendKeepsVials =>
+      'Vials, die du schon hast, bleiben, wie sie sind.';
+  @override
+  String get blendNeedsTwo =>
+      'Eine Mischung braucht mindestens zwei Wirkstoffe.';
+  @override
+  String calculatorMissing({required Object what}) => 'Es fehlt noch: ${what}';
+  @override
+  String calculatorAmountOf({required Object name}) => 'Menge von ${name}';
+  @override
+  String get calculatorFromSchedule =>
+      'Wirkstoff und Dosis aus einem Plan nehmen';
+  @override
+  String get calculatorDoseOf => 'Die Dosis gilt für';
+  @override
+  String get calculatorFullDoses => 'Volle Dosen in diesem Vial';
+  @override
+  String get calculatorDosesLeft => 'Volle Dosen übrig';
+  @override
+  String get calculatorSave => 'Als Vorrat speichern';
+  @override
+  String get calculatorStartOver => 'Neu anfangen';
+  @override
+  String get everybodyHint =>
+      'Heutige und überfällige Dosen von allen auf der Startseite';
+  @override
+  String otherPagesOf({required Object name}) => 'Andere Seiten: ${name}';
+  @override
+  String onlyOnePerson({required Object name}) =>
+      'Diese Seite: ${name}. Die Startseite zeigt alle.';
+  @override
+  String dueForOthers({required Object names}) => 'Dosis fällig: ${names}';
+  @override
+  String get showEverybody => 'Alle zeigen';
+  @override
+  String importWhichUnit({required Object what, required Object value}) =>
+      '${what} in der Datei: ${value}. Welche Einheit?';
+  @override
+  String get longestGoalRun => 'Längste Serie bis zum Ziel';
+  @override
+  String get currentGoalRun => 'Serie bis jetzt';
+  @override
+  String get importHeightOnlyYours =>
+      'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.';
+  @override
+  String get LevelsCalibration => 'Kurve an Bluttests anpassen';
+  @override
+  String get LevelsCalibrationDescription =>
+      'Gleicht die geschätzte Kurve an deine gemessenen Werte an';
+  @override
+  String get addWastedAmount => 'Verworfene Menge hinzufügen';
+  @override
+  String get clear => 'Leeren';
+  @override
+  String get addDeadSpace => 'Totraum hinzufügen';
+  @override
+  String get suggested => 'Vorschlag';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Spritze mit wenig Totraum';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Nadel mit wenig Totraum';
+  @override
+  String get deadSpaceFixedNeedle => 'Spritze mit fester Nadel';
+  @override
+  String get deadSpaceCustom => 'Eigener Wert';
+  @override
+  String get enterDeadSpace => 'Totraum eintippen';
+  @override
+  String get syringeType => 'Art der Spritze';
+  @override
+  String get needleType => 'Art der Nadel';
+  @override
+  String get notSpecified => 'Nicht angegeben';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Wenig Totraum';
+  @override
+  String get syringeTypeFixedNeedle => 'Feste Nadel';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Wenig Totraum';
+  @override
+  String get ok => 'OK';
+  @override
+  String get halfLifeHighestToLowest => 'Höchster zu niedrigstem Stand';
+  @override
+  String halfLifeRatio({required Object number}) => '${number} zu 1';
+  @override
+  String halfLifeRatioAbove({required Object number}) => 'über ${number} zu 1';
+  @override
+  String energyCountedFrom({required Object days}) =>
+      'Berechnet aus Wiegungen an ${days} Tagen.';
+  @override
+  String get curveOnlyArithmetic =>
+      'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
@@ -4304,6 +4482,20 @@ class TranslationsDe extends Translations
             'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
       );
   @override
+  String dosesLeft({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Noch ${count} Dosis',
+        other: 'Noch ${count} Dosen',
+      );
+  @override
+  String weekCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Woche',
+        other: '${count} Wochen',
+      );
+  @override
   String factCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4330,6 +4522,13 @@ class TranslationsDe extends Translations
         count,
         one: 'Nach ${count} Halbwertszeit',
         other: 'Nach ${count} Halbwertszeiten',
+      );
+  @override
+  String enteredDays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} eingetragener Tag',
+        other: '${count} eingetragene Tage',
       );
 }
 
@@ -4542,7 +4741,7 @@ extension on TranslationsDe {
           'medicationTestosteroneEnanthate' => 'Testosteronenantat',
           'medicationTestosteroneValerate' => 'Testosteronvalerat',
           'medicationTestosteroneCypionate' => 'Testosteroncypionat',
-          'medicationTestosteroneUndecylate' => 'Testosteronundecylat',
+          'medicationTestosteroneUndecylate' => 'Testosteronundecanoat',
           'medicationTestosteroneBenzoate' => 'Testosteronbenzoat',
           'medicationTestosteroneCypionateSuspension' =>
             'Testosteroncypionat-Suspension',
@@ -4774,7 +4973,8 @@ extension on TranslationsDe {
           'undo' => 'Rückgängig',
           'filterAll' => 'Alle',
           'compounds' => 'Wirkstoffe',
-          'compoundsDescription' => 'Eigene Wirkstoffe und Kombi-Tabletten',
+          'compoundsDescription' =>
+            'Eigene Wirkstoffe, Mischungen und Kombi-Tabletten',
           'chooseCompound' => 'Wirkstoff wählen',
           'searchCompounds' => 'Wirkstoffe suchen',
           'addCompound' => 'Wirkstoff hinzufügen',
@@ -4786,7 +4986,7 @@ extension on TranslationsDe {
           'extraIngredients' => 'Weitere Bestandteile',
           'deleteCompound' => ({required Object name}) => '${name} löschen?',
           'compoundInUse' =>
-            'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette oder einem Symptom genutzt',
+            'Wird in einem Plan, einer Einnahme, einem Vorrat, einer Tablette, einer Mischung oder einem Symptom genutzt',
           'compoundDuplicate' =>
             'Ein Wirkstoff mit diesem Namen existiert schon',
           'compoundCategoryHormones' => 'Hormone',
@@ -5144,7 +5344,7 @@ extension on TranslationsDe {
           'vialReserveSwitch' => 'In Reserve behalten',
           'vialReserveHint' => 'Nikki schlägt es beim Eintragen nicht vor.',
           'blend' => 'Mischung',
-          'blendHint' => 'Zwei bis fünf Wirkstoffe in einem Vial',
+          'blendHint' => 'Zwei bis zehn Wirkstoffe in einem Vial',
           'blendParts' => 'Wirkstoffe im Vial',
           'blendTotalAmount' => 'Zusammen',
           'stageInUse' => 'In Gebrauch',
@@ -5501,8 +5701,6 @@ extension on TranslationsDe {
           'energyEstimate' => 'Schätzung aus Essen, Gewicht und Körperfett',
           'energyMeaning' =>
             'Aus deinen Einträgen gerechnet, nicht gemessen. Sie sagt nichts darüber, wie viel du essen sollst.',
-          'energySpread' =>
-            'Bei wenigen Wiegungen kann die Schätzung deutlich danebenliegen.',
           'energyMissing' => 'Für eine Schätzung fehlt noch',
           'energyNeedsFood' => (
                   {required Object needed,
@@ -5623,11 +5821,11 @@ extension on TranslationsDe {
           'valueFromMeals' =>
             'Das kommt aus deinen Mahlzeiten. Trag stattdessen einen anderen Wert ein.',
           'deleteDayValues' => 'Diese Werte löschen?',
+          'deleteDayValuesHint' =>
+            'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.',
           _ => null,
         } ??
         switch (path) {
-          'deleteDayValuesHint' =>
-            'Sie verschwinden von diesem Tag, egal woher sie kamen. Spätere Abgleiche holen sie nicht zurück.',
           'typedByHand' => 'von dir eingetragen',
           'importedValue' => 'importiert',
           'addSymptom' => 'Symptom hinzufügen',
@@ -5838,8 +6036,6 @@ extension on TranslationsDe {
           'curveBand' =>
             'Das Band liegt zwischen der kürzeren und der längeren Halbwertszeit.',
           'curveNoonDoses' => 'Geplante Dosen ohne Uhrzeit zählen ab 12 Uhr.',
-          'curveLeavesOut' =>
-            'Reine Rechnung: Eine Dosis zählt sofort und ganz, auch was nie ins Blut kommt. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nicht enthalten: die Aufnahme einer Dosis, Leber und Nieren, Essen und Unterschiede von Mensch zu Mensch. Es ist kein Blutwert.',
           'curveGone' => 'Von diesem Stoff gibt es keine Dosen mehr.',
           'halfLifeMissingTitle' => 'Ohne Halbwertszeit',
           'halfLifeMissingHow' =>
@@ -5851,6 +6047,12 @@ extension on TranslationsDe {
           'curvePatches' => 'Pflaster zählen nicht mit.',
           'halfLifeForEverybody' =>
             'Eine Halbwertszeit gilt für alle Personen in dieser App.',
+          'halfLifeForEster' => ({required Object compound}) =>
+              'Deine Zahl gilt nur für ${compound}.',
+          'halfLifeForEsters' =>
+            'Deine Zahl gilt für jeden Ester ohne eigene Zahl. Ist sie nur für einen gedacht, lösch sie hier und trag sie bei der Kurve dieses Esters ein.',
+          'halfLifeLacksType' =>
+            'Bei diesen Dosen steht nicht, wie sie gespritzt wurden. Für Spritzen in den Muskel gibt es eine Halbwertszeit mit Quelle. Trag es im Zeitplan oder bei der Dosis ein.',
           'halfLifeCalculator' => 'Halbwertszeit-Rechner',
           'halfLifeInterval' => 'Dosisabstand',
           'halfLifeLeftAtNext' => 'Übrig, wenn die nächste Dosis kommt',
@@ -5915,7 +6117,7 @@ extension on TranslationsDe {
           'contentsInStart' => ({required Object start}) =>
               'Berichtige den Inhalt unter „${start}“ auf seiner Seite.',
           'addSprayLiquidHint' => 'Jeder Sprühstoß enthält dann weniger.',
-          'trackDetails' => 'Status, Charge und Ablaufdatum',
+          'trackDetails' => 'Status, Charge und Ablauf',
           'trackDetailsHint' =>
             'Öffnet eine Seite mit dem Verlauf dieses Vorrats',
           'problemNoSprayVolume' =>
@@ -6259,10 +6461,10 @@ extension on TranslationsDe {
           'importLiquids' => 'Flüssigkeiten',
           'importSectionInjectionLocations' => 'Stellen',
           'allDoses' => 'Alle Dosen',
-          'overviewTitle' => 'Alles in einem Diagramm',
           _ => null,
         } ??
         switch (path) {
+          'overviewTitle' => 'Alles in einem Diagramm',
           'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
           'overviewRows' => 'Zeilen wählen',
           'overviewShown' => 'Angezeigt',
@@ -6351,6 +6553,44 @@ extension on TranslationsDe {
             'Deine Verlaufsfotos sind nicht in diesem Backup. Sie bleiben auf diesem Handy.',
           'besidesQuestion' => 'Wo sind die Fotos?',
           'restoreWithoutFiles' => 'Ohne sie',
+          'injectionTypeNotChosen' => 'Nicht gewählt',
+          'injectionTypeQuestion' => 'Unter die Haut oder in den Muskel?',
+          'injectionIntoMuscle' => 'In den Muskel',
+          'injectionUnderSkin' => 'Unter die Haut',
+          'injectionIntoVein' => 'In eine Vene',
+          'lessThanOneDoseLeft' => 'Weniger als eine Dosis übrig',
+          'missingInSupply' => ({required Object amount}) =>
+              'es fehlen ${amount}',
+          'keptForQuestion' => 'Für wen',
+          'leftInStarted' => 'Was noch darin ist',
+          'leftInStartedHint' => 'Nur wenn schon angebrochen. Leer heißt voll.',
+          'anotherLikeThis' => 'Noch eins davon hinzufügen',
+          'anotherLikeThisHint' =>
+            'Alles ausgefüllt, nur ohne Charge, Daten, Notizen und Dateien',
+          'schedulesUsingIt' => 'Gebraucht für',
+          'addSupply' => 'Vorrat hinzufügen',
+          'startedOn' => ({required Object date}) => 'Begonnen am ${date}',
+          'color' => 'Farbe',
+          'colorRed' => 'Rot',
+          'colorOrange' => 'Orange',
+          'colorYellow' => 'Gelb',
+          'colorGreen' => 'Grün',
+          'colorTeal' => 'Türkis',
+          'colorBlue' => 'Blau',
+          'colorPurple' => 'Lila',
+          'colorPink' => 'Pink',
+          'allTaken' => 'Alles genommen',
+          'skipAll' => 'Alles auslassen',
+          'enterAllAsTaken' => ({required Object time}) =>
+              'Alles für ${time} als genommen eintragen',
+          'everyDay' => 'Jeden Tag',
+          'takenInLastDays' => (
+                  {required Object percent, required Object count}) =>
+              '${percent} % in den letzten ${count} Tagen genommen',
+          'deleteScheduleHint' => 'Die eingetragenen Dosen bleiben.',
+          'countsFromDate' => ({required Object date}) => 'Zählt ab ${date}',
+          'clearDays' => 'Leeren',
+          'everythingFor' => ({required Object time}) => 'Alles für ${time}',
           'library' => 'Bibliothek',
           'librarySearch' => 'Name suchen',
           'libraryInDiary' => 'In deinem Tagebuch',
@@ -6427,6 +6667,69 @@ extension on TranslationsDe {
           'placeMeasurements' => 'Deine Messwerte öffnen',
           'placeOverview' => 'Alles in einem Diagramm ansehen',
           'placeFacts' => 'Alle Fakten durchsuchen',
+          'newBlend' => 'Neue Mischung',
+          'editBlend' => 'Mischung bearbeiten',
+          'blendKeepsVials' =>
+            'Vials, die du schon hast, bleiben, wie sie sind.',
+          'blendNeedsTwo' =>
+            'Eine Mischung braucht mindestens zwei Wirkstoffe.',
+          'calculatorMissing' => ({required Object what}) =>
+              'Es fehlt noch: ${what}',
+          'calculatorAmountOf' => ({required Object name}) =>
+              'Menge von ${name}',
+          'calculatorFromSchedule' =>
+            'Wirkstoff und Dosis aus einem Plan nehmen',
+          'calculatorDoseOf' => 'Die Dosis gilt für',
+          'calculatorFullDoses' => 'Volle Dosen in diesem Vial',
+          'calculatorDosesLeft' => 'Volle Dosen übrig',
+          'calculatorSave' => 'Als Vorrat speichern',
+          'calculatorStartOver' => 'Neu anfangen',
+          'everybodyHint' =>
+            'Heutige und überfällige Dosen von allen auf der Startseite',
+          'otherPagesOf' => ({required Object name}) =>
+              'Andere Seiten: ${name}',
+          'onlyOnePerson' => ({required Object name}) =>
+              'Diese Seite: ${name}. Die Startseite zeigt alle.',
+          'dueForOthers' => ({required Object names}) =>
+              'Dosis fällig: ${names}',
+          'showEverybody' => 'Alle zeigen',
+          'importWhichUnit' => (
+                  {required Object what, required Object value}) =>
+              '${what} in der Datei: ${value}. Welche Einheit?',
+          'longestGoalRun' => 'Längste Serie bis zum Ziel',
+          'currentGoalRun' => 'Serie bis jetzt',
+          'importHeightOnlyYours' =>
+            'Größe und Zielgewicht führt Nikki nur für dich. Hier fehlen sie.',
+          'LevelsCalibration' => 'Kurve an Bluttests anpassen',
+          'LevelsCalibrationDescription' =>
+            'Gleicht die geschätzte Kurve an deine gemessenen Werte an',
+          'addWastedAmount' => 'Verworfene Menge hinzufügen',
+          'clear' => 'Leeren',
+          'addDeadSpace' => 'Totraum hinzufügen',
+          'suggested' => 'Vorschlag',
+          'deadSpaceStandard' => 'Standard',
+          'deadSpaceLowDeadSpaceSyringe' => 'Spritze mit wenig Totraum',
+          'deadSpaceLowDeadSpaceNeedle' => 'Nadel mit wenig Totraum',
+          'deadSpaceFixedNeedle' => 'Spritze mit fester Nadel',
+          'deadSpaceCustom' => 'Eigener Wert',
+          'enterDeadSpace' => 'Totraum eintippen',
+          'syringeType' => 'Art der Spritze',
+          'needleType' => 'Art der Nadel',
+          'notSpecified' => 'Nicht angegeben',
+          'syringeTypeStandard' => 'Standard',
+          'syringeTypeLowDeadSpace' => 'Wenig Totraum',
+          'syringeTypeFixedNeedle' => 'Feste Nadel',
+          'needleTypeStandard' => 'Standard',
+          'needleTypeLowDeadSpace' => 'Wenig Totraum',
+          'ok' => 'OK',
+          'halfLifeHighestToLowest' => 'Höchster zu niedrigstem Stand',
+          'halfLifeRatio' => ({required Object number}) => '${number} zu 1',
+          'halfLifeRatioAbove' => ({required Object number}) =>
+              'über ${number} zu 1',
+          'energyCountedFrom' => ({required Object days}) =>
+              'Berechnet aus Wiegungen an ${days} Tagen.',
+          'curveOnlyArithmetic' =>
+            'Reine Rechnung: Eine Dosis zählt sofort und ganz. Mit jeder Halbwertszeit verschwindet die Hälfte des Rests. Nur Dosen, Zeiten und die Halbwertszeit gehen ein. Es ist kein Blutwert.',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -6889,6 +7192,18 @@ extension on TranslationsDe {
                 other:
                     'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
               ),
+          'dosesLeft' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Noch ${count} Dosis',
+                other: 'Noch ${count} Dosen',
+              ),
+          'weekCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Woche',
+                other: '${count} Wochen',
+              ),
           'factCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -6912,6 +7227,12 @@ extension on TranslationsDe {
                 count,
                 one: 'Nach ${count} Halbwertszeit',
                 other: 'Nach ${count} Halbwertszeiten',
+              ),
+          'enteredDays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} eingetragener Tag',
+                other: '${count} eingetragene Tage',
               ),
           _ => null,
         };

@@ -125,6 +125,37 @@ void main() {
       );
     });
 
+    test('the last days end today and are as many as they say', () {
+      final history = DoseHistory(
+        Regimen(
+          _schedule(const DailySchedule(intakeTimes: [_eight])),
+          skippedDoses: [_skipped(_june(26), time: _eight)],
+        ),
+        [
+          for (var day = 1; day <= 30; day++)
+            if (day != 26)
+              _taken(DateTime(2026, 6, day, 8, 5),
+                  date: _june(day), time: _eight),
+        ],
+      );
+      withClock(Clock.fixed(DateTime(2026, 6, 30, 12)), () {
+        for (final (days, taken, skipped, percent) in const [
+          (1, 1, 0, 100),
+          (4, 4, 0, 100),
+          (5, 4, 1, 80),
+          (7, 6, 1, 85),
+          (60, 29, 1, 96),
+        ]) {
+          final last = history.lastDays(days);
+          expect(
+            (last.taken, last.skipped, last.missed, last.percent),
+            (taken, skipped, 0, percent),
+            reason: '$days days',
+          );
+        }
+      });
+    });
+
     test('at 3 in the morning it is still yesterday', () {
       expect(
         happened(

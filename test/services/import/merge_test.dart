@@ -9,6 +9,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:mona/controllers/draws.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
@@ -202,6 +203,10 @@ void main() {
     );
     expect(states(await import(backup())), {
       MergeState.present: demo.schedules.length +
+          demo.schedules
+              .where((it) =>
+                  it.administrationRoute == AdministrationRoute.injection)
+              .length +
           demo.supplyItems.length +
           demo.intakes.length +
           demo.bloodTests.length,
@@ -217,14 +222,14 @@ void main() {
 
       final merge = await import(monaBackup(27), tick: (_) => true);
 
-      expect(states(merge), {MergeState.present: 8});
+      expect(states(merge), {MergeState.present: 9});
       expect(await db.dump(), diary);
     });
 
     test('is recognized when an older version of Mona wrote it', () async {
       await import(monaBackup(20));
 
-      expect(states(await prepare(monaBackup(27))), {MergeState.present: 8});
+      expect(states(await prepare(monaBackup(27))), {MergeState.present: 9});
     });
 
     test('brings back what was deleted in Nikki only when ticked', () async {
@@ -235,7 +240,7 @@ void main() {
       final diary = await db.dump();
 
       expect(states(await import(monaBackup(27))),
-          {MergeState.present: 6, MergeState.deletedHere: 2});
+          {MergeState.present: 6, MergeState.deletedHere: 3});
       expect(await db.dump(), diary);
 
       await import(monaBackup(27), tick: (row) => row.id == injections);
@@ -258,7 +263,7 @@ void main() {
 
       final merge = await import(backup, tick: (row) => row.id == firstDose);
 
-      expect(states(merge), {MergeState.present: 6, MergeState.changed: 2});
+      expect(states(merge), {MergeState.present: 7, MergeState.changed: 2});
       expect(
         {
           for (final row in merge.rows)
@@ -276,7 +281,7 @@ void main() {
       expect(dose.medicationSupplyItemId, vial);
 
       expect(states(await prepare(backup)),
-          {MergeState.present: 7, MergeState.changed: 1});
+          {MergeState.present: 8, MergeState.changed: 1});
     });
 
     test('updates a schedule and a vial without unlinking their doses',
@@ -346,11 +351,11 @@ void main() {
       addDose(backup);
 
       expect(states(await import(backup)),
-          {MergeState.present: 8, MergeState.added: 1});
+          {MergeState.present: 9, MergeState.added: 1});
       expect(await left(), (Decimal.fromInt(340), 23));
 
       final diary = await db.dump();
-      expect(states(await import(backup)), {MergeState.present: 9});
+      expect(states(await import(backup)), {MergeState.present: 10});
       expect(await db.dump(), diary);
     });
 
@@ -394,9 +399,9 @@ void main() {
 
       final merge = await import(backup, tick: (row) => row.id == syringes);
 
-      expect(states(merge), {MergeState.present: 7, MergeState.changed: 1});
+      expect(states(merge), {MergeState.present: 8, MergeState.changed: 1});
       expect(await left(), (Decimal.fromInt(350), 74));
-      expect(states(await prepare(backup)), {MergeState.present: 8});
+      expect(states(await prepare(backup)), {MergeState.present: 9});
     });
 
     test('stops at empty, as in Mona', () async {
@@ -408,7 +413,7 @@ void main() {
       rowOf(backup, 'supply_items', vial)['usedDose'] = '400';
       final merge = await import(backup);
 
-      expect(states(merge), {MergeState.present: 8, MergeState.added: 1});
+      expect(states(merge), {MergeState.present: 9, MergeState.added: 1});
       expect((await left()).$1, Decimal.zero);
     });
 
@@ -550,7 +555,7 @@ void main() {
 
       final merge = await import(counted());
 
-      expect(states(merge), {MergeState.added: 8});
+      expect(states(merge), {MergeState.added: 9});
       final schedules = await db.schedules();
       expect(schedules[1]!.name, 'Mine');
       final mine = (await db.supplies())[3]!;
@@ -566,7 +571,7 @@ void main() {
           supplies.whereType<MedicationSupplyItem>().single.id);
       expect(dose.consumableSupplyItemIds.toSet().single,
           supplies.singleWhere((it) => it.name == 'Syringes').id);
-      expect(states(await import(counted())), {MergeState.present: 8});
+      expect(states(await import(counted())), {MergeState.present: 9});
     });
 
     test('of a counter are recognized when the row is the same', () async {
@@ -578,7 +583,8 @@ void main() {
         }
       }
 
-      expect(states(await import(counted())), {MergeState.present: 8});
+      expect(states(await import(counted())),
+          {MergeState.present: 8, MergeState.added: 1});
     });
 
     test('are the same on every device', () async {
@@ -631,7 +637,7 @@ void main() {
         {
           for (final row in await db.query('nikki_imported_rows')) row['id'],
         },
-        hasLength(8),
+        hasLength(9),
       );
     });
   });
@@ -702,7 +708,7 @@ void main() {
       preferences = preferences.select(sam);
       final merge = await import(monaBackup(27));
 
-      expect(states(merge), {MergeState.added: 6, MergeState.present: 2});
+      expect(states(merge), {MergeState.added: 7, MergeState.present: 2});
       final intakes = (await db.providers(preferences)).intakes.intakes;
       expect(intakes, hasLength(3));
       expect(
@@ -710,7 +716,7 @@ void main() {
               .intersection({firstDose, lateDose, pill}),
           isEmpty);
       expect((await db.intakes()), hasLength(6));
-      expect(states(await import(monaBackup(27))), {MergeState.present: 8});
+      expect(states(await import(monaBackup(27))), {MergeState.present: 9});
     });
 
     test('keeps the ids when nobody else has them', () async {
@@ -922,13 +928,13 @@ void main() {
       final b2 = monaBackup(27);
       rowOf(b2, 'medication_schedules', injections)['name'] = 'Weekly';
       final first = await import(b2);
-      expect(first.rows.singleWhere((r) => r.id == injections).state,
+      expect(first.rows.firstWhere((r) => r.id == injections).state,
           MergeState.present);
 
       await db.update('medication_schedules', {'name': 'My Weekly'},
           where: 'id = ?', whereArgs: [injections]);
       final second = await prepare(b2);
-      expect(second.rows.singleWhere((r) => r.id == injections).state,
+      expect(second.rows.firstWhere((r) => r.id == injections).state,
           MergeState.present);
     });
 

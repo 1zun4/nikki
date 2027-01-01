@@ -43,6 +43,7 @@ import 'package:mona/ui/views/supplies/vial_drawing.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
+import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -352,6 +353,93 @@ void main() {
             _ => AdministrationRoute.oral,
           },
         );
+      }
+    });
+  });
+
+  testWidgets('one in use is entered with what is left in it', (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, NewItemPage());
+      await tapKey(tester, 'newItemPen');
+      await pickCompound(tester, 'Tirzepatide');
+      await pick(tester, 'penKind', 'penKind_doses');
+      await type(tester, 'countedCount', '4');
+      await type(tester, 'countedAmount', '2.5');
+      await type(tester, 'countedLeft', '5');
+      expect(find.text('More than it ever held'), findsOneWidget);
+      expect(
+        tester.widget<ModelForm>(find.byType(ModelForm)).isFormValid,
+        isFalse,
+      );
+      await type(tester, 'countedLeft', '3');
+      await tapKey(tester, 'newCountedAdd');
+
+      final pen = supplies.medicationItems.single;
+      expect([pen.totalDose, pen.remainingDose], [mg('10'), mg('7.5')]);
+      expect(supplies.contentsOf(pen).volume.value, '3'.toFraction);
+      expect(supplies.historyOf(pen.id)!.adjustments.single.reason, 'counted');
+      expect(supplies.stock.single.isUnopened, isFalse);
+
+      await show(
+          tester, const NewCountedItemPage(route: AdministrationRoute.oral));
+      expect(key('countedLeft'), findsOneWidget);
+      await tapKey(tester, 'vialReserve');
+      expect(find.byKey(const ValueKey('countedLeft')), findsNothing);
+      await tapKey(tester, 'vialReserve');
+      await pickCompound(tester, 'Tirzepatide');
+      await type(tester, 'countedCount', '30');
+      await type(tester, 'countedAmount', '5');
+      await type(tester, 'countedLeft', '12');
+      await type(tester, 'vialCount', '2');
+      expect(find.byKey(const ValueKey('countedLeft')), findsNothing);
+      await tapKey(tester, 'newCountedAdd');
+      expect(
+        [
+          for (final it in supplies.medicationItems)
+            if (it.administrationRoute == AdministrationRoute.oral)
+              it.remainingDose,
+        ],
+        [mg('150'), mg('150')],
+      );
+    });
+  });
+
+  testWidgets('another one like this is full and keeps its kind',
+      (tester) async {
+    await run(tester, () async {
+      await fillAll();
+      await MedicationIntakeManager(intakes, supplies, preferences)
+          .takeMedication(
+        takenDose: mg('2.4'),
+        takenDateTime: DateTime(2026, 6, 9, 8).toUtc(),
+        medicationItem: named('Click pen'),
+        schedule: injected,
+      );
+    }, () async {
+      for (final name in [
+        'Volume pen',
+        'Dose pen',
+        'Click pen',
+        'Bare pen',
+        'Spray',
+        'Tablets',
+      ]) {
+        final before = named(name);
+        final history = supplies.historyOf(before.id)!;
+        await show(tester, VialPage(id: before.id));
+        await tapKey(tester, 'anotherLikeThis');
+        expect(textOf(tester, 'vialBrand'), 'Example Pharma');
+        await tapKey(tester, 'newCountedAdd');
+        final copy = supplies.medicationItems
+            .singleWhere((it) => it.name == name && it.id != before.id);
+        final copied = supplies.historyOf(copy.id)!;
+        expect(copy.remainingDose, before.totalDose, reason: name);
+        expect(copied.start.strength, history.start.strength, reason: name);
+        expect(copied.pen, history.pen, reason: name);
+        expect(copied.vial!.sprayVolume, history.vial!.sprayVolume);
+        expect(copied.vial!.expiresOn, isNull);
+        expect(copy.administrationRoute, before.administrationRoute);
+        expect(copy.molecule, before.molecule);
       }
     });
   });

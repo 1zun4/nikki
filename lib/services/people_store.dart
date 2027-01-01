@@ -132,6 +132,12 @@ class PeopleStore {
           part.id,
           person: person,
         );
+        if (part.batchId case final batchId?) {
+          final owner = (await ownersIn(txn, 'nikki_batches'))[batchId];
+          if (owner != person) {
+            await keepFor(txn, 'nikki_batches', batchId, person: null);
+          }
+        }
         await shareCommonSupplies(txn);
       });
 

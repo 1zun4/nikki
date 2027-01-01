@@ -6,9 +6,13 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
+import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/schedule_change.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/stored_file.dart';
@@ -24,8 +28,14 @@ class StockNotice {
   final Stocked part;
   final bool isLow;
   final Date? runsOutOn;
+  final int? dosesLeft;
 
-  const StockNotice(this.part, {this.isLow = false, this.runsOutOn});
+  const StockNotice(
+    this.part, {
+    this.isLow = false,
+    this.runsOutOn,
+    this.dosesLeft,
+  });
 
   Date? get dueOn => part.dueOn;
 
@@ -63,6 +73,12 @@ class StockNotice {
 }
 
 /// @agent claude-opus-5-6
+extension StockNotices on Iterable<StockNotice> {
+  StockNotice? ofItem(int id) => firstWhereOrNull(
+      (it) => it.part.holder == FileHolder.supplyItem && it.part.id == id);
+}
+
+/// @agent claude-opus-5-6
 List<StockNotice> stockNotices(
   Iterable<Stocked> stock,
   Iterable<DoseHistory> histories,
@@ -88,23 +104,24 @@ List<StockNotice> stockNotices(
       person: histories.groupListsBy((it) => it._medicine),
   };
   final runsOut = <Stocked, Date>{};
+  final dosesLeft = <Stocked, int>{};
   for (final MapEntry(key: medicine, value: parts) in medicines.entries) {
     final left = <int?, Decimal>{};
     for (final (part, amount) in parts) {
       left[part.owner] = (left[part.owner] ?? Decimal.zero) + amount;
     }
-    final dates = _runOutDates(left, {
+    final users = {
       for (final MapEntry(key: person, value: byMedicine) in schedules.entries)
         if (byMedicine[medicine] case final histories?
             when left.containsKey(null) || left.containsKey(person))
           person: histories,
-    });
+    };
+    final inOrder = parts.sortedBy((it) => _order(it.$1.stage));
+    final (:dates, :doses) = _plannedUse(left, inOrder, users);
+    dosesLeft.addAll(doses);
     for (final MapEntry(key: person, value: date) in dates.entries) {
-      final first = parts
-          .map((it) => it.$1)
-          .where((it) => it.isFor(person))
-          .sortedBy((it) => _order(it.stage))
-          .first;
+      final first =
+          inOrder.map((it) => it.$1).firstWhere((it) => it.isFor(person));
       if (!(runsOut[first]?.isBefore(date) ?? false)) runsOut[first] = date;
     }
   }
@@ -114,9 +131,13 @@ List<StockNotice> stockNotices(
         part,
         isLow: part.stage == VialStage.inUse && _isLow(part, limits),
         runsOutOn: runsOut[part],
+        dosesLeft: dosesLeft[part],
       )
           case final notice
-          when notice.isLow || notice.runsOutOn != null || notice.dueOn != null)
+          when notice.isLow ||
+              notice.runsOutOn != null ||
+              notice.dosesLeft != null ||
+              notice.dueOn != null)
         notice,
   ];
 }
@@ -155,6 +176,20 @@ extension Contained on Stocked {
       };
 }
 
+/// @agent claude-opus-5-6
+extension ScheduledMedicine on MedicationSchedule {
+  Medicine get medicine => (molecule, administrationRoute, ester, dosingBasis);
+}
+
+/// @agent claude-opus-5-6
+extension SupplyUse on Regimen {
+  bool uses(Stocked part) =>
+      !isOver &&
+      status != RegimenStatus.ended &&
+      !state.reminderOnly &&
+      part.medicine == schedule.medicine;
+}
+
 bool _isLow(Stocked part, StockLimits limits) => switch (part) {
       StockedItem(item: final ConsumableSupplyItem item) =>
         limits.pieces != null && item.amount <= limits.pieces!,
@@ -175,16 +210,33 @@ bool _isLow(Stocked part, StockLimits limits) => switch (part) {
       _ => false,
     };
 
-Map<int, Date> _runOutDates(
+/// @agent claude-opus-5-6
+({Map<int, Date> dates, Map<Stocked, int> doses}) _plannedUse(
   Map<int?, Decimal> left,
+  List<(Stocked, Decimal)> parts,
   Map<int, List<DoseHistory>> histories,
 ) {
   const month = Duration(days: 28);
   final dates = <int, Date>{};
+  final inParts = {for (final (part, amount) in parts) part: amount};
+  final taken = {for (final (part, _) in parts) part: 0};
+  final usedUp = <Stocked>{};
+  final amounts = {
+    for (final MapEntry(key: person, value: histories) in histories.entries)
+      person: {
+        for (final history in histories)
+          if (history._amountAsNeeded case final amount?) amount,
+      },
+  };
+  final asNeeded = {
+    for (final MapEntry(key: person, :value) in amounts.entries)
+      if (value.isNotEmpty) person,
+  };
   final today = Date.today();
   final horizon = today.add(const Duration(days: 365));
   for (var from = today;
-      from.isBefore(horizon) && dates.length < histories.length;
+      from.isBefore(horizon) &&
+          (dates.length < histories.length || usedUp.length < parts.length);
       from = from.add(month)) {
     final doses = [
       for (final MapEntry(key: person, value: histories) in histories.entries)
@@ -197,6 +249,19 @@ Map<int, Date> _runOutDates(
             (person, dose),
     ].sortedBy((it) => it.$2.dateTime);
     for (final (person, dose) in doses) {
+      if (dose.due.dose > Decimal.zero) {
+        amounts[person]!.add(dose.due.dose);
+        for (final (part, _) in parts) {
+          if (usedUp.contains(part) || !part.isFor(person)) continue;
+          if (inParts[part]! < dose.due.dose) {
+            usedUp.add(part);
+            continue;
+          }
+          inParts[part] = inParts[part]! - dose.due.dose;
+          taken[part] = taken[part]! + 1;
+          break;
+        }
+      }
       if (dates.containsKey(person)) continue;
       final own = left[person] ?? Decimal.zero;
       final shared = left[null] ?? Decimal.zero;
@@ -210,15 +275,31 @@ Map<int, Date> _runOutDates(
       left[null] = shared - (amount - fromOwn);
     }
   }
-  return dates;
+  return (
+    dates: dates,
+    doses: {
+      for (final (part, amount) in parts)
+        if ({
+          for (final MapEntry(key: person, :value) in amounts.entries)
+            if (part.isFor(person)) ...value,
+        }
+            case final drawn when drawn.isNotEmpty)
+          if (drawn.length == 1)
+            part: (amount / drawn.single).floor().toInt()
+          else if (usedUp.contains(part) && !asNeeded.any(part.isFor))
+            part: taken[part]!,
+    },
+  );
 }
 
 /// @agent claude-opus-5-6
 extension on DoseHistory {
-  Medicine get _medicine => (
-        regimen.schedule.molecule,
-        regimen.schedule.administrationRoute,
-        regimen.schedule.ester,
-        regimen.schedule.dosingBasis,
-      );
+  Medicine get _medicine => regimen.schedule.medicine;
+
+  Decimal? get _amountAsNeeded => regimen.isRunning &&
+          regimen.schedule.scheduling is AsNeededSchedule &&
+          regimen.currentRule.dose > Decimal.zero &&
+          !regimen.state.reminderOnly
+      ? regimen.currentRule.dose
+      : null;
 }

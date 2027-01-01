@@ -364,6 +364,7 @@ class MedicationIntakeManager {
           molecule: schedule.molecule,
           administrationRoute: schedule.administrationRoute,
           ester: schedule.ester,
+          injectionType: regimen.state.injectionType,
           dosingBasis: schedule.dosingBasis,
         ),
     ]);
@@ -409,7 +410,8 @@ class MedicationIntakeManager {
           isMeasured ? suggestConsumableItems(schedule: schedule) : const [],
       schedule: schedule,
       placements: placement == null ? const [] : [placement],
-      injectionType: suggestInjectionType(scheduleId: schedule.id),
+      injectionType: _regimenOf(schedule).state.injectionType ??
+          suggestInjectionType(scheduleId: schedule.id),
       deadSpace: suggestDeadSpace(scheduleId: schedule.id),
     ));
   }

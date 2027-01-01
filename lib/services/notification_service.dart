@@ -22,6 +22,7 @@ typedef NotificationPayload = ({
   DateTime scheduledTime,
   Date? scheduledDate,
   TimeOfDay? slotTime,
+  List<RemindedDose> together,
   int? notificationId,
 });
 
@@ -106,6 +107,7 @@ class NotificationService {
   static const _utcOffsetKey = 'utcOffset';
   static const _scheduledDateKey = 'scheduledDate';
   static const _slotTimeKey = 'slotTime';
+  static const _togetherKey = 'together';
   static const _showJustTakenKey = 'showJustTaken';
   static const _justTakenLabelKey = 'justTakenLabel';
   static const _skipLabelKey = 'skipLabel';
@@ -119,6 +121,7 @@ class NotificationService {
     required DateTime scheduledTime,
     Date? scheduledDate,
     TimeOfDay? slotTime,
+    List<RemindedDose> together = const [],
     bool showJustTakenAction = false,
     String? justTakenLabel,
     String? skipLabel,
@@ -133,6 +136,8 @@ class NotificationService {
         if (scheduledDate != null)
           _scheduledDateKey: formatSlotDate(scheduledDate),
         if (slotTime != null) _slotTimeKey: formatSlotTime(slotTime),
+        if (together.isNotEmpty)
+          _togetherKey: [for (final dose in together) encodeDose(dose)],
         if (showJustTakenAction) _showJustTakenKey: true,
         if (showJustTakenAction && justTakenLabel != null)
           _justTakenLabelKey: justTakenLabel,
@@ -168,6 +173,9 @@ class NotificationService {
       scheduledTime: scheduledTime,
       scheduledDate: parseSlotDate(decoded[_scheduledDateKey] as String?),
       slotTime: parseSlotTime(decoded[_slotTimeKey] as String?),
+      together: scheduleId is int && decoded.containsKey(_togetherKey)
+          ? decodeDoses(decoded).skip(1).toList()
+          : const <RemindedDose>[],
       notificationId: notificationId,
     );
   }
@@ -298,6 +306,7 @@ class NotificationService {
     required DateTime scheduledTime,
     Date? scheduledDate,
     TimeOfDay? slotTime,
+    List<RemindedDose> together = const [],
     bool showJustTakenAction = false,
     String? justTakenLabel,
     String? skipLabel,
@@ -310,6 +319,7 @@ class NotificationService {
       scheduledTime: scheduledTime,
       scheduledDate: scheduledDate,
       slotTime: slotTime,
+      together: together,
       showJustTakenAction: showJustTakenAction,
       justTakenLabel: justTakenLabel,
       skipLabel: skipLabel,

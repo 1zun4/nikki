@@ -77,6 +77,7 @@ void main() {
     expect(weekly.shareLeftAtNext, 0.5);
     expect(weekly.highest, 2);
     expect(weekly.lowest, 1);
+    expect(weekly.highestToLowest, 2);
     expect(weekly.hoursUntilNearlyLevel, 840);
     expect(RepeatedDose.shareOfLevelReached, 0.96875);
   });
@@ -87,6 +88,7 @@ void main() {
     expect(daily.shareLeftAtNext, 0.25);
     expect(daily.highest, closeTo(4 / 3, 1e-12));
     expect(daily.lowest, closeTo(1 / 3, 1e-12));
+    expect(daily.highestToLowest, 4);
     expect(daily.curve.last.hours, 96);
     expect(daily.curve.last.amount, closeTo(0.25 * 85 / 64, 1e-12));
   });

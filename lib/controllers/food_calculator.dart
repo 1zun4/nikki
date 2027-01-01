@@ -67,6 +67,7 @@ FoodReport buildFoodReport(
     patternWindow: patternWindow,
     averages: averagesOf(averageWindow),
     goalDays: _goalDays(averageWindow),
+    goalRuns: _goalRuns(whole),
     mealShares: mealSharesOf(patternWindow),
     weekdays: [
       for (var weekday = 1; weekday <= 7; weekday++)
@@ -287,6 +288,17 @@ List<FoodDay> _lastDays(List<FoodDay> whole, int count) {
     within: compared.where((isWithin) => isWithin).length,
     days: compared.length,
   );
+}
+
+/// @agent claude-opus-5-6
+({int longest, int current}) _goalRuns(List<FoodDay> days) {
+  var longest = 0;
+  var current = 0;
+  for (final isWithin in days.map((day) => day.isWithinGoal).nonNulls) {
+    current = isWithin ? current + 1 : 0;
+    longest = math.max(longest, current);
+  }
+  return (longest: longest, current: current);
 }
 
 /// @agent claude-opus-5-6

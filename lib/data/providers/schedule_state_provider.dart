@@ -4,6 +4,7 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/site_group.dart';
 import 'package:mona/data/model/skipped_dose.dart';
@@ -40,6 +41,8 @@ class ScheduleStateProvider extends ChangeNotifier {
   SyringeSize? syringeOf(int intakeId) => _syringes[intakeId];
 
   MealTiming? mealTimingOf(int scheduleId) => _states[scheduleId]?.mealTiming;
+
+  ScheduleColor? colorOf(int scheduleId) => _states[scheduleId]?.color;
 
   List<SiteGroup> get siteGroups => _siteGroups;
 

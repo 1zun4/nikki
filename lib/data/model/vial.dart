@@ -182,6 +182,19 @@ class Vial {
         if (keepsStrengths != null) 'keepsStrengths': keepsStrengths ? 1 : 0,
       });
 
+  Vial get another => withColumns({
+        'id': 0,
+        'supplyItemId': null,
+        'batchId': null,
+        'lot': null,
+        'note': null,
+        'mixedOn': null,
+        'openedOn': null,
+        'expiresOn': null,
+        'discardOn': null,
+        'keepsStrengths': 0,
+      });
+
   List<(CompoundPart, Rational)> partsIn(Rational amount) {
     final total = parts.fold(
         Rational.zero, (sum, part) => sum + part.amount.toRational());
@@ -297,6 +310,7 @@ class SupplyAdjustment {
   final Decimal change;
   final String reason;
   final DateTime dateTime;
+  final String? note;
 
   const SupplyAdjustment({
     required this.id,
@@ -304,6 +318,7 @@ class SupplyAdjustment {
     required this.change,
     required this.reason,
     required this.dateTime,
+    this.note,
   });
 
   factory SupplyAdjustment.fromMap(Map<String, Object?> map) =>
@@ -313,6 +328,7 @@ class SupplyAdjustment {
         change: Decimal.parse(map['change'] as String),
         reason: map['reason'] as String,
         dateTime: _time(map['dateTime'])!,
+        note: map['note'] as String?,
       );
 
   DateTime? get time => _reasonsWithoutTime.contains(reason) ? null : dateTime;
@@ -323,6 +339,7 @@ class SupplyAdjustment {
         'change': '$change',
         'reason': reason,
         'dateTime': dateTime.toUtc().toIso8601String(),
+        'note': note,
       };
 }
 

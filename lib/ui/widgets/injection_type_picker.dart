@@ -10,9 +10,10 @@ import 'package:mona/i18n/helpers/injection_type_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
+/// @agent claude-opus-5-6
 class InjectionTypePicker extends StatelessWidget {
-  final InjectionType value;
-  final ValueChanged<InjectionType> onChanged;
+  final InjectionType? value;
+  final ValueChanged<InjectionType?> onChanged;
 
   const InjectionTypePicker({
     super.key,
@@ -21,7 +22,7 @@ class InjectionTypePicker extends StatelessWidget {
   });
 
   Future<void> _openTypeSheet(BuildContext context) async {
-    final selected = await showModalBottomSheet<InjectionType>(
+    final selected = await showModalBottomSheet<({InjectionType? type})>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
@@ -29,20 +30,21 @@ class InjectionTypePicker extends StatelessWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
-            for (final type in InjectionType.values)
+            for (final type in [...InjectionType.values, null])
               ListTile(
-                title: Text(type.localizedName),
+                title: Text(type?.localizedName ?? t.injectionTypeNotChosen),
+                subtitle: type == null ? null : Text(type.localizedWhere),
                 trailing:
                     type == value ? const Icon(Symbols.check_rounded) : null,
-                onTap: () => Navigator.of(sheetContext).pop(type),
+                onTap: () => Navigator.of(sheetContext).pop((type: type)),
               ),
           ],
         ),
       ),
     );
 
-    if (selected == null || selected == value) return;
-    onChanged(selected);
+    if (selected == null || selected.type == value) return;
+    onChanged(selected.type);
   }
 
   @override
@@ -52,8 +54,8 @@ class InjectionTypePicker extends StatelessWidget {
       margin: EdgeInsets.symmetric(vertical: 8),
       children: [
         TappableListTile(
-          title: value.localizedName,
-          subtitle: t.injectionType,
+          title: value?.localizedName ?? t.injectionTypeNotChosen,
+          subtitle: value == null ? t.injectionTypeQuestion : t.injectionType,
           trailing: const Icon(Symbols.syringe_rounded),
           onTap: () => _openTypeSheet(context),
         ),

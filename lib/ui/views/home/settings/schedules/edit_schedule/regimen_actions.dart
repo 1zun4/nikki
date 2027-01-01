@@ -114,7 +114,10 @@ class RegimenActions extends StatelessWidget {
       context: context,
       builder: (_) => _ActionDialog(action: action, regimen: regimen),
     );
-    if (answer == null) return;
+    if (answer == null || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final date =
+        answer.startDate.format(DateFormat.yMMMd(context.intlLanguageTag));
     await manager.change(
       regimen,
       schedule: regimen.schedule.copyWith(startDate: answer.startDate),
@@ -122,6 +125,23 @@ class RegimenActions extends StatelessWidget {
       status: action.status,
       reason: answer.reason,
       symptoms: answer.symptoms,
+    );
+    if (action != _Action.realign ||
+        answer.startDate == regimen.schedule.startDate ||
+        !messenger.mounted) {
+      return;
+    }
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 8),
+        persist: false,
+        content: Text(t.countsFromDate(date: date)),
+        action: SnackBarAction(
+          label: t.undo,
+          onPressed: () => manager.undoRealigning(regimen, answer.startDate),
+        ),
+      ),
     );
   }
 

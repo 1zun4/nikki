@@ -1,4 +1,5 @@
 import 'package:decimal/decimal.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/import/peptide_tracker/labels.dart';
 import 'package:mona/services/import/source.dart';
@@ -46,6 +47,12 @@ class ExportEntry {
     if (value is Map || value is List) return null;
     _read.add(field);
     return isFilled(value) ? '$value'.trim() : null;
+  }
+
+  ScheduleColor? color(String field) {
+    final color = ScheduleColor.named('${_values[field] ?? ''}');
+    if (color != null) _read.add(field);
+    return color;
   }
 
   List<String> texts(String field) {

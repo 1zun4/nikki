@@ -5,7 +5,14 @@ import 'package:mona/data/providers/household.dart';
 import 'package:mona/i18n/helpers/person_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/people_store.dart';
+import 'package:mona/ui/views/home/settings/application_sites_page.dart';
+import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
+import 'package:mona/ui/views/household/people_stack.dart';
 import 'package:mona/ui/views/household/person_name_field.dart';
+import 'package:mona/ui/views/intakes/intakes_page.dart';
+import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
+import 'package:mona/ui/views/supplies/pharmacy_page.dart';
+import 'package:mona/ui/views/symptoms/symptoms_page.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
@@ -15,17 +22,49 @@ import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
 extension on Belongings {
-  List<String> get localized => [
-        for (final (count, text) in [
-          (schedules, t.countedSchedules(count: schedules)),
-          (doses, t.countedDoses(count: doses)),
-          (supplies, t.countedSupplies(count: supplies)),
-          (siteGroups, t.countedSiteGroups(count: siteGroups)),
-          (bloodTests, t.countedBloodTests(count: bloodTests)),
-          (symptoms, t.countedSymptoms(count: symptoms)),
+  List<(String, Widget)> get counted => [
+        for (final (count, text, page) in [
+          (schedules, t.countedSchedules(count: schedules), SchedulesPage()),
+          (
+            doses,
+            t.countedDoses(count: doses),
+            _TabPage(title: t.nav_intakes, page: IntakesPage()),
+          ),
+          (
+            supplies,
+            t.countedSupplies(count: supplies),
+            _TabPage(title: t.nav_supplies, page: const PharmacyPage()),
+          ),
+          (
+            siteGroups,
+            t.countedSiteGroups(count: siteGroups),
+            const ApplicationSitesPage(),
+          ),
+          (
+            bloodTests,
+            t.countedBloodTests(count: bloodTests),
+            BloodTestPage(),
+          ),
+          (
+            symptoms,
+            t.countedSymptoms(count: symptoms),
+            const SymptomsPage(),
+          ),
         ])
-          if (count > 0) text,
+          if (count > 0) (text, page),
       ];
+}
+
+/// @agent claude-opus-5-6
+class _TabPage extends StatelessWidget {
+  final String title;
+  final Widget page;
+
+  const _TabPage({required this.title, required this.page});
+
+  @override
+  Widget build(BuildContext context) =>
+      Scaffold(appBar: AppBar(title: Text(title)), body: page);
 }
 
 /// @agent claude-opus-5-6
@@ -77,7 +116,7 @@ class _PersonPageState extends State<PersonPage> {
       title: t.deletePersonQuestion(name: person.localizedName),
       content: [
         t.deletePersonHint,
-        belongings.localized.map((it) => '• $it').join('\n'),
+        belongings.counted.map((it) => '• ${it.$1}').join('\n'),
         t.deletePersonSupplies,
       ].where((it) => it.isNotEmpty).join('\n\n'),
     );
@@ -117,10 +156,21 @@ class _PersonPageState extends State<PersonPage> {
           onChanged: () => setState(() {}),
         ),
         if (person.isYourself) FormInfoText(infoText: t.yourselfHint),
-        if (_belongings?.localized case final lines? when lines.isNotEmpty)
+        if (_belongings?.counted case final lines? when lines.isNotEmpty)
           TitledCard(
             title: t.theirDiary,
-            children: [for (final line in lines) ListTile(title: Text(line))],
+            children: [
+              for (final (text, page) in lines)
+                TappableListTile(
+                  title: text,
+                  trailing: person.isArchived
+                      ? null
+                      : const Icon(Symbols.chevron_right_rounded),
+                  onTap: person.isArchived
+                      ? null
+                      : () => context.openFor(person.id, (_) => page),
+                ),
+            ],
           ),
         if (!person.isYourself)
           TitledCard(

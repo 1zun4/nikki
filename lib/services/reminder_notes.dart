@@ -64,6 +64,29 @@ TimeOfDay? parseSlotTime(String? raw) {
 /// @agent claude-opus-5-6
 enum ReminderNoteKind { taken, skipped }
 
+typedef RemindedDose = ({int scheduleId, Date? date, TimeOfDay? time});
+
+/// @agent claude-opus-5-6
+Map<String, Object?> encodeDose(RemindedDose dose) => {
+      'scheduleId': dose.scheduleId,
+      if (dose.date case final date?) 'scheduledDate': formatSlotDate(date),
+      if (dose.time case final time?) 'slotTime': formatSlotTime(time),
+    };
+
+/// @agent claude-opus-5-6
+List<RemindedDose> decodeDoses(Map<dynamic, dynamic> payload) => [
+      for (final dose in [
+        payload,
+        if (payload['together'] case final List<dynamic> others) ...others,
+      ])
+        if (dose case {'scheduleId': final int scheduleId})
+          (
+            scheduleId: scheduleId,
+            date: parseSlotDate(dose['scheduledDate'] as String?),
+            time: parseSlotTime(dose['slotTime'] as String?),
+          ),
+    ];
+
 /// @agent gemini-4-neon
 class ReminderNote {
   final ReminderNoteKind kind;
@@ -201,19 +224,22 @@ Future<bool> recordReminderAction(
     return false;
   }
   if (decoded is! Map) return false;
-  final scheduleId = decoded['scheduleId'];
+  final doses = decodeDoses(decoded);
   final scheduledTime = (decoded['scheduledTime'] as String?)?.toDateTimeOrNull;
-  if (scheduleId is! int || scheduledTime == null) return false;
+  if (doses.isEmpty || scheduledTime == null) return false;
 
-  final note = ReminderNote(
-    kind: kind,
-    scheduleId: scheduleId,
-    scheduledTime: scheduledTime,
-    scheduledDate: parseSlotDate(decoded['scheduledDate'] as String?),
-    slotTime: parseSlotTime(decoded['slotTime'] as String?),
-    tappedAtUtc: clock.now().toUtc(),
-  );
-  await store.write(note.storageKey, note.toJson());
+  final tappedAt = clock.now().toUtc();
+  for (final dose in doses) {
+    final note = ReminderNote(
+      kind: kind,
+      scheduleId: dose.scheduleId,
+      scheduledTime: scheduledTime,
+      scheduledDate: dose.date,
+      slotTime: dose.time,
+      tappedAtUtc: tappedAt,
+    );
+    await store.write(note.storageKey, note.toJson());
+  }
   if (response.id case final id?) {
     final cancel = cancelNotification ??
         ((int nId) => FlutterLocalNotificationsPlugin().cancel(id: nId));

@@ -19,12 +19,16 @@ class BlendParts extends StatelessWidget {
   final List<CompoundPart> parts;
   final ValueChanged<List<CompoundPart>> onChanged;
   final VialProblem? problem;
+  final bool isFixed;
+  final Set<String> excludes;
 
   const BlendParts({
     super.key,
     required this.parts,
     required this.onChanged,
     this.problem,
+    this.isFixed = false,
+    this.excludes = const {},
   });
 
   Future<void> _add(BuildContext context) async {
@@ -33,8 +37,11 @@ class BlendParts extends StatelessWidget {
       MaterialPageRoute<Molecule>(
         fullscreenDialog: true,
         builder: (_) => CompoundPickerPage(
-          excludeTablets: true,
-          excludeKeys: {for (final part in parts) part.normalizedCompound},
+          singleOnly: true,
+          excludeKeys: {
+            ...excludes,
+            for (final part in parts) part.normalizedCompound,
+          },
         ),
       ),
     );
@@ -50,29 +57,51 @@ class BlendParts extends StatelessWidget {
     if (part != null) onChanged([...parts, part]);
   }
 
+  Future<void> _edit(BuildContext context, int index) async {
+    final part = parts[index];
+    final changed = await showDialog<CompoundPart>(
+      context: context,
+      builder: (_) => IngredientAmountDialog(
+        molecule: part.molecule,
+        initialUnit: part.effectiveDisplayUnit ?? DoseUnit.mg,
+        amount: part.hasAmount ? part.displayAmount : null,
+      ),
+    );
+    if (changed != null) onChanged([...parts]..[index] = changed);
+  }
+
   @override
   Widget build(BuildContext context) => TitledCard(
         title: t.blendParts,
         children: [
           for (final (index, part) in parts.indexed)
-            ListTile(
-              title: Text(part.molecule.localizedName),
-              subtitle: Text(
-                part.localizedShare(part.amount.toRational()),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              trailing: IconButton(
-                tooltip: '${t.delete}: ${part.molecule.localizedName}',
-                icon: const Icon(Symbols.delete_rounded),
-                onPressed: () => onChanged([...parts]..removeAt(index)),
+            Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                key: ValueKey('blendPart_${part.normalizedCompound}'),
+                title: Text(part.molecule.localizedName),
+                subtitle: part.hasAmount
+                    ? Text(
+                        part.localizedShare(part.amount.toRational()),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      )
+                    : ProblemText(VialProblem.noDose.localizedText),
+                trailing: isFixed
+                    ? const Icon(Symbols.edit_rounded)
+                    : IconButton(
+                        tooltip: '${t.delete}: ${part.molecule.localizedName}',
+                        icon: const Icon(Symbols.delete_rounded),
+                        onPressed: () => onChanged([...parts]..removeAt(index)),
+                      ),
+                onTap: () => _edit(context, index),
               ),
             ),
-          if (problem case final problem?)
+          if (problem case final problem? when problem != VialProblem.noDose)
             Padding(
               padding: const EdgeInsets.all(16),
               child: ProblemText(problem.localizedText),
             ),
-          if (parts.length < 5)
+          if (!isFixed && parts.length < 10)
             TappableListTile(
               key: const ValueKey('addBlendPart'),
               leading: const Icon(Symbols.add_rounded),

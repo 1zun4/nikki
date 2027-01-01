@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/services/notification_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -309,6 +310,7 @@ void main() {
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
         scheduledDate: null,
         slotTime: null,
+        together: const <RemindedDose>[],
         notificationId: 99,
       ));
     });
@@ -362,6 +364,7 @@ void main() {
         scheduledTime: DateTime(2026, 2, 8, 9, 0),
         scheduledDate: null,
         slotTime: null,
+        together: const <RemindedDose>[],
         notificationId: 7,
       ));
     });

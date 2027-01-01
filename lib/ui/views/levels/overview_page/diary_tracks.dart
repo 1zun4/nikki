@@ -23,6 +23,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/track_line.dart';
 import 'package:mona/data/model/units.dart';
@@ -132,8 +133,8 @@ mixin DiaryTracks<T extends StatefulWidget> on State<T> {
         ...curveTracks(compoundCurves(
           intakes: context.read<MedicationIntakeProvider>().intakes,
           supplies: supplies,
-          schedules: const [],
-          regimenOf: Regimen.new,
+          schedules: context.read<MedicationScheduleProvider>().schedules,
+          regimenOf: context.regimens,
           compoundFor: context.read<PreferencesService>().compoundFor,
           facts: context.readOrNull<FactProvider>()?.allFacts ?? const [],
         )),
@@ -420,6 +421,8 @@ List<Track> curveTracks(List<CompoundCurve> curves) {
             curve.key.compound,
             curve.key.unit,
             curve.key.route.name,
+            if (curve.ester case final ester?) ester.name,
+            if (curve.injectionType case final type?) type.name,
           ].join(':'),
           group: TrackGroup.curves,
           name: '${curves.titleOf(curve)}, ${t.curveLeft.toLowerCase()}',
@@ -541,6 +544,11 @@ List<Track> doseTracks(
       states: states,
       running: _rangesOf(running),
       compound: compound,
+      colors: {
+        for (final history in histories)
+          if (history.regimen.schedule.molecule.normalizedName == compound)
+            if (history.regimen.state.color case final color?) color,
+      }.toList(),
       page: (_) => DoseCalendarPage(
         scheduleId: schedules
             .where((it) => it.molecule.normalizedName == compound)
@@ -569,6 +577,7 @@ MarkTrack _doseTrack({
   required WidgetBuilder page,
   List<DayRange> running = const [],
   String? compound,
+  List<ScheduleColor> colors = const [],
 }) =>
     MarkTrack(
       key: key,
@@ -583,6 +592,7 @@ MarkTrack _doseTrack({
       running: running,
       compound: compound,
       page: page,
+      colors: colors,
     );
 
 /// @agent claude-opus-5-6

@@ -4,16 +4,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'dart:convert';
+
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/vial.dart';
+import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../fixtures.dart';
 
 void main() {
@@ -144,6 +149,53 @@ void main() {
         final deleted = (await PreferencesService.init()).compoundFor(d3)!;
         expect(deleted.halfLifeHours, isNull);
         expect(deleted.displayUnit, DoseUnit.iu);
+      });
+
+      test('a half-life typed for an ester leaves the others alone', () async {
+        const testosterone = KnownMolecules.testosterone;
+        final service = await PreferencesService.init();
+        await service.setHalfLife(testosterone, Decimal.fromInt(100));
+        await service.setHalfLife(testosterone, Decimal.fromInt(108),
+            ester: Ester.enanthate);
+        await service.setHalfLife(testosterone, Decimal.fromInt(192),
+            ester: Ester.cypionate);
+
+        final typed =
+            (await PreferencesService.init()).compoundFor(testosterone)!;
+        expect(typed.halfLifeHours, Decimal.fromInt(100));
+        expect(typed.halfLivesOfEsters, {
+          Ester.enanthate: Decimal.fromInt(108),
+          Ester.cypionate: Decimal.fromInt(192),
+        });
+
+        await service.setHalfLife(testosterone, null, ester: Ester.enanthate);
+        await service.setHalfLife(testosterone, null);
+        final deleted =
+            (await PreferencesService.init()).compoundFor(testosterone)!;
+        expect(deleted.halfLifeHours, isNull);
+        expect(
+            deleted.halfLivesOfEsters, {Ester.cypionate: Decimal.fromInt(192)});
+      });
+
+      test('an ingredient of a vial is in use', () async {
+        final service = await PreferencesService.init();
+        final db = await AppDatabase.getInstance().database;
+        await db.insert(
+          'nikki_vials',
+          Vial(
+            id: 1,
+            stage: VialStage.powder,
+            molecule: const Molecule(name: 'repair mix', massUnit: 'mg'),
+            amount: Decimal.fromInt(15),
+            parts: [
+              CompoundPart(compound: 'own part', amount: Decimal.fromInt(10)),
+              CompoundPart(compound: 'kpv', amount: Decimal.fromInt(5)),
+            ],
+          ).toMap(),
+        );
+        expect(await service.isCompoundInUse('Own part'), isTrue);
+        expect(await service.isCompoundInUse('repair mix'), isTrue);
+        expect(await service.isCompoundInUse('another part'), isFalse);
       });
 
       test('should remove molecule by normalized name', () async {

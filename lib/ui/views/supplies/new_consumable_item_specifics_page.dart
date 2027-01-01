@@ -9,6 +9,7 @@ import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
+import 'package:mona/ui/views/household/kept_for_field.dart';
 import 'package:mona/ui/widgets/dropdowns/consumable_type_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/needle_type_dropdown.dart';
 import 'package:mona/ui/widgets/dropdowns/syringe_type_dropdown.dart';
@@ -19,22 +20,32 @@ import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
 
+/// @agent claude-opus-5-6
 class NewConsumableItemSpecificsPage extends StatefulWidget {
   final String name;
+  final ConsumableSupplyItem? like;
+  final int? keptFor;
 
-  const NewConsumableItemSpecificsPage({super.key, required this.name});
+  const NewConsumableItemSpecificsPage({
+    super.key,
+    required this.name,
+    this.like,
+    this.keptFor,
+  });
 
   @override
   State<NewConsumableItemSpecificsPage> createState() =>
       _NewConsumableItemSpecificsPageState();
 }
 
+/// @agent claude-opus-5-6
 class _NewConsumableItemSpecificsPageState
     extends State<NewConsumableItemSpecificsPage> {
   late TextEditingController _amountController;
   ConsumableType? _consumableType;
   SyringeType? _syringeType;
   NeedleType? _needleType;
+  late int? _keptFor = widget.keptFor;
 
   String? get _amountError =>
       ConsumableSupplyItem.validateAmount(_amountController.text);
@@ -68,7 +79,8 @@ class _NewConsumableItemSpecificsPageState
   void _addItem() async {
     final item = _buildItem(_consumableType!);
     final created =
-        await Provider.of<SupplyItemProvider>(context, listen: false).add(item);
+        await Provider.of<SupplyItemProvider>(context, listen: false)
+            .add(item, keptFor: _keptFor);
 
     if (!mounted) return;
     Navigator.of(context, rootNavigator: true).pop(created);
@@ -78,6 +90,11 @@ class _NewConsumableItemSpecificsPageState
   void initState() {
     super.initState();
     _amountController = TextEditingController();
+    if (widget.like case final like?) {
+      _consumableType = ConsumableType.of(like);
+      if (like is Syringe) _syringeType = like.syringeType;
+      if (like is Needle) _needleType = like.needleType;
+    }
   }
 
   @override
@@ -124,6 +141,10 @@ class _NewConsumableItemSpecificsPageState
           onChanged: _refresh,
           inputType: TextInputType.number,
           regexFormatter: RegexPatterns.intNumber,
+        ),
+        KeptForField(
+          person: _keptFor,
+          onChanged: (person) => setState(() => _keptFor = person),
         ),
       ],
     );

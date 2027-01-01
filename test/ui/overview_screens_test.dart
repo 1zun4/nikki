@@ -13,18 +13,24 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
+import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/lab_result.dart';
 import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/time_window.dart';
 import 'package:mona/data/model/units.dart';
@@ -106,7 +112,7 @@ void main() {
           .load();
     }
     topics = [
-      for (final name in ['semaglutide', 'biotin'])
+      for (final name in ['semaglutide', 'biotin', 'testosterone'])
         FactTopicMapper.fromJson(
             File('assets/facts/$name.json').readAsStringSync()),
     ];
@@ -273,6 +279,53 @@ void main() {
       expect(find.byType(CurveLabel), findsOneWidget);
     });
 
+    testDiary('knows from the schedule how a dose was injected',
+        (tester) async {
+      await tester.runAsync(() async {
+        await db.insert(
+          'medication_schedules',
+          MedicationSchedule(
+            id: 5,
+            name: 'Shot',
+            dose: Decimal.fromInt(100),
+            scheduling: const AsNeededSchedule(),
+            startDate: ago(30),
+            molecule: KnownMolecules.testosterone,
+            administrationRoute: AdministrationRoute.injection,
+            dosingBasis: DosingBasis.mass,
+            ester: Ester.cypionate,
+          ).toMap(),
+        );
+        await db.insert(
+          'nikki_schedule_states',
+          const ScheduleState(
+            scheduleId: 5,
+            injectionType: InjectionType.intramuscular,
+          ).toMap(),
+        );
+        await db.insert(
+          'medication_intakes',
+          MedicationIntake(
+            id: 6,
+            takenDateTime: ago(3).toDateTime().toUtc(),
+            takenTimeZone: 'Europe/Paris',
+            takenDose: Decimal.fromInt(100),
+            scheduleId: 5,
+            molecule: KnownMolecules.testosterone,
+            administrationRoute: AdministrationRoute.injection,
+            dosingBasis: DosingBasis.mass,
+            ester: Ester.cypionate,
+          ).toMap(),
+        );
+        await load();
+      });
+      final track = (await tracksOf(tester)).singleWhere((it) =>
+          it.key == 'curve:testosterone:mg:injection:cypionate:intramuscular');
+      await show(tester, Builder(builder: track.page!));
+      expect(find.text(t.halfLifeMissingHow), findsNothing);
+      expect(find.byKey(const ValueKey('curveSource')), findsOneWidget);
+    });
+
     testDiary('says what will stand here in an empty diary', (tester) async {
       await tester.runAsync(load);
       await show(tester, const OverviewPage());
@@ -335,6 +388,34 @@ void main() {
   });
 
   group('the rows', () {
+    testDiary('carry the colors of their schedules', (tester) async {
+      await tester.runAsync(() async {
+        await fillDiary(db, now);
+        await db.update('nikki_schedule_states', {'color': 'orange'},
+            where: 'id = ?', whereArgs: [semaglutideId]);
+        if (await db.query('nikki_schedule_states',
+                where: 'id = ?', whereArgs: [semaglutideId])
+            case []) {
+          await db.insert('nikki_schedule_states',
+              {'id': semaglutideId, 'color': 'orange'});
+        }
+        await load();
+      });
+      final tracks = await tracksOf(tester);
+      expect(
+        {
+          for (final track in tracks)
+            if (track.colors.isNotEmpty) track.key: track.colors,
+        },
+        {
+          tracks
+              .firstWhere((it) =>
+                  it.group == TrackGroup.doses && it.name == 'Semaglutide')
+              .key: [ScheduleColor.orange],
+        },
+      );
+    });
+
     testDiary('keep their order and leave out what is gone', (tester) async {
       await fill(tester);
       await tester.runAsync(() => preferences.setOverviewRows(

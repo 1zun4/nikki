@@ -1,6 +1,5 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -31,11 +30,8 @@ class _CountedStartPageState extends State<CountedStartPage>
     with Saving<CountedStartPage> {
   late final VialHistory _before =
       context.read<SupplyItemProvider>().historyOf(widget.itemId)!;
-  late final Molecule _molecule = widget.wanted ??
-      (_before.item.molecule.massUnit == DoseUnit.pieces.symbol
-          ? activeCompoundFor(_before.item.molecule)?.toMolecule()
-          : null) ??
-      _before.item.molecule;
+  late final Molecule _molecule =
+      widget.wanted ?? _before.item.molecule.inKnownUnit;
   late final CountedEntry _entry =
       CountedEntry.of(_before, molecule: _molecule);
 

@@ -30,11 +30,13 @@ class AdjustVialPage extends StatefulWidget {
 class _AdjustVialPageState extends State<AdjustVialPage>
     with Saving<AdjustVialPage> {
   final _volume = TextEditingController();
+  final _note = TextEditingController();
   AdjustmentReason _reason = AdjustmentReason.counted;
 
   @override
   void dispose() {
     _volume.dispose();
+    _note.dispose();
     super.dispose();
   }
 
@@ -56,7 +58,12 @@ class _AdjustVialPageState extends State<AdjustVialPage>
       submitButtonKey: const ValueKey('adjustVialSave'),
       isFormValid: !isSaving && left != null && !isTooMuch,
       saveChanges: () => save(
-        (store) => store.adjust(widget.item.id, left: left!, reason: _reason),
+        (store) => store.adjust(
+          widget.item.id,
+          left: left!,
+          reason: _reason,
+          note: switch (_note.text.trim()) { '' => null, final text => text },
+        ),
       ),
       fields: [
         TitledCard(
@@ -91,6 +98,13 @@ class _AdjustVialPageState extends State<AdjustVialPage>
               ),
           ],
           onChanged: (reason) => setState(() => _reason = reason ?? _reason),
+        ),
+        FormTextField(
+          controller: _note,
+          label: t.notes,
+          fieldKey: const ValueKey('adjustVialNote'),
+          inputType: TextInputType.text,
+          onChanged: () {},
         ),
         if (left != null && !isTooMuch)
           VialContentsCard(

@@ -12,4 +12,10 @@ extension InjectionTypeL10n on InjectionType {
         InjectionType.subcutaneous => t.subcutaneous,
         InjectionType.intravenous => t.intravenous,
       };
+
+  String get localizedWhere => switch (this) {
+        InjectionType.intramuscular => t.injectionIntoMuscle,
+        InjectionType.subcutaneous => t.injectionUnderSkin,
+        InjectionType.intravenous => t.injectionIntoVein,
+      };
 }

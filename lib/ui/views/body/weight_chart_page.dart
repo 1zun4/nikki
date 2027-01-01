@@ -216,8 +216,9 @@ class _WeightChartPageState extends State<WeightChartPage> {
                       ),
                   ],
                 ),
-              const FactsCard(
+              FactsCard(
                 factIds: [
+                  if (report.bmi25Kg != null) 'bmi_who_classes',
                   'weight_day_to_day',
                   'weight_weekly_rhythm',
                   'weight_short_term_fat_free',

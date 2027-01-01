@@ -25,7 +25,11 @@ extension on PatrolIntegrationTester {
     )).tap();
   }
 
-  Future<void> addSchedule(String name, String dose) async {
+  Future<void> addSchedule(
+    String name,
+    String dose, {
+    bool isAsNeeded = true,
+  }) async {
     await openSchedules();
     await this(Symbols.add_rounded).tap();
     await this(const ValueKey('newScheduleName')).scrollTo().enterText(name);
@@ -34,8 +38,14 @@ extension on PatrolIntegrationTester {
     await this('Injection').last.tap();
     await this(const ValueKey('newScheduleAmount')).scrollTo().enterText(dose);
     await tapKey('newScheduleNext');
-    await tapKey('schedulingTypePicker');
-    await this('As needed').scrollTo().tap();
+    if (isAsNeeded) {
+      await tapKey('schedulingTypePicker');
+      await this('As needed').scrollTo().tap();
+    } else {
+      await tapKey('schedulingTypePicker');
+      await tapKey('scheduleTypeInterval');
+      await this(const ValueKey('newScheduleEvery')).scrollTo().enterText('7');
+    }
     await tapKey('newScheduleSave');
     await this(ListTile).containing(name).waitUntilVisible();
     await leavePage();
@@ -104,6 +114,38 @@ void main() {
         .$(find.textContaining(RegExp(r'^2\smg')))
         .waitUntilVisible();
     expect($(_intakes).$(find.textContaining(RegExp(r'^3\smg'))), findsNothing);
+  });
+
+  patrolTest('everybody on Home, each dose in its own diary', ($) async {
+    await $.launchApp();
+    await $.addSchedule('My shot', '2', isAsNeeded: false);
+    await $.addSchedule('Their shot', '3', isAsNeeded: false);
+    await $.addPerson('Alex', schedule: 'Their shot');
+    await $.showHome();
+    await $.showDiaryOf('Everybody');
+    await $(PersonBar).$('Everybody').waitUntilVisible();
+    await $(IntakeTile).containing('My shot').$('You').waitUntilExists();
+
+    await $(IntakeTile)
+        .containing('Their shot')
+        .$('Their shot')
+        .scrollTo()
+        .tap();
+    await $(PersonBar).$('Alex').waitUntilVisible();
+    await $.take();
+    await $(PersonBar).$('Everybody').waitUntilVisible();
+
+    await $.openIntakes();
+    await $('This page: You. Home shows everybody.').waitUntilVisible();
+    expect($(_intakes).$(find.textContaining(RegExp(r'^3\smg'))), findsNothing);
+    await $.showDiaryOf('Alex');
+    await $.openIntakes();
+    await $(_intakes)
+        .$(find.textContaining(RegExp(r'^3\smg')))
+        .waitUntilVisible();
+    await $.showDiaryOf('Everybody');
+    await $.showHome();
+    await $(IntakeTile).containing('My shot').waitUntilExists();
   });
 
   patrolTest('hand over, archive, bring back and delete', ($) async {

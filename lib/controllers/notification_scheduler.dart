@@ -28,6 +28,7 @@ import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/notification_service.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/services/reminder_notes.dart';
 import 'package:mona/util/ids.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -140,33 +141,47 @@ class NotificationScheduler {
     }
     final plans =
         NotificationPlanner.inRounds(plansPerSchedule, maxScheduled: left);
-    for (final plan in plans) {
+    final reminders = groupBy(plans, (plan) {
+      final person = ownerOf[plan.schedule.id]!;
+      return _canQuickTake(person, plan) ? (person, plan.dateTime) : plan;
+    });
+    for (final together in reminders.values) {
+      final plan = together.first;
       final person = ownerOf[plan.schedule.id]!;
       final id = _notificationIdFor(plan);
-      final canQuickTake = plan.startsPhase == null &&
-          ((person.states?.stateOf(plan.schedule.id)?.reminderOnly ?? false) ||
-              MedicationIntakeManager.routeAllowsQuickTake(
-                plan.schedule.administrationRoute,
-              ));
+      final canQuickTake = _canQuickTake(person, plan);
+      final isAlone = together.length == 1;
       final title = person.titled(
-        t.notificationMedicationReminderTitle(scheduleName: plan.schedule.name),
-      );
-      final (body, scheduledDate) = person._inOwnDay(
-        () => (
-          _body(person, plan, localeName),
-          plan.scheduledDate ?? plan.dateTime.toDate,
+        t.notificationMedicationReminderTitle(
+          scheduleName: together.map((it) => it.schedule.name).join(', '),
         ),
       );
-      final slotTime = plan.schedule.scheduling.hasSlots
-          ? (plan.scheduledTime ?? TimeOfDay.fromDateTime(plan.dateTime))
+      final (body, doses) = person._inOwnDay(
+        () => (
+          isAlone
+              ? _body(person, plan, localeName)
+              : _bodyOfAll(person, together, localeName),
+          [for (final it in together) _doseOf(it)],
+        ),
+      );
+      final (scheduleId: _, :date, :time) = doses.first;
+      final others = doses.skip(1).toList();
+      final justTakenLabel = canQuickTake
+          ? isAlone
+              ? t.justTaken
+              : t.allTaken
           : null;
-      final justTakenLabel = canQuickTake ? t.justTaken : null;
-      final skipLabel = plan.startsPhase == null ? t.skipDose : null;
+      final skipLabel = plan.startsPhase == null
+          ? isAlone
+              ? t.skipDose
+              : t.skipAll
+          : null;
       final payload = service.encodePayload(
         scheduleId: plan.schedule.id,
         scheduledTime: plan.dateTime,
-        scheduledDate: scheduledDate,
-        slotTime: slotTime,
+        scheduledDate: date,
+        slotTime: time,
+        together: others,
         showJustTakenAction: canQuickTake,
         justTakenLabel: justTakenLabel,
         skipLabel: skipLabel,
@@ -180,8 +195,9 @@ class NotificationScheduler {
         isAnnouncement: plan.startsPhase != null,
         title: title,
         body: body,
-        scheduledDate: scheduledDate,
-        slotTime: slotTime,
+        scheduledDate: date!,
+        slotTime: time,
+        together: others,
         showJustTakenAction: canQuickTake,
         justTakenLabel: justTakenLabel,
         skipLabel: skipLabel,
@@ -217,6 +233,7 @@ class NotificationScheduler {
         scheduledTime: item.dateTime,
         scheduledDate: item.scheduledDate,
         slotTime: item.slotTime,
+        together: item.together,
         showJustTakenAction: item.showJustTakenAction,
         justTakenLabel: item.justTakenLabel,
         skipLabel: item.skipLabel,
@@ -226,6 +243,21 @@ class NotificationScheduler {
     }
     _hasPlanned = true;
   }
+
+  bool _canQuickTake(PersonReminders person, PlannedNotification plan) =>
+      plan.startsPhase == null &&
+      ((person.states?.stateOf(plan.schedule.id)?.reminderOnly ?? false) ||
+          MedicationIntakeManager.routeAllowsQuickTake(
+            plan.schedule.administrationRoute,
+          ));
+
+  RemindedDose _doseOf(PlannedNotification plan) => (
+        scheduleId: plan.schedule.id,
+        date: plan.scheduledDate ?? plan.dateTime.toDate,
+        time: plan.schedule.scheduling.hasSlots
+            ? (plan.scheduledTime ?? TimeOfDay.fromDateTime(plan.dateTime))
+            : null,
+      );
 
   Future<List<_DesiredNotification>> _stockReminders(
     NotificationService service,
@@ -368,16 +400,35 @@ class NotificationScheduler {
           date: DateFormat.MMMMd(localeName).format(plan.dateTime),
         ),
     };
+    return [base, ..._detailsOf(person, plan)].join(' • ');
+  }
+
+  String _bodyOfAll(
+    PersonReminders person,
+    List<PlannedNotification> plans,
+    String localeName,
+  ) =>
+      [
+        t.notificationMedicationReminderBodyTime(
+          time: DateFormat.Hm(localeName).format(plans.first.dateTime),
+        ),
+        for (final plan in plans)
+          if (_detailsOf(person, plan) case final details
+              when details.isNotEmpty)
+            '${plan.schedule.name}: ${details.join(', ')}',
+      ].join(' • ');
+
+  List<String> _detailsOf(PersonReminders person, PlannedNotification plan) {
+    final schedule = plan.schedule;
     final mealTiming = person.states?.mealTimingOf(schedule.id);
     return [
-      base,
       if (schedule.scheduling is DatedSchedule && plan.dose != Decimal.zero)
         schedule.molecule.localizedAmount(plan.dose!, schedule.dosingBasis),
       if (person.drawOf?.call(schedule, plan.dose ?? schedule.dose)
           case final draw?)
         draw.localizedHint,
       if (mealTiming != null) mealTiming.localizedName,
-    ].join(' • ');
+    ];
   }
 }
 
@@ -393,6 +444,7 @@ class _DesiredNotification {
   final String body;
   final Date scheduledDate;
   final TimeOfDay? slotTime;
+  final List<RemindedDose> together;
   final bool showJustTakenAction;
   final String? justTakenLabel;
   final String? skipLabel;
@@ -408,6 +460,7 @@ class _DesiredNotification {
     required this.body,
     required this.scheduledDate,
     this.slotTime,
+    this.together = const [],
     this.showJustTakenAction = false,
     this.justTakenLabel,
     this.skipLabel,

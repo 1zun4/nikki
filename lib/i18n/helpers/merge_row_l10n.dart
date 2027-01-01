@@ -13,21 +13,25 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/schedule_change.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
+import 'package:mona/i18n/helpers/injection_type_l10n.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
+import 'package:mona/i18n/helpers/schedule_color_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/helpers/symptom_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
@@ -469,6 +473,8 @@ String _settingTitle(Map<String, Object?> values, DateFormat _) =>
       PreferencesService.weekStartKey => t.weekStart,
       PreferencesService.weightUnitKey => t.bodyWeightUnit,
       PreferencesService.lengthUnitKey => t.bodyLengthUnit,
+      PreferencesService.heightCmKey => t.bodyHeight,
+      PreferencesService.goalWeightKgKey => t.bodyGoalWeight,
       PreferencesService.stockLimitsKey => t.stockLimits,
       PreferencesService.placementsListKey => t.importSectionInjectionLocations,
       _ => t.settingsTitle,
@@ -486,6 +492,16 @@ String? _settingPlain(
       WeightUnit.values.elementAtOrNull(number)?.localizedName,
     ('value', PreferencesService.lengthUnitKey) =>
       LengthUnit.values.elementAtOrNull(number)?.localizedName,
+    ('value', PreferencesService.heightCmKey) => switch (
+          double.tryParse(value)) {
+        final cm? => LengthUnit.cm.format(cm, format.locale),
+        null => value,
+      },
+    ('value', PreferencesService.goalWeightKgKey) => switch (
+          double.tryParse(value)) {
+        final kg? => WeightUnit.kg.format(kg, format.locale),
+        null => value,
+      },
     ('value', PreferencesService.stockLimitsKey) => [
         if (StockLimits.parse(value) case final limits) ...[
           if (limits.vialPercent case final it?) t.limitVialsValue(value: it),
@@ -516,6 +532,8 @@ String? _nikkiPlain(
         RegimenStatus.ended => t.scheduleEnded,
         _ => null,
       },
+    'injectionType' => InjectionType.values.asNameMap()[value]?.localizedName,
+    'color' => ScheduleColor.values.asNameMap()[value]?.localizedName,
     'volume' => '$value'.toFraction.localizedVolume,
     'scheduling' =>
       SchedulingStrategyMapper.fromMap(jsonDecode('$value')).localizedFrequency,
@@ -750,6 +768,8 @@ const _doses = {'dose', 'takenDose', 'totalDose', 'usedDose'};
 final _nikkiLabels = <String, String Function()>{
   'name': () => t.name,
   'mealTiming': () => t.mealTiming,
+  'injectionType': () => t.injectionType,
+  'color': () => t.color,
   'endDate': () => t.endDate,
   'reminderOnly': () => t.reminderOnly,
   'draw': () => t.draw,
@@ -786,6 +806,7 @@ final _nikkiLabels = <String, String Function()>{
   'normalizedName': () => t.name,
   'synonyms': () => t.compoundSynonyms,
   'halfLifeHours': () => t.halfLife,
+  'halfLivesOfEsters': () => t.halfLife,
   'administrationRoute': () => t.adminRoute,
   'ester': () => t.ester,
   'parts': () => t.blendParts,

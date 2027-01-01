@@ -7,8 +7,10 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -16,6 +18,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
 import 'package:mona/ui/widgets/nested_navigator.dart';
+import 'package:mona/ui/widgets/schedule_dot.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
@@ -27,6 +30,8 @@ class SchedulesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     context.watch<PreferencesService>();
     context.watchOrNull<ScheduleStateProvider>();
+    context.watch<MedicationIntakeProvider>();
+    context.watch<TodayProvider>();
     final medicationScheduleProvider =
         context.watch<MedicationScheduleProvider>();
 
@@ -64,6 +69,8 @@ class SchedulesPage extends StatelessWidget {
                 for (final schedule in medicationScheduleProvider.schedules)
                   TappableListTile(
                     title: schedule.name,
+                    fitsTitle: true,
+                    colors: context.colorsOf(schedule.id),
                     subtitle: switch (context.regimenOf(schedule)) {
                       final regimen => [
                           regimen.localizedSummary,
@@ -72,6 +79,9 @@ class SchedulesPage extends StatelessWidget {
                                   DateFormat.yMMMd(context.intlLanguageTag))
                               case final status?)
                             status,
+                          if (context.historyOf(schedule).lastDays(30).percent
+                              case final percent?)
+                            t.takenInLastDays(percent: percent, count: 30),
                         ].join('\n'),
                     },
                     leading: CircleAvatar(
