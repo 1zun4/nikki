@@ -1285,5 +1285,7 @@
   "importFieldType": "kind of reminder",
   "importFieldEnabled": "on or off",
   "importFieldSkipReason": "reason",
-  "importFieldSkipReasonText": "reason"
+  "importFieldSkipReasonText": "reason",
+  "importLiquids": "Mixing liquids",
+  "importSectionInjectionLocations": "Sites"
 }

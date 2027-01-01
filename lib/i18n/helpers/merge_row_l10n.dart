@@ -192,7 +192,7 @@ final List<MergeTableDisplay> mergeTables = [
   MergeTableDisplay(
     table: 'nikki_mixing_liquids',
     icon: Symbols.water_bottle_rounded,
-    label: () => t.mixingLiquids,
+    label: () => t.importLiquids,
     rowTitle: _bottleTitle,
     groupSummary: _joinedTitles,
     columnLabels: _nikkiLabels,
@@ -460,7 +460,7 @@ String _settingTitle(Map<String, Object?> values, DateFormat _) =>
       PreferencesService.weightUnitKey => t.bodyWeightUnit,
       PreferencesService.lengthUnitKey => t.bodyLengthUnit,
       PreferencesService.stockLimitsKey => t.stockLimits,
-      PreferencesService.placementsListKey => t.applicationSites,
+      PreferencesService.placementsListKey => t.importSectionInjectionLocations,
       _ => t.settingsTitle,
     };
 

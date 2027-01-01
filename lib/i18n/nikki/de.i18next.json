@@ -1288,5 +1288,7 @@
   "importFieldType": "Art der Erinnerung",
   "importFieldEnabled": "An oder aus",
   "importFieldSkipReason": "Grund",
-  "importFieldSkipReasonText": "Grund"
+  "importFieldSkipReasonText": "Grund",
+  "importLiquids": "Flüssigkeiten",
+  "importSectionInjectionLocations": "Stellen"
 }

@@ -291,7 +291,6 @@ class _ImportPageState extends State<ImportPage> {
                         for (final question in questions)
                           TappableListTile(
                             key: ValueKey('importQuestion_${question.id}'),
-                            leading: const Icon(Symbols.help_rounded),
                             title: question.title,
                             subtitle: [question.hint, question.answerLabel]
                                 .nonNulls
@@ -314,15 +313,11 @@ class _ImportPageState extends State<ImportPage> {
                           TappableListTile(
                             title: section.name,
                             subtitle: section.read == section.inFile
-                                ? null
+                                ? '${section.inFile}'
                                 : t.importSectionRead(
                                     read: section.read,
                                     count: section.inFile,
                                   ),
-                            trailing: Text(
-                              '${section.inFile}',
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
                           ),
                       ],
                     ),
@@ -337,7 +332,10 @@ class _ImportPageState extends State<ImportPage> {
                       children: [
                         for (final group in preview.addedGroups)
                           TappableListTile(
-                            leading: Icon(group.icon),
+                            leading:
+                                MediaQuery.textScalerOf(context).scale(10) > 14
+                                    ? null
+                                    : Icon(group.icon),
                             title: group.label,
                             subtitle: group.summary,
                             trailing: Text(

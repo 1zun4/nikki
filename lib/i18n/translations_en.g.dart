@@ -4876,6 +4876,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'reason'
   String get importFieldSkipReasonText => 'reason';
 
+  /// en: 'Mixing liquids'
+  String get importLiquids => 'Mixing liquids';
+
+  /// en: 'Sites'
+  String get importSectionInjectionLocations => 'Sites';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -7233,6 +7239,8 @@ extension on Translations {
           'importFieldEnabled' => 'on or off',
           'importFieldSkipReason' => 'reason',
           'importFieldSkipReasonText' => 'reason',
+          'importLiquids' => 'Mixing liquids',
+          'importSectionInjectionLocations' => 'Sites',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7372,6 +7380,9 @@ extension on Translations {
                 one: 'implant',
                 other: 'implants',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'administrationRouteUnitSuppository' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7384,9 +7395,6 @@ extension on Translations {
                 one: 'spray',
                 other: 'sprays',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'importDone' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

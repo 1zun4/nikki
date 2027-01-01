@@ -3363,6 +3363,10 @@ class TranslationsDe extends Translations
   @override
   String get importFieldSkipReasonText => 'Grund';
   @override
+  String get importLiquids => 'Flüssigkeiten';
+  @override
+  String get importSectionInjectionLocations => 'Stellen';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -5679,6 +5683,8 @@ extension on TranslationsDe {
           'importFieldEnabled' => 'An oder aus',
           'importFieldSkipReason' => 'Grund',
           'importFieldSkipReasonText' => 'Grund',
+          'importLiquids' => 'Flüssigkeiten',
+          'importSectionInjectionLocations' => 'Stellen',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5950,6 +5956,9 @@ extension on TranslationsDe {
                 one: '${count} Tag vorher, auf Home und als Erinnerung',
                 other: '${count} Tage vorher, auf Home und als Erinnerung',
               ),
+          _ => null,
+        } ??
+        switch (path) {
           'siteUses' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -5962,9 +5971,6 @@ extension on TranslationsDe {
                 one: '${amount} Portion',
                 other: '${amount} Portionen',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'foodWithoutValue' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
