@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/date.dart';
-import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/services/db/app_database.dart';
@@ -105,14 +104,15 @@ void main() {
     var notified = 0;
     service.addListener(() => notified++);
 
-    service.selectPerson(7);
-    expect(notified, 1);
-    expect(service.placementsList, PreferencesService.defaultPlacementsList);
+    final sams = service.of(7)..applyDayStart();
+    expect(notified, 0);
+    expect(sams.placementsList, PreferencesService.defaultPlacementsList);
     expect(logicalDayStartMinutes, 240);
-    await service
+    await sams
         .setPlacementsList([aPlacement(preset: PlacementPreset.rightThigh)]);
 
-    service.selectPerson(yourself);
+    service.applyDayStart();
+    expect(notified, 1);
     expect(service.placementsList, [aPlacement()]);
     expect(logicalDayStartMinutes, 300);
 

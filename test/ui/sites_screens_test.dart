@@ -501,14 +501,16 @@ void main() {
   });
 
   testWidgets("somebody else's groups and doses stay out", (tester) async {
-    addTearDown(() => preferences.selectPerson(yourself));
+    addTearDown(() => preferences = preferences.select(yourself));
     await tester.runAsync(() async {
       await preferences.setPlacementsList([_belly]);
       await save('Mine', [_belly]);
       await inject(17, _belly);
       await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
-      preferences.selectPerson(7);
+      preferences = preferences.select(7);
       await preferences.setPlacementsList([_belly]);
+      intakes = MedicationIntakeProvider(repository: db.intakeRepository);
+      states = ScheduleStateProvider(db: db, person: 7);
       await intakes.fetchIntakes();
       await states.fetchStates();
     });

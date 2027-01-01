@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/stocked.dart';
+import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -12,6 +13,7 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/stock_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
@@ -101,7 +103,8 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
   Widget build(BuildContext context) {
     final supplies = context.watch<SupplyItemProvider>();
     final powder = _powderOf(supplies);
-    final part = StockedPowder(powder);
+    final part =
+        supplies.partOf(FileHolder.vial, powder.id) ?? StockedPowder(powder);
     final molecule = powder.molecule!;
     final contents = _areComplete
         ? _liquids.fold(
@@ -217,6 +220,14 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
               title: due,
             ),
           ]),
+        if (powder.note case final note?)
+          TitledCard(children: [
+            TappableListTile(
+              leading: const Icon(Symbols.notes_rounded),
+              title: note,
+              subtitle: t.notes,
+            ),
+          ]),
         if (powder.batchId case final batchId?)
           TitledCard(children: [BatchTile(id: batchId)]),
         TitledCard(
@@ -228,6 +239,7 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
             }, closes: false),
           ),
         ),
+        KeptForTile(part),
         FilesCard(holder: part.holder, id: part.id),
         TitledCard(children: [AboutCompoundTile(molecule)]),
       ],

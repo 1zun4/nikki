@@ -46,7 +46,9 @@ import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../diary.dart';
 import '../fixtures.dart';
+import '../reminders.dart';
 import '../services/notification_service_test.dart';
 
 /// @agent gemini-4-neon
@@ -61,6 +63,29 @@ class _MemoryNoteStore implements ReminderNoteStore {
 
   @override
   Future<void> remove(String key) async => entries.remove(key);
+}
+
+/// @agent claude-opus-5-6
+Future<ReminderDrainResult> _drainFor(
+  int person,
+  Database db,
+  PreferencesService preferences,
+  ReminderNoteStore store, {
+  ScheduleStateProvider? states,
+}) async {
+  selectedPerson = person;
+  final diary = await db.providers(preferences.of(person));
+  selectedPerson = yourself;
+  return drainReminderNotes(
+    scheduleProvider: diary.schedules,
+    intakeManager: MedicationIntakeManager(
+      diary.intakes,
+      diary.supplies,
+      preferences.of(person),
+    ),
+    scheduleStateProvider: states,
+    store: store,
+  );
 }
 
 /// @agent gemini-4-neon
@@ -568,7 +593,6 @@ void main() {
       final drained = await drainReminderNotes(
         scheduleProvider: scheduleProvider,
         intakeManager: manager,
-        supplyItemProvider: supplyProvider,
         store: store,
       );
 
@@ -706,12 +730,15 @@ void main() {
           store: store,
         );
       }
-      final drained = await drainReminderNotes(
+      final untouched = await drainReminderNotes(
         scheduleProvider: scheduleProvider,
         intakeManager: manager,
-        scheduleStateProvider: states,
         store: store,
       );
+      expect(untouched.loggedCount, 0);
+      expect(store.entries, hasLength(4));
+      final drained =
+          await _drainFor(7, db, preferences, store, states: states);
 
       expect(drained.loggedCount, 0);
       expect(store.entries, isEmpty);
@@ -742,7 +769,7 @@ void main() {
         scheduling:
             DailySchedule(intakeTimes: const [TimeOfDay(hour: 8, minute: 0)]),
       );
-      await scheduleProvider.repository.insert(samSchedule);
+      await db.scheduleRepository.insert(samSchedule);
 
       selectedPerson = yourself;
       await scheduleProvider.fetchSchedules();
@@ -775,22 +802,18 @@ void main() {
       );
       await store.write(note.storageKey, note.toJson());
 
-      final drained = await drainReminderNotes(
-        scheduleProvider: scheduleProvider,
-        intakeManager: manager,
-        supplyItemProvider: supplyProvider,
-        store: store,
-      );
+      final drained = await _drainFor(7, db, preferences, store);
 
       expect(drained.loggedCount, 1);
       expect(store.entries, isEmpty);
       expect(intakeProvider.takenIntakes, isEmpty);
 
-      selectedPerson = 7;
       await intakeProvider.fetchIntakes();
-      expect(intakeProvider.takenIntakes, hasLength(1));
-      expect(intakeProvider.takenIntakes.single.scheduleId, 35);
-      expect(intakeProvider.takenIntakes.single.medicationSupplyItemId, isNull);
+      expect(intakeProvider.takenIntakes, isEmpty);
+      selectedPerson = 7;
+      final [logged] = await db.intakeRepository.getAll();
+      expect(logged.scheduleId, 35);
+      expect(logged.medicationSupplyItemId, isNull);
     });
 
     for (final (stage, dose, isLogged, used) in [
@@ -805,7 +828,7 @@ void main() {
         addTearDown(() => selectedPerson = yourself);
         selectedPerson = 7;
         const molecule = Molecule(name: 'vitamin d3', massUnit: 'mg');
-        await scheduleProvider.repository.insert(MedicationSchedule(
+        await db.scheduleRepository.insert(MedicationSchedule(
           id: 36,
           name: 'Sam D3',
           dose: Decimal.parse(dose),
@@ -840,12 +863,7 @@ void main() {
         );
         await store.write(note.storageKey, note.toJson());
 
-        await drainReminderNotes(
-          scheduleProvider: scheduleProvider,
-          intakeManager: manager,
-          supplyItemProvider: supplyProvider,
-          store: store,
-        );
+        await _drainFor(7, db, preferences, store);
         await supplyProvider.fetchItems();
 
         expect(store.entries, hasLength(isLogged ? 0 : 1));
@@ -896,7 +914,7 @@ void main() {
       await scheduleProvider.add(injection);
       await stateProvider.setMealTiming(40, MealTiming.withMeal);
 
-      final scheduler = NotificationScheduler(
+      final scheduler = schedulerFor(
         NotificationPlanner(intakeProvider, scheduleProvider),
         preferences,
         scheduleStateProvider: stateProvider,
@@ -971,7 +989,7 @@ void main() {
             DailySchedule(intakeTimes: const [TimeOfDay(hour: 9, minute: 0)]),
       ));
 
-      final scheduler = NotificationScheduler(
+      final scheduler = schedulerFor(
         NotificationPlanner(intakeProvider, scheduleProvider),
         preferences,
         scheduleStateProvider: stateProvider,
@@ -1078,7 +1096,6 @@ void main() {
         await drainReminderNotes(
           scheduleProvider: scheduleProvider,
           intakeManager: manager,
-          supplyItemProvider: supplyProvider,
           store: store,
         );
       });
@@ -1103,7 +1120,7 @@ void main() {
         await scheduleProvider.add(daily([9]));
       });
 
-      NotificationScheduler startedApp() => NotificationScheduler(
+      NotificationScheduler startedApp() => schedulerFor(
             NotificationPlanner(intakeProvider, scheduleProvider),
             preferences,
             scheduleStateProvider: stateProvider,

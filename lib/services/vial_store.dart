@@ -7,6 +7,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/vial.dart';
@@ -29,17 +30,20 @@ class _Refused implements Exception {
 class VialStore {
   final Database _db;
 
-  const VialStore(this._db);
+  final int person;
+
+  const VialStore(this._db, {this.person = yourself});
 
   Future<List<Vial>> vials() async => [
         for (final row in await _db.query('nikki_vials',
-            where: visibleRows('nikki_vials'), orderBy: 'id'))
+            where: visibleRows('nikki_vials', person: person), orderBy: 'id'))
           Vial.fromMap(row),
       ];
 
   Future<List<MixingLiquid>> bottles() async => [
         for (final row in await _db.query('nikki_mixing_liquids',
-            where: visibleRows('nikki_mixing_liquids'), orderBy: 'id'))
+            where: visibleRows('nikki_mixing_liquids', person: person),
+            orderBy: 'id'))
           MixingLiquid.fromMap(row),
       ];
 
@@ -61,7 +65,7 @@ class VialStore {
 
   Future<List<SupplyBatch>> batches() async => [
         for (final row in await _db.query('nikki_batches',
-            where: visibleRows('nikki_batches'), orderBy: 'id'))
+            where: visibleRows('nikki_batches', person: person), orderBy: 'id'))
           SupplyBatch.fromMap(row),
       ];
 
@@ -97,29 +101,31 @@ class VialStore {
         }
       });
 
-  Future<void> setStage(Stocked part, VialStage stage) =>
-      _db.transaction((txn) async {
-        switch (part) {
-          case StockedItem(:final id):
-            if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
-              await openVials(txn, {id}, on: Date.today());
-              return;
-            }
-            final vial = (await _history(txn, id))!.startedVial;
-            await _save(txn, 'nikki_vials',
-                vial.withColumns({'stage': stage.name}).toMap());
-          case StockedPowder(:final id):
-            await txn.update('nikki_vials', {'stage': stage.name},
-                where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
-          case StockedBottle(:final id):
-            if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
-              await _openBottle(txn, id, Date.today());
-              return;
-            }
-            await txn.update('nikki_mixing_liquids', {'stage': stage.name},
-                where: 'id = ?', whereArgs: [id]);
-        }
-      });
+  Future<void> setStage(Stocked part, VialStage stage) {
+    final today = Date.today();
+    return _db.transaction((txn) async {
+      switch (part) {
+        case StockedItem(:final id):
+          if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
+            await openVials(txn, {id}, on: today);
+            return;
+          }
+          final vial = (await _history(txn, id))!.startedVial;
+          await _save(txn, 'nikki_vials',
+              vial.withColumns({'stage': stage.name}).toMap());
+        case StockedPowder(:final id):
+          await txn.update('nikki_vials', {'stage': stage.name},
+              where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
+        case StockedBottle(:final id):
+          if (part.stage == VialStage.reserve && stage == VialStage.inUse) {
+            await _openBottle(txn, id, today);
+            return;
+          }
+          await txn.update('nikki_mixing_liquids', {'stage': stage.name},
+              where: 'id = ?', whereArgs: [id]);
+      }
+    });
+  }
 
   Future<void> markEmpty(Stocked part) => part is StockedItem
       ? adjust(part.id, left: Decimal.zero, reason: AdjustmentReason.counted)
@@ -479,6 +485,10 @@ class VialStore {
         dosingBasis: DosingBasis.mass,
       ).toMap(),
     );
+    if ((await ownersIn(txn, 'nikki_vials'))[vial.id] case final owner?) {
+      await keepFor(txn, 'supply_items', vial.id, person: owner);
+      await keepFor(txn, 'nikki_vials', vial.id, person: null);
+    }
     await _save(txn, 'nikki_vials', {
       ...vial.toMap(),
       'supplyItemId': vial.id,

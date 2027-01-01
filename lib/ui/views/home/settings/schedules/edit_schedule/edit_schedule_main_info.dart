@@ -71,6 +71,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late bool _reminderOnly;
   late int? _siteGroup;
   late final TextEditingController _drawController;
+  late final TextEditingController _noteController;
   late PreferencesService _preferencesService;
   late MedicationScheduleProvider _medicationScheduleProvider;
 
@@ -248,6 +249,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     );
     final regimen = context.regimenOf(originalSchedule);
     final draw = _drawController.text.trim();
+    final note = _noteController.text.trim();
     ScheduleManager(
       _medicationScheduleProvider,
       context.readOrNull<ScheduleStateProvider>(),
@@ -260,6 +262,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         draw: () => _usesDraw && draw.isNotEmpty ? draw : null,
         siteGroup: () =>
             _administrationRoute.usesPlacements ? _siteGroup : null,
+        note: () => note.isEmpty ? null : note,
       ),
     );
 
@@ -296,6 +299,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     _reminderOnly = state.reminderOnly;
     _siteGroup = state.siteGroup;
     _drawController = TextEditingController(text: state.draw ?? '');
+    _noteController = TextEditingController(text: state.note);
     _nameController = TextEditingController(text: widget.schedule.name);
     _doseController = TextEditingController(
       text: _molecule.localizedAmountNumber(
@@ -311,6 +315,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     _nameController.dispose();
     _doseController.dispose();
     _drawController.dispose();
+    _noteController.dispose();
     super.dispose();
   }
 
@@ -434,6 +439,14 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           endDate: _endDate,
           startDate: _startDate,
           onChanged: (date) => setState(() => _endDate = date),
+        ),
+        FormTextField(
+          controller: _noteController,
+          label: t.notes,
+          fieldKey: const ValueKey('editScheduleNote'),
+          onChanged: _refresh,
+          inputType: TextInputType.multiline,
+          multiline: true,
         ),
         FormSpacer(),
         M3ESegmentedColumn(

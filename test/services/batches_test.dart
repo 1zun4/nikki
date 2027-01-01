@@ -6,15 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/molecule.dart';
-import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/file_store.dart';
 import 'package:rational/rational.dart';
 
-import '../fixtures.dart';
+import '../diary.dart';
 import '../vials.dart';
 
 const _batch = SupplyBatch(id: 70, name: 'March order');
@@ -205,34 +205,12 @@ void main() {
       await addThree();
       await diary.db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
       selectedPerson = 7;
-      await diary.supplies.fetchItems();
+      final theirs = SupplyItemProvider(repository: diary.db.supplyRepository);
+      await theirs.fetchItems();
 
-      expect(diary.supplies.batches, hasLength(1));
-      expect(unopened(), 3);
+      expect(theirs.batches, hasLength(1));
+      expect(theirs.stock, hasLength(3));
     });
-  });
-
-  test('doses of somebody else use up the same vials', () async {
-    await diary.db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
-    selectedPerson = 7;
-    final theirs =
-        aMedicationSchedule(administrationRoute: AdministrationRoute.injection);
-    await diary.db.insert('medication_schedules', theirs.toMap());
-    await diary.db.insert('nikki_owners', {
-      'id': 1,
-      'tableName': 'medication_schedules',
-      'rowId': theirs.id,
-      'person': 7,
-    });
-
-    await diary.supplies.fetchItems();
-    expect(diary.supplies.othersHistories.map((it) => it.regimen.schedule.id),
-        [diary.scheduleId]);
-
-    selectedPerson = yourself;
-    await diary.supplies.fetchItems();
-    expect(diary.supplies.othersHistories.map((it) => it.regimen.schedule.id),
-        [theirs.id]);
   });
 
   group('a file', () {

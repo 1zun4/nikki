@@ -167,11 +167,12 @@ class ReadersDiary {
     Brightness brightness = Brightness.light,
     Locale locale = const Locale('en'),
     Course? course,
+    PreferencesService? preferences,
     List<SingleChildWidget> more = const [],
   }) =>
       MultiProvider(
         providers: [
-          ChangeNotifierProvider.value(value: preferences),
+          ChangeNotifierProvider.value(value: preferences ?? this.preferences),
           ChangeNotifierProvider.value(value: schedules),
           ChangeNotifierProvider.value(value: intakes),
           ChangeNotifierProvider.value(value: supplies),

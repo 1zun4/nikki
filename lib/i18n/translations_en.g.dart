@@ -1077,9 +1077,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Import from another app'
   String get importFromApp => 'Import from another app';
 
-  /// en: 'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary'
+  /// en: 'Adds a backup of Mona, the export of Peptide Tracker, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary'
   String get importFromAppDescription =>
-      'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary';
+      'Adds a backup of Mona, the export of Peptide Tracker, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary';
 
   /// en: 'This is a backup of Nikki. Use “Restore” for it.'
   String get importIsNikkiBackup =>
@@ -1115,9 +1115,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importUnknownHint =>
       'Nikki doesn\'t know these parts of the file.';
 
-  /// en: 'Nikki can't read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.'
+  /// en: 'Nikki can't read this file. Nikki reads backups of Mona, the JSON export of Peptide Tracker, measurement CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.'
   String get importUnreadable =>
-      'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.';
+      'Nikki can\'t read this file. Nikki reads backups of Mona, the JSON export of Peptide Tracker, measurement CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.';
 
   /// en: 'Open {source}'
   String openSource({required Object source}) => 'Open ${source}';
@@ -3970,6 +3970,164 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'less than {value}'
   String lessThan({required Object value}) => 'less than ${value}';
 
+  /// en: 'Nasal'
+  String get intranasal => 'Nasal';
+
+  /// en: 'Other'
+  String get otherRoute => 'Other';
+
+  /// en: 'Intravenous'
+  String get intravenous => 'Intravenous';
+
+  /// en: 'that is {count}'
+  String thatIs({required Object count}) => 'that is ${count}';
+
+  /// en: 'To take'
+  String get takeTitle => 'To take';
+
+  /// en: 'Pen'
+  String get pen => 'Pen';
+
+  /// en: 'By volume, set doses or clicks'
+  String get penHint => 'By volume, set doses or clicks';
+
+  /// en: 'New pen'
+  String get newPen => 'New pen';
+
+  /// en: 'How the pen counts'
+  String get penKind => 'How the pen counts';
+
+  /// en: 'By volume'
+  String get penByVolume => 'By volume';
+
+  /// en: 'Set doses'
+  String get penByDoses => 'Set doses';
+
+  /// en: 'Clicks'
+  String get penByClicks => 'Clicks';
+
+  /// en: 'You know the amount and the liquid in the whole pen.'
+  String get penByVolumeHint =>
+      'You know the amount and the liquid in the whole pen.';
+
+  /// en: 'It gives the same dose a fixed number of times.'
+  String get penByDosesHint =>
+      'It gives the same dose a fixed number of times.';
+
+  /// en: 'You dial the dose in clicks.'
+  String get penByClicksHint => 'You dial the dose in clicks.';
+
+  /// en: 'Doses in the full pen'
+  String get penDoses => 'Doses in the full pen';
+
+  /// en: 'Clicks in the full pen'
+  String get penClicks => 'Clicks in the full pen';
+
+  /// en: 'Amount in the pen'
+  String get penAmount => 'Amount in the pen';
+
+  /// en: 'Liquid in the pen'
+  String get penVolume => 'Liquid in the pen';
+
+  /// en: 'Amount per dose'
+  String get amountPerDose => 'Amount per dose';
+
+  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
+  String penAmountOptional({required Object unit}) =>
+      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
+
+  /// en: 'Nasal spray'
+  String get nasalSpray => 'Nasal spray';
+
+  /// en: 'Counts the sprays in the bottle'
+  String get nasalSprayHint => 'Counts the sprays in the bottle';
+
+  /// en: 'New nasal spray'
+  String get newNasalSpray => 'New nasal spray';
+
+  /// en: 'Sprays in the full bottle'
+  String get spraysPerBottle => 'Sprays in the full bottle';
+
+  /// en: 'Amount per spray'
+  String get amountPerSpray => 'Amount per spray';
+
+  /// en: 'Liquid per spray'
+  String get sprayVolume => 'Liquid per spray';
+
+  /// en: 'Only needed if you add liquid later.'
+  String get sprayVolumeHint => 'Only needed if you add liquid later.';
+
+  /// en: 'Capsules or tablets'
+  String get tablets => 'Capsules or tablets';
+
+  /// en: 'By piece, with batch and expiry'
+  String get tabletsHint => 'By piece, with batch and expiry';
+
+  /// en: 'New capsules or tablets'
+  String get newTablets => 'New capsules or tablets';
+
+  /// en: 'Pieces in the full pack'
+  String get piecesPerPack => 'Pieces in the full pack';
+
+  /// en: 'Amount per piece'
+  String get amountPerPiece => 'Amount per piece';
+
+  /// en: 'Full it holds'
+  String get wholeHolds => 'Full it holds';
+
+  /// en: 'Enter in {unit}'
+  String enterInstead({required Object unit}) => 'Enter in ${unit}';
+
+  /// en: 'units'
+  String get enterInsteadUnits => 'units';
+
+  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
+  String penNeedsAmount({required Object unit}) =>
+      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
+
+  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
+  String supplyInOtherUnit({required Object entered, required Object unit}) =>
+      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
+
+  /// en: 'Correct the contents at "{start}" on its page.'
+  String contentsInStart({required Object start}) =>
+      'Correct the contents at "${start}" on its page.';
+
+  /// en: 'Each spray then holds less.'
+  String get addSprayLiquidHint => 'Each spray then holds less.';
+
+  /// en: 'Stage, batch and expiry'
+  String get trackDetails => 'Stage, batch and expiry';
+
+  /// en: 'Opens a page with the history of this supply'
+  String get trackDetailsHint => 'Opens a page with the history of this supply';
+
+  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
+  String get problemNoSprayVolume =>
+      'The liquid per spray is missing. Enter it at the start of this bottle.';
+
+  /// en: 'No liquid can be added to this'
+  String get problemTakesNoLiquid => 'No liquid can be added to this';
+
+  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
+  String get problemNotWhole =>
+      'This is not a whole number. Exactly this much is taken off what is left.';
+
+  /// en: 'The two count differently. See each below.'
+  String get problemDifferentMeasures =>
+      'The two count differently. See each below.';
+
+  /// en: 'Counts {unit} only'
+  String countsOnly({required Object unit}) => 'Counts ${unit} only';
+
+  /// en: '{count} taken, that was {dose}'
+  String keepCountAnswer({required Object count, required Object dose}) =>
+      '${count} taken, that was ${dose}';
+
+  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
+  String get unitStaysAfterDoses =>
+      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
+
   /// en: 'LH (luteinizing hormone)'
   String get labMarkerLh => 'LH (luteinizing hormone)';
 
@@ -4231,6 +4389,637 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'As a photo or PDF'
   String get labAddReportHint => 'As a photo or PDF';
 
+  /// en: 'You'
+  String get you => 'You';
+
+  /// en: 'Household'
+  String get household => 'Household';
+
+  /// en: 'Keep a diary for more than one person'
+  String get householdDescription => 'Keep a diary for more than one person';
+
+  /// en: 'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.'
+  String get householdHint =>
+      'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.';
+
+  /// en: 'Diary: {name}'
+  String diaryOf({required Object name}) => 'Diary: ${name}';
+
+  /// en: 'Switch person'
+  String get switchPerson => 'Switch person';
+
+  /// en: 'Whose diary?'
+  String get whoseDiary => 'Whose diary?';
+
+  /// en: 'Add a person'
+  String get addPerson => 'Add a person';
+
+  /// en: 'Archived'
+  String get archivedPeople => 'Archived';
+
+  /// en: 'Somebody here already has this name'
+  String get nameTaken => 'Somebody here already has this name';
+
+  /// en: 'Tick what is theirs. It moves to them with all its doses.'
+  String get newPersonHint =>
+      'Tick what is theirs. It moves to them with all its doses.';
+
+  /// en: 'Which schedules are theirs?'
+  String get theirSchedules => 'Which schedules are theirs?';
+
+  /// en: 'Schedules: {name}'
+  String schedulesOf({required Object name}) => 'Schedules: ${name}';
+
+  /// en: 'Goes along'
+  String get goesAlong => 'Goes along';
+
+  /// en: 'With their history, skipped days and sites'
+  String get goesAlongHint => 'With their history, skipped days and sites';
+
+  /// en: 'Supplies only for them'
+  String get keepSuppliesForThem => 'Supplies only for them';
+
+  /// en: 'Only used for this'
+  String get onlyForThese => 'Only used for this';
+
+  /// en: 'Not used yet'
+  String get notUsedYet => 'Not used yet';
+
+  /// en: 'Hand over'
+  String get handOver => 'Hand over';
+
+  /// en: 'Give this schedule to somebody else in the household'
+  String get handOverDescription =>
+      'Give this schedule to somebody else in the household';
+
+  /// en: 'Who gets {name}?'
+  String handOverTo({required Object name}) => 'Who gets ${name}?';
+
+  /// en: '{name} moved to: {person}'
+  String handedOver({required Object name, required Object person}) =>
+      '${name} moved to: ${person}';
+
+  /// en: 'This is you. Without a name, Nikki writes “You”.'
+  String get yourselfHint => 'This is you. Without a name, Nikki writes “You”.';
+
+  /// en: 'In this diary'
+  String get theirDiary => 'In this diary';
+
+  /// en: 'Archive'
+  String get archivePerson => 'Archive';
+
+  /// en: 'Nikki hides this diary and sends no reminders for it. Nothing is deleted.'
+  String get archivePersonHint =>
+      'Nikki hides this diary and sends no reminders for it. Nothing is deleted.';
+
+  /// en: 'Bring back'
+  String get restorePerson => 'Bring back';
+
+  /// en: 'The diary and its reminders come back.'
+  String get restorePersonHint => 'The diary and its reminders come back.';
+
+  /// en: 'Delete {name}?'
+  String deletePersonQuestion({required Object name}) => 'Delete ${name}?';
+
+  /// en: 'The diary and the settings of this person are deleted. You can't undo this.'
+  String get deletePersonHint =>
+      'The diary and the settings of this person are deleted. You can\'t undo this.';
+
+  /// en: 'Shared supplies stay, with what is left in them.'
+  String get deletePersonSupplies =>
+      'Shared supplies stay, with what is left in them.';
+
+  /// en: 'Everybody'
+  String get everybody => 'Everybody';
+
+  /// en: 'Only for: {name}'
+  String keptFor({required Object name}) => 'Only for: ${name}';
+
+  /// en: 'For everybody'
+  String get keptForEverybody => 'For everybody';
+
+  /// en: 'Who can take doses from it'
+  String get keptForHint => 'Who can take doses from it';
+
+  /// en: 'Already used by: {name}'
+  String usedBy({required Object name}) => 'Already used by: ${name}';
+
+  /// en: 'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.'
+  String get importBodyOnlyYours =>
+      'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.';
+
+  /// en: 'In the file'
+  String get importInFile => 'In the file';
+
+  /// en: '{read} of {count} can be imported'
+  String importSectionRead({required Object read, required Object count}) =>
+      '${read} of ${count} can be imported';
+
+  /// en: 'Good to know'
+  String get importNotices => 'Good to know';
+
+  /// en: 'Is this right?'
+  String get importQuestions => 'Is this right?';
+
+  /// en: 'Nikki already has such a dose. Tick it only if this is another one.'
+  String get importSimilar =>
+      'Nikki already has such a dose. Tick it only if this is another one.';
+
+  /// en: 'People'
+  String get importPeople => 'People';
+
+  /// en: 'Person'
+  String get importPerson => 'Person';
+
+  /// en: 'Schedule details'
+  String get importScheduleStates => 'Schedule details';
+
+  /// en: 'Schedule changes'
+  String get importScheduleChanges => 'Schedule changes';
+
+  /// en: 'Skipped and missed doses'
+  String get importSkippedDoses => 'Skipped and missed doses';
+
+  /// en: 'Dose details'
+  String get importIntakeDetails => 'Dose details';
+
+  /// en: 'Vials of the doses'
+  String get importIntakeSupplies => 'Vials of the doses';
+
+  /// en: 'Vial details'
+  String get importVials => 'Vial details';
+
+  /// en: 'Photos and PDFs'
+  String get importFiles => 'Photos and PDFs';
+
+  /// en: 'Nikki has no place for this'
+  String get importNoPlace => 'Nikki has no place for this';
+
+  /// en: 'Nikki doesn't know this kind of entry yet'
+  String get importUnknownShape => 'Nikki doesn\'t know this kind of entry yet';
+
+  /// en: 'Nikki doesn't know this word'
+  String get importUnknownWord => 'Nikki doesn\'t know this word';
+
+  /// en: 'Could not be read'
+  String get importPartUnreadable => 'Could not be read';
+
+  /// en: 'You left this out'
+  String get importLeftOut => 'You left this out';
+
+  /// en: 'Nikki can't tell what it belongs to'
+  String get importUnclear => 'Nikki can\'t tell what it belongs to';
+
+  /// en: 'Marked as taken, but there is no dose for it'
+  String get importNoDose => 'Marked as taken, but there is no dose for it';
+
+  /// en: 'Twice in the file'
+  String get importDoubled => 'Twice in the file';
+
+  /// en: 'Without an answer'
+  String get importUnanswered => 'Without an answer';
+
+  /// en: '{reason} ({count})'
+  String importUnusedCount({required Object reason, required Object count}) =>
+      '${reason} (${count})';
+
+  /// en: 'Nikki doesn't know the time zone “{zone}” of this file and can't tell when your doses were. Set your time zone in Peptide Tracker and export again.'
+  String importUnknownZone({required Object zone}) =>
+      'Nikki doesn\'t know the time zone “${zone}” of this file and can\'t tell when your doses were. Set your time zone in Peptide Tracker and export again.';
+
+  /// en: 'This export is newer than the ones Nikki knows. Nikki takes what it understands and lists the rest.'
+  String get importNewerExport =>
+      'This export is newer than the ones Nikki knows. Nikki takes what it understands and lists the rest.';
+
+  /// en: 'Nikki can't take over the rhythm of {name}. It comes in as needed, its past doses stay as they were.'
+  String importRhythmUnknown({required Object name}) =>
+      'Nikki can\'t take over the rhythm of ${name}. It comes in as needed, its past doses stay as they were.';
+
+  /// en: 'What is left in your vials comes from the file. Imported doses are not subtracted again.'
+  String get importStockAsInFile =>
+      'What is left in your vials comes from the file. Imported doses are not subtracted again.';
+
+  /// en: 'Nikki doesn't keep when an entry was made or last changed.'
+  String get importEntryTimesUnused =>
+      'Nikki doesn\'t keep when an entry was made or last changed.';
+
+  /// en: '“{name}” has the same site twice. If two people share this name, Nikki can't tell them apart and takes them for one.'
+  String importTwoPeople({required Object name}) =>
+      '“${name}” has the same site twice. If two people share this name, Nikki can\'t tell them apart and takes them for one.';
+
+  /// en: 'Some times in this file are marked {other}, which doesn't belong to {zone}. Nikki takes them for times in {zone}.'
+  String importOtherZone({required Object other, required Object zone}) =>
+      'Some times in this file are marked ${other}, which doesn\'t belong to ${zone}. Nikki takes them for times in ${zone}.';
+
+  /// en: '{name}: the first dose in the night to {date} gets no reminder. In Nikki, doses before 4:00 belong to the day before.'
+  String importNightMissing({required Object name, required Object date}) =>
+      '${name}: the first dose in the night to ${date} gets no reminder. In Nikki, doses before 4:00 belong to the day before.';
+
+  /// en: '{name} gives one reminder too many, in the night to {date}. In Nikki, doses before 4:00 belong to the day before.'
+  String importNightTooMany({required Object name, required Object date}) =>
+      '${name} gives one reminder too many, in the night to ${date}. In Nikki, doses before 4:00 belong to the day before.';
+
+  /// en: 'Not needed in Nikki'
+  String get importNotNeeded => 'Not needed in Nikki';
+
+  /// en: 'Who is {name}?'
+  String importWhoIs({required Object name}) => 'Who is ${name}?';
+
+  /// en: 'That's me'
+  String get importWhoMe => 'That\'s me';
+
+  /// en: 'Someone else, add as a person'
+  String get importWhoAdd => 'Someone else, add as a person';
+
+  /// en: 'Leave out'
+  String get importWhoLeaveOut => 'Leave out';
+
+  /// en: 'Which vial is the {compound} from?'
+  String importWhichVial({required Object compound}) =>
+      'Which vial is the ${compound} from?';
+
+  /// en: 'I don't know'
+  String get importVialUnknown => 'I don\'t know';
+
+  /// en: '{name}, mixed on {date}'
+  String importVialMixedOn({required Object name, required Object date}) =>
+      '${name}, mixed on ${date}';
+
+  /// en: '{amount} left'
+  String importVialLeft({required Object amount}) => '${amount} left';
+
+  /// en: 'Account'
+  String get importSectionAccount => 'Account';
+
+  /// en: 'Planned doses'
+  String get importSectionPlannedDoseHistory => 'Planned doses';
+
+  /// en: 'Logged doses'
+  String get importSectionDoseHistory => 'Logged doses';
+
+  /// en: 'Corrected amounts'
+  String get importSectionVolumeAdjustments => 'Corrected amounts';
+
+  /// en: 'Certificates'
+  String get importSectionCoas => 'Certificates';
+
+  /// en: 'Connected health app'
+  String get importSectionHealthConnection => 'Connected health app';
+
+  /// en: 'Lab reports'
+  String get importSectionLabReports => 'Lab reports';
+
+  /// en: 'Uploaded lab reports'
+  String get importSectionLabReportUploads => 'Uploaded lab reports';
+
+  /// en: 'Health exports'
+  String get importSectionHealthExports => 'Health exports';
+
+  /// en: 'Answers about you'
+  String get importSectionProfileAnswers => 'Answers about you';
+
+  /// en: 'Reminder settings'
+  String get importSectionReminders => 'Reminder settings';
+
+  /// en: 'Courses'
+  String get importSectionLearningProgress => 'Courses';
+
+  /// en: 'Community questions'
+  String get importSectionCommunityQuestions => 'Community questions';
+
+  /// en: 'Community replies'
+  String get importSectionCommunityReplies => 'Community replies';
+
+  /// en: 'Community wins'
+  String get importSectionCommunityWins => 'Community wins';
+
+  /// en: 'Community introduction'
+  String get importSectionCommunityIntro => 'Community introduction';
+
+  /// en: 'Chat with the assistant'
+  String get importSectionAssistantConversation => 'Chat with the assistant';
+
+  /// en: 'e-mail'
+  String get importFieldEmail => 'e-mail';
+
+  /// en: 'phone'
+  String get importFieldPhone => 'phone';
+
+  /// en: 'country at sign-up'
+  String get importFieldCountryAtSignup => 'country at sign-up';
+
+  /// en: 'latest country'
+  String get importFieldLatestCountry => 'latest country';
+
+  /// en: 'privacy region'
+  String get importFieldPrivacyRegion => 'privacy region';
+
+  /// en: '12 or 24 hours'
+  String get importFieldClockFormat => '12 or 24 hours';
+
+  /// en: 'gender'
+  String get importFieldGender => 'gender';
+
+  /// en: 'height'
+  String get importFieldHeight => 'height';
+
+  /// en: 'goal weight'
+  String get importFieldGoalWeight => 'goal weight';
+
+  /// en: 'joined on'
+  String get importFieldJoined => 'joined on';
+
+  /// en: 'units'
+  String get importFieldMeasurementSystem => 'units';
+
+  /// en: 'start of the week'
+  String get importFieldCalendarWeekStartsOn => 'start of the week';
+
+  /// en: 'color'
+  String get importFieldColor => 'color';
+
+  /// en: 'notes'
+  String get importFieldNotes => 'notes';
+
+  /// en: 'way of taking'
+  String get importFieldDeliveryMethod => 'way of taking';
+
+  /// en: 'group of sites'
+  String get importFieldRotationGroup => 'group of sites';
+
+  /// en: 'dose when needed'
+  String get importFieldDoseWhenNeeded => 'dose when needed';
+
+  /// en: 'days and times'
+  String get importFieldDosingSchedules => 'days and times';
+
+  /// en: 'rhythm'
+  String get importFieldDosingPattern => 'rhythm';
+
+  /// en: 'days of the week'
+  String get importFieldWeekdays => 'days of the week';
+
+  /// en: 'times'
+  String get importFieldDoseTimes => 'times';
+
+  /// en: 'interval in days'
+  String get importFieldRepeatEveryDays => 'interval in days';
+
+  /// en: 'days on'
+  String get importFieldDaysOn => 'days on';
+
+  /// en: 'days off'
+  String get importFieldDaysOff => 'days off';
+
+  /// en: 'counted from'
+  String get importFieldCountingFrom => 'counted from';
+
+  /// en: 'dose steps'
+  String get importFieldSteps => 'dose steps';
+
+  /// en: 'breaks'
+  String get importFieldWashouts => 'breaks';
+
+  /// en: 'paused'
+  String get importFieldPaused => 'paused';
+
+  /// en: 'status'
+  String get importFieldStatus => 'status';
+
+  /// en: 'old status'
+  String get importFieldFrom => 'old status';
+
+  /// en: 'new status'
+  String get importFieldTo => 'new status';
+
+  /// en: 'changed by'
+  String get importFieldBy => 'changed by';
+
+  /// en: 'schedule'
+  String get importFieldTreatmentPlan => 'schedule';
+
+  /// en: 'dose'
+  String get importFieldDose => 'dose';
+
+  /// en: 'amount'
+  String get importFieldAmount => 'amount';
+
+  /// en: 'unit'
+  String get importFieldUnit => 'unit';
+
+  /// en: 'draw'
+  String get importFieldDrawAmount => 'draw';
+
+  /// en: 'drawn volume'
+  String get importFieldDrawVolumeMl => 'drawn volume';
+
+  /// en: 'second vial'
+  String get importFieldSecondVialLabel => 'second vial';
+
+  /// en: 'volume from the second vial'
+  String get importFieldSecondVialDrawVolumeMl => 'volume from the second vial';
+
+  /// en: 'number of pieces'
+  String get importFieldQuantityUsed => 'number of pieces';
+
+  /// en: 'syringe'
+  String get importFieldSyringeSizeMl => 'syringe';
+
+  /// en: 'device'
+  String get importFieldDevice => 'device';
+
+  /// en: 'kind of supply'
+  String get importFieldInventoryKind => 'kind of supply';
+
+  /// en: 'name of the vial'
+  String get importFieldInventoryLabel => 'name of the vial';
+
+  /// en: 'site'
+  String get importFieldInjectionLocation => 'site';
+
+  /// en: 'kind'
+  String get importFieldKind => 'kind';
+
+  /// en: 'compound'
+  String get importFieldCompound => 'compound';
+
+  /// en: 'name'
+  String get importFieldLabel => 'name';
+
+  /// en: 'name'
+  String get importFieldName => 'name';
+
+  /// en: 'person it is for'
+  String get importFieldUsedFor => 'person it is for';
+
+  /// en: 'person'
+  String get importFieldFor => 'person';
+
+  /// en: 'amount in the vial'
+  String get importFieldPowder => 'amount in the vial';
+
+  /// en: 'ingredients'
+  String get importFieldComponents => 'ingredients';
+
+  /// en: 'brand'
+  String get importFieldBrand => 'brand';
+
+  /// en: 'product name'
+  String get importFieldProductName => 'product name';
+
+  /// en: 'pharmacy'
+  String get importFieldPharmacy => 'pharmacy';
+
+  /// en: 'lot number'
+  String get importFieldLot => 'lot number';
+
+  /// en: 'batch number'
+  String get importFieldBatch => 'batch number';
+
+  /// en: 'mixing liquid'
+  String get importFieldMixingLiquidVolumeMl => 'mixing liquid';
+
+  /// en: 'what is left'
+  String get importFieldRemainingVolumeMl => 'what is left';
+
+  /// en: 'name of the mixing liquid'
+  String get importFieldMixingLiquidLabel => 'name of the mixing liquid';
+
+  /// en: 'liquid from several bottles'
+  String get importFieldMixingLiquidContributions =>
+      'liquid from several bottles';
+
+  /// en: 'pack'
+  String get importFieldBatchAdded => 'pack';
+
+  /// en: 'mixed on'
+  String get importFieldMixed => 'mixed on';
+
+  /// en: 'opened on'
+  String get importFieldOpened => 'opened on';
+
+  /// en: 'expires on'
+  String get importFieldExpires => 'expires on';
+
+  /// en: 'printed expiry date'
+  String get importFieldPrintedExpiration => 'printed expiry date';
+
+  /// en: 'discard on'
+  String get importFieldDiscardAfter => 'discard on';
+
+  /// en: 'flag'
+  String get importFieldFlagged => 'flag';
+
+  /// en: 'warnings'
+  String get importFieldWarnings => 'warnings';
+
+  /// en: 'country of origin'
+  String get importFieldCountryOfOrigin => 'country of origin';
+
+  /// en: 'number of containers'
+  String get importFieldContainers => 'number of containers';
+
+  /// en: 'volume'
+  String get importFieldVolumeMl => 'volume';
+
+  /// en: 'kind of supply'
+  String get importFieldContainer => 'kind of supply';
+
+  /// en: 'start'
+  String get importFieldStarts => 'start';
+
+  /// en: 'end'
+  String get importFieldEnds => 'end';
+
+  /// en: 'time'
+  String get importFieldTaken => 'time';
+
+  /// en: 'time'
+  String get importFieldChanged => 'time';
+
+  /// en: 'time'
+  String get importFieldScheduledFor => 'time';
+
+  /// en: 'answer'
+  String get importFieldAnswered => 'answer';
+
+  /// en: 'answer'
+  String get importFieldAnswer => 'answer';
+
+  /// en: 'asked on'
+  String get importFieldAsked => 'asked on';
+
+  /// en: 'choices offered'
+  String get importFieldOptionsOffered => 'choices offered';
+
+  /// en: 'first day'
+  String get importFieldWeekFrom => 'first day';
+
+  /// en: 'last day'
+  String get importFieldWeekTo => 'last day';
+
+  /// en: 'goal'
+  String get importFieldGoal => 'goal';
+
+  /// en: 'experience'
+  String get importFieldExperienceLevel => 'experience';
+
+  /// en: 'where you buy'
+  String get importFieldSourcing => 'where you buy';
+
+  /// en: 'monthly spending'
+  String get importFieldMonthlySpend => 'monthly spending';
+
+  /// en: 'age'
+  String get importFieldAgeRange => 'age';
+
+  /// en: 'wearable'
+  String get importFieldWearableType => 'wearable';
+
+  /// en: 'how often you test your blood'
+  String get importFieldBloodTestingFrequency =>
+      'how often you test your blood';
+
+  /// en: 'how you found the app'
+  String get importFieldReferralSource => 'how you found the app';
+
+  /// en: 'details on how you found the app'
+  String get importFieldReferralDetail => 'details on how you found the app';
+
+  /// en: 'interest in a provider'
+  String get importFieldProviderInterest => 'interest in a provider';
+
+  /// en: 'interest in peptide tests'
+  String get importFieldPeptideTestingInterests => 'interest in peptide tests';
+
+  /// en: 'how often you test peptides'
+  String get importFieldPeptideTestingFrequency =>
+      'how often you test peptides';
+
+  /// en: 'budget for peptide tests'
+  String get importFieldPeptideTestingBudget => 'budget for peptide tests';
+
+  /// en: 'answered on'
+  String get importFieldCompleted => 'answered on';
+
+  /// en: 'kind of reminder'
+  String get importFieldType => 'kind of reminder';
+
+  /// en: 'on or off'
+  String get importFieldEnabled => 'on or off';
+
+  /// en: 'reason'
+  String get importFieldSkipReason => 'reason';
+
+  /// en: 'reason'
+  String get importFieldSkipReasonText => 'reason';
+
+  /// en: 'Mixing liquids'
+  String get importLiquids => 'Mixing liquids';
+
+  /// en: 'Sites'
+  String get importSectionInjectionLocations => 'Sites';
+
   /// en: 'All doses'
   String get allDoses => 'All doses';
 
@@ -4470,164 +5259,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Without them'
   String get restoreWithoutFiles => 'Without them';
-
-  /// en: 'Nasal'
-  String get intranasal => 'Nasal';
-
-  /// en: 'Other'
-  String get otherRoute => 'Other';
-
-  /// en: 'Intravenous'
-  String get intravenous => 'Intravenous';
-
-  /// en: 'that is {count}'
-  String thatIs({required Object count}) => 'that is ${count}';
-
-  /// en: 'To take'
-  String get takeTitle => 'To take';
-
-  /// en: 'Pen'
-  String get pen => 'Pen';
-
-  /// en: 'By volume, set doses or clicks'
-  String get penHint => 'By volume, set doses or clicks';
-
-  /// en: 'New pen'
-  String get newPen => 'New pen';
-
-  /// en: 'How the pen counts'
-  String get penKind => 'How the pen counts';
-
-  /// en: 'By volume'
-  String get penByVolume => 'By volume';
-
-  /// en: 'Set doses'
-  String get penByDoses => 'Set doses';
-
-  /// en: 'Clicks'
-  String get penByClicks => 'Clicks';
-
-  /// en: 'You know the amount and the liquid in the whole pen.'
-  String get penByVolumeHint =>
-      'You know the amount and the liquid in the whole pen.';
-
-  /// en: 'It gives the same dose a fixed number of times.'
-  String get penByDosesHint =>
-      'It gives the same dose a fixed number of times.';
-
-  /// en: 'You dial the dose in clicks.'
-  String get penByClicksHint => 'You dial the dose in clicks.';
-
-  /// en: 'Doses in the full pen'
-  String get penDoses => 'Doses in the full pen';
-
-  /// en: 'Clicks in the full pen'
-  String get penClicks => 'Clicks in the full pen';
-
-  /// en: 'Amount in the pen'
-  String get penAmount => 'Amount in the pen';
-
-  /// en: 'Liquid in the pen'
-  String get penVolume => 'Liquid in the pen';
-
-  /// en: 'Amount per dose'
-  String get amountPerDose => 'Amount per dose';
-
-  /// en: 'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in {unit}.'
-  String penAmountOptional({required Object unit}) =>
-      'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.';
-
-  /// en: 'Nasal spray'
-  String get nasalSpray => 'Nasal spray';
-
-  /// en: 'Counts the sprays in the bottle'
-  String get nasalSprayHint => 'Counts the sprays in the bottle';
-
-  /// en: 'New nasal spray'
-  String get newNasalSpray => 'New nasal spray';
-
-  /// en: 'Sprays in the full bottle'
-  String get spraysPerBottle => 'Sprays in the full bottle';
-
-  /// en: 'Amount per spray'
-  String get amountPerSpray => 'Amount per spray';
-
-  /// en: 'Liquid per spray'
-  String get sprayVolume => 'Liquid per spray';
-
-  /// en: 'Only needed if you add liquid later.'
-  String get sprayVolumeHint => 'Only needed if you add liquid later.';
-
-  /// en: 'Capsules or tablets'
-  String get tablets => 'Capsules or tablets';
-
-  /// en: 'By piece, with batch and expiry'
-  String get tabletsHint => 'By piece, with batch and expiry';
-
-  /// en: 'New capsules or tablets'
-  String get newTablets => 'New capsules or tablets';
-
-  /// en: 'Pieces in the full pack'
-  String get piecesPerPack => 'Pieces in the full pack';
-
-  /// en: 'Amount per piece'
-  String get amountPerPiece => 'Amount per piece';
-
-  /// en: 'Full it holds'
-  String get wholeHolds => 'Full it holds';
-
-  /// en: 'Enter in {unit}'
-  String enterInstead({required Object unit}) => 'Enter in ${unit}';
-
-  /// en: 'units'
-  String get enterInsteadUnits => 'units';
-
-  /// en: 'It counts clicks only, your dose is in {unit}. Add the amount in the pen.'
-  String penNeedsAmount({required Object unit}) =>
-      'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.';
-
-  /// en: 'It is entered in {entered}, your dose is in {unit}. Correct the entry.'
-  String supplyInOtherUnit({required Object entered, required Object unit}) =>
-      'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.';
-
-  /// en: 'Correct the contents at "{start}" on its page.'
-  String contentsInStart({required Object start}) =>
-      'Correct the contents at "${start}" on its page.';
-
-  /// en: 'Each spray then holds less.'
-  String get addSprayLiquidHint => 'Each spray then holds less.';
-
-  /// en: 'Stage, batch and expiry'
-  String get trackDetails => 'Stage, batch and expiry';
-
-  /// en: 'Opens a page with the history of this supply'
-  String get trackDetailsHint => 'Opens a page with the history of this supply';
-
-  /// en: 'The liquid per spray is missing. Enter it at the start of this bottle.'
-  String get problemNoSprayVolume =>
-      'The liquid per spray is missing. Enter it at the start of this bottle.';
-
-  /// en: 'No liquid can be added to this'
-  String get problemTakesNoLiquid => 'No liquid can be added to this';
-
-  /// en: 'This is not a whole number. Exactly this much is taken off what is left.'
-  String get problemNotWhole =>
-      'This is not a whole number. Exactly this much is taken off what is left.';
-
-  /// en: 'The two count differently. See each below.'
-  String get problemDifferentMeasures =>
-      'The two count differently. See each below.';
-
-  /// en: 'Counts {unit} only'
-  String countsOnly({required Object unit}) => 'Counts ${unit} only';
-
-  /// en: '{count} taken, that was {dose}'
-  String keepCountAnswer({required Object count, required Object dose}) =>
-      '${count} taken, that was ${dose}';
-
-  /// en: 'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.'
-  String get unitStaysAfterDoses =>
-      'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.';
 
   /// en: 'Library'
   String get library => 'Library';
@@ -5309,12 +5940,92 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: 'weeks',
       );
 
+  /// en: '(one) {dose} (other) {doses}'
+  String unitDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'dose',
+        other: 'doses',
+      );
+
+  /// en: '(one) {click} (other) {clicks}'
+  String unitClicks({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'click',
+        other: 'clicks',
+      );
+
+  /// en: '(one) {spray} (other) {sprays}'
+  String unitSprays({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'spray',
+        other: 'sprays',
+      );
+
   /// en: '(one) {{count} more value} (other) {{count} more values}'
   String labMoreValues({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
         one: '${count} more value',
         other: '${count} more values',
+      );
+
+  /// en: '(one) {{count} dose} (other) {{count} doses}'
+  String countedDoses({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose',
+        other: '${count} doses',
+      );
+
+  /// en: '(one) {{count} schedule} (other) {{count} schedules}'
+  String countedSchedules({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} schedule',
+        other: '${count} schedules',
+      );
+
+  /// en: '(one) {{count} supply kept only for them} (other) {{count} supplies kept only for them}'
+  String countedSupplies({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} supply kept only for them',
+        other: '${count} supplies kept only for them',
+      );
+
+  /// en: '(one) {{count} group of sites} (other) {{count} groups of sites}'
+  String countedSiteGroups({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} group of sites',
+        other: '${count} groups of sites',
+      );
+
+  /// en: '(one) {{count} blood test} (other) {{count} blood tests}'
+  String countedBloodTests({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} blood test',
+        other: '${count} blood tests',
+      );
+
+  /// en: '(one) {{count} symptom entry} (other) {{count} symptom entries}'
+  String countedSymptoms({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} symptom entry',
+        other: '${count} symptom entries',
+      );
+
+  /// en: '(one) {{count} dose, {days}} (other) {{count} doses, {days}}'
+  String importWhichVialHint({required num count, required Object days}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose, ${days}',
+        other: '${count} doses, ${days}',
       );
 
   /// en: '(one) {{count} dose day} (other) {{count} dose days in a row}'
@@ -5358,30 +6069,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: 'Backup restored. One photo or certificate was not found.',
         other:
             'Backup restored. ${count} photos and certificates were not found.',
-      );
-
-  /// en: '(one) {dose} (other) {doses}'
-  String unitDoses({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: 'dose',
-        other: 'doses',
-      );
-
-  /// en: '(one) {click} (other) {clicks}'
-  String unitClicks({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: 'click',
-        other: 'clicks',
-      );
-
-  /// en: '(one) {spray} (other) {sprays}'
-  String unitSprays({required num count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-        count,
-        one: 'spray',
-        other: 'sprays',
       );
 
   /// en: '(one) {{count} fact} (other) {{count} facts}'
@@ -5799,7 +6486,7 @@ extension on Translations {
           'importDeleted' => 'Deleted in Nikki. Tick it to bring it back.',
           'importFromApp' => 'Import from another app',
           'importFromAppDescription' =>
-            'Adds a backup of Mona, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary',
+            'Adds a backup of Mona, the export of Peptide Tracker, a measurements CSV or the files of mifit-exporter and yazio-exporter to your diary',
           'importIsNikkiBackup' =>
             'This is a backup of Nikki. Use “Restore” for it.',
           'importMissing' => 'Not in the file',
@@ -5814,7 +6501,7 @@ extension on Translations {
           'importUnknown' => 'Not imported',
           'importUnknownHint' => 'Nikki doesn\'t know these parts of the file.',
           'importUnreadable' =>
-            'Nikki can\'t read this file. It reads backups of Mona, measurements CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.',
+            'Nikki can\'t read this file. Nikki reads backups of Mona, the JSON export of Peptide Tracker, measurement CSV files and the CSV and zip files of mifit-exporter and yazio-exporter.',
           'openSource' => ({required Object source}) => 'Open ${source}',
           'quoteCheckedByHand' => ({required Object date}) =>
               'Quote checked by hand, ${date}',
@@ -6934,6 +7621,67 @@ extension on Translations {
           'numberRange' => ({required Object from, required Object to}) =>
               '${from} to ${to}',
           'lessThan' => ({required Object value}) => 'less than ${value}',
+          'intranasal' => 'Nasal',
+          'otherRoute' => 'Other',
+          'intravenous' => 'Intravenous',
+          'thatIs' => ({required Object count}) => 'that is ${count}',
+          'takeTitle' => 'To take',
+          'pen' => 'Pen',
+          'penHint' => 'By volume, set doses or clicks',
+          'newPen' => 'New pen',
+          'penKind' => 'How the pen counts',
+          'penByVolume' => 'By volume',
+          'penByDoses' => 'Set doses',
+          'penByClicks' => 'Clicks',
+          'penByVolumeHint' =>
+            'You know the amount and the liquid in the whole pen.',
+          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
+          'penByClicksHint' => 'You dial the dose in clicks.',
+          'penDoses' => 'Doses in the full pen',
+          'penClicks' => 'Clicks in the full pen',
+          'penAmount' => 'Amount in the pen',
+          'penVolume' => 'Liquid in the pen',
+          'amountPerDose' => 'Amount per dose',
+          'penAmountOptional' => ({required Object unit}) =>
+              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
+          'nasalSpray' => 'Nasal spray',
+          'nasalSprayHint' => 'Counts the sprays in the bottle',
+          'newNasalSpray' => 'New nasal spray',
+          'spraysPerBottle' => 'Sprays in the full bottle',
+          'amountPerSpray' => 'Amount per spray',
+          'sprayVolume' => 'Liquid per spray',
+          'sprayVolumeHint' => 'Only needed if you add liquid later.',
+          'tablets' => 'Capsules or tablets',
+          'tabletsHint' => 'By piece, with batch and expiry',
+          'newTablets' => 'New capsules or tablets',
+          'piecesPerPack' => 'Pieces in the full pack',
+          'amountPerPiece' => 'Amount per piece',
+          'wholeHolds' => 'Full it holds',
+          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
+          'enterInsteadUnits' => 'units',
+          'penNeedsAmount' => ({required Object unit}) =>
+              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
+          'supplyInOtherUnit' => (
+                  {required Object entered, required Object unit}) =>
+              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
+          'contentsInStart' => ({required Object start}) =>
+              'Correct the contents at "${start}" on its page.',
+          'addSprayLiquidHint' => 'Each spray then holds less.',
+          'trackDetails' => 'Stage, batch and expiry',
+          'trackDetailsHint' => 'Opens a page with the history of this supply',
+          'problemNoSprayVolume' =>
+            'The liquid per spray is missing. Enter it at the start of this bottle.',
+          'problemTakesNoLiquid' => 'No liquid can be added to this',
+          'problemNotWhole' =>
+            'This is not a whole number. Exactly this much is taken off what is left.',
+          'problemDifferentMeasures' =>
+            'The two count differently. See each below.',
+          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
+          'keepCountAnswer' => (
+                  {required Object count, required Object dose}) =>
+              '${count} taken, that was ${dose}',
+          'unitStaysAfterDoses' =>
+            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
           'labMarkerLh' => 'LH (luteinizing hormone)',
           'labMarkerFsh' => 'FSH (follicle-stimulating hormone)',
           'labMarkerProlactin' => 'Prolactin',
@@ -7025,6 +7773,241 @@ extension on Translations {
           'labReport' => 'Report',
           'labAddReport' => 'Save and add the report',
           'labAddReportHint' => 'As a photo or PDF',
+          'you' => 'You',
+          'household' => 'Household',
+          'householdDescription' => 'Keep a diary for more than one person',
+          'householdHint' =>
+            'Everybody here has their own schedules, doses, sites and curves. Body values, food and photos are only for you.',
+          'diaryOf' => ({required Object name}) => 'Diary: ${name}',
+          'switchPerson' => 'Switch person',
+          'whoseDiary' => 'Whose diary?',
+          'addPerson' => 'Add a person',
+          'archivedPeople' => 'Archived',
+          'nameTaken' => 'Somebody here already has this name',
+          'newPersonHint' =>
+            'Tick what is theirs. It moves to them with all its doses.',
+          'theirSchedules' => 'Which schedules are theirs?',
+          'schedulesOf' => ({required Object name}) => 'Schedules: ${name}',
+          'goesAlong' => 'Goes along',
+          'goesAlongHint' => 'With their history, skipped days and sites',
+          'keepSuppliesForThem' => 'Supplies only for them',
+          'onlyForThese' => 'Only used for this',
+          'notUsedYet' => 'Not used yet',
+          'handOver' => 'Hand over',
+          'handOverDescription' =>
+            'Give this schedule to somebody else in the household',
+          'handOverTo' => ({required Object name}) => 'Who gets ${name}?',
+          'handedOver' => ({required Object name, required Object person}) =>
+              '${name} moved to: ${person}',
+          'yourselfHint' => 'This is you. Without a name, Nikki writes “You”.',
+          'theirDiary' => 'In this diary',
+          'archivePerson' => 'Archive',
+          'archivePersonHint' =>
+            'Nikki hides this diary and sends no reminders for it. Nothing is deleted.',
+          'restorePerson' => 'Bring back',
+          'restorePersonHint' => 'The diary and its reminders come back.',
+          'deletePersonQuestion' => ({required Object name}) =>
+              'Delete ${name}?',
+          'deletePersonHint' =>
+            'The diary and the settings of this person are deleted. You can\'t undo this.',
+          'deletePersonSupplies' =>
+            'Shared supplies stay, with what is left in them.',
+          'everybody' => 'Everybody',
+          'keptFor' => ({required Object name}) => 'Only for: ${name}',
+          'keptForEverybody' => 'For everybody',
+          'keptForHint' => 'Who can take doses from it',
+          'usedBy' => ({required Object name}) => 'Already used by: ${name}',
+          'importBodyOnlyYours' =>
+            'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.',
+          'importInFile' => 'In the file',
+          'importSectionRead' => (
+                  {required Object read, required Object count}) =>
+              '${read} of ${count} can be imported',
+          'importNotices' => 'Good to know',
+          'importQuestions' => 'Is this right?',
+          'importSimilar' =>
+            'Nikki already has such a dose. Tick it only if this is another one.',
+          'importPeople' => 'People',
+          'importPerson' => 'Person',
+          'importScheduleStates' => 'Schedule details',
+          'importScheduleChanges' => 'Schedule changes',
+          'importSkippedDoses' => 'Skipped and missed doses',
+          'importIntakeDetails' => 'Dose details',
+          'importIntakeSupplies' => 'Vials of the doses',
+          'importVials' => 'Vial details',
+          'importFiles' => 'Photos and PDFs',
+          'importNoPlace' => 'Nikki has no place for this',
+          'importUnknownShape' => 'Nikki doesn\'t know this kind of entry yet',
+          'importUnknownWord' => 'Nikki doesn\'t know this word',
+          'importPartUnreadable' => 'Could not be read',
+          'importLeftOut' => 'You left this out',
+          'importUnclear' => 'Nikki can\'t tell what it belongs to',
+          'importNoDose' => 'Marked as taken, but there is no dose for it',
+          'importDoubled' => 'Twice in the file',
+          'importUnanswered' => 'Without an answer',
+          'importUnusedCount' => (
+                  {required Object reason, required Object count}) =>
+              '${reason} (${count})',
+          'importUnknownZone' => ({required Object zone}) =>
+              'Nikki doesn\'t know the time zone “${zone}” of this file and can\'t tell when your doses were. Set your time zone in Peptide Tracker and export again.',
+          'importNewerExport' =>
+            'This export is newer than the ones Nikki knows. Nikki takes what it understands and lists the rest.',
+          'importRhythmUnknown' => ({required Object name}) =>
+              'Nikki can\'t take over the rhythm of ${name}. It comes in as needed, its past doses stay as they were.',
+          'importStockAsInFile' =>
+            'What is left in your vials comes from the file. Imported doses are not subtracted again.',
+          'importEntryTimesUnused' =>
+            'Nikki doesn\'t keep when an entry was made or last changed.',
+          'importTwoPeople' => ({required Object name}) =>
+              '“${name}” has the same site twice. If two people share this name, Nikki can\'t tell them apart and takes them for one.',
+          'importOtherZone' => (
+                  {required Object other, required Object zone}) =>
+              'Some times in this file are marked ${other}, which doesn\'t belong to ${zone}. Nikki takes them for times in ${zone}.',
+          'importNightMissing' => (
+                  {required Object name, required Object date}) =>
+              '${name}: the first dose in the night to ${date} gets no reminder. In Nikki, doses before 4:00 belong to the day before.',
+          'importNightTooMany' => (
+                  {required Object name, required Object date}) =>
+              '${name} gives one reminder too many, in the night to ${date}. In Nikki, doses before 4:00 belong to the day before.',
+          'importNotNeeded' => 'Not needed in Nikki',
+          'importWhoIs' => ({required Object name}) => 'Who is ${name}?',
+          'importWhoMe' => 'That\'s me',
+          'importWhoAdd' => 'Someone else, add as a person',
+          'importWhoLeaveOut' => 'Leave out',
+          'importWhichVial' => ({required Object compound}) =>
+              'Which vial is the ${compound} from?',
+          'importVialUnknown' => 'I don\'t know',
+          'importVialMixedOn' => (
+                  {required Object name, required Object date}) =>
+              '${name}, mixed on ${date}',
+          'importVialLeft' => ({required Object amount}) => '${amount} left',
+          'importSectionAccount' => 'Account',
+          'importSectionPlannedDoseHistory' => 'Planned doses',
+          'importSectionDoseHistory' => 'Logged doses',
+          'importSectionVolumeAdjustments' => 'Corrected amounts',
+          'importSectionCoas' => 'Certificates',
+          'importSectionHealthConnection' => 'Connected health app',
+          'importSectionLabReports' => 'Lab reports',
+          'importSectionLabReportUploads' => 'Uploaded lab reports',
+          'importSectionHealthExports' => 'Health exports',
+          'importSectionProfileAnswers' => 'Answers about you',
+          'importSectionReminders' => 'Reminder settings',
+          'importSectionLearningProgress' => 'Courses',
+          'importSectionCommunityQuestions' => 'Community questions',
+          'importSectionCommunityReplies' => 'Community replies',
+          'importSectionCommunityWins' => 'Community wins',
+          'importSectionCommunityIntro' => 'Community introduction',
+          'importSectionAssistantConversation' => 'Chat with the assistant',
+          'importFieldEmail' => 'e-mail',
+          'importFieldPhone' => 'phone',
+          'importFieldCountryAtSignup' => 'country at sign-up',
+          'importFieldLatestCountry' => 'latest country',
+          'importFieldPrivacyRegion' => 'privacy region',
+          'importFieldClockFormat' => '12 or 24 hours',
+          'importFieldGender' => 'gender',
+          'importFieldHeight' => 'height',
+          'importFieldGoalWeight' => 'goal weight',
+          'importFieldJoined' => 'joined on',
+          'importFieldMeasurementSystem' => 'units',
+          'importFieldCalendarWeekStartsOn' => 'start of the week',
+          'importFieldColor' => 'color',
+          'importFieldNotes' => 'notes',
+          'importFieldDeliveryMethod' => 'way of taking',
+          'importFieldRotationGroup' => 'group of sites',
+          'importFieldDoseWhenNeeded' => 'dose when needed',
+          'importFieldDosingSchedules' => 'days and times',
+          'importFieldDosingPattern' => 'rhythm',
+          'importFieldWeekdays' => 'days of the week',
+          'importFieldDoseTimes' => 'times',
+          'importFieldRepeatEveryDays' => 'interval in days',
+          'importFieldDaysOn' => 'days on',
+          'importFieldDaysOff' => 'days off',
+          'importFieldCountingFrom' => 'counted from',
+          'importFieldSteps' => 'dose steps',
+          'importFieldWashouts' => 'breaks',
+          'importFieldPaused' => 'paused',
+          'importFieldStatus' => 'status',
+          'importFieldFrom' => 'old status',
+          'importFieldTo' => 'new status',
+          'importFieldBy' => 'changed by',
+          'importFieldTreatmentPlan' => 'schedule',
+          'importFieldDose' => 'dose',
+          'importFieldAmount' => 'amount',
+          'importFieldUnit' => 'unit',
+          'importFieldDrawAmount' => 'draw',
+          'importFieldDrawVolumeMl' => 'drawn volume',
+          'importFieldSecondVialLabel' => 'second vial',
+          'importFieldSecondVialDrawVolumeMl' => 'volume from the second vial',
+          'importFieldQuantityUsed' => 'number of pieces',
+          'importFieldSyringeSizeMl' => 'syringe',
+          'importFieldDevice' => 'device',
+          'importFieldInventoryKind' => 'kind of supply',
+          'importFieldInventoryLabel' => 'name of the vial',
+          'importFieldInjectionLocation' => 'site',
+          'importFieldKind' => 'kind',
+          'importFieldCompound' => 'compound',
+          'importFieldLabel' => 'name',
+          'importFieldName' => 'name',
+          'importFieldUsedFor' => 'person it is for',
+          'importFieldFor' => 'person',
+          'importFieldPowder' => 'amount in the vial',
+          'importFieldComponents' => 'ingredients',
+          'importFieldBrand' => 'brand',
+          'importFieldProductName' => 'product name',
+          'importFieldPharmacy' => 'pharmacy',
+          'importFieldLot' => 'lot number',
+          'importFieldBatch' => 'batch number',
+          'importFieldMixingLiquidVolumeMl' => 'mixing liquid',
+          'importFieldRemainingVolumeMl' => 'what is left',
+          'importFieldMixingLiquidLabel' => 'name of the mixing liquid',
+          'importFieldMixingLiquidContributions' =>
+            'liquid from several bottles',
+          'importFieldBatchAdded' => 'pack',
+          'importFieldMixed' => 'mixed on',
+          'importFieldOpened' => 'opened on',
+          'importFieldExpires' => 'expires on',
+          'importFieldPrintedExpiration' => 'printed expiry date',
+          'importFieldDiscardAfter' => 'discard on',
+          'importFieldFlagged' => 'flag',
+          'importFieldWarnings' => 'warnings',
+          'importFieldCountryOfOrigin' => 'country of origin',
+          'importFieldContainers' => 'number of containers',
+          'importFieldVolumeMl' => 'volume',
+          'importFieldContainer' => 'kind of supply',
+          'importFieldStarts' => 'start',
+          'importFieldEnds' => 'end',
+          'importFieldTaken' => 'time',
+          'importFieldChanged' => 'time',
+          'importFieldScheduledFor' => 'time',
+          'importFieldAnswered' => 'answer',
+          'importFieldAnswer' => 'answer',
+          'importFieldAsked' => 'asked on',
+          'importFieldOptionsOffered' => 'choices offered',
+          'importFieldWeekFrom' => 'first day',
+          'importFieldWeekTo' => 'last day',
+          'importFieldGoal' => 'goal',
+          _ => null,
+        } ??
+        switch (path) {
+          'importFieldExperienceLevel' => 'experience',
+          'importFieldSourcing' => 'where you buy',
+          'importFieldMonthlySpend' => 'monthly spending',
+          'importFieldAgeRange' => 'age',
+          'importFieldWearableType' => 'wearable',
+          'importFieldBloodTestingFrequency' => 'how often you test your blood',
+          'importFieldReferralSource' => 'how you found the app',
+          'importFieldReferralDetail' => 'details on how you found the app',
+          'importFieldProviderInterest' => 'interest in a provider',
+          'importFieldPeptideTestingInterests' => 'interest in peptide tests',
+          'importFieldPeptideTestingFrequency' => 'how often you test peptides',
+          'importFieldPeptideTestingBudget' => 'budget for peptide tests',
+          'importFieldCompleted' => 'answered on',
+          'importFieldType' => 'kind of reminder',
+          'importFieldEnabled' => 'on or off',
+          'importFieldSkipReason' => 'reason',
+          'importFieldSkipReasonText' => 'reason',
+          'importLiquids' => 'Mixing liquids',
+          'importSectionInjectionLocations' => 'Sites',
           'allDoses' => 'All doses',
           'overviewTitle' => 'Everything on one chart',
           'overviewSubtitle' => 'Doses, values and symptoms on one time axis',
@@ -7114,67 +8097,6 @@ extension on Translations {
             'Your progress photos are not in this backup. They stay on this phone.',
           'besidesQuestion' => 'Where are the photos?',
           'restoreWithoutFiles' => 'Without them',
-          'intranasal' => 'Nasal',
-          'otherRoute' => 'Other',
-          'intravenous' => 'Intravenous',
-          'thatIs' => ({required Object count}) => 'that is ${count}',
-          'takeTitle' => 'To take',
-          'pen' => 'Pen',
-          'penHint' => 'By volume, set doses or clicks',
-          'newPen' => 'New pen',
-          'penKind' => 'How the pen counts',
-          'penByVolume' => 'By volume',
-          'penByDoses' => 'Set doses',
-          'penByClicks' => 'Clicks',
-          'penByVolumeHint' =>
-            'You know the amount and the liquid in the whole pen.',
-          'penByDosesHint' => 'It gives the same dose a fixed number of times.',
-          'penByClicksHint' => 'You dial the dose in clicks.',
-          'penDoses' => 'Doses in the full pen',
-          'penClicks' => 'Clicks in the full pen',
-          'penAmount' => 'Amount in the pen',
-          'penVolume' => 'Liquid in the pen',
-          'amountPerDose' => 'Amount per dose',
-          'penAmountOptional' => ({required Object unit}) =>
-              'Left empty, Nikki counts clicks only. Then the pen does not fit a dose in ${unit}.',
-          'nasalSpray' => 'Nasal spray',
-          'nasalSprayHint' => 'Counts the sprays in the bottle',
-          'newNasalSpray' => 'New nasal spray',
-          'spraysPerBottle' => 'Sprays in the full bottle',
-          'amountPerSpray' => 'Amount per spray',
-          'sprayVolume' => 'Liquid per spray',
-          'sprayVolumeHint' => 'Only needed if you add liquid later.',
-          'tablets' => 'Capsules or tablets',
-          'tabletsHint' => 'By piece, with batch and expiry',
-          'newTablets' => 'New capsules or tablets',
-          'piecesPerPack' => 'Pieces in the full pack',
-          'amountPerPiece' => 'Amount per piece',
-          'wholeHolds' => 'Full it holds',
-          'enterInstead' => ({required Object unit}) => 'Enter in ${unit}',
-          'enterInsteadUnits' => 'units',
-          'penNeedsAmount' => ({required Object unit}) =>
-              'It counts clicks only, your dose is in ${unit}. Add the amount in the pen.',
-          'supplyInOtherUnit' => (
-                  {required Object entered, required Object unit}) =>
-              'It is entered in ${entered}, your dose is in ${unit}. Correct the entry.',
-          'contentsInStart' => ({required Object start}) =>
-              'Correct the contents at "${start}" on its page.',
-          'addSprayLiquidHint' => 'Each spray then holds less.',
-          'trackDetails' => 'Stage, batch and expiry',
-          'trackDetailsHint' => 'Opens a page with the history of this supply',
-          'problemNoSprayVolume' =>
-            'The liquid per spray is missing. Enter it at the start of this bottle.',
-          'problemTakesNoLiquid' => 'No liquid can be added to this',
-          'problemNotWhole' =>
-            'This is not a whole number. Exactly this much is taken off what is left.',
-          'problemDifferentMeasures' =>
-            'The two count differently. See each below.',
-          'countsOnly' => ({required Object unit}) => 'Counts ${unit} only',
-          'keepCountAnswer' => (
-                  {required Object count, required Object dose}) =>
-              '${count} taken, that was ${dose}',
-          'unitStaysAfterDoses' =>
-            'Doses were already taken from this, so its unit stays. Add it anew with what is left and mark this one as discarded.',
           'library' => 'Library',
           'librarySearch' => 'Find a name',
           'libraryInDiary' => 'In your diary',
@@ -7503,9 +8425,6 @@ extension on Translations {
                 one: '${count} value made no sense and was left out',
                 other: '${count} values made no sense and were left out',
               ),
-          _ => null,
-        } ??
-        switch (path) {
           'appSkippedDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -7614,11 +8533,72 @@ extension on Translations {
                 one: 'week',
                 other: 'weeks',
               ),
+          'unitDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'dose',
+                other: 'doses',
+              ),
+          'unitClicks' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'click',
+                other: 'clicks',
+              ),
+          'unitSprays' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'spray',
+                other: 'sprays',
+              ),
           'labMoreValues' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
                 one: '${count} more value',
                 other: '${count} more values',
+              ),
+          'countedDoses' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose',
+                other: '${count} doses',
+              ),
+          'countedSchedules' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} schedule',
+                other: '${count} schedules',
+              ),
+          'countedSupplies' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} supply kept only for them',
+                other: '${count} supplies kept only for them',
+              ),
+          'countedSiteGroups' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} group of sites',
+                other: '${count} groups of sites',
+              ),
+          'countedBloodTests' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} blood test',
+                other: '${count} blood tests',
+              ),
+          'countedSymptoms' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} symptom entry',
+                other: '${count} symptom entries',
+              ),
+          'importWhichVialHint' => (
+                  {required num count, required Object days}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose, ${days}',
+                other: '${count} doses, ${days}',
               ),
           'runOfDays' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -7652,24 +8632,6 @@ extension on Translations {
                 one: 'Backup restored. One photo or certificate was not found.',
                 other:
                     'Backup restored. ${count} photos and certificates were not found.',
-              ),
-          'unitDoses' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: 'dose',
-                other: 'doses',
-              ),
-          'unitClicks' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: 'click',
-                other: 'clicks',
-              ),
-          'unitSprays' => ({required num count}) =>
-              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-                count,
-                one: 'spray',
-                other: 'sprays',
               ),
           'factCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

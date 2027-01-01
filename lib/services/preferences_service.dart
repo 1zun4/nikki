@@ -31,25 +31,26 @@ class PreferencesService extends ChangeNotifier {
   static const _estradiolUnitKey = "estradiol_unit";
   static const _testosteroneUnitKey = "testosterone_unit";
   static const _autoCheckUpdatesKey = 'auto_check_updates';
-  static const _placementsListKey = 'placements_list';
+  static const placementsListKey = 'placements_list';
   static const _scheduleOrderKey = 'schedule_order';
   static const _placementSuggestionPerScheduleKey =
       'placement_suggestion_per_schedule';
   static const _hrtCounterEnabledKey = 'intake_counter_enabled';
   static const _hrtStartDateKey = 'hrt_start_date';
   static const _logicalDayStartMinutesKey = 'logical_day_start_minutes';
-  static const _weekStartKey = 'week_start';
+  static const weekStartKey = 'week_start';
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
-  static const _weightUnitKey = 'weight_unit';
-  static const _lengthUnitKey = 'length_unit';
+  static const weightUnitKey = 'weight_unit';
+  static const lengthUnitKey = 'length_unit';
   static const _heightCmKey = 'height_cm';
   static const _goalWeightKgKey = 'goal_weight_kg';
   static const _goalStartKgKey = 'goal_start_kg';
   static const _navyFormulaKey = 'navy_formula';
-  static const _stockLimitsKey = 'stock_limits';
+  static const stockLimitsKey = 'stock_limits';
   static const _forecastPlanKey = 'forecast_plan';
   static const _symptomQuestionKey = 'symptom_question';
+  static const _importAnswersKey = 'import_answers';
   static const _photosInBackupsKey = 'photos_in_backups';
   static const _photoScreenshotsKey = 'photo_screenshots';
   static const _nightSkyKey = 'night_sky';
@@ -80,22 +81,23 @@ class PreferencesService extends ChangeNotifier {
   static const _diaryKeys = {
     _estradiolUnitKey,
     _testosteroneUnitKey,
-    _placementsListKey,
+    placementsListKey,
     _scheduleOrderKey,
     _placementSuggestionPerScheduleKey,
     _hrtStartDateKey,
     _logicalDayStartMinutesKey,
-    _weekStartKey,
+    weekStartKey,
     _calibrationEnabledKey,
-    _weightUnitKey,
-    _lengthUnitKey,
+    weightUnitKey,
+    lengthUnitKey,
     _heightCmKey,
     _goalWeightKgKey,
     _goalStartKgKey,
     _navyFormulaKey,
-    _stockLimitsKey,
+    stockLimitsKey,
     _forecastPlanKey,
     _symptomQuestionKey,
+    _importAnswersKey,
     _photosInBackupsKey,
     _photoScreenshotsKey,
     _nightSkyKey,
@@ -118,26 +120,61 @@ class PreferencesService extends ChangeNotifier {
   late final SharedPreferences _prefs;
   final PersonSettings _settings;
   final CompoundStore _compounds;
+  final List<PreferencesService> _household;
+  late bool _givesDayStart = person == yourself;
 
-  PreferencesService._(this._prefs, this._settings, this._compounds) {
+  PreferencesService._(
+      this._prefs, this._settings, this._compounds, this._household) {
+    _household.add(this);
     setActiveCompounds(_compounds.allCompounds);
   }
 
   /// @agent claude-opus-5-6
-  void selectPerson(int person) {
-    selectedPerson = person;
+  PreferencesService of(int person) =>
+      _household.where((it) => it.person == person).firstOrNull ??
+      PreferencesService._(
+          _prefs, _settings.of(person), _compounds, _household);
+
+  /// @agent claude-opus-5-6
+  int get person => _settings.person;
+
+  /// @agent claude-opus-5-6
+  T inOwnDay<T>(T Function() body) =>
+      withDayStart(logicalDayStartMinutesRaw, body);
+
+  /// @agent claude-opus-5-6
+  void applyDayStart() {
+    for (final it in _household) {
+      it._givesDayStart = it == this;
+    }
     logicalDayStartMinutes = logicalDayStartMinutesRaw;
     notifyListeners();
   }
 
   /// @agent claude-opus-5-6
+  void _notifyEverybody() {
+    for (final it in [..._household]) {
+      it.notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    _household.remove(this);
+    super.dispose();
+  }
+
+  /// @agent claude-opus-5-6
   /// @agent gemini-4-neon
-  Future<void> reload({int person = yourself}) async {
+  Future<void> reload() async {
     await _settings.load();
     await _compounds.load();
     await _compounds.migrateLegacy(_prefs);
     setActiveCompounds(_compounds.allCompounds);
-    selectPerson(person);
+    logicalDayStartMinutes =
+        (_household.where((it) => it._givesDayStart).firstOrNull ?? this)
+            .logicalDayStartMinutesRaw;
+    _notifyEverybody();
   }
 
   /// @agent claude-opus-5-6
@@ -157,30 +194,66 @@ class PreferencesService extends ChangeNotifier {
         _ => _prefs.remove(key),
       };
     }
-    notifyListeners();
+    _notifyEverybody();
+  }
+
+  /// @agent claude-opus-5-6
+  static Map<String, String> settingsToImport({
+    int? weekStart,
+    WeightUnit? weightUnit,
+    LengthUnit? lengthUnit,
+    Map<String, int>? stockLimits,
+  }) =>
+      {
+        if (weekStart != null) weekStartKey: '$weekStart',
+        if (weightUnit != null) weightUnitKey: '${weightUnit.index}',
+        if (lengthUnit != null) lengthUnitKey: '${lengthUnit.index}',
+        if (stockLimits != null) stockLimitsKey: jsonEncode(stockLimits),
+      };
+
+  /// @agent claude-opus-5-6
+  Map<String, String> importAnswers(String source) =>
+      switch (_settings.getString('$_importAnswersKey/$source')) {
+        final raw? => Map<String, String>.from(jsonDecode(raw) as Map),
+        null => const {},
+      };
+
+  /// @agent claude-opus-5-6
+  void batchSaveImportAnswers(
+          Batch batch, String source, Map<String, String> answers) =>
+      _settings.batchSet(
+          batch, '$_importAnswersKey/$source', jsonEncode(answers));
+
+  /// @agent claude-opus-5-6
+  void batchSaveImportedSettings(
+    Batch batch, {
+    required int person,
+    required Map<String, String> settings,
+    required Iterable<Placement> placements,
+  }) {
+    final theirs = _settings.of(person);
+    for (final MapEntry(:key, :value) in settings.entries) {
+      theirs.batchSet(batch, key, value);
+    }
+    final own = switch (theirs.getString(placementsListKey)) {
+      final raw? => placementsFromJson(raw),
+      null => const <Placement>[],
+    };
+    final merged = {...own, ...placements};
+    if (merged.length > own.length) {
+      theirs.batchSet(batch, placementsListKey, placementsToJson(merged));
+    }
   }
 
   /// @agent gemini-4-neon
+  /// @agent claude-opus-5-6
   void batchSaveImported(
     Batch batch, {
-    required Iterable<Placement> placements,
     required Iterable<Molecule> molecules,
     Date? hrtStart,
     bool updateHrtStart = false,
     TimeOfDay? dayStart,
   }) {
-    final ownPlacements = _settings.containsKey(_placementsListKey)
-        ? placementsList
-        : const <Placement>[];
-    final mergedPlacements = {...ownPlacements, ...placements};
-    if (mergedPlacements.length > ownPlacements.length) {
-      _settings.batchSet(
-        batch,
-        _placementsListKey,
-        jsonEncode(mergedPlacements.map((p) => p.toMap()).toList()),
-      );
-    }
-
     _compounds.batchSaveImported(batch, molecules);
 
     if (updateHrtStart) {
@@ -205,7 +278,7 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setCustomThemeEnabled(bool isEnabled) async {
     await _prefs.setBool(_customThemeEnabledKey, isEnabled);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   CustomThemeSettings get customTheme {
@@ -229,7 +302,7 @@ class PreferencesService extends ChangeNotifier {
       _customThemeSettingsKey,
       jsonEncode(value.toJson()),
     );
-    notifyListeners();
+    _notifyEverybody();
   }
 
   bool get autoCheckUpdatesEnabled =>
@@ -237,7 +310,7 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setAutoCheckUpdatesEnabled(bool isEnabled) async {
     await _prefs.setBool(_autoCheckUpdatesKey, isEnabled);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   bool get notificationsEnabled =>
@@ -251,7 +324,7 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setNotificationsEnabled(bool isEnabled) async {
     await _prefs.setBool(_notificationsEnabledKey, isEnabled);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   Future<void> setSavedLanguageTag(String? code) async {
@@ -260,7 +333,7 @@ class PreferencesService extends ChangeNotifier {
     } else {
       await _prefs.setString(_languageTagKey, code);
     }
-    notifyListeners();
+    _notifyEverybody();
   }
 
   EstradiolUnit get estradiolUnit => EstradiolUnit.values[
@@ -312,7 +385,7 @@ class PreferencesService extends ChangeNotifier {
   Future<void> saveCompound(Compound compound) async {
     await _compounds.save(compound);
     setActiveCompounds(_compounds.allCompounds);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   /// @agent gemini-4-neon
@@ -328,7 +401,7 @@ class PreferencesService extends ChangeNotifier {
     if (unit == DoseUnit.pieces) return;
     await _compounds.save(existing.copyWith(displayUnit: unit));
     setActiveCompounds(_compounds.allCompounds);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   /// @agent claude-opus-5-6
@@ -345,17 +418,17 @@ class PreferencesService extends ChangeNotifier {
 
     await _compounds.save(Compound.fromMolecule(molecule));
     setActiveCompounds(_compounds.allCompounds);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   Future<void> removeCustomMolecule(String name) async {
     await _compounds.delete(name);
     setActiveCompounds(_compounds.allCompounds);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   List<Placement> get placementsList {
-    final jsonString = _settings.getString(_placementsListKey);
+    final jsonString = _settings.getString(placementsListKey);
     if (jsonString == null) return defaultPlacementsList;
 
     return placementsFromJson(jsonString);
@@ -363,25 +436,44 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setPlacementsList(List<Placement> placements) async {
     final jsonString = jsonEncode(placements.map((p) => p.toMap()).toList());
-    final write = _settings.setString(_placementsListKey, jsonString);
+    final write = _settings.setString(placementsListKey, jsonString);
     notifyListeners(); // before await to avoid ui showing old state
     await write;
   }
 
   /// @agent claude-opus-5-6
-  static Future<List<Placement>> storedPlacements(Database db) async {
-    final settings = PersonSettings(db);
+  static Future<List<Placement>> storedPlacements(
+    DatabaseExecutor db, {
+    int person = yourself,
+  }) async {
+    final settings = PersonSettings(db, person: person);
     await settings.load();
-    final json = settings.getString(_placementsListKey);
+    final json = settings.getString(placementsListKey);
     return json == null ? defaultPlacementsList : placementsFromJson(json);
   }
 
-  bool get hasOwnPlacements => _settings.containsKey(_placementsListKey);
+  /// @agent claude-opus-5-6
+  static Future<void> addStoredPlacements(
+    DatabaseExecutor db,
+    Iterable<Placement> placements, {
+    required int person,
+  }) async {
+    final settings = PersonSettings(db, person: person);
+    await settings.load();
+    final json = settings.getString(placementsListKey);
+    final own = json == null ? const <Placement>[] : placementsFromJson(json);
+    final all = {...own, ...placements};
+    if (all.length > own.length) {
+      await settings.setString(placementsListKey, placementsToJson(all));
+    }
+  }
+
+  bool get hasOwnPlacements => _settings.containsKey(placementsListKey);
 
   /// @agent claude-opus-5-6
   void batchSetPlacementsList(Batch batch, List<Placement> placements) =>
       _settings.batchSet(
-          batch, _placementsListKey, placementsToJson(placements));
+          batch, placementsListKey, placementsToJson(placements));
 
   /// @agent claude-opus-5-6
   Future<void> addPlacements(Iterable<Placement> placements) async {
@@ -419,7 +511,7 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setHrtCounterEnabled(bool isEnabled) async {
     await _prefs.setBool(_hrtCounterEnabledKey, isEnabled);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   Date? get hrtStartDate {
@@ -449,7 +541,7 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setSlimeModeEnabled(bool isEnabled) async {
     await _prefs.setBool(_slimeModeEnabledKey, isEnabled);
-    notifyListeners();
+    _notifyEverybody();
   }
 
   int get logicalDayStartMinutesRaw =>
@@ -464,12 +556,14 @@ class PreferencesService extends ChangeNotifier {
   Future<void> setLogicalDayStart(TimeOfDay time) async {
     final minutes = time.hour * 60 + time.minute;
     await _settings.setInt(_logicalDayStartMinutesKey, minutes);
-    logicalDayStartMinutes = minutes; // keep the Date global in sync
+    if (_givesDayStart) {
+      logicalDayStartMinutes = minutes; // keep the Date global in sync
+    }
     notifyListeners();
   }
 
   /// @agent claude-opus-5-6
-  int? get weekStart => switch (_settings.getInt(_weekStartKey)) {
+  int? get weekStart => switch (_settings.getInt(weekStartKey)) {
         final day? when day >= DateTime.monday && day <= DateTime.sunday => day,
         _ => null,
       };
@@ -477,16 +571,16 @@ class PreferencesService extends ChangeNotifier {
   /// @agent claude-opus-5-6
   Future<void> setWeekStart(int? weekday) async {
     if (weekday == null) {
-      await _settings.remove(_weekStartKey);
+      await _settings.remove(weekStartKey);
     } else {
-      await _settings.setInt(_weekStartKey, weekday);
+      await _settings.setInt(weekStartKey, weekday);
     }
     notifyListeners();
   }
 
   /// @agent gemini-4-neon
   WeightUnit get weightUnit {
-    final index = _settings.getInt(_weightUnitKey);
+    final index = _settings.getInt(weightUnitKey);
     if (index == null || index < 0 || index >= WeightUnit.values.length) {
       return WeightUnit.kg;
     }
@@ -495,13 +589,13 @@ class PreferencesService extends ChangeNotifier {
 
   /// @agent gemini-4-neon
   Future<void> setWeightUnit(WeightUnit unit) async {
-    await _settings.setInt(_weightUnitKey, unit.index);
+    await _settings.setInt(weightUnitKey, unit.index);
     notifyListeners();
   }
 
   /// @agent gemini-4-neon
   LengthUnit get lengthUnit {
-    final index = _settings.getInt(_lengthUnitKey);
+    final index = _settings.getInt(lengthUnitKey);
     if (index == null || index < 0 || index >= LengthUnit.values.length) {
       return LengthUnit.cm;
     }
@@ -510,7 +604,7 @@ class PreferencesService extends ChangeNotifier {
 
   /// @agent gemini-4-neon
   Future<void> setLengthUnit(LengthUnit unit) async {
-    await _settings.setInt(_lengthUnitKey, unit.index);
+    await _settings.setInt(lengthUnitKey, unit.index);
     notifyListeners();
   }
 
@@ -618,13 +712,13 @@ class PreferencesService extends ChangeNotifier {
 
   /// @agent claude-opus-5-6
   StockLimits get stockLimits =>
-      StockLimits.parse(_settings.getString(_stockLimitsKey));
+      StockLimits.parse(_settings.of(yourself).getString(stockLimitsKey));
 
   /// @agent claude-opus-5-6
   Future<void> setStockLimits(StockLimits limits) async {
     if (limits == stockLimits) return;
-    await _settings.setString(_stockLimitsKey, '$limits');
-    notifyListeners();
+    await _settings.of(yourself).setString(stockLimitsKey, '$limits');
+    _notifyEverybody();
   }
 
   ForecastPlan? get forecastPlan {
@@ -733,7 +827,7 @@ class PreferencesService extends ChangeNotifier {
     final compounds = CompoundStore(db);
     await compounds.load();
     await compounds.migrateLegacy(prefs);
-    final service = PreferencesService._(prefs, settings, compounds);
+    final service = PreferencesService._(prefs, settings, compounds, []);
     logicalDayStartMinutes = service.logicalDayStartMinutesRaw;
     return service;
   }

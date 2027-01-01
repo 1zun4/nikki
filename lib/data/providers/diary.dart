@@ -6,6 +6,7 @@ import 'package:mona/data/model/night_sky.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/meal_provider.dart';
 import 'package:mona/data/providers/measurement_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -15,6 +16,7 @@ import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
+import 'package:mona/i18n/helpers/person_l10n.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/reminder_notes.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +26,7 @@ import 'package:provider/provider.dart';
 extension Diary on BuildContext {
   Future<void> reloadDiary({Future<void> Function()? after}) async {
     final notes = readOrNull<ReminderNotesState>();
+    final household = readOrNull<Household>();
     final supplies = read<SupplyItemProvider>();
     final bloodTests = read<BloodTestProvider>();
     final schedules = read<MedicationScheduleProvider>();
@@ -37,15 +40,19 @@ extension Diary on BuildContext {
     try {
       await after?.call();
       await Future.wait([
-        supplies.fetchItems(),
-        bloodTests.fetchBloodTests(),
-        schedules.fetchSchedules(),
-        if (states != null) states.fetchStates(),
-        intakes.fetchIntakes(),
-        measurements.fetchMeasurements(),
-        if (symptoms != null) symptoms.fetchSymptoms(),
-        meals.fetchMeals(),
-        if (photos != null) photos.fetchPhotos(),
+        if (household != null)
+          household.reload()
+        else ...[
+          supplies.fetchItems(),
+          bloodTests.fetchBloodTests(),
+          schedules.fetchSchedules(),
+          if (states != null) states.fetchStates(),
+          intakes.fetchIntakes(),
+          if (symptoms != null) symptoms.fetchSymptoms(),
+          measurements.fetchMeasurements(),
+          meals.fetchMeals(),
+          if (photos != null) photos.fetchPhotos(),
+        ],
       ]);
     } finally {
       await notes?.release();
@@ -65,6 +72,14 @@ extension Diary on BuildContext {
 
   List<StockNotice> supplyNotices() {
     final supplies = read<SupplyItemProvider>();
+    if (readOrNull<Household>() case final household?) {
+      return [
+        for (final notice in household.supplyNotices())
+          if (supplies.partOf(notice.part.holder, notice.part.id)
+              case final part?)
+            StockNotice(part, isLow: notice.isLow, runsOutOn: notice.runsOutOn),
+      ];
+    }
     return stockNotices(
       supplies.stock,
       [
@@ -72,13 +87,13 @@ extension Diary on BuildContext {
             in readOrNull<MedicationScheduleProvider>()?.schedules ??
                 const <MedicationSchedule>[])
           historyOf(schedule),
-        ...supplies.othersHistories,
       ],
       readOrNull<PreferencesService>()?.stockLimits ?? const StockLimits(),
     );
   }
 
   List<StockNotice> watchSupplyNotices() {
+    watchOrNull<Household>();
     watchOrNull<MedicationScheduleProvider>();
     watchOrNull<ScheduleStateProvider>();
     watchOrNull<MedicationIntakeProvider>();
@@ -87,6 +102,14 @@ extension Diary on BuildContext {
     return watchOrNull<SupplyItemProvider>() == null
         ? const []
         : supplyNotices();
+  }
+
+  String? nameOfOtherTaking(int intakeId) {
+    final supplies = readOrNull<SupplyItemProvider>();
+    if (supplies == null) return null;
+    final person = supplies.personTaking(intakeId);
+    if (person == supplies.repository.person) return null;
+    return readOrNull<Household>()?.personOf(person)?.localizedName;
   }
 
   NightSky watchNightSky() {

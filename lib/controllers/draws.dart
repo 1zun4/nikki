@@ -8,10 +8,12 @@ import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
+import 'package:mona/services/db/owners.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:mona/util/ids.dart';
 import 'package:rational/rational.dart';
@@ -196,6 +198,51 @@ Map<int, Decimal> drawnFrom(
     }
   }
   return drawn;
+}
+
+/// @agent claude-opus-5-6
+Future<Map<int, List<int>>> dosesBySupply(DatabaseExecutor db) async {
+  final doses = <int, List<int>>{};
+  final mains = <int, int>{};
+  for (final row in await db.query(
+    'medication_intakes',
+    columns: ['id', 'medicationSupplyItemId', 'consumableSupplyItemIds'],
+  )) {
+    final dose = row['id'] as int;
+    if (row['medicationSupplyItemId'] case final int id) {
+      mains[dose] = id;
+      (doses[id] ??= []).add(dose);
+    }
+    if (row['consumableSupplyItemIds'] case final String raw when raw != '[]') {
+      for (final id in jsonDecode(raw) as List) {
+        if (id is int) (doses[id] ??= []).add(dose);
+      }
+    }
+  }
+  for (final row in await db.query(
+    'nikki_intake_supplies',
+    columns: ['intakeId', 'supplyItemId'],
+    where: 'supplyItemId IS NOT NULL',
+  )) {
+    final dose = row['intakeId'] as int;
+    final id = row['supplyItemId'] as int;
+    if (mains[dose] != id) (doses[id] ??= []).add(dose);
+  }
+  return doses;
+}
+
+/// @agent claude-opus-5-6
+Future<void> shareCommonSupplies(DatabaseExecutor db) async {
+  final owners = await ownersIn(db, 'supply_items');
+  if (owners.isEmpty) return;
+  final people = await ownersIn(db, 'medication_intakes');
+  final doses = await dosesBySupply(db);
+  for (final MapEntry(key: id, value: owner) in owners.entries) {
+    if ((doses[id] ?? const [])
+        .any((it) => (people[it] ?? yourself) != owner)) {
+      await keepFor(db, 'supply_items', id, person: null);
+    }
+  }
 }
 
 /// @agent gemini-4-neon

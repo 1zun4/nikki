@@ -24,7 +24,6 @@ import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
-import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/time_window.dart';
@@ -350,11 +349,10 @@ void main() {
       await tester.runAsync(() => preferences.setShadedCompound('biotin'));
       await tester
           .runAsync(() => db.insert('nikki_people', {'id': 7, 'name': 'Sam'}));
-      preferences.selectPerson(7);
-      expect(preferences.overviewRows, isNull);
-      expect(preferences.shadedCompound, isNull);
-      await tester.runAsync(() => preferences.setOverviewRows(['systolic']));
-      preferences.selectPerson(yourself);
+      final sams = preferences.of(7);
+      expect(sams.overviewRows, isNull);
+      expect(sams.shadedCompound, isNull);
+      await tester.runAsync(() => sams.setOverviewRows(['systolic']));
       expect(preferences.overviewRows, ['weight']);
       expect(preferences.shadedCompound, 'biotin');
     });

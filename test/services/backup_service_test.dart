@@ -25,6 +25,7 @@ import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/data/model/vial.dart';
+import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/i18n/locale_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -112,6 +113,7 @@ void main() {
       time: DateTime.utc(2026, 1, 25),
     ));
     final check = SymptomCheck(
+      person: yourself,
       firstDay: Date(year: 2026, day: 13),
       lastDay: Date(year: 2026, day: 20),
       feltFine: false,
@@ -280,11 +282,13 @@ void main() {
   test('restoring shows your own diary', () async {
     final content = await backup();
     await db.insert('nikki_people', {'id': 9, 'name': 'Kim'});
-    preferences.selectPerson(9);
+    final household = await Household.open(preferences);
+    household.show(9);
 
     await restore(content);
+    await household.reload();
 
-    expect(selectedPerson, yourself);
+    expect(household.shown, household.yours);
     final (
       :intakes,
       schedules: _,
@@ -330,7 +334,8 @@ void main() {
       'files',
       'lab results',
       'pens',
-      'photos'
+      'photos',
+      'notes',
     }.contains);
     (content['data'] as Map).removeWhere((table, _) => const {
           'nikki_vials',
@@ -342,6 +347,9 @@ void main() {
           'nikki_lab_results',
           'nikki_photos',
         }.contains(table));
+    for (final row in content['data']['nikki_schedule_states'] as List) {
+      (row as Map).remove('note');
+    }
 
     await restore(content);
 
@@ -457,16 +465,23 @@ void main() {
 
     test('a backup without the new tables is restored', () async {
       final old = await backup();
-      (old['metadata']['nikki_schema'] as List).removeWhere(
-          {'batches', 'files', 'lab results', 'pens', 'photos'}.contains);
+      (old['metadata']['nikki_schema'] as List).removeWhere({
+        'batches',
+        'files',
+        'lab results',
+        'pens',
+        'photos',
+        'notes'
+      }.contains);
       final data = old['data'] as Map
         ..remove('nikki_files')
         ..remove('nikki_lab_results')
         ..remove('nikki_photos')
         ..remove('nikki_batches');
       for (final (table, columns) in [
-        ('nikki_vials', ['batchId', 'discardOn']),
-        ('nikki_mixing_liquids', ['batchId', 'expiresOn', 'stage']),
+        ('nikki_schedule_states', ['note']),
+        ('nikki_vials', ['batchId', 'discardOn', 'note']),
+        ('nikki_mixing_liquids', ['batchId', 'expiresOn', 'stage', 'note']),
       ]) {
         for (final row in data[table] as List) {
           columns.forEach((row as Map).remove);
@@ -639,7 +654,7 @@ void main() {
     final source =
         File('lib/services/preferences_service.dart').readAsStringSync();
     final keyPattern =
-        RegExp(r'''static const(?: String)? (_\w+Key) = ['"]([^'"]+)['"];''');
+        RegExp(r'''static const(?: String)? (\w+Key) = ['"]([^'"]+)['"];''');
     final namesToValues = {
       for (final match in keyPattern.allMatches(source))
         match.group(1)!: match.group(2)!,
@@ -649,7 +664,7 @@ void main() {
         multiLine: true);
     final listed = <String>{};
     for (final block in listPattern.allMatches(source)) {
-      for (final name in RegExp(r'_\w+Key').allMatches(block.group(0)!)) {
+      for (final name in RegExp(r'\w+Key').allMatches(block.group(0)!)) {
         final value = namesToValues[name.group(0)!];
         if (value != null) listed.add(value);
       }

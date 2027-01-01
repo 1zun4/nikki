@@ -3,6 +3,7 @@ import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/meal_provider.dart';
@@ -14,6 +15,16 @@ import 'package:mona/services/db/nikki_schema.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/repository.dart';
 import 'package:sqflite/sqflite.dart';
+
+int selectedPerson = yourself;
+
+/// @agent claude-opus-5-6
+extension SelectedPreferences on PreferencesService {
+  PreferencesService select(int person) {
+    selectedPerson = person;
+    return of(person)..applyDayStart();
+  }
+}
 
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
@@ -53,6 +64,7 @@ extension Diary on Database {
         tableName: 'medication_schedules',
         toMap: (it) => it.toMap(),
         fromMap: MedicationScheduleMapper.fromMap,
+        person: selectedPerson,
       );
 
   Repository<MedicationIntake> get intakeRepository => Repository(
@@ -60,6 +72,7 @@ extension Diary on Database {
         tableName: 'medication_intakes',
         toMap: (it) => it.toMap(),
         fromMap: MedicationIntakeMapper.fromMap,
+        person: selectedPerson,
       );
 
   Repository<SupplyItem> get supplyRepository => Repository(
@@ -67,6 +80,7 @@ extension Diary on Database {
         tableName: 'supply_items',
         toMap: (it) => it.toMap(),
         fromMap: SupplyItemMapper.fromMap,
+        person: selectedPerson,
       );
 
   Repository<BloodTest> get bloodTestRepository => Repository(
@@ -74,6 +88,7 @@ extension Diary on Database {
         tableName: 'blood_tests',
         toMap: (it) => it.toMap(),
         fromMap: BloodTestMapper.fromMap,
+        person: selectedPerson,
       );
 
   Repository<Measurement> get measurementRepository => Repository(
@@ -81,6 +96,7 @@ extension Diary on Database {
         tableName: 'nikki_measurements',
         toMap: (it) => it.toMap(),
         fromMap: Measurement.fromMap,
+        person: selectedPerson,
       );
 
   Repository<Meal> get mealRepository => Repository(
@@ -88,6 +104,7 @@ extension Diary on Database {
         tableName: 'nikki_meals',
         toMap: (it) => it.toMap(),
         fromMap: Meal.fromMap,
+        person: selectedPerson,
       );
 
   Future<

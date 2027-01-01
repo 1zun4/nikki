@@ -68,6 +68,7 @@ class Vial {
   final Date? discardOn;
   final PenKind? pen;
   final Rational? sprayVolume;
+  final String? note;
 
   const Vial({
     required this.id,
@@ -92,6 +93,7 @@ class Vial {
     this.discardOn,
     this.pen,
     this.sprayVolume,
+    this.note,
   });
 
   factory Vial.fromMap(Map<String, Object?> map) => Vial(
@@ -138,6 +140,7 @@ class Vial {
           _ => null,
         },
         sprayVolume: (map['sprayVolume'] as String?)?.toFraction,
+        note: map['note'] as String?,
       );
 
   Map<String, Object?> toMap() => {
@@ -166,6 +169,7 @@ class Vial {
         'discardOn': discardOn?.toString(),
         'pen': pen?.name,
         'sprayVolume': sprayVolume?.toString(),
+        'note': note,
       };
 
   Vial withColumns(Map<String, Object?> columns) =>
@@ -199,6 +203,7 @@ class MixingLiquid {
   final Date? expiresOn;
   final int? batchId;
   final VialStage stage;
+  final String? note;
 
   const MixingLiquid({
     required this.id,
@@ -210,6 +215,7 @@ class MixingLiquid {
     this.expiresOn,
     this.batchId,
     this.stage = VialStage.inUse,
+    this.note,
   });
 
   factory MixingLiquid.fromMap(Map<String, Object?> map) => MixingLiquid(
@@ -222,6 +228,7 @@ class MixingLiquid {
         expiresOn: (map['expiresOn'] as String?)?.toDate,
         batchId: map['batchId'] as int?,
         stage: VialStage.values.byName(map['stage'] as String),
+        note: map['note'] as String?,
       );
 
   Map<String, Object?> toMap() => {
@@ -234,6 +241,7 @@ class MixingLiquid {
         'expiresOn': expiresOn?.toString(),
         'batchId': batchId,
         'stage': stage.name,
+        'note': note,
       };
 
   MixingLiquid withColumns(Map<String, Object?> columns) =>

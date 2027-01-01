@@ -116,8 +116,10 @@ void main() {
         ...[seed, 0xFF, 0xD9],
       ]));
 
-  Future<void> addPhoto(int id, {int? seed}) => photos.add(aPhoto(id, 3),
-      path: aPickedPhoto(content: picture(seed ?? id)).path);
+  Future<void> addPhoto(int id, {int? seed, int person = yourself}) =>
+      (person == yourself ? photos : PhotoProvider(db: db, person: person)).add(
+          aPhoto(id, 3),
+          path: aPickedPhoto(content: picture(seed ?? id)).path);
 
   Future<Uint8List> zip() async =>
       (await backups.writeBackup('backup')).readAsBytes();
@@ -170,10 +172,8 @@ void main() {
   group('in a backup file', () {
     test('nothing tells of a photo until it is switched on', () async {
       final sam = await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
-      selectedPerson = sam;
-      await photos.add(aPhoto(4711, 3, pose: 'Left arm'),
-          path: aPickedPhoto().path);
-      selectedPerson = yourself;
+      await PhotoProvider(db: db, person: sam)
+          .add(aPhoto(4711, 3, pose: 'Left arm'), path: aPickedPhoto().path);
 
       final backup = await zip();
 
@@ -201,10 +201,8 @@ void main() {
     test('everybody decides for their own', () async {
       final sam = await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
       await addPhoto(1);
-      preferences.selectPerson(sam);
-      await preferences.setPhotosInBackups(true);
-      await addPhoto(2);
-      preferences.selectPerson(yourself);
+      await preferences.of(sam).setPhotosInBackups(true);
+      await addPhoto(2, person: sam);
 
       final data = diaryIn(await zip())['data'] as Map;
 
@@ -220,28 +218,34 @@ void main() {
       final sam = await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
       final backup = await zip();
       await addPhoto(1);
-      selectedPerson = sam;
-      await addPhoto(2);
-      selectedPerson = yourself;
+      await addPhoto(2, person: sam);
 
       expect(await backups.restore(BackupService.restorable(backup)), 0);
 
       await photos.fetchPhotos();
       expect(photos.photos.single.id, 1);
       expect(photos.fileOf(photos.photos.single), isNotNull);
-      selectedPerson = sam;
-      await photos.fetchPhotos();
-      expect(photos.photos.single.id, 2);
-      expect(photos.fileOf(photos.photos.single), isNotNull);
+      final sams = PhotoProvider(db: db, person: sam);
+      await sams.fetchPhotos();
+      expect(sams.photos.single.id, 2);
+      expect(sams.fileOf(sams.photos.single), isNotNull);
     });
 
     for (final (version, missing) in [
       (
         '0.4.0',
-        ['batches', 'files', 'symptoms', 'lab results', 'pens', 'photos']
+        [
+          'batches',
+          'files',
+          'symptoms',
+          'lab results',
+          'pens',
+          'photos',
+          'notes',
+        ]
       ),
-      ('0.5.0', ['batches', 'files', 'lab results', 'pens', 'photos']),
-      ('before the photos', ['photos']),
+      ('0.5.0', ['batches', 'files', 'lab results', 'pens', 'photos', 'notes']),
+      ('before the photos', ['photos', 'notes']),
     ]) {
       test('one of $version comes back beside the photos', () async {
         await VialStore(db).saveBottle(MixingLiquid(id: 8, volume: mg('30')));
@@ -298,9 +302,8 @@ void main() {
 
     test('photos of somebody the backup does not know go', () async {
       final backup = await zip();
-      selectedPerson =
-          await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
-      await addPhoto(2);
+      final sam = await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});
+      await addPhoto(2, person: sam);
 
       await backups.restore(BackupService.restorable(backup));
 

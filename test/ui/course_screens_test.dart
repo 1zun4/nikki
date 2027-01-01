@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/course.dart';
 import 'package:mona/data/model/fact.dart';
-import 'package:mona/data/model/person.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/i18n/helpers/course_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -175,15 +174,15 @@ void main() {
   testWidgets('progress belongs to the person', (tester) async {
     tester.sized(const Size(412, 4000));
     await mark(tester, 'iu');
-    await show(tester, const CoursePage());
-    addTearDown(() => diary.preferences.selectPerson(yourself));
-    diary.preferences.selectPerson(7);
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(diary.wrap(
+      const CoursePage(),
+      preferences: diary.preferences.of(7),
+    ));
+    await tester.settle();
     expect(inTile('lesson_iu', find.text('3 facts')), findsOneWidget);
     expect(inTile('courseContinue', find.text(t.courseStart)), findsOneWidget);
 
-    diary.preferences.selectPerson(yourself);
-    await tester.pumpAndSettle();
+    await show(tester, const CoursePage());
     expect(inTile('lesson_iu', find.text('3 facts • Done')), findsOneWidget);
   });
 

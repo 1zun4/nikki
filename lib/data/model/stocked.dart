@@ -12,8 +12,11 @@ import 'package:rational/rational.dart';
 sealed class Stocked {
   final VialStage stage;
   final bool isUntouched;
+  final int? owner;
 
-  const Stocked({required this.stage, required this.isUntouched});
+  const Stocked({required this.stage, required this.isUntouched, this.owner});
+
+  bool isFor(int person) => owner == null || owner == person;
 
   bool get isUnopened =>
       isUntouched && (stage == VialStage.reserve || stage == VialStage.powder);
@@ -56,6 +59,7 @@ class StockedItem extends Stocked {
     this.vial,
     super.stage = VialStage.inUse,
     super.isUntouched = false,
+    super.owner,
   });
 
   @override
@@ -99,7 +103,7 @@ class StockedItem extends Stocked {
 class StockedPowder extends Stocked {
   final Vial vial;
 
-  StockedPowder(this.vial)
+  StockedPowder(this.vial, {super.owner})
       : super(
           stage: vial.stage,
           isUntouched: true,
@@ -135,7 +139,7 @@ class StockedBottle extends Stocked {
   final MixingLiquid bottle;
   final Rational left;
 
-  StockedBottle(this.bottle, this.left)
+  StockedBottle(this.bottle, this.left, {super.owner})
       : super(
           stage: bottle.stage != VialStage.discarded && left <= Rational.zero
               ? VialStage.empty

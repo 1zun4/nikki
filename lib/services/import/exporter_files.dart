@@ -62,7 +62,11 @@ class ExporterFiles implements Source {
   bool get usesDayStart => false;
 
   @override
-  Future<Incoming?> read(Uint8List file, {required int dayStart}) async {
+  Future<Incoming?> read(
+    Uint8List file, {
+    required int dayStart,
+    Map<String, String> answers = const {},
+  }) async {
     final known = <_Kind, List<_Line>>{};
     final others = <String, int>{};
     for (final (name, content) in _filesIn(file)) {

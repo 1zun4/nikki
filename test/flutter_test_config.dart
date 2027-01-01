@@ -7,6 +7,8 @@ import 'package:mona/services/db/app_database.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'diary.dart';
+
 /// @agent claude-opus-5-6
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   sqfliteFfiInit();

@@ -13,6 +13,7 @@ import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
@@ -148,17 +149,18 @@ class _DayPageState extends State<DayPage> {
           title: Text(t.dayTitle),
           backgroundColor: colorScheme.surfaceContainer,
           actions: [
-            IconButton(
-              key: const ValueKey('editDayValues'),
-              tooltip: t.dayValuesOfDay,
-              icon: const Icon(Symbols.edit_rounded),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  fullscreenDialog: true,
-                  builder: (_) => NewDayValuesPage(date: _date),
+            if (context.read<PreferencesService>().person == yourself)
+              IconButton(
+                key: const ValueKey('editDayValues'),
+                tooltip: t.dayValuesOfDay,
+                icon: const Icon(Symbols.edit_rounded),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    fullscreenDialog: true,
+                    builder: (_) => NewDayValuesPage(date: _date),
+                  ),
                 ),
               ),
-            ),
           ],
         ),
         body: SafeArea(
