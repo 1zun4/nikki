@@ -550,6 +550,14 @@ class Merge {
   ) {
     final heads =
         rows.where((row) => row.part == null).groupListsBy((row) => row.twin!);
+    final contents = {
+      for (final list in heads.values)
+        for (final row in list) row: _values(row, 0, (_) => true),
+    };
+    final hashes = {
+      for (final MapEntry(key: row, value: values) in contents.entries)
+        row: _hashOf(row, values),
+    };
     int costOf(int twin, int number) {
       var cost = 0;
       for (final row in heads[twin]!) {
@@ -558,9 +566,9 @@ class Merge {
           cost += _missingCost;
           continue;
         }
-        final values = _values(row, known['rowId'] as int, (_) => true);
+        final values = {...contents[row]!, 'id': known['rowId']};
         final current = currentOf(row.table, known['rowId'] as int);
-        if (_hashOf(row, values) != known['contentHash']) {
+        if (hashes[row] != known['contentHash']) {
           cost += current == null
               ? _deletedCost
               : 1 +
@@ -572,17 +580,19 @@ class Merge {
           (_hasOtherStock(heads[twin]!, number, currentOf) ? 1 : 0);
     }
 
+    final numbers = _sameTwins(heads, hashes, stored);
+    final taken = numbers.values.toSet();
     final pairs = [
       for (final twin in heads.keys)
-        for (final number in stored) (twin, number, costOf(twin, number)),
+        if (!numbers.containsKey(twin))
+          for (final number in stored)
+            if (!taken.contains(number)) (twin, number, costOf(twin, number)),
     ]..sort((a, b) {
         final byCost = a.$3.compareTo(b.$3);
         if (byCost != 0) return byCost;
         final byTwin = a.$1.compareTo(b.$1);
         return byTwin != 0 ? byTwin : a.$2.compareTo(b.$2);
       });
-    final numbers = <int, int>{};
-    final taken = <int>{};
     for (final (twin, number, _) in pairs) {
       if (numbers.containsKey(twin) || taken.contains(number)) continue;
       numbers[twin] = number;
@@ -593,6 +603,38 @@ class Merge {
       numbers[twin] ??= ++last;
     }
     return numbers;
+  }
+
+  Map<int, int> _sameTwins(
+    Map<int, List<IncomingRow>> heads,
+    Map<IncomingRow, String> hashes,
+    Set<int> stored,
+  ) {
+    final key = heads.values.first.first.key;
+    final tables = {
+      for (final rows in heads.values)
+        for (final row in rows) row.table,
+    }.sorted();
+    final numbers = stored.sorted((a, b) => a.compareTo(b)).groupListsBy(
+          (number) => [
+            for (final table in tables)
+              _imported[RowLink(table, '$key#$number')]?['contentHash'],
+          ].join('|'),
+        );
+    final twins = heads.keys.sorted((a, b) => a.compareTo(b)).groupListsBy(
+      (twin) {
+        final own = {for (final row in heads[twin]!) row.table: hashes[row]};
+        return [for (final table in tables) own[table]].join('|');
+      },
+    );
+    return {
+      for (final MapEntry(key: content, value: same) in twins.entries)
+        if (numbers[content] case final known?
+            when !tables.contains('supply_items') ||
+                same.length == 1 && known.length == 1)
+          for (final (index, twin) in same.take(known.length).indexed)
+            twin: known[index],
+    };
   }
 
   bool _hasOtherStock(

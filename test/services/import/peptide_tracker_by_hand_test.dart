@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:math' show Random;
 
+import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
@@ -481,4 +483,238 @@ void main() {
       expect((await intakes()).single.medicationSupplyItemId, isNull);
     });
   });
+
+  group('equal rows', () {
+    final one = _entry(_dose);
+    final two = _entry(_dose, {'notes': 'second', 'compound': 'Ipamorelin'});
+
+    test('one less in the file deletes and doubles nothing', () async {
+      await bring(_file({
+        'dose_history': [one, one, two, one]
+      }));
+      final before = await db.dump();
+      for (final doses in [
+        [one, two, one],
+        [two, one, one, one],
+        [two],
+        [one],
+      ]) {
+        expect(news(await bring(_file({'dose_history': doses}))), isEmpty);
+      }
+      expect(await db.dump(), before);
+      expect(
+          news(await bring(_file({
+            'dose_history': [one, one, one, one, two]
+          }))),
+          contains(('medication_intakes', MergeState.added)));
+      expect(await intakes(), hasLength(5));
+    });
+
+    test('one deleted in Nikki does not come back', () async {
+      final file = _file({
+        'dose_history': [one, one, one]
+      });
+      await bring(file);
+      await db.delete('medication_intakes',
+          where: 'id = ?', whereArgs: [(await intakes())[1].id]);
+      await bring(file);
+      await bring(_file({
+        'dose_history': [one, one]
+      }));
+      expect(await intakes(), hasLength(2));
+    });
+
+    test('thousands made in one minute are compared in time', () async {
+      final file = _file({
+        'dose_history': [
+          for (var i = 0; i < 3000; i++)
+            _entry(_dose, {
+              'taken':
+                  'Feb ${1 + i % 28}, 2026 ${1 + i % 12}:${10 + i % 50} PM CET',
+              'notes': '$i',
+            }),
+        ],
+      });
+      await bring(file);
+      final watch = Stopwatch()..start();
+      expect(news(await bring(file)), isEmpty);
+      expect(watch.elapsed, lessThan(const Duration(seconds: 15)));
+    });
+  });
+
+  test('an older file after a newer one takes nothing back', () async {
+    final older = _file({
+      'treatment_plans': [_entry(_plan)],
+      'dose_history': [_entry(_dose)],
+      'inventory': [_entry(_vial)],
+    });
+    final newer = _file({
+      'treatment_plans': [
+        _entry(_plan, {
+          'name': 'Later',
+          'dosing_schedules': [
+            {
+              'dosing_pattern': 'Every day',
+              'weekdays': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              'dose_times': ['9:00 PM'],
+              'starts': 'Feb 2, 2026',
+              'dose': {'amount': '500', 'unit': 'mcg'},
+            },
+          ],
+        }),
+      ],
+      'dose_history': [
+        _entry(_dose, {'treatment_plan': 'Later', 'notes': 'sore'}),
+        _entry(_dose, {
+          'treatment_plan': 'Later',
+          'taken': 'Feb 3, 2026 9:05 PM CET',
+          'added': 'Feb 3, 2026 9:05 PM CET',
+        }),
+      ],
+      'inventory': [
+        _entry(_vial, {'remaining_volume_ml': '2.8'})
+      ],
+    }, exportedAt: 'Feb 4, 2026 9:00 AM CET');
+    await bring(newer);
+    final before = await db.dump();
+    await bring(older);
+    final after = await db.dump();
+    for (final table in before.keys) {
+      if (table == 'nikki_imported_rows') continue;
+      expect(after[table], before[table], reason: table);
+    }
+  });
+
+  group('the calendar on the day of the export', () {
+    for (var seed = 0; seed < 60; seed++) {
+      test('shows what the file says, $seed', () async {
+        final random = Random(seed);
+        final start = DateTime(2026, 1, 1 + random.nextInt(20));
+        final exported = start.add(Duration(days: 3 + random.nextInt(40)));
+        final times = [
+          for (final hour in {
+            random.nextInt(24),
+            if (random.nextBool()) random.nextInt(24),
+          })
+            (hour, 5 * random.nextInt(12)),
+        ];
+        final isEarlyBesideLate =
+            times.any((it) => it.$1 < 4) && times.any((it) => it.$1 >= 4);
+        final kind = isEarlyBesideLate ? 0 : random.nextInt(3);
+        final weekdays = {
+          for (var i = 0; i < 1 + random.nextInt(6); i++) 1 + random.nextInt(7),
+        };
+        final on = 1 + random.nextInt(5);
+        final off = 1 + random.nextInt(4);
+        final every = 1 + random.nextInt(6);
+        bool isOn(DateTime day) => switch (kind) {
+              0 => weekdays.contains(day.weekday),
+              1 => _days(start, day) % every == 0,
+              _ => _days(start, day) % (on + off) < on,
+            };
+        const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        String time(int hour, int minute) =>
+            '${hour % 12 == 0 ? 12 : hour % 12}:'
+            '${'$minute'.padLeft(2, '0')} ${hour < 12 ? 'AM' : 'PM'}';
+        String date(DateTime day) => '${const [
+              'Jan',
+              'Feb',
+              'Mar',
+              'Apr'
+            ][day.month - 1]} ${day.day}, ${day.year}';
+        final end = random.nextInt(3) == 0
+            ? start.add(Duration(days: 2 + random.nextInt(60)))
+            : null;
+        final now = DateTime(exported.year, exported.month, exported.day, 12);
+        final doses = <Map<String, Object?>>[];
+        final planned = <Map<String, Object?>>[];
+        final expected = <DateTime, DoseState>{};
+        final coming = <DateTime>{};
+        for (var i = 0; i < 120; i++) {
+          final day = DateTime(start.year, start.month, start.day + i);
+          if (!isOn(day) || end != null && day.isAfter(end)) continue;
+          for (final (hour, minute) in times) {
+            final at = DateTime(day.year, day.month, day.day, hour, minute);
+            if (at.isAfter(now)) {
+              coming.add(at);
+              continue;
+            }
+            final state = [
+              DoseState.taken,
+              DoseState.taken,
+              DoseState.skipped,
+              DoseState.missed,
+            ][random.nextInt(4)];
+            expected[at] = state;
+            final shown = '${date(at)} ${time(hour, minute)}';
+            planned.add(_entry(_planned, {
+              'scheduled_for': shown,
+              'status':
+                  '${state.name[0].toUpperCase()}${state.name.substring(1)}',
+            }));
+            if (state == DoseState.taken) {
+              final late = at.add(Duration(minutes: random.nextInt(90)));
+              doses.add(_entry(_dose, {
+                'taken': '${date(late)} ${time(late.hour, late.minute)}',
+                'added': '${date(late)} ${time(late.hour, late.minute)}',
+              }));
+            }
+          }
+        }
+        final file = _file({
+          'treatment_plans': [
+            _entry(_plan, {
+              'added': '${date(start)} 12:00 AM',
+              'dosing_schedules': [
+                {
+                  'dosing_pattern': ['Days', 'Interval', 'Cycle'][kind],
+                  'repeat_every_days': kind == 1 ? every : null,
+                  'weekdays': [
+                    if (kind == 0)
+                      for (final it in weekdays) names[it - 1],
+                  ],
+                  'days_on': kind == 2 ? on : null,
+                  'days_off': kind == 2 ? off : null,
+                  'dose_times': [for (final (h, m) in times) time(h, m)],
+                  'counting_from': null,
+                  'starts': date(start),
+                  'ends': end == null ? null : date(end),
+                  'dose': {'amount': '300', 'unit': 'mcg'},
+                },
+              ],
+            }),
+          ],
+          'planned_dose_history': planned,
+          'dose_history': doses,
+        }, exportedAt: '${date(now)} 12:00 PM', timezone: 'Europe/Paris');
+        await withClock(Clock.fixed(now), () async {
+          await bring(file);
+          final history = DoseHistory(await regimen(), await intakes());
+          final from = history.firstDate.subtract(const Duration(days: 9));
+          final records = history.between(
+              from, DateTime(start.year, start.month, start.day + 100).toDate);
+          expect({
+            for (final it in records)
+              if (it.state != DoseState.planned && !it.dateTime.isAfter(now))
+                it.dateTime: it.state,
+          }, expected);
+          expect(history.overdue, isEmpty);
+          final limit = DateTime(start.year, start.month, start.day + 100, 4);
+          expect({
+            for (final it in records)
+              if (it.dateTime.isAfter(now)) it.dateTime,
+          }, {
+            for (final it in coming)
+              if (it.isBefore(limit)) it,
+          });
+          expect(news(await bring(file)), isEmpty);
+        });
+      });
+    }
+  });
 }
+
+/// @agent claude-opus-5-6
+int _days(DateTime from, DateTime to) => DateTime.utc(to.year, to.month, to.day)
+    .difference(DateTime.utc(from.year, from.month, from.day))
+    .inDays;
