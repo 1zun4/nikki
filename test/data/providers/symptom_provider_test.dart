@@ -15,7 +15,13 @@ import '../../diary.dart';
 
 Date _june(int day) => Date(year: 2026, month: 6, day: day);
 
-SymptomCheck _check({bool feltFine = false, int lastDay = 9}) => SymptomCheck(
+SymptomCheck _check({
+  bool feltFine = false,
+  int lastDay = 9,
+  int person = yourself,
+}) =>
+    SymptomCheck(
+      person: person,
       firstDay: _june(2),
       lastDay: _june(lastDay),
       feltFine: feltFine,
@@ -43,19 +49,21 @@ void main() {
     await preferences.setAsksForSymptoms(false);
 
     preferences = preferences.select(sam);
+    symptoms = SymptomProvider(person: sam);
     await symptoms.fetchSymptoms();
     expect(symptoms.isEmpty, isTrue);
     expect(symptoms.questionOn(_june(10), firstDose: _june(1)), isNotNull);
     expect(preferences.asksForSymptoms, isTrue);
 
     await symptoms.add(Symptom(id: 2, name: 'itching', days: [_june(3)]));
-    await symptoms.answerFeltFine(_check(feltFine: true));
+    await symptoms.answerFeltFine(_check(feltFine: true, person: sam));
     expect(symptoms.symptoms.map((it) => it.id), [2]);
     expect(symptoms.checks, hasLength(1));
     await symptoms.update(Symptom(id: 2, name: 'headache', days: [_june(4)]));
     expect(symptoms.symptoms.single.name, 'headache');
 
     preferences = preferences.select(yourself);
+    symptoms = SymptomProvider(person: yourself);
     await symptoms.fetchSymptoms();
     expect(symptoms.symptoms.map((it) => it.id), [1]);
     expect(symptoms.checks, hasLength(1));
@@ -160,21 +168,24 @@ void main() {
         ];
 
     preferences = preferences.select(sam);
+    symptoms = SymptomProvider(person: sam);
     final incoming = rows(note: 'mornings');
-    await (await Merge.prepare(db, 'other', incoming)).apply({}, preferences);
+    await (await Merge.prepare(db, 'other', incoming, person: sam))
+        .apply({}, preferences);
     await symptoms.fetchSymptoms();
     expect(symptoms.symptoms.single.days, [_june(3), _june(4)]);
     expect(symptoms.symptoms.single.checkId, symptoms.checks.single.id);
 
-    final again = await Merge.prepare(db, 'other', incoming);
+    final again = await Merge.prepare(db, 'other', incoming, person: sam);
     expect(again.rows.map((it) => it.state),
         [MergeState.present, MergeState.present]);
 
     incoming[1] = rows(note: 'evenings')[1];
-    final changed = await Merge.prepare(db, 'other', incoming);
+    final changed = await Merge.prepare(db, 'other', incoming, person: sam);
     expect(changed.rows.last.differences, ['note']);
 
     preferences = preferences.select(yourself);
+    symptoms = SymptomProvider(person: yourself);
     await symptoms.fetchSymptoms();
     expect(symptoms.isEmpty, isTrue);
   });

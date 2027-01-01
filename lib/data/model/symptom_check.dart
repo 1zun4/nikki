@@ -1,7 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mona/data/model/date.dart';
-import 'package:mona/data/model/person.dart';
 import 'package:mona/util/ids.dart';
 
 const _week = Duration(days: 7);
@@ -18,7 +17,7 @@ class SymptomCheck {
 
   SymptomCheck({
     int? id,
-    int person = yourself,
+    required int person,
     required this.firstDay,
     required this.lastDay,
     required this.feltFine,
@@ -27,13 +26,11 @@ class SymptomCheck {
         answeredAt = (answeredAt ?? clock.now()).toUtc();
 
   SymptomCheck.fromMap(Map<String, Object?> map)
-      : this(
-          id: map['id'] as int,
-          firstDay: Date.fromString(map['firstDay'] as String),
-          lastDay: Date.fromString(map['lastDay'] as String),
-          feltFine: map['feltFine'] == 1,
-          answeredAt: DateTime.parse(map['answeredAt'] as String),
-        );
+      : id = map['id'] as int,
+        firstDay = Date.fromString(map['firstDay'] as String),
+        lastDay = Date.fromString(map['lastDay'] as String),
+        feltFine = map['feltFine'] == 1,
+        answeredAt = DateTime.parse(map['answeredAt'] as String).toUtc();
 
   static ({Date firstDay, Date lastDay})? due({
     required Date today,

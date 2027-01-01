@@ -14,6 +14,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/person.dart';
 import 'package:mona/services/repository.dart';
 
+/// @agent claude-opus-5-6
 class MedicationIntakeProvider extends ChangeNotifier {
   List<MedicationIntake> _intakes = [];
   List<MedicationIntake> _takenIntakesSortedDesc = [];

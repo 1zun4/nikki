@@ -18,6 +18,7 @@ import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
@@ -301,8 +302,11 @@ void main() {
     sized(tester);
     var time = DateTime(2026, 6, 13, 3, 59);
     await withClock(Clock(() => time), () async {
-      await tester.runAsync(() => symptoms.answerFeltFine(
-          SymptomCheck(firstDay: _june(1), lastDay: _june(6), feltFine: true)));
+      await tester.runAsync(() => symptoms.answerFeltFine(SymptomCheck(
+          person: yourself,
+          firstDay: _june(1),
+          lastDay: _june(6),
+          feltFine: true)));
       await tester.pumpWidget(wrap(const Scaffold(body: HomePage())));
       await tester.pumpAndSettle();
       expect(find.text('Did you notice anything?'), findsNothing);
@@ -490,8 +494,11 @@ void main() {
     sized(tester);
     await at(now, () async {
       await fill(tester);
-      final check =
-          SymptomCheck(firstDay: _june(5), lastDay: _june(12), feltFine: true);
+      final check = SymptomCheck(
+          person: yourself,
+          firstDay: _june(5),
+          lastDay: _june(12),
+          feltFine: true);
       await tester.runAsync(() => symptoms.answerFeltFine(check));
       await tester.pumpWidget(wrap(const SymptomsPage()));
       await tester.pumpAndSettle();
@@ -611,7 +618,10 @@ void main() {
       expect(find.text('Nausea • Jun 4'), findsOneWidget);
 
       await tester.runAsync(() => symptoms.answerFeltFine(SymptomCheck(
-          firstDay: _june(3), lastDay: _june(10), feltFine: true)));
+          person: yourself,
+          firstDay: _june(3),
+          lastDay: _june(10),
+          feltFine: true)));
       await tester.pumpAndSettle();
       expect(find.text('Felt fine • From Jun 3 to Jun 10'), findsOneWidget);
 

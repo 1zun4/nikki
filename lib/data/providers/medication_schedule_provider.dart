@@ -7,6 +7,7 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/services/repository.dart';
 
+/// @agent claude-opus-5-6
 class MedicationScheduleProvider extends ChangeNotifier {
   List<MedicationSchedule> _schedules = [];
   bool _isLoading = true;

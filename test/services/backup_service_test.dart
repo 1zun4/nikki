@@ -16,6 +16,7 @@ import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/site_group.dart';
@@ -112,6 +113,7 @@ void main() {
       time: DateTime.utc(2026, 1, 25),
     ));
     final check = SymptomCheck(
+      person: yourself,
       firstDay: Date(year: 2026, day: 13),
       lastDay: Date(year: 2026, day: 20),
       feltFine: false,
