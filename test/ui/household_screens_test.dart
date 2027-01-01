@@ -57,7 +57,7 @@ import '../services/notification_service_test.dart'
 import 'legible_texts.dart';
 
 const _evening = TimeOfDay(hour: 23, minute: 59);
-const _longName = 'Maximiliane-Alexandra von Hohenlohe-Langenburg';
+const _longName = 'Maximiliane-Alexandra 🦊 von Hohenlohe-Langenburg';
 
 MedicationSchedule _pill(int id, String name) => aMedicationSchedule(
       id: id,
@@ -784,7 +784,11 @@ void main() {
 
   group('every screen', () {
     for (final language in ['en', 'de']) {
-      for (final width in [320.0, 412.0]) {
+      for (final Size(:width, :height) in const [
+        Size(320, 800),
+        Size(412, 800),
+        Size(800, 360),
+      ]) {
         for (final scale in [1.0, 2.0]) {
           final brightness = (width == 320) == (scale == 1)
               ? Brightness.light
@@ -792,7 +796,7 @@ void main() {
           testWidgets('$language, $width dp, $scale, ${brightness.name}',
               (tester) async {
             tester.view.devicePixelRatio = 1;
-            tester.view.physicalSize = Size(width, 800);
+            tester.view.physicalSize = Size(width, height);
             tester.view.padding = const FakeViewPadding(top: 24, bottom: 16);
             tester.platformDispatcher.textScaleFactorTestValue = scale;
             addTearDown(tester.view.reset);
