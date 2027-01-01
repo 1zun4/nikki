@@ -551,6 +551,7 @@ abstract final class CompoundCatalogue {
     _lib('Cortexin', const []),
     _lib('Dihexa', const ['PNB-0408']),
     _lib('DSIP', const ['Delta Sleep-Inducing Peptide']),
+    _lib('Eloralintide', const ['LY3841136']),
     _lib('Dulaglutide', const ['Trulicity', 'Dulaglutid']),
     _lib('Epithalon', const ['Epitalon']),
     _lib('Exenatide', const ['Byetta', 'Bydureon']),
