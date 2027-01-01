@@ -41,6 +41,10 @@ extension on PatrolIntegrationTester {
     if (isAsNeeded) {
       await tapKey('schedulingTypePicker');
       await this('As needed').scrollTo().tap();
+    } else {
+      await tapKey('schedulingTypePicker');
+      await tapKey('scheduleTypeInterval');
+      await this(const ValueKey('newScheduleEvery')).scrollTo().enterText('7');
     }
     await tapKey('newScheduleSave');
     await this(ListTile).containing(name).waitUntilVisible();

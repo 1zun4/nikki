@@ -154,7 +154,8 @@ void main() {
     await $.tapKey('regimen_pause');
     await $(const ValueKey('changeReason')).enterText('Travel');
     await $(const ValueKey('confirmChange')).tap();
-    await $(find.textContaining('Paused since')).waitUntilVisible();
+    await $(find.textContaining('Paused since'))
+        .scrollTo(scrollDirection: AxisDirection.up);
     await $('Travel').scrollTo();
     await waitForReminders(any: false);
     await $.goBack();

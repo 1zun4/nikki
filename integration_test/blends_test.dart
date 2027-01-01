@@ -72,7 +72,7 @@ void main() {
     await $(_compoundSearch).enterText('Repair Mix');
     await $(ListTile).containing('Repair Mix').first.tap();
     await $.type('calculatorVolume', '3');
-    await $('The dose is that of').scrollTo().tap();
+    await $(const ValueKey('calculatorDoseOf_null')).scrollTo().tap();
     await $('KPV').last.tap();
     await $.type('calculatorDose', '0.5');
     await $('30\u00A0units').scrollTo();
