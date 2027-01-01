@@ -155,6 +155,35 @@
       ]
     },
     {
+      "id": "ghrp_2_half_life",
+      "compounds": [
+        "ghrp-2"
+      ],
+      "aspect": "halfLife",
+      "label": {
+        "en": "Half-life of GHRP-2",
+        "de": "Halbwertszeit von GHRP-2"
+      },
+      "text": {
+        "en": "Measured after an injection into a vein: The half-life of GHRP-2 in 10 short children was 0.55 hours on average.",
+        "de": "Gemessen nach einer Spritze in eine Vene: Die Halbwertszeit von GHRP-2 betrug bei 10 kleinwüchsigen Kindern im Mittel 0,55 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "10 short children before puberty",
+            "de": "10 kleinwüchsige Kinder vor der Pubertät"
+          },
+          "pmid": "9543135",
+          "doi": "10.1210/jcem.83.4.4744",
+          "quote": "children with short stature. Ten prepubertal children (nine boys and one girl; 7.7 +/- 2.4 yr old) received a single 1 microg/kg i.v. dose of GHRP-2 over 1 min […] GHRP-2 PK parameters (mean +/- SD) were: alpha = 13.4 +/- 9.7 h(-1), beta = 1.3 +/- 0.3 h(-1), t(1/2beta) = 0.55 +/- 0.14 h",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "sermorelin_half_life",
       "compounds": [
         "sermorelin"
@@ -368,8 +397,8 @@
       ],
       "aspect": "mechanism",
       "text": {
-        "en": "GHRP-6, GHRP-2 and hexarelin make the body release growth hormone. They aren't built like the body's own GHRH and act through receptors of their own.",
-        "de": "GHRP-6, GHRP-2 und Hexarelin lassen den Körper Wachstumshormon ausschütten. Sie sind nicht wie das körpereigene GHRH gebaut und wirken über eigene Rezeptoren."
+        "en": "GHRP-6, GHRP-2 and hexarelin make the body release growth hormone. They aren't built like the body's own GHRH and act through other receptors. For GHRP-2, that is the receptor of ghrelin, another of the body's own hormones.",
+        "de": "GHRP-6, GHRP-2 und Hexarelin lassen den Körper Wachstumshormon ausschütten. Sie sind nicht wie das körpereigene GHRH gebaut und wirken über andere Rezeptoren. Bei GHRP-2 ist es der Rezeptor von Ghrelin, einem weiteren körpereigenen Hormon."
       },
       "sources": [
         {
@@ -377,6 +406,18 @@
           "pmid": "9186261",
           "doi": "10.1530/eje.0.1360445",
           "quote": "Growth hormone-releasing peptides (GHRPs) are synthetic, non-natural peptides endowed with potent stimulatory effects on somatotrope secretion in animals and humans. They have no structural homology with GHRH and act via specific receptors present either at the pituitary or the hypothalamic level both in animals and in humans. […] GHRP-6 was the first hexapeptide to be extensively studied in humans. More recently, a heptapeptide, GHRP-1, and two other hexapeptides, GHRP-2 and Hexarelin, have been synthesized",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "study",
+          "who": {
+            "en": "254 patients examined for a pituitary gland that makes too little",
+            "de": "254 Patienten, untersucht auf eine Unterfunktion der Hirnanhangdrüse"
+          },
+          "pmid": "30324179",
+          "doi": "10.1210/js.2018-00102",
+          "quote": "GH-releasing peptide 2 (GHRP2) stimulates the hypothalamic-pituitary-adrenal axis (HPA) through the GH secretagogue receptor (GHSR) in the hypothalamus, in which ghrelin is a natural ligand.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -505,12 +546,37 @@
         {
           "kind": "study",
           "who": {
-            "en": "Adults treated for 16 weeks; the summary does not say how many",
-            "de": "16 Wochen behandelte Erwachsene; die Zusammenfassung nennt keine Anzahl"
+            "en": "Adults treated for 16 weeks",
+            "de": "16 Wochen behandelte Erwachsene"
           },
           "pmid": "9589671",
           "doi": "10.1210/jcem.83.5.4812",
           "quote": "The effect of long-term administration on GH levels in adults is unknown. We have, therefore, assessed the effects of 16 weeks of twice-daily s.c. hexarelin therapy (1.5 micrograms/kg BW) on the GH response to a single injection of hexarelin, and also the GH response to hexarelin 4 weeks after cessation of hexarelin therapy. […] The mean (+/- SEM) area under the GH curve (AUCGH) at weeks 0, 1, 4, 16, and 20 were 19.1 +/- 2.4 micrograms/L.h, 13.1 +/- 2.3 micrograms/L.h, 12.3 +/- 2.4 micrograms/L.h, 10.5 +/- 1.8 micrograms/L.h, and 19.4 +/- 3.7 micrograms/L.h, respectively.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hexarelin_body_composition",
+      "compounds": [
+        "hexarelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After 16 weeks with 1.5 µg of hexarelin per kg of body weight under the skin twice a day, body fat, lean mass and bone density had not changed significantly in adults.",
+        "de": "Nach 16 Wochen mit 1,5 µg Hexarelin pro kg Körpergewicht zweimal täglich unter die Haut hatten sich Körperfett, fettfreie Masse und Knochendichte bei Erwachsenen nicht signifikant verändert."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "Adults treated for 16 weeks",
+            "de": "16 Wochen behandelte Erwachsene"
+          },
+          "pmid": "9589671",
+          "doi": "10.1210/jcem.83.5.4812",
+          "quote": "The effect of long-term administration on GH levels in adults is unknown. We have, therefore, assessed the effects of 16 weeks of twice-daily s.c. hexarelin therapy (1.5 micrograms/kg BW) […] Total body fat, lean body mass, and bone mineral density had not changed significantly at week 16, compared with baseline",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -542,6 +608,56 @@
       ]
     },
     {
+      "id": "ipamorelin_bowel_surgery",
+      "compounds": [
+        "ipamorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "After bowel surgery, half of the people tolerated a meal after 25.3 hours with ipamorelin into a vein (0.03 mg per kg of body weight twice a day) and after 32.6 hours with placebo. The difference was not significant.",
+        "de": "Nach einer Darmoperation vertrug die Hälfte nach 25,3 Stunden eine Mahlzeit mit Ipamorelin in die Vene (0,03 mg pro kg Körpergewicht zweimal täglich), mit Placebo nach 32,6 Stunden. Der Unterschied war nicht signifikant."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "114 adults after bowel surgery",
+            "de": "114 Erwachsene nach einer Darmoperation"
+          },
+          "pmid": "25331030",
+          "doi": "10.1007/s00384-014-2030-8",
+          "quote": "The patients were adults undergoing small and large bowel resection by open or laparoscopic surgery. […] intravenous infusions of 0.03-mg/kg ipamorelin vs placebo twice daily, on postoperative day 1 to 7 or hospital discharge. […] One hundred seventeen patients were enrolled, of whom 114 patients composed the safety and modified intent-to-treat populations. […] Median time to first tolerated meal was 25.3 and 32.6 h in the ipamorelin and placebo groups, respectively (p = 0.15). […] There were no significant differences between ipamorelin and placebo in the key and secondary efficacy analyses.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "ipamorelin_bowel_surgery_complaints",
+      "compounds": [
+        "ipamorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In a study after bowel surgery, 87.5% had at least one new health problem while they got ipamorelin into a vein (0.03 mg per kg of body weight twice a day for up to 7 days). With placebo it was 94.8%.",
+        "de": "In einer Studie nach Darmoperationen hatten 87,5 % mindestens ein neues gesundheitliches Problem, während sie Ipamorelin in die Vene bekamen (0,03 mg pro kg Körpergewicht zweimal täglich, bis zu 7 Tage). Mit Placebo waren es 94,8 %."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "114 adults after bowel surgery",
+            "de": "114 Erwachsene nach einer Darmoperation"
+          },
+          "pmid": "25331030",
+          "doi": "10.1007/s00384-014-2030-8",
+          "quote": "The patients were adults undergoing small and large bowel resection by open or laparoscopic surgery. […] intravenous infusions of 0.03-mg/kg ipamorelin vs placebo twice daily, on postoperative day 1 to 7 or hospital discharge. […] One hundred seventeen patients were enrolled, of whom 114 patients composed the safety and modified intent-to-treat populations. […] Overall incidence of any treatment-emergent adverse events was 87.5 % in the ipamorelin group and 94.8 % in placebo group. […] Ipamorelin 0.03-mg/kg twice daily for up to 7 days",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "growth_hormone_releasers_blood_sugar",
       "compounds": [
         "ghrp-2",
@@ -552,8 +668,8 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "A review of studies in people with peptides that release growth hormone and with ibutamoren (MK-677) says that they were tolerated well, with some concern about higher blood sugar, because insulin works less well.",
-        "de": "Eine Übersicht von Studien am Menschen mit Peptiden, die Wachstumshormon freisetzen, und mit Ibutamoren (MK-677) nennt sie gut verträglich, mit gewissen Bedenken wegen höherem Blutzucker, weil Insulin schlechter wirkt."
+        "en": "A review of studies in people names some concern about higher blood sugar with peptides that release growth hormone and with ibutamoren (MK-677), because insulin works less well.",
+        "de": "Eine Übersicht von Studien am Menschen nennt gewisse Bedenken wegen höherem Blutzucker bei Peptiden, die Wachstumshormon freisetzen, und bei Ibutamoren (MK-677), weil Insulin schlechter wirkt."
       },
       "sources": [
         {
@@ -570,6 +686,34 @@
           "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
           "quote": "Ibutamoren mesylate (also known as MK-677,",
           "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "growth_hormone_peptides_side_effects",
+      "compounds": [
+        "sermorelin",
+        "tesamorelin",
+        "cjc-1295 dac",
+        "cjc-1295 no dac",
+        "ghrp-2",
+        "ghrp-6",
+        "hexarelin",
+        "ipamorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "A review of peptides that act on growth hormone and IGF-1 names side effects reported in this group: raised prolactin and cortisol, changed appetite, disturbed blood sugar, water retention, muscle and joint pain and reactions at the injection site.",
+        "de": "Eine Übersicht zu Peptiden, die auf Wachstumshormon und IGF-1 wirken, nennt für diese Gruppe berichtete Nebenwirkungen: erhöhtes Prolaktin und Cortisol, veränderter Appetit, gestörter Blutzucker, Wassereinlagerungen, Muskel- und Gelenkschmerzen und Reaktionen an der Einstichstelle."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "42395176",
+          "doi": "10.3389/fendo.2026.1822475",
+          "quote": "peptides intended to modulate the growth hormone-insulin-like growth factor-1 (GH-IGF-1) axis. […] growth hormone-releasing hormone (GHRH) analogues (e.g., sermorelin, tesamorelin, CJC-1295 with Drug Affinity Complex [DAC], CJC-1295 without DAC), growth hormone secretagogues (GHS; e.g., growth hormone-releasing peptide-2 (GHRP-2), growth hormone-releasing peptide-6 (GHRP-6), hexarelin, ipamorelin) […] Reported adverse effects span endocrine and metabolic disturbances (including prolactin and cortisol elevations, appetite changes, and dysglycaemia), fluid retention syndromes, musculoskeletal symptoms (myalgia/arthralgia), and injection-site reactions.",
+          "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
       ]
