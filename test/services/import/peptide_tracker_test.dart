@@ -402,7 +402,7 @@ void main() {
         (day(1, 11), '1', '0.25'),
         (day(1, 12), '21', '0.25'),
       ]);
-      expect((it.schedule.scheduling as BlocksSchedule).blocks, hasLength(2));
+      expect(it.schedule.scheduling, isA<TitrationSchedule>());
     });
 
     test('one after the other', () async {
@@ -1316,10 +1316,11 @@ void main() {
           news(await prepare(export, answers: {'person/kim': 'me'})), isEmpty);
     });
 
-    test('a single unknown name is you', () async {
+    test('a single unknown name is asked for', () async {
       final export = anExport(plans: [aPlan(person: 'Sunny')]);
-      expect((await read(export)).questions.single.answerLabel, "That's me");
-      await import(export);
+      expect((await read(export)).questions.single.answerLabel,
+          'Someone else, add as a person');
+      await import(export, answers: {'person/sunny': 'me'});
       expect(await db.query('nikki_owners'), isEmpty);
     });
   });
@@ -1489,6 +1490,7 @@ void main() {
             ...shown,
             'nikki_imported_rows',
             'nikki_owners',
+            'nikki_photos',
           })));
     });
 

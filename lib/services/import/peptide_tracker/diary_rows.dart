@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' show max;
 
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
@@ -19,6 +20,7 @@ import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/skipped_dose.dart';
 import 'package:mona/data/model/supply_batch.dart';
 import 'package:mona/data/model/symptom_check.dart';
@@ -37,12 +39,12 @@ import 'package:mona/util/fractions.dart';
 import 'package:rational/rational.dart';
 
 const _knownVersion = '9';
-const _day = Duration(days: 1);
 const _me = 'me';
 const _asPerson = 'add';
 const _leaveOut = 'leaveOut';
 const _noVial = '';
 const _myself = {'me', 'you', 'myself', 'self', 'i'};
+const _everybody = {'anyone', 'anybody', 'everyone', 'everybody', 'shared'};
 const _readSections = {
   'metadata',
   'account',
@@ -225,7 +227,8 @@ class DiaryRows {
       for (final list in [plans, changes, planned, doses, sites])
         for (final entry in list) entry.text('for'),
       for (final list in [supplies, bottles])
-        for (final entry in list) entry.text('used_for'),
+        for (final entry in list)
+          if (!_isShared(entry)) entry.text('used_for'),
     ]);
     _readAccount();
 
@@ -272,6 +275,12 @@ class DiaryRows {
       ...limits,
       ...checks,
     ]);
+    if (_times.otherZones.isNotEmpty) {
+      _notices.add(t.importOtherZone(
+        other: _times.otherZones.join(', '),
+        zone: _times.location.name,
+      ));
+    }
     if (vials.isNotEmpty) _notices.add(t.importStockAsInFile);
     _notices.add(t.importEntryTimesUnused);
 
@@ -317,16 +326,16 @@ class DiaryRows {
 
   List<(ExportEntry, _Key)> _keyed(
     String section,
-    List<ExportEntry> entries,
-    Iterable<String> fields,
-  ) {
+    List<ExportEntry> entries, {
+    Iterable<String> withoutTime = const [],
+  }) {
     final groups = entries.groupListsBy((entry) => [
           section,
-          for (final field in fields) entry.text(field)?.toLowerCase() ?? '',
-          switch (entry.text('added')) {
-            final raw? => _times.moment(raw)?.utc.toIso8601String() ?? raw,
-            null => '',
-          },
+          if (entry.text('added') case final raw?)
+            _times.moment(raw)?.utc.toIso8601String() ?? raw
+          else
+            for (final field in withoutTime)
+              entry.text(field)?.toLowerCase() ?? '',
         ].join('|'));
     return [
       for (final MapEntry(key: key, value: group) in groups.entries)
@@ -381,22 +390,18 @@ class DiaryRows {
       if (_account.text('username')?.toLowerCase() case final name?) name,
     };
     final others = <String, String>{};
-    var isMineNamed = false;
     for (final name in names.nonNulls) {
-      if (mine.contains(name.toLowerCase())) {
-        isMineNamed = true;
-      } else {
+      if (!mine.contains(name.toLowerCase())) {
         others.putIfAbsent(name.toLowerCase(), () => name);
       }
     }
-    final isOnlyOne = others.length == 1 && !isMineNamed;
     for (final key in others.keys.sorted()) {
       final name = others[key]!;
       final id = 'person/$key';
       final answer = switch (_answers[id]) {
         final given? when const {_me, _asPerson, _leaveOut}.contains(given) =>
           given,
-        _ => isOnlyOne ? _me : _asPerson,
+        _ => _asPerson,
       };
       _people[key] = answer;
       _questions.add(SourceQuestion(
@@ -423,6 +428,9 @@ class DiaryRows {
     final name = entry.text(field)?.toLowerCase();
     return _people.containsKey(name) && _people[name] != _me ? name! : _me;
   }
+
+  bool _isShared(ExportEntry entry) =>
+      _everybody.contains(entry.text('used_for')?.toLowerCase() ?? 'anyone');
 
   bool _isLeftOut(ExportEntry entry, [String field = 'for']) {
     if (_people[_personIn(entry, field)] != _leaveOut) return false;
@@ -493,7 +501,8 @@ class DiaryRows {
 
   int _readBatches(List<ExportEntry> entries) {
     var read = 0;
-    for (final (entry, key) in _keyed('batch', entries, ['kind', 'compound'])) {
+    for (final (entry, key)
+        in _keyed('batch', entries, withoutTime: ['kind', 'compound'])) {
       final content = entry.text('compound') ?? entry.text('kind') ?? '';
       final name = [
         entry.text('brand'),
@@ -531,7 +540,7 @@ class DiaryRows {
   int _readBottles(List<ExportEntry> entries) {
     var read = 0;
     for (final (entry, key)
-        in _keyed('liquid', entries, ['kind', 'label', 'used_for'])) {
+        in _keyed('liquid', entries, withoutTime: ['kind', 'label'])) {
       if (_isLeftOut(entry, 'used_for')) continue;
       _listOwnerOfSupply(entry);
       final volume = _positive(entry, 'volume_ml');
@@ -543,9 +552,6 @@ class DiaryRows {
       final kind = entry.text('kind');
       final label = entry.text('label');
       final brand = entry.text('brand');
-      if (label != null && brand != null) {
-        _unused.add(entry.section, 'label', UnusedReason.noPlace);
-      }
       final openedOn = _date(entry, 'opened');
       final stage = _stageIn(entry, isOpened: openedOn != null);
       final link = RowLink('nikki_mixing_liquids', '${key.key}#${key.twin}');
@@ -554,7 +560,7 @@ class DiaryRows {
         ...MixingLiquid(
           id: 0,
           volume: volume,
-          brand: brand ?? label ?? kind,
+          brand: _joined([label, brand], separator: ', ') ?? kind,
           lot: entry.text('lot'),
           openedOn: openedOn,
           discardOn: _date(entry, 'discard_after'),
@@ -581,9 +587,18 @@ class DiaryRows {
     final word = entry.text('status')?.toLowerCase() ?? '';
     bool has(String part) => word.contains(part);
     if (has('discard') || has('expired')) return VialStage.discarded;
-    if (has('empty') || has('finished') || has('used')) return VialStage.empty;
-    if (!const {'active', 'mixed', 'in use', 'opened', 'unopened', ''}
-        .contains(word)) {
+    if (has('empty') || has('finished') || has('used') && !has('unused')) {
+      return VialStage.empty;
+    }
+    if (!const {
+      'active',
+      'mixed',
+      'in use',
+      'opened',
+      'unopened',
+      'unused',
+      '',
+    }.contains(word)) {
       _unused.add(entry.section, 'status', UnusedReason.unknownWord);
     }
     return isOpened ? VialStage.inUse : VialStage.reserve;
@@ -592,7 +607,7 @@ class DiaryRows {
   int _readVials(List<ExportEntry> entries, List<_Bottle> vials) {
     var read = 0;
     for (final (entry, key)
-        in _keyed('vial', entries, ['compound', 'used_for'])) {
+        in _keyed('vial', entries, withoutTime: ['compound', 'label'])) {
       if (_isLeftOut(entry, 'used_for')) continue;
       final compound = entry.text('compound');
       if (compound == null || entry.text('kind')?.toLowerCase() != 'vial') {
@@ -638,7 +653,7 @@ class DiaryRows {
         name: label ?? compound,
         label: label,
         compound: compound,
-        person: entry.has('used_for') ? _personIn(entry, 'used_for') : null,
+        person: _isShared(entry) ? null : _personIn(entry, 'used_for'),
         molecule: molecule,
         ester: ester,
         total: total,
@@ -809,7 +824,7 @@ class DiaryRows {
   ) async {
     final drafts = <_Draft>[];
     for (final (entry, key)
-        in _keyed('plan', entries, ['compound', 'name', 'for'])) {
+        in _keyed('plan', entries, withoutTime: ['compound', 'name', 'for'])) {
       if (_isLeftOut(entry)) continue;
       final draft = _draftOf(entry, key);
       if (draft == null) {
@@ -1021,8 +1036,20 @@ class DiaryRows {
 
     var rules = [(from: start, rule: needed)];
     if (periods.isNotEmpty || !isReadable) {
-      final known =
-          isReadable ? rulesOf(periods, _times, today: _exportedOn) : null;
+      final known = isReadable
+          ? rulesOf(
+              periods,
+              _times,
+              today: _exportedOn,
+              onOddNight: (night, {required isMissing}) {
+                final date = night.add(const Duration(days: 1)).format(
+                    DateFormat.yMMMd(LocaleSettings.currentLocale.languageTag));
+                _notices.add(isMissing
+                    ? t.importNightMissing(name: name, date: date)
+                    : t.importNightTooMany(name: name, date: date));
+              },
+            )
+          : null;
       if (known == null || known.isEmpty) {
         _notices.add(t.importRhythmUnknown(name: name));
       } else {
@@ -1032,7 +1059,12 @@ class DiaryRows {
 
     final (:molecule, :ester) = compoundFrom(compound, unit ?? 'mg');
     final status = _status(entry, 'status');
-    final pausedAt = _times.moment(entry.text('paused'));
+    final paused = entry.text('paused');
+    final pausedAt = _times.moment(paused) ??
+        switch (_times.date(paused)) {
+          final date? => _times.at(_times.noonOf(date)),
+          null => null,
+        };
     return _Draft(
       entry: entry,
       key: key,
@@ -1091,7 +1123,13 @@ class DiaryRows {
       return null;
     }
     final pattern = entry.text('dosing_pattern')?.toLowerCase() ?? '';
-    int? count(String field) => _parsed(entry, field, int.tryParse);
+    int? count(String field) => _parsed(
+        entry,
+        field,
+        (raw) => switch (int.tryParse(raw)) {
+              final count? when count >= 0 && count <= maxIntervalDays => count,
+              _ => null,
+            });
     final daysOn = count('days_on');
     final daysOff = count('days_off');
     final interval = count('repeat_every_days');
@@ -1323,7 +1361,8 @@ class DiaryRows {
           plan.person,
         ));
     final doses = <_Dose>[];
-    for (final (entry, key) in _keyed('dose', entries, ['compound', 'for'])) {
+    for (final (entry, key)
+        in _keyed('dose', entries, withoutTime: ['compound', 'for', 'taken'])) {
       await _breathe();
       if (_isLeftOut(entry)) continue;
       final moment = _moment(entry, 'taken');
@@ -1510,12 +1549,14 @@ class DiaryRows {
       vial.compound.toLowerCase() == dose.compound.toLowerCase() &&
       vial.molecule.massUnit == dose.intake.molecule.massUnit &&
       (vial.person == null || vial.person == dose.person) &&
-      !(vial.from?.isAfter(dose.moment.day.add(_day)) ?? false);
+      !(vial.from?.isAfter(_times.calendarDayOf(dose.moment)) ?? false);
 
   bool _fits(Decimal drawn, Decimal amount, _Bottle vial) {
     if (drawn <= Decimal.zero) return true;
-    final expected = drawn.toDouble() * vial.strength.toDouble();
-    return (expected - amount.toDouble()).abs() <= amount.toDouble() * 0.06;
+    final strength = vial.strength.toDouble();
+    final apart = (drawn.toDouble() * strength - amount.toDouble()).abs();
+    final rounding = drawn.scale > 2 ? 0 : 0.005 * strength;
+    return apart <= max(amount.toDouble() * 0.06, rounding) + 1e-9;
   }
 
   String _markOf(_Bottle vial, List<_Bottle> vials) {
@@ -1619,7 +1660,10 @@ class DiaryRows {
   int _readSites(List<ExportEntry> entries) {
     var read = 0;
     final sites = <String, Set<Placement>>{};
-    for (final (entry, _) in _keyed('site', entries, ['name'])) {
+    final shared = <String, String>{};
+    final named = <String>{};
+    for (final entry
+        in entries.sortedBy((it) => '${it.text('name')}'.toLowerCase())) {
       if (_isLeftOut(entry)) continue;
       final name = entry.text('name');
       entry.markRead(['last_used']);
@@ -1629,6 +1673,14 @@ class DiaryRows {
       }
       read++;
       (sites[_personIn(entry)] ??= {}).add(placementFrom(name));
+      final person = entry.text('for');
+      if (!named.add('${person?.toLowerCase()}/${name.toLowerCase()}') &&
+          person != null) {
+        shared.putIfAbsent(person.toLowerCase(), () => person);
+      }
+    }
+    for (final name in shared.values) {
+      _notices.add(t.importTwoPeople(name: name));
     }
     for (final MapEntry(key: person, value: places) in sites.entries) {
       _setting(PreferencesService.placementsListKey, placementsToJson(places),

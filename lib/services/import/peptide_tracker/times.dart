@@ -31,6 +31,7 @@ typedef ExportMoment = ({DateTime utc, Date day, TimeOfDay time});
 class ExportTimes {
   final tz.Location location;
   final int dayStart;
+  final Set<String> otherZones = {};
 
   factory ExportTimes(String? zone, {required int dayStart}) {
     try {
@@ -40,7 +41,7 @@ class ExportTimes {
     }
   }
 
-  const ExportTimes._(this.location, this.dayStart);
+  ExportTimes._(this.location, this.dayStart);
 
   ExportMoment? moment(String? raw) {
     final match = _dateTime.firstMatch(_spaced(raw));
@@ -63,6 +64,9 @@ class ExportTimes {
       time: time,
     );
   }
+
+  Date calendarDayOf(ExportMoment moment) =>
+      isEarly(moment.time) ? moment.day.add(_day) : moment.day;
 
   bool isEarly(TimeOfDay time) => time.hour * 60 + time.minute < dayStart;
 
@@ -109,6 +113,7 @@ class ExportTimes {
     for (final (instant, abbreviation) in possible) {
       if (abbreviation == zone) return instant;
     }
+    if (zone != null) otherZones.add(zone);
     return possible.isEmpty
         ? wall.subtract(zones.first.offset)
         : possible.first.$1;
@@ -118,7 +123,7 @@ class ExportTimes {
     final month = _months.indexOf(match[1]!.substring(0, 3).toLowerCase()) + 1;
     final day = int.parse(match[2]!);
     final year = int.parse(match[3]!);
-    if (month == 0) return null;
+    if (month == 0 || year < 1900 || year > 2200) return null;
     final date = Date(year: year, month: month, day: day);
     return date.month == month && date.day == day ? date : null;
   }

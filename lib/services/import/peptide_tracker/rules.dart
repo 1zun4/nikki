@@ -57,6 +57,7 @@ List<RuleFrom>? rulesOf(
   List<DosingPeriod> periods,
   ExportTimes times, {
   required Date today,
+  void Function(Date night, {required bool isMissing})? onOddNight,
 }) {
   final starts = {
     for (final period in periods) ...[
@@ -82,31 +83,66 @@ List<RuleFrom>? rulesOf(
     }
     rules.add((from: start, rule: found));
   }
-  return _withNightsAtTheEdges(rules, times, today);
+  return _withNightsAtTheEdges(rules, times, today, onOddNight);
 }
 
 /// @agent claude-opus-5-6
 List<RuleFrom> _withNightsAtTheEdges(
-    List<RuleFrom> rules, ExportTimes times, Date today) {
+  List<RuleFrom> rules,
+  ExportTimes times,
+  Date today,
+  void Function(Date night, {required bool isMissing})? onOddNight,
+) {
   if (rules.isEmpty) return rules;
   final eve = rules.first.from.subtract(_day);
   final nights = _partOf(rules.first.rule, times, eve, isEarly: true);
-  final (from: lastFrom, rule: last) = rules.last;
-  final end = last.endDate;
-  final hasNight =
-      end != null && _partOf(last, times, end, isEarly: true) != null;
-  final lastDay = hasNight ? _partOf(last, times, end, isEarly: false) : null;
-  return [
-    if (nights != null) (from: eve, rule: nights),
+  final hasEve = nights != null && !rules.first.from.isAfter(today);
+  if (nights != null && !hasEve) onOddNight?.call(eve, isMissing: true);
+  final before = [
+    if (hasEve) (from: eve, rule: nights),
     ...rules.take(rules.length - 1),
-    if (hasNight && lastDay == null)
-      (from: lastFrom, rule: _endedOn(last, end.subtract(_day)))
+  ];
+  final (:from, :rule) = rules.last;
+  final end = rule.endDate;
+  if (end == null || _partOf(rule, times, end, isEarly: true) == null) {
+    return [...before, rules.last];
+  }
+  final lastDay = _partOf(rule, times, end, isEarly: false);
+  if (lastDay == null) {
+    return [...before, (from: from, rule: _endedOn(rule, end.subtract(_day)))];
+  }
+  final weeks = (end.daysSince(from) + 6) ~/ 7;
+  if (weeks == 0) return [...before, (from: from, rule: lastDay)];
+  final start = end.subtract(Duration(days: weeks * 7));
+  final isLate = from.isAfter(today) && (before.isNotEmpty || start != from);
+  if (isLate || weeks >= maxWeeks) {
+    onOddNight?.call(end, isMissing: false);
+    return [...before, rules.last];
+  }
+  return [
+    if (before.isEmpty && start != from)
+      (from: start, rule: asNeededRule(start, dose: rule.dose))
     else
-      (from: lastFrom, rule: last),
-    if (lastDay != null && end!.isBefore(today)) ...[
-      (from: end, rule: lastDay),
-      (from: end.add(_day), rule: last),
-    ],
+      ...before,
+    (
+      from: from,
+      rule: (
+        scheduling: TitrationSchedule(steps: [
+          for (final (week, part) in [(1, rule), (weeks + 1, lastDay)])
+            TitrationStep(
+              startWeek: week,
+              dose: part.dose,
+              draw: part.draw,
+              scheduling: part.scheduling,
+            ),
+        ]),
+        startDate: start,
+        endDate: end,
+        dose: rule.dose,
+        draw: rule.draw,
+        reminderOnly: rule.reminderOnly,
+      ),
+    ),
   ];
 }
 

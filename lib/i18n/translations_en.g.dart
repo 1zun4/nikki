@@ -4484,6 +4484,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get importEntryTimesUnused =>
       'Nikki doesn\'t keep when an entry was made or last changed.';
 
+  /// en: '“{name}” has the same site twice. If two people share this name, Nikki can't tell them apart and takes them for one.'
+  String importTwoPeople({required Object name}) =>
+      '“${name}” has the same site twice. If two people share this name, Nikki can\'t tell them apart and takes them for one.';
+
+  /// en: 'Some times in this file are marked {other}, which doesn't belong to {zone}. Nikki takes them for times in {zone}.'
+  String importOtherZone({required Object other, required Object zone}) =>
+      'Some times in this file are marked ${other}, which doesn\'t belong to ${zone}. Nikki takes them for times in ${zone}.';
+
+  /// en: '{name}: the first dose in the night to {date} gets no reminder. In Nikki, doses before 4:00 belong to the day before.'
+  String importNightMissing({required Object name, required Object date}) =>
+      '${name}: the first dose in the night to ${date} gets no reminder. In Nikki, doses before 4:00 belong to the day before.';
+
+  /// en: '{name} gives one reminder too many, in the night to {date}. In Nikki, doses before 4:00 belong to the day before.'
+  String importNightTooMany({required Object name, required Object date}) =>
+      '${name} gives one reminder too many, in the night to ${date}. In Nikki, doses before 4:00 belong to the day before.';
+
   /// en: 'Who is {name}?'
   String importWhoIs({required Object name}) => 'Who is ${name}?';
 
@@ -7389,6 +7405,17 @@ extension on Translations {
             'What is left in your vials comes from the file. Imported doses are not subtracted again.',
           'importEntryTimesUnused' =>
             'Nikki doesn\'t keep when an entry was made or last changed.',
+          'importTwoPeople' => ({required Object name}) =>
+              '“${name}” has the same site twice. If two people share this name, Nikki can\'t tell them apart and takes them for one.',
+          'importOtherZone' => (
+                  {required Object other, required Object zone}) =>
+              'Some times in this file are marked ${other}, which doesn\'t belong to ${zone}. Nikki takes them for times in ${zone}.',
+          'importNightMissing' => (
+                  {required Object name, required Object date}) =>
+              '${name}: the first dose in the night to ${date} gets no reminder. In Nikki, doses before 4:00 belong to the day before.',
+          'importNightTooMany' => (
+                  {required Object name, required Object date}) =>
+              '${name} gives one reminder too many, in the night to ${date}. In Nikki, doses before 4:00 belong to the day before.',
           'importWhoIs' => ({required Object name}) => 'Who is ${name}?',
           'importWhoMe' => 'That\'s me',
           'importWhoAdd' => 'Someone else, add as a person',
@@ -7546,13 +7573,13 @@ extension on Translations {
           'shadedCompound' => ({required Object compound}) =>
               'Shaded: ${compound}',
           'compoundRan' => ({required Object compound}) => '${compound} ran',
+          _ => null,
+        } ??
+        switch (path) {
           'curvesAndHormones' => 'Hormones and curves',
           'bloodTest' => 'Blood test',
           'nightSky' => 'Night sky',
           'nightSkyHint' => 'A star for every day with all doses',
-          _ => null,
-        } ??
-        switch (path) {
           'nightSkyEmpty' =>
             'A star will appear here for every day on which all due doses were taken.',
           'nightSkyTap' => 'Tap a star to see its day',

@@ -118,11 +118,12 @@ List<ExportEntry> entriesIn(Map<String, Object?> file, String section) =>
       _ => throw FormatException(t.backupDamaged(error: sectionLabel(section))),
     };
 
+final _number = RegExp(r'^[+-]?\d{1,15}([.,]\d{1,30})?(e[+-]?\d{1,2})?$',
+    caseSensitive: false);
+final _thousands = RegExp(r'^[+-]?[1-9]\d{0,2},\d{3}$');
+
 /// @agent claude-opus-5-6
-Decimal? decimalFrom(String? raw) => raw == null
-    ? null
-    : Decimal.tryParse(
-        RegExp(r'^\d+,\d+$').hasMatch(raw) && !raw.contains('.')
-            ? raw.replaceFirst(',', '.')
-            : raw,
-      );
+Decimal? decimalFrom(String? raw) =>
+    raw == null || !_number.hasMatch(raw) || _thousands.hasMatch(raw)
+        ? null
+        : Decimal.tryParse(raw.replaceFirst(',', '.'));

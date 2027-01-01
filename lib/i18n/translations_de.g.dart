@@ -3099,6 +3099,18 @@ class TranslationsDe extends Translations
   String get importEntryTimesUnused =>
       'Wann ein Eintrag gemacht oder zuletzt geändert wurde, speichert Nikki nicht.';
   @override
+  String importTwoPeople({required Object name}) =>
+      '„${name}“ hat dieselbe Stelle doppelt. Falls zwei Leute so heißen, kann Nikki sie nicht unterscheiden und hält sie für eine Person.';
+  @override
+  String importOtherZone({required Object other, required Object zone}) =>
+      'Manche Uhrzeiten in der Datei sind mit ${other} markiert, was nicht zu ${zone} passt. Nikki liest sie als Zeiten in ${zone}.';
+  @override
+  String importNightMissing({required Object name, required Object date}) =>
+      '${name}: An die erste Dosis in der Nacht zum ${date} erinnert Nikki nicht. Dosen vor 4:00 gehören in Nikki zum Vortag.';
+  @override
+  String importNightTooMany({required Object name, required Object date}) =>
+      '${name} erinnert einmal zu viel, in der Nacht zum ${date}. Dosen vor 4:00 gehören in Nikki zum Vortag.';
+  @override
   String importWhoIs({required Object name}) => 'Wer ist ${name}?';
   @override
   String get importWhoMe => 'Das bin ich';
@@ -5755,6 +5767,17 @@ extension on TranslationsDe {
             'Was in deinen Vials übrig ist, kommt aus der Datei. Importierte Dosen werden nicht noch mal abgezogen.',
           'importEntryTimesUnused' =>
             'Wann ein Eintrag gemacht oder zuletzt geändert wurde, speichert Nikki nicht.',
+          'importTwoPeople' => ({required Object name}) =>
+              '„${name}“ hat dieselbe Stelle doppelt. Falls zwei Leute so heißen, kann Nikki sie nicht unterscheiden und hält sie für eine Person.',
+          'importOtherZone' => (
+                  {required Object other, required Object zone}) =>
+              'Manche Uhrzeiten in der Datei sind mit ${other} markiert, was nicht zu ${zone} passt. Nikki liest sie als Zeiten in ${zone}.',
+          'importNightMissing' => (
+                  {required Object name, required Object date}) =>
+              '${name}: An die erste Dosis in der Nacht zum ${date} erinnert Nikki nicht. Dosen vor 4:00 gehören in Nikki zum Vortag.',
+          'importNightTooMany' => (
+                  {required Object name, required Object date}) =>
+              '${name} erinnert einmal zu viel, in der Nacht zum ${date}. Dosen vor 4:00 gehören in Nikki zum Vortag.',
           'importWhoIs' => ({required Object name}) => 'Wer ist ${name}?',
           'importWhoMe' => 'Das bin ich',
           'importWhoAdd' => 'Jemand anderes, als Person hinzufügen',
@@ -5936,15 +5959,15 @@ extension on TranslationsDe {
           'addProgressPhoto' => 'Foto hinzufügen',
           'editProgressPhoto' => 'Foto ändern',
           'deleteProgressPhoto' => 'Dieses Foto löschen?',
+          _ => null,
+        } ??
+        switch (path) {
           'deleteProgressPhotos' => 'Alle Fotos löschen',
           'deleteProgressPhotoHint' =>
             'Das lässt sich nicht rückgängig machen. Backups, die es schon gibt, behalten, was darin ist.',
           'noProgressPhotos' =>
             'Noch keine Fotos. Sie bleiben in Nikki auf diesem Handy und tauchen nie in deiner Galerie auf.',
           'pose' => 'Pose',
-          _ => null,
-        } ??
-        switch (path) {
           'poseFront' => 'Vorne',
           'poseSide' => 'Seite',
           'poseBack' => 'Hinten',
