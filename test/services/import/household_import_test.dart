@@ -625,8 +625,8 @@ void main() {
       expect(part('Powder').owner, kim());
       await household.keep(part('Powder'), person: null);
       for (final person in [yourself, kim()]) {
-        expect(diaryOf(person).supplies.historyOf(id)?.vial?.mixedOn, isNotNull,
-            reason: '$person');
+        final vials = await VialStore(db, person: person).vials();
+        expect(vials.map((it) => it.id), contains(id), reason: '$person');
       }
     });
 
@@ -766,6 +766,13 @@ void main() {
     for (final person in [yourself, sam, alex]) {
       expect(changesIn(await read(person)), isEmpty);
     }
+
+    final gone = diaryOf(sam).intakes.takenIntakes.first;
+    await diaryOf(sam).manager.deleteIntake(gone);
+    await household.settled();
+    await apply(await read(sam), person: sam);
+    expect(daysOf(sam), hasLength(days.length - 1));
+    expect(daysOf(yourself), days);
   });
 
   for (var seed = 0; seed < 12; seed++) {
