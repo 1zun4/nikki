@@ -152,13 +152,13 @@ class PreferencesService extends ChangeNotifier {
     int? weekStart,
     WeightUnit? weightUnit,
     LengthUnit? lengthUnit,
-    StockLimits? stockLimits,
+    Map<String, int>? stockLimits,
   }) =>
       {
         if (weekStart != null) weekStartKey: '$weekStart',
         if (weightUnit != null) weightUnitKey: '${weightUnit.index}',
         if (lengthUnit != null) lengthUnitKey: '${lengthUnit.index}',
-        if (stockLimits != null) stockLimitsKey: '$stockLimits',
+        if (stockLimits != null) stockLimitsKey: jsonEncode(stockLimits),
       };
 
   /// @agent claude-opus-5-6

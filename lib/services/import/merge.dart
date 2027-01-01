@@ -224,6 +224,17 @@ class Merge {
           'key': current['key'],
         };
       }
+      if (row.values['key'] == PreferencesService.stockLimitsKey &&
+          row.table == 'nikki_settings' &&
+          current != null) {
+        fullValues = {
+          ...fullValues,
+          'value': jsonEncode({
+            ...jsonDecode(current['value'] as String) as Map,
+            ...jsonDecode(fullValues['value'] as String) as Map,
+          }),
+        };
+      }
       if (row.table == 'nikki_vials' && current?['keepsStrengths'] == 1) {
         fullValues = {
           ...fullValues,
