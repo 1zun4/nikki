@@ -35,6 +35,324 @@
           "checkedOn": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "retatrutide_mechanism",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "mechanism",
+      "text": {
+        "en": "Retatrutide activates the receptors of three hormones: GLP-1, GIP and glucagon.",
+        "de": "Retatrutid aktiviert die Rezeptoren von drei Hormonen: GLP-1, GIP und Glucagon."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "40563436",
+          "doi": "10.3390/biom15060796",
+          "quote": "Retatrutide, a novel triple receptor agonist targeting glucagon-like peptide-1 (GLP-1), Glucose-Dependent Insulinotropic Polypeptide (GIP), and glucagon receptors",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_weight",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 80 weeks, adults with obesity but without diabetes lost 17.6% of their weight on average with 4 mg a week, 23.7% with 9 mg and 25.0% with 12 mg. With placebo it was 3.9%. The maker paid for the study.",
+        "de": "In 80 Wochen verloren Erwachsene mit Adipositas, aber ohne Diabetes im Schnitt 17,6 % ihres Gewichts mit 4 mg pro Woche, 23,7 % mit 9 mg und 25,0 % mit 12 mg. Mit Placebo waren es 3,9 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "2339 adults with obesity without diabetes",
+            "de": "2339 Erwachsene mit Adipositas ohne Diabetes"
+          },
+          "pmid": "42814954",
+          "doi": "10.1056/NEJMoa2604169",
+          "quote": "In this phase 3, randomized, double-blind trial, we assigned adults with obesity without diabetes to receive a once-weekly subcutaneous injection of retatrutide (at a dose of 4 mg, 9 mg, or 12 mg) or placebo for 80 weeks. […] A total of 2339 participants underwent randomization. The mean percent change in body weight in the retatrutide groups was -17.6% (4-mg dose), -23.7% (9-mg dose), and -25.0% (12-mg dose) versus -3.9% in the placebo group […] Funded by Eli Lilly",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_weight_diabetes",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "Over 80 weeks, adults with type 2 diabetes and a BMI of 27 or higher lost 11.9% of their weight on average with 4 mg a week, 16.8% with 9 mg and 18.8% with 12 mg. With placebo it was 5.1%. The maker paid for the study.",
+        "de": "In 80 Wochen verloren Erwachsene mit Typ-2-Diabetes und einem BMI ab 27 im Schnitt 11,9 % ihres Gewichts mit 4 mg pro Woche, 16,8 % mit 9 mg und 18,8 % mit 12 mg. Mit Placebo waren es 5,1 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1152 adults with type 2 diabetes and a BMI of 27 or higher",
+            "de": "1152 Erwachsene mit Typ-2-Diabetes und einem BMI ab 27"
+          },
+          "pmid": "42810372",
+          "doi": "10.1016/S0140-6736(26)01861-1",
+          "quote": "We enrolled adults (aged ≥18 years) with a BMI of 27 kg/m2 or higher and type 2 diabetes […] to receive once-weekly subcutaneous injections (self-administered) of placebo or retatrutide 4 mg, 9 mg, or 12 mg. […] 1152 (mean age 55·1 years […] the mean percentage change from baseline in bodyweight at week 80 was -11·9% (SE 0·6) with retatrutide 4 mg, -16·8% (0·7) with retatrutide 9 mg, -18·8% (0·7) with retatrutide 12 mg, and -5·1% (0·7) with placebo. […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_blood_sugar",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In type 2 diabetes treated only with diet and exercise, 40 weeks of retatrutide lowered long-term blood sugar on average by 1.69 percentage points with 4 mg a week, 1.86 with 9 mg and 1.94 with 12 mg (placebo 0.81). The maker paid.",
+        "de": "Bei Typ-2-Diabetes, der nur mit Ernährung und Bewegung behandelt war, senkte Retatrutid in 40 Wochen den Langzeitblutzucker im Schnitt um 1,69 Prozentpunkte mit 4 mg pro Woche, 1,86 mit 9 mg und 1,94 mit 12 mg (Placebo 0,81). Der Hersteller zahlte."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "537 adults with type 2 diabetes",
+            "de": "537 Erwachsene mit Typ-2-Diabetes"
+          },
+          "pmid": "42250575",
+          "doi": "10.1016/S0140-6736(26)00967-0",
+          "quote": "type 2 diabetes that is inadequately controlled by diet and exercise alone. […] In this 40-week, phase 3, randomised, double-blind, placebo-controlled trial […] 537 (296 [55%] female and 241 [45%] male) were randomly assigned […] the mean change from baseline in HbA1c concentration was -1·69% (SE 0·11) with retatrutide 4 mg, -1·86% (0·10) with 9 mg, and -1·94% (0·08) with 12 mg, versus -0·81% (0·12) with placebo […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_knee_pain",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In adults with obesity and knee osteoarthritis, pain on a scale from 1 to 10 fell over 80 weeks by 3.9 points on average with 9 mg a week and by 4.1 with 12 mg. With placebo it fell by 2.5. The maker paid for the study.",
+        "de": "Bei Erwachsenen mit Adipositas und Kniearthrose sank der Schmerz auf einer Skala von 1 bis 10 in 80 Wochen im Schnitt um 3,9 Punkte mit 9 mg pro Woche und um 4,1 mit 12 mg. Mit Placebo sank er um 2,5. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "574 adults with obesity and knee osteoarthritis",
+            "de": "574 Erwachsene mit Adipositas und Kniearthrose"
+          },
+          "pmid": "42814954",
+          "doi": "10.1056/NEJMoa2604169",
+          "quote": "In this phase 3, randomized, double-blind trial, we assigned adults with obesity without diabetes to receive a once-weekly subcutaneous injection of retatrutide (at a dose of 4 mg, 9 mg, or 12 mg) or placebo for 80 weeks. […] the WOMAC pain score (ranging from 1 to 10, with higher scores indicating worse pain) in the subgroup of 574 participants with knee osteoarthritis […] the corresponding changes for the ITT estimand were -3.4, -3.9, and -4.1 versus -2.5 with placebo […] Funded by Eli Lilly",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_sleep_apnea",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In adults with obesity and sleep apnea, pauses and weak spells in breathing fell over 80 weeks by 34.3 an hour on average with 9 mg a week and by 32.1 with 12 mg. With placebo they fell by 9.6. The maker paid for the study.",
+        "de": "Bei Erwachsenen mit Adipositas und Schlafapnoe sanken Atempausen und flache Atemphasen in 80 Wochen im Schnitt um 34,3 pro Stunde mit 9 mg pro Woche und um 32,1 mit 12 mg. Mit Placebo sanken sie um 9,6. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "243 adults with obesity and obstructive sleep apnea",
+            "de": "243 Erwachsene mit Adipositas und obstruktiver Schlafapnoe"
+          },
+          "pmid": "42814954",
+          "doi": "10.1056/NEJMoa2604169",
+          "quote": "In this phase 3, randomized, double-blind trial, we assigned adults with obesity without diabetes to receive a once-weekly subcutaneous injection of retatrutide (at a dose of 4 mg, 9 mg, or 12 mg) or placebo for 80 weeks. […] the change in the apnea-hypopnea index in the 243 participants with obstructive sleep apnea. […] the corresponding changes in events per hour in the retatrutide groups […] the corresponding changes for the ITT estimand were -22.8, -34.3, and -32.1 versus -9.6 […] Funded by Eli Lilly",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_liver_fat",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In people with a fatty liver from an obesity study, 24 weeks of retatrutide lowered the fat in the liver by 81.4% on average with 8 mg a week and by 82.4% with 12 mg. With placebo it rose by 0.3%. Some of the authors work for the maker.",
+        "de": "Bei Menschen mit Fettleber aus einer Adipositas-Studie senkte Retatrutid in 24 Wochen das Fett in der Leber im Schnitt um 81,4 % mit 8 mg pro Woche und um 82,4 % mit 12 mg. Mit Placebo stieg es um 0,3 %. Einige der Autoren arbeiten beim Hersteller."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "98 people with fatty liver disease from an obesity study",
+            "de": "98 Menschen mit Fettlebererkrankung aus einer Adipositas-Studie"
+          },
+          "pmid": "38858523",
+          "doi": "10.1038/s41591-024-03018-2",
+          "quote": "A 48-week phase 2 obesity study […] participants from that study with metabolic dysfunction-associated steatotic liver disease and ≥10% of LF. […] participants (n = 98) were randomly assigned to 48 weeks of once-weekly subcutaneous retatrutide (1, 4, 8 or 12 mg dose) or placebo. The mean relative change from baseline in LF at 24 weeks was -42.9% (1 mg), -57.0% (4 mg), -81.4% (8 mg), -82.4% (12 mg) and +0.3% (placebo) […] are employees and shareholders of Eli Lilly and Company.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_stomach_bowel",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Over 80 weeks in type 2 diabetes, 27% had diarrhea with 4 mg a week, 34% with 9 mg and 34% with 12 mg (placebo 13%). 14%, 21% and 28% felt sick (placebo 8%). The maker paid for the study.",
+        "de": "In 80 Wochen hatten bei Typ-2-Diabetes 27 % Durchfall mit 4 mg pro Woche, 34 % mit 9 mg und 34 % mit 12 mg (Placebo 13 %). 14 %, 21 % und 28 % war übel (Placebo 8 %). Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1152 adults with type 2 diabetes and a BMI of 27 or higher",
+            "de": "1152 Erwachsene mit Typ-2-Diabetes und einem BMI ab 27"
+          },
+          "pmid": "42810372",
+          "doi": "10.1016/S0140-6736(26)01861-1",
+          "quote": "We enrolled adults (aged ≥18 years) with a BMI of 27 kg/m2 or higher and type 2 diabetes […] to receive once-weekly subcutaneous injections (self-administered) of placebo or retatrutide 4 mg, 9 mg, or 12 mg. […] 1152 (mean age 55·1 years […] bodyweight at week 80 was […] diarrhoea occurred in 80 [27%] of 292 participants in the 4 mg group, 95 [34%] of 284 in the 9 mg group, and 96 [34%] of 286 in the 12 mg group vs 38 [13%] of 287 in the placebo group, and nausea occurred in 40 [14%], 59 [21%], and 80 [28%] vs 23 [8%] […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_skin_sensation",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In type 2 diabetes, unpleasant or altered skin sensations occurred over 80 weeks in 4% with 4 mg a week, 6% with 9 mg and 7% with 12 mg. With placebo it was 1%. The maker paid for the study.",
+        "de": "Bei Typ-2-Diabetes traten in 80 Wochen unangenehme oder veränderte Hautempfindungen bei 4 % mit 4 mg pro Woche, 6 % mit 9 mg und 7 % mit 12 mg auf. Mit Placebo war es 1 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1152 adults with type 2 diabetes and a BMI of 27 or higher",
+            "de": "1152 Erwachsene mit Typ-2-Diabetes und einem BMI ab 27"
+          },
+          "pmid": "42810372",
+          "doi": "10.1016/S0140-6736(26)01861-1",
+          "quote": "We enrolled adults (aged ≥18 years) with a BMI of 27 kg/m2 or higher and type 2 diabetes […] to receive once-weekly subcutaneous injections (self-administered) of placebo or retatrutide 4 mg, 9 mg, or 12 mg. […] 1152 (mean age 55·1 years […] bodyweight at week 80 was […] Hypotension and dysesthesia were more frequent with retatrutide than with placebo […] 13 [4%], 16 [6%], and 21 [7%] vs two [1%] in the placebo group with dysesthesia […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_low_blood_pressure",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In type 2 diabetes, low blood pressure occurred over 80 weeks in 1% with 4 mg a week, 5% with 9 mg and 6% with 12 mg. With placebo it was less than 1%. The maker paid for the study.",
+        "de": "Bei Typ-2-Diabetes trat in 80 Wochen niedriger Blutdruck bei 1 % mit 4 mg pro Woche, 5 % mit 9 mg und 6 % mit 12 mg auf. Mit Placebo war es weniger als 1 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1152 adults with type 2 diabetes and a BMI of 27 or higher",
+            "de": "1152 Erwachsene mit Typ-2-Diabetes und einem BMI ab 27"
+          },
+          "pmid": "42810372",
+          "doi": "10.1016/S0140-6736(26)01861-1",
+          "quote": "We enrolled adults (aged ≥18 years) with a BMI of 27 kg/m2 or higher and type 2 diabetes […] to receive once-weekly subcutaneous injections (self-administered) of placebo or retatrutide 4 mg, 9 mg, or 12 mg. […] 1152 (mean age 55·1 years […] bodyweight at week 80 was […] Hypotension and dysesthesia were more frequent with retatrutide than with placebo (four [1%] in the 4 mg group, 14 [5%] in the 9 mg group, and 18 (6%) in the 12 mg group vs one [<1%] in the placebo group with hypotension […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_stopping",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "Over 80 weeks in type 2 diabetes, the treatment ended early because of side effects or death in 4% with 4 mg a week, 12% with 9 mg and 8% with 12 mg. With placebo it was 5%. The maker paid for the study.",
+        "de": "In 80 Wochen endete die Behandlung bei Typ-2-Diabetes wegen Nebenwirkungen oder Tod vorzeitig bei 4 % mit 4 mg pro Woche, 12 % mit 9 mg und 8 % mit 12 mg. Mit Placebo waren es 5 %. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "1152 adults with type 2 diabetes and a BMI of 27 or higher",
+            "de": "1152 Erwachsene mit Typ-2-Diabetes und einem BMI ab 27"
+          },
+          "pmid": "42810372",
+          "doi": "10.1016/S0140-6736(26)01861-1",
+          "quote": "We enrolled adults (aged ≥18 years) with a BMI of 27 kg/m2 or higher and type 2 diabetes […] to receive once-weekly subcutaneous injections (self-administered) of placebo or retatrutide 4 mg, 9 mg, or 12 mg. […] 1152 (mean age 55·1 years […] bodyweight at week 80 was […] Permanent treatment discontinuation due to adverse events or death was more frequent in participants treated with retatrutide 9 mg (33 [12%]) and 12 mg (22 [8%]) compared with retatrutide 4 mg (11 [4%]) and placebo (14 [5%]). […] Eli Lilly and Company.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_heart_rate",
+      "compounds": [
+        "retatrutide"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In adults with obesity or overweight, the heart rate rose more with higher doses of retatrutide. The rise was largest at 24 weeks and then declined until week 48. The maker paid for the study.",
+        "de": "Bei Erwachsenen mit Adipositas oder Übergewicht stieg der Puls mit höheren Dosen Retatrutid stärker. Der Anstieg war nach 24 Wochen am größten und ging dann bis Woche 48 zurück. Der Hersteller bezahlte die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "338 adults with obesity or overweight",
+            "de": "338 Erwachsene mit Adipositas oder Übergewicht"
+          },
+          "pmid": "37366315",
+          "doi": "10.1056/NEJMoa2301972",
+          "quote": "or who had a BMI of 27 to less than 30 plus at least one weight-related condition. […] to receive subcutaneous retatrutide […] or placebo once weekly for 48 weeks. […] We enrolled 338 adults […] Dose-dependent increases in heart rate peaked at 24 weeks and declined thereafter. […] In adults with obesity, retatrutide treatment for 48 weeks […] Funded by Eli Lilly",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "retatrutide_mazdutide_review",
+      "compounds": [
+        "retatrutide",
+        "mazdutide"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review of trials published up to November 2025 estimates that after one year with ecnoglutide, mazdutide and retatrutide, weight loss is 13.1 to 14.6 percentage points larger than with a change of lifestyle alone. The authors rate the certainty as low or very low.",
+        "de": "Eine Auswertung von Studien bis November 2025 schätzt den Gewichtsverlust nach einem Jahr mit Ecnoglutid, Mazdutid und Retatrutid um 13,1 bis 14,6 Prozentpunkte höher als mit geändertem Lebensstil allein. Die Autoren stufen das als wenig oder sehr wenig sicher ein."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "42419792",
+          "doi": "10.1136/bmj-2026-372161",
+          "quote": "searched up to 12 November 2025. […] Compared with lifestyle modification alone, at one year […] Emerging agents (ecnoglutide, mazdutide, retatrutide) may produce similar or greater reductions (13.1-14.6%; very low to low certainty).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }
