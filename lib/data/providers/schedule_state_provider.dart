@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
@@ -14,6 +15,7 @@ import 'package:sqflite/sqlite_api.dart';
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
 class ScheduleStateProvider extends ChangeNotifier {
+  final int person;
   final Future<Database> _dbFuture;
   final Map<int, ScheduleState> _states = {};
   Map<int, List<ScheduleChange>> _changes = {};
@@ -23,7 +25,7 @@ class ScheduleStateProvider extends ChangeNotifier {
   Map<int, SyringeSize> _syringes = {};
   bool _isLoading = true;
 
-  ScheduleStateProvider({Database? db})
+  ScheduleStateProvider({Database? db, this.person = yourself})
       : _dbFuture =
             db != null ? Future.value(db) : AppDatabase.getInstance().database {
     _init();
@@ -67,7 +69,7 @@ class ScheduleStateProvider extends ChangeNotifier {
     final extraDoses = await _extraDosesIn(db);
     final siteGroups = await db.query(
       'nikki_site_groups',
-      where: visibleRows('nikki_site_groups'),
+      where: visibleRows('nikki_site_groups', person: person),
       orderBy: 'name COLLATE NOCASE, id',
     );
     final syringes = await _syringesIn(db);
@@ -163,7 +165,7 @@ class ScheduleStateProvider extends ChangeNotifier {
       );
       if (updated == 0) {
         await txn.insert('nikki_site_groups', group.toMap());
-        await setOwner(txn, 'nikki_site_groups', group.id);
+        await setOwner(txn, 'nikki_site_groups', group.id, person: person);
       }
     });
     await fetchStates();

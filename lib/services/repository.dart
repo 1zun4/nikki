@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'package:mona/data/model/person.dart';
 import 'package:mona/services/db/app_database.dart';
 import 'package:mona/services/db/owners.dart';
 import 'package:sqflite/sqflite.dart';
@@ -13,6 +14,7 @@ class Repository<T> {
   final String tableName;
   final Map<String, Object?> Function(T) toMap;
   final T? Function(Map<String, Object?>) fromMap;
+  final int person;
 
   Future<Database> get database => _dbFuture;
 
@@ -21,6 +23,7 @@ class Repository<T> {
     required this.tableName,
     required this.toMap,
     required this.fromMap,
+    this.person = yourself,
   }) : _dbFuture =
             db != null ? Future.value(db) : AppDatabase.getInstance().database;
 
@@ -45,13 +48,16 @@ class Repository<T> {
       toMap(element),
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
-    await setOwner(txn, tableName, id);
+    await setOwner(txn, tableName, id, person: person);
     return id;
   }
 
   Future<List<T>> getAll() async {
     final db = await _dbFuture;
-    final result = await db.query(tableName, where: visibleRows(tableName));
+    final result = await db.query(
+      tableName,
+      where: visibleRows(tableName, person: person),
+    );
     return [
       for (final row in result)
         if (fromMap(row) case final element?) element,
@@ -98,7 +104,7 @@ class Repository<T> {
         batch.insert(tableName, map,
             conflictAlgorithm: ConflictAlgorithm.replace);
         if (map['id'] case final int id) {
-          batchSetOwner(batch, tableName, id);
+          batchSetOwner(batch, tableName, id, person: person);
         }
       }
       await batch.commit(noResult: true);

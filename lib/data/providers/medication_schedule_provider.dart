@@ -27,7 +27,7 @@ class MedicationScheduleProvider extends ChangeNotifier {
   MedicationScheduleProvider({
     required this.preferences,
     Repository<MedicationSchedule>? repository,
-  }) : repository = repository ?? _defaultRepository {
+  }) : repository = repository ?? _repositoryOf(preferences.person) {
     _init();
   }
 
@@ -85,10 +85,11 @@ class MedicationScheduleProvider extends ChangeNotifier {
     await fetchSchedules();
   }
 
-  static final _defaultRepository = Repository<MedicationSchedule>(
-    tableName: 'medication_schedules',
-    toMap: (MedicationSchedule schedule) => schedule.toMap(),
-    fromMap: (map) =>
-        MedicationScheduleMapper.fromMap(Map<String, dynamic>.from(map)),
-  );
+  static Repository<MedicationSchedule> _repositoryOf(int person) => Repository(
+        tableName: 'medication_schedules',
+        toMap: (MedicationSchedule schedule) => schedule.toMap(),
+        fromMap: (map) =>
+            MedicationScheduleMapper.fromMap(Map<String, dynamic>.from(map)),
+        person: person,
+      );
 }

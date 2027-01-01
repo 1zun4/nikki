@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -16,7 +18,16 @@ bool _isUtcMidnight(DateTime dt) =>
     dt.millisecond == 0 &&
     dt.microsecond == 0;
 
-int logicalDayStartMinutes = 240;
+int _logicalDayStartMinutes = 240;
+
+int get logicalDayStartMinutes =>
+    Zone.current[#logicalDayStartMinutes] as int? ?? _logicalDayStartMinutes;
+
+set logicalDayStartMinutes(int minutes) => _logicalDayStartMinutes = minutes;
+
+/// @agent claude-opus-5-6
+T withDayStart<T>(int minutes, T Function() body) =>
+    runZoned(body, zoneValues: {#logicalDayStartMinutes: minutes});
 
 class Date {
   final DateTime value;

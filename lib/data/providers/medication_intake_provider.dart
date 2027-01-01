@@ -11,6 +11,7 @@ import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/services/repository.dart';
 
 class MedicationIntakeProvider extends ChangeNotifier {
@@ -20,8 +21,10 @@ class MedicationIntakeProvider extends ChangeNotifier {
   bool _isLoading = true;
   final Repository<MedicationIntake> repository;
 
-  MedicationIntakeProvider({Repository<MedicationIntake>? repository})
-      : repository = repository ?? _medicationIntakeRepository {
+  MedicationIntakeProvider({
+    Repository<MedicationIntake>? repository,
+    int person = yourself,
+  }) : repository = repository ?? _repositoryOf(person) {
     _init();
   }
 
@@ -153,10 +156,11 @@ class MedicationIntakeProvider extends ChangeNotifier {
         .reduce((a, b) => a.takenDateTime!.isAfter(b.takenDateTime!) ? a : b);
   }
 
-  static final _medicationIntakeRepository = Repository<MedicationIntake>(
-    tableName: 'medication_intakes',
-    toMap: (MedicationIntake intake) => intake.toMap(),
-    fromMap: (map) =>
-        MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(map)),
-  );
+  static Repository<MedicationIntake> _repositoryOf(int person) => Repository(
+        tableName: 'medication_intakes',
+        toMap: (MedicationIntake intake) => intake.toMap(),
+        fromMap: (map) =>
+            MedicationIntakeMapper.fromMap(Map<String, dynamic>.from(map)),
+        person: person,
+      );
 }

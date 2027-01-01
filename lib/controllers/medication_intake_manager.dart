@@ -132,6 +132,7 @@ class MedicationIntakeManager {
       await _medicationIntakeProvider.repository.insert(intake, txn: txn);
       await _writeParts(txn, intake, parts);
       await settleStock(txn, touched);
+      await shareCommonSupplies(txn);
     });
     return intake;
   }
@@ -542,6 +543,7 @@ class MedicationIntakeManager {
             : null,
       );
       await settleStock(txn, {...before, ...after});
+      await shareCommonSupplies(txn);
     });
   }
 

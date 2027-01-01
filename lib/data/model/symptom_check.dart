@@ -18,11 +18,12 @@ class SymptomCheck {
 
   SymptomCheck({
     int? id,
+    int person = yourself,
     required this.firstDay,
     required this.lastDay,
     required this.feltFine,
     DateTime? answeredAt,
-  })  : id = id ?? idFor('nikki_symptom_checks', '$selectedPerson/$lastDay'),
+  })  : id = id ?? idFor('nikki_symptom_checks', '$person/$lastDay'),
         answeredAt = (answeredAt ?? clock.now()).toUtc();
 
   SymptomCheck.fromMap(Map<String, Object?> map)

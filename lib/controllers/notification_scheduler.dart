@@ -39,6 +39,33 @@ int _notificationIdFor(PlannedNotification plan) {
       0x7fffffff;
 }
 
+/// @agent claude-opus-5-6
+class PersonReminders {
+  final NotificationPlanner planner;
+  final PreferencesService preferences;
+  final ScheduleStateProvider? states;
+  final Draw? Function(MedicationSchedule schedule, Decimal dose)? drawOf;
+  final String? name;
+
+  const PersonReminders(
+    this.planner,
+    this.preferences, {
+    this.states,
+    this.drawOf,
+    this.name,
+  });
+
+  List<List<PlannedNotification>> plansPerSchedule(int maxScheduled) =>
+      _inOwnDay(
+        () => planner.plansPerSchedule(maxScheduled: maxScheduled),
+      );
+
+  T _inOwnDay<T>(T Function() body) =>
+      withDayStart(preferences.logicalDayStartMinutesRaw, body);
+
+  String titled(String title) => name == null ? title : '$name: $title';
+}
+
 /// @agent gemini-4-neon
 /// @agent claude-opus-5-6
 class NotificationScheduler {
@@ -46,10 +73,8 @@ class NotificationScheduler {
   static const _plannedAnewAtStart = 60;
   static const _stockRemindersKey = 'stock_reminders';
 
-  final NotificationPlanner planner;
   final PreferencesService preferencesService;
-  final ScheduleStateProvider? scheduleStateProvider;
-  final Draw? Function(MedicationSchedule schedule, Decimal dose)? drawOf;
+  final List<PersonReminders> Function() people;
   final List<StockNotice> Function()? stockNotices;
 
   Future<void>? _inFlight;
@@ -57,10 +82,8 @@ class NotificationScheduler {
   bool _hasPlanned = false;
 
   NotificationScheduler(
-    this.planner,
-    this.preferencesService, {
-    this.scheduleStateProvider,
-    this.drawOf,
+    this.preferencesService,
+    this.people, {
     this.stockNotices,
   });
 
@@ -105,20 +128,30 @@ class NotificationScheduler {
       for (final it in await _stockReminders(service, mode, localeName))
         it.id: it,
     };
+    final left = maxScheduled - desired.length;
+    final ownerOf = <int, PersonReminders>{};
+    final plansPerSchedule = <List<PlannedNotification>>[];
+    for (final person in people()) {
+      for (final plans in person.plansPerSchedule(left)) {
+        if (plans.isEmpty) continue;
+        ownerOf[plans.first.schedule.id] = person;
+        plansPerSchedule.add(plans);
+      }
+    }
     final plans =
-        planner.planNotifications(maxScheduled: maxScheduled - desired.length);
+        NotificationPlanner.inRounds(plansPerSchedule, maxScheduled: left);
     for (final plan in plans) {
+      final person = ownerOf[plan.schedule.id]!;
       final id = _notificationIdFor(plan);
       final canQuickTake = plan.startsPhase == null &&
-          ((scheduleStateProvider?.stateOf(plan.schedule.id)?.reminderOnly ??
-                  false) ||
+          ((person.states?.stateOf(plan.schedule.id)?.reminderOnly ?? false) ||
               MedicationIntakeManager.routeAllowsQuickTake(
                 plan.schedule.administrationRoute,
               ));
-      final title = t.notificationMedicationReminderTitle(
-        scheduleName: plan.schedule.name,
+      final title = person.titled(
+        t.notificationMedicationReminderTitle(scheduleName: plan.schedule.name),
       );
-      final body = _body(plan, localeName);
+      final body = person._inOwnDay(() => _body(person, plan, localeName));
       final scheduledDate = plan.scheduledDate ?? plan.dateTime.toDate;
       final slotTime = plan.schedule.scheduling.hasSlots
           ? (plan.scheduledTime ?? TimeOfDay.fromDateTime(plan.dateTime))
@@ -197,6 +230,9 @@ class NotificationScheduler {
   ) async {
     final notices = stockNotices?.call();
     if (notices == null) return const [];
+    final people = {
+      for (final it in this.people()) it.preferences.person: it,
+    };
     final shown = await _shownStockReminders();
     final daysBefore = preferencesService.stockLimits.daysBefore;
     if (daysBefore == null) {
@@ -219,7 +255,8 @@ class NotificationScheduler {
           dateTime: time,
           stockId: notice.part.id,
           isAnnouncement: true,
-          title: notice.part.localizedName,
+          title: people[notice.part.owner]?.titled(notice.part.localizedName) ??
+              notice.part.localizedName,
           body: key == notice.runOutKey
               ? notice.localizedRunOut(localeName)!
               : notice.part.localizedDue(localeName)!,
@@ -297,7 +334,11 @@ class NotificationScheduler {
       pending.body == desired.body &&
       pending.payload == desired.payload;
 
-  String _body(PlannedNotification plan, String localeName) {
+  String _body(
+    PersonReminders person,
+    PlannedNotification plan,
+    String localeName,
+  ) {
     final schedule = plan.schedule;
     if (plan.startsPhase case final phase?) {
       return t.phaseStarts(
@@ -323,12 +364,13 @@ class NotificationScheduler {
           date: DateFormat.MMMMd(localeName).format(plan.dateTime),
         ),
     };
-    final mealTiming = scheduleStateProvider?.mealTimingOf(schedule.id);
+    final mealTiming = person.states?.mealTimingOf(schedule.id);
     return [
       base,
       if (schedule.scheduling is DatedSchedule && plan.dose != Decimal.zero)
         schedule.molecule.localizedAmount(plan.dose!, schedule.dosingBasis),
-      if (drawOf?.call(schedule, plan.dose ?? schedule.dose) case final draw?)
+      if (person.drawOf?.call(schedule, plan.dose ?? schedule.dose)
+          case final draw?)
         draw.localizedHint,
       if (mealTiming != null) mealTiming.localizedName,
     ].join(' • ');

@@ -8,6 +8,7 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/person.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/stored_file.dart';
@@ -34,12 +35,22 @@ class StockNotice {
         _ => false,
       };
 
-  String get runOutKey => switch (part.medicine) {
-        (final molecule, final route, final ester, final basis) =>
-          'runsOut/${molecule.normalizedName}/${route.name}/'
-              '${ester?.name}/${basis.name}',
-        null => 'runsOut',
-      };
+  String get runOutKey => [
+        'runsOut',
+        if (part.medicine
+            case (
+              final molecule,
+              final route,
+              final ester,
+              final basis,
+            )) ...[
+          molecule.normalizedName,
+          route.name,
+          ester?.name,
+          basis.name,
+        ],
+        if (part.owner case final owner?) owner,
+      ].join('/');
 
   Map<String, Date> get reminders => {
         if (runsOutOn case final date?) runOutKey: date,
@@ -55,8 +66,9 @@ class StockNotice {
 List<StockNotice> stockNotices(
   Iterable<Stocked> stock,
   Iterable<DoseHistory> histories,
-  StockLimits limits,
-) {
+  StockLimits limits, {
+  Map<int, Iterable<DoseHistory>> others = const {},
+}) {
   final usable = [
     for (final part in stock)
       if (part.isUsable) part,
@@ -68,16 +80,34 @@ List<StockNotice> stockNotices(
       medicines.putIfAbsent(medicine, () => []).add((part, left));
     }
   }
-  final schedules = histories.groupListsBy((it) => it._medicine);
-  final runsOut = {
-    for (final MapEntry(key: medicine, value: parts) in medicines.entries)
-      if (_runOutDate(
-        parts.fold(Decimal.zero, (sum, it) => sum + it.$2),
-        schedules[medicine] ?? const [],
-      )
-          case final date?)
-        parts.map((it) => it.$1).sortedBy((it) => _order(it.stage)).first: date,
+  final schedules = {
+    for (final MapEntry(key: person, value: histories) in {
+      yourself: histories,
+      ...others,
+    }.entries)
+      person: histories.groupListsBy((it) => it._medicine),
   };
+  final runsOut = <Stocked, Date>{};
+  for (final MapEntry(key: medicine, value: parts) in medicines.entries) {
+    final left = <int?, Decimal>{};
+    for (final (part, amount) in parts) {
+      left[part.owner] = (left[part.owner] ?? Decimal.zero) + amount;
+    }
+    final dates = _runOutDates(left, {
+      for (final MapEntry(key: person, value: byMedicine) in schedules.entries)
+        if (byMedicine[medicine] case final histories?
+            when left.containsKey(null) || left.containsKey(person))
+          person: histories,
+    });
+    for (final MapEntry(key: person, value: date) in dates.entries) {
+      final first = parts
+          .map((it) => it.$1)
+          .where((it) => it.isFor(person))
+          .sortedBy((it) => _order(it.stage))
+          .first;
+      if (!(runsOut[first]?.isBefore(date) ?? false)) runsOut[first] = date;
+    }
+  }
   return [
     for (final part in usable)
       if (StockNotice(
@@ -145,24 +175,42 @@ bool _isLow(Stocked part, StockLimits limits) => switch (part) {
       _ => false,
     };
 
-Date? _runOutDate(Decimal left, List<DoseHistory> histories) {
-  if (histories.isEmpty) return null;
+Map<int, Date> _runOutDates(
+  Map<int?, Decimal> left,
+  Map<int, List<DoseHistory>> histories,
+) {
   const month = Duration(days: 28);
+  final dates = <int, Date>{};
   final today = Date.today();
   final horizon = today.add(const Duration(days: 365));
-  for (var from = today; from.isBefore(horizon); from = from.add(month)) {
+  for (var from = today;
+      from.isBefore(horizon) && dates.length < histories.length;
+      from = from.add(month)) {
     final doses = [
-      for (final history in histories)
-        ...history
-            .between(from, from.add(month - const Duration(days: 1)))
-            .where((it) => it.isPlannedDose && !it.isAnswered),
-    ].sortedBy((it) => it.dateTime);
-    for (final dose in doses) {
-      left -= dose.due.dose;
-      if (left < Decimal.zero) return dose.date;
+      for (final MapEntry(key: person, value: histories) in histories.entries)
+        for (final history in histories)
+          for (final dose in history
+              .between(from, from.add(month - const Duration(days: 1)))
+              .where(
+                (it) => it.isPlannedDose && !it.isAnswered,
+              ))
+            (person, dose),
+    ].sortedBy((it) => it.$2.dateTime);
+    for (final (person, dose) in doses) {
+      if (dates.containsKey(person)) continue;
+      final own = left[person] ?? Decimal.zero;
+      final shared = left[null] ?? Decimal.zero;
+      final amount = dose.due.dose;
+      if (own + shared < amount) {
+        dates[person] = dose.date;
+        continue;
+      }
+      final fromOwn = own < amount ? own : amount;
+      left[person] = own - fromOwn;
+      left[null] = shared - (amount - fromOwn);
     }
   }
-  return null;
+  return dates;
 }
 
 /// @agent claude-opus-5-6
