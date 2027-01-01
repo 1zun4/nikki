@@ -338,7 +338,10 @@ void main() {
     for (final first in [-3.0, 39.9, 200.0]) {
       const step = Duration(hours: 5);
       final start = simulationDay(first);
-      final levels = simulation.levelsFrom(Hormone.estradiol, start, step, 300);
+      final levels = simulation.levelsAt(
+        Hormone.estradiol,
+        [for (var i = 0; i < 300; i++) start.add(step * i)],
+      );
       expect(levels, hasLength(300));
       for (var i = 0; i < levels.length; i++) {
         expect(

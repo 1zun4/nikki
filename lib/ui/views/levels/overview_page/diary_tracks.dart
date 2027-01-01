@@ -344,18 +344,29 @@ List<TrackPoint> _estradiolCurve(
   required EstradiolUnit unit,
   required double factor,
 }) {
-  const step = Duration(hours: 3);
-  final count = to.difference(from).inMicroseconds ~/ step.inMicroseconds + 2;
+  final times = {
+    for (var time = from;
+        time.isBefore(to);
+        time = time.add(const Duration(hours: 3)))
+      time,
+    for (final intake in intakes)
+      if (isSimulated(intake))
+        for (final minutes in const [0, 20, 40, 60, 90, 120, 150, 240, 300])
+          if (intake.takenDateTime!.add(Duration(minutes: minutes))
+              case final time when time.isBefore(to))
+            time,
+    to.toUtc(),
+  }.sorted((a, b) => a.compareTo(b));
   final unitFactor =
       EstradiolUnit.pg_mL.convert(Decimal.fromInt(1000000), unit).toDouble() /
           1e6;
   final levels = HormoneSimulation(intakes, defaultInjectionParams)
-      .levelsFrom(Hormone.estradiol, from, step, count);
+      .levelsAt(Hormone.estradiol, times);
   if (levels.max * factor < 10) return const [];
   return _forward([
     for (final (index, level) in levels.indexed)
       (
-        x: wallClockX(from.add(step * index).toLocal()),
+        x: wallClockX(times[index].toLocal()),
         y: level * factor * unitFactor,
         bound: LabBound.exact,
       ),

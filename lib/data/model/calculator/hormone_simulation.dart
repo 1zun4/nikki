@@ -169,21 +169,13 @@ class HormoneSimulation {
       .fold(0.0, (sum, val) => sum + val);
 
   /// @agent claude-opus-5-6
-  List<double> levelsFrom(
-    Hormone hormone,
-    DateTime start,
-    Duration step,
-    int count,
-  ) {
-    final levels = List.filled(count, 0.0);
+  List<double> levelsAt(Hormone hormone, List<DateTime> times) {
+    final levels = List.filled(times.length, 0.0);
     for (final intake in _intakes[hormone] ?? const <_SimulationIntake>[]) {
-      final before = start.difference(intake.time);
       final activeDays =
           _inactiveWindow(intake.params) + (intake.daysWorn ?? 0);
-      for (var i = math.max(0, -(before.inMicroseconds ~/ step.inMicroseconds));
-          i < count;
-          i++) {
-        final elapsed = (before + step * i).inFractionalDays;
+      for (var i = lowerBound(times, intake.time); i < times.length; i++) {
+        final elapsed = times[i].difference(intake.time).inFractionalDays;
         if (elapsed >= activeDays) break;
         levels[i] += _levelOf(intake, elapsed);
       }
