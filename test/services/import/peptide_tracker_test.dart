@@ -1153,6 +1153,8 @@ void main() {
       final merge = await import(export);
       expect(news(merge), isEmpty);
       expect(await db.dump(), before);
+      final relabelled = anExport(inventory: [aPowder(brand: 'Nordlab')]);
+      expect(news(await prepare(relabelled)), isEmpty);
     });
 
     test('a powder deleted in Nikki does not come back mixed', () async {
@@ -1578,6 +1580,26 @@ void main() {
       expect((await intakes()).first.takenDose, number('0.3'));
       expect((await vials()).single.remainingDose, number('3.75'));
       expect(news(await prepare(export(firstAmount: '0.3'))), isEmpty);
+    });
+
+    test('only the level is taken when only the vial is ticked', () async {
+      await import(export());
+      final newer = export(firstAmount: '0.3', left: '1');
+      final merge =
+          await import(newer, tick: (row) => row.table == 'supply_items');
+      expect(news(merge), {
+        ('medication_intakes', MergeState.changed),
+        ('supply_items', MergeState.changed),
+      });
+      expect((await intakes()).first.takenDose, number('0.25'));
+      expect((await vials()).single.remainingDose, number('2.5'));
+      expect(news(await prepare(newer)),
+          {('medication_intakes', MergeState.changed)});
+
+      await import(newer, tick: (_) => true);
+      expect((await intakes()).first.takenDose, number('0.3'));
+      expect((await vials()).single.remainingDose, number('2.5'));
+      expect(news(await prepare(newer)), isEmpty);
     });
 
     test('what was edited or deleted in Nikki stays so', () async {
