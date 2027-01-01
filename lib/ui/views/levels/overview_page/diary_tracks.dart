@@ -9,7 +9,6 @@ import 'package:mona/controllers/food_calculator.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/body_units.dart';
-import 'package:mona/data/model/calculator/elimination.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/intake_params.dart';
 import 'package:mona/data/model/date.dart';
@@ -471,11 +470,11 @@ List<TrackPoint> _leftBetween(CompoundCurve curve, double hours, DateTime now) {
   if (doses.isEmpty) return const [];
   final from = doses.first.time;
   return _forward([
-    for (final point in Elimination(hours, doses).between(
-      from,
-      now,
-      samples: math.max(1, now.difference(from).inHours ~/ 3),
-    ))
+    for (final point in curve.over(hours, doses).between(
+          from,
+          now,
+          samples: math.max(1, now.difference(from).inHours ~/ 3),
+        ))
       (
         x: wallClockX(point.time.toLocal()),
         y: point.amount * curve.molecule.shownPerStored,

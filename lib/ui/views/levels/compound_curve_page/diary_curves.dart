@@ -66,9 +66,12 @@ extension CurveTitles on List<CompoundCurve> {
 
 /// @agent claude-opus-5-6
 extension DrawnCurve on CompoundCurve {
+  Elimination over(double hours, List<AmountAt> doses) =>
+      Elimination(hours, doses, timeToPeakHours: timeToPeakHours);
+
   (double, double) leftAt(HalfLife halfLife, DateTime now) => (
-        Elimination(halfLife.shortestHours, taken).leftAt(now),
-        Elimination(halfLife.longestHours, taken).leftAt(now),
+        over(halfLife.shortestHours, taken).leftAt(now),
+        over(halfLife.longestHours, taken).leftAt(now),
       );
 
   List<AmountLine> linesBetween(
@@ -83,8 +86,8 @@ extension DrawnCurve on CompoundCurve {
     final last = to.isAfter(end) ? end : to;
     AmountLine line(DateTime start, DateTime stop, {bool isDashed = false}) {
       List<FlSpot> spots(double hours) => [
-            for (final point in Elimination(hours, doses)
-                .between(start, stop, samples: samples))
+            for (final point
+                in over(hours, doses).between(start, stop, samples: samples))
               FlSpot(
                 point.time.difference(from).inFractionalDays,
                 point.amount * molecule.shownPerStored,

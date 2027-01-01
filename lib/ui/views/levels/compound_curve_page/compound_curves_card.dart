@@ -152,6 +152,8 @@ String estimateOf(CompoundCurve curve, HalfLife halfLife) => [
       curve.source == null
           ? t.curveTyped(halfLife: halfLife.localizedText)
           : t.curveSourced(halfLife: halfLife.localizedText),
+      if (curve.timeToPeak case final peak?)
+        t.curveRisesTo(peak: peak.localizedText),
       if (curve.source?.disagreeingHalfLife case final other?)
         t.curveOtherSources(halfLife: other.localizedText),
     ].join('\n');

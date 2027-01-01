@@ -8,20 +8,99 @@ double shareLeft(double hours, double halfLifeHours) =>
     math.pow(0.5, hours / halfLifeHours).toDouble();
 
 /// @agent claude-opus-5-6
+class Absorption {
+  final double halfLifeHours;
+  final double timeToPeakHours;
+
+  Absorption({required this.halfLifeHours, required this.timeToPeakHours});
+
+  late final double eliminationRate = math.ln2 / halfLifeHours;
+
+  late final double absorptionRate = eliminationRate *
+      math.exp(_logRatioFor(timeToPeakHours * eliminationRate));
+
+  double shareAt(double hours) {
+    if (hours <= 0) return 0;
+    if (!absorptionRate.isFinite || absorptionRate <= 0) {
+      return shareLeft(hours, halfLifeHours);
+    }
+    final spread = absorptionRate - eliminationRate;
+    final grown = spread * hours;
+    final rising = grown == 0 ? 1.0 : -_expMinusOne(-grown) / grown;
+    return absorptionRate * math.exp(-eliminationRate * hours) * hours * rising;
+  }
+}
+
+double _logRatioFor(double peakTimesRate) {
+  if (!peakTimesRate.isFinite || peakTimesRate <= 0) return double.infinity;
+  double share(double logRatio) =>
+      logRatio == 0 ? 1 : logRatio / _expMinusOne(logRatio);
+  var low = peakTimesRate < 1 ? 0.0 : -1.0;
+  var high = peakTimesRate < 1 ? 1.0 : 0.0;
+  while (share(high) > peakTimesRate) {
+    low = high;
+    high *= 2;
+    if (high > 700) return double.infinity;
+  }
+  while (share(low) < peakTimesRate) {
+    high = low;
+    low *= 2;
+    if (low < -700) return double.negativeInfinity;
+  }
+  for (var step = 0; step < 200; step++) {
+    final middle = (low + high) / 2;
+    if (middle == low || middle == high) break;
+    if (share(middle) > peakTimesRate) {
+      low = middle;
+    } else {
+      high = middle;
+    }
+  }
+  return (low + high) / 2;
+}
+
+double _expMinusOne(double value) {
+  if (value.abs() >= 1e-5) return math.exp(value) - 1;
+  return value * (1 + value / 2 * (1 + value / 3 * (1 + value / 4)));
+}
+
+/// @agent claude-opus-5-6
 class Elimination {
   final double halfLifeHours;
+  final Absorption? absorption;
   final List<AmountAt> _doses;
 
-  Elimination(this.halfLifeHours, Iterable<AmountAt> doses)
-      : _doses = [...doses]..sort((a, b) => a.time.compareTo(b.time));
+  Elimination(
+    this.halfLifeHours,
+    Iterable<AmountAt> doses, {
+    double? timeToPeakHours,
+  })  : absorption = timeToPeakHours == null
+            ? null
+            : Absorption(
+                halfLifeHours: halfLifeHours,
+                timeToPeakHours: timeToPeakHours,
+              ),
+        _doses = [...doses]..sort((a, b) => a.time.compareTo(b.time));
 
-  AmountAt _later(AmountAt before, DateTime time) => (
-        time: time,
-        amount: before.amount *
-            shareLeft(_hours(time.difference(before.time)), halfLifeHours),
-      );
+  bool get rises => absorption != null;
 
-  double leftAt(DateTime time) => between(time, time, samples: 1).last.amount;
+  double _shareAfter(double hours) =>
+      absorption?.shareAt(hours) ?? shareLeft(hours, halfLifeHours);
+
+  double _amountAt(DateTime time, {required bool withDosesNow}) {
+    var amount = 0.0;
+    for (final dose in _doses) {
+      if (withDosesNow ? dose.time.isAfter(time) : !dose.time.isBefore(time)) {
+        break;
+      }
+      amount += dose.amount * _shareAfter(_hours(time.difference(dose.time)));
+    }
+    return amount;
+  }
+
+  double leftAt(DateTime time) => _amountAt(time, withDosesNow: true);
+
+  AmountAt _at(DateTime time) => (time: time, amount: leftAt(time));
 
   List<AmountAt> between(
     DateTime from,
@@ -29,36 +108,28 @@ class Elimination {
     required int samples,
   }) {
     if (_doses.isEmpty) return const [];
-    var last = (time: _doses.first.time, amount: 0.0);
-    final coming = <AmountAt>[];
-    for (final dose in _doses) {
-      if (dose.time.isAfter(from)) {
-        coming.add(dose);
-      } else {
-        last = _withDose(_later(last, dose.time), dose);
-      }
-    }
-    last = last.time.isAfter(from)
-        ? (time: from, amount: 0.0)
-        : _later(last, from);
-
-    final points = [last];
+    final coming = [
+      for (final dose in _doses)
+        if (dose.time.isAfter(from)) dose,
+    ];
+    final points = [_at(from)];
     final step = to.difference(from) ~/ samples;
     var next = 0;
     for (var i = 1; i <= samples; i++) {
       final time = i == samples ? to : from.add(step * i);
       while (next < coming.length && !coming[next].time.isAfter(time)) {
-        final dose = coming[next++];
-        points.add(last = _later(last, dose.time));
-        points.add(last = _withDose(last, dose));
+        final at = coming[next++].time;
+        if (rises) {
+          if (at.isAfter(points.last.time)) points.add(_at(at));
+        } else {
+          points.add((time: at, amount: _amountAt(at, withDosesNow: false)));
+          points.add(_at(at));
+        }
       }
-      if (time.isAfter(last.time)) points.add(last = _later(last, time));
+      if (time.isAfter(points.last.time)) points.add(_at(time));
     }
     return points;
   }
-
-  AmountAt _withDose(AmountAt before, AmountAt dose) =>
-      (time: before.time, amount: before.amount + dose.amount);
 }
 
 double _hours(Duration duration) =>

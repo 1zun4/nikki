@@ -964,6 +964,8 @@
   "halfLifeType": "Halbwertszeit eintragen",
   "halfLifeHint": "Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.",
   "curvePatches": "Pflaster zählen nicht mit.",
+  "curveRisesTo": "Höchster Stand {{peak}} nach einer Dosis, aus einer Quelle",
+  "curveRisingArithmetic": "Reine Rechnung: Eine Dosis steigt bis zu dem Zeitpunkt, den eine Quelle nennt, danach verschwindet mit jeder Halbwertszeit die Hälfte des Rests. Nur Dosen, Zeiten, die Halbwertszeit und dieser Zeitpunkt gehen ein. Es ist kein Blutwert.",
   "halfLifeForEverybody": "Eine Halbwertszeit gilt für alle Personen in dieser App.",
   "halfLifeForEster": "Deine Zahl gilt nur für {{compound}}.",
   "halfLifeForEsters": "Deine Zahl gilt für jeden Ester ohne eigene Zahl. Ist sie nur für einen gedacht, lösch sie hier und trag sie bei der Kurve dieses Esters ein.",

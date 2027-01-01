@@ -961,6 +961,8 @@
   "halfLifeType": "Type in a half-life",
   "halfLifeHint": "The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.",
   "curvePatches": "Patches are not counted.",
+  "curveRisesTo": "Highest {{peak}} after a dose, from a source",
+  "curveRisingArithmetic": "Pure arithmetic: a dose rises until the moment a source names, then every half-life half of the rest is gone. Only doses, times, the half-life and that moment go into it. It is not a blood level.",
   "halfLifeForEverybody": "A half-life counts for everybody in this app.",
   "halfLifeForEster": "Your number counts only for {{compound}}.",
   "halfLifeForEsters": "Your number counts for every ester without a number of its own. If it is meant for one ester only, delete it here and type it in at the curve of that ester.",

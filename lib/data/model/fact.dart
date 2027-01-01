@@ -3,6 +3,7 @@ import 'package:dart_mappable/dart_mappable.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/half_life.dart';
 import 'package:mona/data/model/lab_marker.dart';
+import 'package:mona/data/model/time_to_peak.dart';
 
 part 'fact.mapper.dart';
 
@@ -24,12 +25,24 @@ class Statement with StatementMappable {
   final LocalizedText text;
   final List<FactSource> sources;
   final HalfLife? halfLife;
+  final TimeToPeak? timeToPeak;
 
-  Statement({required this.text, required this.sources, this.halfLife}) {
+  Statement({
+    required this.text,
+    required this.sources,
+    this.halfLife,
+    this.timeToPeak,
+  }) {
     if (sources.isEmpty) throw ArgumentError('"${text.en}" has no source');
+    final quotes = [for (final source in sources) ...source.quoteParts];
     if (halfLife case final halfLife?) {
-      if (!sources.expand((source) => source.quoteParts).any(halfLife.isIn)) {
+      if (!quotes.any(halfLife.isIn)) {
         throw ArgumentError('no quote of "${text.en}" has its half-life');
+      }
+    }
+    if (timeToPeak case final timeToPeak?) {
+      if (!quotes.any(timeToPeak.isIn)) {
+        throw ArgumentError('no quote of "${text.en}" has its peak');
       }
     }
   }
@@ -57,6 +70,7 @@ class Fact extends Statement with FactMappable {
     this.aspect,
     this.label,
     super.halfLife,
+    super.timeToPeak,
     this.routes = const [],
     this.ester,
     required super.text,
@@ -77,7 +91,10 @@ class Fact extends Statement with FactMappable {
     if (compounds.isEmpty && alongside.isNotEmpty) {
       throw ArgumentError('$id is alongside nothing');
     }
-    if (halfLife != null) {
+    if (halfLife != null && timeToPeak != null) {
+      throw ArgumentError('$id says two things at once');
+    }
+    if (halfLife != null || timeToPeak != null) {
       if (aspect != FactAspect.halfLife || compounds.isEmpty) {
         throw ArgumentError('$id is not about a half-life');
       }
