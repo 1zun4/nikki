@@ -72,6 +72,9 @@ import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
 import 'package:mona/ui/views/supplies/vial_start_page.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
+import 'package:mona/ui/widgets/compound_picker_field.dart';
+import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/util/fractions.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1200,6 +1203,253 @@ void main() {
       expect(textOf(tester, 'calculatorDose'), '');
       expect(find.text('mg'), findsWidgets);
       expect(find.text('IU'), findsNothing);
+    });
+  });
+
+  String missing(WidgetTester tester) => tester
+      .widget<Text>(find.descendant(
+        of: key('calculatorMissing'),
+        matching: find.byType(Text),
+      ))
+      .data!;
+
+  String fullDoses(WidgetTester tester) => tester
+      .widget<LargeValue>(find.descendant(
+        of: key('calculatorFullDoses'),
+        matching: find.byType(LargeValue),
+      ))
+      .value;
+
+  Future<void> doseOf(WidgetTester tester, String name) async {
+    final field = find.byWidgetPredicate((it) =>
+        it is FormDropdownField<String?> && it.label == t.calculatorDoseOf);
+    await tester.ensureVisible(field);
+    await tester.pumpAndSettle();
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(name).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('the calculator says what is missing', (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const MixingCalculatorPage());
+      expect(missing(tester),
+          'Still missing: Amount in total, Liquid in total, Dose');
+      await type(tester, 'calculatorDose', '1');
+      expect(
+          missing(tester), 'Still missing: Amount in total, Liquid in total');
+      await type(tester, 'calculatorAmount', '10');
+      expect(missing(tester), 'Still missing: Liquid in total');
+      await tapKey(tester, 'calculatorByStrength');
+      expect(missing(tester), 'Still missing: Strength');
+      await type(tester, 'calculatorStrength', '4');
+      expect(find.byKey(const ValueKey('calculatorMissing')), findsNothing);
+      expect(find.text('25\u00A0units'), findsOneWidget);
+      expect(find.byKey(const ValueKey('calculatorFullDoses')), findsNothing);
+      await type(tester, 'calculatorVolume', '2.6');
+      expect(fullDoses(tester), '10');
+
+      await tapKey(tester, 'calculatorInUse');
+      expect(missing(tester), 'Still missing: Vial');
+    });
+  });
+
+  testWidgets('total and strength convert each other and keep fractions',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const MixingCalculatorPage());
+      await type(tester, 'calculatorAmount', '10');
+      await type(tester, 'calculatorVolume', '3');
+      await type(tester, 'calculatorDose', '1');
+      expect(fullDoses(tester), '10');
+      await tapKey(tester, 'calculatorByStrength');
+      expect(textOf(tester, 'calculatorStrength'), '3.3333');
+      expect(fullDoses(tester), '10');
+      await tapKey(tester, 'calculatorByTotal');
+      expect(textOf(tester, 'calculatorAmount'), '10');
+
+      await tapKey(tester, 'calculatorByStrength');
+      await type(tester, 'calculatorVolume', '');
+      await type(tester, 'calculatorStrength', '5');
+      await tapKey(tester, 'calculatorByTotal');
+      expect(textOf(tester, 'calculatorAmount'), '');
+      await type(tester, 'calculatorAmount', '8');
+
+      await tapKey(tester, 'calculatorStartOver');
+      for (final field in ['Amount', 'Volume', 'Dose']) {
+        expect(textOf(tester, 'calculator$field'), '', reason: field);
+      }
+    });
+  });
+
+  testWidgets('a blend by the dose of one part, then saved as a supply',
+      (tester) async {
+    await run(tester, () async {
+      await preferences
+          .saveCompound(preferences.compoundByName('KLOW')!.copyWith(parts: [
+        CompoundPart(compound: 'bpc-157', amount: mg('10')),
+        CompoundPart(compound: 'tb-500', amount: mg('10')),
+        CompoundPart(compound: 'ghk-cu', amount: mg('50')),
+        CompoundPart(compound: 'kpv', amount: mg('10')),
+      ]));
+    }, () async {
+      await show(tester, const MixingCalculatorPage());
+      await pickCompound(tester, 'KLOW');
+      await type(tester, 'calculatorVolume', '4');
+      await type(tester, 'calculatorDose', '4');
+      expect(find.text('20\u00A0units'), findsOneWidget);
+      expect(find.text('GHK-Cu'), findsWidgets);
+      expect(find.text('2.5\u00A0mg'), findsOneWidget);
+      expect(fullDoses(tester), '20');
+
+      await doseOf(tester, 'GHK-Cu');
+      expect(textOf(tester, 'calculatorDose'), '2.5');
+      expect(find.text('20\u00A0units'), findsOneWidget);
+      await type(tester, 'calculatorDose', '5');
+      expect(find.text('40\u00A0units'), findsOneWidget);
+      expect(find.text('1\u00A0mg'), findsNWidgets(3));
+      expect(fullDoses(tester), '10');
+      await doseOf(tester, 'Together');
+      expect(textOf(tester, 'calculatorDose'), '8');
+
+      await tapKey(tester, 'calculatorSave');
+      expect(textOf(tester, 'newVialName'), 'KLOW');
+      expect(textOf(tester, 'vialVolume'), '4');
+      await tapKey(tester, 'newVialAdd');
+      final vial = vialNamed('KLOW');
+      expect(vial.totalDose, mg('80'));
+      expect(vial.molecule.normalizedName, 'klow');
+      expect(supplies.historyOf(vial.id)!.vial!.parts, hasLength(4));
+      expect(supplies.contentsOf(vial).volume.value, '4'.toFraction);
+      await waitFor(tester, find.byKey(const ValueKey('calculatorStartOver')));
+    });
+  });
+
+  testWidgets('the calculator of a blend fits small screens in German',
+      (tester) async {
+    LocaleSettings.setLocaleRawSync('de');
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 1;
+    await run(tester, () async {}, () async {
+      for (final (width, scale) in [(320.0, 2.0), (412.0, 1.0)]) {
+        tester.view.physicalSize = Size(width, 800);
+        await tester.pumpWidget(const SizedBox());
+        await tester
+            .pumpWidget(wrap(const MixingCalculatorPage(), textScale: scale));
+        await flush(tester);
+        await pickCompound(tester, 'KLOW');
+        expect(missing(tester), contains('Menge von GHK-Cu'));
+        for (final part in ['bpc-157', 'tb-500', 'ghk-cu', 'kpv']) {
+          await tapKey(tester, 'blendPart_$part');
+          await type(tester, 'extraIngredientAmount', '12,5');
+          await tapKey(tester, 'confirmExtraIngredient');
+        }
+        await type(tester, 'calculatorVolume', '3');
+        await type(tester, 'calculatorDose', '1');
+        await tester.ensureVisible(key('calculatorStartOver'));
+        await tester.pumpAndSettle();
+        expect(fullDoses(tester), '50');
+        expect(tester.takeException(), isNull, reason: '$width, $scale');
+        expect(splitNumbers(), isEmpty, reason: '$width, $scale');
+      }
+    });
+  });
+
+  testWidgets('a result without a compound asks for one before it is saved',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const MixingCalculatorPage());
+      expect(find.byKey(const ValueKey('calculatorSave')), findsNothing);
+      await tapKey(tester, 'calculatorByStrength');
+      await type(tester, 'calculatorStrength', '5');
+      await tapKey(tester, 'calculatorSave');
+      await tester.enterText(key('compoundSearch'), 'Tirzepatide');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, 'Tirzepatide').first);
+      await flush(tester);
+      expect(textOf(tester, 'vialStrength'), '5');
+      expect(textOf(tester, 'vialVolume'), '');
+      await type(tester, 'vialVolume', '2');
+      await tapKey(tester, 'newVialAdd');
+      expect(vialNamed('Tirzepatide').totalDose, mg('10'));
+    });
+  });
+
+  testWidgets('a mixture from the calculator becomes an own blend',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const MixingCalculatorPage());
+      await tapKey(tester, 'calculatorBlend');
+      await addPart(tester, 'BPC-157', '10');
+      await addPart(tester, 'KPV', '5');
+      await type(tester, 'calculatorVolume', '3');
+      await tapKey(tester, 'calculatorSave');
+      await type(tester, 'blendName', 'Repair Mix');
+      await tapKey(tester, 'blendSave');
+      await waitFor(tester, find.byKey(const ValueKey('newVialAdd')));
+      await tapKey(tester, 'newVialAdd');
+      expect(vialNamed('Repair Mix').totalDose, mg('15'));
+      expect(sharesOf(preferences.compoundByName('Repair Mix')!.parts),
+          [('bpc-157', '10'), ('kpv', '5')]);
+    });
+  });
+
+  testWidgets('the calculator takes compound and dose from a schedule',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial());
+      await schedules.add(MedicationSchedule(
+        id: 2,
+        name: 'Tablet',
+        dose: mg('1'),
+        scheduling: const DailySchedule(intakeTimes: [_eight]),
+        startDate: Date(year: 2026, month: 6, day: 10),
+        molecule: _tirzepatide,
+        administrationRoute: AdministrationRoute.oral,
+        dosingBasis: DosingBasis.mass,
+      ));
+    }, () async {
+      await show(tester, const MixingCalculatorPage());
+      await tapKey(tester, 'calculatorFromSchedule');
+      expect(find.byKey(const ValueKey('calculatorSchedule_2')), findsNothing);
+      await tester.tap(key('calculatorSchedule_1'));
+      await flush(tester);
+      expect(textOf(tester, 'calculatorDose'), '2');
+      expect(
+        tester
+            .widget<CompoundPickerField>(find.byType(CompoundPickerField))
+            .value,
+        _tirzepatide,
+      );
+      expect(
+          missing(tester), 'Still missing: Amount in total, Liquid in total');
+
+      await tapKey(tester, 'calculatorInUse');
+      await tapKey(tester, 'calculatorFromSchedule');
+      await tester.tap(key('calculatorSchedule_1'));
+      await flush(tester);
+      expect(find.text('40\u00A0units'), findsOneWidget);
+      expect(fullDoses(tester), '5');
+      expect(find.text('Full doses left'), findsOneWidget);
+    });
+  });
+
+  testWidgets('the calculator counts in IU where a compound does',
+      (tester) async {
+    await run(tester, () async {}, () async {
+      await show(tester, const MixingCalculatorPage());
+      await pickCompound(tester, 'HCG');
+      await type(tester, 'calculatorAmount', '5000');
+      await type(tester, 'calculatorVolume', '2');
+      await type(tester, 'calculatorDose', '250');
+      expect(find.text('2500\u00A0IU/\u2060mL'), findsOneWidget);
+      expect(find.text('10\u00A0units'), findsOneWidget);
+      expect(fullDoses(tester), '20');
+      await tapKey(tester, 'calculatorSave');
+      expect(textOf(tester, 'vialAmount'), '5000');
+      await tapKey(tester, 'newVialAdd');
+      expect(vialNamed('HCG').totalDose, mg('5000'));
     });
   });
 

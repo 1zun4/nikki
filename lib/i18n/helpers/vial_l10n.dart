@@ -45,6 +45,10 @@ extension FractionL10n on Rational {
     return format.format(stored.round(scale: places).toDouble());
   }
 
+  String get localizedInput => hasFinitePrecision && stored.scale <= 9
+      ? stored.localizedInput
+      : localized(digits: 4);
+
   String get localizedVolume =>
       '${localized(digits: 3)}$_noBreak${t.milliliters}';
 

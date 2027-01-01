@@ -5477,6 +5477,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'A blend needs at least two compounds.'
   String get blendNeedsTwo => 'A blend needs at least two compounds.';
 
+  /// en: 'Still missing: {what}'
+  String calculatorMissing({required Object what}) => 'Still missing: ${what}';
+
+  /// en: 'amount of {name}'
+  String calculatorAmountOf({required Object name}) => 'amount of ${name}';
+
+  /// en: 'Take compound and dose from a schedule'
+  String get calculatorFromSchedule => 'Take compound and dose from a schedule';
+
+  /// en: 'The dose is that of'
+  String get calculatorDoseOf => 'The dose is that of';
+
+  /// en: 'Full doses in this vial'
+  String get calculatorFullDoses => 'Full doses in this vial';
+
+  /// en: 'Full doses left'
+  String get calculatorDosesLeft => 'Full doses left';
+
+  /// en: 'Save as a supply'
+  String get calculatorSave => 'Save as a supply';
+
+  /// en: 'Start over'
+  String get calculatorStartOver => 'Start over';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -8191,6 +8215,16 @@ extension on Translations {
           'editBlend' => 'Edit blend',
           'blendKeepsVials' => 'Vials you already have stay as they are.',
           'blendNeedsTwo' => 'A blend needs at least two compounds.',
+          'calculatorMissing' => ({required Object what}) =>
+              'Still missing: ${what}',
+          'calculatorAmountOf' => ({required Object name}) =>
+              'amount of ${name}',
+          'calculatorFromSchedule' => 'Take compound and dose from a schedule',
+          'calculatorDoseOf' => 'The dose is that of',
+          'calculatorFullDoses' => 'Full doses in this vial',
+          'calculatorDosesLeft' => 'Full doses left',
+          'calculatorSave' => 'Save as a supply',
+          'calculatorStartOver' => 'Start over',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,

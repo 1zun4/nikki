@@ -147,6 +147,15 @@ class VialContents {
       : liquidForVolume(
           amount.toRational() / wanted * (_countVolume ?? Rational.one));
 
+  int? fullDoses(Decimal dose) => dose <= Decimal.zero || strength.value == null
+      ? null
+      : (amount.toRational() / dose.toRational())
+          .stored
+          .round(scale: 9)
+          .floor()
+          .toBigInt()
+          .toInt();
+
   Draw draw(Decimal dose, {Decimal? lost, SyringeSize? syringe}) {
     final strength = this.strength.value;
     if (strength == null) return Draw._(this.strength, const {}, measure);

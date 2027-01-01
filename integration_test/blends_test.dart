@@ -58,4 +58,33 @@ void main() {
     await $.waitUntilGone($(const ValueKey('newVialAdd')));
     await $(SupplyCard).containing('Blue cap').waitUntilVisible();
   });
+
+  patrolTest('the calculator turns a blend into a supply', ($) async {
+    await $.launchApp();
+    await $.addBlend();
+
+    await $.openSupplies();
+    await $(Symbols.calculate_rounded).tap();
+    await $('Still missing: Amount in total, Liquid in total, Dose').scrollTo();
+    await $(const ValueKey('moleculeField'))
+        .scrollTo(scrollDirection: AxisDirection.up)
+        .tap();
+    await $(_compoundSearch).enterText('Repair Mix');
+    await $(ListTile).containing('Repair Mix').first.tap();
+    await $.type('calculatorVolume', '3');
+    await $('The dose is that of').scrollTo().tap();
+    await $('KPV').last.tap();
+    await $.type('calculatorDose', '0.5');
+    await $('30\u00A0units').scrollTo();
+    await $('Full doses in this vial').scrollTo();
+
+    await $('Save as a supply').scrollTo().tap();
+    await $(const ValueKey('newVialAdd')).tap();
+    await $.waitUntilGone($(const ValueKey('newVialAdd')));
+    await $('Start over').scrollTo().tap();
+    await $('Still missing: Amount in total, Liquid in total, Dose')
+        .scrollTo(scrollDirection: AxisDirection.up);
+    await $.goBack();
+    await $(SupplyCard).containing('Repair Mix').waitUntilVisible();
+  });
 }

@@ -28,6 +28,7 @@ import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
+import 'package:mona/util/fractions.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:mona/util/validators.dart';
@@ -36,8 +37,9 @@ import 'package:provider/provider.dart';
 /// @agent claude-opus-5-6
 class NewVialPage extends StatefulWidget {
   final String name;
+  final Vial? draft;
 
-  const NewVialPage({super.key, this.name = ''});
+  const NewVialPage({super.key, this.name = '', this.draft});
 
   @override
   State<NewVialPage> createState() => _NewVialPageState();
@@ -50,15 +52,30 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
   final _strength = TextEditingController();
   final _volume = TextEditingController();
   final _together = BoughtTogether();
-  final _details = VialDetails();
-  Molecule? _molecule;
-  Ester? _ester;
-  DoseUnit? _unit;
+  late final _details = VialDetails(widget.draft);
+  late Molecule? _molecule = widget.draft?.molecule;
+  late Ester? _ester = widget.draft?.ester;
+  late DoseUnit? _unit = _molecule?.displayDoseUnit();
   bool _isPowder = false;
-  bool _isByStrength = false;
-  bool _isBlend = false;
-  List<CompoundPart> _parts = [];
+  late bool _isByStrength =
+      widget.draft != null && widget.draft!.amount == null;
+  late bool _isBlend = _parts.isNotEmpty;
+  late List<CompoundPart> _parts = [...?widget.draft?.parts];
   DateTime? _mixedOn;
+
+  @override
+  void initState() {
+    super.initState();
+    final amount = widget.draft?.amount;
+    final strength = widget.draft?.startStrength;
+    if (_molecule == null || strength == null) return;
+    if (amount == null) {
+      _strength.text = _inputOf(strength.stored);
+    } else {
+      _amount.text = _inputOf(amount);
+      _volume.text = (amount.toRational() / strength).localizedInput;
+    }
+  }
 
   @override
   void dispose() {
@@ -162,6 +179,7 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
 
   String _inputOf(Decimal stored) => _molecule!
       .toDisplayAmount(stored, DosingBasis.mass, unit: _unit)
+      .toRational()
       .localizedInput;
 
   void _onUnitChanged(DoseUnit unit) {

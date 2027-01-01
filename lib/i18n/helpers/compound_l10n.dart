@@ -271,9 +271,7 @@ String? compoundDisplayName(Molecule molecule) {
   final key = molecule.normalizedName;
   final known = _catalogueNameForTranslations(key, t);
   if (known != null) return known;
-  final active = activeCompoundByKey(key);
-  if (active != null && active.isCustom) return active.name;
-  return null;
+  return activeCompoundByKey(key)?.name;
 }
 
 /// @agent gemini-4-neon

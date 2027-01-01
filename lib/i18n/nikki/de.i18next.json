@@ -1508,5 +1508,13 @@
   "newBlend": "Neue Mischung",
   "editBlend": "Mischung bearbeiten",
   "blendKeepsVials": "Vials, die du schon hast, bleiben, wie sie sind.",
-  "blendNeedsTwo": "Eine Mischung braucht mindestens zwei Wirkstoffe."
+  "blendNeedsTwo": "Eine Mischung braucht mindestens zwei Wirkstoffe.",
+  "calculatorMissing": "Es fehlt noch: {{what}}",
+  "calculatorAmountOf": "Menge von {{name}}",
+  "calculatorFromSchedule": "Wirkstoff und Dosis aus einem Plan nehmen",
+  "calculatorDoseOf": "Die Dosis gilt für",
+  "calculatorFullDoses": "Volle Dosen in diesem Vial",
+  "calculatorDosesLeft": "Volle Dosen übrig",
+  "calculatorSave": "Als Vorrat speichern",
+  "calculatorStartOver": "Neu anfangen"
 }

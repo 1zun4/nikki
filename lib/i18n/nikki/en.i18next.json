@@ -1505,5 +1505,13 @@
   "newBlend": "New blend",
   "editBlend": "Edit blend",
   "blendKeepsVials": "Vials you already have stay as they are.",
-  "blendNeedsTwo": "A blend needs at least two compounds."
+  "blendNeedsTwo": "A blend needs at least two compounds.",
+  "calculatorMissing": "Still missing: {{what}}",
+  "calculatorAmountOf": "amount of {{name}}",
+  "calculatorFromSchedule": "Take compound and dose from a schedule",
+  "calculatorDoseOf": "The dose is that of",
+  "calculatorFullDoses": "Full doses in this vial",
+  "calculatorDosesLeft": "Full doses left",
+  "calculatorSave": "Save as a supply",
+  "calculatorStartOver": "Start over"
 }

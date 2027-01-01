@@ -17,8 +17,14 @@ import 'package:provider/provider.dart';
 class BlendPage extends StatefulWidget {
   final Compound? compound;
   final String? initialName;
+  final List<CompoundPart> initialParts;
 
-  const BlendPage({super.key, this.compound, this.initialName});
+  const BlendPage({
+    super.key,
+    this.compound,
+    this.initialName,
+    this.initialParts = const [],
+  });
 
   @override
   State<BlendPage> createState() => _BlendPageState();
@@ -29,7 +35,9 @@ class _BlendPageState extends State<BlendPage> {
   late final _name = TextEditingController(
       text: widget.compound?.name ?? widget.initialName ?? '');
   late final _notes = TextEditingController(text: widget.compound?.notes ?? '');
-  late List<CompoundPart> _parts = [...?widget.compound?.parts];
+  late List<CompoundPart> _parts = [
+    ...widget.compound?.parts ?? widget.initialParts,
+  ];
   late bool _isInUse = widget.compound != null;
 
   bool get _isOwn => widget.compound?.isCustom ?? true;

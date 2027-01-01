@@ -3783,6 +3783,23 @@ class TranslationsDe extends Translations
   String get blendNeedsTwo =>
       'Eine Mischung braucht mindestens zwei Wirkstoffe.';
   @override
+  String calculatorMissing({required Object what}) => 'Es fehlt noch: ${what}';
+  @override
+  String calculatorAmountOf({required Object name}) => 'Menge von ${name}';
+  @override
+  String get calculatorFromSchedule =>
+      'Wirkstoff und Dosis aus einem Plan nehmen';
+  @override
+  String get calculatorDoseOf => 'Die Dosis gilt für';
+  @override
+  String get calculatorFullDoses => 'Volle Dosen in diesem Vial';
+  @override
+  String get calculatorDosesLeft => 'Volle Dosen übrig';
+  @override
+  String get calculatorSave => 'Als Vorrat speichern';
+  @override
+  String get calculatorStartOver => 'Neu anfangen';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -6445,6 +6462,17 @@ extension on TranslationsDe {
             'Vials, die du schon hast, bleiben, wie sie sind.',
           'blendNeedsTwo' =>
             'Eine Mischung braucht mindestens zwei Wirkstoffe.',
+          'calculatorMissing' => ({required Object what}) =>
+              'Es fehlt noch: ${what}',
+          'calculatorAmountOf' => ({required Object name}) =>
+              'Menge von ${name}',
+          'calculatorFromSchedule' =>
+            'Wirkstoff und Dosis aus einem Plan nehmen',
+          'calculatorDoseOf' => 'Die Dosis gilt für',
+          'calculatorFullDoses' => 'Volle Dosen in diesem Vial',
+          'calculatorDosesLeft' => 'Volle Dosen übrig',
+          'calculatorSave' => 'Als Vorrat speichern',
+          'calculatorStartOver' => 'Neu anfangen',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
