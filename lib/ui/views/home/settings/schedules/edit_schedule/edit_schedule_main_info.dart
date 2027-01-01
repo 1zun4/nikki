@@ -12,8 +12,10 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -36,6 +38,8 @@ import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/injection_type_picker.dart';
+import 'package:mona/ui/widgets/schedule_color_picker.dart';
 import 'package:mona/ui/widgets/schedule_facts_card.dart';
 import 'package:mona/ui/widgets/site_rotation_card.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
@@ -70,6 +74,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   late Date? _endDate;
   late bool _reminderOnly;
   late int? _siteGroup;
+  late InjectionType? _injectionType;
+  late ScheduleColor? _color;
   late final TextEditingController _drawController;
   late final TextEditingController _noteController;
   late PreferencesService _preferencesService;
@@ -263,6 +269,11 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         siteGroup: () =>
             _administrationRoute.usesPlacements ? _siteGroup : null,
         note: () => note.isEmpty ? null : note,
+        color: () => _color,
+        injectionType: () =>
+            _administrationRoute == AdministrationRoute.injection
+                ? _injectionType
+                : null,
       ),
     );
 
@@ -273,6 +284,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     final confirmed = await Dialogs.confirmDeleteDialog(
       context: context,
       title: t.deleteSchedule(name: widget.schedule.name),
+      content: t.deleteScheduleHint,
     );
 
     if (confirmed != true) return;
@@ -298,6 +310,8 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     _endDate = state.endDate;
     _reminderOnly = state.reminderOnly;
     _siteGroup = state.siteGroup;
+    _injectionType = state.injectionType;
+    _color = state.color;
     _drawController = TextEditingController(text: state.draw ?? '');
     _noteController = TextEditingController(text: state.note);
     _nameController = TextEditingController(text: widget.schedule.name);
@@ -358,6 +372,11 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
           onChanged: _onAdministrationRouteChanged,
           label: t.adminRoute,
         ),
+        if (_administrationRoute == AdministrationRoute.injection)
+          InjectionTypePicker(
+            value: _injectionType,
+            onChanged: (type) => setState(() => _injectionType = type),
+          ),
         if (_useEsterField)
           FormDropdownField<Ester>(
             value: _ester,
@@ -469,10 +488,15 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
             ),
           ],
         ),
+        ScheduleColorPicker(
+          value: _color,
+          onChanged: (color) => setState(() => _color = color),
+        ),
         ScheduleFactsCard(
           molecule: _molecule,
           route: _administrationRoute,
           excludeScheduleId: currentSchedule.id,
+          injectionType: _injectionType,
         ),
       ],
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/diary.dart';
@@ -19,12 +20,14 @@ class ScheduleFactsCard extends StatelessWidget {
   final Molecule molecule;
   final AdministrationRoute route;
   final int? excludeScheduleId;
+  final InjectionType? injectionType;
 
   const ScheduleFactsCard({
     super.key,
     required this.molecule,
     required this.route,
     this.excludeScheduleId,
+    this.injectionType,
   });
 
   @override
@@ -68,6 +71,7 @@ class ScheduleFactsCard extends StatelessWidget {
                     .watchOrNull<MedicationIntakeProvider>()
                     ?.getTakenIntakesDescForSchedule(excludeScheduleId!) ??
                 const [],
+        planned: injectionType,
       ),
     );
 

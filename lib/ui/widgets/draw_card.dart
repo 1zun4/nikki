@@ -139,7 +139,13 @@ class DrawCard extends StatelessWidget {
             if (syringe case final syringe?) _Syringe(draw, syringe),
           ],
           for (final problem in draw.doesNotFit)
-            ProblemText(problem.localizedText),
+            ProblemText(
+              switch (draw.localizedMissing(molecule, unit: unit)) {
+                final missing? when problem == VialProblem.vialTooEmpty =>
+                  '${problem.localizedText}: $missing',
+                _ => problem.localizedText,
+              },
+            ),
         ],
       ),
     );

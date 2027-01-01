@@ -679,6 +679,70 @@ void main() {
           SyringeSize.units50.name);
     });
 
+    test('tell the kind of injection when the schedule does not', () async {
+      for (final (i, (plan, kinds, type, doseTypes)) in const [
+        (
+          'Injection (Intramuscular)',
+          ['Injection (Subcutaneous)', ''],
+          'intramuscular',
+          ['subcutaneous', 'intramuscular'],
+        ),
+        (
+          'Injection',
+          ['Injection (Intramuscular)', 'Injection (Subcutaneous)'],
+          'subcutaneous',
+          ['intramuscular', 'subcutaneous'],
+        ),
+        ('Injection', ['Injection', ''], null, [null, null]),
+        ('Oral', ['Oral', ''], null, [null, null]),
+      ].indexed) {
+        final name = 'Plan $i';
+        final incoming = await read(anExport(
+          plans: [aPlan(name: name, deliveryMethod: plan)],
+          doses: [
+            for (final (day, kind) in kinds.indexed)
+              aLoggedDose('Jan ${5 + day}, 2026 9:10 PM GMT+1',
+                  plan: name, deliveryMethod: kind, kind: null, drawn: null),
+          ],
+        ));
+        List<Map<String, Object?>> valuesOf(String table) => [
+              for (final row in incoming.rows)
+                if (row.table == table) row.values,
+            ];
+        final state = valuesOf('nikki_schedule_states').single;
+        expect(state['injectionType'], type, reason: '$plan $kinds');
+        expect(state.containsKey('injectionType'), type != null);
+        expect(
+          [
+            for (final dose in valuesOf('medication_intakes'))
+              dose['injectionType'],
+          ],
+          doseTypes,
+          reason: '$plan $kinds',
+        );
+      }
+    });
+
+    test('bring the colors that Nikki has', () async {
+      for (final (color, stored) in const [
+        ('Blue', 'blue'),
+        (' turquoise ', 'teal'),
+        ('violet', 'purple'),
+        ('plaid', null),
+        ('#00ff00', null),
+        (null, null),
+      ]) {
+        final incoming = await read(anExport(plans: [aPlan(color: color)]));
+        final state = incoming.rows
+            .singleWhere((it) => it.table == 'nikki_schedule_states')
+            .values;
+        expect(state['color'], stored, reason: '$color');
+        expect(state.containsKey('color'), stored != null);
+        expect(incoming.unusedParts.map((it) => it.field).contains('color'),
+            color != null && stored == null);
+      }
+    });
+
     test('belong to the planned dose they were logged for', () async {
       await import(anExport(
         plans: [aPlan()],
@@ -1772,7 +1836,8 @@ void main() {
           'shoe_size': '39',
         },
         plans: [
-          {...aPlan(notes: 'n', color: 'teal'), 'mood': 'good'},
+          {...aPlan(notes: 'n', color: 'plaid'), 'mood': 'good'},
+          aPlan(compound: 'Tesamorelin', color: 'teal'),
         ],
         doses: [
           aLoggedDose('Jan 5, 2026 9:10 PM GMT+1', kind: null, device: 'Pen 4'),

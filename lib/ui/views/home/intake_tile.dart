@@ -32,6 +32,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/dose_state_look.dart';
 import 'package:mona/ui/extensions/narrow_screen.dart';
 import 'package:mona/ui/views/home/dose_answers.dart';
+import 'package:mona/ui/widgets/schedule_dot.dart';
 import 'package:provider/provider.dart';
 
 /// @agent gemini-4-neon
@@ -148,9 +149,12 @@ class IntakeTile extends StatelessWidget {
                 viewModel.scheduledText!,
                 style: theme.textTheme.labelMedium,
               ),
-            Text(
-              schedule.name,
-              style: theme.textTheme.titleMedium,
+            DottedText(
+              colors: context.colorsOf(schedule.id),
+              child: Text(
+                schedule.name,
+                style: theme.textTheme.titleMedium,
+              ),
             ),
           ],
         ),

@@ -347,10 +347,15 @@ class SupplyItemProvider extends ChangeNotifier {
     await _fileStore?.sweep();
   }
 
-  Future<SupplyItem> add(SupplyItem supplyItem) async {
-    final id = await repository.insert(supplyItem);
+  Future<SupplyItem?> add(SupplyItem supplyItem, {int? keptFor}) async {
+    final db = await repository.database;
+    final id = await db.transaction((txn) async {
+      final id = await repository.insert(supplyItem, txn: txn);
+      await keepFor(txn, repository.tableName, id, person: keptFor);
+      return id;
+    });
     await fetchItems();
-    return _items.firstWhere((item) => item.id == id);
+    return getItemById(id);
   }
 
   Future<void> updateItem(SupplyItem item) async {

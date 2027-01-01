@@ -6,6 +6,7 @@ import 'package:mona/i18n/helpers/regimen_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/dose_state_look.dart';
 import 'package:mona/ui/views/home/dose_answers.dart';
+import 'package:mona/ui/widgets/schedule_dot.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 /// @agent claude-opus-5-6
@@ -27,6 +28,7 @@ class DoseTile extends StatelessWidget {
     final takenOn = intake?.takenLocalDate;
     return TappableListTile(
       leading: DoseStateAvatar(dose.state),
+      colors: showsDate ? const [] : context.colorsOf(schedule.id),
       title: showsDate
           ? context.doseDate(dose.date, dose.due.time)
           : [

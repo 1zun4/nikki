@@ -41,7 +41,10 @@ Future<void> _closeShade(PatrolIntegrationTester $) async {
 }
 
 /// @agent claude-opus-5-6
-Future<void> _tapJustTaken(PatrolIntegrationTester $) async {
+Future<void> _tapJustTaken(
+  PatrolIntegrationTester $, [
+  String button = 'Just taken',
+]) async {
   final plugin = FlutterLocalNotificationsPlugin();
   for (var i = 0;
       i < 240 && (await plugin.getActiveNotifications()).isEmpty;
@@ -50,7 +53,7 @@ Future<void> _tapJustTaken(PatrolIntegrationTester $) async {
   }
   await $.platform.mobile.openNotifications();
   await $.platform.android.tap(
-    AndroidSelector(text: 'Just taken'),
+    AndroidSelector(text: button),
     timeout: const Duration(seconds: 30),
   );
 }
@@ -119,6 +122,24 @@ void main() {
       expect(dose['scheduledTime'], '${slot.hour}:${slot.minute}');
     }
     expect(await const SharedPreferencesNoteStore().readAll(), isEmpty);
+  });
+
+  patrolTest('two things due at once are one reminder and one tap', ($) async {
+    await _allowNotifications($);
+    final due = DateTime.now().add(const Duration(seconds: 80));
+    await _scheduleAt(7651, 'Breakfast D3', due);
+    await _scheduleAt(7652, 'Breakfast K2', due);
+    await $.launchApp();
+
+    await _tapJustTaken($, 'All taken');
+    final doses = await _waitForDoses($, 2);
+    expect({for (final dose in doses) dose['scheduleId']}, {7651, 7652});
+    await _closeShade($);
+    await $('Taken').waitUntilVisible();
+    expect(
+      await FlutterLocalNotificationsPlugin().getActiveNotifications(),
+      isEmpty,
+    );
   });
 
   patrolTest(

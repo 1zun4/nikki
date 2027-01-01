@@ -5,13 +5,17 @@
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/supply_item.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
+import 'package:mona/i18n/helpers/stock_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -31,6 +35,7 @@ class IntakeSupplyPicker extends StatelessWidget {
   final List<MedicationSupplyItem> medicationOptions;
   final List<ConsumableSupplyItem> consumableOptions;
   final Molecule molecule;
+  final MedicationSchedule? schedule;
   final List<MedicationSupplyItem> inOtherUnit;
   final VoidCallback onRemoveMedication;
   final ValueChanged<int> onRemoveConsumableAt;
@@ -44,6 +49,7 @@ class IntakeSupplyPicker extends StatelessWidget {
     required this.medicationOptions,
     required this.consumableOptions,
     required this.molecule,
+    this.schedule,
     this.inOtherUnit = const [],
     required this.onRemoveMedication,
     required this.onRemoveConsumableAt,
@@ -51,10 +57,14 @@ class IntakeSupplyPicker extends StatelessWidget {
     required this.onAddConsumable,
   });
 
-  String _summaryOf(BuildContext context, MedicationSupplyItem item) =>
-      context.read<SupplyItemProvider>().historyOf(item.id) != null
-          ? context.read<SupplyItemProvider>().localizedVial(item)
-          : item.localizedConcentrationAndRemaining;
+  String _summaryOf(BuildContext context, MedicationSupplyItem item) => [
+        context.read<SupplyItemProvider>().historyOf(item.id) != null
+            ? context.read<SupplyItemProvider>().localizedVial(item)
+            : item.localizedConcentrationAndRemaining,
+        if (context.supplyNotices().ofItem(item.id)?.localizedDosesLeft
+            case final doses?)
+          doses,
+      ].join(' • ');
 
   Widget _repairTile(BuildContext context, MedicationSupplyItem item) {
     final history = context.read<SupplyItemProvider>().historyOf(item.id)!;
@@ -156,7 +166,8 @@ class IntakeSupplyPicker extends StatelessWidget {
                 final created = await Navigator.of(context).push(
                   MaterialPageRoute<SupplyItem?>(
                     fullscreenDialog: true,
-                    builder: (_) => NestedNavigator(initialPage: NewItemPage()),
+                    builder: (_) => NestedNavigator(
+                        initialPage: NewItemPage(schedule: schedule)),
                   ),
                 );
                 if (created is ConsumableSupplyItem) {

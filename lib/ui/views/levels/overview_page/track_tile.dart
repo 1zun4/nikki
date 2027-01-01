@@ -20,6 +20,7 @@ import 'package:mona/ui/views/levels/curve_note.dart';
 import 'package:mona/ui/views/levels/lab_values/lab_chart.dart';
 import 'package:mona/ui/views/levels/overview_page/time_plot.dart';
 import 'package:mona/ui/views/levels/overview_page/track.dart';
+import 'package:mona/ui/widgets/schedule_dot.dart';
 
 /// @agent claude-opus-5-6
 class TrackTile extends StatelessWidget {
@@ -162,18 +163,21 @@ class _Header extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      text: track.name,
-                      style: theme.textTheme.titleSmall,
-                      children: [
-                        if (track.unit.isNotEmpty)
-                          TextSpan(
-                            text: '  ${track.unit.replaceAll(' ', ' ')}',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant),
-                          ),
-                      ],
+                  child: DottedText(
+                    colors: track.colors,
+                    child: Text.rich(
+                      TextSpan(
+                        text: track.name,
+                        style: theme.textTheme.titleSmall,
+                        children: [
+                          if (track.unit.isNotEmpty)
+                            TextSpan(
+                              text: '  ${track.unit.replaceAll(' ', ' ')}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

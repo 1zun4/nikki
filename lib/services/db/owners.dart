@@ -51,7 +51,7 @@ Future<void> setOwner(
   int rowId, {
   required int person,
 }) async {
-  if (_shared.contains(table)) return;
+  if (!hasOwner(table)) return;
   final batch = db.batch();
   batchSetOwner(batch, table, rowId, person: person);
   await batch.commit(noResult: true);
@@ -65,7 +65,7 @@ void batchSetOwner(
   int rowId, {
   required int person,
 }) {
-  if (_shared.contains(table)) return;
+  if (!hasOwner(table)) return;
   batch.delete(
     'nikki_owners',
     where: 'tableName = ? AND rowId = ?',

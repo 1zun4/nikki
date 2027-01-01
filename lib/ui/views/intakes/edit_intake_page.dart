@@ -447,7 +447,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
     });
   }
 
-  void _onInjectionTypeChanged(InjectionType type) {
+  void _onInjectionTypeChanged(InjectionType? type) {
     setState(() {
       _injectionType = type;
     });
@@ -617,7 +617,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
               ),
             if (_isInjection)
               InjectionTypePicker(
-                value: _injectionType ?? InjectionType.intramuscular,
+                value: _injectionType,
                 onChanged: _onInjectionTypeChanged,
               ),
             if (_isInjection ||
@@ -632,6 +632,12 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 medicationOptions: supplyItemOptions,
                 consumableOptions: supplyItemProvider.consumableItems,
                 molecule: widget.intake.molecule,
+                schedule: switch (widget.intake.scheduleId) {
+                  final id? => context
+                      .read<MedicationScheduleProvider>()
+                      .getScheduleById(id),
+                  null => null,
+                },
                 inOtherUnit: supplyItemProvider.getItemsInOtherUnit(
                   widget.intake.molecule,
                   widget.intake.administrationRoute,

@@ -321,6 +321,15 @@ extension DueDoses on SchedulingStrategy {
         _ => const [],
       };
 
+  List<TimeOfDay> get reminderTimes => switch (this) {
+        WeeklySchedule(:final notificationTimes) ||
+        IntervalDaysSchedule(:final notificationTimes) ||
+        MonthlySchedule(:final notificationTimes) ||
+        DynamicIntervalSchedule(:final notificationTimes) =>
+          notificationTimes,
+        _ => slotTimes,
+      };
+
   List<DueDose> dosesOn(
     Date date, {
     required Date startDate,

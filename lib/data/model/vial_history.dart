@@ -164,6 +164,7 @@ class VialHistory {
               change: (it.change.toRational() * strength / before).stored,
               reason: it.reason,
               dateTime: it.dateTime,
+              note: it.note,
             ),
       ];
 
@@ -252,6 +253,24 @@ class VialHistory {
         ? vial
         : vial.withStartStrength(startStrength);
   }
+
+  Vial get another => Vial(
+        id: 0,
+        stage:
+            _mixedVolume > Rational.zero ? VialStage.powder : VialStage.inUse,
+        name: item.name,
+        molecule: item.molecule,
+        administrationRoute: item.administrationRoute,
+        ester: item.ester,
+        amount: item.totalDose,
+        parts: vial?.parts ?? const [],
+        startStrength: startStrength,
+        brand: vial?.brand,
+        pharmacy: vial?.pharmacy,
+        syringe: vial?.syringe,
+        pen: pen,
+        sprayVolume: vial?.sprayVolume,
+      );
 
   Rational get _mixedVolume => liquids
       .where(isAtMixing)

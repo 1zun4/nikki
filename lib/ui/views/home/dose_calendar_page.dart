@@ -19,6 +19,7 @@ import 'package:mona/ui/widgets/adherence_card.dart';
 import 'package:mona/ui/widgets/dose_tile.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/month_grid.dart';
+import 'package:mona/ui/widgets/schedule_dot.dart';
 import 'package:provider/provider.dart';
 
 /// @agent claude-opus-5-6
@@ -113,9 +114,12 @@ class _DoseCalendarPageState extends State<DoseCalendarPage> {
                         for (final schedule in schedules)
                           DropdownMenuItem(
                             value: schedule.id,
-                            child: Text(
-                              schedule.name,
-                              overflow: TextOverflow.ellipsis,
+                            child: DottedText(
+                              colors: context.colorsOf(schedule.id),
+                              child: Text(
+                                schedule.name,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                       ],

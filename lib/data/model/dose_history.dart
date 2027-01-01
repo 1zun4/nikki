@@ -162,6 +162,17 @@ class DoseHistory {
     return null;
   }
 
+  Adherence lastDays(int count) {
+    final today = Date.today();
+    final from = today.subtract(Duration(days: count - 1));
+    return Adherence.of(
+      firstDate.isAfter(today)
+          ? const []
+          : between(from.isBefore(firstDate) ? firstDate : from, today)
+              .where((it) => !it.date.isBefore(from)),
+    );
+  }
+
   List<DoseRecord> between(Date from, Date to) {
     final first = lastDateUntil(from) ?? from;
     final next = nextDateFrom(to.add(_day));

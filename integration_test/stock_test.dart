@@ -112,6 +112,7 @@ void main() {
     await $.tapKey('adjustVial');
     await $.type('adjustVialVolume', '0.4');
     await $.tapKey('adjustVialSave');
+    await $('2 doses left').scrollTo();
     await $('Running low').scrollTo();
 
     await $.tapKey('chooseFile');

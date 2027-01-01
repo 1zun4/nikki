@@ -46,7 +46,10 @@ extension DoseAnswers on BuildContext {
         ),
       );
 
-  Future<void> takeDose(IntakeSlot slot, {DateTime? takenAt}) async {
+  Future<void> takeDose(IntakeSlot slot, {DateTime? takenAt}) =>
+      takeDoses([slot], takenAt: takenAt);
+
+  Future<void> takeDoses(List<IntakeSlot> slots, {DateTime? takenAt}) async {
     final manager = MedicationIntakeManager(
       read<MedicationIntakeProvider>(),
       read<SupplyItemProvider>(),
@@ -54,59 +57,72 @@ extension DoseAnswers on BuildContext {
       regimens,
     );
     final messenger = ScaffoldMessenger.of(this);
-    final result = await manager.quickTake(
-      schedule: slot.schedule,
-      dose: slot.dose,
-      scheduledDate: slot.date,
-      scheduledTime: slot.time,
-      takenDateTime: (takenAt ?? clock.now()).toUtc(),
-    );
-    switch (result) {
-      case QuickTakeNeedsForm():
-        if (!mounted) return;
-        await openDose(
-          slot.schedule,
-          date: slot.date,
-          time: slot.time,
-          takenAt: takenAt,
-        );
-      case QuickTakeAmbiguous(:final existingIntake):
-        if (!mounted) return;
-        final existingTime = TimeOfDay.fromDateTime(
-          existingIntake.takenLocalDateTime ?? clock.now(),
-        ).format(this);
-        await openDose(
-          slot.schedule,
-          date: slot.date,
-          time: slot.time,
-          takenAt: takenAt,
-          existingIntakeNotice: t.existingIntakeNotice(time: existingTime),
-        );
-      case QuickTakeAlreadyLogged():
-        return;
-      case QuickTakeLogged(:final intake):
-        if (!messenger.mounted) return;
-        HapticFeedback.lightImpact();
-        final time =
-            TimeOfDay.fromDateTime(intake.takenLocalDateTime ?? clock.now())
-                .format(messenger.context);
-        var undone = false;
-        messenger.hideCurrentSnackBar();
-        messenger.showSnackBar(
-          SnackBar(
-            duration: const Duration(seconds: 8),
-            persist: false,
-            content: Text(t.takenAt(name: slot.schedule.name, time: time)),
-            action: SnackBarAction(
-              label: t.undo,
-              onPressed: () {
-                if (undone) return;
-                undone = true;
-                manager.undoQuickTake(intake);
-              },
-            ),
+    final now = takenAt ?? clock.now();
+    final logged = <(IntakeSlot, MedicationIntake)>[];
+    final unanswered = <(IntakeSlot, MedicationIntake?)>[];
+    for (final slot in slots) {
+      final result = await manager.quickTake(
+        schedule: slot.schedule,
+        dose: slot.dose,
+        scheduledDate: slot.date,
+        scheduledTime: slot.time,
+        takenDateTime: now.toUtc(),
+      );
+      switch (result) {
+        case QuickTakeNeedsForm():
+          unanswered.add((slot, null));
+        case QuickTakeAmbiguous(:final existingIntake):
+          unanswered.add((slot, existingIntake));
+        case QuickTakeAlreadyLogged():
+          break;
+        case QuickTakeLogged(:final intake):
+          logged.add((slot, intake));
+      }
+    }
+    if (logged.isNotEmpty && messenger.mounted) {
+      HapticFeedback.lightImpact();
+      final time = TimeOfDay.fromDateTime(
+        logged.first.$2.takenLocalDateTime ?? clock.now(),
+      ).format(messenger.context);
+      var undone = false;
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 8),
+          persist: false,
+          content: Text(t.takenAt(
+            name:
+                [for (final (slot, _) in logged) slot.schedule.name].join(', '),
+            time: time,
+          )),
+          action: SnackBarAction(
+            label: t.undo,
+            onPressed: () async {
+              if (undone) return;
+              undone = true;
+              for (final (_, intake) in logged.reversed) {
+                await manager.undoQuickTake(intake);
+              }
+            },
           ),
-        );
+        ),
+      );
+    }
+    for (final (slot, existing) in unanswered) {
+      if (!mounted) return;
+      await openDose(
+        slot.schedule,
+        date: slot.date,
+        time: slot.time,
+        takenAt: takenAt,
+        existingIntakeNotice: existing == null
+            ? null
+            : t.existingIntakeNotice(
+                time: TimeOfDay.fromDateTime(
+                  existing.takenLocalDateTime ?? clock.now(),
+                ).format(this),
+              ),
+      );
     }
   }
 

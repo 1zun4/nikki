@@ -181,6 +181,19 @@ extension DrawL10n on Draw {
         _ => volume.problem?.localizedText ?? '–',
       };
 
+  String? localizedMissing(Molecule molecule, {DoseUnit? unit}) =>
+      switch (missing) {
+        (:final amount, :final volume) => t.missingInSupply(
+            amount: [
+              volume.localizedIn(measure),
+              if (measure == Measure.milliliters ||
+                  molecule.massUnit != DoseUnit.pieces.symbol)
+                '(${molecule.localizedMass(amount, unit: unit)})',
+            ].join(' '),
+          ),
+        null => null,
+      };
+
   String get localizedHint => volume.value == null
       ? localized()
       : measure == Measure.milliliters

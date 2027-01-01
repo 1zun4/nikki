@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/personal_diary.dart';
 import 'package:mona/ui/views/household/person_bar.dart';
@@ -10,6 +11,16 @@ const _withoutBackGesture = PageTransitionsTheme(
     TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
   },
 );
+
+/// @agent claude-opus-5-6
+extension PagesOfPeople on BuildContext {
+  Future<void> openFor(int? person, WidgetBuilder page) async {
+    final navigator = person == null || person == personShown
+        ? Navigator.of(this)
+        : await findAncestorStateOfType<PeopleStackState>()?.open(person);
+    await navigator?.push(MaterialPageRoute<void>(builder: page));
+  }
+}
 
 /// @agent claude-opus-5-6
 class PeopleStack extends StatefulWidget {

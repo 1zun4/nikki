@@ -119,10 +119,13 @@ List<CompoundCurve> compoundCurves({
   for (final schedule in schedules) {
     if (schedule.dosingBasis != DosingBasis.mass) continue;
     final blend = _blendFor(schedule, supplies, sorted, blends);
-    final isIntravenous =
-        isGivenIntravenously(bySchedule[schedule.id] ?? const []);
+    final regimen = regimenOf(schedule);
+    final isIntravenous = isGivenIntravenously(
+      bySchedule[schedule.id] ?? const [],
+      planned: regimen.state.injectionType,
+    );
     final records = DoseHistory(
-      regimenOf(schedule),
+      regimen,
       bySchedule[schedule.id] ?? const [],
     ).between(today, today.add(const Duration(days: plannedDays)));
     for (final record in records) {

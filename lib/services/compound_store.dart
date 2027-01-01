@@ -16,6 +16,13 @@ Compound? activeCompoundFor(Molecule molecule) =>
     _activeCompounds[molecule.normalizedName] ??
     CompoundCatalogue.byName(molecule.normalizedName);
 
+/// @agent claude-opus-5-6
+extension CompoundMolecule on Molecule {
+  Molecule get inKnownUnit => massUnit == DoseUnit.pieces.symbol
+      ? activeCompoundFor(this)?.toMolecule() ?? this
+      : this;
+}
+
 /// @agent gemini-4-neon
 Compound? activeCompoundByKey(String key) {
   final normalized = key.trim().toLowerCase();

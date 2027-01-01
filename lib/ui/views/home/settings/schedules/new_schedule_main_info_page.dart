@@ -11,8 +11,10 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
@@ -31,6 +33,8 @@ import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/injection_type_picker.dart';
+import 'package:mona/ui/widgets/schedule_color_picker.dart';
 import 'package:mona/ui/widgets/site_rotation_card.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
@@ -61,6 +65,8 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
   Date? _endDate;
   bool _reminderOnly = false;
   int? _siteGroup;
+  InjectionType? _injectionType;
+  ScheduleColor? _color;
   final _drawController = TextEditingController();
   final _noteController = TextEditingController();
   late PreferencesService _preferencesService;
@@ -244,6 +250,10 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           reminderOnly: _reminderOnly,
           siteGroup: _administrationRoute!.usesPlacements ? _siteGroup : null,
           note: note.isEmpty ? null : note,
+          color: _color,
+          injectionType: _administrationRoute == AdministrationRoute.injection
+              ? _injectionType
+              : null,
           draw: _usesDraw && draw.isNotEmpty ? draw : null,
           dosingBasis: _dosingBasis,
           displayUnit:
@@ -304,6 +314,11 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           onChanged: _onAdministrationRouteChanged,
           label: t.adminRoute,
         ),
+        if (_administrationRoute == AdministrationRoute.injection)
+          InjectionTypePicker(
+            value: _injectionType,
+            onChanged: (type) => setState(() => _injectionType = type),
+          ),
         if (_useEsterField)
           FormDropdownField<Ester>(
             value: _ester,
@@ -380,6 +395,10 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
           endDate: _endDate,
           startDate: _startDate,
           onChanged: (date) => setState(() => _endDate = date),
+        ),
+        ScheduleColorPicker(
+          value: _color,
+          onChanged: (color) => setState(() => _color = color),
         ),
         FormTextField(
           controller: _noteController,

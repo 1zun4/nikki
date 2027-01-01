@@ -293,6 +293,26 @@ void main() {
     });
   });
 
+  test('how much is missing, with the waste', () {
+    final vial = VialContents.ofStrength(_d('4'), _f('20'));
+    final empty = VialContents.ofStrength(_d('-1'), _f('20'));
+
+    expect(vial.draw(_d('4')).missing, isNull);
+    expect(vial.draw(_d('5')).missing, (amount: _d('1'), volume: _f('0.05')));
+    expect(vial.draw(_d('4'), lost: _d('0.1')).missing,
+        (amount: _d('2'), volume: _f('0.1')));
+    expect(empty.draw(_d('2')).missing, (amount: _d('2'), volume: _f('0.1')));
+    expect(
+      SplitDraw(
+        _d('6'),
+        first: VialContents.ofStrength(_d('1'), _f('5')),
+        second: vial,
+        lost: _d('0.1'),
+      ).draw.missing,
+      (amount: _d('3'), volume: _f('0.15')),
+    );
+  });
+
   test('where a draw from two vials does not fit', () {
     Set<VialProblem> doesNotFit(String dose,
             {String lost = '0', SyringeSize? syringe}) =>
@@ -353,6 +373,27 @@ void main() {
       expect(now('import'), _f('4'));
       expect(now('edited'), _f('4'));
       expect(now(AdjustmentReason.spilled.name), _f('25/6'));
+    });
+
+    test('a correction keeps its note when the unit changes', () {
+      final kept = VialHistory(item, vial: vial, adjustments: [
+        SupplyAdjustment(
+          id: 1,
+          supplyItemId: 1,
+          change: _d('-2'),
+          reason: AdjustmentReason.spilled.name,
+          note: 'Dropped',
+          dateTime: _day(9),
+        ),
+      ])
+          .withStart(
+            totalDose: _d('20'),
+            strength: _f('10'),
+            molecule: item.molecule.copyWith(massUnit: 'pieces'),
+          )
+          .adjustments
+          .single;
+      expect((kept.note, kept.change), ('Dropped', _d('-4')));
     });
 
     test('a mixed powder starts after its liquid', () {

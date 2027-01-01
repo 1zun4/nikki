@@ -12,6 +12,7 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -75,6 +76,7 @@ class _Plan {
   final Date from;
   final Date? until;
   final MedicationSchedule schedule;
+  final InjectionType? injectionType;
   final List<RuleFrom> rules;
   final List<
       ({
@@ -93,6 +95,7 @@ class _Plan {
     required this.from,
     required this.until,
     required this.schedule,
+    required this.injectionType,
     required this.rules,
     required this.changes,
   });
@@ -250,7 +253,7 @@ class DiaryRows {
       _addVial(vial, given);
     }
     for (final plan in read.plans) {
-      _addPlan(plan);
+      _addPlan(plan, given);
     }
     _addSkipped(read.planned);
     final plansWithHistory = {for (final it in read.planned) it.plan};
@@ -1092,6 +1095,7 @@ class DiaryRows {
       molecule: unit == null ? _usualMolecule(compound, molecule) : molecule,
       ester: ester,
       route: route?.$1 ?? AdministrationRoute.other,
+      injectionType: route?.$2,
       from: starts.firstOrNull ?? _exportedOn,
       until: status == RegimenStatus.ended ? updated?.day : null,
       status: entry.has('paused') && status != RegimenStatus.ended
@@ -1253,6 +1257,7 @@ class DiaryRows {
       until: draft.until,
       rules: rules,
       changes: changes,
+      injectionType: draft.injectionType,
       schedule: MedicationSchedule(
         id: 0,
         name: draft.name,
@@ -1267,7 +1272,16 @@ class DiaryRows {
     );
   }
 
-  void _addPlan(_Plan plan) {
+  void _addPlan(_Plan plan, List<_Dose> given) {
+    final injectionType = plan.injectionType ??
+        maxBy(
+          given.where((it) =>
+              identical(it.plan, plan) &&
+              it.intake.administrationRoute ==
+                  plan.schedule.administrationRoute &&
+              it.intake.injectionType != null),
+          (it) => it.moment.utc,
+        )?.intake.injectionType;
     _add('medication_schedules', plan.key, plan.schedule.toMap()..remove('id'),
         person: plan.person);
     final current = plan.rules.last.rule;
@@ -1280,10 +1294,14 @@ class DiaryRows {
         reminderOnly: current.reminderOnly,
         draw: current.draw,
         note: plan.entry.text('notes'),
+        injectionType: injectionType,
+        color: plan.entry.color('color'),
       ).toMap()
         ..remove('id')
         ..remove('mealTiming')
-        ..remove('siteGroup'),
+        ..remove('siteGroup')
+        ..removeWhere((column, value) =>
+            (column == 'injectionType' || column == 'color') && value == null),
       describes: plan.link,
     );
 
@@ -1438,7 +1456,7 @@ class DiaryRows {
           administrationRoute: route?.$1 ??
               plan?.schedule.administrationRoute ??
               AdministrationRoute.other,
-          injectionType: route?.$2,
+          injectionType: route == null ? plan?.injectionType : route.$2,
           notes: entry.text('notes'),
           placements: [if (site != null) placementFrom(site)],
           dosingBasis: DosingBasis.mass,
@@ -1854,6 +1872,7 @@ class _Draft {
   final Molecule molecule;
   final Ester? ester;
   final AdministrationRoute route;
+  final InjectionType? injectionType;
   final Date from;
   final Date? until;
   final RegimenStatus status;
@@ -1875,6 +1894,7 @@ class _Draft {
     required this.molecule,
     required this.ester,
     required this.route,
+    required this.injectionType,
     required this.from,
     required this.until,
     required this.status,

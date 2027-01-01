@@ -92,12 +92,14 @@ class VialStore {
       where: 'id = ? AND supplyItemId IS NULL', whereArgs: [id]);
 
   Future<void> addBottles(MixingLiquid bottle,
-          {int count = 1, SupplyBatch? batch}) =>
+          {int count = 1, SupplyBatch? batch, int? keptFor}) =>
       _db.transaction((txn) async {
-        if (batch != null) await txn.insert('nikki_batches', batch.toMap());
+        await _addBatch(txn, batch, keptFor: keptFor);
         for (var i = 0; i < count; i++) {
+          final id = randomId();
           await txn.insert('nikki_mixing_liquids',
-              {...bottle.toMap(), 'id': randomId(), 'batchId': batch?.id});
+              {...bottle.toMap(), 'id': id, 'batchId': batch?.id});
+          await keepFor(txn, 'nikki_mixing_liquids', id, person: keptFor);
         }
       });
 
@@ -139,11 +141,16 @@ class VialStore {
         },
       );
 
-  Future<VialProblem?> addVials(Vial vial,
-          {int count = 1, SupplyBatch? batch}) =>
+  Future<VialProblem?> addVials(
+    Vial vial, {
+    int count = 1,
+    SupplyBatch? batch,
+    int? keptFor,
+    Decimal? left,
+  }) =>
       _unlessRefused(
         (txn) async {
-          if (batch != null) await txn.insert('nikki_batches', batch.toMap());
+          await _addBatch(txn, batch, keptFor: keptFor);
           final strength = vial.startStrength;
           for (var i = 0; i < count; i++) {
             final id = randomId();
@@ -154,12 +161,18 @@ class VialStore {
               }
               _checkAmount(powder);
               await txn.insert('nikki_vials', powder.toMap());
+              await keepFor(txn, 'nikki_vials', id, person: keptFor);
             } else {
               if (strength == null || strength <= Rational.zero) {
                 throw const _Refused(VialProblem.noStrength);
               }
               await _fill(txn, powder, strength,
                   stage: vial.stage, mixedOn: vial.mixedOn);
+              await keepFor(txn, 'supply_items', id, person: keptFor);
+              if (left != null) {
+                await _correctLeft(txn, (await _history(txn, id))!, left);
+                await settleStock(txn, {id});
+              }
             }
           }
         },
@@ -235,24 +248,39 @@ class VialStore {
     required Decimal left,
     required AdjustmentReason reason,
     DateTime? time,
+    String? note,
   }) =>
-      _changeStock(supplyItemId, (txn, before) async {
-        if (left < Decimal.zero) throw const _Refused(VialProblem.notPositive);
-        if (left > before.item.totalDose) {
-          throw const _Refused(VialProblem.moreThanItHeld);
-        }
-        if (left == before.left) return;
-        await txn.insert(
-          'nikki_supply_adjustments',
-          SupplyAdjustment(
-            id: randomId(),
-            supplyItemId: supplyItemId,
-            change: left - before.left,
-            reason: reason.name,
-            dateTime: time ?? clock.now(),
-          ).toMap(),
-        );
-      });
+      _changeStock(
+        supplyItemId,
+        (txn, before) => _correctLeft(txn, before, left,
+            reason: reason, time: time, note: note),
+      );
+
+  Future<void> _correctLeft(
+    Transaction txn,
+    VialHistory before,
+    Decimal left, {
+    AdjustmentReason reason = AdjustmentReason.counted,
+    DateTime? time,
+    String? note,
+  }) async {
+    if (left < Decimal.zero) throw const _Refused(VialProblem.notPositive);
+    if (left > before.item.totalDose) {
+      throw const _Refused(VialProblem.moreThanItHeld);
+    }
+    if (left == before.left) return;
+    await txn.insert(
+      'nikki_supply_adjustments',
+      SupplyAdjustment(
+        id: randomId(),
+        supplyItemId: before.item.id,
+        change: left - before.left,
+        reason: reason.name,
+        dateTime: time ?? clock.now(),
+        note: note,
+      ).toMap(),
+    );
+  }
 
   Future<VialProblem?> deleteAdjustment(SupplyAdjustment adjustment) =>
       _changeStock(
@@ -501,6 +529,16 @@ class VialStore {
       'startStrength': isMixed ? null : '$strength',
       'mixedOn': mixedOn?.toUtc().toIso8601String(),
     });
+  }
+
+  Future<void> _addBatch(
+    Transaction txn,
+    SupplyBatch? batch, {
+    int? keptFor,
+  }) async {
+    if (batch == null) return;
+    await txn.insert('nikki_batches', batch.toMap());
+    await keepFor(txn, 'nikki_batches', batch.id, person: keptFor);
   }
 
   Future<void> _save(

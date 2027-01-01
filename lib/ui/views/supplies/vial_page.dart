@@ -6,7 +6,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
-import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/stocked.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/vial.dart';
@@ -32,7 +31,9 @@ import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/stage_tiles.dart';
 import 'package:mona/ui/views/supplies/stock_notice_lines.dart';
+import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
+import 'package:mona/ui/views/supplies/used_by_card.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/views/supplies/vial_drawing.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
@@ -139,7 +140,8 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _contents(context, history, stage),
-              _notice(context, part),
+              StockNoticeCard(part),
+              UsedByCard(part),
               _questions(context, history),
               _actions(history, part),
               if (vial != null && vial.parts.isNotEmpty)
@@ -261,26 +263,6 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
     );
   }
 
-  Widget _notice(BuildContext context, Stocked part) {
-    final limits = context.readOrNull<PreferencesService>()?.stockLimits ??
-        const StockLimits();
-    final notice =
-        context.watchSupplyNotices().firstWhereOrNull((it) => it.part == part);
-    if (notice == null) return const SizedBox.shrink();
-    return TitledCard(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: StockNoticeLines(
-            notice,
-            limits: limits,
-            showsLaterRunOut: true,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _questions(BuildContext context, VialHistory history) {
     final molecule = history.item.molecule;
     final steps = history.dosesWithOtherStrength;
@@ -388,6 +370,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
             subtitle: t.adjustVialHint,
             onTap: () => _open(AdjustVialPage(item: history.item)),
           ),
+        AnotherTile(part),
         ...stageTiles(
           part,
           (change) => save((store) async {
@@ -549,7 +532,12 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
           leading: const Icon(Symbols.straighten_rounded),
           title: Text('${t.historyAdjustment}: '
               '$sign${molecule.localizedMass(adjustment.change)}'),
-          subtitle: Text('$date\n${adjustment.localizedReason}\n$rest'),
+          subtitle: Text([
+            date,
+            adjustment.localizedReason,
+            if (adjustment.note case final note?) note,
+            rest,
+          ].join('\n')),
           trailing: IconButton(
             tooltip: t.deleteAdjustment,
             icon: const Icon(Symbols.delete_rounded),

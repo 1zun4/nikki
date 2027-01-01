@@ -13,9 +13,11 @@ import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/diary.dart';
@@ -49,6 +51,8 @@ class NewScheduleSchedulingPage extends StatefulWidget {
   final String? draw;
   final int? siteGroup;
   final String? note;
+  final InjectionType? injectionType;
+  final ScheduleColor? color;
 
   const NewScheduleSchedulingPage({
     super.key,
@@ -65,6 +69,8 @@ class NewScheduleSchedulingPage extends StatefulWidget {
     this.draw,
     this.siteGroup,
     this.note,
+    this.injectionType,
+    this.color,
   });
 
   @override
@@ -99,6 +105,8 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
           draw: widget.draw,
           siteGroup: widget.siteGroup,
           note: widget.note,
+          injectionType: widget.injectionType,
+          color: widget.color,
         ),
       );
 
@@ -212,6 +220,7 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
         ScheduleFactsCard(
           molecule: widget.molecule,
           route: widget.administrationRoute,
+          injectionType: widget.injectionType,
         ),
       ],
     );

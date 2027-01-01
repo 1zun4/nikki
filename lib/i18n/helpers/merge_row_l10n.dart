@@ -13,21 +13,25 @@ import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dose_history.dart';
 import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/schedule_change.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/stock_limits.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/symptom_check.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
+import 'package:mona/i18n/helpers/injection_type_l10n.dart';
 import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
+import 'package:mona/i18n/helpers/schedule_color_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/helpers/symptom_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
@@ -516,6 +520,8 @@ String? _nikkiPlain(
         RegimenStatus.ended => t.scheduleEnded,
         _ => null,
       },
+    'injectionType' => InjectionType.values.asNameMap()[value]?.localizedName,
+    'color' => ScheduleColor.values.asNameMap()[value]?.localizedName,
     'volume' => '$value'.toFraction.localizedVolume,
     'scheduling' =>
       SchedulingStrategyMapper.fromMap(jsonDecode('$value')).localizedFrequency,
@@ -750,6 +756,8 @@ const _doses = {'dose', 'takenDose', 'totalDose', 'usedDose'};
 final _nikkiLabels = <String, String Function()>{
   'name': () => t.name,
   'mealTiming': () => t.mealTiming,
+  'injectionType': () => t.injectionType,
+  'color': () => t.color,
   'endDate': () => t.endDate,
   'reminderOnly': () => t.reminderOnly,
   'draw': () => t.draw,

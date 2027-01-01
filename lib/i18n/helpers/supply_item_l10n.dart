@@ -67,6 +67,7 @@ extension SupplyItemL10n on SupplyItem {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 extension MedicationSupplyItemL10n on MedicationSupplyItem {
   String localizedUnit(num count) =>
       countUnitLabel(administrationRoute, deliveryForm, count);
@@ -75,6 +76,16 @@ extension MedicationSupplyItemL10n on MedicationSupplyItem {
     final amount = getAmount(dose);
     return ' ${molecule.localizedAmount(dose, dosingBasis)} = $amount '
         '${localizedUnit(amount.toDouble())}';
+  }
+
+  String? localizedMissingFor(Decimal dose) {
+    final missing = dose - remainingDose;
+    if (missing <= Decimal.zero) return null;
+    final amount = getAmount(missing);
+    return '${t.problemVialTooEmpty}: ${t.missingInSupply(
+      amount: '$amount ${localizedUnit(amount.toDouble())} '
+          '(${molecule.localizedAmount(missing, dosingBasis)})',
+    )}';
   }
 
   String get localizedSummary {

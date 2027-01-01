@@ -240,6 +240,14 @@ void main() {
     expect(first.halfLife, isNotNull);
     expect(first.planned, isEmpty);
     expect(only([skin]).planned, isNotEmpty);
+
+    final intoVein = Regimen(
+      daily,
+      state: const ScheduleState(
+          scheduleId: 1, injectionType: InjectionType.intravenous),
+    );
+    expect(curvesOf([skin], regimens: [intoVein]).single.planned, isEmpty);
+    expect(curvesOf([vein], regimens: [intoVein]).single.planned, isNotEmpty);
   });
 
   test('the dose that was taken counts, not the one of the schedule', () {

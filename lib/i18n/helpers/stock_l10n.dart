@@ -34,6 +34,12 @@ extension StockNoticeL10n on StockNotice {
         null => null,
       };
 
+  String? get localizedDosesLeft => switch (dosesLeft) {
+        0 => t.lessThanOneDoseLeft,
+        final count? => t.dosesLeft(count: count),
+        null => null,
+      };
+
   List<String> localizedReasons(StockLimits limits, String locale) => [
         if (isLow) t.lowStock,
         if (isSoon(runsOutOn, limits)) localizedRunOut(locale)!,

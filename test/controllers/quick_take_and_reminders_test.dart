@@ -751,6 +751,44 @@ void main() {
       );
     });
 
+    test('one button answers every dose of its reminder', () async {
+      for (final (action, kind) in [
+        (justTakenActionId, ReminderNoteKind.taken),
+        (skipActionId, ReminderNoteKind.skipped),
+      ]) {
+        final store = _MemoryNoteStore();
+        final date = Date(year: 2026, month: 6, day: 1);
+        await recordReminderAction(
+          NotificationResponse(
+            notificationResponseType:
+                NotificationResponseType.selectedNotificationAction,
+            actionId: action,
+            payload: NotificationService().encodePayload(
+              scheduleId: 1,
+              scheduledTime: DateTime(2026, 6, 1, 8),
+              scheduledDate: date,
+              together: [
+                (
+                  scheduleId: 2,
+                  date: date,
+                  time: const TimeOfDay(hour: 8, minute: 0),
+                ),
+                (scheduleId: 3, date: date, time: null),
+              ],
+            ),
+          ),
+          store: store,
+        );
+        final notes = [
+          for (final raw in store.entries.values) ReminderNote.fromJson(raw)!,
+        ];
+        expect(notes.map((it) => it.scheduleId), [1, 2, 3]);
+        expect(notes.map((it) => it.kind).toSet(), {kind});
+        expect(notes.map((it) => it.scheduledDate).toSet(), {date});
+        expect(notes.map((it) => it.slotTime?.hour), [null, 8, null]);
+      }
+    });
+
     test('drains another person reminder note under that person owner id',
         () async {
       await db.insert('nikki_people', {'id': 7, 'name': 'Sam'});

@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/date.dart';
@@ -8,12 +9,14 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/vial_store.dart';
+import 'package:mona/ui/views/household/kept_for_field.dart';
 import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/bought_together.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
 import 'package:mona/ui/views/supplies/stage_tiles.dart';
+import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_date_field.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -31,8 +34,17 @@ class BottlePage extends StatefulWidget {
   final MixingLiquid? bottle;
   final Rational? left;
   final String brand;
+  final Decimal? volume;
+  final int? keptFor;
 
-  const BottlePage({super.key, this.bottle, this.left, this.brand = ''});
+  const BottlePage({
+    super.key,
+    this.bottle,
+    this.left,
+    this.brand = '',
+    this.volume,
+    this.keptFor,
+  });
 
   @override
   State<BottlePage> createState() => _BottlePageState();
@@ -40,8 +52,8 @@ class BottlePage extends StatefulWidget {
 
 /// @agent claude-opus-5-6
 class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
-  late final _volume =
-      TextEditingController(text: widget.bottle?.volume.localizedInput);
+  late final _volume = TextEditingController(
+      text: (widget.bottle?.volume ?? widget.volume)?.localizedInput);
   late final _brand =
       TextEditingController(text: widget.bottle?.brand ?? widget.brand);
   late final _lot = TextEditingController(text: widget.bottle?.lot);
@@ -50,6 +62,7 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
   late Date? _discardOn = widget.bottle?.discardOn;
   late Date? _expiresOn = widget.bottle?.expiresOn;
   final _together = BoughtTogether();
+  late int? _keptFor = widget.keptFor;
 
   @override
   void dispose() {
@@ -109,6 +122,7 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
           bottle,
           count: _together.number!,
           batch: _together.batchNamed(brand.isEmpty ? t.mixingLiquid : brand),
+          keptFor: _keptFor,
         );
       } else {
         await store.saveBottle(bottle);
@@ -237,11 +251,18 @@ class _BottlePageState extends State<BottlePage> with Saving<BottlePage> {
             onChanged: _refresh,
           ),
           _together.switches(_refresh),
+          KeptForField(
+            person: _keptFor,
+            onChanged: (person) => setState(() => _keptFor = person),
+          ),
         ],
         if (part?.batchId case final batchId?)
           TitledCard(children: [BatchTile(id: batchId)]),
         if (part != null) ...[
-          TitledCard(children: stageTiles(part, _changeStage)),
+          TitledCard(children: [
+            AnotherTile(part),
+            ...stageTiles(part, _changeStage),
+          ]),
           KeptForTile(part),
           FilesCard(holder: part.holder, id: part.id),
         ],

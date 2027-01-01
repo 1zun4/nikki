@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:collection/collection.dart';
+import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_file.dart';
 import 'package:mona/services/import/source.dart';
@@ -51,6 +53,15 @@ class MonaBackup implements Source {
     return [
       for (final table in const ['medication_schedules', 'supply_items'])
         for (final row in tables[table]!) _row(table, row),
+      for (final schedule in tables['medication_schedules']!)
+        if (_lastInjectionType(schedule, tables['medication_intakes']!)
+            case final type?)
+          IncomingRow(
+            table: 'nikki_schedule_states',
+            key: '${schedule['id']}',
+            describes: RowLink('medication_schedules', '${schedule['id']}'),
+            values: {'injectionType': type},
+          ),
       for (final row in tables['medication_intakes']!)
         _row('medication_intakes', {
           ...row,
@@ -71,6 +82,22 @@ class MonaBackup implements Source {
         }),
       for (final row in tables['blood_tests']!) _row('blood_tests', row),
     ];
+  }
+
+  Object? _lastInjectionType(
+    Map<String, Object?> schedule,
+    List<Map<String, Object?>> intakes,
+  ) {
+    final injection = AdministrationRoute.injection.name;
+    if (schedule['administrationRoute'] != injection) return null;
+    return maxBy(
+      intakes.where((it) =>
+          it['scheduleId'] == schedule['id'] &&
+          it['administrationRoute'] == injection &&
+          it['takenDateTime'] != null &&
+          it['injectionType'] != null),
+      (it) => it['takenDateTime'] as String,
+    )?['injectionType'];
   }
 
   IncomingRow _row(String table, Map<String, Object?> row) => IncomingRow(

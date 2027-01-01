@@ -5260,6 +5260,103 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Without them'
   String get restoreWithoutFiles => 'Without them';
 
+  /// en: 'Not chosen'
+  String get injectionTypeNotChosen => 'Not chosen';
+
+  /// en: 'Under the skin or into the muscle?'
+  String get injectionTypeQuestion => 'Under the skin or into the muscle?';
+
+  /// en: 'Into the muscle'
+  String get injectionIntoMuscle => 'Into the muscle';
+
+  /// en: 'Under the skin'
+  String get injectionUnderSkin => 'Under the skin';
+
+  /// en: 'Into a vein'
+  String get injectionIntoVein => 'Into a vein';
+
+  /// en: 'Less than one dose left'
+  String get lessThanOneDoseLeft => 'Less than one dose left';
+
+  /// en: '{amount} missing'
+  String missingInSupply({required Object amount}) => '${amount} missing';
+
+  /// en: 'For whom'
+  String get keptForQuestion => 'For whom';
+
+  /// en: 'What is left in it'
+  String get leftInStarted => 'What is left in it';
+
+  /// en: 'Only if it is already in use. Empty means full.'
+  String get leftInStartedHint =>
+      'Only if it is already in use. Empty means full.';
+
+  /// en: 'Add another like this'
+  String get anotherLikeThis => 'Add another like this';
+
+  /// en: 'Everything filled in but lot, dates, notes and files'
+  String get anotherLikeThisHint =>
+      'Everything filled in but lot, dates, notes and files';
+
+  /// en: 'Used for'
+  String get schedulesUsingIt => 'Used for';
+
+  /// en: 'Add a supply'
+  String get addSupply => 'Add a supply';
+
+  /// en: 'Began on {date}'
+  String startedOn({required Object date}) => 'Began on ${date}';
+
+  /// en: 'Color'
+  String get color => 'Color';
+
+  /// en: 'Red'
+  String get colorRed => 'Red';
+
+  /// en: 'Orange'
+  String get colorOrange => 'Orange';
+
+  /// en: 'Yellow'
+  String get colorYellow => 'Yellow';
+
+  /// en: 'Green'
+  String get colorGreen => 'Green';
+
+  /// en: 'Teal'
+  String get colorTeal => 'Teal';
+
+  /// en: 'Blue'
+  String get colorBlue => 'Blue';
+
+  /// en: 'Purple'
+  String get colorPurple => 'Purple';
+
+  /// en: 'Pink'
+  String get colorPink => 'Pink';
+
+  /// en: 'All taken'
+  String get allTaken => 'All taken';
+
+  /// en: 'Skip all'
+  String get skipAll => 'Skip all';
+
+  /// en: 'Enter all for {time} as taken'
+  String enterAllAsTaken({required Object time}) =>
+      'Enter all for ${time} as taken';
+
+  /// en: 'Every day'
+  String get everyDay => 'Every day';
+
+  /// en: '{percent} % taken in the last {count} days'
+  String takenInLastDays({required Object percent, required Object count}) =>
+      '${percent} % taken in the last ${count} days';
+
+  /// en: 'The doses you have entered stay.'
+  String get deleteScheduleHint => 'The doses you have entered stay.';
+
+  /// en: 'Counts from {date}'
+  String countsFromDate({required Object date}) => 'Counts from ${date}';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -5864,6 +5961,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         one: 'Backup restored. One photo or certificate was not found.',
         other:
             'Backup restored. ${count} photos and certificates were not found.',
+      );
+
+  /// en: '(one) {{count} dose left} (other) {{count} doses left}'
+  String dosesLeft({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose left',
+        other: '${count} doses left',
+      );
+
+  /// en: '(one) {{count} week} (other) {{count} weeks}'
+  String weekCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} week',
+        other: '${count} weeks',
       );
 }
 
@@ -7860,6 +7973,43 @@ extension on Translations {
             'Your progress photos are not in this backup. They stay on this phone.',
           'besidesQuestion' => 'Where are the photos?',
           'restoreWithoutFiles' => 'Without them',
+          'injectionTypeNotChosen' => 'Not chosen',
+          'injectionTypeQuestion' => 'Under the skin or into the muscle?',
+          'injectionIntoMuscle' => 'Into the muscle',
+          'injectionUnderSkin' => 'Under the skin',
+          'injectionIntoVein' => 'Into a vein',
+          'lessThanOneDoseLeft' => 'Less than one dose left',
+          'missingInSupply' => ({required Object amount}) =>
+              '${amount} missing',
+          'keptForQuestion' => 'For whom',
+          'leftInStarted' => 'What is left in it',
+          'leftInStartedHint' =>
+            'Only if it is already in use. Empty means full.',
+          'anotherLikeThis' => 'Add another like this',
+          'anotherLikeThisHint' =>
+            'Everything filled in but lot, dates, notes and files',
+          'schedulesUsingIt' => 'Used for',
+          'addSupply' => 'Add a supply',
+          'startedOn' => ({required Object date}) => 'Began on ${date}',
+          'color' => 'Color',
+          'colorRed' => 'Red',
+          'colorOrange' => 'Orange',
+          'colorYellow' => 'Yellow',
+          'colorGreen' => 'Green',
+          'colorTeal' => 'Teal',
+          'colorBlue' => 'Blue',
+          'colorPurple' => 'Purple',
+          'colorPink' => 'Pink',
+          'allTaken' => 'All taken',
+          'skipAll' => 'Skip all',
+          'enterAllAsTaken' => ({required Object time}) =>
+              'Enter all for ${time} as taken',
+          'everyDay' => 'Every day',
+          'takenInLastDays' => (
+                  {required Object percent, required Object count}) =>
+              '${percent} % taken in the last ${count} days',
+          'deleteScheduleHint' => 'The doses you have entered stay.',
+          'countsFromDate' => ({required Object date}) => 'Counts from ${date}',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -8318,6 +8468,18 @@ extension on Translations {
                 one: 'Backup restored. One photo or certificate was not found.',
                 other:
                     'Backup restored. ${count} photos and certificates were not found.',
+              ),
+          'dosesLeft' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose left',
+                other: '${count} doses left',
+              ),
+          'weekCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} week',
+                other: '${count} weeks',
               ),
           _ => null,
         };

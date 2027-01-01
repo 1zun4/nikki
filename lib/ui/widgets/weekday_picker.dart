@@ -6,9 +6,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
+import 'package:mona/i18n/translations.g.dart';
 
 typedef WeekdayToggleCallback = void Function(int day, bool selected);
 
+/// @agent claude-opus-5-6
 class WeekdayPicker extends StatelessWidget {
   static const List<int> _weekdays = [1, 2, 3, 4, 5, 6, 7];
 
@@ -23,9 +25,19 @@ class WeekdayPicker extends StatelessWidget {
     this.errorText,
   });
 
+  void _toggle(List<int> days, bool selected) {
+    for (final day in days) {
+      onDayToggled(day, selected);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final missing = [
+      for (final day in _weekdays)
+        if (!selectedDays.contains(day)) day,
+    ];
     final weekdayFormat = DateFormat.E(context.intlLanguageTag);
 
     return Center(
@@ -55,6 +67,24 @@ class WeekdayPicker extends StatelessWidget {
                 onSelected: (selected) => onDayToggled(day, selected),
               );
             }).toList(),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              TextButton(
+                key: const ValueKey('everyWeekday'),
+                onPressed:
+                    missing.isEmpty ? null : () => _toggle(missing, true),
+                child: Text(t.everyDay),
+              ),
+              TextButton(
+                key: const ValueKey('noWeekday'),
+                onPressed: selectedDays.isEmpty
+                    ? null
+                    : () => _toggle(selectedDays.toList(), false),
+                child: Text(t.clear),
+              ),
+            ],
           ),
         ],
       ),

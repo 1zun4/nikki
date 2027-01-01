@@ -77,7 +77,12 @@ extension Diary on BuildContext {
         for (final notice in household.supplyNotices())
           if (supplies.partOf(notice.part.holder, notice.part.id)
               case final part?)
-            StockNotice(part, isLow: notice.isLow, runsOutOn: notice.runsOutOn),
+            StockNotice(
+              part,
+              isLow: notice.isLow,
+              runsOutOn: notice.runsOutOn,
+              dosesLeft: notice.dosesLeft,
+            ),
       ];
     }
     return stockNotices(
@@ -111,6 +116,10 @@ extension Diary on BuildContext {
     if (person == supplies.repository.person) return null;
     return readOrNull<Household>()?.personOf(person)?.localizedName;
   }
+
+  int? get personShown => readOrNull<Household>()?.hasOthers ?? false
+      ? read<SupplyItemProvider>().repository.person
+      : null;
 
   NightSky watchNightSky() {
     watch<TodayProvider>();

@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -366,6 +367,80 @@ void main() {
     expect(payload, contains('"scheduledDate":"2026-06-05"'));
   });
 
+  test('reminders of one moment that need no form are one', () async {
+    final at8 = DateTime(2026, 6, 5, 8);
+    const daily = DailySchedule(intakeTimes: [TimeOfDay(hour: 8, minute: 0)]);
+    MedicationSchedule pill(
+      int id,
+      String name, {
+      AdministrationRoute route = AdministrationRoute.oral,
+      SchedulingStrategy scheduling = daily,
+    }) =>
+        aMedicationSchedule(
+          id: id,
+          name: name,
+          administrationRoute: route,
+          scheduling: scheduling,
+        );
+    when(planner.planNotifications(maxScheduled: anyNamed('maxScheduled')))
+        .thenReturn([
+      for (final schedule in [
+        pill(1, 'D3',
+            scheduling: const WeeklySchedule(
+                daysOfWeek: [5],
+                notificationTimes: [TimeOfDay(hour: 8, minute: 0)])),
+        pill(2, 'Shot', route: AdministrationRoute.injection),
+        pill(3, 'Shot two', route: AdministrationRoute.injection),
+        pill(4, 'A–Z'),
+      ])
+        PlannedNotification(schedule, dateTime: at8),
+      PlannedNotification(pill(5, 'Later'),
+          dateTime: at8.add(const Duration(minutes: 1))),
+    ]);
+
+    await schedulerFor(planner, preferences).regenerateAll('en');
+
+    final captured = verify(plugin.zonedSchedule(
+      id: anyNamed('id'),
+      title: captureAnyNamed('title'),
+      body: captureAnyNamed('body'),
+      scheduledDate: anyNamed('scheduledDate'),
+      notificationDetails: captureAnyNamed('notificationDetails'),
+      androidScheduleMode: anyNamed('androidScheduleMode'),
+      matchDateTimeComponents: anyNamed('matchDateTimeComponents'),
+      payload: captureAnyNamed('payload'),
+    )).captured;
+    final reminders = {
+      for (final [title, body, details, payload] in captured.slices(4))
+        '$title': (
+          body: '$body',
+          buttons: [
+            for (final action
+                in (details as NotificationDetails).android!.actions!)
+              action.title,
+          ],
+          payload: jsonDecode('$payload') as Map,
+        ),
+    };
+    expect(reminders.keys, [
+      'Time to take D3, A–Z',
+      'Time to take Shot',
+      'Time to take Shot two',
+      'Time to take Later',
+    ]);
+    final both = reminders.values.first;
+    expect(both.body, startsWith('Scheduled for 08:00'));
+    expect(both.buttons, ['All taken', 'Skip all']);
+    expect(both.payload['scheduleId'], 1);
+    expect(both.payload.containsKey('slotTime'), isFalse);
+    expect(both.payload['together'], [
+      {'scheduleId': 4, 'scheduledDate': '2026-06-05', 'slotTime': '8:0'},
+    ]);
+    expect(reminders['Time to take Later']!.buttons, ['Just taken', 'Skip']);
+    expect(reminders['Time to take Shot']!.payload.containsKey('together'),
+        isFalse);
+  });
+
   group('dated schedules', () {
     final cycle = aMedicationSchedule(
       id: 9,
@@ -414,7 +489,10 @@ void main() {
         );
 
     test('say the amount of the slot and carry its time', () async {
-      final all = await scheduled([dose(cycle, '0.25'), dose(titration, '5')]);
+      final all = [
+        ...await scheduled([dose(cycle, '0.25')]),
+        ...await scheduled([dose(titration, '5')]),
+      ];
 
       expect(all.map((it) => it[1]), [contains('0.25 mg'), contains('5 mg')]);
       expect(all.map((it) => it[2]), everyElement(contains('"slotTime"')));

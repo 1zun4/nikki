@@ -8,6 +8,7 @@ import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/levels/overview_page/diary_tracks.dart';
 import 'package:mona/ui/views/levels/overview_page/track.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
+import 'package:mona/ui/widgets/schedule_dot.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:provider/provider.dart';
 
@@ -218,7 +219,10 @@ class _RowTile extends StatelessWidget {
           type: MaterialType.transparency,
           child: ListTile(
             leading: leading,
-            title: FittingText(track.name),
+            title: DottedText(
+              colors: track.colors,
+              child: FittingText(track.name),
+            ),
             subtitle: track.unit.isEmpty ? null : Text(track.unit),
             trailing: IconButton(
               key: ValueKey('row_${track.key}'),

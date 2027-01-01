@@ -7,6 +7,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_contents.dart';
@@ -14,6 +15,7 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/views/household/kept_for_field.dart';
 import 'package:mona/ui/views/supplies/blend_parts.dart';
 import 'package:mona/ui/views/supplies/bought_together.dart';
 import 'package:mona/ui/views/supplies/saving.dart';
@@ -28,16 +30,27 @@ import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
+import 'package:mona/util/fractions.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:mona/util/validators.dart';
 import 'package:provider/provider.dart';
+import 'package:rational/rational.dart';
 
 /// @agent claude-opus-5-6
 class NewVialPage extends StatefulWidget {
   final String name;
+  final MedicationSchedule? schedule;
+  final Vial? like;
+  final int? keptFor;
 
-  const NewVialPage({super.key, this.name = ''});
+  const NewVialPage({
+    super.key,
+    this.name = '',
+    this.schedule,
+    this.like,
+    this.keptFor,
+  });
 
   @override
   State<NewVialPage> createState() => _NewVialPageState();
@@ -50,7 +63,8 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
   final _strength = TextEditingController();
   final _volume = TextEditingController();
   final _together = BoughtTogether();
-  final _details = VialDetails();
+  late final _details = VialDetails(widget.like);
+  late int? _keptFor = widget.keptFor;
   Molecule? _molecule;
   Ester? _ester;
   DoseUnit? _unit;
@@ -59,6 +73,29 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
   bool _isBlend = false;
   List<CompoundPart> _parts = [];
   DateTime? _mixedOn;
+
+  @override
+  void initState() {
+    super.initState();
+    final like = widget.like;
+    final molecule = like?.molecule ?? widget.schedule?.molecule;
+    if (molecule == null) return;
+    _onMoleculeChanged(molecule);
+    _ester = like == null ? widget.schedule?.ester : like.ester;
+    if (like == null) return;
+    _isPowder = like.stage == VialStage.powder;
+    _isBlend = like.parts.isNotEmpty;
+    _parts = like.parts;
+    final amount = like.amount;
+    if (amount == null) return;
+    _amount.text = _inputOf(amount);
+    if (like.startStrength case final strength? when strength > Rational.zero) {
+      _volume.text = (amount.toRational() / strength)
+          .stored
+          .round(scale: 6)
+          .localizedInput;
+    }
+  }
 
   @override
   void dispose() {
@@ -206,6 +243,7 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
         vial,
         count: _together.number!,
         batch: _together.batchNamed(_name.text.trim()),
+        keptFor: _keptFor,
       );
     }, closes: false)
         .then((isSaved) {
@@ -350,6 +388,10 @@ class _NewVialPageState extends State<NewVialPage> with Saving<NewVialPage> {
                     setState(() => _mixedOn = value ? clock.now() : null),
               ),
           ],
+        ),
+        KeptForField(
+          person: _keptFor,
+          onChanged: (person) => setState(() => _keptFor = person),
         ),
         if (_mixedOn case final mixedOn? when !_isPowder)
           FormDateTimeField(

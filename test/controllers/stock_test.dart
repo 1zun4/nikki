@@ -215,6 +215,137 @@ void main() {
     });
   });
 
+  group('doses left', () {
+    Map<int, int?> doses(
+      List<Stocked> stock,
+      List<Regimen> regimens, {
+      Map<int, List<Regimen>> others = const {},
+    }) =>
+        today(() => {
+              for (final notice in stockNotices(
+                stock,
+                [for (final it in regimens) DoseHistory(it, const [])],
+                const StockLimits(),
+                others: {
+                  for (final MapEntry(:key, :value) in others.entries)
+                    key: [for (final it in value) DoseHistory(it, const [])],
+                },
+              ))
+                if (notice.dosesLeft != null) notice.part.id: notice.dosesLeft,
+            });
+
+    test('only whole ones, for each container by itself', () {
+      expect(
+        doses([
+          vial(1, '3.9'),
+          vial(2, '10', stage: VialStage.reserve),
+          powder(3, '5.5'),
+          vial(4, '0.5'),
+          vial(5, '9', stage: VialStage.discarded),
+          vial(6, '0', stage: VialStage.empty),
+        ], [
+          Regimen(schedule())
+        ]),
+        {1: 3, 2: 10, 3: 5, 4: 0},
+      );
+    });
+
+    test('also for a pack that lasts longer than a year', () {
+      expect(doses([vial(1, '500', total: '500')], [Regimen(schedule())]),
+          {1: 500});
+    });
+
+    test('with the amounts in the order they come', () {
+      final rising = schedule(
+        scheduling: TitrationSchedule(steps: [
+          TitrationStep(startWeek: 1, dose: _mg('1'), scheduling: _daily),
+          TitrationStep(startWeek: 2, dose: _mg('3'), scheduling: _daily),
+        ]),
+      );
+
+      expect(doses([vial(1, '5')], [Regimen(rising)]), {1: 5});
+      expect(doses([vial(1, '13')], [Regimen(rising)]), {1: 9});
+      expect(
+        doses([vial(2, '10', stage: VialStage.reserve), vial(1, '8')],
+            [Regimen(rising)]),
+        {1: 7, 2: 3},
+      );
+      expect(
+          doses([vial(1, '9000', total: '9000')], [Regimen(rising)]), isEmpty);
+    });
+
+    test('of several schedules and people, each with their own', () {
+      final big = Regimen(schedule(dose: '2'));
+      final small = Regimen(schedule());
+
+      expect(doses([vial(1, '7')], [big, small]), {1: 4});
+      expect(
+        doses([
+          vial(1, '7')
+        ], [
+          small
+        ], others: {
+          7: [big]
+        }),
+        {1: 5},
+      );
+      expect(
+        doses([
+          vial(1, '7', owner: yourself),
+          vial(2, '7', owner: 7),
+        ], [
+          small
+        ], others: {
+          7: [big]
+        }),
+        {1: 7, 2: 3},
+      );
+    });
+
+    test('as needed only when every amount is the same', () {
+      Regimen needed(String dose) =>
+          Regimen(schedule(dose: dose, scheduling: const AsNeededSchedule()));
+
+      expect(doses([vial(1, '7')], [needed('2')]), {1: 3});
+      expect(doses([vial(1, '7')], [needed('1'), Regimen(schedule())]), {1: 7});
+      expect(
+          doses([vial(1, '7')], [needed('2'), Regimen(schedule())]), isEmpty);
+      expect(doses([vial(1, '7')], [needed('2'), needed('1')]), isEmpty);
+    });
+
+    test('nothing without a schedule that draws from it', () {
+      final daily = schedule();
+      final paused = Regimen(daily, changes: [
+        ScheduleChange(
+          before: daily,
+          dateTime: DateTime(2026, 3, 1, 7),
+          status: RegimenStatus.paused,
+        ),
+      ]);
+      final reminder = Regimen(
+        daily,
+        state: ScheduleState(scheduleId: daily.id, reminderOnly: true),
+      );
+      final pausedNeed = schedule(scheduling: const AsNeededSchedule());
+
+      for (final regimen in [
+        paused,
+        reminder,
+        Regimen(schedule(route: AdministrationRoute.oral)),
+        Regimen(pausedNeed, changes: [
+          ScheduleChange(
+            before: pausedNeed,
+            dateTime: DateTime(2026, 3, 1, 7),
+            status: RegimenStatus.paused,
+          ),
+        ]),
+      ]) {
+        expect(doses([vial(1, '7')], [regimen]), isEmpty);
+      }
+      expect(doses([vial(1, '7')], const []), isEmpty);
+    });
+  });
+
   group('with two people', () {
     List<StockNotice> notices(List<Stocked> stock) => today(() => stockNotices(
           stock,

@@ -14,7 +14,9 @@ import 'package:mona/app.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_intake.dart';
@@ -59,6 +61,8 @@ import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/supplies/adjust_vial_page.dart';
 import 'package:mona/ui/views/supplies/batch_page.dart';
 import 'package:mona/ui/views/supplies/bottle_page.dart';
+import 'package:mona/ui/views/supplies/edit_consumable_item_page.dart'
+    as consumable;
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/mix_page.dart';
@@ -66,6 +70,7 @@ import 'package:mona/ui/views/supplies/mixing_calculator_page.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
 import 'package:mona/ui/views/supplies/new_vial_page.dart';
 import 'package:mona/ui/views/supplies/pharmacy_page.dart';
+import 'package:mona/ui/views/supplies/supply_item_card.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
@@ -78,6 +83,7 @@ import 'package:sqflite/sqlite_api.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../diary.dart';
+import '../fixtures.dart';
 import '../household.dart';
 import '../schedule_table.dart';
 import '../services/notification_service_test.dart'
@@ -591,9 +597,14 @@ void main() {
       });
     }, () async {
       await show(tester, TakeMedicationPage(schedule));
-      expect(find.text('It does not hold that much'), findsOneWidget);
+      expect(
+        find.text('It does not hold that much: '
+            '0.2\u00A0mL (1\u00A0mg) missing'),
+        findsOneWidget,
+      );
       await tapKey(tester, 'takeRestFrom');
       await tapKey(tester, 'secondVial_${vialNamed('New').id}');
+      expect(find.textContaining('missing'), findsNothing);
       expect(find.text('30\u00A0units'), findsOneWidget);
       expect(find.text('20\u00A0units (0.2\u00A0mL)'), findsOneWidget);
       expect(find.text('10\u00A0units (0.1\u00A0mL)'), findsOneWidget);
@@ -627,7 +638,8 @@ void main() {
   testWidgets('a dose larger than the rest is announced and can be saved',
       (tester) async {
     await run(tester, () => addVial(aVial(amount: '3')), () async {
-      const warning = 'It does not hold that much';
+      const warning = 'It does not hold that much: '
+          '0.1\u00A0mL (0.5\u00A0mg) missing';
       await show(tester, TakeMedicationPage(schedule));
       expect(find.text(warning), findsNothing);
       await tester.enterText(find.widgetWithText(TextField, '2'), '3.5');
@@ -645,10 +657,137 @@ void main() {
       expect(find.text(warning), findsNothing);
       await tester.enterText(find.widgetWithText(TextField, '3'), '4');
       await tester.pumpAndSettle();
-      expect(find.text(warning), findsOneWidget);
+      expect(find.textContaining('0.2\u00A0mL (1\u00A0mg) missing'),
+          findsOneWidget);
       await tapKey(tester, 'editIntakeSave');
       expect(intakes.takenIntakes.single.takenDose, mg('4'));
       expect(supplies.medicationItems.single.remainingDose, mg('0'));
+    });
+  });
+
+  testWidgets('another vial like this keeps all but what is its own',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(
+          aVial(name: 'Mixed', stage: VialStage.powder, strength: null)
+              .withColumns({'note': 'Bag A', 'pharmacy': 'Corner'}));
+      final powder = supplies.powders.single;
+      await supplies.changeVials((store) => store.mix(
+            powder,
+            [liquid(powder.id, '2', now)],
+            mixedOn: now,
+          ));
+      await addVial(aVial(name: 'Ready', amount: '15', strength: '7.5', parts: [
+        CompoundPart(compound: 'Part A', amount: mg('10')),
+        CompoundPart(compound: 'Part B', amount: mg('5')),
+      ]));
+      await supplies.changeVials((store) async {
+        await store.saveBottle(MixingLiquid(
+          id: 90,
+          volume: mg('30'),
+          brand: 'Water',
+          lot: 'B-1',
+          note: 'Bottle note',
+          stage: VialStage.inUse,
+        ));
+        return null;
+      });
+      await supplies.add(aMedicationSupplyItem(
+        id: 77,
+        name: 'Gel',
+        totalDose: mg('60'),
+        usedDose: mg('20'),
+        dosePerUnit: mg('1.5'),
+        molecule: KnownMolecules.estradiol,
+        administrationRoute: AdministrationRoute.gel,
+      ).copyWith(deliveryForm: DeliveryForm.gram));
+      await supplies.add(Needle(
+          id: 78,
+          name: 'Needles',
+          amount: 7,
+          needleType: NeedleType.values.last));
+    }, () async {
+      final mixed = vialNamed('Mixed');
+      await show(tester, VialPage(id: mixed.id));
+      await tapKey(tester, 'anotherLikeThis');
+      expect(textOf(tester, 'newVialName'), 'Mixed');
+      expect(textOf(tester, 'vialAmount'), '10');
+      expect(textOf(tester, 'vialBrand'), 'Musterlabor für Peptide');
+      expect(textOf(tester, 'vialPharmacy'), 'Corner');
+      expect(textOf(tester, 'vialLot'), isEmpty);
+      expect(textOf(tester, 'vialNote'), isEmpty);
+      await tapKey(tester, 'newVialAdd');
+      final powder = supplies.powders.single;
+      expect(powder.amount, mg('10'));
+      expect(powder.syringe, SyringeSize.units50);
+      expect(powder.expiresOn, isNull);
+      expect(powder.id, isNot(mixed.id));
+      expect(find.byType(VialPage), findsOneWidget);
+
+      await show(tester, MixPage(powder: powder));
+      await tapKey(tester, 'anotherLikeThis');
+      await tapKey(tester, 'newVialAdd');
+      expect(supplies.powders, hasLength(2));
+
+      final ready = vialNamed('Ready');
+      await show(tester, VialPage(id: ready.id));
+      await tapKey(tester, 'anotherLikeThis');
+      expect(textOf(tester, 'vialVolume'), '2');
+      await tapKey(tester, 'newVialAdd');
+      final copies = supplies.medicationItems
+          .where((it) => it.name == 'Ready' && it.id != ready.id);
+      expect(copies.single.totalDose, mg('15'));
+      expect(
+          supplies.contentsOf(copies.single).strength.value, '7.5'.toFraction);
+      expect(supplies.historyOf(copies.single.id)!.vial!.parts, hasLength(2));
+
+      final (bottle, left) = supplies.bottles.single;
+      await show(tester, BottlePage(bottle: bottle, left: left));
+      await tapKey(tester, 'anotherLikeThis');
+      await tapKey(tester, 'bottleSave');
+      final other =
+          supplies.bottles.singleWhere((it) => it.$1.id != bottle.id).$1;
+      expect([other.volume, other.brand, other.lot, other.note],
+          [mg('30'), 'Water', null, null]);
+
+      await show(tester, EditItemPage(item: vialNamed('Gel')));
+      await tapKey(tester, 'anotherLikeThis');
+      await tapKey(tester, 'newMedicationItemAdd');
+      final gel = supplies.medicationItems
+          .singleWhere((it) => it.name == 'Gel' && it.id != 77);
+      expect([gel.totalDose, gel.usedDose, gel.dosePerUnit, gel.deliveryForm],
+          [mg('60'), mg('0'), mg('1.5'), DeliveryForm.gram]);
+
+      await show(tester,
+          consumable.EditItemPage(item: supplies.consumableItems.single));
+      await tapKey(tester, 'anotherLikeThis');
+      expect(textOf(tester, 'newConsumableItemAmount'), isEmpty);
+      await type(tester, 'newConsumableItemAmount', '50');
+      await tapKey(tester, 'newConsumableItemAdd');
+      final needles =
+          supplies.consumableItems.singleWhere((it) => it.id != 78) as Needle;
+      expect([needles.name, needles.amount, needles.needleType],
+          ['Needles', 50, NeedleType.values.last]);
+    });
+  });
+
+  testWidgets('a pack that Mona keeps says what is missing', (tester) async {
+    await run(tester, () async {
+      await supplies.add(aMedicationSupplyItem(
+        name: 'Tablets',
+        totalDose: mg('3'),
+        usedDose: mg('0'),
+        dosePerUnit: mg('2'),
+      ));
+      await schedules.add(aMedicationSchedule(id: 2, dose: mg('3')));
+    }, () async {
+      await show(tester, TakeMedicationPage(schedules.getScheduleById(2)!));
+      expect(find.textContaining('missing'), findsNothing);
+      await type(tester, 'takenAmount', '5');
+      expect(
+        find.text('It does not hold that much: 1 pill (2 mg) missing'),
+        findsOneWidget,
+      );
     });
   });
 
@@ -711,6 +850,53 @@ void main() {
       await tapKey(tester, 'editIntakeSave');
       expect(vialNamed('Old').remainingDose, mg('1'));
       expect(vialNamed('New').remainingDose, mg('9.5'));
+    });
+  });
+
+  testWidgets('doses left stand on the card, the page and the picker',
+      (tester) async {
+    await run(tester, () async {
+      await addVial(aVial(name: 'Open', amount: '7'));
+      await addVial(
+          aVial(name: 'Spare', amount: '1', stage: VialStage.reserve));
+      await supplies.add(aMedicationSupplyItem(
+        id: 77,
+        name: 'Tablets',
+        totalDose: mg('10'),
+        usedDose: mg('0'),
+      ));
+      await schedules.add(aMedicationSchedule(
+        id: 2,
+        dose: mg('2.5'),
+        scheduling: const DailySchedule(intakeTimes: [_eight]),
+      ));
+    }, () async {
+      await show(tester, const PharmacyPage());
+      Finder onCard(String name, String text) => find.descendant(
+            of: find.widgetWithText(SupplyCard, name),
+            matching: find.text(text),
+          );
+      expect(onCard('Open', '3 doses left'), findsOneWidget);
+      expect(onCard('Spare', 'Less than one dose left'), findsOneWidget);
+      expect(onCard('Tablets', '4 doses left'), findsOneWidget);
+
+      await show(tester, VialPage(id: vialNamed('Open').id));
+      expect(find.text('3 doses left'), findsOneWidget);
+      await show(tester, EditItemPage(item: vialNamed('Tablets')));
+      expect(find.text('4 doses left'), findsOneWidget);
+
+      await show(tester, TakeMedicationPage(schedule));
+      expect(find.textContaining('3 doses left'), findsOneWidget);
+      await tester.ensureVisible(find.text('Choose an item'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Choose an item'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Less than one dose left'), findsOneWidget);
+
+      await tester.runAsync(() => schedules.deleteSchedule(schedule));
+      await show(tester, VialPage(id: vialNamed('Open').id));
+      expect(find.textContaining('left'), findsWidgets);
+      expect(find.textContaining('doses left'), findsNothing);
     });
   });
 
@@ -978,9 +1164,12 @@ void main() {
       await show(tester, VialPage(id: id));
       await tapKey(tester, 'adjustVial');
       await type(tester, 'adjustVialVolume', '1.5');
+      await type(tester, 'adjustVialNote', ' The stopper leaked ');
       await tapKey(tester, 'adjustVialSave');
       expect(vialNamed('Tirzepatide 10').remainingDose, mg('7.5'));
       final change = supplies.historyOf(id)!.adjustments.single;
+      expect(change.note, 'The stopper leaked');
+      expect(find.textContaining('\nThe stopper leaked\n'), findsOneWidget);
       expect(find.byTooltip('Delete this adjustment?'), findsOneWidget);
       await tester.ensureVisible(find.byTooltip('Delete this adjustment?'));
       await tester.pumpAndSettle();

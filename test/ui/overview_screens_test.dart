@@ -24,6 +24,7 @@ import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/schedule_color.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/symptom.dart';
 import 'package:mona/data/model/time_window.dart';
@@ -335,6 +336,34 @@ void main() {
   });
 
   group('the rows', () {
+    testDiary('carry the colors of their schedules', (tester) async {
+      await tester.runAsync(() async {
+        await fillDiary(db, now);
+        await db.update('nikki_schedule_states', {'color': 'orange'},
+            where: 'id = ?', whereArgs: [semaglutideId]);
+        if (await db.query('nikki_schedule_states',
+                where: 'id = ?', whereArgs: [semaglutideId])
+            case []) {
+          await db.insert('nikki_schedule_states',
+              {'id': semaglutideId, 'color': 'orange'});
+        }
+        await load();
+      });
+      final tracks = await tracksOf(tester);
+      expect(
+        {
+          for (final track in tracks)
+            if (track.colors.isNotEmpty) track.key: track.colors,
+        },
+        {
+          tracks
+              .firstWhere((it) =>
+                  it.group == TrackGroup.doses && it.name == 'Semaglutide')
+              .key: [ScheduleColor.orange],
+        },
+      );
+    });
+
     testDiary('keep their order and leave out what is gone', (tester) async {
       await fill(tester);
       await tester.runAsync(() => preferences.setOverviewRows(

@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/controllers/stock.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
@@ -38,6 +39,7 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/dose_history_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/placement_l10n.dart';
+import 'package:mona/i18n/helpers/stock_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/helpers/vial_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -58,6 +60,7 @@ import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/ui/widgets/titled_card.dart';
 import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -382,6 +385,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     SupplyItemProvider supplies,
     List<MedicationSupplyItem> options,
   ) async {
+    final notices = context.supplyNotices();
     final chosen = await showModalBottomSheet<int>(
       context: context,
       showDragHandle: true,
@@ -397,7 +401,12 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 leading:
                     CircleAvatar(child: Icon(option.administrationRoute.icon)),
                 title: Text(option.name),
-                subtitle: Text(supplies.localizedVial(option)),
+                subtitle: Text([
+                  supplies.localizedVial(option),
+                  if (notices.ofItem(option.id)?.localizedDosesLeft
+                      case final doses?)
+                    doses,
+                ].join(' • ')),
                 onTap: () => Navigator.of(sheetContext).pop(option.id),
               ),
           ],
@@ -468,7 +477,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     });
   }
 
-  void _onInjectionTypeChanged(InjectionType type) {
+  void _onInjectionTypeChanged(InjectionType? type) {
     setState(() {
       _injectionType = type;
     });
@@ -642,7 +651,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
         if (!isLoading && !_hasInitializedInjectionType) {
           final manager = MedicationIntakeManager(
               medicationIntakeProvider, supplyItemProvider, preferencesService);
-          _injectionType =
+          _injectionType = _regimen.state.injectionType ??
               manager.suggestInjectionType(scheduleId: widget.schedule.id);
           _hasInitializedInjectionType = true;
         }
@@ -721,11 +730,14 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 when isInjection || _main != null)
               _drawCard(supplyItemProvider, supplyItem, supplyItemOptions)
             else if (_selectedSupplyItem
-                case final MedicationSupplyItem supplyItem)
+                case final MedicationSupplyItem supplyItem) ...[
               FormInfoText(
                 infoText: supplyItem.localizedSupplyAmount(_takenDose),
-              )
-            else if (_due.draw case final draw? when _takenDose == _due.dose)
+              ),
+              if (supplyItem.localizedMissingFor(_takenDose)
+                  case final missing?)
+                ProblemText(missing),
+            ] else if (_due.draw case final draw? when _takenDose == _due.dose)
               FormInfoText(infoText: t.drawAmount(draw: draw)),
             FormSpacer(),
             if (usesPlacements && _orderedPlacements.isNotEmpty) ...[
@@ -761,7 +773,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             ],
             if (isInjection)
               InjectionTypePicker(
-                value: _injectionType ?? InjectionType.intramuscular,
+                value: _injectionType,
                 onChanged: _onInjectionTypeChanged,
               ),
             if (isInjection ||
@@ -776,6 +788,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 medicationOptions: supplyItemOptions,
                 consumableOptions: supplyItemProvider.consumableItems,
                 molecule: widget.schedule.molecule,
+                schedule: widget.schedule,
                 inOtherUnit: supplyItemProvider.getItemsInOtherUnit(
                   widget.schedule.molecule,
                   widget.schedule.administrationRoute,

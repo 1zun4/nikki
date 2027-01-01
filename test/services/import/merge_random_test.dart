@@ -51,6 +51,7 @@ void main() {
           for (final row in merge.rows)
             if (const {MergeState.changed, MergeState.deletedHere}
                     .contains(row.state) &&
+                row.table != 'nikki_schedule_states' &&
                 random.nextBool())
               row,
         };

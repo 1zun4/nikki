@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:clock/clock.dart';
+import 'package:collection/collection.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -191,6 +192,87 @@ void main() {
         expect(runOut(stock, plans), day, reason: 'seed $seed');
       }
       expect(found, greaterThan(300));
+    });
+  });
+
+  test('random plans leave the doses that counting by hand leaves', () {
+    withClock(Clock.fixed(now), () {
+      var mixed = 0;
+      for (var seed = 0; seed < 400; seed++) {
+        final random = Random(seed);
+        final plans = [
+          for (var i = random.nextInt(3); i >= 0; i--) plan(random)
+        ];
+        final amounts = [
+          for (var i = random.nextInt(3); i >= 0; i--)
+            (1 + random.nextInt(80)) * 250,
+        ];
+        final stock = [
+          for (final (id, amount) in amounts.indexed)
+            StockedItem(
+              aMedicationSupplyItem(
+                id: id,
+                totalDose: _mg(amount),
+                usedDose: Decimal.zero,
+                administrationRoute: AdministrationRoute.injection,
+              ),
+              stage: id == 0 ? VialStage.inUse : VialStage.reserve,
+            ),
+        ];
+        final due = [
+          for (var day = 0; day < 392; day++)
+            for (final dose in [
+              for (final plan in plans)
+                if (plan.regimen.schedule.scheduling
+                    case DailySchedule(:final intakeTimes)
+                    when intakeTimes.length == 2) ...[
+                  (0, plan.micrograms(day) ~/ 2),
+                  (2, plan.micrograms(day) ~/ 2),
+                ] else
+                  (
+                    switch (plan.regimen.schedule.scheduling) {
+                      IntervalDaysSchedule() || WeeklySchedule() => 1,
+                      _ => 0,
+                    },
+                    plan.micrograms(day),
+                  ),
+            ].where((it) => it.$2 > 0).sortedBy<num>((it) => it.$1))
+              dose.$2,
+        ];
+        final expected = <int, int>{};
+        if (due.toSet().length == 1) {
+          for (final (id, amount) in amounts.indexed) {
+            expected[id] = amount ~/ due.first;
+          }
+        } else if (due.isNotEmpty) {
+          var next = 0;
+          for (final (id, amount) in amounts.indexed) {
+            var left = amount;
+            var count = 0;
+            while (next < due.length && left >= due[next]) {
+              left -= due[next++];
+              count++;
+            }
+            if (next == due.length) break;
+            expected[id] = count;
+          }
+          mixed++;
+        }
+
+        expect(
+          {
+            for (final notice in stockNotices(
+              stock,
+              [for (final plan in plans) DoseHistory(plan.regimen, const [])],
+              const StockLimits(),
+            ))
+              if (notice.dosesLeft case final count?) notice.part.id: count,
+          },
+          expected,
+          reason: 'seed $seed',
+        );
+      }
+      expect(mixed, greaterThan(150));
     });
   });
 

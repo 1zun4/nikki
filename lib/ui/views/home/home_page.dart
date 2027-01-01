@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
@@ -17,6 +18,7 @@ import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -33,6 +35,7 @@ import 'package:mona/ui/views/home/overdue_doses_page.dart';
 import 'package:mona/ui/views/home/split_by_day.dart';
 import 'package:mona/ui/views/home/stock_notices_card.dart';
 import 'package:mona/ui/views/home/symptom_question.dart';
+import 'package:mona/ui/views/home/take_together.dart';
 import 'package:mona/ui/views/home/week_card.dart';
 import 'package:mona/ui/views/symptoms/symptoms_page.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
@@ -114,7 +117,17 @@ class HomePage extends StatelessWidget {
                 if (occurrences.today.isEmpty)
                   _NoIntakesDueCard()
                 else
-                  _IntakeCardList(occurrences.today),
+                  _IntakeCardList(
+                    occurrences.today,
+                    together: occurrences.today.dueTogether(
+                      MedicationIntakeManager(
+                        intakeProvider,
+                        context.watch<SupplyItemProvider>(),
+                        preferences,
+                        context.regimens,
+                      ),
+                    ),
+                  ),
               ],
               if (scheduleProvider.schedules
                   .any((it) => it.scheduling is! AsNeededSchedule))
@@ -159,10 +172,12 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
+/// @agent claude-opus-5-6
 class _IntakeCardList extends StatelessWidget {
-  const _IntakeCardList(this.occurrences);
+  const _IntakeCardList(this.occurrences, {this.together = const {}});
 
   final List<IntakeSlot> occurrences;
+  final Map<IntakeSlot, List<IntakeSlot>> together;
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +185,12 @@ class _IntakeCardList extends StatelessWidget {
       padding: EdgeInsets.zero,
       margin: const EdgeInsets.symmetric(vertical: 4),
       color: Theme.of(context).colorScheme.surface,
-      children: occurrences.map(IntakeTile.new).toList(),
+      children: [
+        for (final slot in occurrences) ...[
+          IntakeTile(slot),
+          if (together[slot] case final slots?) TakeTogetherTile(slots),
+        ],
+      ],
     );
   }
 }

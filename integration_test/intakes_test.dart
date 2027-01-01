@@ -36,6 +36,8 @@ const _nameLabel = 'Name';
 const _amountLabel = 'Amount';
 const _routeOral = 'Oral';
 const _routeInjection = 'Injection';
+const _kindNotChosen = 'Not chosen';
+const _underTheSkin = 'Under the skin';
 const _esterEnanthate = 'Enanthate';
 const _next = 'Next';
 const _save = 'Save';
@@ -114,6 +116,7 @@ void main() {
     await $('Testosterone').tap(); // pick the schedule
     await $(site).waitUntilVisible();
     await $(FilterChip).containing(site).tap(); // pick the site
+    await $('Subcutaneous').scrollTo();
     await $(_takeIntakeSubmit).tap();
 
     await $(_intakesList).$(ListTile).waitUntilVisible(); // intake summary
@@ -185,7 +188,10 @@ Future<void> _seedInjectionSchedule(
   await $.pickCompound('Estradiol');
   await $(DropdownButtonFormField<AdministrationRoute>).tap();
   await $(_routeInjection).tap();
-  await $(DropdownButtonFormField<Ester>).tap(); // injection-only field
+  await $(_kindNotChosen).scrollTo().tap();
+  await $(_underTheSkin).tap();
+  await $.waitUntilGone($(_kindNotChosen));
+  await $(DropdownButtonFormField<Ester>).scrollTo().tap();
   await $(_esterEnanthate).tap();
   await $(TextField).containing(_amountLabel).scrollTo().enterText('2');
   await $(_next).tap();
