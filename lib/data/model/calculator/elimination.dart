@@ -24,10 +24,11 @@ class Absorption {
     if (!absorptionRate.isFinite || absorptionRate <= 0) {
       return shareLeft(hours, halfLifeHours);
     }
-    final spread = absorptionRate - eliminationRate;
+    final spread = (absorptionRate - eliminationRate).abs();
+    final slower = math.min(absorptionRate, eliminationRate);
     final grown = spread * hours;
     final rising = grown == 0 ? 1.0 : -_expMinusOne(-grown) / grown;
-    return absorptionRate * math.exp(-eliminationRate * hours) * hours * rising;
+    return absorptionRate * math.exp(-slower * hours) * hours * rising;
   }
 }
 

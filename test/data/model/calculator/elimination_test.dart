@@ -202,6 +202,25 @@ void main() {
     }
   });
 
+  test('a dose long ago is still a number', () {
+    for (final (halfLife, peak) in [
+      (1.4, 2.6),
+      (1.4, 26.0),
+      (168.0, 48.0),
+      (2.7, 1.0),
+      (13.0, 10.0),
+    ]) {
+      final rising = Elimination(halfLife, [dose(0, 1)], timeToPeakHours: peak);
+      for (final hours in [72.0, 720.0, 8760.0, 26280.0]) {
+        final left = rising.leftAt(after(hours));
+        expect(left.isFinite, isTrue, reason: '$halfLife $peak after $hours');
+        expect(left, greaterThanOrEqualTo(0),
+            reason: '$halfLife $peak after $hours');
+        expect(left, lessThanOrEqualTo(1), reason: '$halfLife $peak $hours');
+      }
+    }
+  });
+
   test('an absorption of no time is the jump of before', () {
     final jumping = Elimination(24, [dose(0, 8)]);
     final rising = Elimination(24, [dose(0, 8)], timeToPeakHours: 1e-9);
