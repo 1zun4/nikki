@@ -572,6 +572,238 @@ void main() {
     });
   });
 
+  group('a vial', () {
+    Future<MedicationSupplyItem> only() async =>
+        (await db.supplies()).values.single as MedicationSupplyItem;
+
+    test('without a person is everybody\'s', () async {
+      await bring(_file({
+        'dose_history': [
+          _entry(_dose, {'for': 'Alex'})
+        ],
+        'inventory': [
+          _entry(_vial, {'used_for': null})
+        ],
+      }));
+      final dose = (await db.query('medication_intakes')).single;
+      expect(dose['medicationSupplyItemId'], (await only()).id);
+    });
+
+    test('fits a dose up to 6 % beside its draw', () async {
+      for (final (drawn, fits) in [
+        ('0.095', true),
+        ('0.105', true),
+        ('0.092', false),
+        ('0.109', false),
+      ]) {
+        final incoming = await read(_file({
+          'dose_history': [
+            _entry(_dose, {'dose.draw_volume_ml': drawn})
+          ],
+          'inventory': [_entry(_vial)],
+        }));
+        final dose =
+            incoming.rows.singleWhere((it) => it.table == 'medication_intakes');
+        expect(dose.values['medicationSupplyItemId'], fits ? isNotNull : isNull,
+            reason: drawn);
+      }
+    });
+
+    test('is never fuller than full or emptier than empty', () async {
+      for (final (left, remaining) in [('3.4', '9'), ('0', '0')]) {
+        await bring(
+          _file({
+            'inventory': [
+              _entry(_vial, {'remaining_volume_ml': left})
+            ],
+          }),
+          tick: (_) => true,
+        );
+        final vial = await only();
+        expect('${vial.totalDose} ${vial.remainingDose}', '9 $remaining');
+      }
+    });
+
+    test('has no blend where the parts do not fit', () async {
+      for (final (amount, unit, fits) in [
+        ('5', 'mg', true),
+        ('4', 'mg', false),
+        ('6', 'mg', false),
+        ('5', 'IU', false),
+      ]) {
+        final incoming = await read(_file({
+          'inventory': [
+            _entry(_vial, {
+              'components': [
+                {'compound': 'Sermorelin', 'amount': '4', 'unit': 'mg'},
+                {'compound': 'Ipamorelin', 'amount': amount, 'unit': unit},
+              ],
+            }),
+          ],
+        }));
+        final vial =
+            incoming.rows.singleWhere((it) => it.table == 'nikki_vials');
+        expect('${vial.values['parts'] ?? ''}'.contains('Ipamorelin'), fits,
+            reason: '$amount $unit');
+        expect(
+            incoming.unusedParts
+                .any((it) => it.field == t.importFieldComponents),
+            !fits);
+      }
+    });
+
+    test('bought with two packs in one minute is in neither', () async {
+      for (final (count, isLinked) in [(1, true), (2, false)]) {
+        final incoming = await read(_file({
+          'batches': [
+            for (var i = 0; i < count; i++)
+              {
+                'compound': 'Sermorelin',
+                'kind': 'Vial',
+                'lot': 'L$i',
+                'added': 'Feb 1, 2026 6:00 PM CET',
+              },
+          ],
+          'inventory': [
+            _entry(_vial, {'batch_added': 'Feb 1, 2026 6:00 PM CET'})
+          ],
+        }));
+        final vial =
+            incoming.rows.singleWhere((it) => it.table == 'nikki_vials');
+        expect(vial.values['batchId'], isLinked ? isNotNull : isNull);
+      }
+    });
+
+    test('mixed from one of two bottles with one label names neither',
+        () async {
+      for (final (count, isLinked) in [(1, true), (2, false)]) {
+        final incoming = await read(_file({
+          'mixing_liquids': [
+            for (var i = 0; i < count; i++)
+              {
+                'kind': 'BAC water',
+                'status': 'Active',
+                'label': 'Kitchen',
+                'volume_ml': '30',
+                'added': 'Feb 1, 2026 6:0$i PM CET',
+              },
+          ],
+          'inventory': [
+            _entry(_vial, {'mixing_liquid_label': 'Kitchen'})
+          ],
+        }));
+        final liquid =
+            incoming.rows.singleWhere((it) => it.table == 'nikki_vial_liquids');
+        expect(liquid.values['bottleId'], isLinked ? isNotNull : isNull);
+        expect(
+            incoming.unusedParts
+                .any((it) => it.field == t.importFieldMixingLiquidLabel),
+            !isLinked);
+      }
+    });
+
+    test('with an unknown rest lost only its own part of a dose', () async {
+      await bring(_file({
+        'dose_history': [
+          _entry(_dose, {
+            'inventory_label': 'old',
+            'dose.draw_volume_ml': '0.04',
+            'dose.second_vial_label': 'new',
+            'dose.second_vial_draw_volume_ml': '0.06',
+          }),
+        ],
+        'inventory': [
+          _entry(_vial, {'label': 'old', 'remaining_volume_ml': null}),
+          _entry(_vial, {
+            'label': 'new',
+            'remaining_volume_ml': null,
+            'added': 'Feb 1, 2026 6:07 PM CET',
+          }),
+        ],
+      }));
+      expect({
+        for (final it in (await db.supplies()).values)
+          it.name: '${(it as MedicationSupplyItem).remainingDose}',
+      }, {
+        'old': '8.88',
+        'new': '8.82',
+      });
+    });
+  });
+
+  test('a schedule is as paused as the file says, whatever changed before',
+      () async {
+    await bring(_file({
+      'treatment_plans': [
+        _entry(_plan, {'paused': 'Feb 4, 2026 8:00 AM CET', 'status': 'Paused'})
+      ],
+      'treatment_plan_changes': [
+        {
+          'treatment_plan': 'Sermorelin - evenings',
+          'for': 'Sam',
+          'compound': 'Sermorelin',
+          'from': 'Paused',
+          'to': 'Active',
+          'changed': 'Feb 6, 2026 8:00 AM CET',
+        },
+      ],
+    }, exportedAt: 'Feb 12, 2026 9:00 AM CET'));
+    expect((await regimen()).status.name, 'paused');
+  });
+
+  test('a schedule never mixes two units', () async {
+    Map<String, Object?> period(String from, String amount, String unit) => {
+          ...((_entry(_plan)['dosing_schedules'] as List).single as Map)
+              .cast<String, Object?>(),
+          'dose_times': [from],
+          'dose': {'amount': amount, 'unit': unit},
+        };
+    final file = _file({
+      'treatment_plans': [
+        _entry(_plan, {
+          'dosing_schedules': [
+            period('8:00 AM', '300', 'mcg'),
+            period('8:00 PM', '5', 'IU'),
+          ],
+        }),
+      ],
+    });
+    expect((await read(file)).unusedParts.map((it) => it.field),
+        contains(t.importFieldUnit));
+    await bring(file);
+    expect((await regimen()).dosesOn(feb(5)).map((it) => '${it.dose}').toSet(),
+        {'0.3', '0'});
+  });
+
+  test('a schedule goes on after a pause, also without a "from"', () async {
+    await bring(_file({
+      'treatment_plans': [_entry(_plan)],
+      'treatment_plan_changes': [
+        for (final (day, status) in [(4, 'Paused'), (7, 'Active')])
+          {
+            'treatment_plan': 'Sermorelin - evenings',
+            'for': 'Sam',
+            'compound': 'Sermorelin',
+            'from': null,
+            'to': status,
+            'changed': 'Feb $day, 2026 8:00 AM CET',
+          },
+      ],
+    }, exportedAt: 'Feb 12, 2026 9:00 AM CET'));
+    final plan = await regimen();
+    expect(plan.status.name, 'active');
+    expect([
+      for (var day = 2; day <= 9; day++)
+        if (plan.dosesOn(feb(day)).isNotEmpty) day,
+    ], [
+      2,
+      3,
+      7,
+      8,
+      9,
+    ]);
+  });
+
   group('equal rows', () {
     final one = _entry(_dose);
     final two = _entry(_dose, {'notes': 'second', 'compound': 'Ipamorelin'});
