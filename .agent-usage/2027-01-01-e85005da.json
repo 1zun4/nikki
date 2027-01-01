@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "change": "feat: peak curves and mona export",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "tokens": { "input": 198, "cachedInput": 66277981, "cacheWrite": 2168635, "output": 61598 },
+      "usd": 56.37
+    },
+    {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "tokens": { "input": 28, "cachedInput": 6598276, "cacheWrite": 24571, "output": 8137 },
+      "usd": 1.68
+    }
+  ]
+}
