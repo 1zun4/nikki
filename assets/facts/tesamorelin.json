@@ -84,6 +84,35 @@
       ]
     },
     {
+      "id": "tesamorelin_dose_wr",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "dose",
+      "text": {
+        "en": "For adults with HIV, lipodystrophy and excess belly fat, the US label of Egrifta WR names 1.28 mg (0.16 mL of the mixed solution) once a day, injected under the skin. It says that Egrifta WR and Egrifta SV do not replace each other.",
+        "de": "Für Erwachsene mit HIV, Lipodystrophie und überschüssigem Bauchfett nennt die US-Fachinformation von Egrifta WR 1,28 mg (0,16 mL der gemischten Lösung) einmal am Tag, unter die Haut gespritzt. Laut ihr ersetzen Egrifta WR und Egrifta SV einander nicht."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta WR (USA)",
+          "setId": "839334d3-8c1d-4c26-9036-2ab524a6ea75",
+          "quote": "EGRIFTA WR and EGRIFTA SV are not substitutable. ( 2.1 ). The dose of EGRIFTA WR is 1.28 mg (0.16 mL of the reconstituted solution) injected subcutaneously once daily.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta WR (USA)",
+          "setId": "839334d3-8c1d-4c26-9036-2ab524a6ea75",
+          "quote": "EGRIFTA WR is indicated for the reduction of excess abdominal fat in HIV-infected adult patients with lipodystrophy.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "tesamorelin_belly_fat",
       "compounds": [
         "tesamorelin"
@@ -98,7 +127,7 @@
           "kind": "medicineLabel",
           "name": "Egrifta SV (USA)",
           "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
-          "quote": "Two multicenter, randomized, double-blind, placebo-controlled studies were conducted in HIV-infected patients with lipodystrophy and excess abdominal fat […] to receive a 2 mg dose of EGRIFTA (1 mg/vial formulation) or placebo subcutaneously daily for 26 weeks. […] Table 2: Changes from Baseline to Week 26 in Visceral Adipose Tissue […] Mean change (%) 1 -18 2 -14 -2",
+          "quote": "Two multicenter, randomized, double-blind, placebo-controlled studies were conducted in HIV-infected patients with lipodystrophy and excess abdominal fat […] to receive a 2 mg dose of EGRIFTA (1 mg/vial formulation) or placebo subcutaneously daily for 26 weeks. […] Table 2: Changes from Baseline to Week 26 in Visceral Adipose Tissue […] MAIN PHASE (Baseline-Week 26) Study 1 Study 2 2 mg EGRIFTA (1 mg/vial) (N=273) Placebo (N=137) 2 mg EGRIFTA (1 mg/vial) (N=270) Placebo (N=126) […] Mean change (%) 1 -18 2 -14 -2",
           "checkedBy": "openFda",
           "checkedOn": "2027-01-01"
         }
@@ -132,15 +161,40 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In two studies in people with HIV, the loss of deep belly fat lasted until week 52 in those who went on with tesamorelin. In those who stopped, it built up again.",
-        "de": "In zwei Studien bei Menschen mit HIV blieb der Verlust an tiefem Bauchfett bis Woche 52 bestehen, wenn sie Tesamorelin weiter bekamen. Setzten sie es ab, sammelte es sich wieder an."
+        "en": "After 26 weeks on 2 mg of the older Egrifta a day, people with HIV in two studies went on with it or were switched to placebo. In the next 26 weeks, deep belly fat changed by 0% and -5% on average in those who went on. With placebo it rose by 22% and 16%.",
+        "de": "Nach 26 Wochen mit 2 mg des älteren Egrifta am Tag machten Menschen mit HIV in zwei Studien damit weiter oder wechselten zu Placebo. In den nächsten 26 Wochen änderte sich das tiefe Bauchfett im Schnitt um 0 % und -5 %, wenn sie weitermachten. Mit Placebo stieg es um 22 % und 16 %."
       },
       "sources": [
         {
-          "kind": "review",
-          "pmid": "21668043",
-          "doi": "10.2165/11202240-000000000-00000",
-          "quote": "clinical trials in patients with HIV-associated central fat accumulation. This reduction in VAT was maintained in the longer term in patients who continued to receive tesamorelin until week 52 in the extension phases of the two trials. However, discontinuation of therapy during this period resulted in the reaccumulation of VAT.",
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "patients on a 2 mg dose of EGRIFTA (1 mg/vial formulation) completing the 26-week Main Phase were re-randomized to receive a 2 mg dose of EGRIFTA (1 mg/vial formulation) or placebo. Study 1 (NCT 00123253) This study re-randomized 207 HIV-infected patients […] Table 4: Changes from Week 26 Baseline to Week 52 in Visceral Adipose Tissue […] 1 T-T = tesamorelin for Weeks 0-26 and tesamorelin for Weeks 26-52 2 T-P = tesamorelin for Weeks 0-26 and placebo for Weeks 26-52 […] EXTENSION PHASE (Week 26-52) Study 1 Study 2 T-T 1 (Week 26-52) (N=154) T-P 2 (Week 26-52) (N=50) T-T 1 (Week 26-52) (N=92) T-P 2 (Week 26-52) (N=85) […] Mean change (%) 3 0 22 -5 16",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_liver_fat",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In people with HIV and a fatty liver, the share of fat in the liver was below 5% after 12 months in 35% with 2 mg of tesamorelin a day, with placebo in 4%. US public institutes paid for the study.",
+        "de": "Bei Menschen mit HIV und Fettleber lag der Fettanteil der Leber nach 12 Monaten bei 35 % von ihnen mit 2 mg Tesamorelin am Tag unter 5 %, mit Placebo bei 4 % von ihnen. Öffentliche US-Institute bezahlten die Studie."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "61 people with HIV and a fatty liver",
+            "de": "61 Menschen mit HIV und Fettleber"
+          },
+          "pmid": "31611038",
+          "doi": "10.1016/S2352-3018(19)30338-8",
+          "quote": "People with HIV infection and a hepatic fat fraction (HFF) of 5% or more by proton magnetic resonance spectroscopy were eligible. Participants were randomly assigned (1:1) to receive either tesamorelin 2 mg once daily or placebo once daily for 12 months […] 61 patients were enrolled […] After 12 months, 35% of individuals receiving tesamorelin and 4% receiving placebo had a HFF of less than 5% (p=0·0069). […] National Institutes of Health and National Institute of Allergy and Infectious Diseases.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -191,6 +245,56 @@
           "name": "Egrifta SV (USA)",
           "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
           "quote": "Administer 0.35 mL of EGRIFTA SV immediately following reconstitution and throw away any unused solution and diluent. If not used immediately, discard the reconstituted solution. Do not freeze or refrigerate the reconstituted solution.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_mixing_wr",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "taking",
+      "label": {
+        "en": "Mixing Egrifta WR",
+        "de": "Egrifta WR mischen"
+      },
+      "text": {
+        "en": "The US label of Egrifta WR says to mix an 11.6 mg vial with 1.3 mL of the bacteriostatic water supplied with it, to swirl it and not to shake it.",
+        "de": "Laut US-Fachinformation von Egrifta WR wird ein 11,6-mg-Fläschchen mit 1,3 mL des beiliegenden bakteriostatischen Wassers gemischt, geschwenkt und nicht geschüttelt."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta WR (USA)",
+          "setId": "839334d3-8c1d-4c26-9036-2ab524a6ea75",
+          "quote": "EGRIFTA WR (tesamorelin) for injection 11.6 mg per vial formulation. […] Use only the diluent provided, Bacteriostatic Water for Injection, to reconstitute EGRIFTA WR. Reconstitute 1 vial of EGRIFTA WR lyophilized powder with 1.3 mL of diluent (8 mg per mL). Move the vial in a circle (swirl) to mix all the powder and liquid. Do not shake.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_wr_after_mixing",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "taking",
+      "label": {
+        "en": "Egrifta WR after mixing",
+        "de": "Egrifta WR nach dem Mischen"
+      },
+      "text": {
+        "en": "The US label of Egrifta WR says to store the mixed solution at 20 to 25 °C, not to freeze it and to throw away what is left 7 days after mixing.",
+        "de": "Laut US-Fachinformation von Egrifta WR wird die gemischte Lösung bei 20 bis 25 °C gelagert, nicht eingefroren und der Rest 7 Tage nach dem Mischen weggeworfen."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta WR (USA)",
+          "setId": "839334d3-8c1d-4c26-9036-2ab524a6ea75",
+          "quote": "Store reconstituted EGRIFTA WR at room temperature at 20°C to 25°C (68°F to 77°F). Discard unused solution of EGRIFTA WR 7 days after mixing. Do not freeze.",
           "checkedBy": "openFda",
           "checkedOn": "2027-01-01"
         }
@@ -333,8 +437,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "After 26 weeks on the older Egrifta, 47% of people had an IGF-1 value more than 2 standard deviations above the average, 36% more than 3. The US label says to monitor IGF-1 during treatment with Egrifta SV.",
-        "de": "Nach 26 Wochen mit dem älteren Egrifta hatten 47 % einen IGF-1-Wert von mehr als 2 Standardabweichungen über dem Durchschnitt, 36 % mehr als 3. Laut US-Fachinformation wird IGF-1 während der Behandlung mit Egrifta SV überwacht."
+        "en": "After 26 weeks on the older Egrifta, 47% of people with HIV had an IGF-1 value more than 2 standard deviations above the average, 36% more than 3. The US label says to monitor IGF-1 during treatment with Egrifta SV.",
+        "de": "Nach 26 Wochen mit dem älteren Egrifta hatten 47 % der Menschen mit HIV einen IGF-1-Wert von mehr als 2 Standardabweichungen über dem Durchschnitt, 36 % mehr als 3. Laut US-Fachinformation wird IGF-1 während der Behandlung mit Egrifta SV überwacht."
       },
       "sources": [
         {
@@ -342,6 +446,14 @@
           "name": "Egrifta SV (USA)",
           "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
           "quote": "Monitor IGF-1 levels during EGRIFTA SV therapy. Consider discontinuing EGRIFTA SV in patients with persistent elevations of IGF-1 levels (e.g., >3 SDS), particularly if the efficacy response is not robust. Among patients who received EGRIFTA for 26 weeks, 47% had IGF-1 levels greater than 2 standard deviation scores (SDS), and 36% had SDS >3",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Seven hundred and forty (740) HIV-infected patients with lipodystrophy and excess abdominal fat were treated with EGRIFTA in clinical trials",
           "checkedBy": "openFda",
           "checkedOn": "2027-01-01"
         }
@@ -354,8 +466,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "In the studies, 4% had allergic reactions such as itching, redness, hives or a rash on the older Egrifta. The US label says to stop Egrifta SV at once if this is suspected and to get medical help quickly.",
-        "de": "In den Studien hatten 4 % mit dem älteren Egrifta allergische Reaktionen wie Juckreiz, Rötung, Nesselsucht oder Ausschlag. Laut US-Fachinformation wird Egrifta SV bei Verdacht sofort abgesetzt und schnell ärztliche Hilfe geholt."
+        "en": "In studies in people with HIV, 4% had allergic reactions such as itching, redness, hives or a rash on the older Egrifta. The US label says to stop Egrifta SV at once if this is suspected and to get medical help quickly.",
+        "de": "In Studien mit Menschen mit HIV hatten 4 % mit dem älteren Egrifta allergische Reaktionen wie Juckreiz, Rötung, Nesselsucht oder Ausschlag. Laut US-Fachinformation wird Egrifta SV bei Verdacht sofort abgesetzt und schnell ärztliche Hilfe geholt."
       },
       "sources": [
         {
@@ -363,6 +475,14 @@
           "name": "Egrifta SV (USA)",
           "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
           "quote": "Hypersensitivity reactions occurred in 4% of patients treated with EGRIFTA in clinical trials. Reactions included pruritus, erythema, flushing, urticaria, and rash. In cases of suspected hypersensitivity reactions, advise patients to seek prompt medical attention and immediately discontinue treatment with EGRIFTA SV.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Seven hundred and forty (740) HIV-infected patients with lipodystrophy and excess abdominal fat were treated with EGRIFTA in clinical trials",
           "checkedBy": "openFda",
           "checkedOn": "2027-01-01"
         }
@@ -375,8 +495,8 @@
       ],
       "aspect": "sideEffects",
       "text": {
-        "en": "In the first 26 weeks, 25% had reactions at the injection site with the older Egrifta, such as redness, itching, pain or bruising. With placebo it was 14%.",
-        "de": "In den ersten 26 Wochen hatten 25 % mit dem älteren Egrifta Reaktionen an der Einstichstelle, etwa Rötung, Juckreiz, Schmerz oder blaue Flecken. Mit Placebo waren es 14 %."
+        "en": "In the first 26 weeks, 25% of people with HIV had reactions at the injection site with the older Egrifta, such as redness, itching, pain or bruising. With placebo it was 14%.",
+        "de": "In den ersten 26 Wochen hatten 25 % der Menschen mit HIV mit dem älteren Egrifta Reaktionen an der Einstichstelle, etwa Rötung, Juckreiz, Schmerz oder blaue Flecken. Mit Placebo waren es 14 %."
       },
       "sources": [
         {
@@ -384,6 +504,35 @@
           "name": "Egrifta SV (USA)",
           "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
           "quote": "injection site erythema, pruritus, pain, irritation, and bruising. The incidence of injection site reactions was 25% in EGRIFTA treated patients and 14% in placebo-treated patients during the first 26 weeks of treatment in clinical trials.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        },
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Seven hundred and forty (740) HIV-infected patients with lipodystrophy and excess abdominal fat were treated with EGRIFTA in clinical trials",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "tesamorelin_side_effects",
+      "compounds": [
+        "tesamorelin"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In 26 weeks, 13% of people with HIV had joint pain with the older Egrifta (placebo 11%), 6% muscle pain (2%), 6% water in the arms or legs (2%) and 5% tingling or similar sensations (2%).",
+        "de": "In 26 Wochen hatten 13 % der Menschen mit HIV mit dem älteren Egrifta Gelenkschmerzen (Placebo 11 %), 6 % Muskelschmerzen (2 %), 6 % Wasser in Armen oder Beinen (2 %) und 5 % Kribbeln oder ähnliche Empfindungen (2 %)."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Egrifta SV (USA)",
+          "setId": "3d783378-b02d-4f19-99dd-0fc91a042224",
+          "quote": "Seven hundred and forty (740) HIV-infected patients with lipodystrophy and excess abdominal fat were treated with EGRIFTA in clinical trials […] Table 1. Adverse Reactions Reported in ≥ 1% and More Frequent in EGRIFTA –treated than Placebo Patients during the 26-Week Phase (Combined Studies) […] Preferred Term Placebo (N=263) EGRIFTA (N=543) Injection site reaction* Arthralgia Pain in extremity Myalgia Edema peripheral Paresthesia Hypoesthesia Rash Dyspepsia Musculoskeletal pain Pain Pruritus Vomiting Musculoskeletal stiffness Blood creatine phosphokinase increased Carpal tunnel syndrome Joint swelling Muscle strain Night sweats Palpitations 6 11 5 2 2 2 2 2 1 1 1 1 0 0 0 0 0 0 0 0 17 13 6 6 6 5 4 4 2 2 2 2 3 2 1 1 1 1 1 1",
           "checkedBy": "openFda",
           "checkedOn": "2027-01-01"
         }
@@ -469,8 +618,8 @@
       ],
       "aspect": "warnings",
       "text": {
-        "en": "The US label of Egrifta SV says to consider stopping it in critically ill people. After large surgery, severe injuries or lung failure, more people died on high amounts of growth hormone, which Egrifta SV makes the body release.",
-        "de": "Laut US-Fachinformation von Egrifta SV ist bei lebensbedrohlich Kranken ein Absetzen zu erwägen. Nach großen Operationen, schweren Verletzungen oder Lungenversagen starben mehr Menschen mit viel Wachstumshormon, das Egrifta SV den Körper ausschütten lässt."
+        "en": "The US label of Egrifta SV says to consider stopping it in critically ill people, as it makes the body release growth hormone. Large amounts of growth hormone given as a medicine led to more deaths after large surgery, severe injuries or lung failure.",
+        "de": "Laut US-Fachinformation von Egrifta SV ist bei lebensbedrohlich Kranken ein Absetzen zu erwägen, da es den Körper Wachstumshormon ausschütten lässt. Große Mengen Wachstumshormon als Medikament führten nach großen Operationen, schweren Verletzungen oder Lungenversagen zu mehr Todesfällen."
       },
       "sources": [
         {
