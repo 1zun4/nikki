@@ -17,6 +17,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/providers/course_provider.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/data/providers/household.dart';
 import 'package:mona/data/providers/linked_app_provider.dart';
@@ -68,6 +69,7 @@ void main() async {
                       household.yours.meals.fetchMeals(),
                     ]))),
         ChangeNotifierProvider(create: (_) => FactProvider()),
+        ChangeNotifierProvider(create: (_) => CourseProvider()),
         ChangeNotifierProvider(
             create: (_) => AppThemeProvider(preferencesService)),
         ChangeNotifierProvider(

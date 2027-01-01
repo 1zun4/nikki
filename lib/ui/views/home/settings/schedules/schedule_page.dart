@@ -38,6 +38,7 @@ import 'package:mona/ui/views/home/settings/schedules/edit_schedule/regimen_acti
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
 import 'package:mona/ui/views/supplies/stocked_page.dart';
+import 'package:mona/ui/widgets/about_compound_tile.dart';
 import 'package:mona/ui/widgets/adherence_card.dart';
 import 'package:mona/ui/widgets/coming_doses_card.dart';
 import 'package:mona/ui/widgets/dose_tile.dart';
@@ -160,6 +161,7 @@ class SchedulePage extends StatelessWidget {
                     subtitle: t.notes,
                   ),
               ]),
+              _card([AboutCompoundTile(schedule.molecule)]),
               ..._steps(context, regimen),
               if (!isAsNeeded || adherence.total > 0)
                 AdherenceCard([

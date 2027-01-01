@@ -328,6 +328,12 @@ class SupplyItemProvider extends ChangeNotifier {
         .toList();
   }
 
+  Set<String> blendedIn(String compound) => {
+        for (final it in stock)
+          if (it.molecule?.normalizedName == compound)
+            for (final part in it.parts) part.normalizedCompound,
+      }..remove(compound);
+
   List<MedicationSupplyItem> getItemsInOtherUnit(Molecule molecule,
           AdministrationRoute administrationRoute, Ester? ester) =>
       [

@@ -816,6 +816,21 @@ void main() {
     expect(preferences.shadedCompound, 'biotin');
   });
 
+  test('the progress in the course round-trips through backup', () async {
+    await preferences.setLessonDone('iu', isDone: true);
+    await preferences.setLessonDone('mixing', isDone: true);
+    await preferences.setLessonDone('iu', isDone: false);
+    await preferences.setLastLesson('storage');
+    final content = await backup();
+    await preferences.setLessonDone('iu', isDone: true);
+    await preferences.setLastLesson('iu');
+
+    await restore(content);
+
+    expect(preferences.doneLessons, {'mixing'});
+    expect(preferences.lastLesson, 'storage');
+  });
+
   test('measurements and per-person body settings round-trip through backup',
       () async {
     await db.measurementRepository.insert(Measurement(

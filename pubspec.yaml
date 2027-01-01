@@ -152,6 +152,7 @@ flutter:
 
   assets:
     - assets/
+    - assets/course/
     - assets/facts/
     - assets/pharmacie/fioles/
     - assets/pharmacie/tablets/

@@ -13,7 +13,6 @@ import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/fact_provider.dart';
-import 'package:mona/ui/views/home/settings/facts_page.dart';
 
 import '../../fixtures.dart';
 
@@ -329,57 +328,6 @@ void main() {
           reason: '${fact.id} DE label too long: ${fact.label!.de}',
         );
       }
-    });
-
-    test('FactsPage compound filter matches by compound field, not text search',
-        () {
-      final topics = [
-        for (final file in Directory('assets/facts')
-            .listSync()
-            .whereType<File>()
-            .where((f) => f.path.endsWith('.json')))
-          FactTopicMapper.fromJson(file.readAsStringSync()),
-      ];
-      final withExtraMention = [
-        ...topics,
-        FactTopic(
-          title: LocalizedText(en: 'Unrelated', de: 'Unabhängig'),
-          facts: [
-            Fact(
-              id: 'mentions_tirzepatide_in_text_only',
-              compounds: const ['iron'],
-              text: LocalizedText(
-                en: 'Mentions tirzepatide in prose only.',
-                de: 'Erwähnt Tirzepatid nur im Text.',
-              ),
-              sources: [
-                FactSource(
-                  kind: SourceKind.report,
-                  name: 'Source',
-                  url: 'https://example.org',
-                  quote: 'Quote',
-                  checkedBy: QuoteCheck.hand,
-                  checkedOn: DateTime.utc(2026, 12, 31),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ];
-
-      final filtered = matchingFactTopics(
-        withExtraMention,
-        '',
-        compounds: const {'tirzepatide'},
-      );
-      final ids = [
-        for (final topic in filtered) ...topic.facts.map((f) => f.id)
-      ];
-      expect(
-        ids,
-        containsAll(['tirzepatide_oral_medicines', 'tirzepatide_half_life']),
-      );
-      expect(ids, isNot(contains('mentions_tirzepatide_in_text_only')));
     });
   });
 

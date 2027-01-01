@@ -5363,6 +5363,210 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Everything for {time}'
   String everythingFor({required Object time}) => 'Everything for ${time}';
 
+  /// en: 'Library'
+  String get library => 'Library';
+
+  /// en: 'Find a name'
+  String get librarySearch => 'Find a name';
+
+  /// en: 'In your diary'
+  String get libraryInDiary => 'In your diary';
+
+  /// en: 'Own compounds'
+  String get libraryOwn => 'Own compounds';
+
+  /// en: 'By topic'
+  String get libraryTopics => 'By topic';
+
+  /// en: 'The topics help you find a name. They don't say what a compound does.'
+  String get libraryTopicsHint =>
+      'The topics help you find a name. They don\'t say what a compound does.';
+
+  /// en: 'No compound with this name'
+  String get libraryNoMatch => 'No compound with this name';
+
+  /// en: 'Search all facts for “{query}”'
+  String librarySearchFacts({required Object query}) =>
+      'Search all facts for “${query}”';
+
+  /// en: 'Weight and blood sugar'
+  String get topicWeightAndBloodSugar => 'Weight and blood sugar';
+
+  /// en: 'Hormones'
+  String get topicHormones => 'Hormones';
+
+  /// en: 'Hormone blockers'
+  String get topicHormoneBlockers => 'Hormone blockers';
+
+  /// en: 'Growth hormone and muscle'
+  String get topicGrowthHormoneAndMuscle => 'Growth hormone and muscle';
+
+  /// en: 'Tissue and immune system'
+  String get topicTissueAndImmuneSystem => 'Tissue and immune system';
+
+  /// en: 'Skin, hair and tan'
+  String get topicSkinAndHair => 'Skin, hair and tan';
+
+  /// en: 'Sexuality and fertility'
+  String get topicSexualityAndFertility => 'Sexuality and fertility';
+
+  /// en: 'Brain and sleep'
+  String get topicBrainAndSleep => 'Brain and sleep';
+
+  /// en: 'Cells and aging'
+  String get topicCellsAndAging => 'Cells and aging';
+
+  /// en: 'Vitamins'
+  String get topicVitamins => 'Vitamins';
+
+  /// en: 'Minerals and more'
+  String get topicMineralsAndNutrients => 'Minerals and more';
+
+  /// en: 'Other medicines'
+  String get topicOtherMedicines => 'Other medicines';
+
+  /// en: 'No facts in Nikki'
+  String get noFacts => 'No facts in Nikki';
+
+  /// en: 'Nikki has no facts on {name}.'
+  String noFactsOn({required Object name}) => 'Nikki has no facts on ${name}.';
+
+  /// en: 'Nikki has no facts on {name} as a combination. Below are the facts on its parts.'
+  String onlyFactsOnParts({required Object name}) =>
+      'Nikki has no facts on ${name} as a combination. Below are the facts on its parts.';
+
+  /// en: 'About {name}'
+  String aboutCompound({required Object name}) => 'About ${name}';
+
+  /// en: 'Approval and authorities'
+  String get aspectStatus => 'Approval and authorities';
+
+  /// en: 'What it is'
+  String get aspectMechanism => 'What it is';
+
+  /// en: 'Studied in people'
+  String get aspectStudied => 'Studied in people';
+
+  /// en: 'Dose in the label or a study'
+  String get aspectDose => 'Dose in the label or a study';
+
+  /// en: 'How to take it'
+  String get aspectTaking => 'How to take it';
+
+  /// en: 'Side effects'
+  String get aspectSideEffects => 'Side effects';
+
+  /// en: 'Warnings'
+  String get aspectWarnings => 'Warnings';
+
+  /// en: 'Storage'
+  String get aspectStorage => 'Storage';
+
+  /// en: 'Units'
+  String get aspectUnits => 'Units';
+
+  /// en: 'Blood tests'
+  String get aspectLabs => 'Blood tests';
+
+  /// en: 'About several: {names}'
+  String factsAboutSeveral({required Object names}) =>
+      'About several: ${names}';
+
+  /// en: 'About {names}'
+  String factsAbout({required Object names}) => 'About ${names}';
+
+  /// en: 'On a part of it: {names}'
+  String factsOnPart({required Object names}) => 'On a part of it: ${names}';
+
+  /// en: 'Together with {names}'
+  String factsTogetherWith({required Object names}) => 'Together with ${names}';
+
+  /// en: 'medicines you swallow'
+  String get swallowedMedicines => 'medicines you swallow';
+
+  /// en: '{names} and {last}'
+  String namesJoined({required Object names, required Object last}) =>
+      '${names} and ${last}';
+
+  /// en: 'Course'
+  String get course => 'Course';
+
+  /// en: 'Short lessons made of facts with their sources'
+  String get courseDescription =>
+      'Short lessons made of facts with their sources';
+
+  /// en: 'Start with the first lesson'
+  String get courseStart => 'Start with the first lesson';
+
+  /// en: 'Continue'
+  String get courseContinue => 'Continue';
+
+  /// en: 'Done'
+  String get lessonDone => 'Done';
+
+  /// en: 'Mark as done'
+  String get lessonMarkDone => 'Mark as done';
+
+  /// en: 'Mark as not done'
+  String get lessonMarkOpen => 'Mark as not done';
+
+  /// en: 'Next lesson'
+  String get lessonNext => 'Next lesson';
+
+  /// en: 'Example with made-up numbers'
+  String get courseExample => 'Example with made-up numbers';
+
+  /// en: 'Powder'
+  String get examplePowder => 'Powder';
+
+  /// en: 'Liquid added'
+  String get exampleLiquid => 'Liquid added';
+
+  /// en: 'Dose'
+  String get exampleDose => 'Dose';
+
+  /// en: 'Draw with {liquid} added'
+  String exampleDraw({required Object liquid}) => 'Draw with ${liquid} added';
+
+  /// en: '{amount} of vitamin D'
+  String exampleVitaminD({required Object amount}) => '${amount} of vitamin D';
+
+  /// en: 'Try the mixing calculator'
+  String get placeMixingCalculator => 'Try the mixing calculator';
+
+  /// en: 'Try the half-life calculator'
+  String get placeHalfLifeCalculator => 'Try the half-life calculator';
+
+  /// en: 'Enter a vial'
+  String get placeNewVial => 'Enter a vial';
+
+  /// en: 'Create a schedule'
+  String get placeNewSchedule => 'Create a schedule';
+
+  /// en: 'Open the dose calendar'
+  String get placeDoseCalendar => 'Open the dose calendar';
+
+  /// en: 'Manage your application sites'
+  String get placeSites => 'Manage your application sites';
+
+  /// en: 'Write down symptoms'
+  String get placeSymptoms => 'Write down symptoms';
+
+  /// en: 'Enter a blood test'
+  String get placeNewBloodTest => 'Enter a blood test';
+
+  /// en: 'Choose your units'
+  String get placeUnits => 'Choose your units';
+
+  /// en: 'Open your measurements'
+  String get placeMeasurements => 'Open your measurements';
+
+  /// en: 'See everything on one chart'
+  String get placeOverview => 'See everything on one chart';
+
+  /// en: 'Search all facts'
+  String get placeFacts => 'Search all facts';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -5983,6 +6187,38 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} week',
         other: '${count} weeks',
+      );
+
+  /// en: '(one) {{count} fact} (other) {{count} facts}'
+  String factCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} fact',
+        other: '${count} facts',
+      );
+
+  /// en: '(one) {{count} fact on its parts} (other) {{count} facts on its parts}'
+  String factCountOfParts({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} fact on its parts',
+        other: '${count} facts on its parts',
+      );
+
+  /// en: '(one) {{count} warning} (other) {{count} warnings}'
+  String jumpToWarnings({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} warning',
+        other: '${count} warnings',
+      );
+
+  /// en: '(one) {After {count} half-life} (other) {After {count} half-lives}'
+  String exampleAfterHalfLives({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'After ${count} half-life',
+        other: 'After ${count} half-lives',
       );
 }
 
@@ -8019,6 +8255,83 @@ extension on Translations {
           'clearDays' => 'Clear',
           'everythingFor' => ({required Object time}) =>
               'Everything for ${time}',
+          'library' => 'Library',
+          'librarySearch' => 'Find a name',
+          'libraryInDiary' => 'In your diary',
+          'libraryOwn' => 'Own compounds',
+          'libraryTopics' => 'By topic',
+          'libraryTopicsHint' =>
+            'The topics help you find a name. They don\'t say what a compound does.',
+          'libraryNoMatch' => 'No compound with this name',
+          'librarySearchFacts' => ({required Object query}) =>
+              'Search all facts for “${query}”',
+          'topicWeightAndBloodSugar' => 'Weight and blood sugar',
+          'topicHormones' => 'Hormones',
+          'topicHormoneBlockers' => 'Hormone blockers',
+          'topicGrowthHormoneAndMuscle' => 'Growth hormone and muscle',
+          'topicTissueAndImmuneSystem' => 'Tissue and immune system',
+          'topicSkinAndHair' => 'Skin, hair and tan',
+          'topicSexualityAndFertility' => 'Sexuality and fertility',
+          'topicBrainAndSleep' => 'Brain and sleep',
+          'topicCellsAndAging' => 'Cells and aging',
+          'topicVitamins' => 'Vitamins',
+          'topicMineralsAndNutrients' => 'Minerals and more',
+          'topicOtherMedicines' => 'Other medicines',
+          'noFacts' => 'No facts in Nikki',
+          'noFactsOn' => ({required Object name}) =>
+              'Nikki has no facts on ${name}.',
+          'onlyFactsOnParts' => ({required Object name}) =>
+              'Nikki has no facts on ${name} as a combination. Below are the facts on its parts.',
+          'aboutCompound' => ({required Object name}) => 'About ${name}',
+          'aspectStatus' => 'Approval and authorities',
+          'aspectMechanism' => 'What it is',
+          'aspectStudied' => 'Studied in people',
+          'aspectDose' => 'Dose in the label or a study',
+          'aspectTaking' => 'How to take it',
+          'aspectSideEffects' => 'Side effects',
+          'aspectWarnings' => 'Warnings',
+          'aspectStorage' => 'Storage',
+          'aspectUnits' => 'Units',
+          'aspectLabs' => 'Blood tests',
+          'factsAboutSeveral' => ({required Object names}) =>
+              'About several: ${names}',
+          'factsAbout' => ({required Object names}) => 'About ${names}',
+          'factsOnPart' => ({required Object names}) =>
+              'On a part of it: ${names}',
+          'factsTogetherWith' => ({required Object names}) =>
+              'Together with ${names}',
+          'swallowedMedicines' => 'medicines you swallow',
+          'namesJoined' => ({required Object names, required Object last}) =>
+              '${names} and ${last}',
+          'course' => 'Course',
+          'courseDescription' =>
+            'Short lessons made of facts with their sources',
+          'courseStart' => 'Start with the first lesson',
+          'courseContinue' => 'Continue',
+          'lessonDone' => 'Done',
+          'lessonMarkDone' => 'Mark as done',
+          'lessonMarkOpen' => 'Mark as not done',
+          'lessonNext' => 'Next lesson',
+          'courseExample' => 'Example with made-up numbers',
+          'examplePowder' => 'Powder',
+          'exampleLiquid' => 'Liquid added',
+          'exampleDose' => 'Dose',
+          'exampleDraw' => ({required Object liquid}) =>
+              'Draw with ${liquid} added',
+          'exampleVitaminD' => ({required Object amount}) =>
+              '${amount} of vitamin D',
+          'placeMixingCalculator' => 'Try the mixing calculator',
+          'placeHalfLifeCalculator' => 'Try the half-life calculator',
+          'placeNewVial' => 'Enter a vial',
+          'placeNewSchedule' => 'Create a schedule',
+          'placeDoseCalendar' => 'Open the dose calendar',
+          'placeSites' => 'Manage your application sites',
+          'placeSymptoms' => 'Write down symptoms',
+          'placeNewBloodTest' => 'Enter a blood test',
+          'placeUnits' => 'Choose your units',
+          'placeMeasurements' => 'Open your measurements',
+          'placeOverview' => 'See everything on one chart',
+          'placeFacts' => 'Search all facts',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -8489,6 +8802,30 @@ extension on Translations {
                 count,
                 one: '${count} week',
                 other: '${count} weeks',
+              ),
+          'factCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} fact',
+                other: '${count} facts',
+              ),
+          'factCountOfParts' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} fact on its parts',
+                other: '${count} facts on its parts',
+              ),
+          'jumpToWarnings' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} warning',
+                other: '${count} warnings',
+              ),
+          'exampleAfterHalfLives' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: 'After ${count} half-life',
+                other: 'After ${count} half-lives',
               ),
           _ => null,
         };

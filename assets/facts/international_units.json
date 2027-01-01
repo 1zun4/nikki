@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "International units (IU)",
+    "de": "Internationale Einheiten (IE)"
+  },
+  "facts": [
+    {
+      "id": "iu_clotting_factors",
+      "text": {
+        "en": "For most clotting factors, 1 IU is not a weight: it is the amount in 1 mL of normal blood plasma mixed from several people.",
+        "de": "Bei den meisten Gerinnungsfaktoren ist 1 IE kein Gewicht, sondern die Menge in 1 ml normalem Blutplasma, das von mehreren Menschen gemischt ist."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "17427063",
+          "doi": "10.1055/s-2007-971815",
+          "quote": "Most plasma coagulation factors and inhibitors are calibrated in International Units (IU), which are defined as the amount of analyte in 1 mL of normal pooled plasma.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

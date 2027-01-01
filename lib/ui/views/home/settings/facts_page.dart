@@ -14,10 +14,9 @@ import 'package:provider/provider.dart';
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 class FactsPage extends StatefulWidget {
-  const FactsPage({super.key, this.compounds, this.title});
+  const FactsPage({super.key, this.query = ''});
 
-  final Set<String>? compounds;
-  final String? title;
+  final String query;
 
   @override
   State<FactsPage> createState() => _FactsPageState();
@@ -26,7 +25,7 @@ class FactsPage extends StatefulWidget {
 /// @agent claude-opus-5-6
 /// @agent gemini-4-neon
 class _FactsPageState extends State<FactsPage> {
-  final _search = TextEditingController();
+  late final _search = TextEditingController(text: widget.query);
 
   @override
   void dispose() {
@@ -37,14 +36,10 @@ class _FactsPageState extends State<FactsPage> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<FactProvider>();
-    final topics = matchingFactTopics(
-      provider.topics,
-      _search.text,
-      compounds: widget.compounds,
-    );
+    final topics = matchingFactTopics(provider.topics, _search.text);
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? t.facts)),
+      appBar: AppBar(title: Text(t.facts)),
       body: Column(
         children: [
           Padding(
@@ -113,32 +108,37 @@ class _TopicView extends StatelessWidget {
 @visibleForTesting
 List<FactTopic> matchingFactTopics(
   List<FactTopic> topics,
-  String query, {
-  Set<String>? compounds,
-}) {
+  String query,
+) {
   final words = _normalize(query)
       .split(RegExp(r'\s+'))
       .where((word) => word.isNotEmpty)
       .toList();
-  bool namesCompound(Fact fact) =>
-      compounds == null ||
-      fact.compounds.any(compounds.contains) ||
-      fact.alongside.any(compounds.contains);
   return [
     for (final FactTopic(:title, :facts) in topics)
       if ([
         for (final fact in facts)
-          if (namesCompound(fact) &&
-              words.every(_searchable(title, fact).contains))
-            fact,
+          if (words.every(_searchable(title, fact).contains)) fact,
       ]
           case final matched when matched.isNotEmpty)
         FactTopic(title: title, facts: matched),
   ].sortedBy((topic) => topic.title.localized.toLowerCase());
 }
 
+final _searchTexts = Expando<({AppLocale locale, String text})>();
+
 /// @agent claude-opus-5-6
-String _searchable(LocalizedText title, Fact fact) => _normalize([
+String _searchable(LocalizedText title, Fact fact) {
+  final locale = LocaleSettings.currentLocale;
+  final known = _searchTexts[fact];
+  if (known != null && known.locale == locale) return known.text;
+  final text = _searchTextOf(title, fact);
+  _searchTexts[fact] = (locale: locale, text: text);
+  return text;
+}
+
+/// @agent claude-opus-5-6
+String _searchTextOf(LocalizedText title, Fact fact) => _normalize([
       title.en,
       title.de,
       for (final Statement(:text, :sources) in fact.statements) ...[

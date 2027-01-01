@@ -400,7 +400,7 @@ void main() {
   });
 
   test('number matching ignores compound words, one and subscript 2', () {
-    expect(_quotedNumbers('One group had forty-five two-by-two CO₂'), isEmpty);
+    expect(_quotedNumbers('One group had forty-six two-by-two CO₂'), isEmpty);
     expect(_quotedNumbers('Fourteen adults, eight-hour and 120 643 patients'),
         [14, 8, 120643]);
   });
@@ -452,6 +452,9 @@ void _expectOnlyKeys(
 }
 
 const _words = {
+  'forty-five': 45,
+  'forty-one': 41,
+  'fifty-one': 51,
   'seventy-seven': 77,
   'seventy-three': 73,
   'thirty-seven': 37,

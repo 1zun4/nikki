@@ -34,8 +34,9 @@ String localizedNumber(num value, {int digits = 3}) {
 }
 
 /// @agent claude-opus-5-6
-String localizedPercent(double share) =>
-    (_format(isPercent: true)..maximumFractionDigits = share < 0.1 ? 1 : 0)
+String localizedPercent(double share, {int? digits}) =>
+    (_format(isPercent: true)
+          ..maximumFractionDigits = digits ?? (share < 0.1 ? 1 : 0))
         .format(share);
 
 /// @agent claude-opus-5-6

@@ -2,27 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/fact.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/providers/diary.dart';
 import 'package:mona/data/providers/fact_provider.dart';
 import 'package:mona/i18n/helpers/fact_l10n.dart';
+import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
-import 'package:mona/ui/views/home/settings/facts_page.dart';
+import 'package:mona/ui/views/library/compound_page.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 const _initialFactLimit = 3;
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class CollapsibleFactsCard extends StatefulWidget {
   final List<Fact> facts;
   final String? allFactsLabel;
-  final Set<String>? allFactsCompounds;
+  final Molecule? allFactsOn;
 
   const CollapsibleFactsCard({
     super.key,
     required this.facts,
     this.allFactsLabel,
-    this.allFactsCompounds,
+    this.allFactsOn,
   });
 
   @override
@@ -30,15 +33,16 @@ class CollapsibleFactsCard extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _CollapsibleFactsCardState extends State<CollapsibleFactsCard> {
   bool _showAll = false;
 
   @override
   Widget build(BuildContext context) {
-    final hasAllLink = widget.allFactsLabel != null &&
-        widget.allFactsCompounds != null &&
-        widget.allFactsCompounds!.isNotEmpty;
-    if (widget.facts.isEmpty && !hasAllLink) return const SizedBox.shrink();
+    final allFactsOn = widget.allFactsOn;
+    if (widget.facts.isEmpty && allFactsOn == null) {
+      return const SizedBox.shrink();
+    }
     final factProvider = context.watchOrNull<FactProvider>();
     final visibleFacts = _showAll || widget.facts.length <= _initialFactLimit
         ? widget.facts
@@ -62,22 +66,14 @@ class _CollapsibleFactsCardState extends State<CollapsibleFactsCard> {
             leading: const Icon(Symbols.expand_more_rounded),
             onTap: () => setState(() => _showAll = true),
           ),
-        if (hasAllLink)
+        if (allFactsOn != null)
           TappableListTile(
             key: const ValueKey('allFactsOnCompound'),
-            title: widget.allFactsLabel!,
+            title: widget.allFactsLabel ??
+                t.allFactsOn(name: allFactsOn.localizedName),
             leading: const Icon(Symbols.menu_book_rounded),
             trailing: const Icon(Symbols.chevron_right_rounded),
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => FactsPage(
-                    compounds: widget.allFactsCompounds,
-                    title: widget.allFactsLabel!,
-                  ),
-                ),
-              );
-            },
+            onTap: () => openCompound(context, allFactsOn),
           ),
       ],
     );

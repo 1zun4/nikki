@@ -47,6 +47,7 @@ import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/extensions/dose_state_look.dart';
 import 'package:mona/ui/views/home/dose_answers.dart';
 import 'package:mona/ui/views/supplies/strength_change.dart';
+import 'package:mona/ui/widgets/about_compound_tile.dart';
 import 'package:mona/ui/widgets/count_entry_tile.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/draw_card.dart';
@@ -832,7 +833,12 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               onChanged: _refresh,
               inputType: TextInputType.multiline,
               multiline: true,
-            )
+            ),
+            M3ESegmentedColumn(
+              padding: EdgeInsets.zero,
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              children: [AboutCompoundTile(widget.schedule.molecule)],
+            ),
           ],
         );
       },

@@ -24,6 +24,7 @@ import 'package:mona/ui/views/supplies/stocked_page.dart';
 import 'package:mona/ui/views/supplies/used_by_card.dart';
 import 'package:mona/ui/views/supplies/vial_contents_card.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
+import 'package:mona/ui/widgets/about_compound_tile.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
@@ -248,6 +249,7 @@ class _MixPageState extends State<MixPage> with Saving<MixPage> {
         ),
         KeptForTile(part),
         FilesCard(holder: part.holder, id: part.id),
+        TitledCard(children: [AboutCompoundTile(molecule)]),
       ],
     );
   }

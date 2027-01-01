@@ -53,7 +53,6 @@ import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/settings/compounds/compound_form_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/compounds_page.dart';
 import 'package:mona/ui/views/home/settings/compounds/multi_nutrient_tablet_page.dart';
-import 'package:mona/ui/views/home/settings/facts_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_scheduling_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/new_schedule_main_info_page.dart';
@@ -61,6 +60,7 @@ import 'package:mona/ui/views/home/settings/schedules/new_schedule_scheduling_pa
 import 'package:mona/ui/views/home/take_medication_page.dart';
 import 'package:mona/ui/views/intakes/edit_intake_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/edit_blood_test_page.dart';
+import 'package:mona/ui/views/library/compound_page.dart';
 import 'package:mona/ui/views/supplies/edit_item_page.dart';
 import 'package:mona/ui/views/supplies/new_medication_item_specifics_page.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
@@ -648,8 +648,7 @@ void main() {
         body: SingleChildScrollView(
           child: CollapsibleFactsCard(
             facts: ironFacts,
-            allFactsLabel: 'All facts on Iron',
-            allFactsCompounds: const {'iron'},
+            allFactsOn: const Molecule(name: 'iron', massUnit: 'mg'),
           ),
         ),
       )));
@@ -670,7 +669,7 @@ void main() {
 
       await tapVisible(
           tester, find.byKey(const ValueKey('allFactsOnCompound')));
-      expect(find.byType(FactsPage), findsOneWidget);
+      expect(find.byType(CompoundPage), findsOneWidget);
     });
 
     testWidgets(

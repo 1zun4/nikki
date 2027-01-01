@@ -1,0 +1,73 @@
+{
+  "title": {
+    "en": "Half-life and steady state",
+    "de": "Halbwertszeit und Steady State"
+  },
+  "facts": [
+    {
+      "id": "half_life_meaning",
+      "text": {
+        "en": "After one half-life, 50% of the initial amount of a medicine has left the body.",
+        "de": "Nach einer Halbwertszeit sind 50 % der anfänglichen Menge eines Medikaments aus dem Körper verschwunden."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "32119385",
+          "quote": "after one half-life, 50% of the initial drug amount is removed from the body.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "half_life_exceptions",
+      "text": {
+        "en": "Most medicines leave the body faster the higher their level in the blood is. A few substances, for example alcohol, leave by the same amount in the same time, no matter how much there was at the start.",
+        "de": "Die meisten Medikamente verlassen den Körper umso schneller, je höher ihr Spiegel im Blut ist. Bei wenigen Stoffen, zum Beispiel Alkohol, ist es in gleicher Zeit immer die gleiche Menge, egal wie viel es anfangs war."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "32119385",
+          "quote": "Most clinically relevant drugs follow first-order pharmacokinetics, meaning their drug-elimination rates are directly proportional to plasma concentrations. In contrast, a few drugs follow zero-order elimination, in which the drug amount decreases by a constant amount over time, regardless of initial concentration, for example, ethanol.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "steady_state_days",
+      "text": {
+        "en": "The tablet filgotinib has a half-life of 4.9 to 10.7 hours, and its level was steady by day 2. Its breakdown product has one of 19.6 to 27.3 hours and was steady by day 4. The authors work or worked for its makers.",
+        "de": "Die Tablette Filgotinib hat eine Halbwertszeit von 4,9 bis 10,7 Stunden, ihr Spiegel war an Tag 2 gleichmäßig. Ihr Abbauprodukt hat eine von 19,6 bis 27,3 Stunden und war es an Tag 4. Die Autoren arbeiten oder arbeiteten für die Hersteller."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "35637376",
+          "doi": "10.1007/s40262-022-01129-y",
+          "quote": "Filgotinib is absorbed extensively and rapidly after oral dosing […] Consistent with their terminal elimination half-lives (4.9-10.7 h for filgotinib and 19.6-27.3 h for the primary metabolite), steady state in plasma is reached by day 2 for filgotinib and day 4 for its metabolite. […] Florence Namour is an employee of Galapagos SASU. Kacey Anderson and Cara Nelson are former employees of Gilead Sciences, Inc., and hold stock in the company. Chantal Tasset is an employee of Galapagos NV.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "steady_state_weeks",
+      "text": {
+        "en": "The medicine aripiprazole has a half-life of about 75 hours and its breakdown product one of about 94 hours. The levels of both are steady within 14 days.",
+        "de": "Das Medikament Aripiprazol hat eine Halbwertszeit von etwa 75 Stunden, sein Abbauprodukt eine von etwa 94 Stunden. Die Spiegel beider sind innerhalb von 14 Tagen gleichmäßig."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "16395846",
+          "quote": "The mean elimination half-lives are about 75 hours and 94 hours for aripiprazole and dehydroaripiprazole, respectively. Steady-state concentrations are attained within 14 days of dosing for both active moieties.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

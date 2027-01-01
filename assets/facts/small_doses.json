@@ -1,0 +1,71 @@
+{
+  "title": {
+    "en": "Drawing small doses",
+    "de": "Kleine Dosen aufziehen"
+  },
+  "facts": [
+    {
+      "id": "syringe_small_doses",
+      "text": {
+        "en": "Nurses drew up insulin with syringes for 30 units. For 1 unit they drew 1.23 units on average, for 10 units 10.1.",
+        "de": "Pflegekräfte zogen Insulin mit Spritzen für 30 Einheiten auf. Für 1 Einheit zogen sie im Schnitt 1,23 Einheiten auf, für 10 Einheiten 10,1."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 nurses",
+            "de": "5 Pflegekräfte"
+          },
+          "pmid": "9771255",
+          "doi": "10.1136/adc.79.1.59",
+          "quote": "1, 2, 5, and 10 U doses of soluble insulin (100 U/ml) were dispensed in random order 15 times […] by five nurses using 30 U syringes. […] For 1 U (mean (SD)): […] 1.23 (0.09) U (syringe); and for 10 U: […] 10.1 (0.1) U (syringe).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "pen_small_doses",
+      "text": {
+        "en": "Two kinds of insulin pen were set to 1 unit and gave 0.89 and 0.92 units on average. Set to 10 units, they gave 9.8 and 9.9.",
+        "de": "Zwei Arten von Insulin-Pens gaben bei 1 eingestellten Einheit im Schnitt 0,89 und 0,92 Einheiten ab. Bei 10 eingestellten waren es 9,8 und 9,9."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "5 new pens of each kind",
+            "de": "je 5 neue Pens"
+          },
+          "pmid": "9771255",
+          "doi": "10.1136/adc.79.1.59",
+          "quote": "1, 2, 5, and 10 U doses of soluble insulin (100 U/ml) were dispensed in random order 15 times from five new NovoPens (1.5 ml), five BD-Pens (1.5 ml) […] For 1 U (mean (SD)): 0.89 (0.04) U (NovoPen), 0.92 (0.03) U (BD-Pen) […] and for 10 U: 9.8 (0.1) U (NovoPen), 9.9 (0.1) U (BD-Pen)",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "syringe_overdrawn",
+      "text": {
+        "en": "People who care for children with diabetes drew up insulin doses of 2.5 to 3.5 units. They drew 0.22 units too much on average.",
+        "de": "Menschen, die Kinder mit Diabetes versorgen, zogen Insulindosen von 2,5 bis 3,5 Einheiten auf. Sie zogen im Schnitt 0,22 Einheiten zu viel auf."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "15 caretakers of children with diabetes",
+            "de": "15 Menschen, die Kinder mit Diabetes versorgen"
+          },
+          "pmid": "8720535",
+          "doi": "10.2337/diacare.19.1.56",
+          "quote": "Fifteen caretakers of children with IDDM were asked to deliver repeated small doses of insulin […] 2.75 +/- 0.13 U at 2.5 U, 3.19 +/- 0.13 U at 3.0 U, 3.55 +/- 0.13 U at 3.25 U, and 3.70 +/- 0.11 U at 3.5 U. […] Participants were not accurate in measuring small insulin doses, consistently overdrawing insulin by an average of 0.22 U.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}
