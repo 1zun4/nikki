@@ -232,6 +232,34 @@
       ]
     },
     {
+      "id": "dulaglutide_peak",
+      "compounds": [
+        "dulaglutide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 24,
+        "to": 72
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "With weekly injections under the skin, dulaglutide reaches its highest level in the blood after 24 to 72 hours, in the middle after 48 hours.",
+        "de": "Bei wöchentlichen Spritzen unter die Haut erreicht Dulaglutid seinen höchsten Stand im Blut nach 24 bis 72 Stunden, in der Mitte nach 48 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Trulicity (USA)",
+          "setId": "463050bd-2b1c-40f5-b3c3-0a04bb433309",
+          "quote": "Following subcutaneous administration, the time to maximum plasma concentration of dulaglutide at steady state ranges from 24 to 72 hours, with a median of 48 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "dulaglutide_dose_adults",
       "compounds": [
         "dulaglutide"

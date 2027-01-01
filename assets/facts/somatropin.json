@@ -79,6 +79,33 @@
           }
         }
       ]
+    },
+    {
+      "id": "somatropin_peak",
+      "compounds": [
+        "somatropin"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 4
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After an injection of Omnitrope, somatropin reaches its highest level in the blood after 4 hours.",
+        "de": "Nach einer Spritze Omnitrope erreicht Somatropin seinen höchsten Stand im Blut nach 4 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Omnitrope (USA)",
+          "setId": "58d84ffa-4056-4e36-ad67-7bd4aef444a5",
+          "quote": "The time to reach C max (t max ) for OMNITROPE was 4.0 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }

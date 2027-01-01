@@ -38,6 +38,33 @@
       ]
     },
     {
+      "id": "tamoxifen_peak",
+      "compounds": [
+        "tamoxifen"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 5
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After a single dose of 20 mg, tamoxifen reached its highest level in the blood after about 5 hours.",
+        "de": "Nach einer einzelnen Dosis von 20 mg erreichte Tamoxifen seinen höchsten Stand im Blut nach etwa 5 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Soltamox (USA)",
+          "setId": "1e6ff055-590c-41e6-9530-1fdf04cdbd02",
+          "quote": "Following a single oral dose of 20 mg tamoxifen, an average peak plasma concentration of 40 ng/mL (range 35 to 45 ng/mL) occurred approximately 5 hours after dosing.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "tamoxifen_boxed_warning",
       "compounds": [
         "tamoxifen"

@@ -14,6 +14,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/regimen.dart';
+import 'package:mona/data/model/time_to_peak.dart';
 import 'package:mona/data/model/vial_contents.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -38,6 +39,8 @@ class CompoundCurve {
   final Ester? ester;
   final HalfLife? halfLife;
   final Fact? source;
+  final TimeToPeak? timeToPeak;
+  final Fact? peakSource;
   final bool lacksInjectionType;
   final List<AmountAt> taken;
   final List<AmountAt> planned;
@@ -49,6 +52,8 @@ class CompoundCurve {
     this.ester,
     this.halfLife,
     this.source,
+    this.timeToPeak,
+    this.peakSource,
     this.lacksInjectionType = false,
     required this.taken,
     this.planned = const [],
@@ -64,6 +69,8 @@ class CompoundCurve {
 
   AmountAt? lastDoseAt(DateTime now) =>
       taken.lastWhereOrNull((dose) => !dose.time.isAfter(now));
+
+  double? get timeToPeakHours => timeToPeak?.middleHours;
 
   List<AmountAt> dosesFrom(DateTime now) => [
         ...taken,
@@ -194,21 +201,31 @@ List<CompoundCurve> compoundCurves({
     for (final MapEntry(:key, value: (molecule, doses)) in taken.entries)
       if (_halfLifeOf(molecule, key, compoundFor, facts)
           case (final halfLife, final source))
-        CompoundCurve(
-          molecule: molecule,
-          route: key.route,
+        if (sourcedTimeToPeak(
+          molecule,
+          key.route,
+          facts,
           injectionType: key.injectionType,
           ester: key.ester,
-          halfLife: halfLife,
-          source: source,
-          lacksInjectionType: halfLife == null &&
-              key.route == AdministrationRoute.injection &&
-              key.injectionType == null &&
-              measuredInMuscle
-                  .any((fact) => _isHalfLifeOf(fact, molecule, key.ester)),
-          taken: doses,
-          planned: planned[key] ?? const [],
-        ),
+        )
+            case final peak)
+          CompoundCurve(
+            molecule: molecule,
+            route: key.route,
+            injectionType: key.injectionType,
+            ester: key.ester,
+            halfLife: halfLife,
+            source: source,
+            timeToPeak: peak?.timeToPeak,
+            peakSource: peak,
+            lacksInjectionType: halfLife == null &&
+                key.route == AdministrationRoute.injection &&
+                key.injectionType == null &&
+                measuredInMuscle
+                    .any((fact) => _isHalfLifeOf(fact, molecule, key.ester)),
+            taken: doses,
+            planned: planned[key] ?? const [],
+          ),
   ].sortedByCompare((it) => it.taken.last.time, (a, b) => b.compareTo(a));
 }
 
@@ -235,6 +252,24 @@ List<CompoundCurve> compoundCurves({
 }
 
 /// @agent claude-opus-5-6
+Fact? sourcedTimeToPeak(
+  Molecule molecule,
+  AdministrationRoute route,
+  Iterable<Fact> facts, {
+  InjectionType? injectionType,
+  Ester? ester,
+}) {
+  if (injectionType == InjectionType.intravenous) return null;
+  return _named(
+    molecule,
+    route,
+    facts.where((fact) => fact.timeToPeak != null),
+    injectionType: injectionType,
+    ester: ester,
+  );
+}
+
+/// @agent claude-opus-5-6
 Fact? sourcedHalfLife(
   Molecule molecule,
   AdministrationRoute route,
@@ -242,11 +277,28 @@ Fact? sourcedHalfLife(
   InjectionType? injectionType,
   Ester? ester,
 }) {
+  return _named(
+    molecule,
+    route,
+    facts.where((fact) => fact.halfLife != null),
+    injectionType: injectionType,
+    ester: ester,
+  );
+}
+
+Fact? _named(
+  Molecule molecule,
+  AdministrationRoute route,
+  Iterable<Fact> facts, {
+  required InjectionType? injectionType,
+  required Ester? ester,
+}) {
   final name = route.nameInFacts(
     isIntravenous: injectionType == InjectionType.intravenous,
   );
   return facts.firstWhereOrNull((fact) =>
-      _isHalfLifeOf(fact, molecule, ester) &&
+      fact.ester == ester &&
+      fact.compounds.contains(molecule.normalizedName) &&
       (fact.holdsFor(name) ||
           route == AdministrationRoute.injection &&
               injectionType != null &&

@@ -17,18 +17,16 @@ enum TimeUnit {
 }
 
 /// @agent claude-opus-5-6
-@MappableClass(generateMethods: GenerateMethods.decode)
-class HalfLife with HalfLifeMappable {
-  final num from;
-  final num to;
-  final TimeUnit unit;
+mixin Timespan {
+  num get from;
 
-  HalfLife({required this.from, num? to, this.unit = TimeUnit.hours})
-      : to = to ?? from {
-    if (!isUsable(from) || !this.to.isFinite || this.to < from) {
-      throw ArgumentError('no half-life: $from to ${this.to}');
-    }
-  }
+  num get to;
+
+  TimeUnit get unit;
+
+  String get mentioned;
+
+  bool get followsTheDose;
 
   static bool isUsable(num value) => value > 0 && value.isFinite;
 
@@ -36,34 +34,65 @@ class HalfLife with HalfLifeMappable {
 
   double get longestHours => to * unit.inHours.toDouble();
 
+  double get middleHours => (shortestHours + longestHours) / 2;
+
   bool get isRange => from != to;
 
-  bool differsWidelyFrom(HalfLife other) {
+  bool differsWidelyFrom(Timespan other) {
     final ratio = (shortestHours + longestHours) /
         (other.shortestHours + other.longestHours);
     return ratio > 2 || ratio < 0.5;
   }
 
-  bool isIn(String quote) => _mention.allMatches(quote).any((mention) {
-        final sentence = _sentenceAround(quote, mention);
-        if (_tableRow.firstMatch(sentence.after) case final row?) {
-          final values = [
-            for (final value in _rowValue.allMatches(row[2]!))
-              _valueOf(value[1]!),
-          ];
-          return _unitOf(row[1]!) == unit &&
-              values.contains(from) &&
-              values.contains(to);
-        }
-        final quoted = _quantityAfter(mention, sentence);
-        return quoted != null &&
-            quoted.unit == unit &&
-            math.min(quoted.from, quoted.to) == from &&
-            math.max(quoted.from, quoted.to) == to;
-      });
+  bool isIn(String quote) {
+    final patterns = _patternsOf(mentioned);
+    return patterns.mention.allMatches(quote).any((mention) {
+      final sentence = _sentenceAround(quote, mention);
+      if (patterns.tableRow.firstMatch(sentence.after) case final row?) {
+        final values = [
+          for (final value in _rowValue.allMatches(row[2]!))
+            _valueOf(value[1]!),
+        ];
+        return _unitOf(row[1]!) == unit &&
+            values.contains(from) &&
+            values.contains(to);
+      }
+      return _quantitiesAfter(patterns, sentence, followsTheDose).any(
+          (quoted) =>
+              quoted.unit == unit &&
+              math.min(quoted.from, quoted.to) == from &&
+              math.max(quoted.from, quoted.to) == to);
+    });
+  }
+}
+
+/// @agent claude-opus-5-6
+@MappableClass(generateMethods: GenerateMethods.decode)
+class HalfLife with HalfLifeMappable, Timespan {
+  @override
+  final num from;
+  @override
+  final num to;
+  @override
+  final TimeUnit unit;
+
+  HalfLife({required this.from, num? to, this.unit = TimeUnit.hours})
+      : to = to ?? from {
+    if (!Timespan.isUsable(from) || !this.to.isFinite || this.to < from) {
+      throw ArgumentError('no half-life: $from to ${this.to}');
+    }
+  }
+
+  @override
+  String get mentioned => _halfLife;
+
+  @override
+  bool get followsTheDose => false;
 }
 
 typedef _Quantity = ({num from, num to, TimeUnit? unit});
+
+typedef _Patterns = ({RegExp mention, RegExp tableCell, RegExp tableRow});
 
 const _words = {
   'one': 1,
@@ -83,20 +112,13 @@ const _deviation = r'(?:\s*(?:±|\+/-)\s*\d+(?:[.·]\d+)?)?';
 const _time = r'(hours?|hrs?|h|days?|d|weeks?|months?|min(?:utes?)?|seconds?)';
 const _halfLife = r'(?:half-li(?:fe|ves)|\bt\s*(?:1/2|½))';
 
-final _mention = RegExp(_halfLife, caseSensitive: false);
 final _sentenceEnd = RegExp(r'\.(?!\d)|\[…\]');
-final _tableCell = RegExp(
-  '^$_halfLife\\s*\\($_time\\)\\*?\\s+($_number)(?![\\w.·])',
-  caseSensitive: false,
-);
-final _tableRow = RegExp(
-  '^$_halfLife\\s*\\($_time\\)((?:\\s+$_number\\s*±\\s*$_number)+)',
-  caseSensitive: false,
-);
 final _rowValue = RegExp('($_number)\\s*±');
+final _listedNumber = RegExp('(?:,|and)\\s*($_number)', caseSensitive: false);
 final _quantity = RegExp(
   '(?<![\\w.,·-])($_number)$_deviation'
   '(?:\\s*(?:-|–|to|vs)\\s*($_number)$_deviation)?'
+  '((?:\\s*(?:,|and)\\s*$_number$_deviation)*)'
   '\\s*$_time(?![\\w/^-])',
   caseSensitive: false,
 );
@@ -108,6 +130,23 @@ final _twoPhases = RegExp(
   r'\bbiphasic|\bdistribution and elimination\b',
   caseSensitive: false,
 );
+
+final _byMention = <String, _Patterns>{};
+
+_Patterns _patternsOf(String mentioned) => _byMention.putIfAbsent(
+      mentioned,
+      () => (
+        mention: RegExp(mentioned, caseSensitive: false),
+        tableCell: RegExp(
+          '^$mentioned\\s*\\($_time\\)\\*?\\s+($_number)(?![\\w.·])',
+          caseSensitive: false,
+        ),
+        tableRow: RegExp(
+          '^$mentioned\\s*\\($_time\\)((?:\\s+$_number\\s*±\\s*$_number)+)',
+          caseSensitive: false,
+        ),
+      ),
+    );
 
 ({String before, String after}) _sentenceAround(String quote, Match mention) {
   final start = _sentenceEnd
@@ -122,23 +161,33 @@ final _twoPhases = RegExp(
   );
 }
 
-_Quantity? _quantityAfter(Match mention, ({String before, String after}) it) {
-  if (_tableCell.firstMatch(it.after) case final cell?) {
+List<_Quantity> _quantitiesAfter(
+  _Patterns patterns,
+  ({String before, String after}) it,
+  bool followsTheDose,
+) {
+  if (patterns.tableCell.firstMatch(it.after) case final cell?) {
     final value = _valueOf(cell[2]!);
-    return (from: value, to: value, unit: _unitOf(cell[1]!));
+    return [(from: value, to: value, unit: _unitOf(cell[1]!))];
   }
-  final quantities = [
+  final matches = [
     for (final match in _quantity.allMatches(it.after))
-      if (!_otherTime.hasMatch(it.after.substring(0, match.start)))
-        (
-          from: _valueOf(match[1]!),
-          to: _valueOf(match[2] ?? match[1]!),
-          unit: _unitOf(match[3]!),
-        ),
+      if (followsTheDose ||
+          !_otherTime.hasMatch(it.after.substring(0, match.start)))
+        match,
   ];
   final isOfLastPhase =
       it.after.contains('respectively') && _twoPhases.hasMatch(it.before);
-  return isOfLastPhase ? quantities.lastOrNull : quantities.firstOrNull;
+  final match = isOfLastPhase ? matches.lastOrNull : matches.firstOrNull;
+  if (match == null) return const [];
+  final unit = _unitOf(match[4]!);
+  final from = _valueOf(match[1]!);
+  final to = _valueOf(match[2] ?? match[1]!);
+  final listed = _listedNumber.allMatches(match[3]!).lastOrNull;
+  return [
+    (from: from, to: to, unit: unit),
+    if (listed != null) (from: from, to: _valueOf(listed[1]!), unit: unit),
+  ];
 }
 
 num _valueOf(String number) =>

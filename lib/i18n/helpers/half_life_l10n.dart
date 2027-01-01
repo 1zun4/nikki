@@ -78,7 +78,7 @@ String localizedHours(double hours) {
 }
 
 /// @agent claude-opus-5-6
-extension HalfLifeL10n on HalfLife {
+extension TimespanL10n on Timespan {
   String get localizedText {
     if (unit == TimeUnit.hours && !isRange) return localizedHours(longestHours);
     final value = isRange

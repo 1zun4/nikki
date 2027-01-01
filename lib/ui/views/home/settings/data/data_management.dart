@@ -21,6 +21,7 @@ import 'package:mona/services/daily_backup.dart';
 import 'package:mona/services/file_store.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/views/body/measurements_page.dart';
+import 'package:mona/ui/views/home/settings/data/export_for_mona_page.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
 import 'package:mona/ui/widgets/backup_folder_dialog.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
@@ -253,6 +254,17 @@ class _DataManagementState extends State<DataManagement> {
           subtitle: t.backUpDescription,
           trailing: const Icon(Symbols.upload_rounded),
           onTap: _backUp,
+        ),
+        TappableListTile(
+          key: const ValueKey('exportForMonaTile'),
+          title: t.exportForMona,
+          subtitle: t.exportForMonaDescription,
+          trailing: const Icon(Symbols.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => const ExportForMonaPage(),
+            ),
+          ),
         ),
         if (isYours)
           TappableListTile(

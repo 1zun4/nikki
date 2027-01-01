@@ -284,6 +284,62 @@
       ]
     },
     {
+      "id": "semaglutide_peak_injection",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 1,
+        "to": 3,
+        "unit": "days"
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After an injection under the skin, semaglutide reaches its highest level in the blood 1 to 3 days later.",
+        "de": "Nach einer Spritze unter die Haut erreicht Semaglutid seinen höchsten Stand im Blut 1 bis 3 Tage später."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Absolute bioavailability of semaglutide is 89% following subcutaneous administration. Maximum concentration of semaglutide is reached 1 to 3 days post dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "semaglutide_peak_oral",
+      "compounds": [
+        "semaglutide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 1
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After a Wegovy tablet, semaglutide reaches its highest level in the blood 1 hour later.",
+        "de": "Nach einer Wegovy-Tablette erreicht Semaglutid seinen höchsten Stand im Blut 1 Stunde später."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Wegovy (USA)",
+          "setId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+          "quote": "Absolute bioavailability of semaglutide is estimated to be approximately 1% to 2% following oral tablet administration. Maximum concentration of semaglutide is reached 1 hour post dose.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "semaglutide_absorption",
       "compounds": [
         "semaglutide"

@@ -62,6 +62,58 @@
       ]
     },
     {
+      "id": "cyproterone_acetate_peak",
+      "compounds": [
+        "cyproterone acetate"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 2,
+        "to": 3
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After one tablet with 100 mg of cyproterone acetate, the highest level in the blood was measured between 2 and 3 hours in seven young women.",
+        "de": "Nach einer Tablette mit 100 mg Cyproteronacetat wurde der höchste Stand im Blut bei sieben jungen Frauen zwischen 2 und 3 Stunden gemessen."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "8 young women",
+            "de": "8 junge Frauen"
+          },
+          "pmid": "2977383",
+          "quote": "Cyproterone acetate (CPA) and 15 beta-hydroxy-cyproterone acetate (15 beta-OH-CPA) have been quantitated in human plasma by a selective, automated HPLC assay in 8 young female subjects. Subjects received a single oral dose of 100 mg CPA and four weeks later, a single intramuscular dose of 300 mg CPA. Plasma levels in seven subjects could be evaluated pharmacokinetically. […] After oral administration maximal serum levels of 255 +/- 110 ng/ml were measured between 2 and 3 h.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ],
+      "disagreeing": [
+        {
+          "text": {
+            "en": "In 4 men who swallowed 50 mg of radioactively labeled cyproterone acetate, the highest level was found 3.8 hours after the tablet, with a spread of 0.5 hours.",
+            "de": "Bei 4 Männern, die 50 mg radioaktiv markiertes Cyproteronacetat schluckten, wurde der höchste Stand 3,8 Stunden nach der Tablette gefunden, mit einer Streuung von 0,5 Stunden."
+          },
+          "sources": [
+            {
+              "kind": "study",
+              "who": {
+                "en": "4 men",
+                "de": "4 Männer"
+              },
+              "pmid": "1036708",
+              "quote": "Four male volunteers were each given a 50 mg oral dose of methylene-14C-labelled cyproterone acetate in a formulation largely identical to the commercial preparation Androcur Tablets. […] The maximal plasma level of 400 +/- 40 ng cyproterone acetate equivalents/ml of plasma, calculated from the 14C activity, was found 3,8 +/- 0,5 hours after oral administration.",
+              "checkedBy": "pubMed",
+              "checkedOn": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cyproterone_low_high_dose",
       "compounds": [
         "cyproterone acetate"

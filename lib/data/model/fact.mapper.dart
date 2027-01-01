@@ -301,6 +301,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       FactAspectMapper.ensureInitialized();
       LocalizedTextMapper.ensureInitialized();
       HalfLifeMapper.ensureInitialized();
+      TimeToPeakMapper.ensureInitialized();
       EsterMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
       StatementMapper.ensureInitialized();
@@ -352,6 +353,12 @@ class FactMapper extends ClassMapperBase<Fact> {
     _$halfLife,
     opt: true,
   );
+  static TimeToPeak? _$timeToPeak(Fact v) => v.timeToPeak;
+  static const Field<Fact, TimeToPeak> _f$timeToPeak = Field(
+    'timeToPeak',
+    _$timeToPeak,
+    opt: true,
+  );
   static List<String> _$routes(Fact v) => v.routes;
   static const Field<Fact, List<String>> _f$routes = Field(
     'routes',
@@ -385,6 +392,7 @@ class FactMapper extends ClassMapperBase<Fact> {
     #aspect: _f$aspect,
     #label: _f$label,
     #halfLife: _f$halfLife,
+    #timeToPeak: _f$timeToPeak,
     #routes: _f$routes,
     #ester: _f$ester,
     #text: _f$text,
@@ -401,6 +409,7 @@ class FactMapper extends ClassMapperBase<Fact> {
       aspect: data.dec(_f$aspect),
       label: data.dec(_f$label),
       halfLife: data.dec(_f$halfLife),
+      timeToPeak: data.dec(_f$timeToPeak),
       routes: data.dec(_f$routes),
       ester: data.dec(_f$ester),
       text: data.dec(_f$text),
@@ -434,6 +443,7 @@ class StatementMapper extends ClassMapperBase<Statement> {
       LocalizedTextMapper.ensureInitialized();
       FactSourceMapper.ensureInitialized();
       HalfLifeMapper.ensureInitialized();
+      TimeToPeakMapper.ensureInitialized();
     }
     return _instance!;
   }
@@ -454,12 +464,19 @@ class StatementMapper extends ClassMapperBase<Statement> {
     _$halfLife,
     opt: true,
   );
+  static TimeToPeak? _$timeToPeak(Statement v) => v.timeToPeak;
+  static const Field<Statement, TimeToPeak> _f$timeToPeak = Field(
+    'timeToPeak',
+    _$timeToPeak,
+    opt: true,
+  );
 
   @override
   final MappableFields<Statement> fields = const {
     #text: _f$text,
     #sources: _f$sources,
     #halfLife: _f$halfLife,
+    #timeToPeak: _f$timeToPeak,
   };
 
   static Statement _instantiate(DecodingData data) {
@@ -467,6 +484,7 @@ class StatementMapper extends ClassMapperBase<Statement> {
       text: data.dec(_f$text),
       sources: data.dec(_f$sources),
       halfLife: data.dec(_f$halfLife),
+      timeToPeak: data.dec(_f$timeToPeak),
     );
   }
 

@@ -55,6 +55,34 @@
       ]
     },
     {
+      "id": "dutasteride_peak",
+      "compounds": [
+        "dutasteride"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 2,
+        "to": 3
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After one capsule with 0.5 mg, dutasteride reaches its highest level in the blood within 2 to 3 hours.",
+        "de": "Nach einer Kapsel mit 0,5 mg erreicht Dutasterid seinen höchsten Stand im Blut innerhalb von 2 bis 3 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Dutasteride (USA)",
+          "setId": "170f01fe-5048-413c-b4cd-8311e1a2728a",
+          "quote": "Following administration of a single 0.5-mg dose of a capsule, time to peak serum concentrations (T max ) of dutasteride occurs within 2 to 3 hours.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "dutasteride_whole",
       "compounds": [
         "dutasteride"

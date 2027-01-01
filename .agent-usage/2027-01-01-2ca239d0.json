@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-01",
+  "change": "fix(facts): the right source for two quotes",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "tokens": { "input": 22, "cachedInput": 8316519, "cacheWrite": 16021, "output": 7910 },
+      "usd": 4.52
+    }
+  ]
+}

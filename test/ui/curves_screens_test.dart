@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math' show pow;
 import 'dart:ui' show ImageByteFormat;
 
 import 'package:clock/clock.dart';
@@ -242,9 +241,11 @@ void main() {
       await tester.pumpWidget(wrap(const LevelsPage()));
       await flush(tester);
 
-      expect(find.text('0.75\u00A0mg'), findsOneWidget);
-      expect(find.text('2.18 to 2.5\u00A0mg'), findsOneWidget);
-      expect(find.text('Estimate. Half-life 5 to 6\u00A0days, from a source'),
+      expect(find.text('0.805\u00A0mg'), findsOneWidget);
+      expect(find.text('2.27 to 2.58\u00A0mg'), findsOneWidget);
+      expect(
+          find.text('Estimate. Half-life 5 to 6\u00A0days, from a source\n'
+              'Highest 24\u00A0hours after a dose, from a source'),
           findsOneWidget);
       expect(find.text('Estradiol levels'), findsOneWidget);
       expect(key('curve_estradiol'), findsNothing);
@@ -280,7 +281,7 @@ void main() {
       ]) {
         expect(find.text(title), findsOneWidget);
       }
-      expect(find.text('0.5\u00A0mg'), findsOneWidget);
+      expect(find.text('0.537\u00A0mg'), findsOneWidget);
       expect(find.text('7\u00A0mg'), findsOneWidget);
       expect(find.text('1\u00A0mg'), findsOneWidget);
       expect(find.text('3\u00A0IU'), findsOneWidget);
@@ -320,13 +321,13 @@ void main() {
       await tester
           .pumpWidget(wrap(CompoundCurvePage(curveKey: _keyOf(_tirzepatide))));
       await flush(tester);
-      expect(find.text('2.18 to 2.5\u00A0mg'), findsWidgets);
+      expect(find.text('2.27 to 2.58\u00A0mg'), findsWidgets);
 
       await tapKey(tester, 'typeHalfLife');
       expect(key('deleteHalfLife'), findsNothing);
       await tester.enterText(key('halfLife'), '3');
       await tapKey(tester, 'saveHalfLife');
-      expect(find.text('1.25\u00A0mg'), findsOneWidget);
+      expect(find.text('1.37\u00A0mg'), findsOneWidget);
       await tapKey(tester, 'curveSource');
       expect(find.text('You typed this half-life. Nikki has not checked it.'),
           findsOneWidget);
@@ -335,7 +336,7 @@ void main() {
 
       await tapKey(tester, 'typeHalfLife');
       await tapKey(tester, 'deleteHalfLife');
-      expect(find.text('2.18 to 2.5\u00A0mg'), findsWidgets);
+      expect(find.text('2.27 to 2.58\u00A0mg'), findsWidgets);
       await tapKey(tester, 'curveSource');
       expect(find.textContaining('In people with overweight or obesity'),
           findsOneWidget);
@@ -359,8 +360,8 @@ void main() {
       expect(planned.dashArray, isNotNull);
       expect(taken.spots.last.x, closeTo(nowX, 1e-9));
       expect(planned.spots.first.x, closeTo(nowX, 1e-9));
-      expect(taken.spots.last.y, closeTo(0.75, 1e-9));
-      expect(planned.spots.first.y, closeTo(0.75, 1e-9));
+      expect(taken.spots.last.y, closeTo(0.8054908294, 1e-9));
+      expect(planned.spots.first.y, closeTo(0.8054908294, 1e-9));
       expect(
           find.text('  With planned doses', findRichText: true), findsNothing);
       expect(find.textContaining('With planned doses', findRichText: true),
@@ -373,7 +374,7 @@ void main() {
       final dashed = chartOf(tester).lineBarsData.last;
       final highest =
           dashed.spots.map((it) => it.y).reduce((a, b) => a > b ? a : b);
-      expect(highest, closeTo(1.375, 1e-9));
+      expect(highest, closeTo(1.1548757222, 1e-9));
       expect(find.textContaining('With planned doses', findRichText: true),
           findsOneWidget);
     });
@@ -386,12 +387,12 @@ void main() {
       await tester
           .pumpWidget(wrap(CompoundCurvePage(curveKey: _keyOf(_semaglutide))));
       await flush(tester);
-      expect(find.text('0.75\u00A0mg'), findsOneWidget);
-      expect(find.text('75% of the last dose (1\u00A0mg)'), findsOneWidget);
+      expect(find.text('0.805\u00A0mg'), findsOneWidget);
+      expect(find.text('81% of the last dose (1\u00A0mg)'), findsOneWidget);
 
       await tester.runAsync(() => intakes.deleteIntakeFromId(1));
       await flush(tester);
-      expect(find.text('0.5\u00A0mg'), findsOneWidget);
+      expect(find.text('0.537\u00A0mg'), findsOneWidget);
 
       await tester.runAsync(() => intakes.deleteIntakeFromId(2));
       await flush(tester);
@@ -411,7 +412,7 @@ void main() {
           .pumpWidget(wrap(CompoundCurvePage(curveKey: _keyOf(_semaglutide))));
       await flush(tester);
 
-      expect(find.text('50% of the last dose (162.5\u00A0mg)'), findsOneWidget);
+      expect(find.text('54% of the last dose (162.5\u00A0mg)'), findsOneWidget);
       expect(find.textContaining('With planned doses', findRichText: true),
           findsOneWidget);
     });
@@ -447,7 +448,7 @@ void main() {
 
       await tester.tap(find.text('Testosterone cypionate'));
       await flush(tester);
-      expect(find.text('50% of the last dose (100\u00A0mg)'), findsOneWidget);
+      expect(find.text('56% of the last dose (100\u00A0mg)'), findsOneWidget);
       await tapKey(tester, 'curveSource');
       expect(
           find.textContaining('a half-life of about 8 days'), findsOneWidget);
@@ -523,13 +524,20 @@ void main() {
         ester: null,
       ))));
       await flush(tester);
-      expect(find.textContaining('a dose counts in full'), findsOneWidget);
+      expect(
+          find.textContaining('a dose rises until the moment a source names'),
+          findsOneWidget);
       expect(find.textContaining('Patches are not counted'), findsOneWidget);
 
       await tapKey(tester, 'curveSource');
+      expect(
+          find.textContaining('a dose rises until the moment a source names'),
+          findsNWidgets(2));
       expect(find.textContaining('oral dose of 25'), findsNothing);
       expect(
           find.textContaining('The half-life is about 1 week'), findsOneWidget);
+      expect(find.textContaining('After a Wegovy tablet, semaglutide reaches'),
+          findsOneWidget);
       expect(find.textContaining('of newer tablets 1% to 2%'), findsOneWidget);
     });
   });
@@ -565,8 +573,8 @@ void main() {
       final chart = chartOf(tester);
       final [low, high, _, _] = chart.lineBarsData;
       expect(find.textContaining('The band lies between'), findsOneWidget);
-      expect(low.spots.last.y, closeTo(5 * pow(0.5, 6 / 5), 1e-9));
-      expect(high.spots.last.y, closeTo(2.5, 1e-9));
+      expect(low.spots.last.y, closeTo(2.2714462224, 1e-9));
+      expect(high.spots.last.y, closeTo(2.5844087276, 1e-9));
       expect([
         for (final band in chart.betweenBarsData) (band.fromIndex, band.toIndex)
       ], [
@@ -618,7 +626,8 @@ void main() {
         await flush(tester);
         expect(
             find.text('Estimate. Half-life 2.5 to 2.8\u00A0hours, from a '
-                'source\nOther sources: 4.28 to 10\u00A0hours'),
+                'source\nHighest 4\u00A0hours after a dose, from a source'
+                '\nOther sources: 4.28 to 10\u00A0hours'),
             findsOneWidget);
         expect(find.textContaining('Other sources'), findsOneWidget);
       }
@@ -769,7 +778,7 @@ void main() {
       await flush(tester);
 
       expect(key('curve_semaglutide'), findsOneWidget);
-      expect(find.text('1\u00A0mg'), findsOneWidget);
+      expect(find.text('1.07\u00A0mg'), findsOneWidget);
       expect(key('curve_tirzepatide'), findsNothing);
       expect(key('missingHalfLives'), findsNothing);
 
@@ -779,7 +788,7 @@ void main() {
       await tester.tap(find.text(t.month).last);
       await flush(tester);
       expect(chartOf(tester).lineBarsData.last.spots.map((it) => it.y).max,
-          closeTo(1, 1e-9));
+          closeTo(1.0739569687, 1e-9));
     });
   });
 

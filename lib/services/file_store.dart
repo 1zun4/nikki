@@ -107,7 +107,7 @@ class FileStore {
   }
 
   static final _copies = RegExp(r'^(CAP.*\.jpg$|picked_backup$|share_plus$'
-      r'|backup_(backup|daily|restored)$'
+      r'|backup_(backup|daily|restored|for_mona)$'
       r'|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})');
 
   static Future<void> deleteCopies() async {

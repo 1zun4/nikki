@@ -263,7 +263,7 @@ class Compound {
 
   /// @agent claude-opus-5-6
   HalfLife? _halfLifeOf(Decimal? typed) => switch (typed?.toDouble()) {
-        final hours? when HalfLife.isUsable(hours) => HalfLife(from: hours),
+        final hours? when Timespan.isUsable(hours) => HalfLife(from: hours),
         _ => null,
       };
 

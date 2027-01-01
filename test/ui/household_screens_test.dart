@@ -45,6 +45,7 @@ import 'package:mona/ui/views/body/day_page.dart';
 import 'package:mona/ui/views/home/intake_tile.dart';
 import 'package:mona/ui/views/home/overdue_doses_page.dart';
 import 'package:mona/ui/views/home/settings/data/data_management.dart';
+import 'package:mona/ui/views/home/settings/data/export_for_mona_page.dart';
 import 'package:mona/ui/views/home/settings/data/import_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/edit_schedule/edit_schedule_main_info.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedule_page.dart';
@@ -1659,6 +1660,7 @@ void main() {
               ('household', const HouseholdPage()),
               ('new', const NewPersonPage()),
               ('person', PersonPage(id: other)),
+              ('export_for_mona', const ExportForMonaPage()),
               ('schedules', SchedulesPage()),
               ('schedule', const SchedulePage(scheduleId: 4)),
               (

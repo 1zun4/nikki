@@ -155,6 +155,34 @@
           }
         }
       ]
+    },
+    {
+      "id": "levonorgestrel_peak",
+      "compounds": [
+        "levonorgestrel",
+        "ethinyl estradiol"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 2
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After a Camrese tablet, levonorgestrel and ethinylestradiol reach their highest level in the blood within 2 hours.",
+        "de": "Nach einer Camrese-Tablette erreichen Levonorgestrel und Ethinylestradiol ihren höchsten Stand im Blut innerhalb von 2 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Camrese (USA)",
+          "setId": "0e198d28-4986-4b93-833f-17c7ed4ce13e",
+          "quote": "Ethinyl estradiol and levonorgestrel are absorbed with maximum plasma concentrations occurring within 2 hours after CAMRESE administration.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
     }
   ]
 }

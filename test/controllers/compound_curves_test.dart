@@ -23,6 +23,7 @@ import 'package:mona/data/model/regimen.dart';
 import 'package:mona/data/model/schedule_change.dart';
 import 'package:mona/data/model/schedule_state.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/time_to_peak.dart';
 import 'package:mona/data/model/vial.dart';
 import 'package:mona/data/model/vial_history.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -949,5 +950,110 @@ void main() {
     expect(built + drawn, lessThan(500));
     expect(curve.taken, hasLength(1096));
     expect(points.length, lessThan(1100));
+  });
+
+  Fact peakFact(
+    List<String> compounds, {
+    List<String> routes = const ['injection'],
+    Ester? ester,
+  }) =>
+      Fact(
+        id: 'peak',
+        aspect: FactAspect.halfLife,
+        compounds: compounds,
+        timeToPeak: TimeToPeak(from: 1, to: 3, unit: TimeUnit.days),
+        routes: routes,
+        ester: ester,
+        text: LocalizedText(en: 'Text', de: 'Text'),
+        sources: [
+          FactSource(
+            kind: SourceKind.medicineLabel,
+            name: 'Label',
+            setId: 'ee06186f-2aa3-4990-a760-757579d8f77b',
+            quote: 'Maximum concentration of semaglutide is reached 1 to 3'
+                ' days post dose.',
+            checkedBy: QuoteCheck.openFda,
+            checkedOn: DateTime.utc(2026, 12, 31),
+          ),
+        ],
+      );
+
+  test('a sourced time to the peak makes the curve rise', () {
+    final curve = curvesOf(
+      [intake(1, june(10), '8')],
+      facts: [
+        fact(['semaglutide']),
+        peakFact(['semaglutide'])
+      ],
+    ).single;
+    final rising = Elimination(
+      curve.halfLife!.longestHours,
+      curve.taken,
+      timeToPeakHours: curve.timeToPeakHours,
+    );
+
+    expect(curve.timeToPeakHours, 48);
+    expect(curve.peakSource?.id, 'peak');
+    expect(rising.leftAt(june(10)), 0);
+    expect(rising.leftAt(june(12)), greaterThan(rising.leftAt(june(11))));
+    expect(rising.leftAt(june(12)), greaterThan(rising.leftAt(june(13))));
+    expect(rising.leftAt(june(12)), lessThan(8));
+  });
+
+  test('a peak holds only for the routes of its fact', () {
+    for (final route in [_injection, _oral]) {
+      final curve = curvesOf(
+        [intake(1, june(10), '8', route: route)],
+        typed: {'semaglutide': Decimal.fromInt(168)},
+        facts: [
+          peakFact(['semaglutide'], routes: ['oral'])
+        ],
+      ).single;
+
+      expect(curve.timeToPeak, route == _oral ? isNotNull : isNull,
+          reason: route.name);
+    }
+  });
+
+  test('an intravenous dose never rises', () {
+    final curve = curvesOf(
+      [
+        intake(1, june(10), '8', injectionType: InjectionType.intravenous),
+      ],
+      typed: {'semaglutide': Decimal.fromInt(168)},
+      facts: [
+        peakFact(['semaglutide'], routes: ['injection', 'intravenous']),
+      ],
+    ).single;
+
+    expect(curve.injectionType, InjectionType.intravenous);
+    expect(curve.timeToPeak, isNull);
+    expect(curve.timeToPeakHours, isNull);
+  });
+
+  test('a typed half-life keeps the sourced rise', () {
+    final curve = curvesOf(
+      [intake(1, june(10), '8')],
+      typed: {'semaglutide': Decimal.fromInt(168)},
+      facts: [
+        peakFact(['semaglutide'])
+      ],
+    ).single;
+
+    expect(curve.source, isNull);
+    expect(curve.halfLife?.longestHours, 168);
+    expect(curve.timeToPeakHours, 48);
+  });
+
+  test('a peak of another ester does not count', () {
+    final curve = curvesOf(
+      [intake(1, june(10), '8', ester: Ester.cypionate)],
+      typed: {'semaglutide': Decimal.fromInt(168)},
+      facts: [
+        peakFact(['semaglutide'], ester: Ester.enanthate)
+      ],
+    ).single;
+
+    expect(curve.timeToPeak, isNull);
   });
 }

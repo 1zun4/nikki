@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter/services.dart';
@@ -57,10 +59,13 @@ class FactProvider extends ChangeNotifier {
     _take([
       for (final asset in manifest.listAssets())
         if (asset.startsWith('assets/facts/') && asset.endsWith('.json'))
-          FactTopicMapper.fromJson(await rootBundle.loadString(asset)),
+          FactTopicMapper.fromJson(_decoded(await rootBundle.load(asset))),
     ]);
     notifyListeners();
   }
+
+  String _decoded(ByteData bytes) => utf8.decode(
+      bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
 
   void _take(List<FactTopic> topics) {
     _topics = topics;

@@ -3913,6 +3913,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Patches are not counted.'
   String get curvePatches => 'Patches are not counted.';
 
+  /// en: 'Highest {peak} after a dose, from a source'
+  String curveRisesTo({required Object peak}) =>
+      'Highest ${peak} after a dose, from a source';
+
+  /// en: 'Pure arithmetic: a dose rises until the moment a source names, then every half-life half of the rest is gone. Only doses, times, the half-life and that moment go into it. It is not a blood level.'
+  String get curveRisingArithmetic =>
+      'Pure arithmetic: a dose rises until the moment a source names, then every half-life half of the rest is gone. Only doses, times, the half-life and that moment go into it. It is not a blood level.';
+
   /// en: 'A half-life counts for everybody in this app.'
   String get halfLifeForEverybody =>
       'A half-life counts for everybody in this app.';
@@ -5662,6 +5670,119 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get curveOnlyArithmetic =>
       'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.';
 
+  /// en: 'Save for Mona'
+  String get exportForMona => 'Save for Mona';
+
+  /// en: 'A file that Mona can restore, in case you leave Nikki'
+  String get exportForMonaDescription =>
+      'A file that Mona can restore, in case you leave Nikki';
+
+  /// en: 'Restoring the file in Mona replaces everything that is in Mona. Nothing changes in Nikki.'
+  String get monaFileReplaces =>
+      'Restoring the file in Mona replaces everything that is in Mona. Nothing changes in Nikki.';
+
+  /// en: 'There is nothing in this diary that Mona can read.'
+  String get monaFileEmpty =>
+      'There is nothing in this diary that Mona can read.';
+
+  /// en: 'In the file'
+  String get monaFileHolds => 'In the file';
+
+  /// en: 'In the file, only from this diary: {name}'
+  String monaFileHoldsDiaryOf({required Object name}) =>
+      'In the file, only from this diary: ${name}';
+
+  /// en: 'Not in the file, Mona can't read it'
+  String get monaFileLeavesOut => 'Not in the file, Mona can\'t read it';
+
+  /// en: 'Not in the file, Mona has no place for it'
+  String get monaFileLacks => 'Not in the file, Mona has no place for it';
+
+  /// en: 'Mona's backups hold none'
+  String get monaFileLacksSettings => 'Mona\'s backups hold none';
+
+  /// en: 'Not in the file, other people'
+  String get monaFileLacksPeople => 'Not in the file, other people';
+
+  /// en: 'Schedules with days off, dose steps or times that differ by weekday'
+  String get monaLacksScheduleRhythm =>
+      'Schedules with days off, dose steps or times that differ by weekday';
+
+  /// en: 'Schedules with the route “Nasal” or “Other”'
+  String get monaLacksScheduleRoute =>
+      'Schedules with the route “Nasal” or “Other”';
+
+  /// en: 'Schedules without an amount'
+  String get monaLacksScheduleAmount => 'Schedules without an amount';
+
+  /// en: 'Doses with the route “Nasal” or “Other”'
+  String get monaLacksDoseRoute => 'Doses with the route “Nasal” or “Other”';
+
+  /// en: 'Intravenous doses'
+  String get monaLacksDoseIntravenous => 'Intravenous doses';
+
+  /// en: 'Doses without an amount'
+  String get monaLacksDoseAmount => 'Doses without an amount';
+
+  /// en: 'Doses with waste counted in clicks or doses'
+  String get monaLacksDoseWaste =>
+      'Doses with waste counted in clicks or doses';
+
+  /// en: 'Supplies with the route “Nasal” or “Other”'
+  String get monaLacksSupplyRoute =>
+      'Supplies with the route “Nasal” or “Other”';
+
+  /// en: 'Pens that count doses or clicks'
+  String get monaLacksSupplyMeasure => 'Pens that count doses or clicks';
+
+  /// en: 'Supplies without an amount'
+  String get monaLacksSupplyAmount => 'Supplies without an amount';
+
+  /// en: 'Pauses, ends and changes of schedules'
+  String get monaLacksScheduleChanges =>
+      'Pauses, ends and changes of schedules';
+
+  /// en: 'Notes of schedules'
+  String get monaLacksScheduleNotes => 'Notes of schedules';
+
+  /// en: 'Colors of schedules'
+  String get monaLacksScheduleColors => 'Colors of schedules';
+
+  /// en: 'Schedules with an end date, a meal, a draw, a group of sites or a kind of injection'
+  String get monaLacksScheduleDetails =>
+      'Schedules with an end date, a meal, a draw, a group of sites or a kind of injection';
+
+  /// en: 'Doses from two vials, Mona only gets the first'
+  String get monaLacksFurtherVials =>
+      'Doses from two vials, Mona only gets the first';
+
+  /// en: 'Groups of sites'
+  String get monaLacksSiteGroups => 'Groups of sites';
+
+  /// en: 'Pen details'
+  String get monaLacksPens => 'Pen details';
+
+  /// en: 'Spray details'
+  String get monaLacksSprays => 'Spray details';
+
+  /// en: 'Details of tablets and other pieces'
+  String get monaLacksPacks => 'Details of tablets and other pieces';
+
+  /// en: 'Powders'
+  String get monaLacksPowders => 'Powders';
+
+  /// en: 'Notes of supplies and packs'
+  String get monaLacksSupplyNotes => 'Notes of supplies and packs';
+
+  /// en: 'Weight and body values'
+  String get monaLacksBodyValues => 'Weight and body values';
+
+  /// en: 'Compounds you added or changed'
+  String get monaLacksCompounds => 'Compounds you added or changed';
+
+  /// en: 'Typed half-lives'
+  String get monaLacksHalfLives => 'Typed half-lives';
+
   /// en: '(one) {{count} day ago} (other) {{count} days ago}'
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -6322,6 +6443,32 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         count,
         one: '${count} entered day',
         other: '${count} entered days',
+      );
+
+  /// en: '(one) {{count} schedule is paused or has an end. Mona knows neither, it runs on there.} (other) {{count} schedules are paused or have an end. Mona knows neither, they run on there.}'
+  String monaFileEndless({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one:
+            '${count} schedule is paused or has an end. Mona knows neither, it runs on there.',
+        other:
+            '${count} schedules are paused or have an end. Mona knows neither, they run on there.',
+      );
+
+  /// en: '(one) {{count} dose comes along without its schedule} (other) {{count} doses come along without their schedule}'
+  String monaFileDosesWithoutSchedule({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose comes along without its schedule',
+        other: '${count} doses come along without their schedule',
+      );
+
+  /// en: '(one) {{count} dose comes along without its supply} (other) {{count} doses come along without their supply}'
+  String monaFileDosesWithoutSupply({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${count} dose comes along without its supply',
+        other: '${count} doses come along without their supply',
       );
 }
 
@@ -7818,6 +7965,10 @@ extension on Translations {
           'halfLifeHint' =>
             'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.',
           'curvePatches' => 'Patches are not counted.',
+          'curveRisesTo' => ({required Object peak}) =>
+              'Highest ${peak} after a dose, from a source',
+          'curveRisingArithmetic' =>
+            'Pure arithmetic: a dose rises until the moment a source names, then every half-life half of the rest is gone. Only doses, times, the half-life and that moment go into it. It is not a blood level.',
           'halfLifeForEverybody' =>
             'A half-life counts for everybody in this app.',
           'halfLifeForEster' => ({required Object compound}) =>
@@ -8208,11 +8359,11 @@ extension on Translations {
           'importFieldScheduledFor' => 'time',
           'importFieldAnswered' => 'answer',
           'importFieldAnswer' => 'answer',
-          'importFieldAsked' => 'asked on',
-          'importFieldOptionsOffered' => 'choices offered',
           _ => null,
         } ??
         switch (path) {
+          'importFieldAsked' => 'asked on',
+          'importFieldOptionsOffered' => 'choices offered',
           'importFieldWeekFrom' => 'first day',
           'importFieldWeekTo' => 'last day',
           'importFieldGoal' => 'goal',
@@ -8476,6 +8627,49 @@ extension on Translations {
               'Counted from weigh-ins on ${days} days.',
           'curveOnlyArithmetic' =>
             'Pure arithmetic: a dose counts in full from the moment it is taken. Every half-life, half of the rest is gone. Only doses, times and the half-life go into it. It is not a blood level.',
+          'exportForMona' => 'Save for Mona',
+          'exportForMonaDescription' =>
+            'A file that Mona can restore, in case you leave Nikki',
+          'monaFileReplaces' =>
+            'Restoring the file in Mona replaces everything that is in Mona. Nothing changes in Nikki.',
+          'monaFileEmpty' =>
+            'There is nothing in this diary that Mona can read.',
+          'monaFileHolds' => 'In the file',
+          'monaFileHoldsDiaryOf' => ({required Object name}) =>
+              'In the file, only from this diary: ${name}',
+          'monaFileLeavesOut' => 'Not in the file, Mona can\'t read it',
+          'monaFileLacks' => 'Not in the file, Mona has no place for it',
+          'monaFileLacksSettings' => 'Mona\'s backups hold none',
+          'monaFileLacksPeople' => 'Not in the file, other people',
+          'monaLacksScheduleRhythm' =>
+            'Schedules with days off, dose steps or times that differ by weekday',
+          'monaLacksScheduleRoute' =>
+            'Schedules with the route “Nasal” or “Other”',
+          'monaLacksScheduleAmount' => 'Schedules without an amount',
+          'monaLacksDoseRoute' => 'Doses with the route “Nasal” or “Other”',
+          'monaLacksDoseIntravenous' => 'Intravenous doses',
+          'monaLacksDoseAmount' => 'Doses without an amount',
+          'monaLacksDoseWaste' => 'Doses with waste counted in clicks or doses',
+          'monaLacksSupplyRoute' =>
+            'Supplies with the route “Nasal” or “Other”',
+          'monaLacksSupplyMeasure' => 'Pens that count doses or clicks',
+          'monaLacksSupplyAmount' => 'Supplies without an amount',
+          'monaLacksScheduleChanges' => 'Pauses, ends and changes of schedules',
+          'monaLacksScheduleNotes' => 'Notes of schedules',
+          'monaLacksScheduleColors' => 'Colors of schedules',
+          'monaLacksScheduleDetails' =>
+            'Schedules with an end date, a meal, a draw, a group of sites or a kind of injection',
+          'monaLacksFurtherVials' =>
+            'Doses from two vials, Mona only gets the first',
+          'monaLacksSiteGroups' => 'Groups of sites',
+          'monaLacksPens' => 'Pen details',
+          'monaLacksSprays' => 'Spray details',
+          'monaLacksPacks' => 'Details of tablets and other pieces',
+          'monaLacksPowders' => 'Powders',
+          'monaLacksSupplyNotes' => 'Notes of supplies and packs',
+          'monaLacksBodyValues' => 'Weight and body values',
+          'monaLacksCompounds' => 'Compounds you added or changed',
+          'monaLacksHalfLives' => 'Typed half-lives',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
                 count,
@@ -8976,6 +9170,26 @@ extension on Translations {
                 count,
                 one: '${count} entered day',
                 other: '${count} entered days',
+              ),
+          'monaFileEndless' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one:
+                    '${count} schedule is paused or has an end. Mona knows neither, it runs on there.',
+                other:
+                    '${count} schedules are paused or have an end. Mona knows neither, they run on there.',
+              ),
+          'monaFileDosesWithoutSchedule' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose comes along without its schedule',
+                other: '${count} doses come along without their schedule',
+              ),
+          'monaFileDosesWithoutSupply' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+                count,
+                one: '${count} dose comes along without its supply',
+                other: '${count} doses come along without their supply',
               ),
           _ => null,
         };

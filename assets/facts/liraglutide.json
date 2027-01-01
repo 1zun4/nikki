@@ -283,6 +283,34 @@
       ]
     },
     {
+      "id": "liraglutide_peak",
+      "compounds": [
+        "liraglutide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 8,
+        "to": 12
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After an injection under the skin, liraglutide reaches its highest level in the blood after 8 to 12 hours.",
+        "de": "Nach einer Spritze unter die Haut erreicht Liraglutid seinen höchsten Stand im Blut nach 8 bis 12 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Victoza (USA)",
+          "setId": "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+          "quote": "Following subcutaneous administration, maximum concentrations of liraglutide are achieved at 8 to 12 hours post dosing.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "liraglutide_dose_victoza",
       "compounds": [
         "liraglutide"
