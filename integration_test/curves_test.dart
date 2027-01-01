@@ -65,9 +65,9 @@ void main() {
     ]);
 
     await $(const ValueKey('navTabLevels')).tap();
-    await $('0.75\u00A0mg').waitUntilVisible();
+    await $('0.805\u00A0mg').waitUntilVisible();
     await $.tapKey('curve_semaglutide');
-    await $('75% of the last dose (1\u00A0mg)').scrollTo();
+    await $('81% of the last dose (1\u00A0mg)').scrollTo();
     await $(find.textContaining('With planned doses', findRichText: true))
         .scrollTo(scrollDirection: AxisDirection.up);
     final lines =
@@ -82,7 +82,7 @@ void main() {
     await $.pumpAndSettle();
 
     await intakes.deleteIntakeFromId(1);
-    await $('50% of the last dose (1\u00A0mg)').scrollTo();
+    await $('54% of the last dose (1\u00A0mg)').scrollTo();
   });
 
   patrolTest('type a half-life, delete it and use the calculator', ($) async {

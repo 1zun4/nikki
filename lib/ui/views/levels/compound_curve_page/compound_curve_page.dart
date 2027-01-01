@@ -57,6 +57,7 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
         for (final fact in context.read<FactProvider>().allFacts)
           if (fact.aspect == FactAspect.halfLife &&
               fact.halfLife == null &&
+              fact.timeToPeak == null &&
               fact.compounds.contains(curve.key.compound))
             fact,
       ];
@@ -77,10 +78,13 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                     padding: const EdgeInsets.all(contentInset),
                     child: Text(t.curveTypedBy),
                   ),
+                if (curve.peakSource case final peak?) FactTile(peak),
                 for (final fact in _otherFactsOf(curve)) FactTile(fact),
                 Padding(
                   padding: const EdgeInsets.all(contentInset),
-                  child: Text(t.curveOnlyArithmetic),
+                  child: Text(curve.timeToPeak == null
+                      ? t.curveOnlyArithmetic
+                      : t.curveRisingArithmetic),
                 ),
               ],
             ),
@@ -144,7 +148,10 @@ class _CompoundCurvePageState extends State<CompoundCurvePage>
                       [
                         if (halfLife?.isRange ?? false) t.curveBand,
                         if (curve.planned.isNotEmpty) t.curveNoonDoses,
-                        t.curveOnlyArithmetic,
+                        if (curve.timeToPeak == null)
+                          t.curveOnlyArithmetic
+                        else
+                          t.curveRisingArithmetic,
                         t.curvePatches,
                       ].join('\n\n'),
                     ),

@@ -228,6 +228,7 @@ void main() {
                 'markers',
                 'aspect',
                 'halfLife',
+                'timeToPeak',
                 'routes',
                 'ester',
                 'label',
@@ -237,14 +238,18 @@ void main() {
               },
               '${file.path} ${factMap['id']}');
           _checkStatementKeys(factMap, '${file.path} ${factMap['id']}');
-          if (factMap['halfLife'] case final Map<String, dynamic> halfLife) {
-            _expectOnlyKeys(halfLife, const {'from', 'to', 'unit'},
-                '${file.path} ${factMap['id']} halfLife');
+          for (final key in const ['halfLife', 'timeToPeak']) {
+            if (factMap[key] case final Map<String, dynamic> span) {
+              _expectOnlyKeys(span, const {'from', 'to', 'unit'},
+                  '${file.path} ${factMap['id']} $key');
+            }
           }
           for (final other
               in (factMap['disagreeing'] as List<dynamic>?) ?? const []) {
             final otherMap = other as Map<String, dynamic>;
-            _expectOnlyKeys(otherMap, const {'text', 'sources', 'halfLife'},
+            _expectOnlyKeys(
+                otherMap,
+                const {'text', 'sources', 'halfLife', 'timeToPeak'},
                 '${file.path} ${factMap['id']} disagreeing');
             _checkStatementKeys(
                 otherMap, '${file.path} ${factMap['id']} disagreeing');
@@ -307,6 +312,65 @@ void main() {
       });
     });
 
+    test('a sourced time to the peak in hours, for its routes', () {
+      expect({
+        for (final fact in facts)
+          if (fact.timeToPeak case final peak?)
+            for (final compound in fact.compounds)
+              [
+                compound,
+                if (fact.ester case final ester?) ester.name,
+                ...fact.routes,
+              ].join(' '): (
+                _rounded(peak.shortestHours),
+                _rounded(peak.longestHours),
+              ),
+      }, {
+        'bicalutamide oral': (31.3, 31.3),
+        'bremelanotide injection': (1, 1),
+        'cagrilintide injection': (24, 72),
+        'ciprofloxacin oral': (1, 2),
+        'cyproterone acetate oral': (2, 3),
+        'dulaglutide injection': (24, 72),
+        'dutasteride oral': (2, 3),
+        'ethinyl estradiol oral': (2, 2),
+        'finasteride oral': (1.3, 1.3),
+        'glibenclamide oral': (4, 4),
+        'gliclazide oral': (2.8, 2.8),
+        'levonorgestrel oral': (2, 2),
+        'liraglutide injection': (8, 12),
+        'pioglitazone oral': (2, 2),
+        'progesterone intramuscular': (8.2, 9.2),
+        'semaglutide injection': (24, 72),
+        'semaglutide oral': (1, 1),
+        'setmelanotide injection': (8, 8),
+        'somatropin injection': (4, 4),
+        'spironolactone oral': (2.6, 2.6),
+        'ta-1 injection': (2, 2),
+        'tamoxifen oral': (5, 5),
+        'testosterone cypionate intramuscular': (71.7, 71.7),
+        'tirzepatide injection': (24, 24),
+      });
+    });
+
+    test('a peak is its own fact, with a route and a quote', () {
+      for (final fact in facts) {
+        if (fact.timeToPeak == null) continue;
+        expect(fact.aspect, FactAspect.halfLife, reason: fact.id);
+        expect(fact.halfLife, isNull, reason: fact.id);
+        expect(fact.compounds, isNotEmpty, reason: fact.id);
+        expect(fact.routes, isNotEmpty, reason: fact.id);
+        expect(
+            fact.statements.every((statement) =>
+                statement.timeToPeak == null ||
+                statement.sources
+                    .expand((source) => source.quoteParts)
+                    .any(statement.timeToPeak!.isIn)),
+            isTrue,
+            reason: fact.id);
+      }
+    });
+
     test('routes that exist', () {
       final routes = {
         for (final route in AdministrationRoute.values) route.name,
@@ -349,6 +413,8 @@ void main() {
       expect(_quotedNumbers('after one year'), contains(1));
       expect(_quotedNumbers('in 2020 100 adults'), [2020, 100]);
       expect(_quotedNumbers('31 968 patients'), [31968]);
+      expect(_quotedNumbers('3,8 +/- 0,5 hours'), [3.8, 0.5]);
+      expect(_quotedNumbers('1,000 mg a day'), [1000]);
     });
 
     test('every number stands in a quote', () {
@@ -499,8 +565,11 @@ const _words = {
 /// @agent gemini-4-neon
 double _rounded(double hours) => (hours * 10).roundToDouble() / 10;
 
+/// @agent claude-opus-5-6
 List<num> _quotedNumbers(String quote) => _numbers(quote
     .toLowerCase()
+    .replaceAllMapped(RegExp(r'(?<![\d.,])(\d+),(\d{1,2})(?![\d.,])'),
+        (match) => '${match[1]}.${match[2]}')
     .replaceAllMapped(RegExp('(?<![a-z-])(${_words.keys.join('|')})(?![a-z-])'),
         (match) => '${_words[match[0]]}')
     .replaceAll('·', '.')

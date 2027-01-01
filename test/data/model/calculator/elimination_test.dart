@@ -156,4 +156,138 @@ void main() {
     expect(points.map((it) => it.amount),
         [0, 0, 4, closeTo(2, 1e-12), closeTo(3, 1e-12)]);
   });
+
+  test('the peak lies at the time the source gives', () {
+    for (final (halfLife, peak) in [
+      (168.0, 48.0),
+      (168.0, 1.0),
+      (1.4, 2.6),
+      (2.65, 4.0),
+      (192.0, 71.7),
+      (5.5, 1.3),
+      (2.0, 2.0),
+    ]) {
+      final elimination =
+          Elimination(halfLife, [dose(0, 1)], timeToPeakHours: peak);
+      final highest = elimination.leftAt(after(peak));
+
+      for (final step in [-0.5, -0.1, -0.01, 0.01, 0.1, 0.5]) {
+        expect(elimination.leftAt(after(peak + step)), lessThan(highest),
+            reason: '$halfLife $peak $step');
+      }
+      expect(highest, lessThan(1));
+      expect(highest, greaterThan(0));
+    }
+  });
+
+  test('a rising dose keeps the area under the curve', () {
+    for (final (halfLife, peak) in [
+      (168.0, 48.0),
+      (13.0, 10.0),
+      (1.4, 2.6),
+      (192.0, 71.7),
+    ]) {
+      final rising = Elimination(halfLife, [dose(0, 1)], timeToPeakHours: peak);
+      final jumping = Elimination(halfLife, [dose(0, 1)]);
+      var areaOfRising = 0.0;
+      var areaOfJumping = 0.0;
+      const step = 0.002;
+      for (var hours = 0.0; hours < halfLife * 30; hours += step) {
+        areaOfRising += rising.leftAt(after(hours)) * step;
+        areaOfJumping += jumping.leftAt(after(hours)) * step;
+      }
+
+      expect(areaOfRising / areaOfJumping, closeTo(1, 1e-3),
+          reason: '$halfLife $peak');
+    }
+  });
+
+  test('an absorption of no time is the jump of before', () {
+    final jumping = Elimination(24, [dose(0, 8)]);
+    final rising = Elimination(24, [dose(0, 8)], timeToPeakHours: 1e-9);
+
+    for (final hours in [0.5, 1, 24, 48, 120]) {
+      expect(rising.leftAt(after(hours)),
+          closeTo(jumping.leftAt(after(hours)), 1e-6),
+          reason: '$hours');
+    }
+    expect(rising.leftAt(after(0)), 0);
+
+    final none = Elimination(24, [dose(0, 8)], timeToPeakHours: 0);
+    for (final hours in [0.5, 1, 24, 48, 120]) {
+      expect(none.leftAt(after(hours)), jumping.leftAt(after(hours)),
+          reason: '$hours');
+    }
+  });
+
+  test('rising doses add up', () {
+    final one = Elimination(168, [dose(0, 0.25)], timeToPeakHours: 48);
+    final two =
+        Elimination(168, [dose(0, 0.25), dose(168, 0.25)], timeToPeakHours: 48);
+
+    for (final hours in [0, 24, 48, 168, 216, 336]) {
+      expect(
+        two.leftAt(after(hours)),
+        closeTo(
+          one.leftAt(after(hours)) + one.leftAt(after(hours - 168)),
+          1e-12,
+        ),
+        reason: '$hours',
+      );
+    }
+  });
+
+  test('a dose in the future counts from its own moment', () {
+    final elimination =
+        Elimination(24, [dose(0, 1), dose(48, 1)], timeToPeakHours: 6);
+    final points = elimination.between(after(0), after(96), samples: 96);
+
+    expect(
+        elimination.leftAt(after(47.9)),
+        closeTo(
+            Elimination(24, [dose(0, 1)], timeToPeakHours: 6)
+                .leftAt(after(47.9)),
+            1e-12));
+    expect(points.first.amount, 0);
+    expect(points.any((it) => it.time == after(48)), isTrue);
+    expect(points.map((it) => it.time).toSet().length, points.length);
+  });
+
+  test('a rising curve counts the hours of the clock change', () {
+    final taken = DateTime(2026, 10, 25, 1);
+    final before = DateTime(2026, 10, 25, 2);
+    final after = DateTime(2026, 10, 25, 3);
+    final elimination =
+        Elimination(24, [(time: taken, amount: 1)], timeToPeakHours: 6);
+
+    expect(after.difference(before), const Duration(hours: 2));
+    expect(
+      elimination.leftAt(after),
+      closeTo(
+        Elimination(24, [(time: DateTime.utc(2026), amount: 1)],
+                timeToPeakHours: 6)
+            .leftAt(DateTime.utc(2026).add(const Duration(hours: 3))),
+        1e-12,
+      ),
+    );
+    final points = elimination.between(taken, after, samples: 3);
+    expect(points.first.amount, 0);
+    expect(points.last.amount, closeTo(elimination.leftAt(after), 1e-12));
+    for (final (index, point) in points.indexed) {
+      if (index == 0) continue;
+      expect(point.amount, greaterThan(points[index - 1].amount),
+          reason: '$index');
+    }
+  });
+
+  test('a rising curve is sampled without the jump of a dose', () {
+    final rising =
+        Elimination(24, [dose(0, 1), dose(12, 1)], timeToPeakHours: 6)
+            .between(after(0), after(24), samples: 24);
+    final jumping = Elimination(24, [dose(0, 1), dose(12, 1)])
+        .between(after(0), after(24), samples: 24);
+
+    expect(rising.where((it) => it.time == after(12)).length, 1);
+    expect(jumping.where((it) => it.time == after(12)).length, 2);
+  });
 }

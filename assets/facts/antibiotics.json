@@ -118,6 +118,34 @@
       ]
     },
     {
+      "id": "ciprofloxacin_peak",
+      "compounds": [
+        "ciprofloxacin"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 1,
+        "to": 2
+      },
+      "routes": [
+        "oral"
+      ],
+      "text": {
+        "en": "After a tablet, ciprofloxacin reaches its highest level in the blood after 1 to 2 hours.",
+        "de": "Nach einer Tablette erreicht Ciprofloxacin seinen höchsten Stand im Blut nach 1 bis 2 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Ciprofloxacin (USA)",
+          "setId": "0c355077-7361-41d0-9e82-eb31beaf5daa",
+          "quote": "Maximum serum concentrations are attained 1 to 2 hours after oral dosing.",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "doxycycline_half_life",
       "compounds": [
         "doxycycline"

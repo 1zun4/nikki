@@ -15,7 +15,7 @@ class HoursController extends TextEditingController {
   TimeUnit unit;
 
   Decimal? get hours => switch (text.toDecimalOrNull) {
-        final value? when HalfLife.isUsable(value.toDouble()) =>
+        final value? when Timespan.isUsable(value.toDouble()) =>
           value * Decimal.fromInt(unit.inHours),
         _ => null,
       };

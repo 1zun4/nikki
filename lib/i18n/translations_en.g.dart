@@ -3913,6 +3913,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Patches are not counted.'
   String get curvePatches => 'Patches are not counted.';
 
+  /// en: 'Highest {peak} after a dose, from a source'
+  String curveRisesTo({required Object peak}) =>
+      'Highest ${peak} after a dose, from a source';
+
+  /// en: 'Pure arithmetic: a dose rises until the moment a source names, then every half-life half of the rest is gone. Only doses, times, the half-life and that moment go into it. It is not a blood level.'
+  String get curveRisingArithmetic =>
+      'Pure arithmetic: a dose rises until the moment a source names, then every half-life half of the rest is gone. Only doses, times, the half-life and that moment go into it. It is not a blood level.';
+
   /// en: 'A half-life counts for everybody in this app.'
   String get halfLifeForEverybody =>
       'A half-life counts for everybody in this app.';
@@ -7957,6 +7965,10 @@ extension on Translations {
           'halfLifeHint' =>
             'The time in which half of it is gone. Your number replaces one from a source. If you delete it, the source counts again.',
           'curvePatches' => 'Patches are not counted.',
+          'curveRisesTo' => ({required Object peak}) =>
+              'Highest ${peak} after a dose, from a source',
+          'curveRisingArithmetic' =>
+            'Pure arithmetic: a dose rises until the moment a source names, then every half-life half of the rest is gone. Only doses, times, the half-life and that moment go into it. It is not a blood level.',
           'halfLifeForEverybody' =>
             'A half-life counts for everybody in this app.',
           'halfLifeForEster' => ({required Object compound}) =>
@@ -8347,11 +8359,11 @@ extension on Translations {
           'importFieldScheduledFor' => 'time',
           'importFieldAnswered' => 'answer',
           'importFieldAnswer' => 'answer',
-          'importFieldAsked' => 'asked on',
-          'importFieldOptionsOffered' => 'choices offered',
           _ => null,
         } ??
         switch (path) {
+          'importFieldAsked' => 'asked on',
+          'importFieldOptionsOffered' => 'choices offered',
           'importFieldWeekFrom' => 'first day',
           'importFieldWeekTo' => 'last day',
           'importFieldGoal' => 'goal',

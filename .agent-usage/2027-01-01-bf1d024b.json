@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-01",
+  "change": "feat(curves): rise to a sourced peak",
+  "tool": "claude-code",
+  "models": [
+    {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "tokens": { "input": 620, "cachedInput": 69867760, "cacheWrite": 626867, "output": 205309 },
+      "usd": 46.34
+    }
+  ]
+}

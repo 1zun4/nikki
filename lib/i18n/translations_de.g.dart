@@ -2704,6 +2704,12 @@ class TranslationsDe extends Translations
   @override
   String get curvePatches => 'Pflaster zählen nicht mit.';
   @override
+  String curveRisesTo({required Object peak}) =>
+      'Höchster Stand ${peak} nach einer Dosis, aus einer Quelle';
+  @override
+  String get curveRisingArithmetic =>
+      'Reine Rechnung: Eine Dosis steigt bis zu dem Zeitpunkt, den eine Quelle nennt, danach verschwindet mit jeder Halbwertszeit die Hälfte des Rests. Nur Dosen, Zeiten, die Halbwertszeit und dieser Zeitpunkt gehen ein. Es ist kein Blutwert.';
+  @override
   String get halfLifeForEverybody =>
       'Eine Halbwertszeit gilt für alle Personen in dieser App.';
   @override
@@ -6154,6 +6160,10 @@ extension on TranslationsDe {
           'halfLifeHint' =>
             'Die Zeit, in der die Hälfte verschwunden ist. Deine Zahl ersetzt eine aus einer Quelle. Löschst du sie, gilt wieder die Quelle.',
           'curvePatches' => 'Pflaster zählen nicht mit.',
+          'curveRisesTo' => ({required Object peak}) =>
+              'Höchster Stand ${peak} nach einer Dosis, aus einer Quelle',
+          'curveRisingArithmetic' =>
+            'Reine Rechnung: Eine Dosis steigt bis zu dem Zeitpunkt, den eine Quelle nennt, danach verschwindet mit jeder Halbwertszeit die Hälfte des Rests. Nur Dosen, Zeiten, die Halbwertszeit und dieser Zeitpunkt gehen ein. Es ist kein Blutwert.',
           'halfLifeForEverybody' =>
             'Eine Halbwertszeit gilt für alle Personen in dieser App.',
           'halfLifeForEster' => ({required Object compound}) =>
@@ -6569,11 +6579,11 @@ extension on TranslationsDe {
           'importFieldType' => 'Art der Erinnerung',
           'importFieldEnabled' => 'An oder aus',
           'importFieldSkipReason' => 'Grund',
-          'importFieldSkipReasonText' => 'Grund',
-          'importLiquids' => 'Flüssigkeiten',
           _ => null,
         } ??
         switch (path) {
+          'importFieldSkipReasonText' => 'Grund',
+          'importLiquids' => 'Flüssigkeiten',
           'importSectionInjectionLocations' => 'Stellen',
           'allDoses' => 'Alle Dosen',
           'overviewTitle' => 'Alles in einem Diagramm',

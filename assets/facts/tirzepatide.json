@@ -212,6 +212,33 @@
       ]
     },
     {
+      "id": "tirzepatide_peak",
+      "compounds": [
+        "tirzepatide"
+      ],
+      "aspect": "halfLife",
+      "timeToPeak": {
+        "from": 24
+      },
+      "routes": [
+        "injection"
+      ],
+      "text": {
+        "en": "After an injection under the skin, tirzepatide reaches its highest level in the blood after 24 hours. The measured times lay between 8 and 72 hours.",
+        "de": "Nach einer Spritze unter die Haut erreicht Tirzepatid seinen höchsten Stand im Blut nach 24 Stunden. Die gemessenen Zeiten lagen zwischen 8 und 72 Stunden."
+      },
+      "sources": [
+        {
+          "kind": "medicineLabel",
+          "name": "Zepbound (USA)",
+          "setId": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+          "quote": "Following subcutaneous administration, the median time (range) to maximum plasma concentration of tirzepatide is 24 hours (8 to 72 hours).",
+          "checkedBy": "openFda",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "tirzepatide_dose_adults",
       "compounds": [
         "tirzepatide"
