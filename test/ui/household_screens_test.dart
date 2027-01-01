@@ -1408,6 +1408,45 @@ void main() {
       expect(rows, isEmpty);
     });
 
+    testWidgets('a form out of a shared reminder is that of its person',
+        (tester) async {
+      final alex = await launch(tester);
+      final theirs = household.diaryOf(alex)!;
+      await tester.runAsync(() => theirs.schedules.add(_pill(4, 'Tablet')));
+      await comeBack(tester);
+      final payload = plugin.scheduled.firstWhere(
+          (it) => '${it['title']}'.contains('Tablet'))['payload'] as String;
+      await tester.runAsync(() => theirs.manager.takeMedication(
+            takenDose: Decimal.one,
+            takenDateTime: clock.now().toUtc(),
+            schedule: theirs.schedules.getScheduleById(4)!,
+          ));
+      await flush(tester);
+
+      plugin.capturedOnTap!(NotificationResponse(
+        notificationResponseType: NotificationResponseType.selectedNotification,
+        id: 98,
+        payload: payload,
+      ));
+      await flush(tester);
+      expect(find.byType(TakeTogetherDialog), findsOneWidget);
+      await tap(tester, key('allTaken'));
+
+      expect(takenBy(alex), unorderedEquals([2, 4]));
+      expect(inBar('Alex'), findsOneWidget);
+      expect(
+        tester
+            .element(find.byType(TakeMedicationPage).hitTestable())
+            .read<PreferencesService>()
+            .person,
+        alex,
+      );
+      await tap(tester, key('takeIntakeSubmit'));
+      expect(takenBy(alex), unorderedEquals([2, 4, 4]));
+      expect(takenBy(yourself), isEmpty);
+      expect(inBar('You'), findsOneWidget);
+    });
+
     testWidgets('everybody: a skipped dose goes to its person', (tester) async {
       final alex = await launch(tester);
       await showEverybody(tester);
