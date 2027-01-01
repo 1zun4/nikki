@@ -4,26 +4,55 @@ import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/food_calculator.dart';
+import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/body_report.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/food_report.dart';
+import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/meal.dart';
 import 'package:mona/data/model/measurement.dart';
+import 'package:mona/data/model/medication_intake.dart';
+import 'package:mona/data/model/medication_schedule.dart';
+import 'package:mona/data/model/symptom.dart';
+import 'package:mona/data/model/units.dart';
+import 'package:mona/data/providers/blood_test_provider.dart';
+import 'package:mona/data/providers/diary.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
+import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/schedule_state_provider.dart';
+import 'package:mona/data/providers/symptom_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/body_l10n.dart';
 import 'package:mona/i18n/helpers/food_l10n.dart';
-import 'package:mona/i18n/helpers/medication_intake_l10n.dart';
+import 'package:mona/i18n/helpers/lab_l10n.dart';
+import 'package:mona/i18n/helpers/symptom_l10n.dart';
+import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/symptom_impact_icon.dart';
+import 'package:mona/ui/views/body/composition_page.dart';
 import 'package:mona/ui/views/body/day_values.dart';
 import 'package:mona/ui/views/body/food_day_card.dart';
+import 'package:mona/ui/views/body/food_values_page.dart';
+import 'package:mona/ui/views/body/measurements_page.dart';
 import 'package:mona/ui/views/body/new_day_values_page.dart';
 import 'package:mona/ui/views/body/reports.dart';
 import 'package:mona/ui/views/body/scale_values.dart';
 import 'package:mona/ui/views/body/titled_card.dart';
+import 'package:mona/ui/views/body/weight_chart_page.dart';
+import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
+import 'package:mona/ui/views/levels/blood_tests_page/edit_blood_test_page.dart';
+import 'package:mona/ui/views/levels/graph_calculator.dart';
+import 'package:mona/ui/views/levels/lab_values/lab_marker_page.dart';
+import 'package:mona/ui/views/levels/level_calibration.dart';
+import 'package:mona/ui/views/symptoms/symptom_page.dart';
+import 'package:mona/ui/widgets/dose_tile.dart';
+import 'package:mona/ui/widgets/estradiol_tile.dart';
 import 'package:mona/ui/widgets/fact_tile.dart';
 import 'package:mona/ui/widgets/liquid_glass_bottom_clamp.dart';
+import 'package:mona/ui/widgets/symptom_note_tile.dart';
+import 'package:mona/ui/widgets/taken_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:provider/provider.dart';
 
@@ -41,20 +70,67 @@ class DayPage extends StatefulWidget {
 class _DayPageState extends State<DayPage> {
   late Date _date = widget.date;
 
+  void _open(Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
+  List<Widget> _dosesOn(BuildContext context, List<MedicationIntake> taken) {
+    context.watchOrNull<ScheduleStateProvider>();
+    final records = [
+      for (final schedule
+          in context.watchOrNull<MedicationScheduleProvider>()?.schedules ??
+              const <MedicationSchedule>[])
+        ...context.historyOf(schedule).between(_date, _date),
+    ].sortedBy((dose) => dose.dateTime);
+    final shown = {for (final dose in records) dose.intake?.id};
+    return [
+      for (final dose in records) DoseTile(dose),
+      for (final intake in taken)
+        if (!shown.contains(intake.id)) TakenTile(intake),
+    ];
+  }
+
+  List<Widget> _symptomNotes(BuildContext context) => [
+        for (final schedule
+            in context.readOrNull<MedicationScheduleProvider>()?.schedules ??
+                const <MedicationSchedule>[])
+          if (context.regimenOf(schedule) case final regimen)
+            for (final change in regimen.symptomNotes)
+              if (change.date == _date) SymptomNoteTile(regimen, change),
+      ];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final locale = context.intlLanguageTag;
-    final timeFormat = MediaQuery.of(context).alwaysUse24HourFormat
-        ? DateFormat.Hm(locale)
-        : DateFormat.jm(locale);
     final days = context.watchDiaryDays();
     final day = days.firstWhereOrNull((day) => day.date == _date);
-    final later = days.lastWhereOrNull((day) => day.date.isAfter(_date));
-    final earlier = days.firstWhereOrNull((day) => day.date.isBefore(_date));
+    final symptoms =
+        context.watchOrNull<SymptomProvider>()?.symptoms ?? const [];
+    final bloodTests =
+        context.watchOrNull<BloodTestProvider>()?.bloodTestsSortedDesc ??
+            const [];
+    final dates = {
+      for (final day in days) day.date,
+      for (final symptom in symptoms) ...symptom.days,
+      for (final test in bloodTests) test.calendarDay,
+    };
+    final later =
+        minBy(dates.where((date) => date.isAfter(_date)), (date) => date.value);
+    final earlier = maxBy(
+        dates.where((date) => date.isBefore(_date)), (date) => date.value);
     final food = day?.food;
     final body = day?.body;
+    final doses = _dosesOn(context, day?.doses ?? const []);
+    final felt = [
+      for (final symptom in symptoms)
+        if (symptom.days.contains(_date)) symptom,
+    ];
+    final notes = _symptomNotes(context);
+    final tested = [
+      for (final test in bloodTests.reversed)
+        if (test.calendarDay == _date) test,
+    ];
 
     IconButton step(String key, String tooltip, IconData icon, Date? date) =>
         IconButton(
@@ -92,7 +168,7 @@ class _DayPageState extends State<DayPage> {
               Row(
                 children: [
                   step('earlierDay', t.earlierDay, Symbols.chevron_left_rounded,
-                      earlier?.date),
+                      earlier),
                   Expanded(
                     child: Text(
                       _date.format(DateFormat.yMMMMEEEEd(locale)),
@@ -101,18 +177,43 @@ class _DayPageState extends State<DayPage> {
                     ),
                   ),
                   step('laterDay', t.laterDay, Symbols.chevron_right_rounded,
-                      later?.date),
+                      later),
                 ],
               ),
-              if (day == null)
+              if (food == null &&
+                  body == null &&
+                  doses.isEmpty &&
+                  felt.isEmpty &&
+                  notes.isEmpty &&
+                  tested.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(contentInset),
                   child: Text(t.dayEmpty, textAlign: TextAlign.center),
                 ),
+              if (doses.isNotEmpty) ...[
+                _Heading(t.doses),
+                _Card(doses),
+              ],
+              if (felt.isNotEmpty || notes.isNotEmpty) ...[
+                _Heading(t.symptoms),
+                _Card([
+                  for (final symptom in felt) _SymptomTile(symptom),
+                  ...notes,
+                ]),
+              ],
+              for (final test in tested) ...[
+                _Heading(t.bloodTest),
+                _BloodTest(test),
+              ],
+              _EstradiolOfDay(_date),
               if (food != null) ...[
                 if (food.meals.isNotEmpty ||
                     food.totals.keys.any((kind) => !kind.isVital))
-                  FoodDayCard(title: t.bodyFood, day: food),
+                  FoodDayCard(
+                    title: t.bodyFood,
+                    day: food,
+                    onTap: () => _open(const FoodValuesPage()),
+                  ),
                 for (final daytime in Daytime.values)
                   if ([
                     for (final meal in food.meals)
@@ -126,26 +227,116 @@ class _DayPageState extends State<DayPage> {
               ],
               if (food != null) _Vitals(food),
               if (body != null) _BodyValues(body),
-              if (day != null && day.doses.isNotEmpty) ...[
-                _Heading(t.doses),
-                M3ESegmentedColumn(
-                  padding: EdgeInsets.zero,
-                  color: colorScheme.surface,
-                  children: [
-                    for (final intake in day.doses)
-                      TappableListTile(
-                        leading: const Icon(Symbols.medication_rounded),
-                        title: intake.localizedSummary,
-                        subtitle: timeFormat.format(intake.takenLocalDateTime!),
-                      ),
-                  ],
-                ),
-              ],
             ],
           ),
         ),
       ),
     );
+  }
+}
+
+/// @agent claude-opus-5-6
+class _Card extends StatelessWidget {
+  final List<Widget> children;
+
+  const _Card(this.children);
+
+  @override
+  Widget build(BuildContext context) => M3ESegmentedColumn(
+        padding: EdgeInsets.zero,
+        color: Theme.of(context).colorScheme.surface,
+        children: children,
+      );
+}
+
+/// @agent claude-opus-5-6
+class _SymptomTile extends StatelessWidget {
+  final Symptom symptom;
+
+  const _SymptomTile(this.symptom);
+
+  @override
+  Widget build(BuildContext context) => TappableListTile(
+        key: ValueKey('symptomOfDay_${symptom.id}'),
+        leading: Icon(symptom.impact.icon),
+        title: symptom.localizedName,
+        subtitle: symptom.localizedSummary(context.intlLanguageTag),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => SymptomPage(symptom.id)),
+        ),
+      );
+}
+
+/// @agent claude-opus-5-6
+class _BloodTest extends StatelessWidget {
+  final BloodTest test;
+
+  const _BloodTest(this.test);
+
+  @override
+  Widget build(BuildContext context) {
+    void open(Widget page, {bool isForm = false}) =>
+        Navigator.of(context).push(MaterialPageRoute<void>(
+            fullscreenDialog: isForm, builder: (_) => page));
+    return _Card([
+      TappableListTile(
+        key: ValueKey('bloodTestOfDay_${test.id}'),
+        leading: const Icon(Symbols.labs_rounded),
+        title: TimeOfDay.fromDateTime(test.localDateTime).format(context),
+        subtitle: test.notes,
+        onTap: () => open(EditBloodTestPage(bloodtest: test), isForm: true),
+      ),
+      for (final (hormone, name, level) in [
+        (Hormone.estradiol, t.estradiol, test.estradiolLevels),
+        (Hormone.testosterone, t.testosterone, test.testosteroneLevels),
+      ])
+        if (level != null)
+          ValueTile(
+            key: ValueKey('levelOfDay_${hormone.name}'),
+            title: name,
+            value:
+                '${level.displayValue} ${(level.unit as Unit).localizedName}',
+            onTap: () => open(BloodTestsChartPage(hormone: hormone)),
+          ),
+      for (final result in context.read<BloodTestProvider>().labResultsOf(test))
+        ValueTile(
+          key: ValueKey('labOfDay_${result.markerKey}'),
+          title: result.localizedMarker,
+          value: result.localizedValue,
+          onTap: () => open(LabMarkerPage(result.markerKey)),
+        ),
+    ]);
+  }
+}
+
+/// @agent claude-opus-5-6
+class _EstradiolOfDay extends StatelessWidget {
+  final Date date;
+
+  const _EstradiolOfDay(this.date);
+
+  @override
+  Widget build(BuildContext context) {
+    final bloodTests = context.watchOrNull<BloodTestProvider>();
+    if (bloodTests == null) return const SizedBox.shrink();
+    final preferences = context.watch<PreferencesService>();
+    final intakes = context.watch<MedicationIntakeProvider>().intakes;
+    final range = GraphCalculator().rangeOn(
+      date,
+      intakes,
+      preferences.estradiolUnit,
+      factor: calculateFactor(
+        bloodTests.estradiolTestsSortedDesc,
+        intakes,
+        preferences.calibrationEnabled,
+      ),
+    );
+    return range == null
+        ? const SizedBox.shrink()
+        : Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: _Card([EstradiolTile(range)]),
+          );
   }
 }
 
@@ -265,6 +456,10 @@ class _Vitals extends StatelessWidget {
             icon: iconOf(kind),
             title: kind.localizedName,
             value: kind.formatTotal(day[kind]!, locale),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+              fullscreenDialog: true,
+              builder: (_) => NewDayValuesPage(date: day.date),
+            )),
           ),
       ],
     );
@@ -283,10 +478,14 @@ class _BodyValues extends StatelessWidget {
     final locale = context.intlLanguageTag;
     final (weightUnit, lengthUnit) =
         context.select((PreferencesService p) => (p.weightUnit, p.lengthUnit));
-    Widget row(IconData icon, String name, String value) => ValueTile(
+    void open(Widget page) => Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => page));
+    Widget row(IconData icon, String name, String value, Widget page) =>
+        ValueTile(
           icon: icon,
           title: name,
           value: value,
+          onTap: () => open(page),
         );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -298,14 +497,19 @@ class _BodyValues extends StatelessWidget {
             color: theme.colorScheme.surface,
             children: [
               row(Symbols.monitor_weight_rounded, t.bodyWeight,
-                  weightUnit.format(kg, locale)),
+                  weightUnit.format(kg, locale), const WeightChartPage()),
               if (day.trendWeightKg case final trend?)
                 row(Symbols.show_chart_rounded, t.bodyTrendWeight,
-                    weightUnit.format(trend, locale)),
+                    weightUnit.format(trend, locale), const WeightChartPage()),
             ],
           ),
         if (day.hasScaleValues)
-          ScaleValues(days: [day], unit: weightUnit, locale: locale),
+          ScaleValues(
+            days: [day],
+            unit: weightUnit,
+            locale: locale,
+            onTap: () => open(const CompositionPage()),
+          ),
         if (day.hasTapeValues)
           M3ESegmentedColumn(
             padding: EdgeInsets.zero,
@@ -314,7 +518,7 @@ class _BodyValues extends StatelessWidget {
             children: [
               for (final MapEntry(key: kind, value: cm) in day.tapeCm.entries)
                 row(Symbols.straighten_rounded, kind.localizedName,
-                    lengthUnit.format(cm, locale)),
+                    lengthUnit.format(cm, locale), const MeasurementsPage()),
             ],
           ),
       ],
