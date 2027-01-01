@@ -73,7 +73,11 @@ Map<String, Object?> _export({String notes = 'a bit sore'}) => anExport(
       liquids: [aLiquid(opened: 'Jan 4, 2026')],
       batches: [aStoredBatch()],
       sites: [aSite('Left Thigh'), aSite('Right Abdomen')],
-      limits: [aLimit('Vials', '25', '%')],
+      limits: [
+        aLimit('Vials', '25', '%'),
+        aLimit('Boxes', '2', 'boxes'),
+        aLimit('Bags', '2', 'bags')
+      ],
       checks: [
         aCheck(answered: 'Jan 12, 2026 9:00 AM GMT+1', answer: 'Felt fine'),
         aCheck(from: 'Jan 12, 2026', to: 'Jan 18, 2026'),
@@ -252,7 +256,9 @@ void main() {
         findsOneWidget);
     expect(find.text('1 of 2 can be imported'), findsOneWidget);
     expect(find.text(t.importUnknown), findsOneWidget);
-    expect(find.textContaining('notes: Nikki has no place'), findsWidgets);
+    expect(find.textContaining('kind of supply: Nikki has no place'),
+        findsOneWidget);
+    expect(find.textContaining('notes: '), findsNothing);
     final minor = find.byKey(const ValueKey('importMinorParts'));
     for (final name in ['color', 'Answers about you: goal, experience']) {
       expect(find.descendant(of: minor, matching: find.textContaining(name)),

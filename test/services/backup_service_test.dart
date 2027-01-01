@@ -334,7 +334,8 @@ void main() {
       'files',
       'lab results',
       'pens',
-      'photos'
+      'photos',
+      'notes',
     }.contains);
     (content['data'] as Map).removeWhere((table, _) => const {
           'nikki_vials',
@@ -346,6 +347,9 @@ void main() {
           'nikki_lab_results',
           'nikki_photos',
         }.contains(table));
+    for (final row in content['data']['nikki_schedule_states'] as List) {
+      (row as Map).remove('note');
+    }
 
     await restore(content);
 
@@ -461,16 +465,23 @@ void main() {
 
     test('a backup without the new tables is restored', () async {
       final old = await backup();
-      (old['metadata']['nikki_schema'] as List).removeWhere(
-          {'batches', 'files', 'lab results', 'pens', 'photos'}.contains);
+      (old['metadata']['nikki_schema'] as List).removeWhere({
+        'batches',
+        'files',
+        'lab results',
+        'pens',
+        'photos',
+        'notes'
+      }.contains);
       final data = old['data'] as Map
         ..remove('nikki_files')
         ..remove('nikki_lab_results')
         ..remove('nikki_photos')
         ..remove('nikki_batches');
       for (final (table, columns) in [
-        ('nikki_vials', ['batchId', 'discardOn']),
-        ('nikki_mixing_liquids', ['batchId', 'expiresOn', 'stage']),
+        ('nikki_schedule_states', ['note']),
+        ('nikki_vials', ['batchId', 'discardOn', 'note']),
+        ('nikki_mixing_liquids', ['batchId', 'expiresOn', 'stage', 'note']),
       ]) {
         for (final row in data[table] as List) {
           columns.forEach((row as Map).remove);
