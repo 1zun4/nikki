@@ -20,7 +20,7 @@ import 'mona_backups.dart';
 void main() {
   tzdata.initializeTimeZones();
 
-  for (var seed = 0; seed < 10; seed++) {
+  for (final seed in [for (var it = 0; it < 10; it++) it, 34, 53, 64, 77]) {
     test('random edits on both sides, $seed', () async {
       SharedPreferences.setMockInitialValues({});
       final random = Random(seed);
@@ -55,8 +55,18 @@ void main() {
                 random.nextBool())
               row,
         };
+        final correctedDoses = {
+          for (final row in ticked)
+            if (row.table == 'medication_intakes') row.id,
+        };
+        final strengthsFromDeletedVials = {
+          for (final part in before['nikki_intake_supplies']!)
+            if (part['supplyItemId'] == null &&
+                correctedDoses.contains(part['intakeId']))
+              part['id'],
+        };
         final shown = {
-          if (!ticked.any((row) => row.table == 'medication_intakes'))
+          if (correctedDoses.isEmpty)
             for (final row in ticked)
               if (row.table == 'supply_items') row.id: row.values,
         };
@@ -72,7 +82,14 @@ void main() {
         expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
         for (final table in before.keys) {
           if (table == 'nikki_supply_adjustments') continue;
-          expect(_ids(after[table]!), containsAll(_ids(before[table]!)));
+          final lost = _ids(before[table]!).difference(_ids(after[table]!));
+          expect(
+            table == 'nikki_intake_supplies'
+                ? lost.difference(strengthsFromDeletedVials)
+                : lost,
+            isEmpty,
+            reason: table,
+          );
         }
 
         final again = await prepare();

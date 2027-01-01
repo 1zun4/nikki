@@ -1076,6 +1076,13 @@ class Merge {
     };
     if (incomingSupplies.isEmpty) return;
 
+    final deleted = {
+      for (final row in incomingSupplies.keys)
+        if (row.state == MergeState.deletedHere) row.link,
+    };
+    Map<String, Object?> withDeleted(MergeRow intake) =>
+        {...intake.current!, ..._relinkPatch(intake, deleted)};
+
     final fileRecords = VialRecords(
       vials: {
         for (final row in rows)
@@ -1134,7 +1141,8 @@ class Merge {
       }
       final inFile =
           drawnFrom(incomingSupplies.values, [row._fullValues], fileRecords);
-      final here = drawnFrom(incomingSupplies.values, [row.current!], records);
+      final here =
+          drawnFrom(incomingSupplies.values, [withDeleted(row)], records);
       final draws = {
         for (final id in {...inFile.keys, ...here.keys})
           id: (inFile[id] ?? Decimal.zero) - (here[id] ?? Decimal.zero),
@@ -1192,7 +1200,7 @@ class Merge {
                   intake.current != null &&
                   intake.current!['medicationSupplyItemId'] == null &&
                   intake._incoming.values['medicationSupplyItemId'] == row.link)
-                {...intake.current!, 'medicationSupplyItemId': item.id},
+                withDeleted(intake),
           ];
           final drawn = drawnFrom([
             item
@@ -1202,8 +1210,10 @@ class Merge {
             ...relinked,
           ], records);
           row.values = item
-              .withLeft(
-                  item.startedWith + rest - (drawn[item.id] ?? Decimal.zero))
+              .withLeft(item.startedWith +
+                  rest -
+                  (drawn[item.id] ?? Decimal.zero) -
+                  (corrections[item.id] ?? Decimal.zero))
               .toMap();
         }
         continue;
