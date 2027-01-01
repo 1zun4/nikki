@@ -923,6 +923,7 @@ void main() {
   });
 }
 
+/// @agent claude-opus-5-6
 Measurement _weight(DateTime time, double value) => Measurement(
       time: time,
       kind: MeasurementKind.weight,

@@ -6,6 +6,7 @@ import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/overview_page/time_plot.dart';
 import 'package:mona/ui/views/levels/overview_page/track_tile.dart';
 
+/// @agent claude-opus-5-6
 Date _date(int year, int month, int day) =>
     Date(year: year, month: month, day: day);
 

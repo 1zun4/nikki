@@ -59,6 +59,7 @@ final Map<SymptomImpact?, TrackMark> _symptomMarks = {
 /// @agent claude-opus-5-6
 TrackMark markOfSymptom(SymptomImpact? impact) => _symptomMarks[impact]!;
 
+/// @agent claude-opus-5-6
 Color _symptomColor(ColorScheme scheme) => scheme.primary;
 
 /// @agent claude-opus-5-6

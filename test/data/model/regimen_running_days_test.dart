@@ -10,13 +10,16 @@ import '../../fixtures.dart';
 
 final _start = Date(year: 2026, month: 12, day: 1);
 
+/// @agent claude-opus-5-6
 Date _day(int index) => _start.add(Duration(days: index));
 
+/// @agent claude-opus-5-6
 List<int> _running(Regimen regimen, {int from = -5, int to = 70}) => [
       for (var index = from; index < to; index++)
         if (regimen.runsOn(_day(index))) index,
     ];
 
+/// @agent claude-opus-5-6
 List<int> _days(int from, int to) => [for (var i = from; i < to; i++) i];
 
 /// @agent claude-opus-5-6

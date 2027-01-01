@@ -128,6 +128,7 @@ class TrackTile extends StatelessWidget {
       TimeBackdrop(window: window, nowX: nowX, shading: shading);
 }
 
+/// @agent claude-opus-5-6
 Color _colorOf(int index, ColorScheme scheme) =>
     index == 0 ? scheme.primary : scheme.tertiary;
 

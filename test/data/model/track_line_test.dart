@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/lab_result.dart';
 import 'package:mona/data/model/track_line.dart';
 
+/// @agent claude-opus-5-6
 TrackPoint _at(double x, double y, [LabBound bound = LabBound.exact]) =>
     (x: x, y: y, bound: bound);
 

@@ -297,6 +297,7 @@ List<Track> hormoneTracks(
   ];
 }
 
+/// @agent claude-opus-5-6
 Map<Date, String> _valuesOfTests(
   List<BloodTest> tests,
   UnitValue Function(BloodTest test) valueOf,
@@ -310,6 +311,7 @@ Map<Date, String> _valuesOfTests(
       ),
     );
 
+/// @agent claude-opus-5-6
 DrawnLine _tests(
   List<BloodTest> tests,
   UnitValue Function(BloodTest test) valueOf,
@@ -334,6 +336,7 @@ DrawnLine _tests(
       name: null,
     );
 
+/// @agent claude-opus-5-6
 List<TrackPoint> _estradiolCurve(
   List<MedicationIntake> intakes, {
   required DateTime from,
@@ -359,6 +362,7 @@ List<TrackPoint> _estradiolCurve(
   ]);
 }
 
+/// @agent claude-opus-5-6
 List<TrackPoint> _forward(List<TrackPoint> points) {
   var x = double.negativeInfinity;
   return [
@@ -403,6 +407,7 @@ List<Track> curveTracks(List<CompoundCurve> curves) {
   ];
 }
 
+/// @agent claude-opus-5-6
 String _leftOn(
   CompoundCurve curve,
   HalfLife halfLife,
@@ -415,6 +420,7 @@ String _leftOn(
   return curve.molecule.localizedLeft(low, high);
 }
 
+/// @agent claude-opus-5-6
 List<TrackPoint> _leftBetween(CompoundCurve curve, double hours, DateTime now) {
   final doses = [
     for (final dose in curve.taken)
@@ -516,6 +522,7 @@ List<Track> doseTracks(
   ];
 }
 
+/// @agent claude-opus-5-6
 MarkTrack _doseTrack({
   required String key,
   required String name,
@@ -539,6 +546,7 @@ MarkTrack _doseTrack({
       page: page,
     );
 
+/// @agent claude-opus-5-6
 List<DayRange> _rangesOf(Set<Date> days) => [
       for (final range in days
           .sortedBy((it) => it.value)
@@ -546,6 +554,7 @@ List<DayRange> _rangesOf(Set<Date> days) => [
         (first: range.first, last: range.last),
     ];
 
+/// @agent claude-opus-5-6
 LineTrack _dayValues<D>({
   required String key,
   required TrackGroup group,
@@ -815,6 +824,7 @@ List<Track> labTracks(Map<String, List<LabEntry>> entriesSortedDesc) => [
           _labTrack(marker, unit, same),
     ];
 
+/// @agent claude-opus-5-6
 LineTrack _labTrack(String marker, String unit, List<LabEntry> entries) {
   final byDay = groupBy(entries, (entry) => entry.test.calendarDay);
   return LineTrack(
