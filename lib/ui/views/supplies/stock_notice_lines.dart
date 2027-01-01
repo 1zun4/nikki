@@ -57,7 +57,9 @@ class StockNoticeLines extends StatelessWidget {
                 Icon(
                   isUrgent ? Symbols.warning_rounded : icon,
                   size: 18,
-                  color: isUrgent ? theme.colorScheme.error : null,
+                  color: isUrgent
+                      ? theme.colorScheme.error
+                      : theme.colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 6),
                 Expanded(

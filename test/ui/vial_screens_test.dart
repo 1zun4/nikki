@@ -72,6 +72,7 @@ import 'package:mona/ui/views/supplies/mixing_calculator_page.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
 import 'package:mona/ui/views/supplies/new_vial_page.dart';
 import 'package:mona/ui/views/supplies/pharmacy_page.dart';
+import 'package:mona/ui/views/supplies/stock_notice_lines.dart';
 import 'package:mona/ui/views/supplies/supply_item_card.dart';
 import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
@@ -901,6 +902,16 @@ void main() {
 
       await show(tester, VialPage(id: vialNamed('Open').id));
       expect(find.text('3 doses left'), findsOneWidget);
+      final icon = find
+          .descendant(
+            of: find.byType(StockNoticeLines),
+            matching: find.byType(Icon),
+          )
+          .first;
+      expect(
+        tester.widget<Icon>(icon).color,
+        Theme.of(tester.element(icon)).colorScheme.onSurfaceVariant,
+      );
       await show(tester, EditItemPage(item: vialNamed('Tablets')));
       expect(find.text('4 doses left'), findsOneWidget);
 
