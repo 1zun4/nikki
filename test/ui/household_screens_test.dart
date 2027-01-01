@@ -727,6 +727,16 @@ void main() {
           .diaryOf(alex)!
           .preferences
           .setHrtStartDate(Date.today().subtract(const Duration(days: 99))));
+      await tester.runAsync(() async {
+        final diary = household.diaryOf(alex)!;
+        await diary.manager.takeMedication(
+          takenDose: Decimal.one,
+          takenDateTime: DateTime.now().toUtc(),
+          schedule: diary.schedules.schedules.single,
+        );
+        await household.settled();
+        expect(diary.intakes.hrtTakenIntakes, hasLength(1));
+      });
       await show(tester, alex);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
