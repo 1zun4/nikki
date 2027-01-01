@@ -56,7 +56,7 @@ class _HandOverPageState extends State<HandOverPage> {
         if (person.id != widget.from) person,
     ];
     final to = others.where((it) => it.id == _to).firstOrNull ??
-        (others.length == 1 ? others.single : null);
+        (_to == null && others.length == 1 ? others.single : null);
     return PopScope(
       canPop: !_isSaving,
       child: ModelForm(

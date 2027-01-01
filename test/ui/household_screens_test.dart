@@ -664,6 +664,25 @@ void main() {
       expect(household.yours.supplies.items, isEmpty);
     });
 
+    testWidgets('nobody takes the place of who was chosen', (tester) async {
+      final alex = await launch(tester);
+      final robin = (await tester.runAsync(() => household.add('Robin')))!;
+      await flush(tester);
+      await open(tester, const SchedulePage(scheduleId: 1));
+      await tap(tester, key('handOver'));
+      await tap(tester, key('handTo_$robin'));
+      await tester.runAsync(() => household.archive(robin));
+      await flush(tester);
+
+      await tap(tester, key('confirmHandOver'));
+      expect(find.byType(HandOverPage), findsOneWidget);
+      expect(household.yours.schedules.getScheduleById(1), isNotNull);
+
+      await tap(tester, key('handTo_$alex'));
+      await tap(tester, key('confirmHandOver'));
+      expect(household.diaryOf(alex)!.schedules.getScheduleById(1), isNotNull);
+    });
+
     testWidgets('a supply is kept for who nobody else shares it with',
         (tester) async {
       final alex = await launch(tester);
