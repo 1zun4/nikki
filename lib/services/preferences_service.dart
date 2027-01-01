@@ -56,6 +56,8 @@ class PreferencesService extends ChangeNotifier {
   static const _nightSkyKey = 'night_sky';
   static const _overviewRowsKey = 'overview_rows';
   static const _shadedCompoundKey = 'shaded_compound';
+  static const _doneLessonsKey = 'done_lessons';
+  static const _lastLessonKey = 'last_lesson';
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -101,6 +103,8 @@ class PreferencesService extends ChangeNotifier {
     _nightSkyKey,
     _overviewRowsKey,
     _shadedCompoundKey,
+    _doneLessonsKey,
+    _lastLessonKey,
   };
 
   static const _deviceKeys = <String, Type>{
@@ -363,6 +367,10 @@ class PreferencesService extends ChangeNotifier {
   /// @agent gemini-4-neon
   Compound? compoundFor(Molecule molecule) =>
       _compounds.byKey(molecule.normalizedName);
+
+  /// @agent claude-opus-5-6
+  Compound compoundOf(Molecule molecule) =>
+      compoundFor(molecule) ?? Compound.fromMolecule(molecule);
 
   /// @agent gemini-4-neon
   Compound? compoundByKey(String key) => _compounds.byKey(key);
@@ -739,6 +747,36 @@ class PreferencesService extends ChangeNotifier {
     final write = rows == null
         ? _settings.remove(_overviewRowsKey)
         : _settings.setString(_overviewRowsKey, jsonEncode(rows));
+    notifyListeners();
+    await write;
+  }
+
+  /// @agent claude-opus-5-6
+  Set<String> get doneLessons {
+    final raw = _settings.getString(_doneLessonsKey);
+    return raw == null ? {} : (jsonDecode(raw) as List).cast<String>().toSet();
+  }
+
+  /// @agent claude-opus-5-6
+  Future<void> setLessonDone(String lesson, {required bool isDone}) async {
+    final done = doneLessons;
+    final write = _settings.setString(
+      _doneLessonsKey,
+      jsonEncode([
+        ...done.where((it) => it != lesson),
+        if (isDone) lesson,
+      ]),
+    );
+    notifyListeners();
+    await write;
+  }
+
+  /// @agent claude-opus-5-6
+  String? get lastLesson => _settings.getString(_lastLessonKey);
+
+  /// @agent claude-opus-5-6
+  Future<void> setLastLesson(String lesson) async {
+    final write = _settings.setString(_lastLessonKey, lesson);
     notifyListeners();
     await write;
   }

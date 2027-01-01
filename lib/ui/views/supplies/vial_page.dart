@@ -37,6 +37,7 @@ import 'package:mona/ui/views/supplies/vial_details_page.dart';
 import 'package:mona/ui/views/supplies/vial_drawing.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_start_page.dart';
+import 'package:mona/ui/widgets/about_compound_tile.dart';
 import 'package:mona/ui/widgets/collapsible_facts_card.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 import 'package:mona/ui/widgets/titled_card.dart';
@@ -163,6 +164,7 @@ class _VialPageState extends State<VialPage> with Saving<VialPage> {
               KeptForTile(part, closesItself: true),
               FilesCard(holder: part.holder, id: part.id),
               CollapsibleFactsCard(facts: _factsOf(context, history)),
+              TitledCard(children: [AboutCompoundTile(item.molecule)]),
               _history(context, history),
               const SizedBox(height: 32),
             ],

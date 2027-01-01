@@ -31,6 +31,7 @@ import 'package:mona/ui/views/household/kept_for_tile.dart';
 import 'package:mona/ui/views/supplies/files_card.dart';
 import 'package:mona/ui/views/supplies/vial_liquid_page.dart';
 import 'package:mona/ui/views/supplies/vial_page.dart';
+import 'package:mona/ui/widgets/about_compound_tile.dart';
 import 'package:mona/ui/widgets/compound_picker_field.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/dose_unit_picker.dart';
@@ -617,6 +618,7 @@ class _EditItemPageState extends State<EditItemPage> {
               case final part?)
             KeptForTile(part),
           FilesCard(holder: FileHolder.supplyItem, id: widget.item.id),
+          TitledCard(children: [AboutCompoundTile(widget.item.molecule)]),
         ],
       ],
     );

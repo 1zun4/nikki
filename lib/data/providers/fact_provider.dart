@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/compound.dart';
+import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/fact.dart';
 import 'package:mona/data/model/medication_intake.dart';
@@ -18,12 +19,13 @@ const swallowedAlongsideTag = 'swallowed';
 /// @agent gemini-4-neon
 class FactProvider extends ChangeNotifier {
   List<FactTopic> _topics = [];
+  Map<String, Fact> _byId = const {};
+  Map<String, List<Fact>> _byName = const {};
   bool _isLoading = true;
 
   FactProvider({List<FactTopic>? topics}) {
     if (topics != null) {
-      _topics = topics;
-      _isLoading = false;
+      _take(topics);
     } else {
       _init();
     }
@@ -34,22 +36,42 @@ class FactProvider extends ChangeNotifier {
 
   List<Fact> get allFacts => [for (final topic in _topics) ...topic.facts];
 
-  Fact? factById(String id) => _topics
-      .expand((topic) => topic.facts)
-      .firstWhereOrNull((fact) => fact.id == id);
+  Fact? factById(String id) => _byId[id];
+
+  List<Fact> factsNaming(String compound) => _byName[compound] ?? const [];
+
+  List<Fact> factsOn(Compound compound, {Set<String> parts = const {}}) => {
+        for (final name in {
+          compound.key,
+          ...CompoundCatalogue.partsOf(compound),
+          ...parts,
+        })
+          ...factsNaming(name),
+      }.toList();
 
   FactTopic? topicForFact(Fact fact) =>
       _topics.firstWhereOrNull((topic) => topic.facts.contains(fact));
 
   Future<void> _init() async {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    _topics = [
+    _take([
       for (final asset in manifest.listAssets())
         if (asset.startsWith('assets/facts/') && asset.endsWith('.json'))
           FactTopicMapper.fromJson(await rootBundle.loadString(asset)),
-    ];
-    _isLoading = false;
+    ]);
     notifyListeners();
+  }
+
+  void _take(List<FactTopic> topics) {
+    _topics = topics;
+    _byId = {for (final fact in allFacts) fact.id: fact};
+    _byName = {};
+    for (final fact in allFacts) {
+      for (final name in {...fact.compounds, ...fact.alongside}) {
+        _byName.putIfAbsent(name, () => []).add(fact);
+      }
+    }
+    _isLoading = false;
   }
 }
 

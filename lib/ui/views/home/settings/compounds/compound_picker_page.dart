@@ -36,6 +36,7 @@ class CompoundPickerPage extends StatefulWidget {
 }
 
 /// @agent gemini-4-neon
+/// @agent claude-opus-5-6
 class _CompoundPickerPageState extends State<CompoundPickerPage> {
   final _searchController = TextEditingController();
   CompoundCategory? _selectedCategory;
@@ -70,29 +71,13 @@ class _CompoundPickerPageState extends State<CompoundPickerPage> {
     }
   }
 
-  String _normalize(String text) => text.toLowerCase().replaceAll('μ', 'µ');
-
-  bool _matches(Compound compound, String normalizedQuery) {
+  bool _matches(Compound compound, String query) {
     if (widget.excludeKeys.contains(compound.key)) return false;
     if (widget.excludeTablets &&
         (compound.isTablet || compound.key == 'multivitamin')) {
       return false;
     }
-    if (normalizedQuery.isEmpty) return true;
-    final currentLocal = _normalize(compound.localizedName);
-    if (currentLocal.contains(normalizedQuery)) return true;
-    if (_normalize(compound.key).contains(normalizedQuery)) return true;
-    if (_normalize(compound.name).contains(normalizedQuery)) return true;
-    final enName = compoundDisplayNameInLocale(compound.key, AppLocale.en);
-    if (enName != null && _normalize(enName).contains(normalizedQuery)) {
-      return true;
-    }
-    final deName = compoundDisplayNameInLocale(compound.key, AppLocale.de);
-    if (deName != null && _normalize(deName).contains(normalizedQuery)) {
-      return true;
-    }
-    return compound.synonyms
-        .any((synonym) => _normalize(synonym).contains(normalizedQuery));
+    return compound.matchOf(query) != null;
   }
 
   void _onPick(Compound compound) {
@@ -107,13 +92,10 @@ class _CompoundPickerPageState extends State<CompoundPickerPage> {
   Widget build(BuildContext context) {
     final preferences = context.watch<PreferencesService>();
     final query = _searchController.text.trim();
-    final normalizedQuery = _normalize(query);
     final all = preferences.allCompounds;
 
-    final exactMatch = normalizedQuery.isNotEmpty &&
-        all.any((c) =>
-            _normalize(c.key) == normalizedQuery ||
-            _normalize(c.localizedName) == normalizedQuery);
+    final exactMatch =
+        query.isNotEmpty && all.any((compound) => compound.isNamed(query));
 
     final activeCategories =
         _selectedCategory != null ? [_selectedCategory!] : _pickerCategoryOrder;
@@ -148,8 +130,7 @@ class _CompoundPickerPageState extends State<CompoundPickerPage> {
     for (final category in activeCategories) {
       final items = [
         for (final compound in all)
-          if (compound.category == category &&
-              _matches(compound, normalizedQuery))
+          if (compound.category == category && _matches(compound, query))
             compound,
       ];
       if (items.isEmpty) continue;

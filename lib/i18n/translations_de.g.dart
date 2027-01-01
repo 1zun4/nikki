@@ -3632,6 +3632,146 @@ class TranslationsDe extends Translations
   @override
   String get restoreWithoutFiles => 'Ohne sie';
   @override
+  String get library => 'Bibliothek';
+  @override
+  String get librarySearch => 'Name suchen';
+  @override
+  String get libraryInDiary => 'In deinem Tagebuch';
+  @override
+  String get libraryOwn => 'Eigene Wirkstoffe';
+  @override
+  String get libraryTopics => 'Nach Thema';
+  @override
+  String get libraryTopicsHint =>
+      'Die Themen helfen dir, einen Namen zu finden. Sie sagen nicht, was ein Wirkstoff bewirkt.';
+  @override
+  String get libraryNoMatch => 'Kein Wirkstoff mit diesem Namen';
+  @override
+  String librarySearchFacts({required Object query}) =>
+      'Alle Fakten nach „${query}“ durchsuchen';
+  @override
+  String get topicWeightAndBloodSugar => 'Gewicht und Blutzucker';
+  @override
+  String get topicHormones => 'Hormone';
+  @override
+  String get topicHormoneBlockers => 'Hormonblocker';
+  @override
+  String get topicGrowthHormoneAndMuscle => 'Wachstumshormon und Muskeln';
+  @override
+  String get topicTissueAndImmuneSystem => 'Gewebe und Immunsystem';
+  @override
+  String get topicSkinAndHair => 'Haut, Haare und Bräune';
+  @override
+  String get topicSexualityAndFertility => 'Sexualität und Fruchtbarkeit';
+  @override
+  String get topicBrainAndSleep => 'Gehirn und Schlaf';
+  @override
+  String get topicCellsAndAging => 'Zellen und Altern';
+  @override
+  String get topicVitamins => 'Vitamine';
+  @override
+  String get topicMineralsAndNutrients => 'Mineralstoffe und mehr';
+  @override
+  String get topicOtherMedicines => 'Andere Medikamente';
+  @override
+  String get noFacts => 'Keine Fakten in Nikki';
+  @override
+  String noFactsOn({required Object name}) =>
+      'Nikki hat keine Fakten zu ${name}.';
+  @override
+  String onlyFactsOnParts({required Object name}) =>
+      'Nikki hat keine Fakten zu ${name} als Kombination. Unten stehen die Fakten zu den Bestandteilen.';
+  @override
+  String aboutCompound({required Object name}) => 'Über ${name}';
+  @override
+  String get aspectStatus => 'Zulassung und Behörden';
+  @override
+  String get aspectMechanism => 'Was es ist';
+  @override
+  String get aspectStudied => 'An Menschen untersucht';
+  @override
+  String get aspectDose => 'Dosis in Fachinformation oder Studie';
+  @override
+  String get aspectTaking => 'Anwendung';
+  @override
+  String get aspectSideEffects => 'Nebenwirkungen';
+  @override
+  String get aspectWarnings => 'Warnhinweise';
+  @override
+  String get aspectStorage => 'Lagerung';
+  @override
+  String get aspectUnits => 'Einheiten';
+  @override
+  String get aspectLabs => 'Bluttests';
+  @override
+  String factsAboutSeveral({required Object names}) => 'Über mehrere: ${names}';
+  @override
+  String factsAbout({required Object names}) => 'Über ${names}';
+  @override
+  String factsOnPart({required Object names}) =>
+      'Zu einem Bestandteil: ${names}';
+  @override
+  String factsTogetherWith({required Object names}) => 'Zusammen mit ${names}';
+  @override
+  String get swallowedMedicines => 'Medikamenten zum Schlucken';
+  @override
+  String namesJoined({required Object names, required Object last}) =>
+      '${names} und ${last}';
+  @override
+  String get course => 'Kurs';
+  @override
+  String get courseDescription =>
+      'Kurze Lektionen aus Fakten mit ihren Quellen';
+  @override
+  String get courseStart => 'Mit der ersten Lektion anfangen';
+  @override
+  String get courseContinue => 'Weitermachen';
+  @override
+  String get lessonDone => 'Erledigt';
+  @override
+  String get lessonMarkDone => 'Als erledigt markieren';
+  @override
+  String get lessonMarkOpen => 'Als nicht erledigt markieren';
+  @override
+  String get lessonNext => 'Nächste Lektion';
+  @override
+  String get courseExample => 'Beispiel mit erfundenen Zahlen';
+  @override
+  String get examplePowder => 'Pulver';
+  @override
+  String get exampleLiquid => 'Dazugegebene Flüssigkeit';
+  @override
+  String get exampleDose => 'Dosis';
+  @override
+  String exampleDraw({required Object liquid}) =>
+      'Aufziehen mit ${liquid} Flüssigkeit';
+  @override
+  String exampleVitaminD({required Object amount}) => '${amount} Vitamin D';
+  @override
+  String get placeMixingCalculator => 'Mischrechner ausprobieren';
+  @override
+  String get placeHalfLifeCalculator => 'Halbwertszeit-Rechner ausprobieren';
+  @override
+  String get placeNewVial => 'Ein Vial eintragen';
+  @override
+  String get placeNewSchedule => 'Einen Zeitplan anlegen';
+  @override
+  String get placeDoseCalendar => 'Kalender öffnen';
+  @override
+  String get placeSites => 'Deine Anwendungsstellen verwalten';
+  @override
+  String get placeSymptoms => 'Symptome aufschreiben';
+  @override
+  String get placeNewBloodTest => 'Einen Bluttest eintragen';
+  @override
+  String get placeUnits => 'Deine Einheiten wählen';
+  @override
+  String get placeMeasurements => 'Deine Messwerte öffnen';
+  @override
+  String get placeOverview => 'Alles in einem Diagramm ansehen';
+  @override
+  String get placeFacts => 'Alle Fakten durchsuchen';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
@@ -4162,6 +4302,34 @@ class TranslationsDe extends Translations
             'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
         other:
             'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
+      );
+  @override
+  String factCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Fakt',
+        other: '${count} Fakten',
+      );
+  @override
+  String factCountOfParts({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Fakt zu den Bestandteilen',
+        other: '${count} Fakten zu den Bestandteilen',
+      );
+  @override
+  String jumpToWarnings({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${count} Warnhinweis',
+        other: '${count} Warnhinweise',
+      );
+  @override
+  String exampleAfterHalfLives({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Nach ${count} Halbwertszeit',
+        other: 'Nach ${count} Halbwertszeiten',
       );
 }
 
@@ -6183,6 +6351,82 @@ extension on TranslationsDe {
             'Deine Verlaufsfotos sind nicht in diesem Backup. Sie bleiben auf diesem Handy.',
           'besidesQuestion' => 'Wo sind die Fotos?',
           'restoreWithoutFiles' => 'Ohne sie',
+          'library' => 'Bibliothek',
+          'librarySearch' => 'Name suchen',
+          'libraryInDiary' => 'In deinem Tagebuch',
+          'libraryOwn' => 'Eigene Wirkstoffe',
+          'libraryTopics' => 'Nach Thema',
+          'libraryTopicsHint' =>
+            'Die Themen helfen dir, einen Namen zu finden. Sie sagen nicht, was ein Wirkstoff bewirkt.',
+          'libraryNoMatch' => 'Kein Wirkstoff mit diesem Namen',
+          'librarySearchFacts' => ({required Object query}) =>
+              'Alle Fakten nach „${query}“ durchsuchen',
+          'topicWeightAndBloodSugar' => 'Gewicht und Blutzucker',
+          'topicHormones' => 'Hormone',
+          'topicHormoneBlockers' => 'Hormonblocker',
+          'topicGrowthHormoneAndMuscle' => 'Wachstumshormon und Muskeln',
+          'topicTissueAndImmuneSystem' => 'Gewebe und Immunsystem',
+          'topicSkinAndHair' => 'Haut, Haare und Bräune',
+          'topicSexualityAndFertility' => 'Sexualität und Fruchtbarkeit',
+          'topicBrainAndSleep' => 'Gehirn und Schlaf',
+          'topicCellsAndAging' => 'Zellen und Altern',
+          'topicVitamins' => 'Vitamine',
+          'topicMineralsAndNutrients' => 'Mineralstoffe und mehr',
+          'topicOtherMedicines' => 'Andere Medikamente',
+          'noFacts' => 'Keine Fakten in Nikki',
+          'noFactsOn' => ({required Object name}) =>
+              'Nikki hat keine Fakten zu ${name}.',
+          'onlyFactsOnParts' => ({required Object name}) =>
+              'Nikki hat keine Fakten zu ${name} als Kombination. Unten stehen die Fakten zu den Bestandteilen.',
+          'aboutCompound' => ({required Object name}) => 'Über ${name}',
+          'aspectStatus' => 'Zulassung und Behörden',
+          'aspectMechanism' => 'Was es ist',
+          'aspectStudied' => 'An Menschen untersucht',
+          'aspectDose' => 'Dosis in Fachinformation oder Studie',
+          'aspectTaking' => 'Anwendung',
+          'aspectSideEffects' => 'Nebenwirkungen',
+          'aspectWarnings' => 'Warnhinweise',
+          'aspectStorage' => 'Lagerung',
+          'aspectUnits' => 'Einheiten',
+          'aspectLabs' => 'Bluttests',
+          'factsAboutSeveral' => ({required Object names}) =>
+              'Über mehrere: ${names}',
+          'factsAbout' => ({required Object names}) => 'Über ${names}',
+          'factsOnPart' => ({required Object names}) =>
+              'Zu einem Bestandteil: ${names}',
+          'factsTogetherWith' => ({required Object names}) =>
+              'Zusammen mit ${names}',
+          'swallowedMedicines' => 'Medikamenten zum Schlucken',
+          'namesJoined' => ({required Object names, required Object last}) =>
+              '${names} und ${last}',
+          'course' => 'Kurs',
+          'courseDescription' => 'Kurze Lektionen aus Fakten mit ihren Quellen',
+          'courseStart' => 'Mit der ersten Lektion anfangen',
+          'courseContinue' => 'Weitermachen',
+          'lessonDone' => 'Erledigt',
+          'lessonMarkDone' => 'Als erledigt markieren',
+          'lessonMarkOpen' => 'Als nicht erledigt markieren',
+          'lessonNext' => 'Nächste Lektion',
+          'courseExample' => 'Beispiel mit erfundenen Zahlen',
+          'examplePowder' => 'Pulver',
+          'exampleLiquid' => 'Dazugegebene Flüssigkeit',
+          'exampleDose' => 'Dosis',
+          'exampleDraw' => ({required Object liquid}) =>
+              'Aufziehen mit ${liquid} Flüssigkeit',
+          'exampleVitaminD' => ({required Object amount}) =>
+              '${amount} Vitamin D',
+          'placeMixingCalculator' => 'Mischrechner ausprobieren',
+          'placeHalfLifeCalculator' => 'Halbwertszeit-Rechner ausprobieren',
+          'placeNewVial' => 'Ein Vial eintragen',
+          'placeNewSchedule' => 'Einen Zeitplan anlegen',
+          'placeDoseCalendar' => 'Kalender öffnen',
+          'placeSites' => 'Deine Anwendungsstellen verwalten',
+          'placeSymptoms' => 'Symptome aufschreiben',
+          'placeNewBloodTest' => 'Einen Bluttest eintragen',
+          'placeUnits' => 'Deine Einheiten wählen',
+          'placeMeasurements' => 'Deine Messwerte öffnen',
+          'placeOverview' => 'Alles in einem Diagramm ansehen',
+          'placeFacts' => 'Alle Fakten durchsuchen',
           'daysAgoCount' => ({required num count}) =>
               (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
                 count,
@@ -6644,6 +6888,30 @@ extension on TranslationsDe {
                     'Backup wiederhergestellt. Ein Foto oder Zertifikat wurde nicht gefunden.',
                 other:
                     'Backup wiederhergestellt. ${count} Fotos und Zertifikate wurden nicht gefunden.',
+              ),
+          'factCount' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Fakt',
+                other: '${count} Fakten',
+              ),
+          'factCountOfParts' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Fakt zu den Bestandteilen',
+                other: '${count} Fakten zu den Bestandteilen',
+              ),
+          'jumpToWarnings' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: '${count} Warnhinweis',
+                other: '${count} Warnhinweise',
+              ),
+          'exampleAfterHalfLives' => ({required num count}) =>
+              (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+                count,
+                one: 'Nach ${count} Halbwertszeit',
+                other: 'Nach ${count} Halbwertszeiten',
               ),
           _ => null,
         };

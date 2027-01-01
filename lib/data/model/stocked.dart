@@ -1,4 +1,8 @@
+import 'package:decimal/decimal.dart';
+import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/stored_file.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/vial.dart';
@@ -25,6 +29,10 @@ sealed class Stocked {
 
   int? get batchId;
 
+  Molecule? get molecule => null;
+
+  List<CompoundPart> get parts => const [];
+
   Date? get expiresOn;
 
   Date? get discardOn;
@@ -37,6 +45,8 @@ sealed class Stocked {
   bool get canComeBack => stage == VialStage.discarded;
 
   bool get isUsable => stage != VialStage.empty && stage != VialStage.discarded;
+
+  bool get hasSomethingLeft => isUsable;
 }
 
 /// @agent claude-opus-5-6
@@ -53,6 +63,15 @@ class StockedItem extends Stocked {
   });
 
   @override
+  bool get hasSomethingLeft =>
+      super.hasSomethingLeft &&
+      switch (item) {
+        MedicationSupplyItem(:final remainingDose) =>
+          remainingDose > Decimal.zero,
+        _ => true,
+      };
+
+  @override
   int get id => item.id;
 
   @override
@@ -60,6 +79,15 @@ class StockedItem extends Stocked {
 
   @override
   FileHolder get holder => FileHolder.supplyItem;
+
+  @override
+  Molecule? get molecule => switch (item) {
+        MedicationSupplyItem(:final molecule) => molecule,
+        _ => null,
+      };
+
+  @override
+  List<CompoundPart> get parts => vial?.parts ?? const [];
 
   @override
   int? get batchId => vial?.batchId;
@@ -89,6 +117,12 @@ class StockedPowder extends Stocked {
 
   @override
   FileHolder get holder => FileHolder.vial;
+
+  @override
+  Molecule? get molecule => vial.molecule;
+
+  @override
+  List<CompoundPart> get parts => vial.parts;
 
   @override
   int? get batchId => vial.batchId;

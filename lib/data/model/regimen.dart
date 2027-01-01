@@ -62,6 +62,8 @@ class Regimen {
 
   bool get isOver => state.endDate?.isBeforeToday ?? false;
 
+  bool get isFinished => status == RegimenStatus.ended || isOver;
+
   bool get isRunning => status == RegimenStatus.active && !isOver;
 
   Date? get statusSince => status == RegimenStatus.active
