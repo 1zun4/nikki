@@ -53,7 +53,11 @@ Rule asNeededRule(Date startDate, {Decimal? dose, String? draw}) => (
     );
 
 /// @agent claude-opus-5-6
-List<RuleFrom>? rulesOf(List<DosingPeriod> periods, ExportTimes times) {
+List<RuleFrom>? rulesOf(
+  List<DosingPeriod> periods,
+  ExportTimes times, {
+  required Date today,
+}) {
   final starts = {
     for (final period in periods) ...[
       period.starts,
@@ -78,7 +82,61 @@ List<RuleFrom>? rulesOf(List<DosingPeriod> periods, ExportTimes times) {
     }
     rules.add((from: start, rule: found));
   }
-  return rules;
+  return _withNightsAtTheEdges(rules, times, today);
+}
+
+/// @agent claude-opus-5-6
+List<RuleFrom> _withNightsAtTheEdges(
+    List<RuleFrom> rules, ExportTimes times, Date today) {
+  if (rules.isEmpty) return rules;
+  final eve = rules.first.from.subtract(_day);
+  final nights = _partOf(rules.first.rule, times, eve, isEarly: true);
+  final (from: lastFrom, rule: last) = rules.last;
+  final end = last.endDate;
+  final hasNight =
+      end != null && _partOf(last, times, end, isEarly: true) != null;
+  final lastDay = hasNight ? _partOf(last, times, end, isEarly: false) : null;
+  return [
+    if (nights != null) (from: eve, rule: nights),
+    ...rules.take(rules.length - 1),
+    if (hasNight && lastDay == null)
+      (from: lastFrom, rule: _endedOn(last, end.subtract(_day)))
+    else
+      (from: lastFrom, rule: last),
+    if (lastDay != null && end!.isBefore(today)) ...[
+      (from: end, rule: lastDay),
+      (from: end.add(_day), rule: last),
+    ],
+  ];
+}
+
+/// @agent claude-opus-5-6
+Rule? _partOf(Rule rule, ExportTimes times, Date date,
+    {required bool isEarly}) {
+  final scheduling = rule.scheduling;
+  if (scheduling is! BlocksSchedule) return null;
+  final doses = [
+    for (final block in scheduling.blocks) ...block.doses,
+  ];
+  if (!doses.any((it) => times.isEarly(it.time)) ||
+      doses.every((it) => times.isEarly(it.time))) {
+    return null;
+  }
+  final blocks = [
+    for (final block in scheduling.blocks)
+      if (block.daysOfWeek.contains(date.weekday) &&
+          times.isEarly(block.doses.first.time) == isEarly)
+        WeekdayBlock(daysOfWeek: [date.weekday], doses: block.doses),
+  ];
+  if (blocks.isEmpty) return null;
+  return (
+    scheduling: BlocksSchedule(blocks: blocks),
+    startDate: date,
+    endDate: date,
+    dose: rule.dose,
+    draw: rule.draw,
+    reminderOnly: rule.reminderOnly,
+  );
 }
 
 /// @agent claude-opus-5-6
@@ -265,6 +323,7 @@ List<RuleFrom> pastRules(
   Map<Date, List<PlannedDose>> planned, {
   required bool Function(Date date) isStopped,
   required bool isComplete,
+  required Date today,
 }) {
   if (planned.isEmpty ||
       known.any((it) =>
@@ -286,7 +345,7 @@ List<RuleFrom> pastRules(
       final expected = _dosesBy(rule, day);
       final found = doses[day] ?? const <(int, Decimal)>{};
       final matches = isStopped(day) ||
-          (isLoose
+          (isLoose || !day.isBefore(today)
               ? expected.containsAll(found)
               : same.equals(expected, found));
       if (!matches) break;
@@ -329,7 +388,11 @@ List<RuleFrom> pastRules(
     final (:from, :rule) = found.removeLast();
     found.add((from: from, rule: _endedOn(rule, last)));
   }
+  final first = known.lastWhereOrNull((it) => !it.from.isAfter(days.first));
   return [
+    if (first != null)
+      for (final it in known)
+        if (it.from.isBefore(first.from)) it,
     ...found,
     if (tail != null && tail.rule != found.last.rule)
       (from: day, rule: tail.rule),

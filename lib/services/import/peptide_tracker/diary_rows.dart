@@ -1019,7 +1019,8 @@ class DiaryRows {
 
     var rules = [(from: start, rule: needed)];
     if (periods.isNotEmpty || !isReadable) {
-      final known = isReadable ? rulesOf(periods, _times) : null;
+      final known =
+          isReadable ? rulesOf(periods, _times, today: _exportedOn) : null;
       if (known == null || known.isEmpty) {
         _notices.add(t.importRhythmUnknown(name: name));
       } else {
@@ -1179,6 +1180,7 @@ class DiaryRows {
       draft.rules,
       planned,
       isStopped: isStopped,
+      today: _exportedOn,
       isComplete: expected
           .any((it) => it.$3 == DoseState.skipped || it.$3 == DoseState.missed),
     );
