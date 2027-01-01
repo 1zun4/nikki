@@ -490,6 +490,60 @@ void main() {
       });
     }
 
+    for (final (what, periods, expected) in [
+      (
+        'a dose time that ends before the other',
+        [
+          (['8:00 AM'], 2, 4),
+          (['8:00 PM'], 2, 6),
+        ],
+        ['2 8', '2 20', '3 8', '3 20', '4 8', '4 20', '5 20', '6 20'],
+      ),
+      (
+        'only at night',
+        [
+          (['1:00 AM'], 2, 5),
+        ],
+        ['2 1', '3 1', '4 1', '5 1'],
+      ),
+      (
+        'two periods with days between',
+        [
+          (['8:00 AM'], 2, 3),
+          (['8:00 AM'], 6, 7),
+        ],
+        ['2 8', '3 8', '6 8', '7 8'],
+      ),
+    ]) {
+      test('with $what', () async {
+        await bring(_file({
+          'treatment_plans': [
+            _entry(_plan, {
+              'dosing_schedules': [
+                for (final (times, starts, ends) in periods)
+                  {
+                    'dosing_pattern': 'Every day',
+                    'weekdays': <Object?>[],
+                    'dose_times': times,
+                    'starts': 'Feb $starts, 2026',
+                    'ends': 'Feb $ends, 2026',
+                    'dose': {'amount': '300', 'unit': 'mcg'},
+                  },
+              ],
+            }),
+          ],
+        }, exportedAt: 'Feb 20, 2026 9:00 AM CET'));
+        final due = [
+          for (final (date, dose)
+              in (await regimen()).dosesBetween(feb(1), feb(28)))
+            date.toDateTimeAt(dose.time!),
+        ]..sort();
+        expect([
+          for (final it in due) '${it.day} ${it.hour}',
+        ], expected);
+      });
+    }
+
     test('deleted in Nikki stays deleted, its new doses come', () async {
       Uint8List file({bool isNewer = false}) => _file({
             'treatment_plans': [_entry(_plan)],
