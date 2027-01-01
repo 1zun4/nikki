@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/compound_catalogue.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/services/preferences_service.dart';
@@ -144,6 +145,32 @@ void main() {
         final deleted = (await PreferencesService.init()).compoundFor(d3)!;
         expect(deleted.halfLifeHours, isNull);
         expect(deleted.displayUnit, DoseUnit.iu);
+      });
+
+      test('a half-life typed for an ester leaves the others alone', () async {
+        const testosterone = KnownMolecules.testosterone;
+        final service = await PreferencesService.init();
+        await service.setHalfLife(testosterone, Decimal.fromInt(100));
+        await service.setHalfLife(testosterone, Decimal.fromInt(108),
+            ester: Ester.enanthate);
+        await service.setHalfLife(testosterone, Decimal.fromInt(192),
+            ester: Ester.cypionate);
+
+        final typed =
+            (await PreferencesService.init()).compoundFor(testosterone)!;
+        expect(typed.halfLifeHours, Decimal.fromInt(100));
+        expect(typed.halfLivesOfEsters, {
+          Ester.enanthate: Decimal.fromInt(108),
+          Ester.cypionate: Decimal.fromInt(192),
+        });
+
+        await service.setHalfLife(testosterone, null, ester: Ester.enanthate);
+        await service.setHalfLife(testosterone, null);
+        final deleted =
+            (await PreferencesService.init()).compoundFor(testosterone)!;
+        expect(deleted.halfLifeHours, isNull);
+        expect(
+            deleted.halfLivesOfEsters, {Ester.cypionate: Decimal.fromInt(192)});
       });
 
       test('should remove molecule by normalized name', () async {

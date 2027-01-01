@@ -55,6 +55,7 @@ class CompoundStore {
         _rows[key] = catalogue.copyWith(
           displayUnit: catalogue.rawUnit == 'mg' ? display : null,
           halfLifeHours: Compound.fromDbMap(row).halfLifeHours,
+          halfLivesOfEsters: Compound.fromDbMap(row).halfLivesOfEsters,
           parts: _withAmounts(catalogue, Compound.fromDbMap(row).parts),
         );
       } else {
@@ -180,6 +181,7 @@ class CompoundStore {
       final updated = catalogue.copyWith(
         displayUnit: catalogue.rawUnit == 'mg' ? compound.displayUnit : null,
         halfLifeHours: compound.halfLifeHours,
+        halfLivesOfEsters: compound.halfLivesOfEsters,
         parts: _withAmounts(catalogue, compound.parts),
       );
       await _db.insert(

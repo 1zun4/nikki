@@ -1,0 +1,1 @@
+INSERT INTO nikki_compounds (id, name, normalizedName, moleculeName, synonyms, unit, displayUnit, parts, halfLifeHours, notes, rateUnit, halfLivesOfEsters) VALUES (910005, 'testosterone', 'testosterone', 'testosterone', '[]', 'mg', 'mg', '[]', NULL, NULL, NULL, '{"enanthate":"108"}');

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:decimal/decimal.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/half_life.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/util/ids.dart';
@@ -204,6 +205,7 @@ class Compound {
   final DoseUnit? displayUnit;
   final List<CompoundPart> parts;
   final Decimal? halfLifeHours;
+  final Map<Ester, Decimal> halfLivesOfEsters;
   final String? notes;
   final String? rateUnit;
   final CompoundCategory category;
@@ -220,6 +222,7 @@ class Compound {
     DoseUnit? displayUnit,
     this.parts = const [],
     this.halfLifeHours,
+    this.halfLivesOfEsters = const {},
     this.notes,
     this.rateUnit,
     this.category = CompoundCategory.custom,
@@ -229,6 +232,9 @@ class Compound {
         displayUnit = rawUnit == 'mg' ? (displayUnit ?? DoseUnit.mg) : null;
 
   String get normalizedName => key;
+
+  bool get hasEsters => [KnownMolecules.estradiol, KnownMolecules.testosterone]
+      .any((it) => it.normalizedName == key);
 
   bool get isCustom => category == CompoundCategory.custom;
 
@@ -249,7 +255,14 @@ class Compound {
               part.rawUnit == it.rawUnit));
 
   /// @agent claude-opus-5-6
-  HalfLife? get typedHalfLife => switch (halfLifeHours?.toDouble()) {
+  HalfLife? get typedHalfLife => _halfLifeOf(halfLifeHours);
+
+  /// @agent claude-opus-5-6
+  HalfLife? typedHalfLifeOf(Ester ester) =>
+      _halfLifeOf(halfLivesOfEsters[ester]);
+
+  /// @agent claude-opus-5-6
+  HalfLife? _halfLifeOf(Decimal? typed) => switch (typed?.toDouble()) {
         final hours? when HalfLife.isUsable(hours) => HalfLife(from: hours),
         _ => null,
       };
@@ -304,6 +317,7 @@ class Compound {
     List<CompoundPart>? parts,
     Decimal? halfLifeHours,
     bool clearHalfLifeHours = false,
+    Map<Ester, Decimal>? halfLivesOfEsters,
     String? notes,
     bool clearNotes = false,
     String? rateUnit,
@@ -322,6 +336,7 @@ class Compound {
         parts: parts ?? this.parts,
         halfLifeHours:
             clearHalfLifeHours ? null : (halfLifeHours ?? this.halfLifeHours),
+        halfLivesOfEsters: halfLivesOfEsters ?? this.halfLivesOfEsters,
         notes: clearNotes ? null : (notes ?? this.notes),
         rateUnit: rateUnit ?? this.rateUnit,
         category: category ?? this.category,
@@ -337,6 +352,13 @@ class Compound {
         'displayUnit': displayUnit?.symbol,
         'parts': jsonEncode([for (final part in parts) part.toMap()]),
         'halfLifeHours': halfLifeHours?.toString(),
+        'halfLivesOfEsters': halfLivesOfEsters.isEmpty
+            ? null
+            : jsonEncode({
+                for (final MapEntry(key: ester, value: hours)
+                    in halfLivesOfEsters.entries)
+                  ester.toValue(): '$hours',
+              }),
         'notes': notes,
         'rateUnit': rateUnit,
       };
@@ -354,6 +376,7 @@ class Compound {
     final rawSynonyms = map['synonyms'] as String?;
     final rawParts = map['parts'] as String?;
     final rawHalfLife = map['halfLifeHours'] as String?;
+    final rawOfEsters = map['halfLivesOfEsters'] as String?;
     return Compound(
       id: map['id'] as int,
       name: name,
@@ -371,6 +394,13 @@ class Compound {
                 CompoundPart.fromMap(Map<String, Object?>.from(part as Map)),
             ],
       halfLifeHours: rawHalfLife == null ? null : Decimal.parse(rawHalfLife),
+      halfLivesOfEsters: rawOfEsters == null
+          ? const {}
+          : {
+              for (final MapEntry(key: ester, value: hours)
+                  in (jsonDecode(rawOfEsters) as Map<String, dynamic>).entries)
+                EsterMapper.fromValue(ester): Decimal.parse(hours as String),
+            },
       notes: map['notes'] as String?,
       rateUnit: map['rateUnit'] as String?,
       category: category,

@@ -161,6 +161,7 @@ void main() {
     List<VialHistory> vials = const [],
     List<Regimen> regimens = const [],
     Map<String, Decimal> typed = const {},
+    Map<Ester, Decimal> typedForEsters = const {},
     List<Fact> facts = const [],
     List<(String, String)> shares = const [],
   }) =>
@@ -177,6 +178,7 @@ void main() {
               : Compound(
                   name: molecule.name,
                   halfLifeHours: typed[molecule.normalizedName],
+                  halfLivesOfEsters: typedForEsters,
                   parts: [
                     if (molecule == _blend)
                       for (final (name, amount) in shares)
@@ -437,6 +439,48 @@ void main() {
       expect(curve.source, isNull);
       expect(curve.halfLife!.longestHours, 100);
       expect(curve.taken, hasLength(2));
+    });
+
+    test('gives way to one typed for its ester only', () {
+      List<(Ester?, int?, String?, int)> typedFor(
+        Map<Ester, Decimal> esters, {
+        Map<String, Decimal> typed = const {},
+      }) =>
+          [
+            for (final curve in curvesOf(
+              [
+                for (final (index, ester) in [
+                  Ester.enanthate,
+                  Ester.undecylate,
+                  Ester.cypionate,
+                ].indexed)
+                  intake(index, june(8 + index), '50',
+                      molecule: testosterone,
+                      ester: ester,
+                      injectionType: InjectionType.intramuscular),
+              ],
+              typed: typed,
+              typedForEsters: esters,
+              facts: shipped,
+            ))
+              (
+                curve.ester,
+                curve.halfLife?.longestHours.round(),
+                curve.source?.id,
+                curve.taken.length,
+              ),
+          ];
+
+      expect(typedFor({Ester.enanthate: mg('108')}), [
+        (Ester.cypionate, 192, 'testosterone_cypionate_half_life', 1),
+        (Ester.undecylate, 814, 'testosterone_undecanoate_half_life', 1),
+        (Ester.enanthate, 108, null, 1),
+      ]);
+      expect(
+        typedFor({Ester.enanthate: mg('108')},
+            typed: {'testosterone': mg('100')}),
+        [(null, 100, null, 2), (Ester.enanthate, 108, null, 1)],
+      );
     });
 
     test('leaves the injections of other compounds together', () {

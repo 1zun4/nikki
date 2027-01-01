@@ -757,6 +757,7 @@ void main() {
       'scripts/update_test/nikki_schedule_states.injectionType.sql',
       'scripts/update_test/nikki_schedule_states.color.sql',
       'scripts/update_test/nikki_supply_adjustments.note.sql',
+      'scripts/update_test/nikki_compounds.halfLivesOfEsters.sql',
     ]) {
       for (final line in File(file).readAsLinesSync()) {
         if (line.trim().isNotEmpty) await db.execute(line);

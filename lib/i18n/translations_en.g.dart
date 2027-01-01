@@ -3917,6 +3917,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get halfLifeForEverybody =>
       'A half-life counts for everybody in this app.';
 
+  /// en: 'Your number counts only for {compound}.'
+  String halfLifeForEster({required Object compound}) =>
+      'Your number counts only for ${compound}.';
+
+  /// en: 'Your number counts for every ester without a number of its own. If it is meant for one ester only, delete it here and type it in at the curve of that ester.'
+  String get halfLifeForEsters =>
+      'Your number counts for every ester without a number of its own. If it is meant for one ester only, delete it here and type it in at the curve of that ester.';
+
+  /// en: 'These doses don't say how they were injected. For injections into a muscle there is a half-life with a source. Enter it in the schedule or at the dose.'
+  String get halfLifeLacksType =>
+      'These doses don\'t say how they were injected. For injections into a muscle there is a half-life with a source. Enter it in the schedule or at the dose.';
+
   /// en: 'Half-life calculator'
   String get halfLifeCalculator => 'Half-life calculator';
 
@@ -7801,6 +7813,12 @@ extension on Translations {
           'curvePatches' => 'Patches are not counted.',
           'halfLifeForEverybody' =>
             'A half-life counts for everybody in this app.',
+          'halfLifeForEster' => ({required Object compound}) =>
+              'Your number counts only for ${compound}.',
+          'halfLifeForEsters' =>
+            'Your number counts for every ester without a number of its own. If it is meant for one ester only, delete it here and type it in at the curve of that ester.',
+          'halfLifeLacksType' =>
+            'These doses don\'t say how they were injected. For injections into a muscle there is a half-life with a source. Enter it in the schedule or at the dose.',
           'halfLifeCalculator' => 'Half-life calculator',
           'halfLifeInterval' => 'Dose interval',
           'halfLifeLeftAtNext' => 'Left when the next dose comes',
@@ -8184,12 +8202,12 @@ extension on Translations {
           'importFieldOptionsOffered' => 'choices offered',
           'importFieldWeekFrom' => 'first day',
           'importFieldWeekTo' => 'last day',
-          'importFieldGoal' => 'goal',
-          'importFieldExperienceLevel' => 'experience',
-          'importFieldSourcing' => 'where you buy',
           _ => null,
         } ??
         switch (path) {
+          'importFieldGoal' => 'goal',
+          'importFieldExperienceLevel' => 'experience',
+          'importFieldSourcing' => 'where you buy',
           'importFieldMonthlySpend' => 'monthly spending',
           'importFieldAgeRange' => 'age',
           'importFieldWearableType' => 'wearable',

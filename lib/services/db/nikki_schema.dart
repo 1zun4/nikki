@@ -74,6 +74,9 @@ const Map<String, List<String>> nikkiSteps = {
   'adjustment notes': [
     'ALTER TABLE nikki_supply_adjustments ADD COLUMN note TEXT',
   ],
+  'half-lives of esters': [
+    'ALTER TABLE nikki_compounds ADD COLUMN halfLivesOfEsters TEXT',
+  ],
 };
 
 const _createPeople = '''

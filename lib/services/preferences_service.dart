@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/body_units.dart';
 import 'package:mona/data/model/compound.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/forecast.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/person.dart';
@@ -426,11 +427,25 @@ class PreferencesService extends ChangeNotifier {
   }
 
   /// @agent claude-opus-5-6
-  Future<void> setHalfLife(Molecule molecule, Decimal? hours) => saveCompound(
-        (_compounds.byKey(molecule.normalizedName) ??
-                Compound.fromMolecule(molecule))
-            .copyWith(halfLifeHours: hours, clearHalfLifeHours: hours == null),
-      );
+  Future<void> setHalfLife(
+    Molecule molecule,
+    Decimal? hours, {
+    Ester? ester,
+  }) {
+    final compound = _compounds.byKey(molecule.normalizedName) ??
+        Compound.fromMolecule(molecule);
+    return saveCompound(ester == null
+        ? compound.copyWith(
+            halfLifeHours: hours,
+            clearHalfLifeHours: hours == null,
+          )
+        : compound.copyWith(halfLivesOfEsters: {
+            for (final MapEntry(:key, :value)
+                in compound.halfLivesOfEsters.entries)
+              if (key != ester) key: value,
+            if (hours != null) ester: hours,
+          }));
+  }
 
   Future<void> addCustomMolecule(Molecule molecule) async {
     if (_compounds.byKey(molecule.normalizedName) != null) {

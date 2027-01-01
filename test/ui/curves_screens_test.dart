@@ -455,6 +455,59 @@ void main() {
     });
   });
 
+  testWidgets('a half-life is typed for one ester, and a dose says its kind',
+      (tester) async {
+    sized(tester);
+    await run(() async {
+      await tester.runAsync(() => intakes.addAll([
+            for (final (id, ester, type) in [
+              (1, Ester.cypionate, InjectionType.intramuscular),
+              (2, Ester.cypionate, null),
+              (3, Ester.enanthate, InjectionType.intramuscular),
+            ])
+              MedicationIntake(
+                id: id,
+                takenDateTime: DateTime(2026, 6, 4, 12).toUtc(),
+                takenTimeZone: 'Europe/Paris',
+                takenDose: mg('100'),
+                molecule: KnownMolecules.testosterone,
+                administrationRoute: AdministrationRoute.injection,
+                dosingBasis: DosingBasis.mass,
+                ester: ester,
+                injectionType: type,
+              ),
+          ]));
+      await tester.pumpWidget(wrap(const LevelsPage()));
+      await flush(tester);
+      await tapKey(tester, 'missingHalfLives');
+      expect(
+        find.descendant(
+          of: key('missing_testosterone_cypionate'),
+          matching: find.textContaining("don't say how they were injected"),
+        ),
+        findsOneWidget,
+      );
+
+      await tapKey(tester, 'missing_testosterone_enanthate');
+      expect(find.textContaining('counts only for Testosterone enanthate'),
+          findsOneWidget);
+      await tester.enterText(key('halfLife'), '4.5');
+      await tester.pump();
+      await tapKey(tester, 'saveHalfLife');
+      expect(key('missing_testosterone_enanthate'), findsNothing);
+      expect(key('missing_testosterone_cypionate'), findsOneWidget);
+      await tester.pageBack();
+      await flush(tester);
+      expect(find.text('Testosterone enanthate'), findsOneWidget);
+
+      await tester.tap(find.text('Testosterone cypionate (Intramuscular)'));
+      await flush(tester);
+      await tapKey(tester, 'curveSource');
+      expect(
+          find.textContaining('a half-life of about 8 days'), findsOneWidget);
+    });
+  });
+
   testWidgets('swallowed semaglutide says how little is absorbed',
       (tester) async {
     sized(tester);

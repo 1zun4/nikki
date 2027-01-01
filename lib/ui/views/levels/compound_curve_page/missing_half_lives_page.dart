@@ -30,11 +30,11 @@ class _MissingHalfLivesPageState extends State<MissingHalfLivesPage>
     final missing = {
       for (final curve in curves)
         if (curve.halfLife == null)
-          curve.key.compound: (
-            molecule: curve.molecule,
+          (curve.key.compound, curve.ester): (
+            curve: curve,
             title: known.contains(curve.key.compound)
                 ? titleOf(curve)
-                : curve.molecule.localizedName,
+                : curve.molecule.localizedNameWithEster(curve.ester),
           ),
     }.values.sortedBy((it) => it.title.toLowerCase());
     return Scaffold(
@@ -53,14 +53,23 @@ class _MissingHalfLivesPageState extends State<MissingHalfLivesPage>
             M3ESegmentedColumn(
               padding: EdgeInsets.zero,
               children: [
-                for (final (:molecule, :title) in missing)
+                for (final (:curve, :title) in missing)
                   TappableListTile(
-                    key: ValueKey('missing_${molecule.normalizedName}'),
+                    key: ValueKey([
+                      'missing',
+                      curve.key.compound,
+                      if (curve.ester case final ester?) ester.name,
+                    ].join('_')),
                     title: title,
+                    subtitle:
+                        curve.lacksInjectionType ? t.halfLifeLacksType : null,
                     trailing: const Icon(Symbols.chevron_right_rounded),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => HalfLifePage(molecule: molecule),
+                        builder: (_) => HalfLifePage(
+                          molecule: curve.molecule,
+                          ester: curve.ester,
+                        ),
                       ),
                     ),
                   ),

@@ -105,9 +105,6 @@ extension CompoundSearch on Compound {
         : [localizedName, key].any((it) => _wordsOf(it).join() == wanted);
   }
 
-  bool get _hasEsters => [KnownMolecules.estradiol, KnownMolecules.testosterone]
-      .any((it) => it.normalizedName == key);
-
   List<List<String>> get _terms {
     final locale = LocaleSettings.currentLocale;
     final known = _searchTerms[this];
@@ -120,7 +117,7 @@ extension CompoundSearch on Compound {
         for (final locale in [AppLocale.en, AppLocale.de])
           if (compoundDisplayNameInLocale(key, locale) case final name?) name,
         ...synonyms,
-        if (_hasEsters)
+        if (hasEsters)
           for (final ester in Ester.values) ...[
             '$localizedName ${ester.localizedName}',
             '$key ${ester.name}',

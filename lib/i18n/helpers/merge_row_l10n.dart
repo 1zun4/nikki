@@ -806,6 +806,7 @@ final _nikkiLabels = <String, String Function()>{
   'normalizedName': () => t.name,
   'synonyms': () => t.compoundSynonyms,
   'halfLifeHours': () => t.halfLife,
+  'halfLivesOfEsters': () => t.halfLife,
   'administrationRoute': () => t.adminRoute,
   'ester': () => t.ester,
   'parts': () => t.blendParts,

@@ -133,8 +133,8 @@ mixin DiaryTracks<T extends StatefulWidget> on State<T> {
         ...curveTracks(compoundCurves(
           intakes: context.read<MedicationIntakeProvider>().intakes,
           supplies: supplies,
-          schedules: const [],
-          regimenOf: Regimen.new,
+          schedules: context.read<MedicationScheduleProvider>().schedules,
+          regimenOf: context.regimens,
           compoundFor: context.read<PreferencesService>().compoundFor,
           facts: context.readOrNull<FactProvider>()?.allFacts ?? const [],
         )),

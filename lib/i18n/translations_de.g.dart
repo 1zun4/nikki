@@ -2707,6 +2707,15 @@ class TranslationsDe extends Translations
   String get halfLifeForEverybody =>
       'Eine Halbwertszeit gilt für alle Personen in dieser App.';
   @override
+  String halfLifeForEster({required Object compound}) =>
+      'Deine Zahl gilt nur für ${compound}.';
+  @override
+  String get halfLifeForEsters =>
+      'Deine Zahl gilt für jeden Ester ohne eigene Zahl. Ist sie nur für einen gedacht, lösch sie hier und trag sie bei der Kurve dieses Esters ein.';
+  @override
+  String get halfLifeLacksType =>
+      'Bei diesen Dosen steht nicht, wie sie gespritzt wurden. Für Spritzen in den Muskel gibt es eine Halbwertszeit mit Quelle. Trag es im Zeitplan oder bei der Dosis ein.';
+  @override
   String get halfLifeCalculator => 'Halbwertszeit-Rechner';
   @override
   String get halfLifeInterval => 'Dosisabstand';
@@ -6038,6 +6047,12 @@ extension on TranslationsDe {
           'curvePatches' => 'Pflaster zählen nicht mit.',
           'halfLifeForEverybody' =>
             'Eine Halbwertszeit gilt für alle Personen in dieser App.',
+          'halfLifeForEster' => ({required Object compound}) =>
+              'Deine Zahl gilt nur für ${compound}.',
+          'halfLifeForEsters' =>
+            'Deine Zahl gilt für jeden Ester ohne eigene Zahl. Ist sie nur für einen gedacht, lösch sie hier und trag sie bei der Kurve dieses Esters ein.',
+          'halfLifeLacksType' =>
+            'Bei diesen Dosen steht nicht, wie sie gespritzt wurden. Für Spritzen in den Muskel gibt es eine Halbwertszeit mit Quelle. Trag es im Zeitplan oder bei der Dosis ein.',
           'halfLifeCalculator' => 'Halbwertszeit-Rechner',
           'halfLifeInterval' => 'Dosisabstand',
           'halfLifeLeftAtNext' => 'Übrig, wenn die nächste Dosis kommt',
@@ -6446,12 +6461,12 @@ extension on TranslationsDe {
           'importLiquids' => 'Flüssigkeiten',
           'importSectionInjectionLocations' => 'Stellen',
           'allDoses' => 'Alle Dosen',
-          'overviewTitle' => 'Alles in einem Diagramm',
-          'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
-          'overviewRows' => 'Zeilen wählen',
           _ => null,
         } ??
         switch (path) {
+          'overviewTitle' => 'Alles in einem Diagramm',
+          'overviewSubtitle' => 'Dosen, Werte und Symptome auf einer Zeitachse',
+          'overviewRows' => 'Zeilen wählen',
           'overviewShown' => 'Angezeigt',
           'overviewOrderHint' =>
             'Halte eine Zeile gedrückt und zieh sie an ihren Platz.',

@@ -1480,8 +1480,9 @@ class MockPreferencesService extends _i1.Mock
   @override
   _i11.Future<void> setHalfLife(
     _i26.Molecule? molecule,
-    _i34.Decimal? hours,
-  ) =>
+    _i34.Decimal? hours, {
+    _i28.Ester? ester,
+  }) =>
       (super.noSuchMethod(
         Invocation.method(
           #setHalfLife,
@@ -1489,6 +1490,7 @@ class MockPreferencesService extends _i1.Mock
             molecule,
             hours,
           ],
+          {#ester: ester},
         ),
         returnValue: _i11.Future<void>.value(),
         returnValueForMissingStub: _i11.Future<void>.value(),

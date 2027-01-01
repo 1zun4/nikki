@@ -38,6 +38,7 @@ class CompoundCurve {
   final Ester? ester;
   final HalfLife? halfLife;
   final Fact? source;
+  final bool lacksInjectionType;
   final List<AmountAt> taken;
   final List<AmountAt> planned;
 
@@ -48,6 +49,7 @@ class CompoundCurve {
     this.ester,
     this.halfLife,
     this.source,
+    this.lacksInjectionType = false,
     required this.taken,
     this.planned = const [],
   });
@@ -100,7 +102,10 @@ List<CompoundCurve> compoundCurves({
     required InjectionType? injectionType,
     required Ester? ester,
   }) {
-    final isTyped = compoundFor(molecule)?.typedHalfLife != null;
+    final compound = compoundFor(molecule);
+    final isTypedForEster =
+        ester != null && compound?.typedHalfLifeOf(ester) != null;
+    final isTyped = isTypedForEster || compound?.typedHalfLife != null;
     final isMeasuredInMuscle = !isTyped &&
         measuredInMuscle.any((fact) => _isHalfLifeOf(fact, molecule, ester));
     return (
@@ -114,7 +119,7 @@ List<CompoundCurve> compoundCurves({
           type,
         _ => null,
       },
-      ester: isTyped ? null : ester,
+      ester: isTyped && !isTypedForEster ? null : ester,
     );
   }
 
@@ -196,6 +201,11 @@ List<CompoundCurve> compoundCurves({
           ester: key.ester,
           halfLife: halfLife,
           source: source,
+          lacksInjectionType: halfLife == null &&
+              key.route == AdministrationRoute.injection &&
+              key.injectionType == null &&
+              measuredInMuscle
+                  .any((fact) => _isHalfLifeOf(fact, molecule, key.ester)),
           taken: doses,
           planned: planned[key] ?? const [],
         ),
@@ -208,9 +218,12 @@ List<CompoundCurve> compoundCurves({
   Compound? Function(Molecule molecule) compoundFor,
   Iterable<Fact> facts,
 ) {
-  if (compoundFor(molecule)?.typedHalfLife case final typed?) {
-    return (typed, null);
-  }
+  final compound = compoundFor(molecule);
+  final typed = switch (key.ester) {
+    final ester? => compound?.typedHalfLifeOf(ester),
+    null => compound?.typedHalfLife,
+  };
+  if (typed != null) return (typed, null);
   final source = sourcedHalfLife(
     molecule,
     key.route,
