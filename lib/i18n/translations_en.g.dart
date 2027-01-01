@@ -4402,8 +4402,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get householdHint =>
       'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.';
 
-  /// en: 'Diary of {name}'
-  String diaryOf({required Object name}) => 'Diary of ${name}';
+  /// en: 'Diary: {name}'
+  String diaryOf({required Object name}) => 'Diary: ${name}';
 
   /// en: 'Switch person'
   String get switchPerson => 'Switch person';
@@ -4427,8 +4427,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Which schedules are theirs?'
   String get theirSchedules => 'Which schedules are theirs?';
 
-  /// en: 'Schedules of {name}'
-  String schedulesOf({required Object name}) => 'Schedules of ${name}';
+  /// en: 'Schedules: {name}'
+  String schedulesOf({required Object name}) => 'Schedules: ${name}';
 
   /// en: 'Goes along'
   String get goesAlong => 'Goes along';
@@ -4455,9 +4455,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Who gets {name}?'
   String handOverTo({required Object name}) => 'Who gets ${name}?';
 
-  /// en: '{name} belongs to {person} now'
+  /// en: '{name} moved to: {person}'
   String handedOver({required Object name, required Object person}) =>
-      '${name} belongs to ${person} now';
+      '${name} moved to: ${person}';
 
   /// en: 'This is you. Without a name, Nikki writes “You”.'
   String get yourselfHint => 'This is you. Without a name, Nikki writes “You”.';
@@ -4492,8 +4492,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Everybody'
   String get everybody => 'Everybody';
 
-  /// en: 'Only for {name}'
-  String keptFor({required Object name}) => 'Only for ${name}';
+  /// en: 'Only for: {name}'
+  String keptFor({required Object name}) => 'Only for: ${name}';
 
   /// en: 'For everybody'
   String get keptForEverybody => 'For everybody';
@@ -4501,8 +4501,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Who can take doses from it'
   String get keptForHint => 'Who can take doses from it';
 
-  /// en: 'Already used by {name}'
-  String usedBy({required Object name}) => 'Already used by ${name}';
+  /// en: 'Already used by: {name}'
+  String usedBy({required Object name}) => 'Already used by: ${name}';
 
   /// en: 'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.'
   String get importBodyOnlyYours =>
@@ -6738,7 +6738,7 @@ extension on Translations {
           'householdDescription' => 'Keep a diary for more than one person',
           'householdHint' =>
             'Everybody here has their own schedules, doses, sites and curves. The body values stay yours.',
-          'diaryOf' => ({required Object name}) => 'Diary of ${name}',
+          'diaryOf' => ({required Object name}) => 'Diary: ${name}',
           'switchPerson' => 'Switch person',
           'whoseDiary' => 'Whose diary?',
           'addPerson' => 'Add a person',
@@ -6747,7 +6747,7 @@ extension on Translations {
           'newPersonHint' =>
             'Tick what is theirs. It moves to them with all its doses.',
           'theirSchedules' => 'Which schedules are theirs?',
-          'schedulesOf' => ({required Object name}) => 'Schedules of ${name}',
+          'schedulesOf' => ({required Object name}) => 'Schedules: ${name}',
           'goesAlong' => 'Goes along',
           'goesAlongHint' => 'With their history, skipped days and sites',
           'keepSuppliesForThem' => 'Supplies only for them',
@@ -6758,7 +6758,7 @@ extension on Translations {
             'Give this schedule to somebody else in the household',
           'handOverTo' => ({required Object name}) => 'Who gets ${name}?',
           'handedOver' => ({required Object name, required Object person}) =>
-              '${name} belongs to ${person} now',
+              '${name} moved to: ${person}',
           'yourselfHint' => 'This is you. Without a name, Nikki writes “You”.',
           'theirDiary' => 'In this diary',
           'archivePerson' => 'Archive',
@@ -6773,10 +6773,10 @@ extension on Translations {
           'deletePersonSupplies' =>
             'Shared supplies stay, with what is left in them.',
           'everybody' => 'Everybody',
-          'keptFor' => ({required Object name}) => 'Only for ${name}',
+          'keptFor' => ({required Object name}) => 'Only for: ${name}',
           'keptForEverybody' => 'For everybody',
           'keptForHint' => 'Who can take doses from it',
-          'usedBy' => ({required Object name}) => 'Already used by ${name}',
+          'usedBy' => ({required Object name}) => 'Already used by: ${name}',
           'importBodyOnlyYours' =>
             'This file holds body values or food. Nikki keeps those only for you. Switch to your own diary to import it.',
           'daysAgoCount' => ({required num count}) =>

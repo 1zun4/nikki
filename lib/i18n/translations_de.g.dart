@@ -3042,7 +3042,7 @@ class TranslationsDe extends Translations
   String get householdHint =>
       'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Die Körperwerte bleiben deine.';
   @override
-  String diaryOf({required Object name}) => 'Tagebuch von ${name}';
+  String diaryOf({required Object name}) => 'Tagebuch: ${name}';
   @override
   String get switchPerson => 'Person wechseln';
   @override
@@ -3059,7 +3059,7 @@ class TranslationsDe extends Translations
   @override
   String get theirSchedules => 'Welche Pläne gehören dieser Person?';
   @override
-  String schedulesOf({required Object name}) => 'Pläne von ${name}';
+  String schedulesOf({required Object name}) => 'Pläne: ${name}';
   @override
   String get goesAlong => 'Zieht mit um';
   @override
@@ -3079,7 +3079,7 @@ class TranslationsDe extends Translations
   String handOverTo({required Object name}) => 'Wer bekommt ${name}?';
   @override
   String handedOver({required Object name, required Object person}) =>
-      '${name} gehört jetzt ${person}';
+      '${name} gehört jetzt zu: ${person}';
   @override
   String get yourselfHint => 'Das bist du. Ohne Namen schreibt Nikki „Du“.';
   @override
@@ -3105,13 +3105,13 @@ class TranslationsDe extends Translations
   @override
   String get everybody => 'Alle';
   @override
-  String keptFor({required Object name}) => 'Nur für ${name}';
+  String keptFor({required Object name}) => 'Nur für: ${name}';
   @override
   String get keptForEverybody => 'Für alle';
   @override
   String get keptForHint => 'Wer daraus Dosen nehmen kann';
   @override
-  String usedBy({required Object name}) => 'Schon benutzt von ${name}';
+  String usedBy({required Object name}) => 'Schon benutzt von: ${name}';
   @override
   String get importBodyOnlyYours =>
       'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.';
@@ -5299,7 +5299,7 @@ extension on TranslationsDe {
             'Führe ein Tagebuch für mehr als eine Person',
           'householdHint' =>
             'Alle hier haben eigene Pläne, Dosen, Stellen und Kurven. Die Körperwerte bleiben deine.',
-          'diaryOf' => ({required Object name}) => 'Tagebuch von ${name}',
+          'diaryOf' => ({required Object name}) => 'Tagebuch: ${name}',
           'switchPerson' => 'Person wechseln',
           'whoseDiary' => 'Wessen Tagebuch?',
           'addPerson' => 'Person hinzufügen',
@@ -5308,7 +5308,7 @@ extension on TranslationsDe {
           'newPersonHint' =>
             'Hake an, was dieser Person gehört. Es zieht mit allen Dosen zu ihr um.',
           'theirSchedules' => 'Welche Pläne gehören dieser Person?',
-          'schedulesOf' => ({required Object name}) => 'Pläne von ${name}',
+          'schedulesOf' => ({required Object name}) => 'Pläne: ${name}',
           'goesAlong' => 'Zieht mit um',
           'goesAlongHint' => 'Mit Verlauf, ausgelassenen Tagen und Stellen',
           'keepSuppliesForThem' => 'Vorrat nur für diese Person',
@@ -5318,7 +5318,7 @@ extension on TranslationsDe {
           'handOverDescription' => 'Gib diesen Plan jemand anderem im Haushalt',
           'handOverTo' => ({required Object name}) => 'Wer bekommt ${name}?',
           'handedOver' => ({required Object name, required Object person}) =>
-              '${name} gehört jetzt ${person}',
+              '${name} gehört jetzt zu: ${person}',
           'yourselfHint' => 'Das bist du. Ohne Namen schreibt Nikki „Du“.',
           'theirDiary' => 'In diesem Tagebuch',
           'archivePerson' => 'Archivieren',
@@ -5334,10 +5334,10 @@ extension on TranslationsDe {
           'deletePersonSupplies' =>
             'Gemeinsame Vorräte bleiben, mit dem, was noch drin ist.',
           'everybody' => 'Alle',
-          'keptFor' => ({required Object name}) => 'Nur für ${name}',
+          'keptFor' => ({required Object name}) => 'Nur für: ${name}',
           'keptForEverybody' => 'Für alle',
           'keptForHint' => 'Wer daraus Dosen nehmen kann',
-          'usedBy' => ({required Object name}) => 'Schon benutzt von ${name}',
+          'usedBy' => ({required Object name}) => 'Schon benutzt von: ${name}',
           'importBodyOnlyYours' =>
             'Diese Datei enthält Körperwerte oder Essen. Die führt Nikki nur für dich. Wechsle zum Import in dein eigenes Tagebuch.',
           'daysAgoCount' => ({required num count}) =>
