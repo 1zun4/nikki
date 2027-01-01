@@ -376,12 +376,22 @@ void main() {
       expect(named('Bare pen').molecule, _tirzepatide);
       expect(named('Bare pen').totalDose, mg('15'));
       expect(find.byKey(ValueKey('repairSupply_$id')), findsNothing);
-      await tester.ensureVisible(find.text('Choose an item'));
-      await tester.tap(find.text('Choose an item'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Bare pen').last);
-      await tester.pumpAndSettle();
       expect(find.text('48 clicks'), findsOneWidget);
+    });
+  });
+
+  testWidgets('leaving the repair without saving chooses nothing',
+      (tester) async {
+    await run(tester, () async {
+      await add('Bare pen', '300', '1', pen: PenKind.clicks, molecule: _clicks);
+    }, () async {
+      final id = named('Bare pen').id;
+      await show(tester, TakeMedicationPage(injected));
+      await tapKey(tester, 'repairSupply_$id');
+      await tester.tap(find.byType(CloseButton).last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(ValueKey('repairSupply_$id')), findsOneWidget);
+      expect(find.text('Choose an item'), findsOneWidget);
     });
   });
 
