@@ -36,19 +36,19 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In healthy people on a diet with few calories, IGF-I was 264 ng/mL on average with 25 mg of MK-677 by mouth a day, and 188 ng/mL with placebo. They took each for 7 days.",
-        "de": "Bei gesunden Menschen mit kalorienarmer Kost lag IGF-I im Schnitt bei 264 ng/mL mit 25 mg geschlucktem MK-677 am Tag und bei 188 ng/mL mit Placebo. Sie nahmen beides je 7 Tage."
+        "en": "In older people recovering from a hip fracture, IGF-I rose by 51.4 ng/mL more on average with 25 mg of MK-677 a day than with placebo.",
+        "de": "Bei älteren Menschen, die sich von einem Hüftbruch erholten, stieg IGF-I mit 25 mg MK-677 am Tag im Schnitt um 51,4 ng/mL mehr als mit Placebo."
       },
       "sources": [
         {
           "kind": "study",
           "who": {
-            "en": "8 healthy volunteers aged 24 to 39",
-            "de": "8 gesunde Freiwillige von 24 bis 39 Jahren"
+            "en": "123 older people after a hip fracture",
+            "de": "123 ältere Menschen nach einem Hüftbruch"
           },
-          "pmid": "9467534",
-          "doi": "10.1210/jcem.83.2.4551",
-          "quote": "Eight healthy volunteers (ages 24-39 yr) were calorically restricted (18 kcal/kg.day) for two 14-day periods. During the last 7 days of each diet period, subjects received either oral MK-677 25 mg or placebo once daily. […] Mean IGF-I concentration increased significantly during MK-677 to 264 +/- 31 ng/mL (mean for the last 5 days of treatment) compared with 188 +/- 19 ng/mL with placebo",
+          "pmid": "21067829",
+          "doi": "10.1016/j.archger.2010.10.004",
+          "quote": "This is a randomized, double-blind study of 123 elderly hip fracture patients assigned to receive 25mg/day of MK-0677 (n = 62) or placebo (n = 61). […] Levels of IGF-1 in treated patients increased by 51.4 ng/ml (95% CI = 34.42-68.44; p < 0.001) compared to placebo.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -61,8 +61,8 @@
       ],
       "aspect": "studied",
       "text": {
-        "en": "In healthy people on a diet with few calories, growth hormone peaked at 55.9 µg/L on average after the first 25 mg of MK-677 and at 22.6 µg/L after a week of daily use.",
-        "de": "Bei gesunden Menschen mit kalorienarmer Kost erreichte das Wachstumshormon im Schnitt 55,9 µg/L nach den ersten 25 mg MK-677 und 22,6 µg/L nach einer Woche täglicher Einnahme."
+        "en": "In healthy people on a diet with few calories, growth hormone peaked at 55.9 µg/L on average after the first 25 mg of MK-677 and at 22.6 µg/L after a week of daily use. With placebo it was about 9 and 7 µg/L.",
+        "de": "Bei gesunden Menschen mit kalorienarmer Kost erreichte das Wachstumshormon im Schnitt 55,9 µg/L nach den ersten 25 mg MK-677 und 22,6 µg/L nach einer Woche täglicher Einnahme. Mit Placebo waren es etwa 9 und 7 µg/L."
       },
       "sources": [
         {
@@ -73,7 +73,57 @@
           },
           "pmid": "9467534",
           "doi": "10.1210/jcem.83.2.4551",
-          "quote": "Eight healthy volunteers (ages 24-39 yr) were calorically restricted (18 kcal/kg.day) […] subjects received either oral MK-677 25 mg or placebo once daily. […] MK-677 produced a peak GH response of 55.9 +/- 31.7 micrograms/L after single dose (day 1 of treatment) and 22.6 +/- 9.3 micrograms/L after a week of dosing",
+          "quote": "Eight healthy volunteers (ages 24-39 yr) were calorically restricted (18 kcal/kg.day) […] subjects received either oral MK-677 25 mg or placebo once daily. […] MK-677 produced a peak GH response of 55.9 +/- 31.7 micrograms/L after single dose (day 1 of treatment) and 22.6 +/- 9.3 micrograms/L after a week of dosing compared with placebo treatment peak GH values of approximately 9 (treatment day 1) and approximately 7 micrograms/L (treatment day 7).",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mk_677_hip_fracture",
+      "compounds": [
+        "mk-677"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "In older people recovering from a hip fracture, power when climbing stairs did not rise clearly more over 24 weeks with 25 mg of MK-677 a day than with placebo. They walked faster, but most measures of movement did not improve.",
+        "de": "Bei älteren Menschen, die sich von einem Hüftbruch erholten, stieg die Kraft beim Treppensteigen in 24 Wochen mit 25 mg MK-677 am Tag nicht klar stärker als mit Placebo. Sie gingen schneller, aber die meisten Bewegungswerte besserten sich nicht."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "123 older people after a hip fracture",
+            "de": "123 ältere Menschen nach einem Hüftbruch"
+          },
+          "pmid": "21067829",
+          "doi": "10.1016/j.archger.2010.10.004",
+          "quote": "This is a randomized, double-blind study of 123 elderly hip fracture patients assigned to receive 25mg/day of MK-0677 (n = 62) or placebo (n = 61). […] At 24-weeks, the mean stair climbing power increased by 12.5 W in the MK-0677 group (95% confidence interval (CI) = -10.95-35.88; p = 0.292) compared with placebo. Gait speed increased by a 0.7-score difference in the means (95% CI = 0.17-1.28; p = 0.011). […] In hip fracture patients treated with 25mg/day MK-0677, the increase in plasma IGF-1 levels was not paralleled by improvement in most functional performance measures.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mk_677_heart_failure",
+      "compounds": [
+        "mk-677"
+      ],
+      "aspect": "warnings",
+      "text": {
+        "en": "A study with 25 mg of MK-677 a day in older people after a hip fracture was ended early, because heart failure appeared in a limited number of patients. The authors call its safety in these patients unfavorable.",
+        "de": "Eine Studie mit 25 mg MK-677 am Tag bei älteren Menschen nach einem Hüftbruch wurde vorzeitig beendet, weil bei einer begrenzten Zahl von ihnen Herzschwäche auftrat. Die Autoren nennen die Sicherheit bei diesen Patienten ungünstig."
+      },
+      "sources": [
+        {
+          "kind": "study",
+          "who": {
+            "en": "123 older people after a hip fracture",
+            "de": "123 ältere Menschen nach einem Hüftbruch"
+          },
+          "pmid": "21067829",
+          "doi": "10.1016/j.archger.2010.10.004",
+          "quote": "This is a randomized, double-blind study of 123 elderly hip fracture patients assigned to receive 25mg/day of MK-0677 (n = 62) or placebo (n = 61). […] Trial was terminated early due to a safety signal of congestive heart failure in a limited number of patients. […] MK-0677 has an unfavorable safety profile in this patient population.",
           "checkedBy": "pubMed",
           "checkedOn": "2027-01-01"
         }
@@ -95,6 +145,27 @@
           "name": "FDA (2026, 91 FR 82916)",
           "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
           "quote": "Tuesday, December 15, 2026 […] FDA is proposing to amend its regulations […] Ibutamoren mesylate (also known as MK-677, MK-0677, MK0677, and LUM-201) was evaluated for the treatment of GHD, osteoporosis, hip fracture, sarcopenia, obesity, and Alzheimer's disease via oral administration. […] Based on available clinical data, there are serious safety concerns related to ibutamoren mesylate use, including hyperglycemia, liver enzyme elevations, edema and fluid overload, and congestive heart failure in elderly patients recovering from hip fracture.",
+          "checkedBy": "hand",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "mk_677_side_effects",
+      "compounds": [
+        "mk-677"
+      ],
+      "aspect": "sideEffects",
+      "text": {
+        "en": "In its proposal of 15 December 2026, the FDA also names pain in muscles, bones or joints, more appetite and raised prolactin from studies with ibutamoren mesylate (MK-677).",
+        "de": "In ihrem Vorschlag vom 15. Dezember 2026 nennt die FDA aus Studien mit Ibutamoren-Mesylat (MK-677) außerdem Schmerzen in Muskeln, Knochen oder Gelenken, mehr Appetit und erhöhtes Prolaktin."
+      },
+      "sources": [
+        {
+          "kind": "report",
+          "name": "FDA (2026, 91 FR 82916)",
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
+          "quote": "Tuesday, December 15, 2026 […] FDA is proposing to amend its regulations […] Ibutamoren mesylate (also known as MK-677, MK-0677, MK0677, and LUM-201) was evaluated […] Other adverse events reported in clinical trials include musculoskeletal pain, increase in appetite, and hyperprolactinemia.",
           "checkedBy": "hand",
           "checkedOn": "2027-01-01"
         }
