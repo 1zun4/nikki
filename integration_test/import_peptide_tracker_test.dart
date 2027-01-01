@@ -102,6 +102,7 @@ void main() {
         aPlan(
           compound: 'Semaglutide',
           person: 'Kim',
+          notes: 'Only after dinner',
           status: 'Ended',
           dosing: [aDosing(ends: 'Jan 11, 2026')],
           lastUpdated: 'Jan 12, 2026 9:00 AM GMT+1',
@@ -122,7 +123,11 @@ void main() {
       ],
       inventory: [
         aStoredVial(label: 'Blue cap'),
-        aStoredVial(compound: 'Semaglutide', person: 'Kim', label: 'Green cap'),
+        aStoredVial(
+            compound: 'Semaglutide',
+            person: 'Kim',
+            label: 'Green cap',
+            notes: 'Keep upright'),
       ],
     ))));
     await $(importConfirm).tap();
@@ -138,13 +143,21 @@ void main() {
     await $.openIntakes();
     await $('Jan 11, 2026').waitUntilVisible();
     expect($('Jan 5, 2026'), findsNothing);
-    await $.openSupplies();
-    await $('Green cap').waitUntilVisible();
 
     await $.showDiaryOf('You');
     await $.openSupplies();
     await $('Blue cap').waitUntilVisible();
     expect($('Green cap'), findsNothing);
+
+    await $.showDiaryOf('Kim');
+    await $.openSupplies();
+    await $('Green cap').tap();
+    await $('Keep upright').scrollTo();
+    await $(find.byTooltip('Close')).tap();
+    await $(Symbols.home_rounded).tap();
+    await $.openSchedules();
+    await $('Semaglutide').tap();
+    await $('Only after dinner').waitUntilVisible();
   });
 
   patrolTest('a file with an unknown time zone changes nothing', ($) async {
