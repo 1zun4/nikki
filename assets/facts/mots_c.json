@@ -42,6 +42,27 @@
       ]
     },
     {
+      "id": "mots_c_people",
+      "compounds": [
+        "mots-c"
+      ],
+      "aspect": "studied",
+      "text": {
+        "en": "A review from November 2026 writes that the only completed trial in people used a modified version instead of MOTS-c itself. A trial of the unmodified peptide started in 2026 and had not reported results yet.",
+        "de": "Eine Übersicht vom November 2026 schreibt, dass die einzige abgeschlossene Studie mit Menschen eine veränderte Form statt MOTS-c selbst verwendete. Eine Studie mit dem unveränderten Peptid begann 2026 und hatte noch keine Ergebnisse gemeldet."
+      },
+      "sources": [
+        {
+          "kind": "review",
+          "pmid": "43087953",
+          "doi": "10.3390/biomedicines14112698",
+          "quote": "the only completed human trial used an engineered analog rather than the peptide sequence itself; a Phase 2a trial of the unmodified sequence began enrolling in 2026 without reported results.",
+          "checkedBy": "pubMed",
+          "checkedOn": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "mots_c_doping",
       "compounds": [
         "mots-c"
