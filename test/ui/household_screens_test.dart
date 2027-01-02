@@ -81,6 +81,7 @@ import '../photos.dart';
 import '../services/import/mona_backups.dart';
 import '../services/notification_service_test.dart'
     show FakeFlutterLocalNotificationsPlugin;
+import '../util/test_clock.dart';
 import 'legible_texts.dart';
 
 const _evening = TimeOfDay(hour: 23, minute: 59);
@@ -173,6 +174,14 @@ void main() {
               .timeout(const Duration(milliseconds: 100), onTimeout: () => []);
         }
       });
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+    for (var i = 0;
+        i < 1000 &&
+            find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
+        i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump(const Duration(milliseconds: 40));
     }
     await tester.pumpAndSettle();
@@ -295,7 +304,8 @@ void main() {
       {for (final it in plugin.scheduled) '${it['title']}'}.toList()..sort();
 
   group('alone', () {
-    testWidgets('only the settings know about the household', (tester) async {
+    testWidgetsAtNoon('only the settings know about the household',
+        (tester) async {
       await launch(tester, isAlone: true);
 
       expect(find.byType(PersonBar), findsNothing);
@@ -327,7 +337,7 @@ void main() {
       expect(key('navTabBody'), findsOneWidget);
     });
 
-    testWidgets('a second person gets what is ticked', (tester) async {
+    testWidgetsAtNoon('a second person gets what is ticked', (tester) async {
       await launch(tester, isAlone: true);
       await tester.runAsync(() async {
         final yours = household.yours;
@@ -336,7 +346,7 @@ void main() {
         await yours.supplies.add(_box(13, 'Spare box'));
         await yours.manager.takeMedication(
           takenDose: Decimal.one,
-          takenDateTime: DateTime.now().toUtc(),
+          takenDateTime: clock.now().toUtc(),
           schedule: yours.schedules.getScheduleById(3)!,
           medicationItem:
               yours.supplies.getItemById(12)! as MedicationSupplyItem,
@@ -373,7 +383,8 @@ void main() {
   });
 
   group('two people', () {
-    testWidgets('a page that is open stays with its person', (tester) async {
+    testWidgetsAtNoon('a page that is open stays with its person',
+        (tester) async {
       final alex = await launch(tester);
       await open(
         tester,
@@ -407,7 +418,7 @@ void main() {
       expect(schedulesOfDoses(alex), {2});
     });
 
-    testWidgets('a save goes on when the person changes at once',
+    testWidgetsAtNoon('a save goes on when the person changes at once',
         (tester) async {
       final alex = await launch(tester);
       await open(
@@ -426,7 +437,8 @@ void main() {
       expect(find.byType(TakeMedicationPage), findsNothing);
     });
 
-    testWidgets('a reminder opens with the person it is for', (tester) async {
+    testWidgetsAtNoon('a reminder opens with the person it is for',
+        (tester) async {
       final alex = await launch(tester);
 
       plugin.capturedOnTap!(reminderOf(2));
@@ -440,7 +452,7 @@ void main() {
       expect(inBar('You'), findsOneWidget);
     });
 
-    testWidgets('what is due together is one reminder and one tap',
+    testWidgetsAtNoon('what is due together is one reminder and one tap',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(() async {
@@ -489,7 +501,7 @@ void main() {
       expect(key('takeTogether_23_59'), findsNothing);
     });
 
-    testWidgets('doses without a time are no doses of one time',
+    testWidgetsAtNoon('doses without a time are no doses of one time',
         (tester) async {
       await launch(tester);
       await tester.runAsync(() async {
@@ -509,7 +521,7 @@ void main() {
       expect(find.byType(TakeTogetherTile), findsNothing);
     });
 
-    testWidgets('the button in a reminder writes for its person',
+    testWidgetsAtNoon('the button in a reminder writes for its person',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(
@@ -525,7 +537,7 @@ void main() {
       );
     });
 
-    testWidgets('two buttons tapped at once share the last dose',
+    testWidgetsAtNoon('two buttons tapped at once share the last dose',
         (tester) async {
       final alex =
           await launch(tester, supplyDelay: const Duration(milliseconds: 300));
@@ -558,14 +570,14 @@ void main() {
       );
     });
 
-    testWidgets('a question of one person holds up nobody else',
+    testWidgetsAtNoon('a question of one person holds up nobody else',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(() async {
         final yours = household.yours;
         await yours.manager.takeMedication(
           takenDose: Decimal.one,
-          takenDateTime: DateTime.now().toUtc(),
+          takenDateTime: clock.now().toUtc(),
           schedule: yours.schedules.getScheduleById(1)!,
         );
         await household.settled();
@@ -591,14 +603,14 @@ void main() {
       );
     });
 
-    testWidgets('an archived person is asked again after the return',
+    testWidgetsAtNoon('an archived person is asked again after the return',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(() async {
         final diary = household.diaryOf(alex)!;
         await diary.manager.takeMedication(
           takenDose: Decimal.one,
-          takenDateTime: DateTime.now().toUtc(),
+          takenDateTime: clock.now().toUtc(),
           schedule: diary.schedules.getScheduleById(2)!,
         );
         await household.settled();
@@ -621,7 +633,7 @@ void main() {
       expect(find.byType(TakeMedicationPage), findsOneWidget);
     });
 
-    testWidgets('a day of somebody else shows nothing of your body',
+    testWidgetsAtNoon('a day of somebody else shows nothing of your body',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(() async {
@@ -644,7 +656,7 @@ void main() {
       expect(key('editDayValues'), findsNothing);
     });
 
-    testWidgets('the table and the photos of a backup are only yours',
+    testWidgetsAtNoon('the table and the photos of a backup are only yours',
         (tester) async {
       final alex = await launch(tester);
       const page =
@@ -660,7 +672,7 @@ void main() {
       expect(find.byType(PhotosInBackupsTile), findsNothing);
     });
 
-    testWidgets('two taps on the bar ask once', (tester) async {
+    testWidgetsAtNoon('two taps on the bar ask once', (tester) async {
       final alex = await launch(tester);
       await tester.tap(key('personBar'));
       await tester.tap(key('personBar'));
@@ -672,7 +684,7 @@ void main() {
       expect(key('showPerson_$alex'), findsOneWidget);
     });
 
-    testWidgets('a reminder names its person, whoever is shown',
+    testWidgetsAtNoon('a reminder names its person, whoever is shown',
         (tester) async {
       final alex = await launch(tester);
       List<(Object?, Object?)> planned() => [
@@ -703,7 +715,7 @@ void main() {
       expect(planned(), before);
     });
 
-    testWidgets('a restore asks about your photos in every diary',
+    testWidgetsAtNoon('a restore asks about your photos in every diary',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(() async {
@@ -721,7 +733,7 @@ void main() {
       expect(find.textContaining('Your progress photos'), findsOneWidget);
     });
 
-    testWidgets('a hidden page that closes leaves the back gesture alone',
+    testWidgetsAtNoon('a hidden page that closes leaves the back gesture alone',
         (tester) async {
       final alex = await launch(tester);
       await comeBack(tester);
@@ -751,7 +763,7 @@ void main() {
       expect(handlesBack, isFalse);
     });
 
-    testWidgets('back closes a page of the person who is shown',
+    testWidgetsAtNoon('back closes a page of the person who is shown',
         (tester) async {
       final alex = await launch(tester);
       await open(tester, const SettingsPage());
@@ -765,7 +777,8 @@ void main() {
       expect(find.byType(SettingsPage), findsOneWidget);
     });
 
-    testWidgets('the body and the linked apps are only yours', (tester) async {
+    testWidgetsAtNoon('the body and the linked apps are only yours',
+        (tester) async {
       final alex = await launch(tester);
       expect(key('navTabBody'), findsOneWidget);
 
@@ -787,7 +800,7 @@ void main() {
           await tester.runAsync(() => db.query('nikki_measurements')), isEmpty);
     });
 
-    testWidgets('an import stays with who began it', (tester) async {
+    testWidgetsAtNoon('an import stays with who began it', (tester) async {
       final alex = await launch(tester);
       await show(tester, alex);
       await open(
@@ -812,7 +825,7 @@ void main() {
       expect(find.byType(ImportPage), findsNothing);
     });
 
-    testWidgets('the home screen widget is yours', (tester) async {
+    testWidgetsAtNoon('the home screen widget is yours', (tester) async {
       final isSupported = HomeWidgetService.isPlatformSupported;
       HomeWidgetService.isPlatformSupported = () => true;
       addTearDown(() => HomeWidgetService.isPlatformSupported = isSupported);
@@ -842,7 +855,7 @@ void main() {
         final diary = household.diaryOf(alex)!;
         await diary.manager.takeMedication(
           takenDose: Decimal.one,
-          takenDateTime: DateTime.now().toUtc(),
+          takenDateTime: clock.now().toUtc(),
           schedule: diary.schedules.schedules.single,
         );
         await household.settled();
@@ -860,7 +873,8 @@ void main() {
       expect(saved, yours);
     });
 
-    testWidgets('a schedule is handed over from its page', (tester) async {
+    testWidgetsAtNoon('a schedule is handed over from its page',
+        (tester) async {
       final alex = await launch(tester);
       await open(tester, const SchedulePage(scheduleId: 1));
       await tap(tester, key('handOver'));
@@ -879,7 +893,8 @@ void main() {
       expect(household.yours.supplies.items, isEmpty);
     });
 
-    testWidgets('nobody takes the place of who was chosen', (tester) async {
+    testWidgetsAtNoon('nobody takes the place of who was chosen',
+        (tester) async {
       final alex = await launch(tester);
       final robin = (await tester.runAsync(() => household.add('Robin')))!;
       await flush(tester);
@@ -899,7 +914,8 @@ void main() {
     });
 
     for (final brightness in Brightness.values) {
-      testWidgets('the bar leaves Android its see-through bars, $brightness',
+      testWidgetsAtNoon(
+          'the bar leaves Android its see-through bars, $brightness',
           (tester) async {
         await launch(tester, brightness: brightness);
         final style = tester
@@ -916,7 +932,7 @@ void main() {
       });
     }
 
-    testWidgets('the page of a supply that goes to somebody else closes',
+    testWidgetsAtNoon('the page of a supply that goes to somebody else closes',
         (tester) async {
       final alex = await launch(
         tester,
@@ -937,7 +953,8 @@ void main() {
       expect(navigator(tester).canPop(), isFalse);
     });
 
-    testWidgets('a supply leads to the schedules of everybody', (tester) async {
+    testWidgetsAtNoon('a supply leads to the schedules of everybody',
+        (tester) async {
       final alex = await launch(tester);
       EditItemPage page() => EditItemPage(
           item: household.shown.supplies.getItemById(11)!
@@ -967,7 +984,7 @@ void main() {
       expect(find.byType(SchedulePage), findsOneWidget);
     });
 
-    testWidgets('the counts of a person lead to what they count',
+    testWidgetsAtNoon('the counts of a person lead to what they count',
         (tester) async {
       final alex = await launch(tester);
       await open(tester, PersonPage(id: alex));
@@ -992,7 +1009,7 @@ void main() {
       );
     });
 
-    testWidgets('a new supply asks for whom', (tester) async {
+    testWidgetsAtNoon('a new supply asks for whom', (tester) async {
       final alex = await launch(tester);
       Map<String, int?> owners() => {
             for (final diary in household.diaries)
@@ -1069,14 +1086,14 @@ void main() {
       expect(owners()['Estradiol'], alex);
     });
 
-    testWidgets('a supply is kept for who nobody else shares it with',
+    testWidgetsAtNoon('a supply is kept for who nobody else shares it with',
         (tester) async {
       final alex = await launch(tester);
       Future<void> takeFrom(int person, int schedule) async {
         final diary = household.diaryOf(person)!;
         await diary.manager.takeMedication(
           takenDose: Decimal.one,
-          takenDateTime: DateTime.now().toUtc(),
+          takenDateTime: clock.now().toUtc(),
           schedule: diary.schedules.getScheduleById(schedule)!,
           medicationItem:
               diary.supplies.getItemById(11)! as MedicationSupplyItem,
@@ -1103,7 +1120,7 @@ void main() {
       expect(household.diaryOf(alex)!.supplies.items.single.id, 11);
     });
 
-    testWidgets('a dose keeps its name when its person is archived',
+    testWidgetsAtNoon('a dose keeps its name when its person is archived',
         (tester) async {
       final alex = await launch(tester);
       late final int dose;
@@ -1111,7 +1128,7 @@ void main() {
         final diary = household.diaryOf(alex)!;
         dose = (await diary.manager.takeMedication(
           takenDose: Decimal.one,
-          takenDateTime: DateTime.now().toUtc(),
+          takenDateTime: clock.now().toUtc(),
           schedule: diary.schedules.schedules.single,
           medicationItem:
               diary.supplies.getItemById(11)! as MedicationSupplyItem,
@@ -1136,14 +1153,14 @@ void main() {
       expect(nameFor(alex), isNull);
     });
 
-    testWidgets('archive, bring back and delete', (tester) async {
+    testWidgetsAtNoon('archive, bring back and delete', (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(() async {
         final diary = household.diaryOf(alex)!;
         for (var i = 0; i < 2; i++) {
           await diary.manager.takeMedication(
             takenDose: Decimal.one,
-            takenDateTime: DateTime.now().toUtc(),
+            takenDateTime: clock.now().toUtc(),
             schedule: diary.schedules.schedules.single,
           );
         }
@@ -1212,7 +1229,7 @@ void main() {
             it.scheduleId,
         ];
 
-    testWidgets('everybody: each dose has a name and goes to its person',
+    testWidgetsAtNoon('everybody: each dose has a name and goes to its person',
         (tester) async {
       final alex = await launch(tester);
       expect(find.text('Their pill'), findsNothing);
@@ -1246,7 +1263,7 @@ void main() {
       expect(household.showsEverybody, isTrue);
     });
 
-    testWidgets('everybody: one tap takes what one person has together',
+    testWidgetsAtNoon('everybody: one tap takes what one person has together',
         (tester) async {
       final alex = await launch(tester);
       await showEverybody(tester);
@@ -1275,14 +1292,15 @@ void main() {
       expect(household.showsEverybody, isTrue);
     });
 
-    testWidgets('everybody: a dose at night counts in the day of its person',
+    testWidgetsAtNoon(
+        'everybody: a dose at night counts in the day of its person',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(() async {
         final diary = household.diaryOf(alex)!;
         await diary.preferences
             .setLogicalDayStart(const TimeOfDay(hour: 0, minute: 0));
-        final now = DateTime.now();
+        final now = clock.now();
         await diary.intakes.add(aMedicationIntake(
           id: 70,
           scheduleId: 2,
@@ -1297,7 +1315,7 @@ void main() {
       expect(find.textContaining('2:00'), findsWidgets);
     });
 
-    testWidgets('everybody: two quick taps share the last dose',
+    testWidgetsAtNoon('everybody: two quick taps share the last dose',
         (tester) async {
       final alex =
           await launch(tester, supplyDelay: const Duration(milliseconds: 300));
@@ -1331,7 +1349,7 @@ void main() {
       expect(inBar('Alex'), findsOneWidget);
     });
 
-    testWidgets('everybody: a dose of a tap that needs a form gets one',
+    testWidgetsAtNoon('everybody: a dose of a tap that needs a form gets one',
         (tester) async {
       final alex = await launch(tester);
       final theirs = household.diaryOf(alex)!;
@@ -1355,7 +1373,8 @@ void main() {
       expect(inBar('Everybody'), findsOneWidget);
     });
 
-    testWidgets('a shared reminder of somebody else is confirmed where you are',
+    testWidgetsAtNoon(
+        'a shared reminder of somebody else is confirmed where you are',
         (tester) async {
       final alex = await launch(tester);
       await tester.runAsync(
@@ -1409,7 +1428,7 @@ void main() {
       expect(rows, isEmpty);
     });
 
-    testWidgets('a form out of a shared reminder is that of its person',
+    testWidgetsAtNoon('a form out of a shared reminder is that of its person',
         (tester) async {
       final alex = await launch(tester);
       final theirs = household.diaryOf(alex)!;
@@ -1448,7 +1467,8 @@ void main() {
       expect(inBar('You'), findsOneWidget);
     });
 
-    testWidgets('everybody: a skipped dose goes to its person', (tester) async {
+    testWidgetsAtNoon('everybody: a skipped dose goes to its person',
+        (tester) async {
       final alex = await launch(tester);
       await showEverybody(tester);
       await tap(tester, key('skip_2_23_59'));
@@ -1466,7 +1486,7 @@ void main() {
       expect(skippedIn(theirs), isEmpty);
     });
 
-    testWidgets('everybody: the form is that of the person of the dose',
+    testWidgetsAtNoon('everybody: the form is that of the person of the dose',
         (tester) async {
       final alex = await launch(tester);
       await showEverybody(tester);
@@ -1481,7 +1501,7 @@ void main() {
       expect(household.shown.person, yourself);
     });
 
-    testWidgets('everybody: overdue doses are answered by their person',
+    testWidgetsAtNoon('everybody: overdue doses are answered by their person',
         (tester) async {
       final alex = await launchOverdue(tester);
       await showEverybody(tester);
@@ -1502,7 +1522,7 @@ void main() {
       expect(find.widgetWithText(IntakeTile, 'Late pill'), findsNWidgets(2));
     });
 
-    testWidgets('a quiet line says that somebody else has a dose due',
+    testWidgetsAtNoon('a quiet line says that somebody else has a dose due',
         (tester) async {
       final alex = await launchOverdue(tester);
       expect(find.text('Dose due: Alex'), findsOneWidget);
@@ -1521,12 +1541,12 @@ void main() {
       expect(key('dueForOthers'), findsNothing);
     });
 
-    testWidgets('nothing due for others, no line', (tester) async {
+    testWidgetsAtNoon('nothing due for others, no line', (tester) async {
       await launch(tester);
       expect(key('dueForOthers'), findsNothing);
     });
 
-    testWidgets('the other tabs say whose they are', (tester) async {
+    testWidgetsAtNoon('the other tabs say whose they are', (tester) async {
       final alex = await launch(tester);
       await show(tester, alex);
       await tap(tester, key('navTabIntakes'));
@@ -1539,7 +1559,7 @@ void main() {
       expect(find.byType(IntakeTile), findsNWidgets(2));
     });
 
-    testWidgets('everybody ends with the second person', (tester) async {
+    testWidgetsAtNoon('everybody ends with the second person', (tester) async {
       final alex = await launch(tester);
       await showEverybody(tester);
       await tester.runAsync(() => household.archive(alex));
@@ -1552,7 +1572,8 @@ void main() {
       expect(inBar('You'), findsOneWidget);
     });
 
-    testWidgets('the person can be changed without seeing', (tester) async {
+    testWidgetsAtNoon('the person can be changed without seeing',
+        (tester) async {
       final semantics = tester.ensureSemantics();
       final alex = await launch(tester);
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -1586,7 +1607,7 @@ void main() {
           final brightness = (width == 320) == (scale == 1)
               ? Brightness.light
               : Brightness.dark;
-          testWidgets('$language, $width dp, $scale, ${brightness.name}',
+          testWidgetsAtNoon('$language, $width dp, $scale, ${brightness.name}',
               (tester) async {
             tester.view.devicePixelRatio = 1;
             tester.view.physicalSize = Size(width, height);
@@ -1619,7 +1640,7 @@ void main() {
                   .add(Needle(id: 15, name: 'Needles', amount: 9));
               await diary.manager.takeMedication(
                 takenDose: Decimal.one,
-                takenDateTime: DateTime.now().toUtc(),
+                takenDateTime: clock.now().toUtc(),
                 schedule: diary.schedules.schedules.first,
                 medicationItem:
                     diary.supplies.getItemById(11)! as MedicationSupplyItem,

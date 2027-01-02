@@ -40,6 +40,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../diary.dart';
+import '../../../util/test_clock.dart';
 
 /// @agent claude-opus-5-6
 void main() {
@@ -49,7 +50,7 @@ void main() {
   late MedicationIntakeProvider intakes;
   late FactProvider facts;
 
-  final now = DateTime.now();
+  final now = testNow;
   DateTime at(int ago, [int hour = 0]) =>
       DateTime(now.year, now.month, now.day - ago, hour);
   Date dateOf(int ago) =>
@@ -222,7 +223,7 @@ void main() {
   for (final (days, name) in [(0, 'empty'), (100, 'full')]) {
     for (final width in [320.0, 412.0]) {
       for (final scale in [1.0, 2.0]) {
-        testWidgets('$name pages fit $width dp in German at $scale',
+        testWidgetsAtNoon('$name pages fit $width dp in German at $scale',
             (tester) async {
           useSize(tester, Size(width, 900));
           await LocaleSettings.setLocale(AppLocale.de);
@@ -266,7 +267,7 @@ void main() {
     }
   }
 
-  testWidgets('the section shows the day, averages, shares and foods',
+  testWidgetsAtNoon('the section shows the day, averages, shares and foods',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, days: 100, isShort: true);
@@ -295,7 +296,7 @@ void main() {
     expect(find.text('12,345'), findsNWidgets(9));
   });
 
-  testWidgets('without a goal nothing speaks of one', (tester) async {
+  testWidgetsAtNoon('without a goal nothing speaks of one', (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, days: 60, hasGoal: false);
     for (final page in <Widget>[
@@ -310,7 +311,7 @@ void main() {
     }
   });
 
-  testWidgets('the day shows everything and steps to its neighbours',
+  testWidgetsAtNoon('the day shows everything and steps to its neighbours',
       (tester) async {
     useSize(tester, const Size(500, 4000));
     await fill(tester, days: 20, isShort: true);
@@ -340,7 +341,8 @@ void main() {
     expect(find.textContaining('kcal'), findsNothing);
   });
 
-  testWidgets('a day without shares has no fact about them', (tester) async {
+  testWidgetsAtNoon('a day without shares has no fact about them',
+      (tester) async {
     useSize(tester, const Size(500, 4000));
     await fill(tester, days: 3, hasMacros: false);
     await show(tester, DayPage(dateOf(1)));
@@ -348,7 +350,7 @@ void main() {
     expect(find.byType(FactTile), findsNothing);
   });
 
-  testWidgets('filters narrow the days down', (tester) async {
+  testWidgetsAtNoon('filters narrow the days down', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 20);
     await show(tester, const DaysPage());
@@ -364,7 +366,7 @@ void main() {
     expect(find.text('No day has all of this.'), findsOneWidget);
   });
 
-  testWidgets('search finds a food and its days', (tester) async {
+  testWidgetsAtNoon('search finds a food and its days', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 20);
     await show(tester, const FoodsPage());
@@ -381,7 +383,8 @@ void main() {
     expect(find.byType(DayPage), findsOneWidget);
   });
 
-  testWidgets('energy leads to formula and source, or says what is missing',
+  testWidgetsAtNoon(
+      'energy leads to formula and source, or says what is missing',
       (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60);
@@ -404,7 +407,7 @@ void main() {
     expect(find.text('Still needed for an estimate'), findsNothing);
   });
 
-  testWidgets('the balance is what its formula gives', (tester) async {
+  testWidgetsAtNoon('the balance is what its formula gives', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60);
     await show(tester, const EnergyPage());
@@ -426,7 +429,7 @@ void main() {
         find.textContaining('30.0 % of 71.40 kg = 21.42 kg'), findsOneWidget);
   });
 
-  testWidgets('the estimate says what it is and is not', (tester) async {
+  testWidgetsAtNoon('the estimate says what it is and is not', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60);
     await show(tester, const EnergyPage());
@@ -437,14 +440,14 @@ void main() {
         findsOneWidget);
   });
 
-  testWidgets('too short a span of weigh-ins is told', (tester) async {
+  testWidgetsAtNoon('too short a span of weigh-ins is told', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60, weighedDays: 12);
     await show(tester, const EnergyPage());
     expect(find.textContaining('So far on 12, 11 days apart'), findsOneWidget);
   });
 
-  testWidgets('shares name their source and the entries they leave out',
+  testWidgetsAtNoon('shares name their source and the entries they leave out',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, days: 60, hasSoupEnergy: false);
@@ -454,14 +457,15 @@ void main() {
         findsNWidgets(2));
   });
 
-  testWidgets('without shares the section names no source', (tester) async {
+  testWidgetsAtNoon('without shares the section names no source',
+      (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, days: 60, hasMacros: false);
     await show(tester, section);
     expect(find.byType(FactTile), findsNothing);
   });
 
-  testWidgets('toggles keep their size and show what is selected',
+  testWidgetsAtNoon('toggles keep their size and show what is selected',
       (tester) async {
     useSize(tester, const Size(320, 900));
     await LocaleSettings.setLocale(AppLocale.de);
@@ -496,7 +500,8 @@ void main() {
     }
   });
 
-  testWidgets('every tab is on the screen once it is chosen', (tester) async {
+  testWidgetsAtNoon('every tab is on the screen once it is chosen',
+      (tester) async {
     useSize(tester, const Size(320, 900));
     await fill(tester, days: 30);
     for (final (locale, language) in [
@@ -535,7 +540,7 @@ void main() {
     }
   });
 
-  testWidgets('toggles are 48 dp high', (tester) async {
+  testWidgetsAtNoon('toggles are 48 dp high', (tester) async {
     useSize(tester, const Size(900, 900));
     await fill(tester, days: 30);
     await show(tester, const Scaffold(body: BodyPage()));
@@ -544,7 +549,8 @@ void main() {
         48);
   });
 
-  testWidgets('the axes of a chart stay apart in large text', (tester) async {
+  testWidgetsAtNoon('the axes of a chart stay apart in large text',
+      (tester) async {
     useSize(tester, const Size(320, 1200));
     await fill(tester, days: 60);
     await show(tester, const FoodValuesPage(), textScale: 2);
@@ -556,7 +562,7 @@ void main() {
         lessThanOrEqualTo(3));
   });
 
-  testWidgets('a day without a total tells which entries it leaves out',
+  testWidgetsAtNoon('a day without a total tells which entries it leaves out',
       (tester) async {
     useSize(tester, const Size(500, 4000));
     await fill(tester, days: 3, hasTotals: false, hasSoupEnergy: false);
@@ -569,7 +575,7 @@ void main() {
         findsOneWidget);
   });
 
-  testWidgets('the average of a food counts only times with a value',
+  testWidgetsAtNoon('the average of a food counts only times with a value',
       (tester) async {
     await fill(tester);
     Meal soup(String key, Map<String, double> nutrients) => Meal(
@@ -590,14 +596,14 @@ void main() {
         find.textContaining('400 kcal on average each time'), findsOneWidget);
   });
 
-  testWidgets('a week shows its weight', (tester) async {
+  testWidgetsAtNoon('a week shows its weight', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 30);
     await show(tester, const WeeksPage());
     expect(find.textContaining(RegExp(r'7\d\.\d kg')), findsWidgets);
   });
 
-  testWidgets('no body fat, no estimate', (tester) async {
+  testWidgetsAtNoon('no body fat, no estimate', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60, hasBodyFat: false);
     await show(tester, const EnergyPage());
@@ -607,7 +613,7 @@ void main() {
     expect(find.byKey(const ValueKey('energy_intake')), findsOneWidget);
   });
 
-  testWidgets('the summary holds only what is known', (tester) async {
+  testWidgetsAtNoon('the summary holds only what is known', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60);
     await show(tester, const SummaryPage());
@@ -620,7 +626,7 @@ void main() {
     expect(text, isNot(contains('Estradiol')));
   });
 
-  testWidgets('the summary leaves out what is missing', (tester) async {
+  testWidgetsAtNoon('the summary leaves out what is missing', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, days: 60, hasBodyFat: false);
     await show(tester, const SummaryPage());
@@ -630,7 +636,7 @@ void main() {
     expect(text, isNot(contains('Body fat')));
   });
 
-  testWidgets('a value can be followed over time', (tester) async {
+  testWidgetsAtNoon('a value can be followed over time', (tester) async {
     useSize(tester, const Size(500, 1200));
     await fill(tester, days: 60);
     await show(tester, const FoodValuesPage());
@@ -646,7 +652,8 @@ void main() {
     expect(find.text('No values in this time.'), findsNothing);
   });
 
-  testWidgets('a line ends where more than a week is missing', (tester) async {
+  testWidgetsAtNoon('a line ends where more than a week is missing',
+      (tester) async {
     useSize(tester, const Size(500, 600));
     await fill(tester);
     await show(
@@ -690,7 +697,7 @@ void main() {
     ]);
   });
 
-  testWidgets('cards that open something are buttons', (tester) async {
+  testWidgetsAtNoon('cards that open something are buttons', (tester) async {
     final semantics = tester.ensureSemantics();
     useSize(tester, const Size(500, 6000));
     await fill(tester, days: 60);
@@ -714,7 +721,8 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('steps and water say which days they count', (tester) async {
+  testWidgetsAtNoon('steps and water say which days they count',
+      (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, days: 60);
     await tester.runAsync(() async {
@@ -742,7 +750,7 @@ void main() {
         contains('Steps, average of 28 days with a value: 12,345'));
   });
 
-  testWidgets('the summary page names the sources of what it holds',
+  testWidgetsAtNoon('the summary page names the sources of what it holds',
       (tester) async {
     useSize(tester, const Size(500, 4000));
     for (final (hasMacros, hasBodyFat, count) in [

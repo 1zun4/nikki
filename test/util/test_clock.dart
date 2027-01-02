@@ -4,6 +4,7 @@
 
 import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 /// A fixed instant shared across tests so that any code reading the clock
 /// (`clock.now()`, and therefore `Date.today()`, the notification scheduler,
@@ -34,3 +35,13 @@ Future<T> withFixedClockAsync<T>(
   DateTime? at,
 }) =>
     withClock(Clock.fixed(at ?? testNow), body);
+
+/// A [testWidgets] whose clock stands at [testNow].
+///
+/// @agent claude-opus-5-6
+void testWidgetsAtNoon(
+  String description,
+  Future<void> Function(WidgetTester tester) body,
+) =>
+    testWidgets(
+        description, (tester) => withFixedClockAsync(() => body(tester)));

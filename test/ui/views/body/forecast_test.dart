@@ -31,6 +31,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../diary.dart';
+import '../../../util/test_clock.dart';
 
 /// @agent claude-opus-5-6
 void main() {
@@ -41,7 +42,7 @@ void main() {
   late FactProvider facts;
   String? fontFamily;
 
-  final now = DateTime.now();
+  final now = testNow;
   Date dateOf(int ahead) =>
       Date(year: now.year, month: now.month, day: now.day + ahead);
 
@@ -174,7 +175,8 @@ void main() {
 
   for (final width in [320.0, 412.0]) {
     for (final scale in [1.0, 2.0]) {
-      testWidgets('pages fit $width dp in German at $scale', (tester) async {
+      testWidgetsAtNoon('pages fit $width dp in German at $scale',
+          (tester) async {
         useSize(tester, Size(width, 900));
         await useGerman();
         Future<void> check(Widget page) async {
@@ -238,7 +240,8 @@ void main() {
 
     for (final locale in AppLocale.values
         .where((it) => it == AppLocale.en || it == AppLocale.de)) {
-      testWidgets('no word is cut or broken in ${locale.languageCode} at 2.0',
+      testWidgetsAtNoon(
+          'no word is cut or broken in ${locale.languageCode} at 2.0',
           (tester) async {
         useSize(tester, const Size(320, 7000));
         await LocaleSettings.setLocale(locale);
@@ -287,7 +290,7 @@ void main() {
     }
 
     for (final width in [320.0, 360.0, 412.0]) {
-      testWidgets('the dates below the chart keep apart at $width dp',
+      testWidgetsAtNoon('the dates below the chart keep apart at $width dp',
           (tester) async {
         useSize(tester, Size(width, 7000));
         await useGerman();
@@ -321,7 +324,8 @@ void main() {
     }
   });
 
-  testWidgets('without a plan the page shows a range of the present course',
+  testWidgetsAtNoon(
+      'without a plan the page shows a range of the present course',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester);
@@ -342,7 +346,7 @@ void main() {
     expect(fat.first, matches(r'^(19|20)\.\d – (19|20)\.\d kg$'));
   });
 
-  testWidgets('dates count from today when the last entry is older',
+  testWidgetsAtNoon('dates count from today when the last entry is older',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, lastEntry: 6);
@@ -352,7 +356,8 @@ void main() {
     }
   });
 
-  testWidgets('the goal is a line for the weight only, stages say what is used',
+  testWidgetsAtNoon(
+      'the goal is a line for the weight only, stages say what is used',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, goalKg: 66, plan: plan);
@@ -372,14 +377,15 @@ void main() {
     expect(lines(), 0);
   });
 
-  testWidgets('a goal behind the weight is already reached', (tester) async {
+  testWidgetsAtNoon('a goal behind the weight is already reached',
+      (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, goalKg: 72, goalStartKg: 80);
     await show(tester, const ForecastPage());
     expect(valuesIn(tester, 'Goal 72.0 kg'), ['Already reached']);
   });
 
-  testWidgets('formulas use the chosen unit and the eaten food',
+  testWidgetsAtNoon('formulas use the chosen unit and the eaten food',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     Future<Iterable<String>> open(String id) async {
@@ -408,7 +414,7 @@ void main() {
     expect(await perUnit(), closeTo(perKg * 0.4536, 0.1));
   });
 
-  testWidgets('pounds and the decimal comma reach every number',
+  testWidgetsAtNoon('pounds and the decimal comma reach every number',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     await useGerman();
@@ -426,7 +432,7 @@ void main() {
     }
   });
 
-  testWidgets('the chart is read out with every line, tiles are buttons',
+  testWidgetsAtNoon('the chart is read out with every line, tiles are buttons',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     final handle = tester.ensureSemantics();
@@ -451,7 +457,8 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('a goal below a BMI of 18.5 shows no forecast', (tester) async {
+  testWidgetsAtNoon('a goal below a BMI of 18.5 shows no forecast',
+      (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, goalKg: 53.4, plan: plan);
     await show(tester, const ForecastPage());
@@ -465,7 +472,7 @@ void main() {
     expect(find.byType(BodySettingsPage), findsOneWidget);
   });
 
-  testWidgets('a plan that falls below it ends there and says so',
+  testWidgetsAtNoon('a plan that falls below it ends there and says so',
       (tester) async {
     useSize(tester, const Size(500, 6000));
     await fill(tester, plan: ForecastPlan(intakeKcal: 1000, start: dateOf(0)));
@@ -476,7 +483,7 @@ void main() {
     expect(valuesIn(tester, 'Your plan: Weight').length, lessThan(5));
   });
 
-  testWidgets('without data it names what is missing', (tester) async {
+  testWidgetsAtNoon('without data it names what is missing', (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester, hasData: false, heightCm: null);
     await show(tester, const ForecastPage());
@@ -491,7 +498,8 @@ void main() {
     expect(find.byKey(const ValueKey('forecastPlanTile')), findsOneWidget);
   });
 
-  testWidgets('a number without its source is not shown until it is there',
+  testWidgetsAtNoon(
+      'a number without its source is not shown until it is there',
       (tester) async {
     useSize(tester, const Size(500, 3000));
     await fill(tester);
@@ -525,7 +533,7 @@ void main() {
   group('plan', () {
     Finder field(String key) => find.byKey(ValueKey(key));
 
-    testWidgets('is typed, saved, changed and deleted', (tester) async {
+    testWidgetsAtNoon('is typed, saved, changed and deleted', (tester) async {
       useSize(tester, const Size(500, 2000));
       await fill(tester, goalKg: 66);
       await show(tester, const ForecastPlanPage());
@@ -580,7 +588,7 @@ void main() {
       expect(prefs.forecastPlan, isNull);
     });
 
-    testWidgets('refuses what cannot be calculated', (tester) async {
+    testWidgetsAtNoon('refuses what cannot be calculated', (tester) async {
       useSize(tester, const Size(500, 2000));
       await fill(tester,
           plan: ForecastPlan(
